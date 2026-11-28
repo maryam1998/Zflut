@@ -113,6 +113,8 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
   List<DailyWord> _ws = const [];
   List<String> _langs = const [];
   bool _withExample = true;
+  // ⇄ جابجایی نقش‌ها: false = AI لغت را می‌گوید و کاربر معنی را؛ true = AI معنی را می‌گوید و کاربر لغت را
+  bool _reverse = false;
   int _wi = 0;
   int _pi = 0;
   CallTurn? _lastTurn;
@@ -298,9 +300,13 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
                       ),
                       const SizedBox(height: 12),
                       Text(
-                        fa
-                            ? 'معنیِ لغت را به کدام زبان‌ها بگویی؟'
-                            : 'Say the meaning in which languages?',
+                        _reverse
+                            ? (fa
+                                ? 'معنی را به کدام زبان بشنوی؟'
+                                : 'Hear the meaning in which language?')
+                            : (fa
+                                ? 'معنیِ لغت را به کدام زبان‌ها بگویی؟'
+                                : 'Say the meaning in which languages?'),
                         style: TextStyle(
                             color: c.ink,
                             fontSize: 15,
@@ -308,9 +314,13 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        fa
-                            ? 'می‌توانی چند زبان را با هم انتخاب کنی؛ برای هر لغت به‌ترتیب همه را می‌گویی.'
-                            : 'Pick one or more languages; you say each word\'s meaning in all of them, in order.',
+                        _reverse
+                            ? (fa
+                                ? 'AI معنی را به اولین زبانِ تیک‌خورده می‌گوید و تو لغت را (به زبانِ خودِ لغت) می‌گویی.'
+                                : 'The AI says the meaning in the first ticked language; you say the word itself.')
+                            : (fa
+                                ? 'می‌توانی چند زبان را با هم انتخاب کنی؛ برای هر لغت به‌ترتیب همه را می‌گویی.'
+                                : 'Pick one or more languages; you say each word\'s meaning in all of them, in order.'),
                         style: TextStyle(color: c.inkSoft, fontSize: 12.5),
                       ),
                       const SizedBox(height: 10),
@@ -532,11 +542,13 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
       }
       return same;
     }
-    final trs = await Future.wait([for (final l in langs) _translate(w, l)]);
+    // ⇄ حالتِ جابجا: فقط یک ترجمه (اولین زبان) لازم است؛ AI آن را می‌گوید و کاربر لغت را
+    final tl = _reverse ? langs.take(1).toList() : langs;
+    final trs = await Future.wait([for (final l in tl) _translate(w, l)]);
     final out = <_P>[];
     var sawSame = skippedSameLang;
     final wordKey = _same(word);
-    for (var k = 0; k < langs.length; k++) {
+    for (var k = 0; k < tl.length; k++) {
       final t = trs[k].trim();
       if (t.isEmpty) continue;
       // ترجمه با خودِ لغت یکی است (مثلاً نامِ خاص/وام‌واژه) → تلفظش چک نمی‌شود
@@ -544,8 +556,13 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
         sawSame = true;
         continue;
       }
-      out.add(_P(out.isEmpty ? word : '', w.lang, t, langs[k]));
-      _langOf[t] = langs[k];
+      if (_reverse) {
+        out.add(_P(t, tl[k], word, w.lang));
+        _langOf[word] = w.lang;
+      } else {
+        out.add(_P(out.isEmpty ? word : '', w.lang, t, tl[k]));
+        _langOf[t] = tl[k];
+      }
     }
     // ترجمه‌ای نیامد → این لغت رد می‌شود (مگر اینکه ترجمه‌ها هم‌شکلِ لغت بوده باشند؛
     // آن‌وقت فقط جمله‌ی مثال تمرین می‌شود)
@@ -605,6 +622,7 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
       _ws = ws;
       _langs = pick.langs;
       _withExample = pick.example;
+      _reverse = false; // هر تمرینِ تازه با حالتِ عادی شروع می‌شود
       _reset();
       _setMode(true);
       _nonce++;
@@ -636,6 +654,28 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
       _langOf.clear();
     });
     return true;
+  }
+
+  /// ⇄ جابجایی نقش‌ها (مثلِ تمرینِ Talk): تماس قطع نمی‌شود؛ همان لغت با نقش‌های جدید از اول.
+  void _swapRoles() {
+    if (!mounted || !_mode) return;
+    setState(() {
+      _reverse = !_reverse;
+      _pi = 0;
+      _hintWi = -1;
+      _lastTurn = null;
+      _plans.clear();
+      _langOf.clear();
+    });
+  }
+
+  /// زبانِ صدای اولین جمله‌ی AI در حالتِ جابجا (معنی به اولین زبانِ انتخابی)
+  String? get _revLang {
+    if (!_reverse || _ws.isEmpty) return null;
+    for (final l in _langs) {
+      if (!_sameLang(l, _ws.first.lang)) return l;
+    }
+    return null;
   }
 
   void _reset() {
@@ -682,6 +722,8 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
   String get _doneMsg => 'Great job! That was the last word.';
 
   Future<String?> _greeting() async {
+    // ⇄ زبانِ صدای پنل (langCode) با حالتِ جابجا عوض می‌شود؛ صبر تا پنل با آن دوباره ساخته شود
+    if (_reverse) await WidgetsBinding.instance.endOfFrame;
     final p = await _peek();
     _prefetch();
     if (p == null) {
@@ -738,7 +780,7 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
 
   // ───────────── UI ─────────────
   Widget _panel() {
-    final lang = _ws.isNotEmpty ? _ws.first.lang : 'en';
+    final lang = _revLang ?? (_ws.isNotEmpty ? _ws.first.lang : 'en');
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -760,6 +802,7 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
           resume: _resumeNonce == _nonce,
           autoHint: true,
           onPickPersona: _pickPersona, // ✎ روی اسمِ بالای ویدیو
+          onSwapRoles: _swapRoles, // ⇄ جابجایی نقش‌ها (AI معنی را می‌گوید، تو لغت را)
           onChangeLang: _changeLangs, // 🌐 تغییرِ زبان‌ها (مثلِ تمرینِ Talk)
           listenLang: _listenLang,
           onCcChanged: _onCc,
