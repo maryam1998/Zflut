@@ -239,23 +239,28 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
     return const [];
   }
 
-  Future<({List<String> langs, bool example})?> _pickLangs() {
+  /// [change] = true: 🌐 تغییرِ زبان وسطِ تماس (زبان‌های فعلی تیک‌خورده؛ دکمه «اعمال»).
+  Future<({List<String> langs, bool example})?> _pickLangs(
+      {bool change = false}) {
     final c = context.appColors;
     final fa = _fa;
     final sel = ref.read(languageSelectionProvider);
-    final anyNonEn = widget.words.any((w) => w.lang != 'en');
+    // انگلیسی هم در فهرست هست: اگر لغت انگلیسی باشد فقط گوش می‌دهی (listenOnly)،
+    // و در کنارِ زبان‌های دیگر برای لغتِ انگلیسی ردّ می‌شود.
     final codes = <String>[];
     for (final x in [sel.native, ...sel.targets]) {
-      if (x.isNotEmpty && !codes.contains(x) && (x != 'en' || anyNonEn)) {
+      if (x.isNotEmpty && !codes.contains(x)) {
         codes.add(x);
       }
     }
     for (final l in kSupportedLanguages) {
-      if (!codes.contains(l.code) && (l.code != 'en' || anyNonEn)) {
+      if (!codes.contains(l.code)) {
         codes.add(l.code);
       }
     }
-    final saved = _savedLangs().where(codes.contains).toList();
+    final saved = (change && _langs.isNotEmpty ? _langs : _savedLangs())
+        .where(codes.contains)
+        .toList();
     final chosen = <String>{
       if (saved.isNotEmpty)
         ...saved
@@ -414,9 +419,13 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
                                 ],
                                 example: example,
                               )),
-                      icon: const Icon(Icons.videocam_rounded, size: 20),
+                      icon: Icon(
+                          change ? Icons.check_rounded : Icons.videocam_rounded,
+                          size: 20),
                       label: Text(
-                        fa ? 'شروع تمرین' : 'Start practice',
+                        change
+                            ? (fa ? 'اعمال' : 'Apply')
+                            : (fa ? 'شروع تمرین' : 'Start practice'),
                         style: const TextStyle(
                             fontSize: 14, fontWeight: FontWeight.w800),
                       ),
@@ -602,6 +611,33 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
     });
   }
 
+  /// 🌐 تغییرِ زبان‌ها با یک کلیک (مثلِ تمرینِ Talk): تماس قطع نمی‌شود؛
+  /// همان لغت با زبان‌های جدید از اول تمرین می‌شود. true = تغییر کرد.
+  Future<bool> _changeLangs() async {
+    if (!mounted || !_mode) return false;
+    final pick = await _pickLangs(change: true);
+    if (pick == null || !mounted || !_mode) return false;
+    final same = pick.example == _withExample &&
+        pick.langs.length == _langs.length &&
+        [for (var i = 0; i < pick.langs.length; i++)
+          pick.langs[i] == _langs[i]].every((e) => e);
+    if (same) return false;
+    try {
+      unawaited(ref.read(localStorageProvider).writeJson(
+          _kLangsKey, {'langs': pick.langs}));
+    } catch (_) {}
+    setState(() {
+      _langs = pick.langs;
+      _withExample = pick.example;
+      _pi = 0;
+      _hintWi = -1;
+      _lastTurn = null;
+      _plans.clear();
+      _langOf.clear();
+    });
+    return true;
+  }
+
   void _reset() {
     _cc = false; // پنلِ جدید با CC خاموش شروع می‌شود
     _wi = 0;
@@ -724,6 +760,7 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
           resume: _resumeNonce == _nonce,
           autoHint: true,
           onPickPersona: _pickPersona, // ✎ روی اسمِ بالای ویدیو
+          onChangeLang: _changeLangs, // 🌐 تغییرِ زبان‌ها (مثلِ تمرینِ Talk)
           listenLang: _listenLang,
           onCcChanged: _onCc,
         ),
