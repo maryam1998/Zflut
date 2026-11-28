@@ -724,6 +724,24 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
   // ───────────── کال‌بک‌های پنلِ تماس ─────────────
   String get _doneMsg => 'Great job! That was the last word.';
 
+  /// نوبتِ بعدی؛ اگر لغت‌ها تمام شده‌اند (nx == null) دوباره از لغتِ اول شروع می‌شود
+  /// (مثلِ Talk که تمام نمی‌شود) و تماس را قطع نمی‌کند.
+  Future<CallTurn> _nextOrRestart(_P? nx) async {
+    if (nx != null) return CallTurn(nx.lead, <CallFix>[], lang: nx.leadLang);
+    _wi = 0;
+    _pi = 0;
+    _hintWi = -1;
+    final first = await _peek();
+    _prefetch();
+    if (first == null) return CallTurn(_doneMsg, <CallFix>[], lang: 'en');
+    _hlWord();
+    // پیشوندِ انگلیسی فقط وقتی صدای اولین جمله هم انگلیسی است (وگرنه با صدای زبانِ دیگر خوانده می‌شود)
+    final intro = first.leadLang == 'en'
+        ? "Great job! Let's go again from the first word. "
+        : '';
+    return CallTurn('$intro${first.lead}', <CallFix>[], lang: first.leadLang);
+  }
+
   Future<String?> _greeting() async {
     // ⇄ زبانِ صدای پنل (langCode) با حالتِ جابجا عوض می‌شود؛ صبر تا پنل با آن دوباره ساخته شود
     if (_reverse) await WidgetsBinding.instance.endOfFrame;
@@ -743,9 +761,7 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
     final nx = await _peek();
     _prefetch();
     if (nx != null) _hlWord();
-    final t = nx == null
-        ? CallTurn(_doneMsg, <CallFix>[], lang: 'en')
-        : CallTurn(nx.lead, <CallFix>[], lang: nx.leadLang);
+    final t = await _nextOrRestart(nx);
     _lastTurn = t;
     return t;
   }
@@ -760,9 +776,7 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
     final nx = await _peek();
     _prefetch();
     if (nx != null) _hlWord();
-    final t = nx == null
-        ? CallTurn(_doneMsg, <CallFix>[], lang: 'en')
-        : CallTurn(nx.lead, <CallFix>[], lang: nx.leadLang);
+    final t = await _nextOrRestart(nx);
     _lastTurn = t;
     return t;
   }
