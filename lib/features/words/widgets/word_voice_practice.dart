@@ -121,6 +121,8 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
   final Map<int, Future<List<_P>>> _plans = {};
   final Map<String, String> _langOf = {};
   final Map<String, String> _trCache = {};
+  // جمله‌های مثال (برای نشان‌دادنِ ترجمه‌شان زیرِ جمله در تماس)
+  final Map<String, String> _exLang = {};
 
   bool get _fa => Localizations.localeOf(context).languageCode == 'fa';
 
@@ -577,6 +579,7 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
             .toList();
         if (ex.isNotEmpty) {
           out.add(_P('Say example.', 'en', ex.first, w.lang));
+          _exLang[ex.first] = w.lang;
           _langOf[ex.first] = w.lang;
         }
       } catch (_) {}
@@ -764,6 +767,25 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
     return t;
   }
 
+  /// ترجمه‌ی جمله‌ی مثال به زبانِ مادری (زیرِ جمله در تماس). null = جمله‌ی مثال نیست.
+  Future<String?> _exampleTr(String shown, String native) async {
+    final from = _exLang[shown.trim()];
+    if (from == null) return null;
+    try {
+      final r = (await inTextTranslate(
+        svc: ref.read(translationServiceProvider),
+        ai: ref.read(aiSettingsProvider),
+        text: shown,
+        from: from,
+        to: native,
+      ))
+          .trim();
+      return r.isEmpty ? null : decodeHtmlEntities(r);
+    } catch (_) {
+      return null;
+    }
+  }
+
   /// 💡 راهنما: معنی (یا جمله‌ی مثال) برای نوبتِ فعلی.
   Future<String?> _hint() async {
     final p = await _peek();
@@ -802,6 +824,8 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
           resume: _resumeNonce == _nonce,
           autoHint: true,
           onPickPersona: _pickPersona, // ✎ روی اسمِ بالای ویدیو
+          isExample: (t) => _exLang.containsKey(t),
+          nativeTr: _exampleTr,
           onSwapRoles: _swapRoles, // ⇄ جابجایی نقش‌ها (AI معنی را می‌گوید، تو لغت را)
           onChangeLang: _changeLangs, // 🌐 تغییرِ زبان‌ها (مثلِ تمرینِ Talk)
           listenLang: _listenLang,

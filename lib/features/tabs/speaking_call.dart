@@ -2451,6 +2451,10 @@ class SpeakingCallPanel extends ConsumerStatefulWidget {
   /// null = چیپ نمایش داده نمی‌شود.
   final Future<void> Function()? onPickPersona;
 
+  /// 📝 تمرینِ لغات: true = این جمله‌ی هدف یک «جمله‌ی مثال» است و با CC روشن ترجمه‌اش
+  /// (به زبانِ مادری) زیرش نشان داده می‌شود. معنیِ خودِ لغت هرگز ترجمه نمی‌شود.
+  final bool Function(String target)? isExample;
+
   const SpeakingCallPanel({
     super.key,
     required this.persona,
@@ -2474,6 +2478,7 @@ class SpeakingCallPanel extends ConsumerStatefulWidget {
     this.onSwapRoles,
     this.onChangeLang,
     this.onPickPersona,
+    this.isExample,
   });
 
   @override
@@ -3212,7 +3217,11 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
   Widget _practiceLine(bool showTr, bool nativeRtl) {
     final rtl = const {'ar', 'fa', 'he', 'ur'}.contains(widget.langCode);
     // اگر CC روشن است، ترجمه‌ی جمله‌ی راهنما هم زیرش نشان داده می‌شود
-    final tr = (_cc && showTr && widget.listenLang == null)
+    final tr = (_cc &&
+            showTr &&
+            (widget.listenLang == null ||
+                (widget.isExample?.call((_practiceTarget ?? '').trim()) ??
+                    false)))
         ? (_trCache[(_practiceTarget ?? '').trim()] ?? '')
         : '';
     // 📝 تمرینِ لغات: فقط برچسبِ زبان (مثلاً «Es:») همیشه دیده می‌شود؛ خودِ معنی فقط با CC روشن
@@ -3381,13 +3390,20 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
   void _prefetchTr({bool force = false}) {
     if ((!_cc && !(_ended && _endCc)) || !mounted) return;
     final native = _nativeCode;
-    if (native.isEmpty || native == widget.langCode) return;
+    // (تمرینِ لغات: زبانِ پنل ممکن است با زبانِ جمله‌ی مثال فرق کند؛ میزبان خودش ترجمه می‌کند)
+    if (native.isEmpty ||
+        (native == widget.langCode && widget.isExample == null)) {
+      return;
+    }
     final src = _cc
         ? [
             for (final e in _hist) e.text,
             _heard,
             _aiLine,
-            if (widget.listenLang == null) _practiceTarget ?? '',
+            if (widget.listenLang == null ||
+                (widget.isExample?.call((_practiceTarget ?? '').trim()) ??
+                    false))
+              _practiceTarget ?? '',
           ]
         : _endLastLines();
     for (final t in src) {
