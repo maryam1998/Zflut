@@ -1,0 +1,173 @@
+{
+  "topic": "People and Community (IELTS style)",
+  "scenarios": [
+    {
+      "scenario": "People and Community - Part 1: Family, friends and neighbours (IELTS style)",
+      "context": "The examiner asks about the candidate's family, friends and neighbourhood; the candidate answers with reasons and personal examples.",
+      "speakerA": [
+        {
+          "en": "Let's talk about the people in your life. Do you come from a large family?",
+          "level": "B2"
+        },
+        {
+          "en": "How often do you see your friends?",
+          "level": "B2"
+        },
+        {
+          "en": "What qualities do you value most in a friend?",
+          "level": "B2"
+        },
+        {
+          "en": "Do you know your neighbours well?",
+          "level": "B2"
+        },
+        {
+          "en": "Do you prefer spending time with a few close friends or with a large group?",
+          "level": "B2"
+        },
+        {
+          "en": "Thank you. Is it easy for you to make new friends?",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Fairly large. I have two sisters and a brother, and we also see our grandparents and cousins regularly, especially during holidays.",
+          "level": "B2"
+        },
+        {
+          "en": "Most weekends, although we message each other almost every day. Since I started university, it's harder to meet in person, so I make an effort to arrange something.",
+          "level": "B2"
+        },
+        {
+          "en": "Honesty and a sense of humour. I want friends who tell me the truth, even when it's uncomfortable, and who can make me laugh when I'm having a difficult day.",
+          "level": "B2"
+        },
+        {
+          "en": "Only a little. We greet each other on the stairs and occasionally help with parcels, but I wouldn't say we're close, as everyone is quite busy.",
+          "level": "B2"
+        },
+        {
+          "en": "A few close friends, definitely. I find big groups tiring, and I feel I can have more meaningful conversations when there are only three or four of us.",
+          "level": "B2"
+        },
+        {
+          "en": "It takes me a while, because I'm rather shy at first. However, joining clubs or classes has helped, since you already have something in common to talk about.",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "People and Community - Part 2: Describe a community event you attended (IELTS style)",
+      "context": "The candidate speaks for about two minutes about a community event they attended, then answers follow-up questions.",
+      "speakerA": [
+        {
+          "en": "Now I'm going to give you a topic. Describe a community event that you attended. You should say what the event was, where it took place, who organised it, and explain how you felt about taking part. You have one minute to prepare.",
+          "level": "B2"
+        },
+        {
+          "en": "Please start speaking whenever you're ready.",
+          "level": "B2"
+        },
+        {
+          "en": "Thank you. Do you think you will go to something similar again?",
+          "level": "B2"
+        },
+        {
+          "en": "Are events like this popular among young people in your area?",
+          "level": "B2"
+        },
+        {
+          "en": "Why do you think some people don't take part in community activities?",
+          "level": "B2"
+        },
+        {
+          "en": "Thank you. That is the end of Part 2.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Certainly. I'm going to talk about a neighbourhood clean-up day.",
+          "level": "B2"
+        },
+        {
+          "en": "The event I'd like to describe is a clean-up day that was organised by our local council and a group of volunteers last autumn. It took place in a park near my home that had become quite dirty, with litter along the paths and around the lake. About fifty people came, including families with children and a few elderly residents. We were given gloves and bags, and we worked in small teams for three hours. Afterwards, there was free tea and cake, and I ended up chatting with several neighbours I'd never spoken to before. I felt proud to see the difference we had made, and it also gave me a stronger sense of belonging to the area.",
+          "level": "B2"
+        },
+        {
+          "en": "Yes, definitely. I've already signed up for the next one in spring, and I'm planning to bring a couple of friends this time.",
+          "level": "B2"
+        },
+        {
+          "en": "Not as much as they could be, I think. Many young people would be happy to help, but they often don't hear about these events, since information is mostly posted on notice boards.",
+          "level": "B2"
+        },
+        {
+          "en": "Often it's simply a lack of time, but some people also feel that it's not their responsibility, or they worry that they won't know anyone and will feel out of place.",
+          "level": "B2"
+        },
+        {
+          "en": "Thank you.",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "People and Community - Part 3: Relationships and society (IELTS style)",
+      "context": "The examiner asks abstract questions about relationships, communities and society; the candidate gives balanced, developed answers.",
+      "speakerA": [
+        {
+          "en": "Let's discuss relationships and society more generally. Do you think family ties are weaker than they used to be?",
+          "level": "B2"
+        },
+        {
+          "en": "How important is it for people to feel part of a community?",
+          "level": "B2"
+        },
+        {
+          "en": "Some people say that older generations have more wisdom than younger ones. What do you think?",
+          "level": "B2"
+        },
+        {
+          "en": "Has technology made it easier or harder to maintain friendships?",
+          "level": "B2"
+        },
+        {
+          "en": "Should people be expected to help strangers in need?",
+          "level": "B2"
+        },
+        {
+          "en": "Thank you. How might communities change in the next few decades?",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "In some places, yes. People move away for work or study, so extended families see each other less often, although video calls help many families stay in contact across long distances.",
+          "level": "B2"
+        },
+        {
+          "en": "Very important. Belonging to a group gives people emotional support and a sense of purpose, and research suggests that isolated individuals are more likely to suffer from stress and depression.",
+          "level": "B2"
+        },
+        {
+          "en": "Not necessarily. Older people have experience, which is valuable, but young people often bring fresh ideas and technical skills, so the best results come when the two generations learn from each other.",
+          "level": "B2"
+        },
+        {
+          "en": "Both, in a way. It's easy to keep in touch with someone abroad, but online conversations can be superficial, and some people end up replacing real meetings with a quick message.",
+          "level": "B2"
+        },
+        {
+          "en": "I think so, within reason. Simple acts of kindness cost very little, and a society where people look after one another tends to be safer and happier, though nobody should put themselves in serious danger.",
+          "level": "B2"
+        },
+        {
+          "en": "I'd expect them to become more diverse and more connected online, but I also think there will be a renewed interest in local initiatives as people look for a stronger sense of belonging.",
+          "level": "B2"
+        }
+      ]
+    }
+  ]
+}

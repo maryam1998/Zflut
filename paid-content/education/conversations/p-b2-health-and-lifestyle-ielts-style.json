@@ -1,0 +1,173 @@
+{
+  "topic": "Health and Lifestyle (IELTS style)",
+  "scenarios": [
+    {
+      "scenario": "Health and Lifestyle - Part 1: Your daily habits (IELTS style)",
+      "context": "The examiner asks about the candidate's daily habits and health; the candidate answers with reasons and personal examples.",
+      "speakerA": [
+        {
+          "en": "Let's talk about your daily routine and health. Do you try to eat healthily?",
+          "level": "B2"
+        },
+        {
+          "en": "How often do you do some kind of exercise?",
+          "level": "B2"
+        },
+        {
+          "en": "Do you usually get enough sleep?",
+          "level": "B2"
+        },
+        {
+          "en": "What do you do to relax when you feel stressed?",
+          "level": "B2"
+        },
+        {
+          "en": "Has your lifestyle changed much in the last few years?",
+          "level": "B2"
+        },
+        {
+          "en": "Thank you. Is there any habit you'd like to improve?",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I do my best. I cook at home most days and avoid fast food, although I have to admit that I can't resist sweets when I'm tired.",
+          "level": "B2"
+        },
+        {
+          "en": "About three times a week. I usually go jogging in the park near my house, and at weekends I sometimes play football with friends.",
+          "level": "B2"
+        },
+        {
+          "en": "Not always. During exam periods I tend to stay up late, and I feel exhausted the next day, so I'm trying to keep a more regular schedule.",
+          "level": "B2"
+        },
+        {
+          "en": "I normally listen to music or go for a long walk. Talking to a close friend also helps, because it puts my problems into perspective.",
+          "level": "B2"
+        },
+        {
+          "en": "Definitely. I used to spend most evenings in front of a screen, but now I try to go out more and spend time with people face to face.",
+          "level": "B2"
+        },
+        {
+          "en": "Yes, drinking more water. I often forget during the day, so I've started keeping a bottle on my desk as a reminder.",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "Health and Lifestyle - Part 2: Describe a time you tried to get fitter (IELTS style)",
+      "context": "The candidate speaks for about two minutes about a time they tried to get fitter, then answers follow-up questions.",
+      "speakerA": [
+        {
+          "en": "Now I'm going to give you a topic. Describe a time when you tried to get fitter or healthier. You should say what you did, why you decided to do it, how long you kept it up, and explain how you felt about the result. You have one minute to prepare.",
+          "level": "B2"
+        },
+        {
+          "en": "Please start speaking whenever you're ready.",
+          "level": "B2"
+        },
+        {
+          "en": "Thank you. Did anyone else join you in this?",
+          "level": "B2"
+        },
+        {
+          "en": "Do you think it was easier to stay motivated alone or with others?",
+          "level": "B2"
+        },
+        {
+          "en": "Would you recommend this approach to other people?",
+          "level": "B2"
+        },
+        {
+          "en": "Thank you. That is the end of Part 2.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Certainly. I'm going to talk about the time I trained for a ten-kilometre race.",
+          "level": "B2"
+        },
+        {
+          "en": "Last spring, I realised I got out of breath climbing a few flights of stairs, which was embarrassing for someone my age. I decided to sign up for a ten-kilometre charity race, mainly because having a fixed date would force me to stay disciplined. I began with short runs three times a week and gradually increased the distance, keeping a notebook where I recorded my progress. It was hard in the first month, and I nearly gave up after a week of rain, but I kept going. In the end, I finished the race in just under an hour. What I remember most is not the time but the sense of achievement, and I've kept running ever since.",
+          "level": "B2"
+        },
+        {
+          "en": "Yes, my cousin joined me for most of the training. We met early in the morning, and having someone waiting for me made it much harder to stay in bed.",
+          "level": "B2"
+        },
+        {
+          "en": "With others, definitely. When I was alone, I sometimes skipped sessions without feeling guilty, whereas with a partner I felt a responsibility to show up.",
+          "level": "B2"
+        },
+        {
+          "en": "Absolutely, especially for beginners. Setting a clear goal and increasing the effort slowly is more sustainable than trying to change everything overnight.",
+          "level": "B2"
+        },
+        {
+          "en": "Thank you.",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "Health and Lifestyle - Part 3: Health in modern society (IELTS style)",
+      "context": "The examiner asks abstract questions about health and lifestyle in modern society; the candidate gives balanced, developed answers.",
+      "speakerA": [
+        {
+          "en": "Let's discuss health more generally. Why do you think so many people today have an unhealthy lifestyle?",
+          "level": "B2"
+        },
+        {
+          "en": "Should governments do more to encourage people to eat well?",
+          "level": "B2"
+        },
+        {
+          "en": "Some people believe that mental health is as important as physical health. Do you agree?",
+          "level": "B2"
+        },
+        {
+          "en": "Do you think technology has made us healthier or less healthy?",
+          "level": "B2"
+        },
+        {
+          "en": "Is it fair that healthcare should be free for everyone?",
+          "level": "B2"
+        },
+        {
+          "en": "Thank you. How might people's attitudes to health change in the future?",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Mainly because modern life is so busy. Convenience food is cheap and easily available, many jobs involve sitting all day, and people often feel they have no time or energy left for exercise.",
+          "level": "B2"
+        },
+        {
+          "en": "I think so, to a certain extent. Clear food labels, taxes on sugary drinks and healthy school meals can make a difference, but individuals must still take responsibility for their own choices.",
+          "level": "B2"
+        },
+        {
+          "en": "Yes, I do. Stress and loneliness can cause serious physical problems, yet mental illness is still stigmatised in many societies, which prevents people from seeking help.",
+          "level": "B2"
+        },
+        {
+          "en": "Both, really. Fitness apps and wearable devices help people monitor their activity, but screens also encourage a sedentary way of life and can damage our sleep.",
+          "level": "B2"
+        },
+        {
+          "en": "In principle, yes, because nobody should be denied treatment because of their income. However, the system has to be funded somehow, so it requires efficient management and sometimes difficult decisions.",
+          "level": "B2"
+        },
+        {
+          "en": "I'd expect a greater focus on prevention rather than cure, with personalised advice based on genetic data and more emphasis on wellbeing at work and at school.",
+          "level": "B2"
+        }
+      ]
+    }
+  ]
+}

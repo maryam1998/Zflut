@@ -1,0 +1,173 @@
+{
+  "topic": "Free Time and Media (IELTS style)",
+  "scenarios": [
+    {
+      "scenario": "Free Time and Media - Part 1: Your hobbies and leisure (IELTS style)",
+      "context": "The examiner asks about the candidate's hobbies and free time; the candidate answers with reasons and personal examples.",
+      "speakerA": [
+        {
+          "en": "Let's talk about your free time. What do you usually do in your spare time?",
+          "level": "B2"
+        },
+        {
+          "en": "Did you have the same hobbies when you were a child?",
+          "level": "B2"
+        },
+        {
+          "en": "Do you prefer spending your free time indoors or outdoors?",
+          "level": "B2"
+        },
+        {
+          "en": "How much time do you spend watching television or videos online?",
+          "level": "B2"
+        },
+        {
+          "en": "Is there a hobby you'd like to take up in the future?",
+          "level": "B2"
+        },
+        {
+          "en": "Thank you. Do you think people have enough free time nowadays?",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I enjoy reading novels and taking photographs. On weekends I often walk around the city with my camera looking for interesting scenes.",
+          "level": "B2"
+        },
+        {
+          "en": "Not really. As a child I was mad about football and video games, but my interests have become quieter as I've grown older.",
+          "level": "B2"
+        },
+        {
+          "en": "It depends on the weather. I love being outside when it's sunny, but on rainy days I'm happy to stay at home with a good book or a film.",
+          "level": "B2"
+        },
+        {
+          "en": "Probably around two hours a day, mostly short videos and the occasional series. I know it's a lot, so I try to set a limit on weekdays.",
+          "level": "B2"
+        },
+        {
+          "en": "I'd love to learn a musical instrument, perhaps the guitar. I've always admired people who can play, but I've never found the time to practise regularly.",
+          "level": "B2"
+        },
+        {
+          "en": "Not really. Many people work long hours and spend so much time commuting that they have little energy left for hobbies when they get home.",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "Free Time and Media - Part 2: Describe a film or programme you enjoyed (IELTS style)",
+      "context": "The candidate speaks for about two minutes about a film or programme they enjoyed, then answers follow-up questions.",
+      "speakerA": [
+        {
+          "en": "Now I'm going to give you a topic. Describe a film or television programme that you enjoyed recently. You should say what it was about, where and when you watched it, who you watched it with, and explain why you enjoyed it. You have one minute to prepare.",
+          "level": "B2"
+        },
+        {
+          "en": "Please start speaking whenever you're ready.",
+          "level": "B2"
+        },
+        {
+          "en": "Thank you. Would you recommend it to your friends?",
+          "level": "B2"
+        },
+        {
+          "en": "Do you usually prefer watching films at the cinema or at home?",
+          "level": "B2"
+        },
+        {
+          "en": "Do you think films can teach people anything useful?",
+          "level": "B2"
+        },
+        {
+          "en": "Thank you. That is the end of Part 2.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Certainly. I'm going to talk about a documentary about mountain climbers.",
+          "level": "B2"
+        },
+        {
+          "en": "The film I'd like to describe is a documentary about a team of climbers who attempt a very dangerous mountain. I watched it at home last month with my brother, because a colleague had recommended it. It follows the climbers for almost a year, from their preparation to the final ascent, and it shows both the beautiful scenery and the huge risks they take. I found it gripping, partly because the story felt real and partly because the director let the climbers speak honestly about their fears. By the end, I was deeply moved, and it made me think about what people are prepared to sacrifice for their dreams.",
+          "level": "B2"
+        },
+        {
+          "en": "Definitely, especially those who like adventure or nature. I've already sent the link to two of them, and one has told me she cried at the end.",
+          "level": "B2"
+        },
+        {
+          "en": "At home, mostly. It's cheaper and more comfortable, and I can pause if I need to. But for big action films, the cinema is hard to beat because of the sound and the screen.",
+          "level": "B2"
+        },
+        {
+          "en": "Yes, I think so. Good films can introduce us to other cultures, historical events or ways of thinking that we might never encounter in our own lives.",
+          "level": "B2"
+        },
+        {
+          "en": "Thank you.",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "Free Time and Media - Part 3: Media and entertainment in society (IELTS style)",
+      "context": "The examiner asks abstract questions about media and entertainment in society; the candidate gives balanced, developed answers.",
+      "speakerA": [
+        {
+          "en": "Let's discuss the media more generally. How has the way people get their news changed in recent years?",
+          "level": "B2"
+        },
+        {
+          "en": "Do you think social media has a positive or negative influence on young people?",
+          "level": "B2"
+        },
+        {
+          "en": "Why are celebrities so influential in modern society?",
+          "level": "B2"
+        },
+        {
+          "en": "Some people say traditional hobbies are disappearing. Would you agree?",
+          "level": "B2"
+        },
+        {
+          "en": "Should there be more control over what children watch online?",
+          "level": "B2"
+        },
+        {
+          "en": "Thank you. What do you think entertainment will look like in the future?",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Most people now read headlines on their phones rather than buying newspapers. That's convenient and fast, but it also means that rumours spread quickly and it's harder to know which sources to trust.",
+          "level": "B2"
+        },
+        {
+          "en": "A bit of both. It helps young people stay in touch and discover new interests, but constant comparison with others can damage their self-confidence and take time away from real-life activities.",
+          "level": "B2"
+        },
+        {
+          "en": "Mainly because the media gives them enormous visibility. People tend to admire their success and lifestyle, and companies use that admiration to sell products, which increases their influence even further.",
+          "level": "B2"
+        },
+        {
+          "en": "To some extent. Activities like knitting or playing board games are less common, but many people are rediscovering them as a way of escaping from screens, so I think they're changing rather than disappearing.",
+          "level": "B2"
+        },
+        {
+          "en": "I think so. Parents should take the main role, but platforms ought to provide effective age filters, because children can easily come across material that is violent or inappropriate.",
+          "level": "B2"
+        },
+        {
+          "en": "Probably more interactive and immersive, with virtual reality and personalised content. The risk is that people may become more isolated if they spend most of their leisure time in virtual worlds.",
+          "level": "B2"
+        }
+      ]
+    }
+  ]
+}

@@ -172,6 +172,9 @@ const Map<String, String> _kSecondaryFa = {
   "Advanced Collocations for Discussion and Writing": "هم‌نشینی‌های پیشرفته برای بحث و نوشتن",
   "Work and Study (IELTS style)": "کار و تحصیل (IELTS style)",
   "Technology and the Environment (IELTS style)": "فناوری و محیط زیست (IELTS style)",
+  "Health and Lifestyle (IELTS style)": "سلامت و سبک زندگی (IELTS style)",
+  "Free Time and Media (IELTS style)": "اوقات فراغت و رسانه (IELTS style)",
+  "People and Community (IELTS style)": "مردم و جامعه (IELTS style)",
 };
 
 // 🌍 نامِ موضوع‌ها به زبان‌های رابط — ترتیبِ فهرست: [ar, de, es, fr]
@@ -223,6 +226,9 @@ const Map<String, List<String>> _kTopicTr = {
   "Advanced Collocations for Discussion and Writing": ["المتلازمات اللفظية المتقدمة للنقاش والكتابة", "Fortgeschrittene Kollokationen für Diskussion und Schreiben", "Colocaciones avanzadas para debatir y escribir", "Collocations avancées pour débattre et rédiger"],
   "Work and Study (IELTS style)": ["العمل والدراسة (بأسلوب IELTS)", "Arbeit und Studium (IELTS-Stil)", "Trabajo y estudios (estilo IELTS)", "Travail et études (style IELTS)"],
   "Technology and the Environment (IELTS style)": ["التكنولوجيا والبيئة (بأسلوب IELTS)", "Technik und Umwelt (IELTS-Stil)", "Tecnología y medio ambiente (estilo IELTS)", "Technologie et environnement (style IELTS)"],
+  "Health and Lifestyle (IELTS style)": ["الصحة ونمط الحياة (بأسلوب IELTS)", "Gesundheit und Lebensstil (IELTS-Stil)", "Salud y estilo de vida (estilo IELTS)", "Santé et mode de vie (style IELTS)"],
+  "Free Time and Media (IELTS style)": ["وقت الفراغ ووسائل الإعلام (بأسلوب IELTS)", "Freizeit und Medien (IELTS-Stil)", "Tiempo libre y medios (estilo IELTS)", "Loisirs et médias (style IELTS)"],
+  "People and Community (IELTS style)": ["الناس والمجتمع (بأسلوب IELTS)", "Menschen und Gemeinschaft (IELTS-Stil)", "Personas y comunidad (estilo IELTS)", "Personnes et communauté (style IELTS)"],
 };
 
 /// نامِ نمایشیِ موضوع. [uiLang] کدِ زبانِ رابط (مثلاً 'fa' یا 'en').
