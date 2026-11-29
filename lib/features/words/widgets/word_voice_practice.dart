@@ -537,8 +537,12 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
               .map((e) => e.text.trim())
               .where((e) => e.isNotEmpty)
               .toList();
-          if (ex.isNotEmpty) {
-            same.add(_P(ex.first, w.lang, '', w.lang, listenOnly: true));
+          // همه‌ی مثال‌های ساخته‌شده (نه فقط اولی)، بدونِ تکرار
+          final seen = <String>{};
+          for (final e in ex) {
+            if (seen.add(e.toLowerCase())) {
+              same.add(_P(e, w.lang, '', w.lang, listenOnly: true));
+            }
           }
         } catch (_) {}
       }
@@ -577,10 +581,14 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
             .map((e) => e.text.trim())
             .where((e) => e.isNotEmpty)
             .toList();
-        if (ex.isNotEmpty) {
-          out.add(_P('Say example.', 'en', ex.first, w.lang));
-          _exLang[ex.first.trim()] = w.lang;
-          _langOf[ex.first] = w.lang;
+        // همه‌ی مثال‌های ساخته‌شده‌ی لغت، یکی‌یکی (نه فقط اولی)، بدونِ تکرار
+        final seen = <String>{};
+        for (final e in ex) {
+          if (!seen.add(e.toLowerCase())) continue;
+          out.add(_P(seen.length == 1 ? 'Say example.' : 'Say another example.',
+              'en', e, w.lang));
+          _exLang[e.trim()] = w.lang;
+          _langOf[e] = w.lang;
         }
       } catch (_) {}
     }
