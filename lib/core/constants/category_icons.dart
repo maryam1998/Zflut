@@ -128,6 +128,10 @@ const Map<String, TopicVisual> _dict = {
   'city': TopicVisual(Icons.location_city_rounded, _blue),
   'linking': TopicVisual(Icons.link_rounded, _teal),
   'describing': TopicVisual(Icons.description_rounded, _gold),
+  // 🎓 موضوع‌های تازه‌ی Upper Secondary (B2)
+  'medicine': TopicVisual(Icons.local_hospital_rounded, _rose),
+  'university': TopicVisual(Icons.local_library_rounded, _purple),
+  'tourism': TopicVisual(Icons.beach_access_rounded, _gold),
 };
 
 const Map<String, TopicVisual> _slang = {
