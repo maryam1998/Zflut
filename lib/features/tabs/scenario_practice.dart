@@ -50,7 +50,8 @@ class _Turn {
 class _Pick {
   final String lang;
   final bool swap;
-  const _Pick(this.lang, this.swap);
+  final bool listen; // 🎧 فقط گوش بده: AI کلِ مکالمه را می‌خواند
+  const _Pick(this.lang, this.swap, {this.listen = false});
 }
 
 class ScenarioPracticeSection extends ConsumerStatefulWidget {
@@ -82,6 +83,8 @@ class _ScenarioPracticeSectionState
   bool _swap = false;
   int _swapP = -1;
   int _swapLast = -1;
+  bool _listen = false; // 🎧 فقط گوش بده
+  int _lp = 0; // اندیسِ گروهِ بعدی که در حالتِ گوش‌دادن گفته می‌شود
   final Map<String, String> _tr = {};
   late AiPersona _persona;
 
@@ -106,9 +109,11 @@ class _ScenarioPracticeSectionState
       onRedial: _redial,
       onContinue: _resumeCall,
       resume: _resumeNonce == _nonce,
-      onSwapRoles: _swapRoles,
+      onSwapRoles: _listen ? null : _swapRoles,
       onChangeLang: _changeLang,
       onPickPersona: _pickPersona, // ✎ روی اسمِ بالای ویدیو
+      listenMode: _listen,
+      onAiContinue: _listen ? _listenNext : null,
       // 🎯 بعد از حرفِ AI جمله‌ی بعدیِ کاربر نشان داده می‌شود و ضبط خودکار شروع می‌شود
       autoHint: true,
       practiceMatchRatio: 0.7,
@@ -225,6 +230,7 @@ class _ScenarioPracticeSectionState
       _follow.clear();
       _tr.clear();
       _k = 0;
+      _lp = 0;
       _swapReset();
       if (_mode) _mode = false;
     }
@@ -328,6 +334,7 @@ class _ScenarioPracticeSectionState
   Future<_Pick?> _pickLang() {
     final c = context.appColors;
     var swap = false;
+    var listen = false;
     final sel = ref.read(languageSelectionProvider);
     final codes = <String>[_srcLang];
     for (final x in [...sel.targets, sel.native]) {
@@ -365,6 +372,50 @@ class _ScenarioPracticeSectionState
                   style: TextStyle(color: c.inkSoft, fontSize: 12.5),
                 ),
                 const SizedBox(height: 10),
+                // 🎧 فقط گوش بده: AI کلِ مکالمه را می‌خواند
+                Container(
+                  margin: const EdgeInsets.only(bottom: 10),
+                  padding: const EdgeInsetsDirectional.fromSTEB(14, 4, 6, 4),
+                  decoration: BoxDecoration(
+                    color: listen ? c.goldSoft : c.surface,
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: listen ? c.gold : c.cardBorder),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(Icons.headphones_rounded, size: 20, color: c.gold),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              fa ? 'فقط گوش بده' : 'Listen only',
+                              style: TextStyle(
+                                  color: c.ink,
+                                  fontSize: 13.5,
+                                  fontWeight: FontWeight.w800),
+                            ),
+                            Text(
+                              fa
+                                  ? 'آواتار کلِ مکالمه را (هر دو نقش) خودش می‌خواند؛ تو فقط می‌بینی و گوش می‌دهی.'
+                                  : 'The avatar reads the whole conversation (both roles) while you just watch and listen.',
+                              style: TextStyle(color: c.inkSoft, fontSize: 11.5),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Switch(
+                        value: listen,
+                        activeColor: c.gold,
+                        onChanged: (v) => setS(() {
+                          listen = v;
+                          if (v) swap = false;
+                        }),
+                      ),
+                    ],
+                  ),
+                ),
                 // 🔁 جابجایی نقش‌ها
                 Container(
                   margin: const EdgeInsets.only(bottom: 10),
@@ -402,7 +453,7 @@ class _ScenarioPracticeSectionState
                       Switch(
                         value: swap,
                         activeColor: c.gold,
-                        onChanged: (v) => setS(() => swap = v),
+                        onChanged: listen ? null : (v) => setS(() => swap = v),
                       ),
                     ],
                   ),
@@ -415,7 +466,8 @@ class _ScenarioPracticeSectionState
                       borderRadius: BorderRadius.circular(14),
                       child: InkWell(
                         borderRadius: BorderRadius.circular(14),
-                        onTap: () => Navigator.of(ctx).pop(_Pick(code, swap)),
+                        onTap: () => Navigator.of(ctx)
+                            .pop(_Pick(code, swap, listen: listen)),
                         child: Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 14, vertical: 12),
@@ -492,7 +544,9 @@ class _ScenarioPracticeSectionState
     } catch (_) {}
     setState(() {
       _lang = lang;
-      _swap = pick.swap;
+      _listen = pick.listen;
+      _swap = pick.listen ? false : pick.swap;
+      _lp = 0;
       _swapReset();
       _mode = true;
       _k = 0;
@@ -558,6 +612,7 @@ class _ScenarioPracticeSectionState
       _tr.clear();
       if (fresh != null) _tr.addAll(fresh);
       _lang = lang;
+      if (_listen && _lp > 0) _lp--; // 🎧 همان جمله‌ی جاری به زبانِ جدید دوباره گفته شود
     });
     return true;
   }
@@ -582,6 +637,7 @@ class _ScenarioPracticeSectionState
     if (!mounted) return;
     _follow.clear();
     setState(() {
+      if (_listen && _lp > 0) _lp--; // 🎧 آخرین جمله دوباره گفته شود
       _nonce++;
       _resumeNonce = _nonce;
     });
@@ -592,13 +648,25 @@ class _ScenarioPracticeSectionState
     _follow.clear();
     setState(() {
       _k = 0;
+      _lp = 0;
       _swapReset();
       _nonce++;
     });
   }
 
   // ───────────── کال‌بک‌های پنلِ تماس ─────────────
+  /// 🎧 فقط گوش بده: جمله‌ی بعدیِ مکالمه (هر دو نقش) به ترتیب؛ تمام شد = null.
+  Future<CallTurn?> _listenNext() async {
+    final g = _groups();
+    if (_lp >= g.length) return null;
+    final x = g[_lp++];
+    _hl(x.ids);
+    return CallTurn(_gText(x), <CallFix>[], asUser: x.role == 'user');
+  }
+
   Future<String?> _greeting() async {
+    // 🎧 در حالتِ گوش‌دادن همه‌چیز از _listenNext می‌آید (تا نقشِ هر جمله درست نشان داده شود)
+    if (_listen) return null;
     if (_swap) {
       // آواتار نقشِ «کاربر» را بازی می‌کند: اگر مکالمه با جمله‌ی کاربر شروع شود، اول او می‌گوید
       final g = _groups();

@@ -115,6 +115,9 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
   bool _withExample = true;
   // ⇄ جابجایی نقش‌ها: false = AI لغت را می‌گوید و کاربر معنی را؛ true = AI معنی را می‌گوید و کاربر لغت را
   bool _reverse = false;
+  // 🎧 «فقط گوش بده»: AI لغت ← معنی‌ها ← مثال‌ها را خودش می‌خواند؛ کاربر فقط می‌بیند و گوش می‌دهد
+  bool _listen = false;
+  bool _listenDone = false; // پیامِ پایان یک‌بار گفته شده
   int _wi = 0;
   int _pi = 0;
   CallTurn? _lastTurn;
@@ -244,7 +247,7 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
   }
 
   /// [change] = true: 🌐 تغییرِ زبان وسطِ تماس (زبان‌های فعلی تیک‌خورده؛ دکمه «اعمال»).
-  Future<({List<String> langs, bool example})?> _pickLangs(
+  Future<({List<String> langs, bool example, bool listen})?> _pickLangs(
       {bool change = false}) {
     final c = context.appColors;
     final fa = _fa;
@@ -274,7 +277,8 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
         codes.first,
     };
     var example = _withExample;
-    return showModalBottomSheet<({List<String> langs, bool example})>(
+    var listen = _listen;
+    return showModalBottomSheet<({List<String> langs, bool example, bool listen})>(
       context: context,
       backgroundColor: c.paper,
       isScrollControlled: true,
@@ -307,7 +311,7 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
                       ),
                       const SizedBox(height: 12),
                       Text(
-                        _reverse
+                        (_reverse || listen)
                             ? (fa
                                 ? 'معنی را به کدام زبان بشنوی؟'
                                 : 'Hear the meaning in which language?')
@@ -321,7 +325,11 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        _reverse
+                        listen
+                            ? (fa
+                                ? 'AI برای هر لغت: خودِ لغت، بعد معنی به همه‌ی زبان‌های تیک‌خورده، بعد مثال‌ها را می‌خواند. تو فقط می‌بینی و گوش می‌دهی.'
+                                : 'For each word the AI reads the word, then its meaning in every ticked language, then the examples. You just watch and listen.')
+                            : _reverse
                             ? (fa
                                 ? 'AI معنی را به اولین زبانِ تیک‌خورده می‌گوید و تو لغت را (به زبانِ خودِ لغت) می‌گویی.'
                                 : 'The AI says the meaning in the first ticked language; you say the word itself.')
@@ -331,6 +339,42 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
                         style: TextStyle(color: c.inkSoft, fontSize: 12.5),
                       ),
                       const SizedBox(height: 10),
+                      // 🎧 فقط گوش بده (فقط موقعِ شروعِ تمرین)
+                      if (!change)
+                        Container(
+                          margin: const EdgeInsets.only(bottom: 10),
+                          padding:
+                              const EdgeInsetsDirectional.fromSTEB(14, 4, 6, 4),
+                          decoration: BoxDecoration(
+                            color: listen ? c.goldSoft : c.surface,
+                            borderRadius: BorderRadius.circular(14),
+                            border: Border.all(
+                                color: listen ? c.gold : c.cardBorder),
+                          ),
+                          child: Row(
+                            children: [
+                              Icon(Icons.headphones_rounded,
+                                  size: 20, color: c.gold),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  fa
+                                      ? 'فقط گوش بده (AI همه‌چیز را می‌خواند)'
+                                      : 'Listen only (the AI reads everything)',
+                                  style: TextStyle(
+                                      color: c.ink,
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w700),
+                                ),
+                              ),
+                              Switch(
+                                value: listen,
+                                activeColor: c.gold,
+                                onChanged: (v) => setS(() => listen = v),
+                              ),
+                            ],
+                          ),
+                        ),
                       Container(
                         margin: const EdgeInsets.only(bottom: 10),
                         padding:
@@ -435,6 +479,7 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
                                     if (chosen.contains(x)) x
                                 ],
                                 example: example,
+                                listen: change ? _listen : listen,
                               )),
                       icon: Icon(
                           change ? Icons.check_rounded : Icons.videocam_rounded,
@@ -528,6 +573,34 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
     final w = _ws[i];
     final word = w.en.trim();
     if (word.isEmpty) return const <_P>[];
+    // 🎧 فقط گوش بده: لغت ← معنی‌ها (به زبان‌های انتخابی) ← مثال‌ها؛ همه را AI می‌گوید (بدونِ ضبط)
+    if (_listen) {
+      final out = <_P>[_P(word, w.lang, '', w.lang, listenOnly: true)];
+      final ls = [for (final l in _langs) if (!_sameLang(l, w.lang)) l];
+      final trs = await Future.wait([for (final l in ls) _translate(w, l)]);
+      final wk = _same(word);
+      for (var k = 0; k < ls.length; k++) {
+        final t = trs[k].trim();
+        if (t.isEmpty) continue;
+        if (wk.isNotEmpty && _same(t) == wk) continue;
+        out.add(_P(t, ls[k], '', ls[k], listenOnly: true));
+      }
+      if (_withExample) {
+        try {
+          final seen = <String>{};
+          for (final e in ref
+              .read(wordExamplesStoreProvider)
+              .load(word, w.lang)
+              .map((e) => e.text.trim())
+              .where((e) => e.isNotEmpty)) {
+            if (!seen.add(e.toLowerCase())) continue;
+            out.add(_P(e, w.lang, '', w.lang, listenOnly: true));
+            _exLang[e] = w.lang;
+          }
+        } catch (_) {}
+      }
+      return out;
+    }
     // زبانِ مقصد = زبانِ خودِ لغت → نه ترجمه می‌شود نه STT چک می‌شود؛ مستقیم می‌رود سراغ زبانِ بعدی
     final langs = [for (final l in _langs) if (!_sameLang(l, w.lang)) l];
     final skippedSameLang = langs.length != _langs.length;
@@ -639,6 +712,7 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
       _ws = ws;
       _langs = pick.langs;
       _withExample = pick.example;
+      _listen = pick.listen;
       _reverse = false; // هر تمرینِ تازه با حالتِ عادی شروع می‌شود
       _reset();
       _setMode(true);
@@ -667,6 +741,7 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
       _pi = 0;
       _hintWi = -1;
       _lastTurn = null;
+      _listenDone = false;
       _plans.clear();
       _langOf.clear();
     });
@@ -697,6 +772,7 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
 
   void _reset() {
     _cc = false; // پنلِ جدید با CC خاموش شروع می‌شود
+    _listenDone = false;
     _wi = 0;
     _pi = 0;
     _hintWi = -1;
@@ -720,6 +796,7 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
         _pi = _hintPi;
       }
       _lastTurn = null;
+      _listenDone = false;
       _cc = false; // پنلِ جدید با CC خاموش شروع می‌شود
       _nonce++;
       _resumeNonce = _nonce;
@@ -757,6 +834,8 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
   }
 
   Future<String?> _greeting() async {
+    // 🎧 در حالتِ گوش‌دادن همه‌چیز از _listenNext می‌آید (لغت، معنی‌ها، مثال‌ها)
+    if (_listen) return null;
     // ⇄ زبانِ صدای پنل (langCode) با حالتِ جابجا عوض می‌شود؛ صبر تا پنل با آن دوباره ساخته شود
     if (_reverse) await WidgetsBinding.instance.endOfFrame;
     final p = await _peek();
@@ -781,7 +860,24 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
   }
 
   /// 🔇 نوبتِ «فقط گوش بده» (زبانِ مبدا = مقصد) گفته شد → بدونِ ضبط و انتظار، نوبتِ بعدی.
+  /// 🎧 فقط گوش بده: نوبتِ بعدی (لغت، یکی از معنی‌ها، یا یک مثال)؛ بعد از آخرین لغت یک پیامِ پایان و تمام.
+  Future<CallTurn?> _listenNext() async {
+    final p = await _peek();
+    if (p == null) {
+      if (_listenDone || _ws.isEmpty) return null;
+      _listenDone = true;
+      return CallTurn(_doneMsg, <CallFix>[], lang: 'en');
+    }
+    _hintWi = _wi; // «ادامه‌ی تماس» همین نوبت را دوباره می‌گوید
+    _hintPi = _pi;
+    _pi++;
+    _prefetch();
+    _hlWord();
+    return CallTurn(p.lead, <CallFix>[], lang: p.leadLang);
+  }
+
   Future<CallTurn?> _aiContinue() async {
+    if (_listen) return _listenNext();
     final p = await _peek();
     if (p == null || !p.listenOnly) return null;
     _hintWi = _wi;
@@ -854,7 +950,8 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
           onPickPersona: _pickPersona, // ✎ روی اسمِ بالای ویدیو
           isExample: (t) => _exLang.containsKey(t),
           nativeTr: _exampleTr,
-          onSwapRoles: _swapRoles, // ⇄ جابجایی نقش‌ها (AI معنی را می‌گوید، تو لغت را)
+          onSwapRoles: _listen ? null : _swapRoles, // ⇄ جابجایی نقش‌ها (AI معنی را می‌گوید، تو لغت را)
+          listenMode: _listen,
           onChangeLang: _changeLangs, // 🌐 تغییرِ زبان‌ها (مثلِ تمرینِ Talk)
           listenLang: _listenLang,
           onCcChanged: _onCc,

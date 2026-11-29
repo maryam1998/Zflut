@@ -588,7 +588,10 @@ class CallTurn {
 
   /// زبانِ صدای همین جمله (null = زبانِ پیش‌فرضِ پنل). برای تمرینِ چندزبانه‌ی لغات.
   final String? lang;
-  const CallTurn(this.spoken, this.fixes, {this.lang});
+
+  /// 🎧 فقط در «حالتِ گوش‌دادن»: true = این جمله نقشِ «کاربر» در مکالمه است (با صدای دوم و حبابِ کاربر).
+  final bool asUser;
+  const CallTurn(this.spoken, this.fixes, {this.lang, this.asUser = false});
 }
 
 /// یک خط از تاریخچه‌ی زیرنویسِ تماس (برای کادر شیشه‌ای اسکرول‌پذیر)
@@ -2475,6 +2478,10 @@ class SpeakingCallPanel extends ConsumerStatefulWidget {
   /// (به زبانِ مادری) زیرش نشان داده می‌شود. معنیِ خودِ لغت هرگز ترجمه نمی‌شود.
   final bool Function(String target)? isExample;
 
+  /// 🎧 «فقط گوش بده»: AI کلِ مکالمه/لغات را خودش می‌خواند (با [onAiContinue])؛ میکروفون و نوشتن
+  /// و چکِ تلفظ نیست. ▶/⏸ وسطِ صفحه، ◀ ▶ جمله‌ی قبلی/بعدی؛ آخر که رسید تماس تمام می‌شود.
+  final bool listenMode;
+
   const SpeakingCallPanel({
     super.key,
     required this.persona,
@@ -2499,6 +2506,7 @@ class SpeakingCallPanel extends ConsumerStatefulWidget {
     this.onChangeLang,
     this.onPickPersona,
     this.isExample,
+    this.listenMode = false,
   });
 
   @override
@@ -2558,6 +2566,10 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
   // ◀ قبلی / بعدی ▶ در حالتِ تمرین: تاریخچه‌ی جمله‌های تمرین‌شده (بدونِ دست‌زدن به state‌ی صفحه‌های بیرونی)
   final List<_PItem> _pHist = [];
   int _pIdx = -1;
+  // 🎧 حالتِ گوش‌دادن: تاریخچه‌ی جمله‌های خوانده‌شده (برای ◀ ▶) و اندیسِ جمله‌ی جاری
+  final List<CallTurn> _lHist = [];
+  int _lIdx = -1;
+  bool _lPaused = false;
   String _recStep = 'perm'; // کدام مرحله‌ی شروعِ ضبط خطا داد (برای تشخیص)
   String _lastText = '';
   List<CallFix> _fixes = const [];
@@ -2714,7 +2726,16 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     return widget.langCode;
   }
 
-  Future<void> _speak(String text, {String? lang}) async {
+  /// 🎧 صدای نقشِ دوم (کاربر) در حالتِ گوش‌دادن: شخصیتِ آماده‌ی هم‌جنسِ مخالف؛ نبود = همان صدا.
+  AiPersona get _altVoice {
+    final want = widget.persona.voiceGender == 'male' ? 'female' : 'male';
+    for (final p in PersonaStore.builtIns) {
+      if (p.voiceGender == want) return p;
+    }
+    return widget.persona;
+  }
+
+  Future<void> _speak(String text, {String? lang, bool second = false}) async {
     final t = text.trim();
     if (t.isEmpty || _muted || _closed) return;
     final done = Completer<void>();
@@ -2731,7 +2752,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     try {
       await _ctl.stop();
       await PersonaVoice.speak(
-          _ctl, widget.persona, t, lang ?? widget.langCode);
+          _ctl, second ? _altVoice : widget.persona, t, lang ?? widget.langCode);
       await done.future.timeout(const Duration(seconds: 150), onTimeout: () {});
     } catch (_) {
     } finally {
@@ -2840,6 +2861,9 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
       _practiceTries = 0;
       _pHist.clear();
       _pIdx = -1;
+      _lHist.clear();
+      _lIdx = -1;
+      _lPaused = false;
       _hist.clear();
       _aiLine = '';
       _heard = '';
@@ -2881,6 +2905,12 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
   /// بعد از تمام شدنِ حرفِ AI: در حالتِ تمرین خودکار «راهنما» زده می‌شود (بدونِ لمسِ دکمه)،
   /// وگرنه رفتارِ قبلی (میکروفونِ دست‌آزاد).
   Future<void> _afterAiTurn(int token) async {
+    // 🎧 با «قبلی» به عقب رفته‌ایم: جمله‌ی بعدیِ ذخیره‌شده را بگو (نه جمله‌ی تازه از میزبان)
+    if (widget.listenMode && _lIdx >= 0 && _lIdx < _lHist.length - 1) {
+      if (_closed || token != _turn) return;
+      unawaited(_listenGoto(_lIdx + 1));
+      return;
+    }
     // ◀▶ وسطِ تاریخچه‌ایم (با «قبلی» برگشتیم): جمله‌ی بعدیِ ذخیره‌شده، نه جمله‌ی تازه از بیرون
     if (widget.autoHint && _pIdx >= 0 && _pIdx < _pHist.length - 1) {
       if (_closed || token != _turn) return;
@@ -2896,19 +2926,41 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
       } catch (_) {
         nx = null;
       }
+      // 🎧 جمله‌ای که میزبان داده حتی اگر وسطِ راه کنسل شد در تاریخچه می‌ماند (جمله‌ای گم نشود)
+      if (widget.listenMode &&
+          nx != null &&
+          nx.spoken.trim().isNotEmpty &&
+          mounted &&
+          !_closed) {
+        _lHist.add(nx);
+        if (_lHist.length > 80) {
+          _lHist.removeAt(0);
+          if (_lIdx > 0) _lIdx--;
+        }
+        if (token != _turn) return;
+        _lIdx = _lHist.length - 1;
+      }
       if (!mounted || _closed || token != _turn) return;
       if (nx != null && nx.spoken.trim().isNotEmpty) {
         final say = nx;
         setState(() {
           _aiLine = say.spoken;
-          _ccAdd(false, say.spoken);
+          _ccAdd(say.asUser, say.spoken);
           _phase = _Phase.speaking;
         });
-        await _speak(say.spoken, lang: say.lang);
+        await _speak(say.spoken, lang: say.lang, second: say.asUser);
         if (!mounted || _closed || token != _turn) return;
         setState(() => _phase = _Phase.ready);
         return _afterAiTurn(token);
       }
+    }
+    // 🎧 همه‌ی جمله‌ها خوانده شد: میکروفون باز نمی‌شود؛ تماس تمام می‌شود (صفحه‌ی پایان + «تماس مجدد»)
+    if (widget.listenMode) {
+      if (!mounted || _closed) return;
+      await Future<void>.delayed(const Duration(milliseconds: 900));
+      if (!mounted || _closed || token != _turn) return;
+      _endCallHere();
+      return;
     }
     final fn = widget.onHint;
     if (!widget.autoHint || fn == null || !_sttSupported) {
@@ -2932,6 +2984,51 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
       return;
     }
     await _beginPractice(t);
+  }
+
+  // ───────────── 🎧 حالتِ گوش‌دادن ─────────────
+  /// رفتن به یکی از جمله‌های خوانده‌شده (قبلی/تکرار) و ادامه از همان‌جا تا آخر.
+  Future<void> _listenGoto(int i) async {
+    if (_lHist.isEmpty || _closed || _ended || !mounted) return;
+    final k = i < 0 ? 0 : (i > _lHist.length - 1 ? _lHist.length - 1 : i);
+    _stopSpeaking();
+    final token = ++_turn;
+    _lIdx = k;
+    final say = _lHist[k];
+    setState(() {
+      _lPaused = false;
+      _aiLine = say.spoken;
+      _ccAdd(say.asUser, say.spoken);
+      _phase = _Phase.speaking;
+      _info = '';
+    });
+    await _speak(say.spoken, lang: say.lang, second: say.asUser);
+    if (!mounted || _closed || token != _turn) return;
+    setState(() => _phase = _Phase.ready);
+    unawaited(_afterAiTurn(token));
+  }
+
+  /// ▶/⏸ وسطِ صفحه: در حالِ گفتن = توقف؛ در توقف = همان جمله از اول و ادامه.
+  Future<void> _listenToggle() async {
+    if (_closed || _ended || !mounted) return;
+    if (_phase == _Phase.speaking) {
+      _turn++;
+      _stopSpeaking();
+      setState(() {
+        _lPaused = true;
+        _phase = _Phase.ready;
+      });
+      return;
+    }
+    if (_phase == _Phase.ready) {
+      if (_lHist.isNotEmpty) {
+        await _listenGoto(_lIdx < 0 ? 0 : _lIdx);
+      } else {
+        final token = ++_turn;
+        setState(() => _lPaused = false);
+        unawaited(_afterAiTurn(token));
+      }
+    }
   }
 
   // ───────────── تمرینِ خواندنِ جمله‌ی راهنما ─────────────
@@ -3028,19 +3125,24 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
       _phase == _Phase.speaking ||
       _phase == _Phase.error;
 
-  bool get _canBack =>
-      _navPhaseOk &&
-      _pHist.isNotEmpty &&
-      (_practiceTarget != null ? _pIdx > 0 : _pIdx >= 0);
+  bool get _canBack => widget.listenMode
+      ? (_navPhaseOk && _lHist.isNotEmpty)
+      : (_navPhaseOk &&
+          _pHist.isNotEmpty &&
+          (_practiceTarget != null ? _pIdx > 0 : _pIdx >= 0));
 
   bool get _canNext =>
       _navPhaseOk &&
       !_hintLoading &&
-      (_practiceTarget != null || _pIdx >= 0);
+      (widget.listenMode || _practiceTarget != null || _pIdx >= 0);
 
   /// ◀ جمله‌ی قبلی (برای تمرینِ دوباره).
   void _practiceBack() {
     if (!_canBack) return;
+    if (widget.listenMode) {
+      unawaited(_listenGoto(_lIdx - 1));
+      return;
+    }
     unawaited(_gotoPractice(_practiceTarget != null ? _pIdx - 1 : _pIdx));
   }
 
@@ -5185,7 +5287,8 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                   height: _kCcHeight,
                   child: _ccGlassBody(showTr, nativeRtl),
                 ),
-              // تصویرِ «خودت»
+              // تصویرِ «خودت» (در حالتِ گوش‌دادن نیست)
+              if (!widget.listenMode)
               PositionedDirectional(
                 end: 10,
                 top: 58,
@@ -5238,7 +5341,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
           ),
         ),
         const SizedBox(height: 10),
-        if (_showTyping) _typingBox(c),
+        if (_showTyping && !widget.listenMode) _typingBox(c),
 
         // ── حالتِ تمرین: ◀ قبلی | ارسال | بعدی ▶ ──
         if (widget.autoHint)
@@ -5309,6 +5412,33 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                 if (_cc) _ccToBottom();
               },
             )),
+            // 🎧 حالتِ گوش‌دادن: به‌جای میکروفون ▶/⏸
+            if (widget.listenMode)
+              GestureDetector(
+                onTap: (_phase == _Phase.speaking ||
+                        (_phase == _Phase.ready && _lHist.isNotEmpty))
+                    ? _listenToggle
+                    : null,
+                child: Container(
+                  width: 70,
+                  height: 70,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: (_phase == _Phase.speaking ||
+                            (_phase == _Phase.ready && _lHist.isNotEmpty))
+                        ? c.teal
+                        : c.cardBorder,
+                  ),
+                  child: Icon(
+                    (_phase == _Phase.speaking && !_lPaused)
+                        ? Icons.pause_rounded
+                        : Icons.play_arrow_rounded,
+                    size: 38,
+                    color: Colors.white,
+                  ),
+                ),
+              )
+            else
             // میکروفون
             TourTarget(
               id: 'call_mic',
@@ -5351,6 +5481,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
               tip: _tr(context, 'پایان تماس', 'End call'),
               onTap: _endCallHere,
             )),
+            if (!widget.listenMode)
             TourTarget(id: 'call_type', child: _circleBtn(
               icon: Icons.keyboard_alt_outlined,
               tip: _tr(context, 'نوشتن', 'Type'),
@@ -5361,7 +5492,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
               },
             )),
             // راهنما (چی بگم؟) — آیکونِ لامپِ کوچک؛ منو در پایین باز می‌شود نه روی ویدیو
-            if (widget.onHint != null)
+            if (widget.onHint != null && !widget.listenMode)
               Opacity(
                 opacity: (_hintLoading ||
                         _phase == _Phase.ringing ||
@@ -5395,6 +5526,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
           }),
         ),
         const SizedBox(height: 6),
+        if (!widget.listenMode)
         Center(
           child: FittedBox(
             fit: BoxFit.scaleDown,

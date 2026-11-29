@@ -392,7 +392,8 @@ class _PracticeTurn {
 class _PracticePick {
   final String lang;
   final bool swap;
-  const _PracticePick(this.lang, this.swap);
+  final bool listen; // 🎧 فقط گوش بده: AI کلِ مکالمه را می‌خواند
+  const _PracticePick(this.lang, this.swap, {this.listen = false});
 }
 
 class _Reply {
@@ -1092,6 +1093,8 @@ class _ChatPaneState extends ConsumerState<_ChatPane> {
   final Map<String, String> _practiceTr = {};
   // 🔁 جابجایی نقش‌ها: آواتار جمله‌های «کاربر»ِ مکالمه را می‌گوید و کاربر جمله‌های AI را می‌خواند
   bool _practiceSwap = false;
+  bool _practiceListen = false; // 🎧 فقط گوش بده
+  int _lp = 0; // اندیسِ گروهِ بعدی که در حالتِ گوش‌دادن گفته می‌شود
   int _swapP = -1; // اندیسِ گروهِ AI که کاربر باید بخواند
   int _swapLast = -1; // اندیسِ آخرین جوابِ آواتار (برای «تلاش مجدد»)
 
@@ -2493,6 +2496,7 @@ Now respond to: "$sentence"
   Future<_PracticePick?> _pickPracticeLang() {
     final c = context.appColors;
     var swap = false;
+    var listen = false;
     final sel = ref.read(languageSelectionProvider);
     final codes = <String>[_chatLang];
     for (final x in [...sel.targets, sel.native]) {
@@ -2530,6 +2534,50 @@ Now respond to: "$sentence"
                 style: TextStyle(color: c.inkSoft, fontSize: 12.5),
               ),
               const SizedBox(height: 10),
+              // 🎧 فقط گوش بده: AI کلِ مکالمه را می‌خواند
+              Container(
+                margin: const EdgeInsets.only(bottom: 10),
+                padding: const EdgeInsetsDirectional.fromSTEB(14, 4, 6, 4),
+                decoration: BoxDecoration(
+                  color: listen ? c.goldSoft : c.surface,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: listen ? c.gold : c.cardBorder),
+                ),
+                child: Row(
+                  children: [
+                    Icon(Icons.headphones_rounded, size: 20, color: c.gold),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            fa ? 'فقط گوش بده' : 'Listen only',
+                            style: TextStyle(
+                                color: c.ink,
+                                fontSize: 13.5,
+                                fontWeight: FontWeight.w800),
+                          ),
+                          Text(
+                            fa
+                                ? 'آواتار کلِ مکالمه را (هر دو نقش) خودش می‌خواند؛ تو فقط می‌بینی و گوش می‌دهی.'
+                                : 'The avatar reads the whole conversation (both roles) while you just watch and listen.',
+                            style: TextStyle(color: c.inkSoft, fontSize: 11.5),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Switch(
+                      value: listen,
+                      activeColor: c.gold,
+                      onChanged: (v) => setS(() {
+                        listen = v;
+                        if (v) swap = false;
+                      }),
+                    ),
+                  ],
+                ),
+              ),
               // 🔁 جابجایی نقش‌ها
               Container(
                 margin: const EdgeInsets.only(bottom: 10),
@@ -2567,7 +2615,7 @@ Now respond to: "$sentence"
                     Switch(
                       value: swap,
                       activeColor: c.gold,
-                      onChanged: (v) => setS(() => swap = v),
+                      onChanged: listen ? null : (v) => setS(() => swap = v),
                     ),
                   ],
                 ),
@@ -2580,7 +2628,8 @@ Now respond to: "$sentence"
                     borderRadius: BorderRadius.circular(14),
                     child: InkWell(
                       borderRadius: BorderRadius.circular(14),
-                      onTap: () => Navigator.of(ctx).pop(_PracticePick(code, swap)),
+                      onTap: () => Navigator.of(ctx)
+                          .pop(_PracticePick(code, swap, listen: listen)),
                       child: Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 14, vertical: 12),
@@ -2767,7 +2816,9 @@ Now respond to: "$sentence"
     }
     setState(() {
       _practiceLang = lang;
-      _practiceSwap = pick.swap;
+      _practiceListen = pick.listen;
+      _practiceSwap = pick.listen ? false : pick.swap;
+      _lp = 0;
       _swapReset();
       _practiceMode = true;
       _practiceK = 0;
@@ -2835,6 +2886,7 @@ Now respond to: "$sentence"
       _practiceTr.clear();
       if (fresh != null) _practiceTr.addAll(fresh);
       _practiceLang = lang;
+      if (_practiceListen && _lp > 0) _lp--; // 🎧 همان جمله‌ی جاری به زبانِ جدید دوباره گفته شود
     });
     return true;
   }
@@ -2868,6 +2920,7 @@ Now respond to: "$sentence"
   void _continuePractice() {
     if (!mounted) return;
     setState(() {
+      if (_practiceListen && _lp > 0) _lp--; // 🎧 آخرین جمله دوباره گفته شود
       _practiceNonce++;
       _practiceResumeNonce = _practiceNonce;
     });
@@ -2877,6 +2930,7 @@ Now respond to: "$sentence"
     if (!mounted) return;
     setState(() {
       _practiceK = 0;
+      _lp = 0;
       _swapReset();
       _practiceNonce++;
     });
@@ -2895,7 +2949,17 @@ Now respond to: "$sentence"
     return lead.join(' ').trim();
   }
 
+  /// 🎧 فقط گوش بده: جمله‌ی بعدیِ مکالمه (هر دو نقش) به ترتیب؛ تمام شد = null.
+  Future<CallTurn?> _listenNext() async {
+    final g = _practiceGroups();
+    if (_lp >= g.length) return null;
+    final x = g[_lp++];
+    return CallTurn(_ptr(x.value), <CallFix>[], asUser: x.key == 'user');
+  }
+
   Future<String?> _practiceGreeting() async {
+    // 🎧 در حالتِ گوش‌دادن همه‌چیز از _listenNext می‌آید (تا نقشِ هر جمله درست نشان داده شود)
+    if (_practiceListen) return null;
     if (_practiceSwap) {
       // آواتار نقشِ «کاربر» را بازی می‌کند: اگر مکالمه با جمله‌ی کاربر شروع شده، اول او می‌گوید
       final g = _practiceGroups();
@@ -3393,10 +3457,12 @@ Now respond to: "$sentence"
             onRedial: _redialPractice,
             onContinue: _continuePractice,
             resume: _practiceResumeNonce == _practiceNonce,
-            onSwapRoles: _swapPracticeRoles,
+            onSwapRoles: _practiceListen ? null : _swapPracticeRoles,
             onChangeLang: _changePracticeLang,
             onPickPersona: _pickPracticePersona,
             nativeTr: _practiceNativeTr,
+            listenMode: _practiceListen,
+            onAiContinue: _practiceListen ? _listenNext : null,
           ),
         ),
 
