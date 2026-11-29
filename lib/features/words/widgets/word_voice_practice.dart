@@ -579,7 +579,7 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
             .toList();
         if (ex.isNotEmpty) {
           out.add(_P('Say example.', 'en', ex.first, w.lang));
-          _exLang[ex.first] = w.lang;
+          _exLang[ex.first.trim()] = w.lang;
           _langOf[ex.first] = w.lang;
         }
       } catch (_) {}

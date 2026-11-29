@@ -3391,21 +3391,19 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     if ((!_cc && !(_ended && _endCc)) || !mounted) return;
     final native = _nativeCode;
     // (تمرینِ لغات: زبانِ پنل ممکن است با زبانِ جمله‌ی مثال فرق کند؛ میزبان خودش ترجمه می‌کند)
-    if (native.isEmpty ||
-        (native == widget.langCode && widget.isExample == null)) {
+    final sameLang = native == widget.langCode;
+    if (native.isEmpty || (sameLang && widget.isExample == null)) {
       return;
     }
     final src = _cc
         ? [
-            for (final e in _hist) e.text,
-            _heard,
-            _aiLine,
+            if (!sameLang) ...[for (final e in _hist) e.text, _heard, _aiLine],
             if (widget.listenLang == null ||
                 (widget.isExample?.call((_practiceTarget ?? '').trim()) ??
                     false))
               _practiceTarget ?? '',
           ]
-        : _endLastLines();
+        : (sameLang ? <String>[] : _endLastLines());
     for (final t in src) {
       final txt = t.trim();
       if (txt.isEmpty) continue;
@@ -4909,7 +4907,9 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     if (_cc) WidgetsBinding.instance.addPostFrameCallback((_) => _prefetchTr());
     final native = _nativeCode;
     final nativeRtl = const ['fa', 'ar', 'he', 'ur'].contains(native);
-    final showTr = native.isNotEmpty && native != widget.langCode;
+    // 📝 تمرینِ لغات (⇄): زبانِ پنل می‌تواند با زبانِ مادری یکی باشد ولی جمله‌ی مثال انگلیسی است
+    final showTr = native.isNotEmpty &&
+        (native != widget.langCode || widget.isExample != null);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
