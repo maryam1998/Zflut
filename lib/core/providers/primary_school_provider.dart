@@ -28,6 +28,24 @@ final wordsStageProvider = StateProvider<String?>((ref) => null);
 /// سطحِ انتخاب‌شده‌ی مرحله‌ی Primary در تبِ لغات: 'A1'، 'A2' یا 'B1'
 final primaryLevelProvider = StateProvider<String>((ref) => 'A1');
 
+/// 🎒 چند مقطع هم‌زمان: سطح‌های اضافه (بعد از [primaryLevelProvider]) که با آن ترکیب می‌شوند.
+/// خالی = فقط یک مقطع (رفتارِ قبلی). مقاطعِ فعال = [primaryActiveLevelsProvider].
+final primaryMoreLevelsProvider =
+    StateProvider<Set<String>>((ref) => const <String>{});
+
+const List<String> _kPrimaryLevelOrder = ['A1', 'A2', 'B1', 'B2'];
+
+/// همه‌ی مقاطعِ انتخاب‌شده در تبِ لغات (به ترتیبِ A1 → B2)
+final primaryActiveLevelsProvider = Provider<List<String>>((ref) {
+  final main = ref.watch(primaryLevelProvider);
+  final more = ref.watch(primaryMoreLevelsProvider);
+  final set = <String>{main, ...more};
+  return [
+    for (final l in _kPrimaryLevelOrder)
+      if (set.contains(l)) l,
+  ];
+});
+
 /// موضوعِ بازِ مرحله‌ی Primary (null = شبکه‌ی موضوع‌ها)
 final primaryTopicProvider = StateProvider<String?>((ref) => null);
 
@@ -129,18 +147,66 @@ final primaryB1TopicsProvider = _levelProvider('B1');
 /// موضوع‌های Upper Secondary ▸ B2 (لغاتِ جدید: ۹۴۰۰۰۱ به بالا).
 final primaryB2TopicsProvider = _levelProvider('B2');
 
-/// موضوع‌های سطحِ انتخاب‌شده (A1، A2 یا B1)
+/// موضوع‌های مقطعِ (یا مقاطعِ) انتخاب‌شده. با چند مقطع، موضوع‌های هم‌کلید (مثلاً home در A1 و A2)
+/// یکی می‌شوند و لغاتشان بدونِ تکرار ترکیب می‌شود.
 final primaryTopicsProvider = Provider<AsyncValue<List<PrimaryTopic>>>((ref) {
-  switch (ref.watch(primaryLevelProvider)) {
-    case 'B2':
-      return ref.watch(primaryB2TopicsProvider);
-    case 'B1':
-      return ref.watch(primaryB1TopicsProvider);
-    case 'A2':
-      return ref.watch(primaryA2TopicsProvider);
-    default:
-      return ref.watch(primaryA1TopicsProvider);
+  AsyncValue<List<PrimaryTopic>> one(String lv) {
+    switch (lv) {
+      case 'B2':
+        return ref.watch(primaryB2TopicsProvider);
+      case 'B1':
+        return ref.watch(primaryB1TopicsProvider);
+      case 'A2':
+        return ref.watch(primaryA2TopicsProvider);
+      default:
+        return ref.watch(primaryA1TopicsProvider);
+    }
   }
+
+  final lvls = ref.watch(primaryActiveLevelsProvider);
+  if (lvls.length <= 1) return one(lvls.isEmpty ? 'A1' : lvls.first);
+
+  final parts = [for (final l in lvls) one(l)];
+  final withData = <List<PrimaryTopic>>[
+    for (final p in parts)
+      if (p.valueOrNull != null) p.valueOrNull!,
+  ];
+  if (withData.length < parts.length && parts.any((p) => p.isLoading)) {
+    return const AsyncValue<List<PrimaryTopic>>.loading();
+  }
+  if (withData.isEmpty) {
+    for (final p in parts) {
+      if (p.hasError) return p;
+    }
+    return const AsyncValue<List<PrimaryTopic>>.loading();
+  }
+  final byKey = <String, PrimaryTopic>{};
+  for (final list in withData) {
+    for (final t in list) {
+      final old = byKey[t.key];
+      if (old == null) {
+        byKey[t.key] = t;
+        continue;
+      }
+      final seen = <String>{for (final w in old.words) w.sid};
+      byKey[t.key] = PrimaryTopic(
+        key: old.key,
+        fa: old.fa,
+        en: old.en,
+        group: old.group,
+        words: [
+          ...old.words,
+          for (final w in t.words)
+            if (seen.add(w.sid)) w,
+        ],
+        // کاربرِ رایگان لغتی ندارد: تعداد از ایندکس جمع می‌شود
+        count: (old.words.isEmpty && t.words.isEmpty)
+            ? old.count + t.count
+            : null,
+      );
+    }
+  }
+  return AsyncValue<List<PrimaryTopic>>.data(byKey.values.toList());
 });
 
 /// همه‌ی لغاتِ Primary (سطحِ انتخاب‌شده) بدونِ تکرار (لغتی که در دو موضوع هست یک‌بار می‌آید).

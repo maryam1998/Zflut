@@ -248,8 +248,39 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
   /// 🎒 true = «Primary School ▸ A1» (فقط موضوع‌های kind=='primary')
   bool _primary = false;
 
-  /// سطحِ انتخاب‌شده زیرِ Primary School: 'A1' یا 'A2' (شناسه‌ی موضوع‌ها p-a1-… / p-a2-…)
-  String _primaryLevel = 'A1';
+  /// مقاطعِ انتخاب‌شده زیرِ Education stage (چندانتخابی): 'A1' … 'C1' (شناسه‌ی موضوع‌ها p-a1-… / p-a2-…)
+  Set<String> _primaryLevels = <String>{'A1'};
+
+  static const List<String> _kStageOrder = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+
+  /// رتبه‌ی مقطعِ یک موضوعِ primary از روی شناسه‌اش (p-a1-… → ۰)؛ برای چیدنِ ترکیبِ چند مقطع
+  int _stageRank(ConversationTopic t) {
+    final m = RegExp(r'^p-([a-c][12])-').firstMatch(t.id);
+    final i = m == null ? -1 : _kStageOrder.indexOf(m.group(1)!.toUpperCase());
+    return i < 0 ? _kStageOrder.length : i;
+  }
+
+  /// لمسِ چیپِ مقطع: در نمای مقطعِ تحصیلی افزودن/برداشتن (آخرین چیپ برداشته نمی‌شود)؛
+  /// از نمای CEFR فقط همان یک چیپ انتخاب می‌شود.
+  void _toggleStage(String lv) {
+    if (!_primary) {
+      _primaryLevels = <String>{lv};
+      _setPrimary(true);
+      return;
+    }
+    final next = <String>{..._primaryLevels};
+    if (next.contains(lv)) {
+      if (next.length == 1) return;
+      next.remove(lv);
+    } else {
+      next.add(lv);
+    }
+    setState(() {
+      _primaryLevels = next;
+      _rangeFrom = 1;
+      _rangeTo = 9999; // بیشینه؛ با تعدادِ موضوع‌ها clamp می‌شود
+    });
+  }
 
   void _setPrimary(bool v) => setState(() {
         _primary = v;
@@ -525,12 +556,24 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
   Widget _buildBody(BuildContext context) {
     final c = context.appColors;
     ref.watch(isProProvider); // با عوض شدنِ وضعیتِ Pro قفل‌ها به‌روز شوند
-    final topics = [
+    var topics = [
       for (final t in ref.watch(allTopicsProvider))
         if ((t.kind == 'primary') == _primary &&
-            (!_primary || t.id.startsWith('p-${_primaryLevel.toLowerCase()}-')))
+            (!_primary ||
+                _primaryLevels
+                    .any((lv) => t.id.startsWith('p-${lv.toLowerCase()}-'))))
           t,
     ];
+    if (_primary && _primaryLevels.length > 1) {
+      // ترکیبِ چند مقطع: به ترتیبِ مقطع (A1 → C1) و در هر مقطع به ترتیبِ اصلی
+      final order = <String, int>{
+        for (var i = 0; i < topics.length; i++) topics[i].id: i,
+      };
+      topics = [...topics]..sort((a, b) {
+          final r = _stageRank(a).compareTo(_stageRank(b));
+          return r != 0 ? r : order[a.id]!.compareTo(order[b.id]!);
+        });
+    }
     // 📚 شمارشِ جمله‌ی هر موضوع به‌تفکیکِ سطح (همه لازم دارند: متنِ موضوع‌ها لود تنبل است)
     final index = ref.watch(conversationsIndexProvider).valueOrNull;
 
@@ -618,11 +661,13 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
           StageChips(
             levelsPlusPrimary: true,
             showAll: false,
-            selected: _primary ? 'P-$_primaryLevel' : null,
+            selected: null,
+            multiSelected: _primary
+                ? {for (final lv in _primaryLevels) 'P-$lv'}
+                : const <String>{},
             onSelect: (lv) {
               if (lv != null && lv.startsWith('P-')) {
-                _primaryLevel = lv.substring(2);
-                _setPrimary(true);
+                _toggleStage(lv.substring(2));
               }
             },
           ),

@@ -32,6 +32,10 @@ class StageChips extends StatelessWidget {
 
   /// false (فقط با [levelsPlusPrimary]): چیپِ «همه» نشان داده نشود — مثلِ تبِ لغات که «همه» فقط در ردیفِ CEFR است.
   final bool showAll;
+
+  /// چندانتخابی (فقط با [levelsPlusPrimary]): کدهای انتخاب‌شده ('P-A1' …)؛ اگر داده شود به‌جای [selected] می‌نشیند.
+  /// لمسِ هر چیپ همچنان [onSelect] را با کدِ همان چیپ صدا می‌زند (افزودن/برداشتن با میزبان است).
+  final Set<String>? multiSelected;
   const StageChips({
     super.key,
     required this.selected,
@@ -41,6 +45,7 @@ class StageChips extends StatelessWidget {
     this.practiceLevel = 'A2',
     this.levelsPlusPrimary = false,
     this.showAll = true,
+    this.multiSelected,
   });
 
   static const List<(String, String)> stages = [
@@ -94,7 +99,9 @@ class StageChips extends StatelessWidget {
                 child: _StageChip(
                   label: st.$2,
                   icon: st.$3,
-                  active: selected == 'P-${st.$1}',
+                  active: multiSelected != null
+                      ? multiSelected!.contains('P-${st.$1}')
+                      : selected == 'P-${st.$1}',
                   color: levelColor(st.$1),
                   onTap: () => onSelect('P-${st.$1}'),
                 ),
@@ -188,9 +195,16 @@ class StageChipsBar extends ConsumerWidget {
     // چیپِ انتخاب‌شده در هر ردیف
     final String? cefrSelected =
         (!inEdu && levels.length == 1) ? levels.first : null;
-    final String? eduSelected = stage == kStagePrimary
-        ? (primaryLevel == 'B2' ? kStageUpper : primaryLevel)
-        : (stage == kStageUpper || stage == kStageUniversity ? stage : null);
+    // 🎒 چندانتخابی: چند مقطع هم‌زمان (A1 / A2 / B1 / Upper) در نمای Primary
+    final activeLevels = ref.watch(primaryActiveLevelsProvider);
+    final Set<String> eduSelected = stage == kStagePrimary
+        ? {for (final lv in activeLevels) lv == 'B2' ? kStageUpper : lv}
+        : (stage == kStageUpper || stage == kStageUniversity
+            ? {stage!}
+            : <String>{});
+
+    void clearMore() =>
+        ref.read(primaryMoreLevelsProvider.notifier).state = const <String>{};
 
     void reset() {
       ref.read(primaryTopicProvider.notifier).state = null;
@@ -226,6 +240,7 @@ class StageChipsBar extends ConsumerWidget {
               allLabel: fa ? 'همه' : 'All',
               onTap: () {
                 reset();
+                clearMore();
                 ref.read(wordsStageProvider.notifier).state = null;
                 ref.read(wordsFilterProvider.notifier).setLevels(<String>{});
               },
@@ -237,6 +252,7 @@ class StageChipsBar extends ConsumerWidget {
                 active: cefrSelected == lv,
                 onTap: () {
                   reset();
+                  clearMore();
                   ref.read(wordsStageProvider.notifier).state = null;
                   ref.read(wordsFilterProvider.notifier).setLevels({lv});
                 },
@@ -259,16 +275,41 @@ class StageChipsBar extends ConsumerWidget {
             label: st.$2,
             icon: st.$3,
             color: _eduColor(st.$1),
-            active: eduSelected == st.$1 && !practice,
+            active: eduSelected.contains(st.$1) && !practice,
             onTap: () {
+              final lv = st.$1 == kStageUpper ? 'B2' : st.$1;
+              // 🎒 چندانتخابی: وقتی در نمای Primary هستیم (و Practice باز نیست) لمسِ چیپ = افزودن/برداشتن
+              if (stage == kStagePrimary &&
+                  !practice &&
+                  st.$1 != kStageUniversity) {
+                if (activeLevels.contains(lv)) {
+                  if (activeLevels.length > 1) {
+                    final rest = [
+                      for (final x in activeLevels)
+                        if (x != lv) x,
+                    ];
+                    reset();
+                    ref.read(primaryLevelProvider.notifier).state = rest.first;
+                    ref.read(primaryMoreLevelsProvider.notifier).state =
+                        rest.skip(1).toSet();
+                  }
+                  return; // آخرین چیپِ انتخاب‌شده برداشته نمی‌شود
+                }
+                reset();
+                ref.read(primaryMoreLevelsProvider.notifier).state = {
+                  ...ref.read(primaryMoreLevelsProvider),
+                  lv,
+                };
+                return;
+              }
               reset();
+              clearMore();
               ref.read(wordsFilterProvider.notifier).setLevels(<String>{});
               if (st.$1 == kStageUniversity) {
                 ref.read(wordsStageProvider.notifier).state = st.$1;
               } else {
                 // Upper Secondary = لغاتِ B2 در همان نمای Primary
-                ref.read(primaryLevelProvider.notifier).state =
-                    st.$1 == kStageUpper ? 'B2' : st.$1;
+                ref.read(primaryLevelProvider.notifier).state = lv;
                 ref.read(wordsStageProvider.notifier).state = kStagePrimary;
               }
             },
@@ -284,6 +325,7 @@ class StageChipsBar extends ConsumerWidget {
                   primaryLevel == st.$1,
               onTap: () {
                 reset();
+                clearMore(); // تمرین‌ها فقط برای یک مقطع است
                 ref.read(wordsFilterProvider.notifier).setLevels(<String>{});
                 ref.read(primaryLevelProvider.notifier).state = st.$1;
                 ref.read(wordsStageProvider.notifier).state = kStagePrimary;

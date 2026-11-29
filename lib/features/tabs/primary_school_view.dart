@@ -27,6 +27,7 @@ class PrimarySchoolView extends ConsumerWidget {
     final isPro = ref.watch(isProProvider);
     final async = ref.watch(primaryTopicsProvider);
     final level = ref.watch(primaryLevelProvider);
+    final levels = ref.watch(primaryActiveLevelsProvider); // 🎒 چند مقطعِ هم‌زمان
     final topics = async.valueOrNull ?? const <PrimaryTopic>[];
     final all = ref.watch(primaryA1AllWordsProvider);
     final topicKey = ref.watch(primaryTopicProvider);
@@ -66,8 +67,8 @@ class PrimarySchoolView extends ConsumerWidget {
 
     return WordListView(
       key: ValueKey(
-          'primary-$level-${practice ? 'practice' : (topicKey ?? (allOpen ? 'all' : 'grid'))}'),
-      listId: 'words_primary_${level.toLowerCase()}',
+          'primary-${levels.join('+')}-${practice ? 'practice' : (topicKey ?? (allOpen ? 'all' : 'grid'))}'),
+      listId: 'words_primary_${levels.join('_').toLowerCase()}',
       words: shown,
       gridMode: gridMode,
       hasAnyData: all.isNotEmpty,
