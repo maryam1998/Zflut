@@ -9312,6 +9312,2354 @@
      "fa": ""
     }
    ]
+  },
+  {
+   "key": "employment",
+   "fa": "کار و استخدام",
+   "en": "Jobs & Employment",
+   "group": "life",
+   "words": [
+    {
+     "id": 950254,
+     "level": "B2",
+     "pos": "noun",
+     "en": "employment",
+     "fa": ""
+    },
+    {
+     "id": 701303,
+     "level": "A2",
+     "pos": "noun",
+     "en": "employer",
+     "fa": ""
+    },
+    {
+     "id": 701302,
+     "level": "A2",
+     "pos": "noun",
+     "en": "employee",
+     "fa": ""
+    },
+    {
+     "id": 700210,
+     "level": "B2",
+     "pos": "noun",
+     "en": "applicant",
+     "fa": ""
+    },
+    {
+     "id": 950255,
+     "level": "B2",
+     "pos": "noun",
+     "en": "curriculum vitae",
+     "fa": ""
+    },
+    {
+     "id": 950256,
+     "level": "B2",
+     "pos": "noun",
+     "en": "cover letter",
+     "fa": ""
+    },
+    {
+     "id": 950257,
+     "level": "B2",
+     "pos": "noun",
+     "en": "job description",
+     "fa": ""
+    },
+    {
+     "id": 950258,
+     "level": "B2",
+     "pos": "noun",
+     "en": "job advert",
+     "fa": ""
+    },
+    {
+     "id": 950259,
+     "level": "B2",
+     "pos": "noun",
+     "en": "shortlist",
+     "fa": ""
+    },
+    {
+     "id": 950260,
+     "level": "B2",
+     "pos": "noun",
+     "en": "reference",
+     "fa": ""
+    },
+    {
+     "id": 950261,
+     "level": "B2",
+     "pos": "noun",
+     "en": "probation",
+     "fa": ""
+    },
+    {
+     "id": 700829,
+     "level": "B2",
+     "pos": "noun",
+     "en": "contract",
+     "fa": ""
+    },
+    {
+     "id": 950262,
+     "level": "B2",
+     "pos": "noun",
+     "en": "permanent contract",
+     "fa": ""
+    },
+    {
+     "id": 950263,
+     "level": "B2",
+     "pos": "noun",
+     "en": "temporary contract",
+     "fa": ""
+    },
+    {
+     "id": 950264,
+     "level": "B2",
+     "pos": "noun",
+     "en": "part-time job",
+     "fa": ""
+    },
+    {
+     "id": 950265,
+     "level": "B2",
+     "pos": "noun",
+     "en": "full-time job",
+     "fa": ""
+    },
+    {
+     "id": 950266,
+     "level": "B2",
+     "pos": "noun",
+     "en": "freelance",
+     "fa": ""
+    },
+    {
+     "id": 950267,
+     "level": "B2",
+     "pos": "noun",
+     "en": "self-employment",
+     "fa": ""
+    },
+    {
+     "id": 103833,
+     "level": "A2",
+     "pos": "noun",
+     "en": "salary",
+     "fa": ""
+    },
+    {
+     "id": 704170,
+     "level": "B2",
+     "pos": "noun",
+     "en": "wage",
+     "fa": ""
+    },
+    {
+     "id": 950268,
+     "level": "B2",
+     "pos": "noun",
+     "en": "overtime",
+     "fa": ""
+    },
+    {
+     "id": 950269,
+     "level": "B2",
+     "pos": "noun",
+     "en": "bonus",
+     "fa": ""
+    },
+    {
+     "id": 950270,
+     "level": "B2",
+     "pos": "noun",
+     "en": "demotion",
+     "fa": ""
+    },
+    {
+     "id": 950271,
+     "level": "B2",
+     "pos": "noun",
+     "en": "redundancy",
+     "fa": ""
+    },
+    {
+     "id": 950272,
+     "level": "B2",
+     "pos": "noun",
+     "en": "dismissal",
+     "fa": ""
+    },
+    {
+     "id": 950273,
+     "level": "B2",
+     "pos": "noun",
+     "en": "resignation",
+     "fa": ""
+    },
+    {
+     "id": 950274,
+     "level": "B2",
+     "pos": "noun",
+     "en": "retirement",
+     "fa": ""
+    },
+    {
+     "id": 950275,
+     "level": "B2",
+     "pos": "noun",
+     "en": "notice period",
+     "fa": ""
+    },
+    {
+     "id": 100244,
+     "level": "B1",
+     "pos": "noun",
+     "en": "appointment",
+     "fa": ""
+    },
+    {
+     "id": 950276,
+     "level": "B2",
+     "pos": "noun",
+     "en": "induction",
+     "fa": ""
+    },
+    {
+     "id": 703971,
+     "level": "A2",
+     "pos": "noun",
+     "en": "training",
+     "fa": ""
+    },
+    {
+     "id": 500389,
+     "level": "B1",
+     "pos": "noun",
+     "en": "skill",
+     "fa": ""
+    },
+    {
+     "id": 950277,
+     "level": "B2",
+     "pos": "noun",
+     "en": "expertise",
+     "fa": ""
+    },
+    {
+     "id": 500290,
+     "level": "B1",
+     "pos": "noun",
+     "en": "experience",
+     "fa": ""
+    },
+    {
+     "id": 500230,
+     "level": "B1",
+     "pos": "noun",
+     "en": "career",
+     "fa": ""
+    },
+    {
+     "id": 950278,
+     "level": "B2",
+     "pos": "noun",
+     "en": "career path",
+     "fa": ""
+    },
+    {
+     "id": 950279,
+     "level": "B2",
+     "pos": "noun",
+     "en": "career ladder",
+     "fa": ""
+    },
+    {
+     "id": 950280,
+     "level": "B2",
+     "pos": "noun",
+     "en": "work-life balance",
+     "fa": ""
+    },
+    {
+     "id": 950281,
+     "level": "B2",
+     "pos": "noun",
+     "en": "flexible hours",
+     "fa": ""
+    },
+    {
+     "id": 950282,
+     "level": "B2",
+     "pos": "noun",
+     "en": "remote work",
+     "fa": ""
+    },
+    {
+     "id": 930199,
+     "level": "B1",
+     "pos": "noun",
+     "en": "commuter",
+     "fa": ""
+    },
+    {
+     "id": 950283,
+     "level": "B2",
+     "pos": "noun",
+     "en": "workload",
+     "fa": ""
+    },
+    {
+     "id": 500395,
+     "level": "B1",
+     "pos": "noun",
+     "en": "stress",
+     "fa": ""
+    },
+    {
+     "id": 100787,
+     "level": "A2",
+     "pos": "noun",
+     "en": "colleague",
+     "fa": ""
+    },
+    {
+     "id": 702321,
+     "level": "A2",
+     "pos": "noun",
+     "en": "manager",
+     "fa": ""
+    },
+    {
+     "id": 100515,
+     "level": "A2",
+     "pos": "noun",
+     "en": "boss",
+     "fa": ""
+    },
+    {
+     "id": 950284,
+     "level": "B2",
+     "pos": "noun",
+     "en": "trade union",
+     "fa": ""
+    },
+    {
+     "id": 950285,
+     "level": "B2",
+     "pos": "noun",
+     "en": "strike",
+     "fa": ""
+    },
+    {
+     "id": 950286,
+     "level": "B2",
+     "pos": "noun",
+     "en": "picket",
+     "fa": ""
+    },
+    {
+     "id": 950287,
+     "level": "B2",
+     "pos": "noun",
+     "en": "working conditions",
+     "fa": ""
+    },
+    {
+     "id": 950288,
+     "level": "B2",
+     "pos": "noun",
+     "en": "job security",
+     "fa": ""
+    },
+    {
+     "id": 950289,
+     "level": "B2",
+     "pos": "noun",
+     "en": "benefits",
+     "fa": ""
+    },
+    {
+     "id": 950290,
+     "level": "B2",
+     "pos": "noun",
+     "en": "paid leave",
+     "fa": ""
+    },
+    {
+     "id": 950291,
+     "level": "B2",
+     "pos": "noun",
+     "en": "sick leave",
+     "fa": ""
+    },
+    {
+     "id": 950292,
+     "level": "B2",
+     "pos": "noun",
+     "en": "maternity leave",
+     "fa": ""
+    },
+    {
+     "id": 950293,
+     "level": "B2",
+     "pos": "noun",
+     "en": "appraisal",
+     "fa": ""
+    },
+    {
+     "id": 950294,
+     "level": "B2",
+     "pos": "noun",
+     "en": "performance review",
+     "fa": ""
+    },
+    {
+     "id": 950295,
+     "level": "B2",
+     "pos": "noun",
+     "en": "networking",
+     "fa": ""
+    },
+    {
+     "id": 950296,
+     "level": "B2",
+     "pos": "noun",
+     "en": "headhunter",
+     "fa": ""
+    },
+    {
+     "id": 950297,
+     "level": "B2",
+     "pos": "noun",
+     "en": "gap year",
+     "fa": ""
+    },
+    {
+     "id": 950298,
+     "level": "B2",
+     "pos": "noun",
+     "en": "apprenticeship",
+     "fa": ""
+    },
+    {
+     "id": 950299,
+     "level": "B2",
+     "pos": "noun",
+     "en": "entry-level",
+     "fa": ""
+    },
+    {
+     "id": 950300,
+     "level": "B2",
+     "pos": "noun",
+     "en": "workplace",
+     "fa": ""
+    },
+    {
+     "id": 103021,
+     "level": "A1",
+     "pos": "noun",
+     "en": "office",
+     "fa": ""
+    },
+    {
+     "id": 950301,
+     "level": "B2",
+     "pos": "noun",
+     "en": "labour",
+     "fa": ""
+    },
+    {
+     "id": 950302,
+     "level": "B2",
+     "pos": "noun",
+     "en": "labour market",
+     "fa": ""
+    },
+    {
+     "id": 950303,
+     "level": "B2",
+     "pos": "noun",
+     "en": "skills shortage",
+     "fa": ""
+    },
+    {
+     "id": 950304,
+     "level": "B2",
+     "pos": "noun",
+     "en": "glass ceiling",
+     "fa": ""
+    },
+    {
+     "id": 950305,
+     "level": "B2",
+     "pos": "noun",
+     "en": "equal opportunities",
+     "fa": ""
+    },
+    {
+     "id": 950306,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "employed",
+     "fa": ""
+    },
+    {
+     "id": 704056,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "unemployed",
+     "fa": ""
+    },
+    {
+     "id": 950307,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "jobless",
+     "fa": ""
+    },
+    {
+     "id": 703066,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "qualified",
+     "fa": ""
+    },
+    {
+     "id": 701437,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "experienced",
+     "fa": ""
+    },
+    {
+     "id": 950308,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "skilled",
+     "fa": ""
+    },
+    {
+     "id": 950309,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "unskilled",
+     "fa": ""
+    },
+    {
+     "id": 703194,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "reliable",
+     "fa": ""
+    },
+    {
+     "id": 100180,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "ambitious",
+     "fa": ""
+    },
+    {
+     "id": 950310,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "competent",
+     "fa": ""
+    },
+    {
+     "id": 950311,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "adaptable",
+     "fa": ""
+    },
+    {
+     "id": 950312,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "overworked",
+     "fa": ""
+    },
+    {
+     "id": 950313,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "underpaid",
+     "fa": ""
+    },
+    {
+     "id": 950314,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "well-paid",
+     "fa": ""
+    },
+    {
+     "id": 950315,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "stressful",
+     "fa": ""
+    },
+    {
+     "id": 950316,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "rewarding",
+     "fa": ""
+    },
+    {
+     "id": 950317,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "repetitive",
+     "fa": ""
+    },
+    {
+     "id": 920100,
+     "level": "A2",
+     "pos": "adjective",
+     "en": "flexible",
+     "fa": ""
+    },
+    {
+     "id": 500402,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "temporary",
+     "fa": ""
+    },
+    {
+     "id": 950318,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "permanent",
+     "fa": ""
+    },
+    {
+     "id": 950319,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "redundant",
+     "fa": ""
+    },
+    {
+     "id": 701301,
+     "level": "A2",
+     "pos": "verb",
+     "en": "employ",
+     "fa": ""
+    },
+    {
+     "id": 701844,
+     "level": "B1",
+     "pos": "verb",
+     "en": "hire",
+     "fa": ""
+    },
+    {
+     "id": 950320,
+     "level": "B2",
+     "pos": "verb",
+     "en": "recruit",
+     "fa": ""
+    },
+    {
+     "id": 950321,
+     "level": "B2",
+     "pos": "verb",
+     "en": "appoint",
+     "fa": ""
+    },
+    {
+     "id": 950322,
+     "level": "B2",
+     "pos": "verb",
+     "en": "interview",
+     "fa": ""
+    },
+    {
+     "id": 500356,
+     "level": "B1",
+     "pos": "verb",
+     "en": "promote",
+     "fa": ""
+    },
+    {
+     "id": 950323,
+     "level": "B2",
+     "pos": "verb",
+     "en": "demote",
+     "fa": ""
+    },
+    {
+     "id": 950324,
+     "level": "B2",
+     "pos": "verb",
+     "en": "dismiss",
+     "fa": ""
+    },
+    {
+     "id": 950325,
+     "level": "B2",
+     "pos": "verb",
+     "en": "sack",
+     "fa": ""
+    },
+    {
+     "id": 701547,
+     "level": "A1",
+     "pos": "verb",
+     "en": "fire",
+     "fa": ""
+    },
+    {
+     "id": 703238,
+     "level": "B2",
+     "pos": "verb",
+     "en": "resign",
+     "fa": ""
+    },
+    {
+     "id": 103743,
+     "level": "B1",
+     "pos": "verb",
+     "en": "retire",
+     "fa": ""
+    },
+    {
+     "id": 950326,
+     "level": "B2",
+     "pos": "verb",
+     "en": "quit",
+     "fa": ""
+    },
+    {
+     "id": 950327,
+     "level": "B2",
+     "pos": "verb",
+     "en": "lay off",
+     "fa": ""
+    },
+    {
+     "id": 701229,
+     "level": "A2",
+     "pos": "verb",
+     "en": "earn",
+     "fa": ""
+    },
+    {
+     "id": 950328,
+     "level": "B2",
+     "pos": "verb",
+     "en": "retrain",
+     "fa": ""
+    },
+    {
+     "id": 104572,
+     "level": "A1",
+     "pos": "verb",
+     "en": "train",
+     "fa": ""
+    },
+    {
+     "id": 950329,
+     "level": "B2",
+     "pos": "verb",
+     "en": "delegate",
+     "fa": ""
+    },
+    {
+     "id": 500335,
+     "level": "B1",
+     "pos": "verb",
+     "en": "manage",
+     "fa": ""
+    },
+    {
+     "id": 950330,
+     "level": "B2",
+     "pos": "verb",
+     "en": "multitask",
+     "fa": ""
+    },
+    {
+     "id": 950331,
+     "level": "B2",
+     "pos": "verb",
+     "en": "network",
+     "fa": ""
+    },
+    {
+     "id": 950332,
+     "level": "B2",
+     "pos": "verb",
+     "en": "relocate",
+     "fa": ""
+    }
+   ]
+  },
+  {
+   "key": "banking",
+   "fa": "بانک و امور مالی",
+   "en": "Banking & Personal Finance",
+   "group": "life",
+   "words": [
+    {
+     "id": 700330,
+     "level": "A1",
+     "pos": "noun",
+     "en": "bank",
+     "fa": ""
+    },
+    {
+     "id": 950333,
+     "level": "B2",
+     "pos": "noun",
+     "en": "bank account",
+     "fa": ""
+    },
+    {
+     "id": 950334,
+     "level": "B2",
+     "pos": "noun",
+     "en": "current account",
+     "fa": ""
+    },
+    {
+     "id": 950335,
+     "level": "B2",
+     "pos": "noun",
+     "en": "savings account",
+     "fa": ""
+    },
+    {
+     "id": 701044,
+     "level": "B2",
+     "pos": "noun",
+     "en": "deposit",
+     "fa": ""
+    },
+    {
+     "id": 950336,
+     "level": "B2",
+     "pos": "noun",
+     "en": "balance",
+     "fa": ""
+    },
+    {
+     "id": 950337,
+     "level": "B2",
+     "pos": "noun",
+     "en": "overdraft",
+     "fa": ""
+    },
+    {
+     "id": 950338,
+     "level": "B2",
+     "pos": "noun",
+     "en": "statement",
+     "fa": ""
+    },
+    {
+     "id": 950339,
+     "level": "B2",
+     "pos": "noun",
+     "en": "transaction",
+     "fa": ""
+    },
+    {
+     "id": 950340,
+     "level": "B2",
+     "pos": "noun",
+     "en": "transfer",
+     "fa": ""
+    },
+    {
+     "id": 950341,
+     "level": "B2",
+     "pos": "noun",
+     "en": "standing order",
+     "fa": ""
+    },
+    {
+     "id": 950342,
+     "level": "B2",
+     "pos": "noun",
+     "en": "direct debit",
+     "fa": ""
+    },
+    {
+     "id": 950343,
+     "level": "B2",
+     "pos": "noun",
+     "en": "cash machine",
+     "fa": ""
+    },
+    {
+     "id": 950344,
+     "level": "B2",
+     "pos": "noun",
+     "en": "PIN",
+     "fa": ""
+    },
+    {
+     "id": 910002,
+     "level": "A2",
+     "pos": "noun",
+     "en": "credit card",
+     "fa": ""
+    },
+    {
+     "id": 950345,
+     "level": "B2",
+     "pos": "noun",
+     "en": "debit card",
+     "fa": ""
+    },
+    {
+     "id": 950346,
+     "level": "B2",
+     "pos": "noun",
+     "en": "cheque",
+     "fa": ""
+    },
+    {
+     "id": 100637,
+     "level": "A2",
+     "pos": "noun",
+     "en": "cash",
+     "fa": ""
+    },
+    {
+     "id": 950347,
+     "level": "B2",
+     "pos": "noun",
+     "en": "interest",
+     "fa": ""
+    },
+    {
+     "id": 702262,
+     "level": "B2",
+     "pos": "noun",
+     "en": "loan",
+     "fa": ""
+    },
+    {
+     "id": 700984,
+     "level": "B2",
+     "pos": "noun",
+     "en": "debt",
+     "fa": ""
+    },
+    {
+     "id": 950348,
+     "level": "B2",
+     "pos": "noun",
+     "en": "borrower",
+     "fa": ""
+    },
+    {
+     "id": 950349,
+     "level": "B2",
+     "pos": "noun",
+     "en": "lender",
+     "fa": ""
+    },
+    {
+     "id": 950350,
+     "level": "B2",
+     "pos": "noun",
+     "en": "creditor",
+     "fa": ""
+    },
+    {
+     "id": 950351,
+     "level": "B2",
+     "pos": "noun",
+     "en": "debtor",
+     "fa": ""
+    },
+    {
+     "id": 950352,
+     "level": "B2",
+     "pos": "noun",
+     "en": "credit score",
+     "fa": ""
+    },
+    {
+     "id": 950353,
+     "level": "B2",
+     "pos": "noun",
+     "en": "collateral",
+     "fa": ""
+    },
+    {
+     "id": 950354,
+     "level": "B2",
+     "pos": "noun",
+     "en": "instalment",
+     "fa": ""
+    },
+    {
+     "id": 950355,
+     "level": "B2",
+     "pos": "noun",
+     "en": "repayment",
+     "fa": ""
+    },
+    {
+     "id": 950356,
+     "level": "B2",
+     "pos": "noun",
+     "en": "down payment",
+     "fa": ""
+    },
+    {
+     "id": 950357,
+     "level": "B2",
+     "pos": "noun",
+     "en": "expenses",
+     "fa": ""
+    },
+    {
+     "id": 500313,
+     "level": "B1",
+     "pos": "noun",
+     "en": "income",
+     "fa": ""
+    },
+    {
+     "id": 950358,
+     "level": "B2",
+     "pos": "noun",
+     "en": "outgoings",
+     "fa": ""
+    },
+    {
+     "id": 930147,
+     "level": "B1",
+     "pos": "noun",
+     "en": "savings",
+     "fa": ""
+    },
+    {
+     "id": 950359,
+     "level": "B2",
+     "pos": "noun",
+     "en": "share",
+     "fa": ""
+    },
+    {
+     "id": 950360,
+     "level": "B2",
+     "pos": "noun",
+     "en": "bond",
+     "fa": ""
+    },
+    {
+     "id": 950361,
+     "level": "B2",
+     "pos": "noun",
+     "en": "portfolio",
+     "fa": ""
+    },
+    {
+     "id": 703000,
+     "level": "B1",
+     "pos": "noun",
+     "en": "profit",
+     "fa": ""
+    },
+    {
+     "id": 703260,
+     "level": "A1",
+     "pos": "noun",
+     "en": "return",
+     "fa": ""
+    },
+    {
+     "id": 500380,
+     "level": "B1",
+     "pos": "noun",
+     "en": "risk",
+     "fa": ""
+    },
+    {
+     "id": 950362,
+     "level": "B2",
+     "pos": "noun",
+     "en": "pension fund",
+     "fa": ""
+    },
+    {
+     "id": 500320,
+     "level": "B1",
+     "pos": "noun",
+     "en": "insurance",
+     "fa": ""
+    },
+    {
+     "id": 950363,
+     "level": "B2",
+     "pos": "noun",
+     "en": "premium",
+     "fa": ""
+    },
+    {
+     "id": 950364,
+     "level": "B2",
+     "pos": "noun",
+     "en": "claim",
+     "fa": ""
+    },
+    {
+     "id": 703817,
+     "level": "B1",
+     "pos": "noun",
+     "en": "tax",
+     "fa": ""
+    },
+    {
+     "id": 950365,
+     "level": "B2",
+     "pos": "noun",
+     "en": "tax return",
+     "fa": ""
+    },
+    {
+     "id": 950366,
+     "level": "B2",
+     "pos": "noun",
+     "en": "tax rebate",
+     "fa": ""
+    },
+    {
+     "id": 701515,
+     "level": "B2",
+     "pos": "noun",
+     "en": "fee",
+     "fa": ""
+    },
+    {
+     "id": 950367,
+     "level": "B2",
+     "pos": "noun",
+     "en": "charge",
+     "fa": ""
+    },
+    {
+     "id": 950368,
+     "level": "B2",
+     "pos": "noun",
+     "en": "commission",
+     "fa": ""
+    },
+    {
+     "id": 950369,
+     "level": "B2",
+     "pos": "noun",
+     "en": "identity theft",
+     "fa": ""
+    },
+    {
+     "id": 950370,
+     "level": "B2",
+     "pos": "noun",
+     "en": "online banking",
+     "fa": ""
+    },
+    {
+     "id": 950371,
+     "level": "B2",
+     "pos": "noun",
+     "en": "mobile banking",
+     "fa": ""
+    },
+    {
+     "id": 950372,
+     "level": "B2",
+     "pos": "noun",
+     "en": "contactless payment",
+     "fa": ""
+    },
+    {
+     "id": 950373,
+     "level": "B2",
+     "pos": "noun",
+     "en": "financial crisis",
+     "fa": ""
+    },
+    {
+     "id": 950374,
+     "level": "B2",
+     "pos": "noun",
+     "en": "bailout",
+     "fa": ""
+    },
+    {
+     "id": 950375,
+     "level": "B2",
+     "pos": "noun",
+     "en": "broker",
+     "fa": ""
+    },
+    {
+     "id": 950376,
+     "level": "B2",
+     "pos": "noun",
+     "en": "financial adviser",
+     "fa": ""
+    },
+    {
+     "id": 910244,
+     "level": "A2",
+     "pos": "noun",
+     "en": "accountant",
+     "fa": ""
+    },
+    {
+     "id": 950377,
+     "level": "B2",
+     "pos": "noun",
+     "en": "audit",
+     "fa": ""
+    },
+    {
+     "id": 703137,
+     "level": "B1",
+     "pos": "noun",
+     "en": "receipt",
+     "fa": ""
+    },
+    {
+     "id": 100461,
+     "level": "A1",
+     "pos": "noun",
+     "en": "bill",
+     "fa": ""
+    },
+    {
+     "id": 950378,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "bankrupt",
+     "fa": ""
+    },
+    {
+     "id": 950379,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "insolvent",
+     "fa": ""
+    },
+    {
+     "id": 950380,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "solvent",
+     "fa": ""
+    },
+    {
+     "id": 704188,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "wealthy",
+     "fa": ""
+    },
+    {
+     "id": 950381,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "affluent",
+     "fa": ""
+    },
+    {
+     "id": 950382,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "broke",
+     "fa": ""
+    },
+    {
+     "id": 950383,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "in debt",
+     "fa": ""
+    },
+    {
+     "id": 950384,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "overdrawn",
+     "fa": ""
+    },
+    {
+     "id": 950385,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "secure",
+     "fa": ""
+    },
+    {
+     "id": 950386,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "risky",
+     "fa": ""
+    },
+    {
+     "id": 950387,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "taxable",
+     "fa": ""
+    },
+    {
+     "id": 950388,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "tax-free",
+     "fa": ""
+    },
+    {
+     "id": 950389,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "interest-free",
+     "fa": ""
+    },
+    {
+     "id": 950390,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "fixed-rate",
+     "fa": ""
+    },
+    {
+     "id": 950391,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "variable",
+     "fa": ""
+    },
+    {
+     "id": 950392,
+     "level": "B2",
+     "pos": "verb",
+     "en": "withdraw",
+     "fa": ""
+    },
+    {
+     "id": 100514,
+     "level": "A2",
+     "pos": "verb",
+     "en": "borrow",
+     "fa": ""
+    },
+    {
+     "id": 102552,
+     "level": "A2",
+     "pos": "verb",
+     "en": "lend",
+     "fa": ""
+    },
+    {
+     "id": 103111,
+     "level": "B2",
+     "pos": "verb",
+     "en": "owe",
+     "fa": ""
+    },
+    {
+     "id": 950393,
+     "level": "B2",
+     "pos": "verb",
+     "en": "repay",
+     "fa": ""
+    },
+    {
+     "id": 500324,
+     "level": "B1",
+     "pos": "verb",
+     "en": "invest",
+     "fa": ""
+    },
+    {
+     "id": 920458,
+     "level": "A2",
+     "pos": "verb",
+     "en": "save",
+     "fa": ""
+    },
+    {
+     "id": 703604,
+     "level": "A1",
+     "pos": "verb",
+     "en": "spend",
+     "fa": ""
+    },
+    {
+     "id": 500210,
+     "level": "B1",
+     "pos": "verb",
+     "en": "afford",
+     "fa": ""
+    },
+    {
+     "id": 950394,
+     "level": "B2",
+     "pos": "verb",
+     "en": "overspend",
+     "fa": ""
+    },
+    {
+     "id": 950395,
+     "level": "B2",
+     "pos": "verb",
+     "en": "accumulate",
+     "fa": ""
+    },
+    {
+     "id": 950396,
+     "level": "B2",
+     "pos": "verb",
+     "en": "reimburse",
+     "fa": ""
+    },
+    {
+     "id": 950397,
+     "level": "B2",
+     "pos": "verb",
+     "en": "withhold",
+     "fa": ""
+    },
+    {
+     "id": 950398,
+     "level": "B2",
+     "pos": "verb",
+     "en": "deduct",
+     "fa": ""
+    },
+    {
+     "id": 950399,
+     "level": "B2",
+     "pos": "verb",
+     "en": "insure",
+     "fa": ""
+    },
+    {
+     "id": 950400,
+     "level": "B2",
+     "pos": "verb",
+     "en": "default",
+     "fa": ""
+    },
+    {
+     "id": 950401,
+     "level": "B2",
+     "pos": "verb",
+     "en": "go bankrupt",
+     "fa": ""
+    },
+    {
+     "id": 950402,
+     "level": "B2",
+     "pos": "verb",
+     "en": "pay off",
+     "fa": ""
+    },
+    {
+     "id": 930148,
+     "level": "B1",
+     "pos": "verb",
+     "en": "pay back",
+     "fa": ""
+    },
+    {
+     "id": 950403,
+     "level": "B2",
+     "pos": "verb",
+     "en": "cash in",
+     "fa": ""
+    },
+    {
+     "id": 950404,
+     "level": "B2",
+     "pos": "verb",
+     "en": "set aside",
+     "fa": ""
+    },
+    {
+     "id": 950405,
+     "level": "B2",
+     "pos": "verb",
+     "en": "put aside",
+     "fa": ""
+    },
+    {
+     "id": 950406,
+     "level": "B2",
+     "pos": "verb",
+     "en": "splash out",
+     "fa": ""
+    }
+   ]
+  },
+  {
+   "key": "security",
+   "fa": "جرم و امنیت",
+   "en": "Crime & Security",
+   "group": "life",
+   "words": [
+    {
+     "id": 950407,
+     "level": "B2",
+     "pos": "noun",
+     "en": "crime",
+     "fa": ""
+    },
+    {
+     "id": 950408,
+     "level": "B2",
+     "pos": "noun",
+     "en": "criminal",
+     "fa": ""
+    },
+    {
+     "id": 950409,
+     "level": "B2",
+     "pos": "noun",
+     "en": "offender",
+     "fa": ""
+    },
+    {
+     "id": 950410,
+     "level": "B2",
+     "pos": "noun",
+     "en": "felony",
+     "fa": ""
+    },
+    {
+     "id": 950411,
+     "level": "B2",
+     "pos": "noun",
+     "en": "misdemeanour",
+     "fa": ""
+    },
+    {
+     "id": 950412,
+     "level": "B2",
+     "pos": "noun",
+     "en": "theft",
+     "fa": ""
+    },
+    {
+     "id": 950413,
+     "level": "B2",
+     "pos": "noun",
+     "en": "robbery",
+     "fa": ""
+    },
+    {
+     "id": 950414,
+     "level": "B2",
+     "pos": "noun",
+     "en": "burglary",
+     "fa": ""
+    },
+    {
+     "id": 950415,
+     "level": "B2",
+     "pos": "noun",
+     "en": "burglar",
+     "fa": ""
+    },
+    {
+     "id": 950416,
+     "level": "B2",
+     "pos": "noun",
+     "en": "mugging",
+     "fa": ""
+    },
+    {
+     "id": 950417,
+     "level": "B2",
+     "pos": "noun",
+     "en": "mugger",
+     "fa": ""
+    },
+    {
+     "id": 950418,
+     "level": "B2",
+     "pos": "noun",
+     "en": "shoplifting",
+     "fa": ""
+    },
+    {
+     "id": 950419,
+     "level": "B2",
+     "pos": "noun",
+     "en": "shoplifter",
+     "fa": ""
+    },
+    {
+     "id": 950420,
+     "level": "B2",
+     "pos": "noun",
+     "en": "pickpocket",
+     "fa": ""
+    },
+    {
+     "id": 950421,
+     "level": "B2",
+     "pos": "noun",
+     "en": "vandalism",
+     "fa": ""
+    },
+    {
+     "id": 950422,
+     "level": "B2",
+     "pos": "noun",
+     "en": "vandal",
+     "fa": ""
+    },
+    {
+     "id": 950423,
+     "level": "B2",
+     "pos": "noun",
+     "en": "arson",
+     "fa": ""
+    },
+    {
+     "id": 950424,
+     "level": "B2",
+     "pos": "noun",
+     "en": "assault",
+     "fa": ""
+    },
+    {
+     "id": 950425,
+     "level": "B2",
+     "pos": "noun",
+     "en": "murder",
+     "fa": ""
+    },
+    {
+     "id": 950426,
+     "level": "B2",
+     "pos": "noun",
+     "en": "murderer",
+     "fa": ""
+    },
+    {
+     "id": 950427,
+     "level": "B2",
+     "pos": "noun",
+     "en": "manslaughter",
+     "fa": ""
+    },
+    {
+     "id": 950428,
+     "level": "B2",
+     "pos": "noun",
+     "en": "kidnapping",
+     "fa": ""
+    },
+    {
+     "id": 950429,
+     "level": "B2",
+     "pos": "noun",
+     "en": "hostage",
+     "fa": ""
+    },
+    {
+     "id": 950430,
+     "level": "B2",
+     "pos": "noun",
+     "en": "smuggling",
+     "fa": ""
+    },
+    {
+     "id": 950431,
+     "level": "B2",
+     "pos": "noun",
+     "en": "smuggler",
+     "fa": ""
+    },
+    {
+     "id": 950432,
+     "level": "B2",
+     "pos": "noun",
+     "en": "drug dealing",
+     "fa": ""
+    },
+    {
+     "id": 950433,
+     "level": "B2",
+     "pos": "noun",
+     "en": "trafficking",
+     "fa": ""
+    },
+    {
+     "id": 950434,
+     "level": "B2",
+     "pos": "noun",
+     "en": "blackmail",
+     "fa": ""
+    },
+    {
+     "id": 950435,
+     "level": "B2",
+     "pos": "noun",
+     "en": "embezzlement",
+     "fa": ""
+    },
+    {
+     "id": 950436,
+     "level": "B2",
+     "pos": "noun",
+     "en": "forgery",
+     "fa": ""
+    },
+    {
+     "id": 950437,
+     "level": "B2",
+     "pos": "noun",
+     "en": "counterfeit",
+     "fa": ""
+    },
+    {
+     "id": 930056,
+     "level": "B1",
+     "pos": "noun",
+     "en": "hacker",
+     "fa": ""
+    },
+    {
+     "id": 950438,
+     "level": "B2",
+     "pos": "noun",
+     "en": "cybercrime",
+     "fa": ""
+    },
+    {
+     "id": 950439,
+     "level": "B2",
+     "pos": "noun",
+     "en": "identity fraud",
+     "fa": ""
+    },
+    {
+     "id": 500413,
+     "level": "B1",
+     "pos": "noun",
+     "en": "witness",
+     "fa": ""
+    },
+    {
+     "id": 950440,
+     "level": "B2",
+     "pos": "noun",
+     "en": "suspect",
+     "fa": ""
+    },
+    {
+     "id": 704140,
+     "level": "B1",
+     "pos": "noun",
+     "en": "victim",
+     "fa": ""
+    },
+    {
+     "id": 950441,
+     "level": "B2",
+     "pos": "noun",
+     "en": "culprit",
+     "fa": ""
+    },
+    {
+     "id": 950442,
+     "level": "B2",
+     "pos": "noun",
+     "en": "accomplice",
+     "fa": ""
+    },
+    {
+     "id": 950443,
+     "level": "B2",
+     "pos": "noun",
+     "en": "gang",
+     "fa": ""
+    },
+    {
+     "id": 950444,
+     "level": "B2",
+     "pos": "noun",
+     "en": "organised crime",
+     "fa": ""
+    },
+    {
+     "id": 950445,
+     "level": "B2",
+     "pos": "noun",
+     "en": "mafia",
+     "fa": ""
+    },
+    {
+     "id": 500285,
+     "level": "B1",
+     "pos": "noun",
+     "en": "evidence",
+     "fa": ""
+    },
+    {
+     "id": 950446,
+     "level": "B2",
+     "pos": "noun",
+     "en": "clue",
+     "fa": ""
+    },
+    {
+     "id": 950447,
+     "level": "B2",
+     "pos": "noun",
+     "en": "fingerprint",
+     "fa": ""
+    },
+    {
+     "id": 950448,
+     "level": "B2",
+     "pos": "noun",
+     "en": "alibi",
+     "fa": ""
+    },
+    {
+     "id": 950449,
+     "level": "B2",
+     "pos": "noun",
+     "en": "motive",
+     "fa": ""
+    },
+    {
+     "id": 950450,
+     "level": "B2",
+     "pos": "noun",
+     "en": "detective",
+     "fa": ""
+    },
+    {
+     "id": 950451,
+     "level": "B2",
+     "pos": "noun",
+     "en": "inspector",
+     "fa": ""
+    },
+    {
+     "id": 910246,
+     "level": "A2",
+     "pos": "noun",
+     "en": "police officer",
+     "fa": ""
+    },
+    {
+     "id": 950452,
+     "level": "B2",
+     "pos": "noun",
+     "en": "patrol",
+     "fa": ""
+    },
+    {
+     "id": 950453,
+     "level": "B2",
+     "pos": "noun",
+     "en": "warrant",
+     "fa": ""
+    },
+    {
+     "id": 950454,
+     "level": "B2",
+     "pos": "noun",
+     "en": "interrogation",
+     "fa": ""
+    },
+    {
+     "id": 950455,
+     "level": "B2",
+     "pos": "noun",
+     "en": "confession",
+     "fa": ""
+    },
+    {
+     "id": 703401,
+     "level": "A1",
+     "pos": "noun",
+     "en": "sentence",
+     "fa": ""
+    },
+    {
+     "id": 950456,
+     "level": "B2",
+     "pos": "noun",
+     "en": "fine",
+     "fa": ""
+    },
+    {
+     "id": 950457,
+     "level": "B2",
+     "pos": "noun",
+     "en": "community service",
+     "fa": ""
+    },
+    {
+     "id": 950458,
+     "level": "B2",
+     "pos": "noun",
+     "en": "life sentence",
+     "fa": ""
+    },
+    {
+     "id": 950459,
+     "level": "B2",
+     "pos": "noun",
+     "en": "death penalty",
+     "fa": ""
+    },
+    {
+     "id": 950460,
+     "level": "B2",
+     "pos": "noun",
+     "en": "prison",
+     "fa": ""
+    },
+    {
+     "id": 950461,
+     "level": "B2",
+     "pos": "noun",
+     "en": "prisoner",
+     "fa": ""
+    },
+    {
+     "id": 950462,
+     "level": "B2",
+     "pos": "noun",
+     "en": "inmate",
+     "fa": ""
+    },
+    {
+     "id": 950463,
+     "level": "B2",
+     "pos": "noun",
+     "en": "parole",
+     "fa": ""
+    },
+    {
+     "id": 950464,
+     "level": "B2",
+     "pos": "noun",
+     "en": "reoffending",
+     "fa": ""
+    },
+    {
+     "id": 950465,
+     "level": "B2",
+     "pos": "noun",
+     "en": "deterrent",
+     "fa": ""
+    },
+    {
+     "id": 950466,
+     "level": "B2",
+     "pos": "noun",
+     "en": "crime rate",
+     "fa": ""
+    },
+    {
+     "id": 950467,
+     "level": "B2",
+     "pos": "noun",
+     "en": "neighbourhood watch",
+     "fa": ""
+    },
+    {
+     "id": 920498,
+     "level": "A2",
+     "pos": "noun",
+     "en": "security guard",
+     "fa": ""
+    },
+    {
+     "id": 950468,
+     "level": "B2",
+     "pos": "noun",
+     "en": "CCTV",
+     "fa": ""
+    },
+    {
+     "id": 950469,
+     "level": "B2",
+     "pos": "noun",
+     "en": "alarm",
+     "fa": ""
+    },
+    {
+     "id": 950470,
+     "level": "B2",
+     "pos": "noun",
+     "en": "burglar alarm",
+     "fa": ""
+    },
+    {
+     "id": 950471,
+     "level": "B2",
+     "pos": "noun",
+     "en": "lock",
+     "fa": ""
+    },
+    {
+     "id": 950472,
+     "level": "B2",
+     "pos": "noun",
+     "en": "safe",
+     "fa": ""
+    },
+    {
+     "id": 920529,
+     "level": "A2",
+     "pos": "noun",
+     "en": "safety",
+     "fa": ""
+    },
+    {
+     "id": 950473,
+     "level": "B2",
+     "pos": "noun",
+     "en": "bomb",
+     "fa": ""
+    },
+    {
+     "id": 950474,
+     "level": "B2",
+     "pos": "noun",
+     "en": "threat",
+     "fa": ""
+    },
+    {
+     "id": 950475,
+     "level": "B2",
+     "pos": "noun",
+     "en": "emergency services",
+     "fa": ""
+    },
+    {
+     "id": 920472,
+     "level": "A2",
+     "pos": "noun",
+     "en": "firefighter",
+     "fa": ""
+    },
+    {
+     "id": 701769,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "guilty",
+     "fa": ""
+    },
+    {
+     "id": 950476,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "suspicious",
+     "fa": ""
+    },
+    {
+     "id": 920296,
+     "level": "A2",
+     "pos": "adjective",
+     "en": "dangerous",
+     "fa": ""
+    },
+    {
+     "id": 950477,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "armed",
+     "fa": ""
+    },
+    {
+     "id": 950478,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "dishonest",
+     "fa": ""
+    },
+    {
+     "id": 950479,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "corrupt",
+     "fa": ""
+    },
+    {
+     "id": 950480,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "illicit",
+     "fa": ""
+    },
+    {
+     "id": 950481,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "unlawful",
+     "fa": ""
+    },
+    {
+     "id": 950482,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "notorious",
+     "fa": ""
+    },
+    {
+     "id": 950483,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "unsafe",
+     "fa": ""
+    },
+    {
+     "id": 950484,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "deadly",
+     "fa": ""
+    },
+    {
+     "id": 950485,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "anonymous",
+     "fa": ""
+    },
+    {
+     "id": 950486,
+     "level": "B2",
+     "pos": "verb",
+     "en": "commit",
+     "fa": ""
+    },
+    {
+     "id": 950487,
+     "level": "B2",
+     "pos": "verb",
+     "en": "steal",
+     "fa": ""
+    },
+    {
+     "id": 950488,
+     "level": "B2",
+     "pos": "verb",
+     "en": "rob",
+     "fa": ""
+    },
+    {
+     "id": 950489,
+     "level": "B2",
+     "pos": "verb",
+     "en": "burgle",
+     "fa": ""
+    },
+    {
+     "id": 950490,
+     "level": "B2",
+     "pos": "verb",
+     "en": "mug",
+     "fa": ""
+    },
+    {
+     "id": 950491,
+     "level": "B2",
+     "pos": "verb",
+     "en": "shoplift",
+     "fa": ""
+    },
+    {
+     "id": 950492,
+     "level": "B2",
+     "pos": "verb",
+     "en": "vandalise",
+     "fa": ""
+    },
+    {
+     "id": 950493,
+     "level": "B2",
+     "pos": "verb",
+     "en": "kidnap",
+     "fa": ""
+    },
+    {
+     "id": 950494,
+     "level": "B2",
+     "pos": "verb",
+     "en": "smuggle",
+     "fa": ""
+    },
+    {
+     "id": 950495,
+     "level": "B2",
+     "pos": "verb",
+     "en": "bribe",
+     "fa": ""
+    },
+    {
+     "id": 950496,
+     "level": "B2",
+     "pos": "verb",
+     "en": "forge",
+     "fa": ""
+    },
+    {
+     "id": 950497,
+     "level": "B2",
+     "pos": "verb",
+     "en": "cheat",
+     "fa": ""
+    },
+    {
+     "id": 950498,
+     "level": "B2",
+     "pos": "verb",
+     "en": "deceive",
+     "fa": ""
+    },
+    {
+     "id": 950499,
+     "level": "B2",
+     "pos": "verb",
+     "en": "defraud",
+     "fa": ""
+    },
+    {
+     "id": 950500,
+     "level": "B2",
+     "pos": "verb",
+     "en": "detain",
+     "fa": ""
+    },
+    {
+     "id": 950501,
+     "level": "B2",
+     "pos": "verb",
+     "en": "imprison",
+     "fa": ""
+    },
+    {
+     "id": 950502,
+     "level": "B2",
+     "pos": "verb",
+     "en": "release",
+     "fa": ""
+    },
+    {
+     "id": 920091,
+     "level": "A2",
+     "pos": "verb",
+     "en": "investigate",
+     "fa": ""
+    },
+    {
+     "id": 950503,
+     "level": "B2",
+     "pos": "verb",
+     "en": "interrogate",
+     "fa": ""
+    },
+    {
+     "id": 950504,
+     "level": "B2",
+     "pos": "verb",
+     "en": "confess",
+     "fa": ""
+    },
+    {
+     "id": 950505,
+     "level": "B2",
+     "pos": "verb",
+     "en": "prosecute",
+     "fa": ""
+    },
+    {
+     "id": 950506,
+     "level": "B2",
+     "pos": "verb",
+     "en": "defend",
+     "fa": ""
+    },
+    {
+     "id": 920502,
+     "level": "A2",
+     "pos": "verb",
+     "en": "protect",
+     "fa": ""
+    },
+    {
+     "id": 920536,
+     "level": "A2",
+     "pos": "verb",
+     "en": "escape",
+     "fa": ""
+    },
+    {
+     "id": 950507,
+     "level": "B2",
+     "pos": "verb",
+     "en": "flee",
+     "fa": ""
+    },
+    {
+     "id": 950508,
+     "level": "B2",
+     "pos": "verb",
+     "en": "pursue",
+     "fa": ""
+    },
+    {
+     "id": 950509,
+     "level": "B2",
+     "pos": "verb",
+     "en": "report",
+     "fa": ""
+    },
+    {
+     "id": 950510,
+     "level": "B2",
+     "pos": "verb",
+     "en": "deter",
+     "fa": ""
+    },
+    {
+     "id": 500352,
+     "level": "B1",
+     "pos": "verb",
+     "en": "prevent",
+     "fa": ""
+    },
+    {
+     "id": 950511,
+     "level": "B2",
+     "pos": "verb",
+     "en": "trespass",
+     "fa": ""
+    }
+   ]
   }
  ]
 }
