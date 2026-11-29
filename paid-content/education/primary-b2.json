@@ -16678,6 +16678,1388 @@
      "fa": ""
     }
    ]
+  },
+  {
+   "key": "link_contrast",
+   "fa": "تضاد و استثنا",
+   "en": "Linking Words: Contrast & Concession",
+   "group": "life",
+   "words": [
+    {
+     "id": 700154,
+     "level": "A2",
+     "pos": "conjunction",
+     "en": "although",
+     "fa": ""
+    },
+    {
+     "id": 930222,
+     "level": "B1",
+     "pos": "conjunction",
+     "en": "even though",
+     "fa": ""
+    },
+    {
+     "id": 932169,
+     "level": "B1",
+     "pos": "conjunction",
+     "en": "though",
+     "fa": ""
+    },
+    {
+     "id": 704213,
+     "level": "B2",
+     "pos": "conjunction",
+     "en": "whereas",
+     "fa": ""
+    },
+    {
+     "id": 704218,
+     "level": "A2",
+     "pos": "conjunction",
+     "en": "while",
+     "fa": ""
+    },
+    {
+     "id": 951100,
+     "level": "B2",
+     "pos": "conjunction",
+     "en": "whilst",
+     "fa": ""
+    },
+    {
+     "id": 951101,
+     "level": "B2",
+     "pos": "conjunction",
+     "en": "but",
+     "fa": ""
+    },
+    {
+     "id": 951102,
+     "level": "B2",
+     "pos": "conjunction",
+     "en": "yet",
+     "fa": ""
+    },
+    {
+     "id": 704076,
+     "level": "B1",
+     "pos": "conjunction",
+     "en": "unless",
+     "fa": ""
+    },
+    {
+     "id": 951103,
+     "level": "B2",
+     "pos": "conjunction",
+     "en": "provided that",
+     "fa": ""
+    },
+    {
+     "id": 932177,
+     "level": "B1",
+     "pos": "conjunction",
+     "en": "as long as",
+     "fa": ""
+    },
+    {
+     "id": 951104,
+     "level": "B2",
+     "pos": "conjunction",
+     "en": "even if",
+     "fa": ""
+    },
+    {
+     "id": 932174,
+     "level": "B1",
+     "pos": "conjunction",
+     "en": "whether",
+     "fa": ""
+    },
+    {
+     "id": 951105,
+     "level": "B2",
+     "pos": "conjunction",
+     "en": "in case",
+     "fa": ""
+    },
+    {
+     "id": 951106,
+     "level": "B2",
+     "pos": "conjunction",
+     "en": "as though",
+     "fa": ""
+    },
+    {
+     "id": 701876,
+     "level": "A1",
+     "pos": "adverb",
+     "en": "however",
+     "fa": ""
+    },
+    {
+     "id": 703667,
+     "level": "A1",
+     "pos": "adverb",
+     "en": "still",
+     "fa": ""
+    },
+    {
+     "id": 702025,
+     "level": "A2",
+     "pos": "adverb",
+     "en": "instead",
+     "fa": ""
+    },
+    {
+     "id": 951107,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "otherwise",
+     "fa": ""
+    },
+    {
+     "id": 951108,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "on the contrary",
+     "fa": ""
+    },
+    {
+     "id": 951109,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "by contrast",
+     "fa": ""
+    },
+    {
+     "id": 951110,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "in contrast",
+     "fa": ""
+    },
+    {
+     "id": 951111,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "on the other hand",
+     "fa": ""
+    },
+    {
+     "id": 951112,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "then again",
+     "fa": ""
+    },
+    {
+     "id": 951113,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "even so",
+     "fa": ""
+    },
+    {
+     "id": 951114,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "all the same",
+     "fa": ""
+    },
+    {
+     "id": 951115,
+     "level": "C1",
+     "pos": "adverb",
+     "en": "admittedly",
+     "fa": ""
+    },
+    {
+     "id": 951116,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "granted",
+     "fa": ""
+    },
+    {
+     "id": 700195,
+     "level": "A2",
+     "pos": "adverb",
+     "en": "anyway",
+     "fa": ""
+    },
+    {
+     "id": 932100,
+     "level": "B1",
+     "pos": "adverb",
+     "en": "at least",
+     "fa": ""
+    },
+    {
+     "id": 932081,
+     "level": "B1",
+     "pos": "adverb",
+     "en": "rather",
+     "fa": ""
+    },
+    {
+     "id": 951117,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "alternatively",
+     "fa": ""
+    },
+    {
+     "id": 951118,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "in fact",
+     "fa": ""
+    },
+    {
+     "id": 700064,
+     "level": "A2",
+     "pos": "adverb",
+     "en": "actually",
+     "fa": ""
+    },
+    {
+     "id": 951119,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "if anything",
+     "fa": ""
+    },
+    {
+     "id": 701065,
+     "level": "B1",
+     "pos": "preposition",
+     "en": "despite",
+     "fa": ""
+    },
+    {
+     "id": 932025,
+     "level": "B1",
+     "pos": "preposition",
+     "en": "in spite of",
+     "fa": ""
+    },
+    {
+     "id": 951120,
+     "level": "B2",
+     "pos": "preposition",
+     "en": "regardless of",
+     "fa": ""
+    },
+    {
+     "id": 932027,
+     "level": "B1",
+     "pos": "preposition",
+     "en": "apart from",
+     "fa": ""
+    },
+    {
+     "id": 951121,
+     "level": "B2",
+     "pos": "preposition",
+     "en": "aside from",
+     "fa": ""
+    },
+    {
+     "id": 951122,
+     "level": "B2",
+     "pos": "preposition",
+     "en": "except for",
+     "fa": ""
+    },
+    {
+     "id": 951123,
+     "level": "B2",
+     "pos": "preposition",
+     "en": "other than",
+     "fa": ""
+    },
+    {
+     "id": 951124,
+     "level": "B2",
+     "pos": "preposition",
+     "en": "unlike",
+     "fa": ""
+    },
+    {
+     "id": 951125,
+     "level": "B2",
+     "pos": "preposition",
+     "en": "rather than",
+     "fa": ""
+    },
+    {
+     "id": 932022,
+     "level": "A2",
+     "pos": "preposition",
+     "en": "instead of",
+     "fa": ""
+    },
+    {
+     "id": 951126,
+     "level": "B2",
+     "pos": "preposition",
+     "en": "as opposed to",
+     "fa": ""
+    },
+    {
+     "id": 951127,
+     "level": "C1",
+     "pos": "preposition",
+     "en": "contrary to",
+     "fa": ""
+    },
+    {
+     "id": 951128,
+     "level": "C1",
+     "pos": "preposition",
+     "en": "notwithstanding",
+     "fa": ""
+    },
+    {
+     "id": 951129,
+     "level": "B2",
+     "pos": "preposition",
+     "en": "with the exception of",
+     "fa": ""
+    },
+    {
+     "id": 951130,
+     "level": "B2",
+     "pos": "other",
+     "en": "on the one hand",
+     "fa": ""
+    },
+    {
+     "id": 951131,
+     "level": "B2",
+     "pos": "other",
+     "en": "to be fair",
+     "fa": ""
+    },
+    {
+     "id": 951132,
+     "level": "B2",
+     "pos": "other",
+     "en": "having said that",
+     "fa": ""
+    },
+    {
+     "id": 951133,
+     "level": "B2",
+     "pos": "other",
+     "en": "that said",
+     "fa": ""
+    },
+    {
+     "id": 951134,
+     "level": "C1",
+     "pos": "other",
+     "en": "be that as it may",
+     "fa": ""
+    },
+    {
+     "id": 951135,
+     "level": "C1",
+     "pos": "other",
+     "en": "for all that",
+     "fa": ""
+    },
+    {
+     "id": 951136,
+     "level": "B2",
+     "pos": "other",
+     "en": "much as",
+     "fa": ""
+    },
+    {
+     "id": 951137,
+     "level": "B2",
+     "pos": "other",
+     "en": "no matter how",
+     "fa": ""
+    },
+    {
+     "id": 951138,
+     "level": "B2",
+     "pos": "other",
+     "en": "in any case",
+     "fa": ""
+    },
+    {
+     "id": 951139,
+     "level": "B2",
+     "pos": "other",
+     "en": "at any rate",
+     "fa": ""
+    }
+   ]
+  },
+  {
+   "key": "link_cause",
+   "fa": "علت، نتیجه و هدف",
+   "en": "Linking Words: Cause, Result & Purpose",
+   "group": "life",
+   "words": [
+    {
+     "id": 700362,
+     "level": "A1",
+     "pos": "conjunction",
+     "en": "because",
+     "fa": ""
+    },
+    {
+     "id": 932173,
+     "level": "A2",
+     "pos": "conjunction",
+     "en": "since",
+     "fa": ""
+    },
+    {
+     "id": 932172,
+     "level": "B1",
+     "pos": "conjunction",
+     "en": "as",
+     "fa": ""
+    },
+    {
+     "id": 932179,
+     "level": "B1",
+     "pos": "conjunction",
+     "en": "so that",
+     "fa": ""
+    },
+    {
+     "id": 951140,
+     "level": "C1",
+     "pos": "conjunction",
+     "en": "in order that",
+     "fa": ""
+    },
+    {
+     "id": 932167,
+     "level": "A1",
+     "pos": "conjunction",
+     "en": "so",
+     "fa": ""
+    },
+    {
+     "id": 932178,
+     "level": "B1",
+     "pos": "conjunction",
+     "en": "in order to",
+     "fa": ""
+    },
+    {
+     "id": 951141,
+     "level": "B2",
+     "pos": "conjunction",
+     "en": "now that",
+     "fa": ""
+    },
+    {
+     "id": 951142,
+     "level": "B2",
+     "pos": "conjunction",
+     "en": "given that",
+     "fa": ""
+    },
+    {
+     "id": 951143,
+     "level": "B2",
+     "pos": "conjunction",
+     "en": "seeing that",
+     "fa": ""
+    },
+    {
+     "id": 951144,
+     "level": "C1",
+     "pos": "conjunction",
+     "en": "on the grounds that",
+     "fa": ""
+    },
+    {
+     "id": 951145,
+     "level": "C1",
+     "pos": "conjunction",
+     "en": "lest",
+     "fa": ""
+    },
+    {
+     "id": 932168,
+     "level": "A1",
+     "pos": "conjunction",
+     "en": "if",
+     "fa": ""
+    },
+    {
+     "id": 951146,
+     "level": "B2",
+     "pos": "conjunction",
+     "en": "so as to",
+     "fa": ""
+    },
+    {
+     "id": 703884,
+     "level": "B1",
+     "pos": "adverb",
+     "en": "therefore",
+     "fa": ""
+    },
+    {
+     "id": 951147,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "as a result",
+     "fa": ""
+    },
+    {
+     "id": 951148,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "for this reason",
+     "fa": ""
+    },
+    {
+     "id": 951149,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "that is why",
+     "fa": ""
+    },
+    {
+     "id": 951150,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "as a consequence",
+     "fa": ""
+    },
+    {
+     "id": 951151,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "in that case",
+     "fa": ""
+    },
+    {
+     "id": 951152,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "in the end",
+     "fa": ""
+    },
+    {
+     "id": 951153,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "naturally",
+     "fa": ""
+    },
+    {
+     "id": 702605,
+     "level": "B1",
+     "pos": "adverb",
+     "en": "obviously",
+     "fa": ""
+    },
+    {
+     "id": 932070,
+     "level": "B1",
+     "pos": "adverb",
+     "en": "clearly",
+     "fa": ""
+    },
+    {
+     "id": 932023,
+     "level": "B1",
+     "pos": "preposition",
+     "en": "because of",
+     "fa": ""
+    },
+    {
+     "id": 951154,
+     "level": "B2",
+     "pos": "preposition",
+     "en": "due to",
+     "fa": ""
+    },
+    {
+     "id": 951155,
+     "level": "B2",
+     "pos": "preposition",
+     "en": "owing to",
+     "fa": ""
+    },
+    {
+     "id": 951156,
+     "level": "B2",
+     "pos": "preposition",
+     "en": "thanks to",
+     "fa": ""
+    },
+    {
+     "id": 951157,
+     "level": "B2",
+     "pos": "preposition",
+     "en": "on account of",
+     "fa": ""
+    },
+    {
+     "id": 951158,
+     "level": "B2",
+     "pos": "preposition",
+     "en": "as a result of",
+     "fa": ""
+    },
+    {
+     "id": 951159,
+     "level": "B2",
+     "pos": "preposition",
+     "en": "as a consequence of",
+     "fa": ""
+    },
+    {
+     "id": 951160,
+     "level": "B2",
+     "pos": "preposition",
+     "en": "in view of",
+     "fa": ""
+    },
+    {
+     "id": 951161,
+     "level": "B2",
+     "pos": "preposition",
+     "en": "in the light of",
+     "fa": ""
+    },
+    {
+     "id": 951162,
+     "level": "B2",
+     "pos": "preposition",
+     "en": "with a view to",
+     "fa": ""
+    },
+    {
+     "id": 951163,
+     "level": "B2",
+     "pos": "preposition",
+     "en": "for the sake of",
+     "fa": ""
+    },
+    {
+     "id": 951164,
+     "level": "B2",
+     "pos": "preposition",
+     "en": "in the event of",
+     "fa": ""
+    },
+    {
+     "id": 951165,
+     "level": "B2",
+     "pos": "preposition",
+     "en": "in case of",
+     "fa": ""
+    },
+    {
+     "id": 951166,
+     "level": "B2",
+     "pos": "preposition",
+     "en": "with regard to",
+     "fa": ""
+    },
+    {
+     "id": 951167,
+     "level": "B2",
+     "pos": "other",
+     "en": "leads to",
+     "fa": ""
+    },
+    {
+     "id": 951168,
+     "level": "B2",
+     "pos": "other",
+     "en": "results in",
+     "fa": ""
+    },
+    {
+     "id": 951169,
+     "level": "B2",
+     "pos": "other",
+     "en": "gives rise to",
+     "fa": ""
+    },
+    {
+     "id": 951170,
+     "level": "B2",
+     "pos": "other",
+     "en": "is caused by",
+     "fa": ""
+    },
+    {
+     "id": 951171,
+     "level": "B2",
+     "pos": "other",
+     "en": "is the result of",
+     "fa": ""
+    },
+    {
+     "id": 951172,
+     "level": "B2",
+     "pos": "other",
+     "en": "is due to",
+     "fa": ""
+    },
+    {
+     "id": 951173,
+     "level": "B2",
+     "pos": "other",
+     "en": "stems from",
+     "fa": ""
+    },
+    {
+     "id": 951174,
+     "level": "B2",
+     "pos": "other",
+     "en": "brings about",
+     "fa": ""
+    },
+    {
+     "id": 951175,
+     "level": "B2",
+     "pos": "other",
+     "en": "contributes to",
+     "fa": ""
+    },
+    {
+     "id": 951176,
+     "level": "B2",
+     "pos": "other",
+     "en": "is a consequence of",
+     "fa": ""
+    },
+    {
+     "id": 951177,
+     "level": "B2",
+     "pos": "other",
+     "en": "on the grounds of",
+     "fa": ""
+    },
+    {
+     "id": 951178,
+     "level": "B2",
+     "pos": "other",
+     "en": "for fear of",
+     "fa": ""
+    },
+    {
+     "id": 951179,
+     "level": "B2",
+     "pos": "other",
+     "en": "so much so that",
+     "fa": ""
+    },
+    {
+     "id": 951180,
+     "level": "B2",
+     "pos": "other",
+     "en": "such that",
+     "fa": ""
+    }
+   ]
+  },
+  {
+   "key": "link_discourse",
+   "fa": "افزودن، ترتیب و جمع‌بندی",
+   "en": "Linking Words: Addition, Sequence & Summing Up",
+   "group": "life",
+   "words": [
+    {
+     "id": 700389,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "besides",
+     "fa": ""
+    },
+    {
+     "id": 951181,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "in addition",
+     "fa": ""
+    },
+    {
+     "id": 951182,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "additionally",
+     "fa": ""
+    },
+    {
+     "id": 932101,
+     "level": "A2",
+     "pos": "adverb",
+     "en": "also",
+     "fa": ""
+    },
+    {
+     "id": 932102,
+     "level": "A2",
+     "pos": "adverb",
+     "en": "as well",
+     "fa": ""
+    },
+    {
+     "id": 900437,
+     "level": "A1",
+     "pos": "adverb",
+     "en": "too",
+     "fa": ""
+    },
+    {
+     "id": 951183,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "what is more",
+     "fa": ""
+    },
+    {
+     "id": 951184,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "not only that",
+     "fa": ""
+    },
+    {
+     "id": 951185,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "equally",
+     "fa": ""
+    },
+    {
+     "id": 951186,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "likewise",
+     "fa": ""
+    },
+    {
+     "id": 951187,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "similarly",
+     "fa": ""
+    },
+    {
+     "id": 951188,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "in the same way",
+     "fa": ""
+    },
+    {
+     "id": 701554,
+     "level": "A2",
+     "pos": "adverb",
+     "en": "firstly",
+     "fa": ""
+    },
+    {
+     "id": 951189,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "secondly",
+     "fa": ""
+    },
+    {
+     "id": 951190,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "thirdly",
+     "fa": ""
+    },
+    {
+     "id": 701541,
+     "level": "A2",
+     "pos": "adverb",
+     "en": "finally",
+     "fa": ""
+    },
+    {
+     "id": 951191,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "lastly",
+     "fa": ""
+    },
+    {
+     "id": 951192,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "next",
+     "fa": ""
+    },
+    {
+     "id": 932058,
+     "level": "B1",
+     "pos": "adverb",
+     "en": "then",
+     "fa": ""
+    },
+    {
+     "id": 700104,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "afterwards",
+     "fa": ""
+    },
+    {
+     "id": 702368,
+     "level": "B1",
+     "pos": "adverb",
+     "en": "meanwhile",
+     "fa": ""
+    },
+    {
+     "id": 951193,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "previously",
+     "fa": ""
+    },
+    {
+     "id": 951194,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "initially",
+     "fa": ""
+    },
+    {
+     "id": 951195,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "to begin with",
+     "fa": ""
+    },
+    {
+     "id": 951196,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "in the first place",
+     "fa": ""
+    },
+    {
+     "id": 951197,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "above all",
+     "fa": ""
+    },
+    {
+     "id": 951198,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "in particular",
+     "fa": ""
+    },
+    {
+     "id": 932091,
+     "level": "B1",
+     "pos": "adverb",
+     "en": "especially",
+     "fa": ""
+    },
+    {
+     "id": 951199,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "for example",
+     "fa": ""
+    },
+    {
+     "id": 951200,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "for instance",
+     "fa": ""
+    },
+    {
+     "id": 951201,
+     "level": "B2",
+     "pos": "preposition",
+     "en": "such as",
+     "fa": ""
+    },
+    {
+     "id": 951202,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "in other words",
+     "fa": ""
+    },
+    {
+     "id": 951203,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "that is",
+     "fa": ""
+    },
+    {
+     "id": 951204,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "to put it another way",
+     "fa": ""
+    },
+    {
+     "id": 951205,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "in short",
+     "fa": ""
+    },
+    {
+     "id": 951206,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "in brief",
+     "fa": ""
+    },
+    {
+     "id": 951207,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "in conclusion",
+     "fa": ""
+    },
+    {
+     "id": 951208,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "to sum up",
+     "fa": ""
+    },
+    {
+     "id": 951209,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "all in all",
+     "fa": ""
+    },
+    {
+     "id": 951210,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "on the whole",
+     "fa": ""
+    },
+    {
+     "id": 951211,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "in general",
+     "fa": ""
+    },
+    {
+     "id": 951212,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "generally speaking",
+     "fa": ""
+    },
+    {
+     "id": 951213,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "broadly speaking",
+     "fa": ""
+    },
+    {
+     "id": 951214,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "by and large",
+     "fa": ""
+    },
+    {
+     "id": 951215,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "frankly",
+     "fa": ""
+    },
+    {
+     "id": 930223,
+     "level": "B1",
+     "pos": "adverb",
+     "en": "honestly",
+     "fa": ""
+    },
+    {
+     "id": 951216,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "basically",
+     "fa": ""
+    },
+    {
+     "id": 951217,
+     "level": "C1",
+     "pos": "adverb",
+     "en": "undeniably",
+     "fa": ""
+    },
+    {
+     "id": 951218,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "surely",
+     "fa": ""
+    },
+    {
+     "id": 951219,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "indeed",
+     "fa": ""
+    },
+    {
+     "id": 951220,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "as a matter of fact",
+     "fa": ""
+    },
+    {
+     "id": 951221,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "to a certain extent",
+     "fa": ""
+    },
+    {
+     "id": 951222,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "to some extent",
+     "fa": ""
+    },
+    {
+     "id": 951223,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "up to a point",
+     "fa": ""
+    },
+    {
+     "id": 951224,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "for the most part",
+     "fa": ""
+    },
+    {
+     "id": 702796,
+     "level": "B1",
+     "pos": "adverb",
+     "en": "personally",
+     "fa": ""
+    },
+    {
+     "id": 951225,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "incidentally",
+     "fa": ""
+    },
+    {
+     "id": 951226,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "by the way",
+     "fa": ""
+    },
+    {
+     "id": 951227,
+     "level": "B2",
+     "pos": "preposition",
+     "en": "as for",
+     "fa": ""
+    },
+    {
+     "id": 951228,
+     "level": "B2",
+     "pos": "preposition",
+     "en": "as regards",
+     "fa": ""
+    },
+    {
+     "id": 951229,
+     "level": "B2",
+     "pos": "preposition",
+     "en": "regarding",
+     "fa": ""
+    },
+    {
+     "id": 951230,
+     "level": "B2",
+     "pos": "preposition",
+     "en": "with reference to",
+     "fa": ""
+    },
+    {
+     "id": 951231,
+     "level": "B2",
+     "pos": "preposition",
+     "en": "according to",
+     "fa": ""
+    },
+    {
+     "id": 951232,
+     "level": "B2",
+     "pos": "other",
+     "en": "in my opinion",
+     "fa": ""
+    },
+    {
+     "id": 951233,
+     "level": "B2",
+     "pos": "other",
+     "en": "from my point of view",
+     "fa": ""
+    },
+    {
+     "id": 951234,
+     "level": "B2",
+     "pos": "other",
+     "en": "as far as I am concerned",
+     "fa": ""
+    },
+    {
+     "id": 951235,
+     "level": "B2",
+     "pos": "other",
+     "en": "as far as I know",
+     "fa": ""
+    },
+    {
+     "id": 951236,
+     "level": "B2",
+     "pos": "other",
+     "en": "it seems that",
+     "fa": ""
+    },
+    {
+     "id": 951237,
+     "level": "B2",
+     "pos": "other",
+     "en": "it appears that",
+     "fa": ""
+    },
+    {
+     "id": 951238,
+     "level": "B2",
+     "pos": "other",
+     "en": "it is widely believed that",
+     "fa": ""
+    },
+    {
+     "id": 951239,
+     "level": "B2",
+     "pos": "other",
+     "en": "it goes without saying that",
+     "fa": ""
+    },
+    {
+     "id": 951240,
+     "level": "B2",
+     "pos": "other",
+     "en": "needless to say",
+     "fa": ""
+    },
+    {
+     "id": 951241,
+     "level": "B2",
+     "pos": "other",
+     "en": "not to mention",
+     "fa": ""
+    },
+    {
+     "id": 951242,
+     "level": "B2",
+     "pos": "other",
+     "en": "let alone",
+     "fa": ""
+    },
+    {
+     "id": 951243,
+     "level": "B2",
+     "pos": "preposition",
+     "en": "as well as",
+     "fa": ""
+    },
+    {
+     "id": 951244,
+     "level": "B2",
+     "pos": "preposition",
+     "en": "along with",
+     "fa": ""
+    },
+    {
+     "id": 951245,
+     "level": "B2",
+     "pos": "preposition",
+     "en": "together with",
+     "fa": ""
+    },
+    {
+     "id": 951246,
+     "level": "B2",
+     "pos": "preposition",
+     "en": "in terms of",
+     "fa": ""
+    },
+    {
+     "id": 951247,
+     "level": "B2",
+     "pos": "preposition",
+     "en": "in relation to",
+     "fa": ""
+    },
+    {
+     "id": 951248,
+     "level": "B2",
+     "pos": "preposition",
+     "en": "in the case of",
+     "fa": ""
+    },
+    {
+     "id": 951249,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "as a rule",
+     "fa": ""
+    },
+    {
+     "id": 951250,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "more often than not",
+     "fa": ""
+    },
+    {
+     "id": 951251,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "sooner or later",
+     "fa": ""
+    }
+   ]
   }
  ]
 }

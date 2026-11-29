@@ -142,6 +142,10 @@ const Map<String, TopicVisual> _dict = {
   'acad_verbs': TopicVisual(Icons.edit_note_rounded, _purple),
   'acad_nouns': TopicVisual(Icons.lightbulb_rounded, _gold),
   'acad_adj': TopicVisual(Icons.tune_rounded, _teal),
+  // 🔗 Linking words (B2)
+  'link_contrast': TopicVisual(Icons.call_split_rounded, _orange),
+  'link_cause': TopicVisual(Icons.account_tree_rounded, _blue),
+  'link_discourse': TopicVisual(Icons.linear_scale_rounded, _green),
 };
 
 const Map<String, TopicVisual> _slang = {
