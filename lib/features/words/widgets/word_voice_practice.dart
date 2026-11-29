@@ -282,9 +282,14 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
           borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setS) => SafeArea(
-          child: ConstrainedBox(
+          // 📐 ارتفاع از خودِ فضای در دسترسِ شیت گرفته می‌شود (نه از کلِ صفحه)؛
+          // وگرنه وقتی شیت زیرِ هدر / بالای نوارِ پخش باز می‌شود، بالایش بیرونِ کادر می‌افتد.
+          child: LayoutBuilder(
+            builder: (ctx2, box) => ConstrainedBox(
             constraints: BoxConstraints(
-                maxHeight: MediaQuery.of(ctx).size.height * 0.8),
+                maxHeight: box.maxHeight.isFinite
+                    ? box.maxHeight * 0.92
+                    : MediaQuery.of(ctx).size.height * 0.8),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -445,6 +450,7 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
                   ),
                 ),
               ],
+            ),
             ),
           ),
         ),
