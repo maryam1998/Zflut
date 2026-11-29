@@ -11660,6 +11660,2613 @@
      "fa": ""
     }
    ]
+  },
+  {
+   "key": "energy",
+   "fa": "انرژی و سوخت",
+   "en": "Energy & Resources",
+   "group": "life",
+   "words": [
+    {
+     "id": 920063,
+     "level": "A2",
+     "pos": "noun",
+     "en": "energy",
+     "fa": ""
+    },
+    {
+     "id": 950512,
+     "level": "B2",
+     "pos": "noun",
+     "en": "power",
+     "fa": ""
+    },
+    {
+     "id": 920696,
+     "level": "A2",
+     "pos": "noun",
+     "en": "oil",
+     "fa": ""
+    },
+    {
+     "id": 950513,
+     "level": "B2",
+     "pos": "noun",
+     "en": "natural gas",
+     "fa": ""
+    },
+    {
+     "id": 702801,
+     "level": "A2",
+     "pos": "noun",
+     "en": "petrol",
+     "fa": ""
+    },
+    {
+     "id": 950514,
+     "level": "B2",
+     "pos": "noun",
+     "en": "diesel",
+     "fa": ""
+    },
+    {
+     "id": 930062,
+     "level": "B1",
+     "pos": "noun",
+     "en": "solar power",
+     "fa": ""
+    },
+    {
+     "id": 920565,
+     "level": "A2",
+     "pos": "noun",
+     "en": "solar panel",
+     "fa": ""
+    },
+    {
+     "id": 920566,
+     "level": "A2",
+     "pos": "noun",
+     "en": "wind turbine",
+     "fa": ""
+    },
+    {
+     "id": 950515,
+     "level": "B2",
+     "pos": "noun",
+     "en": "hydroelectric power",
+     "fa": ""
+    },
+    {
+     "id": 950516,
+     "level": "B2",
+     "pos": "noun",
+     "en": "dam",
+     "fa": ""
+    },
+    {
+     "id": 950517,
+     "level": "B2",
+     "pos": "noun",
+     "en": "geothermal energy",
+     "fa": ""
+    },
+    {
+     "id": 950518,
+     "level": "B2",
+     "pos": "noun",
+     "en": "biofuel",
+     "fa": ""
+    },
+    {
+     "id": 950519,
+     "level": "B2",
+     "pos": "noun",
+     "en": "biomass",
+     "fa": ""
+    },
+    {
+     "id": 950520,
+     "level": "B2",
+     "pos": "noun",
+     "en": "nuclear power",
+     "fa": ""
+    },
+    {
+     "id": 950521,
+     "level": "B2",
+     "pos": "noun",
+     "en": "nuclear reactor",
+     "fa": ""
+    },
+    {
+     "id": 950522,
+     "level": "B2",
+     "pos": "noun",
+     "en": "uranium",
+     "fa": ""
+    },
+    {
+     "id": 950523,
+     "level": "B2",
+     "pos": "noun",
+     "en": "power plant",
+     "fa": ""
+    },
+    {
+     "id": 950524,
+     "level": "B2",
+     "pos": "noun",
+     "en": "power station",
+     "fa": ""
+    },
+    {
+     "id": 950525,
+     "level": "B2",
+     "pos": "noun",
+     "en": "power cut",
+     "fa": ""
+    },
+    {
+     "id": 950526,
+     "level": "B2",
+     "pos": "noun",
+     "en": "blackout",
+     "fa": ""
+    },
+    {
+     "id": 920064,
+     "level": "A2",
+     "pos": "noun",
+     "en": "electricity",
+     "fa": ""
+    },
+    {
+     "id": 950527,
+     "level": "B2",
+     "pos": "noun",
+     "en": "voltage",
+     "fa": ""
+    },
+    {
+     "id": 950528,
+     "level": "B2",
+     "pos": "noun",
+     "en": "current",
+     "fa": ""
+    },
+    {
+     "id": 920065,
+     "level": "A2",
+     "pos": "noun",
+     "en": "battery",
+     "fa": ""
+    },
+    {
+     "id": 950529,
+     "level": "B2",
+     "pos": "noun",
+     "en": "generator",
+     "fa": ""
+    },
+    {
+     "id": 950530,
+     "level": "B2",
+     "pos": "noun",
+     "en": "turbine",
+     "fa": ""
+    },
+    {
+     "id": 950531,
+     "level": "B2",
+     "pos": "noun",
+     "en": "pipeline",
+     "fa": ""
+    },
+    {
+     "id": 950532,
+     "level": "B2",
+     "pos": "noun",
+     "en": "refinery",
+     "fa": ""
+    },
+    {
+     "id": 950533,
+     "level": "B2",
+     "pos": "noun",
+     "en": "oil rig",
+     "fa": ""
+    },
+    {
+     "id": 950534,
+     "level": "B2",
+     "pos": "noun",
+     "en": "drilling",
+     "fa": ""
+    },
+    {
+     "id": 950535,
+     "level": "B2",
+     "pos": "noun",
+     "en": "extraction",
+     "fa": ""
+    },
+    {
+     "id": 950536,
+     "level": "B2",
+     "pos": "noun",
+     "en": "reserves",
+     "fa": ""
+    },
+    {
+     "id": 950537,
+     "level": "B2",
+     "pos": "noun",
+     "en": "heating",
+     "fa": ""
+    },
+    {
+     "id": 950538,
+     "level": "B2",
+     "pos": "noun",
+     "en": "cooling",
+     "fa": ""
+    },
+    {
+     "id": 910081,
+     "level": "A2",
+     "pos": "noun",
+     "en": "air conditioning",
+     "fa": ""
+    },
+    {
+     "id": 950539,
+     "level": "B2",
+     "pos": "noun",
+     "en": "thermostat",
+     "fa": ""
+    },
+    {
+     "id": 950540,
+     "level": "B2",
+     "pos": "noun",
+     "en": "light bulb",
+     "fa": ""
+    },
+    {
+     "id": 950541,
+     "level": "B2",
+     "pos": "noun",
+     "en": "appliance",
+     "fa": ""
+    },
+    {
+     "id": 950542,
+     "level": "B2",
+     "pos": "noun",
+     "en": "emissions",
+     "fa": ""
+    },
+    {
+     "id": 950543,
+     "level": "B2",
+     "pos": "noun",
+     "en": "carbon dioxide",
+     "fa": ""
+    },
+    {
+     "id": 920567,
+     "level": "A2",
+     "pos": "noun",
+     "en": "global warming",
+     "fa": ""
+    },
+    {
+     "id": 950544,
+     "level": "B2",
+     "pos": "noun",
+     "en": "price hike",
+     "fa": ""
+    },
+    {
+     "id": 950545,
+     "level": "B2",
+     "pos": "noun",
+     "en": "utility bill",
+     "fa": ""
+    },
+    {
+     "id": 950546,
+     "level": "B2",
+     "pos": "noun",
+     "en": "meter",
+     "fa": ""
+    },
+    {
+     "id": 950547,
+     "level": "B2",
+     "pos": "noun",
+     "en": "off-grid",
+     "fa": ""
+    },
+    {
+     "id": 950548,
+     "level": "B2",
+     "pos": "noun",
+     "en": "hydrogen",
+     "fa": ""
+    },
+    {
+     "id": 950549,
+     "level": "B2",
+     "pos": "noun",
+     "en": "electric car",
+     "fa": ""
+    },
+    {
+     "id": 950550,
+     "level": "B2",
+     "pos": "noun",
+     "en": "charging point",
+     "fa": ""
+    },
+    {
+     "id": 920558,
+     "level": "A2",
+     "pos": "noun",
+     "en": "waste",
+     "fa": ""
+    },
+    {
+     "id": 920559,
+     "level": "A2",
+     "pos": "noun",
+     "en": "recycling",
+     "fa": ""
+    },
+    {
+     "id": 920555,
+     "level": "A2",
+     "pos": "noun",
+     "en": "pollution",
+     "fa": ""
+    },
+    {
+     "id": 950551,
+     "level": "B2",
+     "pos": "noun",
+     "en": "spill",
+     "fa": ""
+    },
+    {
+     "id": 704316,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "renewable",
+     "fa": ""
+    },
+    {
+     "id": 703784,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "sustainable",
+     "fa": ""
+    },
+    {
+     "id": 100744,
+     "level": "A1",
+     "pos": "adjective",
+     "en": "clean",
+     "fa": ""
+    },
+    {
+     "id": 102015,
+     "level": "A1",
+     "pos": "adjective",
+     "en": "green",
+     "fa": ""
+    },
+    {
+     "id": 950552,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "inefficient",
+     "fa": ""
+    },
+    {
+     "id": 950553,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "wasteful",
+     "fa": ""
+    },
+    {
+     "id": 950554,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "finite",
+     "fa": ""
+    },
+    {
+     "id": 950555,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "limited",
+     "fa": ""
+    },
+    {
+     "id": 950556,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "abundant",
+     "fa": ""
+    },
+    {
+     "id": 950557,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "thermal",
+     "fa": ""
+    },
+    {
+     "id": 950558,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "electric",
+     "fa": ""
+    },
+    {
+     "id": 950559,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "hydroelectric",
+     "fa": ""
+    },
+    {
+     "id": 950560,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "fossil",
+     "fa": ""
+    },
+    {
+     "id": 920575,
+     "level": "A2",
+     "pos": "adjective",
+     "en": "harmful",
+     "fa": ""
+    },
+    {
+     "id": 920576,
+     "level": "A2",
+     "pos": "adjective",
+     "en": "eco-friendly",
+     "fa": ""
+    },
+    {
+     "id": 950561,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "energy-saving",
+     "fa": ""
+    },
+    {
+     "id": 950562,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "carbon-neutral",
+     "fa": ""
+    },
+    {
+     "id": 702990,
+     "level": "A2",
+     "pos": "verb",
+     "en": "produce",
+     "fa": ""
+    },
+    {
+     "id": 950563,
+     "level": "B2",
+     "pos": "verb",
+     "en": "consume",
+     "fa": ""
+    },
+    {
+     "id": 950564,
+     "level": "B2",
+     "pos": "verb",
+     "en": "conserve",
+     "fa": ""
+    },
+    {
+     "id": 950565,
+     "level": "B2",
+     "pos": "verb",
+     "en": "burn",
+     "fa": ""
+    },
+    {
+     "id": 950566,
+     "level": "B2",
+     "pos": "verb",
+     "en": "extract",
+     "fa": ""
+    },
+    {
+     "id": 950567,
+     "level": "B2",
+     "pos": "verb",
+     "en": "drill",
+     "fa": ""
+    },
+    {
+     "id": 950568,
+     "level": "B2",
+     "pos": "verb",
+     "en": "pump",
+     "fa": ""
+    },
+    {
+     "id": 950569,
+     "level": "B2",
+     "pos": "verb",
+     "en": "harness",
+     "fa": ""
+    },
+    {
+     "id": 950570,
+     "level": "B2",
+     "pos": "verb",
+     "en": "convert",
+     "fa": ""
+    },
+    {
+     "id": 950571,
+     "level": "B2",
+     "pos": "verb",
+     "en": "store",
+     "fa": ""
+    },
+    {
+     "id": 920574,
+     "level": "A2",
+     "pos": "verb",
+     "en": "switch off",
+     "fa": ""
+    },
+    {
+     "id": 950572,
+     "level": "B2",
+     "pos": "verb",
+     "en": "switch on",
+     "fa": ""
+    },
+    {
+     "id": 920465,
+     "level": "A2",
+     "pos": "verb",
+     "en": "plug in",
+     "fa": ""
+    },
+    {
+     "id": 950573,
+     "level": "B2",
+     "pos": "verb",
+     "en": "heat",
+     "fa": ""
+    },
+    {
+     "id": 950574,
+     "level": "B2",
+     "pos": "verb",
+     "en": "insulate",
+     "fa": ""
+    },
+    {
+     "id": 920572,
+     "level": "A2",
+     "pos": "verb",
+     "en": "reduce",
+     "fa": ""
+    },
+    {
+     "id": 950575,
+     "level": "B2",
+     "pos": "verb",
+     "en": "phase out",
+     "fa": ""
+    },
+    {
+     "id": 950576,
+     "level": "B2",
+     "pos": "verb",
+     "en": "switch to",
+     "fa": ""
+    },
+    {
+     "id": 950577,
+     "level": "B2",
+     "pos": "verb",
+     "en": "run out",
+     "fa": ""
+    },
+    {
+     "id": 930013,
+     "level": "B1",
+     "pos": "verb",
+     "en": "depend on",
+     "fa": ""
+    },
+    {
+     "id": 702021,
+     "level": "B2",
+     "pos": "verb",
+     "en": "install",
+     "fa": ""
+    },
+    {
+     "id": 920570,
+     "level": "A2",
+     "pos": "verb",
+     "en": "recycle",
+     "fa": ""
+    },
+    {
+     "id": 920573,
+     "level": "A2",
+     "pos": "verb",
+     "en": "pollute",
+     "fa": ""
+    }
+   ]
+  },
+  {
+   "key": "urban",
+   "fa": "شهر و حمل‌ونقل",
+   "en": "City Life & Transport",
+   "group": "life",
+   "words": [
+    {
+     "id": 950578,
+     "level": "B2",
+     "pos": "noun",
+     "en": "city centre",
+     "fa": ""
+    },
+    {
+     "id": 703721,
+     "level": "B2",
+     "pos": "noun",
+     "en": "suburb",
+     "fa": ""
+    },
+    {
+     "id": 950579,
+     "level": "B2",
+     "pos": "noun",
+     "en": "outskirts",
+     "fa": ""
+    },
+    {
+     "id": 950580,
+     "level": "B2",
+     "pos": "noun",
+     "en": "downtown",
+     "fa": ""
+    },
+    {
+     "id": 702525,
+     "level": "B1",
+     "pos": "noun",
+     "en": "neighbourhood",
+     "fa": ""
+    },
+    {
+     "id": 701161,
+     "level": "B2",
+     "pos": "noun",
+     "en": "district",
+     "fa": ""
+    },
+    {
+     "id": 930202,
+     "level": "B1",
+     "pos": "noun",
+     "en": "skyscraper",
+     "fa": ""
+    },
+    {
+     "id": 950581,
+     "level": "B2",
+     "pos": "noun",
+     "en": "high-rise",
+     "fa": ""
+    },
+    {
+     "id": 950582,
+     "level": "B2",
+     "pos": "noun",
+     "en": "apartment block",
+     "fa": ""
+    },
+    {
+     "id": 701565,
+     "level": "A1",
+     "pos": "noun",
+     "en": "flat",
+     "fa": ""
+    },
+    {
+     "id": 950583,
+     "level": "B2",
+     "pos": "noun",
+     "en": "terrace",
+     "fa": ""
+    },
+    {
+     "id": 950584,
+     "level": "B2",
+     "pos": "noun",
+     "en": "estate",
+     "fa": ""
+    },
+    {
+     "id": 950585,
+     "level": "B2",
+     "pos": "noun",
+     "en": "housing estate",
+     "fa": ""
+    },
+    {
+     "id": 950586,
+     "level": "B2",
+     "pos": "noun",
+     "en": "shanty town",
+     "fa": ""
+    },
+    {
+     "id": 950587,
+     "level": "B2",
+     "pos": "noun",
+     "en": "population density",
+     "fa": ""
+    },
+    {
+     "id": 950588,
+     "level": "B2",
+     "pos": "noun",
+     "en": "overcrowding",
+     "fa": ""
+    },
+    {
+     "id": 950589,
+     "level": "B2",
+     "pos": "noun",
+     "en": "congestion",
+     "fa": ""
+    },
+    {
+     "id": 920760,
+     "level": "A2",
+     "pos": "noun",
+     "en": "traffic jam",
+     "fa": ""
+    },
+    {
+     "id": 910094,
+     "level": "A2",
+     "pos": "noun",
+     "en": "rush hour",
+     "fa": ""
+    },
+    {
+     "id": 930203,
+     "level": "B1",
+     "pos": "noun",
+     "en": "public transport",
+     "fa": ""
+    },
+    {
+     "id": 950590,
+     "level": "B2",
+     "pos": "noun",
+     "en": "bus lane",
+     "fa": ""
+    },
+    {
+     "id": 950591,
+     "level": "B2",
+     "pos": "noun",
+     "en": "cycle lane",
+     "fa": ""
+    },
+    {
+     "id": 930195,
+     "level": "B1",
+     "pos": "noun",
+     "en": "pedestrian",
+     "fa": ""
+    },
+    {
+     "id": 950592,
+     "level": "B2",
+     "pos": "noun",
+     "en": "pavement",
+     "fa": ""
+    },
+    {
+     "id": 910058,
+     "level": "A2",
+     "pos": "noun",
+     "en": "crossing",
+     "fa": ""
+    },
+    {
+     "id": 910067,
+     "level": "A2",
+     "pos": "noun",
+     "en": "roundabout",
+     "fa": ""
+    },
+    {
+     "id": 950593,
+     "level": "B2",
+     "pos": "noun",
+     "en": "junction",
+     "fa": ""
+    },
+    {
+     "id": 950594,
+     "level": "B2",
+     "pos": "noun",
+     "en": "traffic lights",
+     "fa": ""
+    },
+    {
+     "id": 950595,
+     "level": "B2",
+     "pos": "noun",
+     "en": "ring road",
+     "fa": ""
+    },
+    {
+     "id": 920761,
+     "level": "A2",
+     "pos": "noun",
+     "en": "motorway",
+     "fa": ""
+    },
+    {
+     "id": 950596,
+     "level": "B2",
+     "pos": "noun",
+     "en": "flyover",
+     "fa": ""
+    },
+    {
+     "id": 950597,
+     "level": "B2",
+     "pos": "noun",
+     "en": "underpass",
+     "fa": ""
+    },
+    {
+     "id": 920762,
+     "level": "A2",
+     "pos": "noun",
+     "en": "tunnel",
+     "fa": ""
+    },
+    {
+     "id": 700468,
+     "level": "A2",
+     "pos": "noun",
+     "en": "bridge",
+     "fa": ""
+    },
+    {
+     "id": 910266,
+     "level": "A2",
+     "pos": "noun",
+     "en": "tram",
+     "fa": ""
+    },
+    {
+     "id": 910265,
+     "level": "A2",
+     "pos": "noun",
+     "en": "metro",
+     "fa": ""
+    },
+    {
+     "id": 704049,
+     "level": "A2",
+     "pos": "noun",
+     "en": "underground",
+     "fa": ""
+    },
+    {
+     "id": 900278,
+     "level": "A1",
+     "pos": "noun",
+     "en": "subway",
+     "fa": ""
+    },
+    {
+     "id": 702841,
+     "level": "A2",
+     "pos": "noun",
+     "en": "platform",
+     "fa": ""
+    },
+    {
+     "id": 950598,
+     "level": "B2",
+     "pos": "noun",
+     "en": "ticket machine",
+     "fa": ""
+    },
+    {
+     "id": 950599,
+     "level": "B2",
+     "pos": "noun",
+     "en": "season ticket",
+     "fa": ""
+    },
+    {
+     "id": 910047,
+     "level": "A2",
+     "pos": "noun",
+     "en": "bus stop",
+     "fa": ""
+    },
+    {
+     "id": 950600,
+     "level": "B2",
+     "pos": "noun",
+     "en": "taxi rank",
+     "fa": ""
+    },
+    {
+     "id": 950601,
+     "level": "B2",
+     "pos": "noun",
+     "en": "car park",
+     "fa": ""
+    },
+    {
+     "id": 950602,
+     "level": "B2",
+     "pos": "noun",
+     "en": "parking space",
+     "fa": ""
+    },
+    {
+     "id": 950603,
+     "level": "B2",
+     "pos": "noun",
+     "en": "parking fine",
+     "fa": ""
+    },
+    {
+     "id": 910052,
+     "level": "A2",
+     "pos": "noun",
+     "en": "petrol station",
+     "fa": ""
+    },
+    {
+     "id": 950604,
+     "level": "B2",
+     "pos": "noun",
+     "en": "road works",
+     "fa": ""
+    },
+    {
+     "id": 950605,
+     "level": "B2",
+     "pos": "noun",
+     "en": "diversion",
+     "fa": ""
+    },
+    {
+     "id": 950606,
+     "level": "B2",
+     "pos": "noun",
+     "en": "detour",
+     "fa": ""
+    },
+    {
+     "id": 920530,
+     "level": "A2",
+     "pos": "noun",
+     "en": "accident",
+     "fa": ""
+    },
+    {
+     "id": 950607,
+     "level": "B2",
+     "pos": "noun",
+     "en": "collision",
+     "fa": ""
+    },
+    {
+     "id": 950608,
+     "level": "B2",
+     "pos": "noun",
+     "en": "speed limit",
+     "fa": ""
+    },
+    {
+     "id": 950609,
+     "level": "B2",
+     "pos": "noun",
+     "en": "speed camera",
+     "fa": ""
+    },
+    {
+     "id": 920517,
+     "level": "A2",
+     "pos": "noun",
+     "en": "seat belt",
+     "fa": ""
+    },
+    {
+     "id": 920389,
+     "level": "A2",
+     "pos": "noun",
+     "en": "helmet",
+     "fa": ""
+    },
+    {
+     "id": 950610,
+     "level": "B2",
+     "pos": "noun",
+     "en": "driving licence",
+     "fa": ""
+    },
+    {
+     "id": 701205,
+     "level": "A1",
+     "pos": "noun",
+     "en": "driver",
+     "fa": ""
+    },
+    {
+     "id": 702749,
+     "level": "A2",
+     "pos": "noun",
+     "en": "passenger",
+     "fa": ""
+    },
+    {
+     "id": 950611,
+     "level": "B2",
+     "pos": "noun",
+     "en": "cyclist",
+     "fa": ""
+    },
+    {
+     "id": 950612,
+     "level": "B2",
+     "pos": "noun",
+     "en": "motorist",
+     "fa": ""
+    },
+    {
+     "id": 950613,
+     "level": "B2",
+     "pos": "noun",
+     "en": "infrastructure",
+     "fa": ""
+    },
+    {
+     "id": 703630,
+     "level": "A2",
+     "pos": "noun",
+     "en": "square",
+     "fa": ""
+    },
+    {
+     "id": 950614,
+     "level": "B2",
+     "pos": "noun",
+     "en": "plaza",
+     "fa": ""
+    },
+    {
+     "id": 950615,
+     "level": "B2",
+     "pos": "noun",
+     "en": "pedestrian zone",
+     "fa": ""
+    },
+    {
+     "id": 950616,
+     "level": "B2",
+     "pos": "noun",
+     "en": "green space",
+     "fa": ""
+    },
+    {
+     "id": 900262,
+     "level": "A1",
+     "pos": "noun",
+     "en": "playground",
+     "fa": ""
+    },
+    {
+     "id": 102698,
+     "level": "A1",
+     "pos": "noun",
+     "en": "market",
+     "fa": ""
+    },
+    {
+     "id": 950617,
+     "level": "B2",
+     "pos": "noun",
+     "en": "shopping centre",
+     "fa": ""
+    },
+    {
+     "id": 950618,
+     "level": "B2",
+     "pos": "noun",
+     "en": "high street",
+     "fa": ""
+    },
+    {
+     "id": 920500,
+     "level": "A2",
+     "pos": "noun",
+     "en": "town hall",
+     "fa": ""
+    },
+    {
+     "id": 950619,
+     "level": "B2",
+     "pos": "noun",
+     "en": "city council",
+     "fa": ""
+    },
+    {
+     "id": 920489,
+     "level": "A2",
+     "pos": "noun",
+     "en": "mayor",
+     "fa": ""
+    },
+    {
+     "id": 950620,
+     "level": "B2",
+     "pos": "noun",
+     "en": "regeneration",
+     "fa": ""
+    },
+    {
+     "id": 950621,
+     "level": "B2",
+     "pos": "noun",
+     "en": "gentrification",
+     "fa": ""
+    },
+    {
+     "id": 703211,
+     "level": "B1",
+     "pos": "noun",
+     "en": "rent",
+     "fa": ""
+    },
+    {
+     "id": 950622,
+     "level": "B2",
+     "pos": "noun",
+     "en": "landlord",
+     "fa": ""
+    },
+    {
+     "id": 950623,
+     "level": "B2",
+     "pos": "noun",
+     "en": "tenant",
+     "fa": ""
+    },
+    {
+     "id": 950624,
+     "level": "B2",
+     "pos": "noun",
+     "en": "property",
+     "fa": ""
+    },
+    {
+     "id": 950625,
+     "level": "B2",
+     "pos": "noun",
+     "en": "homeless",
+     "fa": ""
+    },
+    {
+     "id": 950626,
+     "level": "B2",
+     "pos": "noun",
+     "en": "homelessness",
+     "fa": ""
+    },
+    {
+     "id": 950627,
+     "level": "B2",
+     "pos": "noun",
+     "en": "noise pollution",
+     "fa": ""
+    },
+    {
+     "id": 950628,
+     "level": "B2",
+     "pos": "noun",
+     "en": "air quality",
+     "fa": ""
+    },
+    {
+     "id": 920556,
+     "level": "A2",
+     "pos": "noun",
+     "en": "litter",
+     "fa": ""
+    },
+    {
+     "id": 950629,
+     "level": "B2",
+     "pos": "noun",
+     "en": "graffiti",
+     "fa": ""
+    },
+    {
+     "id": 950630,
+     "level": "B2",
+     "pos": "noun",
+     "en": "road rage",
+     "fa": ""
+    },
+    {
+     "id": 950631,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "rural",
+     "fa": ""
+    },
+    {
+     "id": 950632,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "suburban",
+     "fa": ""
+    },
+    {
+     "id": 950633,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "residential",
+     "fa": ""
+    },
+    {
+     "id": 950634,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "industrial",
+     "fa": ""
+    },
+    {
+     "id": 950635,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "central",
+     "fa": ""
+    },
+    {
+     "id": 700503,
+     "level": "A1",
+     "pos": "adjective",
+     "en": "busy",
+     "fa": ""
+    },
+    {
+     "id": 703077,
+     "level": "A1",
+     "pos": "adjective",
+     "en": "quiet",
+     "fa": ""
+    },
+    {
+     "id": 702552,
+     "level": "A2",
+     "pos": "adjective",
+     "en": "noisy",
+     "fa": ""
+    },
+    {
+     "id": 930066,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "polluted",
+     "fa": ""
+    },
+    {
+     "id": 950636,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "congested",
+     "fa": ""
+    },
+    {
+     "id": 950637,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "deprived",
+     "fa": ""
+    },
+    {
+     "id": 950638,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "run-down",
+     "fa": ""
+    },
+    {
+     "id": 950639,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "derelict",
+     "fa": ""
+    },
+    {
+     "id": 950640,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "spacious",
+     "fa": ""
+    },
+    {
+     "id": 950641,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "cramped",
+     "fa": ""
+    },
+    {
+     "id": 950642,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "convenient",
+     "fa": ""
+    },
+    {
+     "id": 950643,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "accessible",
+     "fa": ""
+    },
+    {
+     "id": 950644,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "inaccessible",
+     "fa": ""
+    },
+    {
+     "id": 950645,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "pedestrian-friendly",
+     "fa": ""
+    },
+    {
+     "id": 950646,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "well-connected",
+     "fa": ""
+    },
+    {
+     "id": 950647,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "overpopulated",
+     "fa": ""
+    },
+    {
+     "id": 950648,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "densely populated",
+     "fa": ""
+    },
+    {
+     "id": 950649,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "thriving",
+     "fa": ""
+    },
+    {
+     "id": 101396,
+     "level": "A1",
+     "pos": "verb",
+     "en": "drive",
+     "fa": ""
+    },
+    {
+     "id": 103143,
+     "level": "A1",
+     "pos": "verb",
+     "en": "park",
+     "fa": ""
+    },
+    {
+     "id": 950650,
+     "level": "B2",
+     "pos": "verb",
+     "en": "overtake",
+     "fa": ""
+    },
+    {
+     "id": 950651,
+     "level": "B2",
+     "pos": "verb",
+     "en": "brake",
+     "fa": ""
+    },
+    {
+     "id": 950652,
+     "level": "B2",
+     "pos": "verb",
+     "en": "swerve",
+     "fa": ""
+    },
+    {
+     "id": 950653,
+     "level": "B2",
+     "pos": "verb",
+     "en": "skid",
+     "fa": ""
+    },
+    {
+     "id": 950654,
+     "level": "B2",
+     "pos": "verb",
+     "en": "crash",
+     "fa": ""
+    },
+    {
+     "id": 930076,
+     "level": "B1",
+     "pos": "verb",
+     "en": "collide",
+     "fa": ""
+    },
+    {
+     "id": 950655,
+     "level": "B2",
+     "pos": "verb",
+     "en": "queue",
+     "fa": ""
+    },
+    {
+     "id": 950656,
+     "level": "B2",
+     "pos": "verb",
+     "en": "change",
+     "fa": ""
+    },
+    {
+     "id": 700552,
+     "level": "A2",
+     "pos": "verb",
+     "en": "catch",
+     "fa": ""
+    },
+    {
+     "id": 702434,
+     "level": "A1",
+     "pos": "verb",
+     "en": "miss",
+     "fa": ""
+    },
+    {
+     "id": 950657,
+     "level": "B2",
+     "pos": "verb",
+     "en": "hail",
+     "fa": ""
+    },
+    {
+     "id": 950658,
+     "level": "B2",
+     "pos": "verb",
+     "en": "pedestrianise",
+     "fa": ""
+    },
+    {
+     "id": 950659,
+     "level": "B2",
+     "pos": "verb",
+     "en": "regenerate",
+     "fa": ""
+    },
+    {
+     "id": 950660,
+     "level": "B2",
+     "pos": "verb",
+     "en": "redevelop",
+     "fa": ""
+    },
+    {
+     "id": 950661,
+     "level": "B2",
+     "pos": "verb",
+     "en": "demolish",
+     "fa": ""
+    },
+    {
+     "id": 950662,
+     "level": "B2",
+     "pos": "verb",
+     "en": "renovate",
+     "fa": ""
+    },
+    {
+     "id": 950663,
+     "level": "B2",
+     "pos": "verb",
+     "en": "construct",
+     "fa": ""
+    },
+    {
+     "id": 950664,
+     "level": "B2",
+     "pos": "verb",
+     "en": "expand",
+     "fa": ""
+    },
+    {
+     "id": 950665,
+     "level": "B2",
+     "pos": "verb",
+     "en": "sprawl",
+     "fa": ""
+    },
+    {
+     "id": 950666,
+     "level": "B2",
+     "pos": "verb",
+     "en": "evict",
+     "fa": ""
+    },
+    {
+     "id": 950667,
+     "level": "B2",
+     "pos": "verb",
+     "en": "widen",
+     "fa": ""
+    },
+    {
+     "id": 950668,
+     "level": "B2",
+     "pos": "verb",
+     "en": "resurface",
+     "fa": ""
+    },
+    {
+     "id": 950669,
+     "level": "B2",
+     "pos": "verb",
+     "en": "congest",
+     "fa": ""
+    }
+   ]
+  },
+  {
+   "key": "relationships",
+   "fa": "خانواده و روابط",
+   "en": "Family & Relationships",
+   "group": "life",
+   "words": [
+    {
+     "id": 500365,
+     "level": "B1",
+     "pos": "noun",
+     "en": "relationship",
+     "fa": ""
+    },
+    {
+     "id": 103651,
+     "level": "B1",
+     "pos": "noun",
+     "en": "relative",
+     "fa": ""
+    },
+    {
+     "id": 950670,
+     "level": "B2",
+     "pos": "noun",
+     "en": "extended family",
+     "fa": ""
+    },
+    {
+     "id": 950671,
+     "level": "B2",
+     "pos": "noun",
+     "en": "nuclear family",
+     "fa": ""
+    },
+    {
+     "id": 950672,
+     "level": "B2",
+     "pos": "noun",
+     "en": "single parent",
+     "fa": ""
+    },
+    {
+     "id": 950673,
+     "level": "B2",
+     "pos": "noun",
+     "en": "stepfather",
+     "fa": ""
+    },
+    {
+     "id": 950674,
+     "level": "B2",
+     "pos": "noun",
+     "en": "stepmother",
+     "fa": ""
+    },
+    {
+     "id": 950675,
+     "level": "B2",
+     "pos": "noun",
+     "en": "stepchild",
+     "fa": ""
+    },
+    {
+     "id": 950676,
+     "level": "B2",
+     "pos": "noun",
+     "en": "half-brother",
+     "fa": ""
+    },
+    {
+     "id": 950677,
+     "level": "B2",
+     "pos": "noun",
+     "en": "half-sister",
+     "fa": ""
+    },
+    {
+     "id": 103995,
+     "level": "B2",
+     "pos": "noun",
+     "en": "sibling",
+     "fa": ""
+    },
+    {
+     "id": 704030,
+     "level": "A2",
+     "pos": "noun",
+     "en": "twin",
+     "fa": ""
+    },
+    {
+     "id": 950678,
+     "level": "B2",
+     "pos": "noun",
+     "en": "in-laws",
+     "fa": ""
+    },
+    {
+     "id": 950679,
+     "level": "B2",
+     "pos": "noun",
+     "en": "mother-in-law",
+     "fa": ""
+    },
+    {
+     "id": 950680,
+     "level": "B2",
+     "pos": "noun",
+     "en": "father-in-law",
+     "fa": ""
+    },
+    {
+     "id": 950681,
+     "level": "B2",
+     "pos": "noun",
+     "en": "son-in-law",
+     "fa": ""
+    },
+    {
+     "id": 950682,
+     "level": "B2",
+     "pos": "noun",
+     "en": "daughter-in-law",
+     "fa": ""
+    },
+    {
+     "id": 950683,
+     "level": "B2",
+     "pos": "noun",
+     "en": "brother-in-law",
+     "fa": ""
+    },
+    {
+     "id": 950684,
+     "level": "B2",
+     "pos": "noun",
+     "en": "sister-in-law",
+     "fa": ""
+    },
+    {
+     "id": 950685,
+     "level": "B2",
+     "pos": "noun",
+     "en": "descendant",
+     "fa": ""
+    },
+    {
+     "id": 101949,
+     "level": "B1",
+     "pos": "noun",
+     "en": "generation",
+     "fa": ""
+    },
+    {
+     "id": 950686,
+     "level": "B2",
+     "pos": "noun",
+     "en": "generation gap",
+     "fa": ""
+    },
+    {
+     "id": 700605,
+     "level": "B1",
+     "pos": "noun",
+     "en": "childhood",
+     "fa": ""
+    },
+    {
+     "id": 703828,
+     "level": "A1",
+     "pos": "noun",
+     "en": "teenager",
+     "fa": ""
+    },
+    {
+     "id": 950687,
+     "level": "B2",
+     "pos": "noun",
+     "en": "adulthood",
+     "fa": ""
+    },
+    {
+     "id": 950688,
+     "level": "B2",
+     "pos": "noun",
+     "en": "elderly",
+     "fa": ""
+    },
+    {
+     "id": 950689,
+     "level": "B2",
+     "pos": "noun",
+     "en": "grandparent",
+     "fa": ""
+    },
+    {
+     "id": 950690,
+     "level": "B2",
+     "pos": "noun",
+     "en": "grandchild",
+     "fa": ""
+    },
+    {
+     "id": 950691,
+     "level": "B2",
+     "pos": "noun",
+     "en": "great-grandmother",
+     "fa": ""
+    },
+    {
+     "id": 950692,
+     "level": "B2",
+     "pos": "noun",
+     "en": "orphan",
+     "fa": ""
+    },
+    {
+     "id": 950693,
+     "level": "B2",
+     "pos": "noun",
+     "en": "guardian",
+     "fa": ""
+    },
+    {
+     "id": 950694,
+     "level": "B2",
+     "pos": "noun",
+     "en": "foster family",
+     "fa": ""
+    },
+    {
+     "id": 950695,
+     "level": "B2",
+     "pos": "noun",
+     "en": "adoption",
+     "fa": ""
+    },
+    {
+     "id": 701873,
+     "level": "B2",
+     "pos": "noun",
+     "en": "household",
+     "fa": ""
+    },
+    {
+     "id": 950696,
+     "level": "B2",
+     "pos": "noun",
+     "en": "couple",
+     "fa": ""
+    },
+    {
+     "id": 920774,
+     "level": "A2",
+     "pos": "noun",
+     "en": "partner",
+     "fa": ""
+    },
+    {
+     "id": 950697,
+     "level": "B2",
+     "pos": "noun",
+     "en": "fiance",
+     "fa": ""
+    },
+    {
+     "id": 950698,
+     "level": "B2",
+     "pos": "noun",
+     "en": "fiancee",
+     "fa": ""
+    },
+    {
+     "id": 950699,
+     "level": "B2",
+     "pos": "noun",
+     "en": "spouse",
+     "fa": ""
+    },
+    {
+     "id": 102189,
+     "level": "A1",
+     "pos": "noun",
+     "en": "husband",
+     "fa": ""
+    },
+    {
+     "id": 104876,
+     "level": "A1",
+     "pos": "noun",
+     "en": "wife",
+     "fa": ""
+    },
+    {
+     "id": 950700,
+     "level": "B2",
+     "pos": "noun",
+     "en": "bride",
+     "fa": ""
+    },
+    {
+     "id": 950701,
+     "level": "B2",
+     "pos": "noun",
+     "en": "groom",
+     "fa": ""
+    },
+    {
+     "id": 950702,
+     "level": "B2",
+     "pos": "noun",
+     "en": "engagement",
+     "fa": ""
+    },
+    {
+     "id": 104829,
+     "level": "A2",
+     "pos": "noun",
+     "en": "wedding",
+     "fa": ""
+    },
+    {
+     "id": 950703,
+     "level": "B2",
+     "pos": "noun",
+     "en": "marriage",
+     "fa": ""
+    },
+    {
+     "id": 950704,
+     "level": "B2",
+     "pos": "noun",
+     "en": "honeymoon",
+     "fa": ""
+    },
+    {
+     "id": 950705,
+     "level": "B2",
+     "pos": "noun",
+     "en": "anniversary",
+     "fa": ""
+    },
+    {
+     "id": 950706,
+     "level": "B2",
+     "pos": "noun",
+     "en": "separation",
+     "fa": ""
+    },
+    {
+     "id": 950707,
+     "level": "B2",
+     "pos": "noun",
+     "en": "divorce",
+     "fa": ""
+    },
+    {
+     "id": 950708,
+     "level": "B2",
+     "pos": "noun",
+     "en": "widow",
+     "fa": ""
+    },
+    {
+     "id": 950709,
+     "level": "B2",
+     "pos": "noun",
+     "en": "widower",
+     "fa": ""
+    },
+    {
+     "id": 950710,
+     "level": "B2",
+     "pos": "noun",
+     "en": "funeral",
+     "fa": ""
+    },
+    {
+     "id": 920780,
+     "level": "A2",
+     "pos": "noun",
+     "en": "trust",
+     "fa": ""
+    },
+    {
+     "id": 950711,
+     "level": "B2",
+     "pos": "noun",
+     "en": "commitment",
+     "fa": ""
+    },
+    {
+     "id": 950712,
+     "level": "B2",
+     "pos": "noun",
+     "en": "affection",
+     "fa": ""
+    },
+    {
+     "id": 920776,
+     "level": "A2",
+     "pos": "noun",
+     "en": "argument",
+     "fa": ""
+    },
+    {
+     "id": 930005,
+     "level": "B1",
+     "pos": "noun",
+     "en": "quarrel",
+     "fa": ""
+    },
+    {
+     "id": 500244,
+     "level": "B1",
+     "pos": "noun",
+     "en": "conflict",
+     "fa": ""
+    },
+    {
+     "id": 930007,
+     "level": "B1",
+     "pos": "noun",
+     "en": "misunderstanding",
+     "fa": ""
+    },
+    {
+     "id": 950713,
+     "level": "B2",
+     "pos": "noun",
+     "en": "compromise",
+     "fa": ""
+    },
+    {
+     "id": 100227,
+     "level": "B2",
+     "pos": "noun",
+     "en": "apology",
+     "fa": ""
+    },
+    {
+     "id": 950714,
+     "level": "B2",
+     "pos": "noun",
+     "en": "reconciliation",
+     "fa": ""
+    },
+    {
+     "id": 950715,
+     "level": "B2",
+     "pos": "noun",
+     "en": "companionship",
+     "fa": ""
+    },
+    {
+     "id": 930010,
+     "level": "B1",
+     "pos": "noun",
+     "en": "acquaintance",
+     "fa": ""
+    },
+    {
+     "id": 702524,
+     "level": "A1",
+     "pos": "noun",
+     "en": "neighbour",
+     "fa": ""
+    },
+    {
+     "id": 950716,
+     "level": "B2",
+     "pos": "noun",
+     "en": "flatmate",
+     "fa": ""
+    },
+    {
+     "id": 950717,
+     "level": "B2",
+     "pos": "noun",
+     "en": "roommate",
+     "fa": ""
+    },
+    {
+     "id": 950718,
+     "level": "B2",
+     "pos": "noun",
+     "en": "best man",
+     "fa": ""
+    },
+    {
+     "id": 950719,
+     "level": "B2",
+     "pos": "noun",
+     "en": "role model",
+     "fa": ""
+    },
+    {
+     "id": 950720,
+     "level": "B2",
+     "pos": "noun",
+     "en": "support network",
+     "fa": ""
+    },
+    {
+     "id": 950721,
+     "level": "B2",
+     "pos": "noun",
+     "en": "family tree",
+     "fa": ""
+    },
+    {
+     "id": 950722,
+     "level": "B2",
+     "pos": "noun",
+     "en": "family reunion",
+     "fa": ""
+    },
+    {
+     "id": 950723,
+     "level": "B2",
+     "pos": "noun",
+     "en": "domestic chores",
+     "fa": ""
+    },
+    {
+     "id": 950724,
+     "level": "B2",
+     "pos": "noun",
+     "en": "childcare",
+     "fa": ""
+    },
+    {
+     "id": 950725,
+     "level": "B2",
+     "pos": "noun",
+     "en": "babysitter",
+     "fa": ""
+    },
+    {
+     "id": 950726,
+     "level": "B2",
+     "pos": "noun",
+     "en": "nanny",
+     "fa": ""
+    },
+    {
+     "id": 704334,
+     "level": "B2",
+     "pos": "noun",
+     "en": "curfew",
+     "fa": ""
+    },
+    {
+     "id": 950727,
+     "level": "B2",
+     "pos": "noun",
+     "en": "allowance",
+     "fa": ""
+    },
+    {
+     "id": 950728,
+     "level": "B2",
+     "pos": "noun",
+     "en": "rebellion",
+     "fa": ""
+    },
+    {
+     "id": 950729,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "close-knit",
+     "fa": ""
+    },
+    {
+     "id": 950730,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "supportive",
+     "fa": ""
+    },
+    {
+     "id": 950731,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "protective",
+     "fa": ""
+    },
+    {
+     "id": 950732,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "strict",
+     "fa": ""
+    },
+    {
+     "id": 950733,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "overprotective",
+     "fa": ""
+    },
+    {
+     "id": 950734,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "permissive",
+     "fa": ""
+    },
+    {
+     "id": 950735,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "spoilt",
+     "fa": ""
+    },
+    {
+     "id": 950736,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "immature",
+     "fa": ""
+    },
+    {
+     "id": 950737,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "responsible",
+     "fa": ""
+    },
+    {
+     "id": 950738,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "dependent",
+     "fa": ""
+    },
+    {
+     "id": 702291,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "loyal",
+     "fa": ""
+    },
+    {
+     "id": 950739,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "faithful",
+     "fa": ""
+    },
+    {
+     "id": 920792,
+     "level": "A2",
+     "pos": "adjective",
+     "en": "jealous",
+     "fa": ""
+    },
+    {
+     "id": 950740,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "possessive",
+     "fa": ""
+    },
+    {
+     "id": 950741,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "affectionate",
+     "fa": ""
+    },
+    {
+     "id": 950742,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "devoted",
+     "fa": ""
+    },
+    {
+     "id": 920614,
+     "level": "A2",
+     "pos": "adjective",
+     "en": "distant",
+     "fa": ""
+    },
+    {
+     "id": 950743,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "estranged",
+     "fa": ""
+    },
+    {
+     "id": 703496,
+     "level": "A2",
+     "pos": "adjective",
+     "en": "single",
+     "fa": ""
+    },
+    {
+     "id": 950744,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "engaged",
+     "fa": ""
+    },
+    {
+     "id": 950745,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "married",
+     "fa": ""
+    },
+    {
+     "id": 950746,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "divorced",
+     "fa": ""
+    },
+    {
+     "id": 950747,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "separated",
+     "fa": ""
+    },
+    {
+     "id": 950748,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "widowed",
+     "fa": ""
+    },
+    {
+     "id": 950749,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "pregnant",
+     "fa": ""
+    },
+    {
+     "id": 950750,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "newborn",
+     "fa": ""
+    },
+    {
+     "id": 950751,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "middle-aged",
+     "fa": ""
+    },
+    {
+     "id": 950752,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "dysfunctional",
+     "fa": ""
+    },
+    {
+     "id": 950753,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "harmonious",
+     "fa": ""
+    },
+    {
+     "id": 950754,
+     "level": "B2",
+     "pos": "verb",
+     "en": "get on with",
+     "fa": ""
+    },
+    {
+     "id": 930011,
+     "level": "B1",
+     "pos": "verb",
+     "en": "fall out",
+     "fa": ""
+    },
+    {
+     "id": 930012,
+     "level": "B1",
+     "pos": "verb",
+     "en": "make up",
+     "fa": ""
+    },
+    {
+     "id": 930110,
+     "level": "B1",
+     "pos": "verb",
+     "en": "grow up",
+     "fa": ""
+    },
+    {
+     "id": 930234,
+     "level": "B1",
+     "pos": "verb",
+     "en": "bring up",
+     "fa": ""
+    },
+    {
+     "id": 703097,
+     "level": "A2",
+     "pos": "verb",
+     "en": "raise",
+     "fa": ""
+    },
+    {
+     "id": 930089,
+     "level": "B1",
+     "pos": "verb",
+     "en": "look after",
+     "fa": ""
+    },
+    {
+     "id": 950755,
+     "level": "B2",
+     "pos": "verb",
+     "en": "take after",
+     "fa": ""
+    },
+    {
+     "id": 950756,
+     "level": "B2",
+     "pos": "verb",
+     "en": "look up to",
+     "fa": ""
+    },
+    {
+     "id": 500367,
+     "level": "B1",
+     "pos": "verb",
+     "en": "rely on",
+     "fa": ""
+    },
+    {
+     "id": 950757,
+     "level": "B2",
+     "pos": "verb",
+     "en": "support",
+     "fa": ""
+    },
+    {
+     "id": 950758,
+     "level": "B2",
+     "pos": "verb",
+     "en": "comfort",
+     "fa": ""
+    },
+    {
+     "id": 950759,
+     "level": "B2",
+     "pos": "verb",
+     "en": "confide",
+     "fa": ""
+    },
+    {
+     "id": 920782,
+     "level": "A2",
+     "pos": "verb",
+     "en": "argue",
+     "fa": ""
+    },
+    {
+     "id": 920783,
+     "level": "A2",
+     "pos": "verb",
+     "en": "forgive",
+     "fa": ""
+    },
+    {
+     "id": 920784,
+     "level": "A2",
+     "pos": "verb",
+     "en": "apologise",
+     "fa": ""
+    },
+    {
+     "id": 950760,
+     "level": "B2",
+     "pos": "verb",
+     "en": "misunderstand",
+     "fa": ""
+    },
+    {
+     "id": 700085,
+     "level": "B2",
+     "pos": "verb",
+     "en": "adopt",
+     "fa": ""
+    },
+    {
+     "id": 950761,
+     "level": "B2",
+     "pos": "verb",
+     "en": "inherit",
+     "fa": ""
+    },
+    {
+     "id": 950762,
+     "level": "B2",
+     "pos": "verb",
+     "en": "marry",
+     "fa": ""
+    },
+    {
+     "id": 950763,
+     "level": "B2",
+     "pos": "verb",
+     "en": "separate",
+     "fa": ""
+    },
+    {
+     "id": 950764,
+     "level": "B2",
+     "pos": "verb",
+     "en": "propose",
+     "fa": ""
+    },
+    {
+     "id": 950765,
+     "level": "B2",
+     "pos": "verb",
+     "en": "get engaged",
+     "fa": ""
+    },
+    {
+     "id": 950766,
+     "level": "B2",
+     "pos": "verb",
+     "en": "settle down",
+     "fa": ""
+    },
+    {
+     "id": 950767,
+     "level": "B2",
+     "pos": "verb",
+     "en": "move in",
+     "fa": ""
+    },
+    {
+     "id": 950768,
+     "level": "B2",
+     "pos": "verb",
+     "en": "move out",
+     "fa": ""
+    },
+    {
+     "id": 950769,
+     "level": "B2",
+     "pos": "verb",
+     "en": "break up",
+     "fa": ""
+    },
+    {
+     "id": 950770,
+     "level": "B2",
+     "pos": "verb",
+     "en": "split up",
+     "fa": ""
+    },
+    {
+     "id": 950771,
+     "level": "B2",
+     "pos": "verb",
+     "en": "get together",
+     "fa": ""
+    },
+    {
+     "id": 950772,
+     "level": "B2",
+     "pos": "verb",
+     "en": "drift apart",
+     "fa": ""
+    },
+    {
+     "id": 950773,
+     "level": "B2",
+     "pos": "verb",
+     "en": "keep in touch",
+     "fa": ""
+    },
+    {
+     "id": 950774,
+     "level": "B2",
+     "pos": "verb",
+     "en": "lose touch",
+     "fa": ""
+    },
+    {
+     "id": 950775,
+     "level": "B2",
+     "pos": "verb",
+     "en": "reconcile",
+     "fa": ""
+    }
+   ]
   }
  ]
 }

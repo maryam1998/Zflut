@@ -135,6 +135,9 @@ const Map<String, TopicVisual> _dict = {
   'employment': TopicVisual(Icons.badge_rounded, _blue),
   'banking': TopicVisual(Icons.account_balance_wallet_rounded, _green),
   'security': TopicVisual(Icons.security_rounded, _brown),
+  'energy': TopicVisual(Icons.bolt_rounded, _gold),
+  'urban': TopicVisual(Icons.apartment_rounded, _teal),
+  'relationships': TopicVisual(Icons.favorite_rounded, _rose),
 };
 
 const Map<String, TopicVisual> _slang = {
