@@ -146,6 +146,14 @@ const Map<String, TopicVisual> _dict = {
   'link_contrast': TopicVisual(Icons.call_split_rounded, _orange),
   'link_cause': TopicVisual(Icons.account_tree_rounded, _blue),
   'link_discourse': TopicVisual(Icons.linear_scale_rounded, _green),
+  // 🧩 Collocations (B2)
+  'coll_verb_1': TopicVisual(Icons.handyman_rounded, _purple),
+  'coll_verb_2': TopicVisual(Icons.task_alt_rounded, _green),
+  'coll_verb_3': TopicVisual(Icons.build_rounded, _blue),
+  'coll_adj_1': TopicVisual(Icons.thumb_up_rounded, _gold),
+  'coll_adj_2': TopicVisual(Icons.star_half_rounded, _rose),
+  'coll_adv_1': TopicVisual(Icons.trending_up_rounded, _teal),
+  'coll_adv_2': TopicVisual(Icons.format_size_rounded, _brown),
 };
 
 const Map<String, TopicVisual> _slang = {

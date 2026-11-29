@@ -18060,6 +18060,5452 @@
      "fa": ""
     }
    ]
+  },
+  {
+   "key": "coll_verb_1",
+   "fa": "هم‌نشینی فعل + اسم (۱)",
+   "en": "Collocations: Verb + Noun (1/3)",
+   "group": "life",
+   "words": [
+    {
+     "id": 951252,
+     "level": "B2",
+     "pos": "other",
+     "en": "make progress",
+     "fa": ""
+    },
+    {
+     "id": 951253,
+     "level": "B2",
+     "pos": "other",
+     "en": "make an effort",
+     "fa": ""
+    },
+    {
+     "id": 951254,
+     "level": "B2",
+     "pos": "other",
+     "en": "make a decision",
+     "fa": ""
+    },
+    {
+     "id": 951255,
+     "level": "B2",
+     "pos": "other",
+     "en": "make a mistake",
+     "fa": ""
+    },
+    {
+     "id": 951256,
+     "level": "B2",
+     "pos": "other",
+     "en": "make a difference",
+     "fa": ""
+    },
+    {
+     "id": 951257,
+     "level": "B2",
+     "pos": "other",
+     "en": "make a profit",
+     "fa": ""
+    },
+    {
+     "id": 951258,
+     "level": "B2",
+     "pos": "other",
+     "en": "make a living",
+     "fa": ""
+    },
+    {
+     "id": 951259,
+     "level": "B2",
+     "pos": "other",
+     "en": "make a complaint",
+     "fa": ""
+    },
+    {
+     "id": 951260,
+     "level": "B2",
+     "pos": "other",
+     "en": "make a suggestion",
+     "fa": ""
+    },
+    {
+     "id": 951261,
+     "level": "B2",
+     "pos": "other",
+     "en": "make an excuse",
+     "fa": ""
+    },
+    {
+     "id": 951262,
+     "level": "B2",
+     "pos": "other",
+     "en": "make a point",
+     "fa": ""
+    },
+    {
+     "id": 951263,
+     "level": "B2",
+     "pos": "other",
+     "en": "make sense",
+     "fa": ""
+    },
+    {
+     "id": 951264,
+     "level": "B2",
+     "pos": "other",
+     "en": "make room",
+     "fa": ""
+    },
+    {
+     "id": 951265,
+     "level": "B2",
+     "pos": "other",
+     "en": "make an impression",
+     "fa": ""
+    },
+    {
+     "id": 951266,
+     "level": "B2",
+     "pos": "other",
+     "en": "make a fuss",
+     "fa": ""
+    },
+    {
+     "id": 951267,
+     "level": "B2",
+     "pos": "other",
+     "en": "make an appointment",
+     "fa": ""
+    },
+    {
+     "id": 951268,
+     "level": "B2",
+     "pos": "other",
+     "en": "make a speech",
+     "fa": ""
+    },
+    {
+     "id": 951269,
+     "level": "B2",
+     "pos": "other",
+     "en": "make arrangements",
+     "fa": ""
+    },
+    {
+     "id": 951270,
+     "level": "B2",
+     "pos": "other",
+     "en": "make allowances",
+     "fa": ""
+    },
+    {
+     "id": 951271,
+     "level": "B2",
+     "pos": "other",
+     "en": "do research",
+     "fa": ""
+    },
+    {
+     "id": 951272,
+     "level": "B2",
+     "pos": "other",
+     "en": "do damage",
+     "fa": ""
+    },
+    {
+     "id": 951273,
+     "level": "B2",
+     "pos": "other",
+     "en": "do harm",
+     "fa": ""
+    },
+    {
+     "id": 951274,
+     "level": "B2",
+     "pos": "other",
+     "en": "do good",
+     "fa": ""
+    },
+    {
+     "id": 951275,
+     "level": "B2",
+     "pos": "other",
+     "en": "do business",
+     "fa": ""
+    },
+    {
+     "id": 951276,
+     "level": "B2",
+     "pos": "other",
+     "en": "do the shopping",
+     "fa": ""
+    },
+    {
+     "id": 951277,
+     "level": "B2",
+     "pos": "other",
+     "en": "do the washing-up",
+     "fa": ""
+    },
+    {
+     "id": 951278,
+     "level": "B2",
+     "pos": "other",
+     "en": "do someone a favour",
+     "fa": ""
+    },
+    {
+     "id": 951279,
+     "level": "B2",
+     "pos": "other",
+     "en": "do your best",
+     "fa": ""
+    },
+    {
+     "id": 951280,
+     "level": "B2",
+     "pos": "other",
+     "en": "do an exam",
+     "fa": ""
+    },
+    {
+     "id": 951281,
+     "level": "B2",
+     "pos": "other",
+     "en": "do a course",
+     "fa": ""
+    },
+    {
+     "id": 951282,
+     "level": "B2",
+     "pos": "other",
+     "en": "take a risk",
+     "fa": ""
+    },
+    {
+     "id": 951283,
+     "level": "B2",
+     "pos": "other",
+     "en": "take a chance",
+     "fa": ""
+    },
+    {
+     "id": 951284,
+     "level": "B2",
+     "pos": "other",
+     "en": "take responsibility",
+     "fa": ""
+    },
+    {
+     "id": 951285,
+     "level": "B2",
+     "pos": "other",
+     "en": "take advantage of",
+     "fa": ""
+    },
+    {
+     "id": 951286,
+     "level": "B2",
+     "pos": "other",
+     "en": "take part in",
+     "fa": ""
+    },
+    {
+     "id": 951287,
+     "level": "B2",
+     "pos": "other",
+     "en": "take place",
+     "fa": ""
+    },
+    {
+     "id": 951288,
+     "level": "B2",
+     "pos": "other",
+     "en": "take care of",
+     "fa": ""
+    },
+    {
+     "id": 951289,
+     "level": "B2",
+     "pos": "other",
+     "en": "take notice of",
+     "fa": ""
+    },
+    {
+     "id": 951290,
+     "level": "B2",
+     "pos": "other",
+     "en": "take into account",
+     "fa": ""
+    },
+    {
+     "id": 951291,
+     "level": "B2",
+     "pos": "other",
+     "en": "take action",
+     "fa": ""
+    },
+    {
+     "id": 951292,
+     "level": "B2",
+     "pos": "other",
+     "en": "take effect",
+     "fa": ""
+    },
+    {
+     "id": 951293,
+     "level": "B2",
+     "pos": "other",
+     "en": "take a break",
+     "fa": ""
+    },
+    {
+     "id": 951294,
+     "level": "B2",
+     "pos": "other",
+     "en": "take a look",
+     "fa": ""
+    },
+    {
+     "id": 951295,
+     "level": "B2",
+     "pos": "other",
+     "en": "take it easy",
+     "fa": ""
+    },
+    {
+     "id": 951296,
+     "level": "B2",
+     "pos": "other",
+     "en": "take offence",
+     "fa": ""
+    },
+    {
+     "id": 951297,
+     "level": "B2",
+     "pos": "other",
+     "en": "take the initiative",
+     "fa": ""
+    },
+    {
+     "id": 951298,
+     "level": "B2",
+     "pos": "other",
+     "en": "take steps",
+     "fa": ""
+    },
+    {
+     "id": 951299,
+     "level": "B2",
+     "pos": "other",
+     "en": "take measures",
+     "fa": ""
+    },
+    {
+     "id": 951300,
+     "level": "B2",
+     "pos": "other",
+     "en": "have an effect on",
+     "fa": ""
+    },
+    {
+     "id": 951301,
+     "level": "B2",
+     "pos": "other",
+     "en": "have an impact on",
+     "fa": ""
+    },
+    {
+     "id": 951302,
+     "level": "B2",
+     "pos": "other",
+     "en": "have a look",
+     "fa": ""
+    },
+    {
+     "id": 951303,
+     "level": "B2",
+     "pos": "other",
+     "en": "have a go",
+     "fa": ""
+    },
+    {
+     "id": 951304,
+     "level": "B2",
+     "pos": "other",
+     "en": "have a chat",
+     "fa": ""
+    },
+    {
+     "id": 951305,
+     "level": "B2",
+     "pos": "other",
+     "en": "have a word with",
+     "fa": ""
+    },
+    {
+     "id": 951306,
+     "level": "B2",
+     "pos": "other",
+     "en": "have a say",
+     "fa": ""
+    },
+    {
+     "id": 951307,
+     "level": "B2",
+     "pos": "other",
+     "en": "have a lot in common",
+     "fa": ""
+    },
+    {
+     "id": 951308,
+     "level": "B2",
+     "pos": "other",
+     "en": "have difficulty",
+     "fa": ""
+    },
+    {
+     "id": 951309,
+     "level": "B2",
+     "pos": "other",
+     "en": "have second thoughts",
+     "fa": ""
+    },
+    {
+     "id": 951310,
+     "level": "B2",
+     "pos": "other",
+     "en": "have no idea",
+     "fa": ""
+    },
+    {
+     "id": 951311,
+     "level": "B2",
+     "pos": "other",
+     "en": "give advice",
+     "fa": ""
+    },
+    {
+     "id": 951312,
+     "level": "B2",
+     "pos": "other",
+     "en": "give a hand",
+     "fa": ""
+    },
+    {
+     "id": 951313,
+     "level": "B2",
+     "pos": "other",
+     "en": "give a presentation",
+     "fa": ""
+    },
+    {
+     "id": 951314,
+     "level": "B2",
+     "pos": "other",
+     "en": "give priority to",
+     "fa": ""
+    },
+    {
+     "id": 951315,
+     "level": "B2",
+     "pos": "other",
+     "en": "give rise to",
+     "fa": ""
+    },
+    {
+     "id": 951316,
+     "level": "B2",
+     "pos": "other",
+     "en": "give way",
+     "fa": ""
+    },
+    {
+     "id": 951317,
+     "level": "B2",
+     "pos": "other",
+     "en": "give permission",
+     "fa": ""
+    },
+    {
+     "id": 951318,
+     "level": "B2",
+     "pos": "other",
+     "en": "give someone a call",
+     "fa": ""
+    },
+    {
+     "id": 951319,
+     "level": "B2",
+     "pos": "other",
+     "en": "give an example",
+     "fa": ""
+    },
+    {
+     "id": 951320,
+     "level": "B2",
+     "pos": "other",
+     "en": "give a warning",
+     "fa": ""
+    },
+    {
+     "id": 951321,
+     "level": "B2",
+     "pos": "other",
+     "en": "give evidence",
+     "fa": ""
+    },
+    {
+     "id": 951322,
+     "level": "B2",
+     "pos": "other",
+     "en": "give notice",
+     "fa": ""
+    },
+    {
+     "id": 951323,
+     "level": "B2",
+     "pos": "other",
+     "en": "pay attention",
+     "fa": ""
+    },
+    {
+     "id": 951324,
+     "level": "B2",
+     "pos": "other",
+     "en": "pay a visit",
+     "fa": ""
+    },
+    {
+     "id": 951325,
+     "level": "B2",
+     "pos": "other",
+     "en": "pay a compliment",
+     "fa": ""
+    },
+    {
+     "id": 951326,
+     "level": "B2",
+     "pos": "other",
+     "en": "pay the price",
+     "fa": ""
+    },
+    {
+     "id": 951327,
+     "level": "B2",
+     "pos": "other",
+     "en": "pay respect",
+     "fa": ""
+    },
+    {
+     "id": 951328,
+     "level": "B2",
+     "pos": "other",
+     "en": "pay in cash",
+     "fa": ""
+    },
+    {
+     "id": 951329,
+     "level": "B2",
+     "pos": "other",
+     "en": "pay off a debt",
+     "fa": ""
+    },
+    {
+     "id": 951330,
+     "level": "B2",
+     "pos": "other",
+     "en": "keep a promise",
+     "fa": ""
+    },
+    {
+     "id": 951331,
+     "level": "B2",
+     "pos": "other",
+     "en": "keep a secret",
+     "fa": ""
+    },
+    {
+     "id": 951332,
+     "level": "B2",
+     "pos": "other",
+     "en": "keep calm",
+     "fa": ""
+    },
+    {
+     "id": 951333,
+     "level": "B2",
+     "pos": "other",
+     "en": "keep track of",
+     "fa": ""
+    },
+    {
+     "id": 951334,
+     "level": "B2",
+     "pos": "other",
+     "en": "keep an eye on",
+     "fa": ""
+    },
+    {
+     "id": 951335,
+     "level": "B2",
+     "pos": "other",
+     "en": "keep up with",
+     "fa": ""
+    },
+    {
+     "id": 951336,
+     "level": "B2",
+     "pos": "other",
+     "en": "keep your word",
+     "fa": ""
+    },
+    {
+     "id": 951337,
+     "level": "B2",
+     "pos": "other",
+     "en": "keep a record",
+     "fa": ""
+    },
+    {
+     "id": 951338,
+     "level": "B2",
+     "pos": "other",
+     "en": "keep in mind",
+     "fa": ""
+    },
+    {
+     "id": 951339,
+     "level": "B2",
+     "pos": "other",
+     "en": "keep fit",
+     "fa": ""
+    },
+    {
+     "id": 951340,
+     "level": "B2",
+     "pos": "other",
+     "en": "break a promise",
+     "fa": ""
+    },
+    {
+     "id": 951341,
+     "level": "B2",
+     "pos": "other",
+     "en": "break the law",
+     "fa": ""
+    },
+    {
+     "id": 951342,
+     "level": "B2",
+     "pos": "other",
+     "en": "break the rules",
+     "fa": ""
+    },
+    {
+     "id": 951343,
+     "level": "B2",
+     "pos": "other",
+     "en": "break a record",
+     "fa": ""
+    },
+    {
+     "id": 951344,
+     "level": "B2",
+     "pos": "other",
+     "en": "break the news",
+     "fa": ""
+    }
+   ]
+  },
+  {
+   "key": "coll_verb_2",
+   "fa": "هم‌نشینی فعل + اسم (۲)",
+   "en": "Collocations: Verb + Noun (2/3)",
+   "group": "life",
+   "words": [
+    {
+     "id": 951345,
+     "level": "B2",
+     "pos": "other",
+     "en": "break the habit",
+     "fa": ""
+    },
+    {
+     "id": 951346,
+     "level": "B2",
+     "pos": "other",
+     "en": "break the ice",
+     "fa": ""
+    },
+    {
+     "id": 951347,
+     "level": "B2",
+     "pos": "other",
+     "en": "break a habit",
+     "fa": ""
+    },
+    {
+     "id": 951348,
+     "level": "B2",
+     "pos": "other",
+     "en": "catch a cold",
+     "fa": ""
+    },
+    {
+     "id": 951349,
+     "level": "B2",
+     "pos": "other",
+     "en": "catch fire",
+     "fa": ""
+    },
+    {
+     "id": 951350,
+     "level": "B2",
+     "pos": "other",
+     "en": "catch sight of",
+     "fa": ""
+    },
+    {
+     "id": 951351,
+     "level": "B2",
+     "pos": "other",
+     "en": "catch someone's attention",
+     "fa": ""
+    },
+    {
+     "id": 951352,
+     "level": "B2",
+     "pos": "other",
+     "en": "catch the bus",
+     "fa": ""
+    },
+    {
+     "id": 951353,
+     "level": "B2",
+     "pos": "other",
+     "en": "reach a conclusion",
+     "fa": ""
+    },
+    {
+     "id": 951354,
+     "level": "B2",
+     "pos": "other",
+     "en": "reach an agreement",
+     "fa": ""
+    },
+    {
+     "id": 951355,
+     "level": "B2",
+     "pos": "other",
+     "en": "reach a decision",
+     "fa": ""
+    },
+    {
+     "id": 951356,
+     "level": "B2",
+     "pos": "other",
+     "en": "reach a compromise",
+     "fa": ""
+    },
+    {
+     "id": 951357,
+     "level": "B2",
+     "pos": "other",
+     "en": "reach a target",
+     "fa": ""
+    },
+    {
+     "id": 951358,
+     "level": "B2",
+     "pos": "other",
+     "en": "hold a meeting",
+     "fa": ""
+    },
+    {
+     "id": 951359,
+     "level": "B2",
+     "pos": "other",
+     "en": "hold a conversation",
+     "fa": ""
+    },
+    {
+     "id": 951360,
+     "level": "B2",
+     "pos": "other",
+     "en": "hold an opinion",
+     "fa": ""
+    },
+    {
+     "id": 951361,
+     "level": "B2",
+     "pos": "other",
+     "en": "hold a grudge",
+     "fa": ""
+    },
+    {
+     "id": 951362,
+     "level": "B2",
+     "pos": "other",
+     "en": "hold a position",
+     "fa": ""
+    },
+    {
+     "id": 951363,
+     "level": "B2",
+     "pos": "other",
+     "en": "run a business",
+     "fa": ""
+    },
+    {
+     "id": 951364,
+     "level": "B2",
+     "pos": "other",
+     "en": "run a risk",
+     "fa": ""
+    },
+    {
+     "id": 951365,
+     "level": "B2",
+     "pos": "other",
+     "en": "run out of time",
+     "fa": ""
+    },
+    {
+     "id": 951366,
+     "level": "B2",
+     "pos": "other",
+     "en": "run a test",
+     "fa": ""
+    },
+    {
+     "id": 951367,
+     "level": "B2",
+     "pos": "other",
+     "en": "set an example",
+     "fa": ""
+    },
+    {
+     "id": 951368,
+     "level": "B2",
+     "pos": "other",
+     "en": "set a goal",
+     "fa": ""
+    },
+    {
+     "id": 951369,
+     "level": "B2",
+     "pos": "other",
+     "en": "set a record",
+     "fa": ""
+    },
+    {
+     "id": 951370,
+     "level": "B2",
+     "pos": "other",
+     "en": "set a deadline",
+     "fa": ""
+    },
+    {
+     "id": 951371,
+     "level": "B2",
+     "pos": "other",
+     "en": "set the table",
+     "fa": ""
+    },
+    {
+     "id": 951372,
+     "level": "B2",
+     "pos": "other",
+     "en": "set fire to",
+     "fa": ""
+    },
+    {
+     "id": 951373,
+     "level": "B2",
+     "pos": "other",
+     "en": "set the alarm",
+     "fa": ""
+    },
+    {
+     "id": 951374,
+     "level": "B2",
+     "pos": "other",
+     "en": "draw a conclusion",
+     "fa": ""
+    },
+    {
+     "id": 951375,
+     "level": "B2",
+     "pos": "other",
+     "en": "draw attention to",
+     "fa": ""
+    },
+    {
+     "id": 951376,
+     "level": "B2",
+     "pos": "other",
+     "en": "draw a comparison",
+     "fa": ""
+    },
+    {
+     "id": 951377,
+     "level": "B2",
+     "pos": "other",
+     "en": "draw a distinction",
+     "fa": ""
+    },
+    {
+     "id": 951378,
+     "level": "B2",
+     "pos": "other",
+     "en": "draw a line",
+     "fa": ""
+    },
+    {
+     "id": 951379,
+     "level": "B2",
+     "pos": "other",
+     "en": "meet a deadline",
+     "fa": ""
+    },
+    {
+     "id": 951380,
+     "level": "B2",
+     "pos": "other",
+     "en": "meet a requirement",
+     "fa": ""
+    },
+    {
+     "id": 951381,
+     "level": "B2",
+     "pos": "other",
+     "en": "meet a challenge",
+     "fa": ""
+    },
+    {
+     "id": 951382,
+     "level": "B2",
+     "pos": "other",
+     "en": "meet the demand",
+     "fa": ""
+    },
+    {
+     "id": 951383,
+     "level": "B2",
+     "pos": "other",
+     "en": "meet someone's needs",
+     "fa": ""
+    },
+    {
+     "id": 951384,
+     "level": "B2",
+     "pos": "other",
+     "en": "raise a question",
+     "fa": ""
+    },
+    {
+     "id": 951385,
+     "level": "B2",
+     "pos": "other",
+     "en": "raise awareness",
+     "fa": ""
+    },
+    {
+     "id": 951386,
+     "level": "B2",
+     "pos": "other",
+     "en": "raise money",
+     "fa": ""
+    },
+    {
+     "id": 951387,
+     "level": "B2",
+     "pos": "other",
+     "en": "raise concerns",
+     "fa": ""
+    },
+    {
+     "id": 951388,
+     "level": "B2",
+     "pos": "other",
+     "en": "raise the alarm",
+     "fa": ""
+    },
+    {
+     "id": 951389,
+     "level": "B2",
+     "pos": "other",
+     "en": "raise standards",
+     "fa": ""
+    },
+    {
+     "id": 951390,
+     "level": "B2",
+     "pos": "other",
+     "en": "face a challenge",
+     "fa": ""
+    },
+    {
+     "id": 951391,
+     "level": "B2",
+     "pos": "other",
+     "en": "face the truth",
+     "fa": ""
+    },
+    {
+     "id": 951392,
+     "level": "B2",
+     "pos": "other",
+     "en": "face facts",
+     "fa": ""
+    },
+    {
+     "id": 951393,
+     "level": "B2",
+     "pos": "other",
+     "en": "face a problem",
+     "fa": ""
+    },
+    {
+     "id": 951394,
+     "level": "B2",
+     "pos": "other",
+     "en": "lose weight",
+     "fa": ""
+    },
+    {
+     "id": 951395,
+     "level": "B2",
+     "pos": "other",
+     "en": "lose track of time",
+     "fa": ""
+    },
+    {
+     "id": 951396,
+     "level": "B2",
+     "pos": "other",
+     "en": "lose touch with",
+     "fa": ""
+    },
+    {
+     "id": 951397,
+     "level": "B2",
+     "pos": "other",
+     "en": "lose sight of",
+     "fa": ""
+    },
+    {
+     "id": 951398,
+     "level": "B2",
+     "pos": "other",
+     "en": "lose your temper",
+     "fa": ""
+    },
+    {
+     "id": 951399,
+     "level": "B2",
+     "pos": "other",
+     "en": "lose interest",
+     "fa": ""
+    },
+    {
+     "id": 951400,
+     "level": "B2",
+     "pos": "other",
+     "en": "lose heart",
+     "fa": ""
+    },
+    {
+     "id": 951401,
+     "level": "B2",
+     "pos": "other",
+     "en": "save time",
+     "fa": ""
+    },
+    {
+     "id": 951402,
+     "level": "B2",
+     "pos": "other",
+     "en": "save money",
+     "fa": ""
+    },
+    {
+     "id": 951403,
+     "level": "B2",
+     "pos": "other",
+     "en": "save energy",
+     "fa": ""
+    },
+    {
+     "id": 951404,
+     "level": "B2",
+     "pos": "other",
+     "en": "save face",
+     "fa": ""
+    },
+    {
+     "id": 951405,
+     "level": "B2",
+     "pos": "other",
+     "en": "waste time",
+     "fa": ""
+    },
+    {
+     "id": 951406,
+     "level": "B2",
+     "pos": "other",
+     "en": "spend time",
+     "fa": ""
+    },
+    {
+     "id": 951407,
+     "level": "B2",
+     "pos": "other",
+     "en": "spend money",
+     "fa": ""
+    },
+    {
+     "id": 951408,
+     "level": "B2",
+     "pos": "other",
+     "en": "gain experience",
+     "fa": ""
+    },
+    {
+     "id": 951409,
+     "level": "B2",
+     "pos": "other",
+     "en": "gain weight",
+     "fa": ""
+    },
+    {
+     "id": 951410,
+     "level": "B2",
+     "pos": "other",
+     "en": "gain access to",
+     "fa": ""
+    },
+    {
+     "id": 951411,
+     "level": "B2",
+     "pos": "other",
+     "en": "gain popularity",
+     "fa": ""
+    },
+    {
+     "id": 951412,
+     "level": "B2",
+     "pos": "other",
+     "en": "gain control",
+     "fa": ""
+    },
+    {
+     "id": 951413,
+     "level": "B2",
+     "pos": "other",
+     "en": "win a prize",
+     "fa": ""
+    },
+    {
+     "id": 951414,
+     "level": "B2",
+     "pos": "other",
+     "en": "win an argument",
+     "fa": ""
+    },
+    {
+     "id": 951415,
+     "level": "B2",
+     "pos": "other",
+     "en": "win an election",
+     "fa": ""
+    },
+    {
+     "id": 951416,
+     "level": "B2",
+     "pos": "other",
+     "en": "win support",
+     "fa": ""
+    },
+    {
+     "id": 951417,
+     "level": "B2",
+     "pos": "other",
+     "en": "solve a problem",
+     "fa": ""
+    },
+    {
+     "id": 951418,
+     "level": "B2",
+     "pos": "other",
+     "en": "overcome an obstacle",
+     "fa": ""
+    },
+    {
+     "id": 951419,
+     "level": "B2",
+     "pos": "other",
+     "en": "achieve a goal",
+     "fa": ""
+    },
+    {
+     "id": 951420,
+     "level": "B2",
+     "pos": "other",
+     "en": "achieve success",
+     "fa": ""
+    },
+    {
+     "id": 951421,
+     "level": "B2",
+     "pos": "other",
+     "en": "conduct an experiment",
+     "fa": ""
+    },
+    {
+     "id": 951422,
+     "level": "B2",
+     "pos": "other",
+     "en": "conduct a survey",
+     "fa": ""
+    },
+    {
+     "id": 951423,
+     "level": "B2",
+     "pos": "other",
+     "en": "conduct an interview",
+     "fa": ""
+    },
+    {
+     "id": 951424,
+     "level": "B2",
+     "pos": "other",
+     "en": "carry out research",
+     "fa": ""
+    },
+    {
+     "id": 951425,
+     "level": "B2",
+     "pos": "other",
+     "en": "carry out an investigation",
+     "fa": ""
+    },
+    {
+     "id": 951426,
+     "level": "B2",
+     "pos": "other",
+     "en": "put pressure on",
+     "fa": ""
+    },
+    {
+     "id": 951427,
+     "level": "B2",
+     "pos": "other",
+     "en": "put the blame on",
+     "fa": ""
+    },
+    {
+     "id": 951428,
+     "level": "B2",
+     "pos": "other",
+     "en": "put an end to",
+     "fa": ""
+    },
+    {
+     "id": 951429,
+     "level": "B2",
+     "pos": "other",
+     "en": "put forward a proposal",
+     "fa": ""
+    },
+    {
+     "id": 951430,
+     "level": "B2",
+     "pos": "other",
+     "en": "put into practice",
+     "fa": ""
+    },
+    {
+     "id": 951431,
+     "level": "B2",
+     "pos": "other",
+     "en": "put at risk",
+     "fa": ""
+    },
+    {
+     "id": 951432,
+     "level": "B2",
+     "pos": "other",
+     "en": "put effort into",
+     "fa": ""
+    },
+    {
+     "id": 951433,
+     "level": "B2",
+     "pos": "other",
+     "en": "play a role",
+     "fa": ""
+    },
+    {
+     "id": 951434,
+     "level": "B2",
+     "pos": "other",
+     "en": "play a part",
+     "fa": ""
+    },
+    {
+     "id": 951435,
+     "level": "B2",
+     "pos": "other",
+     "en": "play a trick on",
+     "fa": ""
+    },
+    {
+     "id": 951436,
+     "level": "B2",
+     "pos": "other",
+     "en": "play an important role",
+     "fa": ""
+    }
+   ]
+  },
+  {
+   "key": "coll_verb_3",
+   "fa": "هم‌نشینی فعل + اسم (۳)",
+   "en": "Collocations: Verb + Noun (3/3)",
+   "group": "life",
+   "words": [
+    {
+     "id": 951437,
+     "level": "B2",
+     "pos": "other",
+     "en": "play it safe",
+     "fa": ""
+    },
+    {
+     "id": 951438,
+     "level": "B2",
+     "pos": "other",
+     "en": "play for time",
+     "fa": ""
+    },
+    {
+     "id": 951439,
+     "level": "B2",
+     "pos": "other",
+     "en": "bear in mind",
+     "fa": ""
+    },
+    {
+     "id": 951440,
+     "level": "B2",
+     "pos": "other",
+     "en": "bear a resemblance to",
+     "fa": ""
+    },
+    {
+     "id": 951441,
+     "level": "B2",
+     "pos": "other",
+     "en": "bear responsibility",
+     "fa": ""
+    },
+    {
+     "id": 951442,
+     "level": "B2",
+     "pos": "other",
+     "en": "shed light on",
+     "fa": ""
+    },
+    {
+     "id": 951443,
+     "level": "B2",
+     "pos": "other",
+     "en": "strike a balance",
+     "fa": ""
+    },
+    {
+     "id": 951444,
+     "level": "B2",
+     "pos": "other",
+     "en": "strike a deal",
+     "fa": ""
+    },
+    {
+     "id": 951445,
+     "level": "B2",
+     "pos": "other",
+     "en": "strike a match",
+     "fa": ""
+    },
+    {
+     "id": 951446,
+     "level": "B2",
+     "pos": "other",
+     "en": "get the impression",
+     "fa": ""
+    },
+    {
+     "id": 951447,
+     "level": "B2",
+     "pos": "other",
+     "en": "get a refund",
+     "fa": ""
+    },
+    {
+     "id": 951448,
+     "level": "B2",
+     "pos": "other",
+     "en": "get permission",
+     "fa": ""
+    },
+    {
+     "id": 951449,
+     "level": "B2",
+     "pos": "other",
+     "en": "get the sack",
+     "fa": ""
+    },
+    {
+     "id": 951450,
+     "level": "B2",
+     "pos": "other",
+     "en": "get a job",
+     "fa": ""
+    },
+    {
+     "id": 951451,
+     "level": "B2",
+     "pos": "other",
+     "en": "get a result",
+     "fa": ""
+    },
+    {
+     "id": 951452,
+     "level": "B2",
+     "pos": "other",
+     "en": "get your own way",
+     "fa": ""
+    },
+    {
+     "id": 951453,
+     "level": "B2",
+     "pos": "other",
+     "en": "get in touch",
+     "fa": ""
+    },
+    {
+     "id": 951454,
+     "level": "B2",
+     "pos": "other",
+     "en": "lay the foundations",
+     "fa": ""
+    },
+    {
+     "id": 951455,
+     "level": "B2",
+     "pos": "other",
+     "en": "lay the table",
+     "fa": ""
+    },
+    {
+     "id": 951456,
+     "level": "B2",
+     "pos": "other",
+     "en": "lay emphasis on",
+     "fa": ""
+    },
+    {
+     "id": 951457,
+     "level": "B2",
+     "pos": "other",
+     "en": "cast doubt on",
+     "fa": ""
+    },
+    {
+     "id": 951458,
+     "level": "B2",
+     "pos": "other",
+     "en": "cast a vote",
+     "fa": ""
+    },
+    {
+     "id": 951459,
+     "level": "B2",
+     "pos": "other",
+     "en": "cast a shadow",
+     "fa": ""
+    },
+    {
+     "id": 951460,
+     "level": "B2",
+     "pos": "other",
+     "en": "offer advice",
+     "fa": ""
+    },
+    {
+     "id": 951461,
+     "level": "B2",
+     "pos": "other",
+     "en": "offer an apology",
+     "fa": ""
+    },
+    {
+     "id": 951462,
+     "level": "B2",
+     "pos": "other",
+     "en": "offer a solution",
+     "fa": ""
+    },
+    {
+     "id": 951463,
+     "level": "B2",
+     "pos": "other",
+     "en": "expect a result",
+     "fa": ""
+    },
+    {
+     "id": 951464,
+     "level": "B2",
+     "pos": "other",
+     "en": "express an opinion",
+     "fa": ""
+    },
+    {
+     "id": 951465,
+     "level": "B2",
+     "pos": "other",
+     "en": "express concern",
+     "fa": ""
+    },
+    {
+     "id": 951466,
+     "level": "B2",
+     "pos": "other",
+     "en": "express gratitude",
+     "fa": ""
+    },
+    {
+     "id": 951467,
+     "level": "B2",
+     "pos": "other",
+     "en": "express interest",
+     "fa": ""
+    },
+    {
+     "id": 951468,
+     "level": "B2",
+     "pos": "other",
+     "en": "show interest",
+     "fa": ""
+    },
+    {
+     "id": 951469,
+     "level": "B2",
+     "pos": "other",
+     "en": "show respect",
+     "fa": ""
+    },
+    {
+     "id": 951470,
+     "level": "B2",
+     "pos": "other",
+     "en": "show signs of",
+     "fa": ""
+    },
+    {
+     "id": 951471,
+     "level": "B2",
+     "pos": "other",
+     "en": "show promise",
+     "fa": ""
+    },
+    {
+     "id": 951472,
+     "level": "B2",
+     "pos": "other",
+     "en": "show mercy",
+     "fa": ""
+    },
+    {
+     "id": 951473,
+     "level": "B2",
+     "pos": "other",
+     "en": "tell the truth",
+     "fa": ""
+    },
+    {
+     "id": 951474,
+     "level": "B2",
+     "pos": "other",
+     "en": "tell a lie",
+     "fa": ""
+    },
+    {
+     "id": 951475,
+     "level": "B2",
+     "pos": "other",
+     "en": "tell a story",
+     "fa": ""
+    },
+    {
+     "id": 951476,
+     "level": "B2",
+     "pos": "other",
+     "en": "tell a joke",
+     "fa": ""
+    },
+    {
+     "id": 951477,
+     "level": "B2",
+     "pos": "other",
+     "en": "tell the difference",
+     "fa": ""
+    },
+    {
+     "id": 951478,
+     "level": "B2",
+     "pos": "other",
+     "en": "tell the time",
+     "fa": ""
+    },
+    {
+     "id": 951479,
+     "level": "B2",
+     "pos": "other",
+     "en": "speak your mind",
+     "fa": ""
+    },
+    {
+     "id": 951480,
+     "level": "B2",
+     "pos": "other",
+     "en": "say a prayer",
+     "fa": ""
+    },
+    {
+     "id": 951481,
+     "level": "B2",
+     "pos": "other",
+     "en": "ask a question",
+     "fa": ""
+    },
+    {
+     "id": 951482,
+     "level": "B2",
+     "pos": "other",
+     "en": "ask for advice",
+     "fa": ""
+    },
+    {
+     "id": 951483,
+     "level": "B2",
+     "pos": "other",
+     "en": "ask a favour",
+     "fa": ""
+    },
+    {
+     "id": 951484,
+     "level": "B2",
+     "pos": "other",
+     "en": "answer the phone",
+     "fa": ""
+    },
+    {
+     "id": 951485,
+     "level": "B2",
+     "pos": "other",
+     "en": "answer a question",
+     "fa": ""
+    },
+    {
+     "id": 951486,
+     "level": "B2",
+     "pos": "other",
+     "en": "withdraw support",
+     "fa": ""
+    },
+    {
+     "id": 951487,
+     "level": "B2",
+     "pos": "other",
+     "en": "commit a crime",
+     "fa": ""
+    },
+    {
+     "id": 951488,
+     "level": "B2",
+     "pos": "other",
+     "en": "commit suicide",
+     "fa": ""
+    },
+    {
+     "id": 951489,
+     "level": "B2",
+     "pos": "other",
+     "en": "commit yourself to",
+     "fa": ""
+    },
+    {
+     "id": 951490,
+     "level": "B2",
+     "pos": "other",
+     "en": "file a complaint",
+     "fa": ""
+    },
+    {
+     "id": 951491,
+     "level": "B2",
+     "pos": "other",
+     "en": "file for divorce",
+     "fa": ""
+    },
+    {
+     "id": 951492,
+     "level": "B2",
+     "pos": "other",
+     "en": "lodge a complaint",
+     "fa": ""
+    },
+    {
+     "id": 951493,
+     "level": "B2",
+     "pos": "other",
+     "en": "launch a campaign",
+     "fa": ""
+    },
+    {
+     "id": 951494,
+     "level": "B2",
+     "pos": "other",
+     "en": "launch a product",
+     "fa": ""
+    },
+    {
+     "id": 951495,
+     "level": "B2",
+     "pos": "other",
+     "en": "launch an investigation",
+     "fa": ""
+    },
+    {
+     "id": 951496,
+     "level": "B2",
+     "pos": "other",
+     "en": "pose a threat",
+     "fa": ""
+    },
+    {
+     "id": 951497,
+     "level": "B2",
+     "pos": "other",
+     "en": "pose a question",
+     "fa": ""
+    },
+    {
+     "id": 951498,
+     "level": "B2",
+     "pos": "other",
+     "en": "pose a problem",
+     "fa": ""
+    },
+    {
+     "id": 951499,
+     "level": "B2",
+     "pos": "other",
+     "en": "pose a risk",
+     "fa": ""
+    },
+    {
+     "id": 951500,
+     "level": "B2",
+     "pos": "other",
+     "en": "exert pressure",
+     "fa": ""
+    },
+    {
+     "id": 951501,
+     "level": "B2",
+     "pos": "other",
+     "en": "exert influence",
+     "fa": ""
+    },
+    {
+     "id": 951502,
+     "level": "B2",
+     "pos": "other",
+     "en": "wield power",
+     "fa": ""
+    },
+    {
+     "id": 951503,
+     "level": "B2",
+     "pos": "other",
+     "en": "seek advice",
+     "fa": ""
+    },
+    {
+     "id": 951504,
+     "level": "B2",
+     "pos": "other",
+     "en": "seek asylum",
+     "fa": ""
+    },
+    {
+     "id": 951505,
+     "level": "B2",
+     "pos": "other",
+     "en": "seek revenge",
+     "fa": ""
+    },
+    {
+     "id": 951506,
+     "level": "B2",
+     "pos": "other",
+     "en": "seek permission",
+     "fa": ""
+    },
+    {
+     "id": 951507,
+     "level": "B2",
+     "pos": "other",
+     "en": "harbour doubts",
+     "fa": ""
+    },
+    {
+     "id": 951508,
+     "level": "B2",
+     "pos": "other",
+     "en": "foster a relationship",
+     "fa": ""
+    },
+    {
+     "id": 951509,
+     "level": "B2",
+     "pos": "other",
+     "en": "reap the benefits",
+     "fa": ""
+    },
+    {
+     "id": 951510,
+     "level": "B2",
+     "pos": "other",
+     "en": "reap the rewards",
+     "fa": ""
+    },
+    {
+     "id": 951511,
+     "level": "B2",
+     "pos": "other",
+     "en": "tackle a problem",
+     "fa": ""
+    },
+    {
+     "id": 951512,
+     "level": "B2",
+     "pos": "other",
+     "en": "tackle an issue",
+     "fa": ""
+    },
+    {
+     "id": 951513,
+     "level": "B2",
+     "pos": "other",
+     "en": "weigh the options",
+     "fa": ""
+    },
+    {
+     "id": 951514,
+     "level": "B2",
+     "pos": "other",
+     "en": "weigh up the pros and cons",
+     "fa": ""
+    },
+    {
+     "id": 951515,
+     "level": "B2",
+     "pos": "other",
+     "en": "explore options",
+     "fa": ""
+    },
+    {
+     "id": 951516,
+     "level": "B2",
+     "pos": "other",
+     "en": "miss the point",
+     "fa": ""
+    },
+    {
+     "id": 951517,
+     "level": "B2",
+     "pos": "other",
+     "en": "miss a deadline",
+     "fa": ""
+    },
+    {
+     "id": 951518,
+     "level": "B2",
+     "pos": "other",
+     "en": "miss an opportunity",
+     "fa": ""
+    },
+    {
+     "id": 951519,
+     "level": "B2",
+     "pos": "other",
+     "en": "seize an opportunity",
+     "fa": ""
+    },
+    {
+     "id": 951520,
+     "level": "B2",
+     "pos": "other",
+     "en": "seize the chance",
+     "fa": ""
+    },
+    {
+     "id": 951521,
+     "level": "B2",
+     "pos": "other",
+     "en": "grasp the concept",
+     "fa": ""
+    },
+    {
+     "id": 951522,
+     "level": "B2",
+     "pos": "other",
+     "en": "grasp the importance",
+     "fa": ""
+    },
+    {
+     "id": 951523,
+     "level": "B2",
+     "pos": "other",
+     "en": "shoulder the blame",
+     "fa": ""
+    },
+    {
+     "id": 951524,
+     "level": "B2",
+     "pos": "other",
+     "en": "shoulder responsibility",
+     "fa": ""
+    },
+    {
+     "id": 951525,
+     "level": "B2",
+     "pos": "other",
+     "en": "claim responsibility",
+     "fa": ""
+    },
+    {
+     "id": 951526,
+     "level": "B2",
+     "pos": "other",
+     "en": "claim compensation",
+     "fa": ""
+    },
+    {
+     "id": 951527,
+     "level": "B2",
+     "pos": "other",
+     "en": "claim a refund",
+     "fa": ""
+    },
+    {
+     "id": 951528,
+     "level": "B2",
+     "pos": "other",
+     "en": "claim benefits",
+     "fa": ""
+    }
+   ]
+  },
+  {
+   "key": "coll_adj_1",
+   "fa": "هم‌نشینی صفت + اسم (۱)",
+   "en": "Collocations: Adjective + Noun (1/2)",
+   "group": "life",
+   "words": [
+    {
+     "id": 951529,
+     "level": "B2",
+     "pos": "other",
+     "en": "heavy rain",
+     "fa": ""
+    },
+    {
+     "id": 951530,
+     "level": "B2",
+     "pos": "other",
+     "en": "heavy traffic",
+     "fa": ""
+    },
+    {
+     "id": 951531,
+     "level": "B2",
+     "pos": "other",
+     "en": "heavy smoker",
+     "fa": ""
+    },
+    {
+     "id": 951532,
+     "level": "B2",
+     "pos": "other",
+     "en": "heavy drinker",
+     "fa": ""
+    },
+    {
+     "id": 951533,
+     "level": "B2",
+     "pos": "other",
+     "en": "heavy workload",
+     "fa": ""
+    },
+    {
+     "id": 951534,
+     "level": "B2",
+     "pos": "other",
+     "en": "strong coffee",
+     "fa": ""
+    },
+    {
+     "id": 951535,
+     "level": "B2",
+     "pos": "other",
+     "en": "strong wind",
+     "fa": ""
+    },
+    {
+     "id": 951536,
+     "level": "B2",
+     "pos": "other",
+     "en": "strong evidence",
+     "fa": ""
+    },
+    {
+     "id": 951537,
+     "level": "B2",
+     "pos": "other",
+     "en": "strong opinion",
+     "fa": ""
+    },
+    {
+     "id": 951538,
+     "level": "B2",
+     "pos": "other",
+     "en": "strong feelings",
+     "fa": ""
+    },
+    {
+     "id": 951539,
+     "level": "B2",
+     "pos": "other",
+     "en": "strong currency",
+     "fa": ""
+    },
+    {
+     "id": 951540,
+     "level": "B2",
+     "pos": "other",
+     "en": "strong economy",
+     "fa": ""
+    },
+    {
+     "id": 951541,
+     "level": "B2",
+     "pos": "other",
+     "en": "strong accent",
+     "fa": ""
+    },
+    {
+     "id": 951542,
+     "level": "B2",
+     "pos": "other",
+     "en": "deep sleep",
+     "fa": ""
+    },
+    {
+     "id": 951543,
+     "level": "B2",
+     "pos": "other",
+     "en": "deep breath",
+     "fa": ""
+    },
+    {
+     "id": 951544,
+     "level": "B2",
+     "pos": "other",
+     "en": "deep concern",
+     "fa": ""
+    },
+    {
+     "id": 951545,
+     "level": "B2",
+     "pos": "other",
+     "en": "deep trouble",
+     "fa": ""
+    },
+    {
+     "id": 951546,
+     "level": "B2",
+     "pos": "other",
+     "en": "deep impression",
+     "fa": ""
+    },
+    {
+     "id": 951547,
+     "level": "B2",
+     "pos": "other",
+     "en": "deep sense of loss",
+     "fa": ""
+    },
+    {
+     "id": 951548,
+     "level": "B2",
+     "pos": "other",
+     "en": "light rain",
+     "fa": ""
+    },
+    {
+     "id": 951549,
+     "level": "B2",
+     "pos": "other",
+     "en": "light breeze",
+     "fa": ""
+    },
+    {
+     "id": 951550,
+     "level": "B2",
+     "pos": "other",
+     "en": "light sleeper",
+     "fa": ""
+    },
+    {
+     "id": 951551,
+     "level": "B2",
+     "pos": "other",
+     "en": "light meal",
+     "fa": ""
+    },
+    {
+     "id": 951552,
+     "level": "B2",
+     "pos": "other",
+     "en": "light industry",
+     "fa": ""
+    },
+    {
+     "id": 951553,
+     "level": "B2",
+     "pos": "other",
+     "en": "light-hearted",
+     "fa": ""
+    },
+    {
+     "id": 951554,
+     "level": "B2",
+     "pos": "other",
+     "en": "fierce competition",
+     "fa": ""
+    },
+    {
+     "id": 951555,
+     "level": "B2",
+     "pos": "other",
+     "en": "fierce opposition",
+     "fa": ""
+    },
+    {
+     "id": 951556,
+     "level": "B2",
+     "pos": "other",
+     "en": "fierce debate",
+     "fa": ""
+    },
+    {
+     "id": 951557,
+     "level": "B2",
+     "pos": "other",
+     "en": "fierce loyalty",
+     "fa": ""
+    },
+    {
+     "id": 951558,
+     "level": "B2",
+     "pos": "other",
+     "en": "intense heat",
+     "fa": ""
+    },
+    {
+     "id": 951559,
+     "level": "B2",
+     "pos": "other",
+     "en": "intense pressure",
+     "fa": ""
+    },
+    {
+     "id": 951560,
+     "level": "B2",
+     "pos": "other",
+     "en": "intense competition",
+     "fa": ""
+    },
+    {
+     "id": 951561,
+     "level": "B2",
+     "pos": "other",
+     "en": "intense debate",
+     "fa": ""
+    },
+    {
+     "id": 951562,
+     "level": "B2",
+     "pos": "other",
+     "en": "bitter disappointment",
+     "fa": ""
+    },
+    {
+     "id": 951563,
+     "level": "B2",
+     "pos": "other",
+     "en": "bitter experience",
+     "fa": ""
+    },
+    {
+     "id": 951564,
+     "level": "B2",
+     "pos": "other",
+     "en": "bitter cold",
+     "fa": ""
+    },
+    {
+     "id": 951565,
+     "level": "B2",
+     "pos": "other",
+     "en": "bitter argument",
+     "fa": ""
+    },
+    {
+     "id": 951566,
+     "level": "B2",
+     "pos": "other",
+     "en": "bitter rivalry",
+     "fa": ""
+    },
+    {
+     "id": 951567,
+     "level": "B2",
+     "pos": "other",
+     "en": "sharp contrast",
+     "fa": ""
+    },
+    {
+     "id": 951568,
+     "level": "B2",
+     "pos": "other",
+     "en": "sharp rise",
+     "fa": ""
+    },
+    {
+     "id": 951569,
+     "level": "B2",
+     "pos": "other",
+     "en": "sharp decline",
+     "fa": ""
+    },
+    {
+     "id": 951570,
+     "level": "B2",
+     "pos": "other",
+     "en": "sharp increase",
+     "fa": ""
+    },
+    {
+     "id": 951571,
+     "level": "B2",
+     "pos": "other",
+     "en": "sharp pain",
+     "fa": ""
+    },
+    {
+     "id": 951572,
+     "level": "B2",
+     "pos": "other",
+     "en": "sharp mind",
+     "fa": ""
+    },
+    {
+     "id": 951573,
+     "level": "B2",
+     "pos": "other",
+     "en": "sharp criticism",
+     "fa": ""
+    },
+    {
+     "id": 951574,
+     "level": "B2",
+     "pos": "other",
+     "en": "steep rise",
+     "fa": ""
+    },
+    {
+     "id": 951575,
+     "level": "B2",
+     "pos": "other",
+     "en": "steep decline",
+     "fa": ""
+    },
+    {
+     "id": 951576,
+     "level": "B2",
+     "pos": "other",
+     "en": "steep learning curve",
+     "fa": ""
+    },
+    {
+     "id": 951577,
+     "level": "B2",
+     "pos": "other",
+     "en": "steep price",
+     "fa": ""
+    },
+    {
+     "id": 951578,
+     "level": "B2",
+     "pos": "other",
+     "en": "slight chance",
+     "fa": ""
+    },
+    {
+     "id": 951579,
+     "level": "B2",
+     "pos": "other",
+     "en": "slight difference",
+     "fa": ""
+    },
+    {
+     "id": 951580,
+     "level": "B2",
+     "pos": "other",
+     "en": "slight possibility",
+     "fa": ""
+    },
+    {
+     "id": 951581,
+     "level": "B2",
+     "pos": "other",
+     "en": "slim chance",
+     "fa": ""
+    },
+    {
+     "id": 951582,
+     "level": "B2",
+     "pos": "other",
+     "en": "slim majority",
+     "fa": ""
+    },
+    {
+     "id": 951583,
+     "level": "B2",
+     "pos": "other",
+     "en": "narrow escape",
+     "fa": ""
+    },
+    {
+     "id": 951584,
+     "level": "B2",
+     "pos": "other",
+     "en": "narrow margin",
+     "fa": ""
+    },
+    {
+     "id": 951585,
+     "level": "B2",
+     "pos": "other",
+     "en": "narrow majority",
+     "fa": ""
+    },
+    {
+     "id": 951586,
+     "level": "B2",
+     "pos": "other",
+     "en": "narrow victory",
+     "fa": ""
+    },
+    {
+     "id": 951587,
+     "level": "B2",
+     "pos": "other",
+     "en": "wide range",
+     "fa": ""
+    },
+    {
+     "id": 951588,
+     "level": "B2",
+     "pos": "other",
+     "en": "wide variety",
+     "fa": ""
+    },
+    {
+     "id": 951589,
+     "level": "B2",
+     "pos": "other",
+     "en": "wide gap",
+     "fa": ""
+    },
+    {
+     "id": 951590,
+     "level": "B2",
+     "pos": "other",
+     "en": "wide selection",
+     "fa": ""
+    },
+    {
+     "id": 951591,
+     "level": "B2",
+     "pos": "other",
+     "en": "wide-ranging",
+     "fa": ""
+    },
+    {
+     "id": 951592,
+     "level": "B2",
+     "pos": "other",
+     "en": "broad outline",
+     "fa": ""
+    },
+    {
+     "id": 951593,
+     "level": "B2",
+     "pos": "other",
+     "en": "broad smile",
+     "fa": ""
+    },
+    {
+     "id": 951594,
+     "level": "B2",
+     "pos": "other",
+     "en": "broad daylight",
+     "fa": ""
+    },
+    {
+     "id": 951595,
+     "level": "B2",
+     "pos": "other",
+     "en": "broad agreement",
+     "fa": ""
+    },
+    {
+     "id": 951596,
+     "level": "B2",
+     "pos": "other",
+     "en": "high hopes",
+     "fa": ""
+    },
+    {
+     "id": 951597,
+     "level": "B2",
+     "pos": "other",
+     "en": "high standards",
+     "fa": ""
+    },
+    {
+     "id": 951598,
+     "level": "B2",
+     "pos": "other",
+     "en": "high expectations",
+     "fa": ""
+    },
+    {
+     "id": 951599,
+     "level": "B2",
+     "pos": "other",
+     "en": "high priority",
+     "fa": ""
+    },
+    {
+     "id": 951600,
+     "level": "B2",
+     "pos": "other",
+     "en": "high risk",
+     "fa": ""
+    },
+    {
+     "id": 951601,
+     "level": "B2",
+     "pos": "other",
+     "en": "high demand",
+     "fa": ""
+    },
+    {
+     "id": 951602,
+     "level": "B2",
+     "pos": "other",
+     "en": "high tide",
+     "fa": ""
+    },
+    {
+     "id": 951603,
+     "level": "B2",
+     "pos": "other",
+     "en": "high unemployment",
+     "fa": ""
+    },
+    {
+     "id": 951604,
+     "level": "B2",
+     "pos": "other",
+     "en": "high rate",
+     "fa": ""
+    },
+    {
+     "id": 951605,
+     "level": "B2",
+     "pos": "other",
+     "en": "high season",
+     "fa": ""
+    },
+    {
+     "id": 951606,
+     "level": "B2",
+     "pos": "other",
+     "en": "low expectations",
+     "fa": ""
+    },
+    {
+     "id": 951607,
+     "level": "B2",
+     "pos": "other",
+     "en": "low profile",
+     "fa": ""
+    },
+    {
+     "id": 951608,
+     "level": "B2",
+     "pos": "other",
+     "en": "low income",
+     "fa": ""
+    },
+    {
+     "id": 951609,
+     "level": "B2",
+     "pos": "other",
+     "en": "low rate",
+     "fa": ""
+    },
+    {
+     "id": 951610,
+     "level": "B2",
+     "pos": "other",
+     "en": "low priority",
+     "fa": ""
+    },
+    {
+     "id": 951611,
+     "level": "B2",
+     "pos": "other",
+     "en": "low tide",
+     "fa": ""
+    },
+    {
+     "id": 951612,
+     "level": "B2",
+     "pos": "other",
+     "en": "low standards",
+     "fa": ""
+    },
+    {
+     "id": 951613,
+     "level": "B2",
+     "pos": "other",
+     "en": "great deal",
+     "fa": ""
+    },
+    {
+     "id": 951614,
+     "level": "B2",
+     "pos": "other",
+     "en": "great extent",
+     "fa": ""
+    },
+    {
+     "id": 951615,
+     "level": "B2",
+     "pos": "other",
+     "en": "great importance",
+     "fa": ""
+    },
+    {
+     "id": 951616,
+     "level": "B2",
+     "pos": "other",
+     "en": "great majority",
+     "fa": ""
+    },
+    {
+     "id": 951617,
+     "level": "B2",
+     "pos": "other",
+     "en": "great success",
+     "fa": ""
+    },
+    {
+     "id": 951618,
+     "level": "B2",
+     "pos": "other",
+     "en": "major problem",
+     "fa": ""
+    },
+    {
+     "id": 951619,
+     "level": "B2",
+     "pos": "other",
+     "en": "major role",
+     "fa": ""
+    },
+    {
+     "id": 951620,
+     "level": "B2",
+     "pos": "other",
+     "en": "major factor",
+     "fa": ""
+    },
+    {
+     "id": 951621,
+     "level": "B2",
+     "pos": "other",
+     "en": "major concern",
+     "fa": ""
+    },
+    {
+     "id": 951622,
+     "level": "B2",
+     "pos": "other",
+     "en": "major breakthrough",
+     "fa": ""
+    },
+    {
+     "id": 951623,
+     "level": "B2",
+     "pos": "other",
+     "en": "major issue",
+     "fa": ""
+    },
+    {
+     "id": 951624,
+     "level": "B2",
+     "pos": "other",
+     "en": "minor injury",
+     "fa": ""
+    },
+    {
+     "id": 951625,
+     "level": "B2",
+     "pos": "other",
+     "en": "minor problem",
+     "fa": ""
+    },
+    {
+     "id": 951626,
+     "level": "B2",
+     "pos": "other",
+     "en": "minor detail",
+     "fa": ""
+    },
+    {
+     "id": 951627,
+     "level": "B2",
+     "pos": "other",
+     "en": "minor role",
+     "fa": ""
+    },
+    {
+     "id": 951628,
+     "level": "B2",
+     "pos": "other",
+     "en": "minor offence",
+     "fa": ""
+    },
+    {
+     "id": 951629,
+     "level": "B2",
+     "pos": "other",
+     "en": "minor operation",
+     "fa": ""
+    },
+    {
+     "id": 951630,
+     "level": "B2",
+     "pos": "other",
+     "en": "serious injury",
+     "fa": ""
+    },
+    {
+     "id": 951631,
+     "level": "B2",
+     "pos": "other",
+     "en": "serious illness",
+     "fa": ""
+    },
+    {
+     "id": 951632,
+     "level": "B2",
+     "pos": "other",
+     "en": "serious crime",
+     "fa": ""
+    },
+    {
+     "id": 951633,
+     "level": "B2",
+     "pos": "other",
+     "en": "serious consequences",
+     "fa": ""
+    },
+    {
+     "id": 951634,
+     "level": "B2",
+     "pos": "other",
+     "en": "serious doubt",
+     "fa": ""
+    },
+    {
+     "id": 951635,
+     "level": "B2",
+     "pos": "other",
+     "en": "serious threat",
+     "fa": ""
+    },
+    {
+     "id": 951636,
+     "level": "B2",
+     "pos": "other",
+     "en": "serious concern",
+     "fa": ""
+    },
+    {
+     "id": 951637,
+     "level": "B2",
+     "pos": "other",
+     "en": "severe weather",
+     "fa": ""
+    },
+    {
+     "id": 951638,
+     "level": "B2",
+     "pos": "other",
+     "en": "severe shortage",
+     "fa": ""
+    },
+    {
+     "id": 951639,
+     "level": "B2",
+     "pos": "other",
+     "en": "severe penalty",
+     "fa": ""
+    },
+    {
+     "id": 951640,
+     "level": "B2",
+     "pos": "other",
+     "en": "severe damage",
+     "fa": ""
+    },
+    {
+     "id": 951641,
+     "level": "B2",
+     "pos": "other",
+     "en": "severe consequences",
+     "fa": ""
+    },
+    {
+     "id": 951642,
+     "level": "B2",
+     "pos": "other",
+     "en": "severe criticism",
+     "fa": ""
+    },
+    {
+     "id": 951643,
+     "level": "B2",
+     "pos": "other",
+     "en": "severe punishment",
+     "fa": ""
+    },
+    {
+     "id": 951644,
+     "level": "B2",
+     "pos": "other",
+     "en": "severe winter",
+     "fa": ""
+    },
+    {
+     "id": 951645,
+     "level": "B2",
+     "pos": "other",
+     "en": "bad habit",
+     "fa": ""
+    }
+   ]
+  },
+  {
+   "key": "coll_adj_2",
+   "fa": "هم‌نشینی صفت + اسم (۲)",
+   "en": "Collocations: Adjective + Noun (2/2)",
+   "group": "life",
+   "words": [
+    {
+     "id": 951646,
+     "level": "B2",
+     "pos": "other",
+     "en": "bad luck",
+     "fa": ""
+    },
+    {
+     "id": 951647,
+     "level": "B2",
+     "pos": "other",
+     "en": "bad taste",
+     "fa": ""
+    },
+    {
+     "id": 951648,
+     "level": "B2",
+     "pos": "other",
+     "en": "bad temper",
+     "fa": ""
+    },
+    {
+     "id": 951649,
+     "level": "B2",
+     "pos": "other",
+     "en": "bad influence",
+     "fa": ""
+    },
+    {
+     "id": 951650,
+     "level": "B2",
+     "pos": "other",
+     "en": "bad news",
+     "fa": ""
+    },
+    {
+     "id": 951651,
+     "level": "B2",
+     "pos": "other",
+     "en": "poor quality",
+     "fa": ""
+    },
+    {
+     "id": 951652,
+     "level": "B2",
+     "pos": "other",
+     "en": "poor health",
+     "fa": ""
+    },
+    {
+     "id": 951653,
+     "level": "B2",
+     "pos": "other",
+     "en": "poor performance",
+     "fa": ""
+    },
+    {
+     "id": 951654,
+     "level": "B2",
+     "pos": "other",
+     "en": "poor excuse",
+     "fa": ""
+    },
+    {
+     "id": 951655,
+     "level": "B2",
+     "pos": "other",
+     "en": "poor visibility",
+     "fa": ""
+    },
+    {
+     "id": 951656,
+     "level": "B2",
+     "pos": "other",
+     "en": "poor service",
+     "fa": ""
+    },
+    {
+     "id": 951657,
+     "level": "B2",
+     "pos": "other",
+     "en": "rich culture",
+     "fa": ""
+    },
+    {
+     "id": 951658,
+     "level": "B2",
+     "pos": "other",
+     "en": "rich diet",
+     "fa": ""
+    },
+    {
+     "id": 951659,
+     "level": "B2",
+     "pos": "other",
+     "en": "rich history",
+     "fa": ""
+    },
+    {
+     "id": 951660,
+     "level": "B2",
+     "pos": "other",
+     "en": "rich variety",
+     "fa": ""
+    },
+    {
+     "id": 951661,
+     "level": "B2",
+     "pos": "other",
+     "en": "rich in resources",
+     "fa": ""
+    },
+    {
+     "id": 951662,
+     "level": "B2",
+     "pos": "other",
+     "en": "fair play",
+     "fa": ""
+    },
+    {
+     "id": 951663,
+     "level": "B2",
+     "pos": "other",
+     "en": "fair price",
+     "fa": ""
+    },
+    {
+     "id": 951664,
+     "level": "B2",
+     "pos": "other",
+     "en": "fair share",
+     "fa": ""
+    },
+    {
+     "id": 951665,
+     "level": "B2",
+     "pos": "other",
+     "en": "fair chance",
+     "fa": ""
+    },
+    {
+     "id": 951666,
+     "level": "B2",
+     "pos": "other",
+     "en": "fair amount",
+     "fa": ""
+    },
+    {
+     "id": 951667,
+     "level": "B2",
+     "pos": "other",
+     "en": "tight schedule",
+     "fa": ""
+    },
+    {
+     "id": 951668,
+     "level": "B2",
+     "pos": "other",
+     "en": "tight budget",
+     "fa": ""
+    },
+    {
+     "id": 951669,
+     "level": "B2",
+     "pos": "other",
+     "en": "tight deadline",
+     "fa": ""
+    },
+    {
+     "id": 951670,
+     "level": "B2",
+     "pos": "other",
+     "en": "tight security",
+     "fa": ""
+    },
+    {
+     "id": 951671,
+     "level": "B2",
+     "pos": "other",
+     "en": "tight control",
+     "fa": ""
+    },
+    {
+     "id": 951672,
+     "level": "B2",
+     "pos": "other",
+     "en": "close friend",
+     "fa": ""
+    },
+    {
+     "id": 951673,
+     "level": "B2",
+     "pos": "other",
+     "en": "close relationship",
+     "fa": ""
+    },
+    {
+     "id": 951674,
+     "level": "B2",
+     "pos": "other",
+     "en": "close attention",
+     "fa": ""
+    },
+    {
+     "id": 951675,
+     "level": "B2",
+     "pos": "other",
+     "en": "close contact",
+     "fa": ""
+    },
+    {
+     "id": 951676,
+     "level": "B2",
+     "pos": "other",
+     "en": "close call",
+     "fa": ""
+    },
+    {
+     "id": 951677,
+     "level": "B2",
+     "pos": "other",
+     "en": "close examination",
+     "fa": ""
+    },
+    {
+     "id": 951678,
+     "level": "B2",
+     "pos": "other",
+     "en": "close relative",
+     "fa": ""
+    },
+    {
+     "id": 951679,
+     "level": "B2",
+     "pos": "other",
+     "en": "close collaboration",
+     "fa": ""
+    },
+    {
+     "id": 951680,
+     "level": "B2",
+     "pos": "other",
+     "en": "firm belief",
+     "fa": ""
+    },
+    {
+     "id": 951681,
+     "level": "B2",
+     "pos": "other",
+     "en": "firm grip",
+     "fa": ""
+    },
+    {
+     "id": 951682,
+     "level": "B2",
+     "pos": "other",
+     "en": "firm decision",
+     "fa": ""
+    },
+    {
+     "id": 951683,
+     "level": "B2",
+     "pos": "other",
+     "en": "firm commitment",
+     "fa": ""
+    },
+    {
+     "id": 951684,
+     "level": "B2",
+     "pos": "other",
+     "en": "firm evidence",
+     "fa": ""
+    },
+    {
+     "id": 951685,
+     "level": "B2",
+     "pos": "other",
+     "en": "firm handshake",
+     "fa": ""
+    },
+    {
+     "id": 951686,
+     "level": "B2",
+     "pos": "other",
+     "en": "hard evidence",
+     "fa": ""
+    },
+    {
+     "id": 951687,
+     "level": "B2",
+     "pos": "other",
+     "en": "hard work",
+     "fa": ""
+    },
+    {
+     "id": 951688,
+     "level": "B2",
+     "pos": "other",
+     "en": "hard times",
+     "fa": ""
+    },
+    {
+     "id": 951689,
+     "level": "B2",
+     "pos": "other",
+     "en": "hard decision",
+     "fa": ""
+    },
+    {
+     "id": 951690,
+     "level": "B2",
+     "pos": "other",
+     "en": "hard luck",
+     "fa": ""
+    },
+    {
+     "id": 951691,
+     "level": "B2",
+     "pos": "other",
+     "en": "hard facts",
+     "fa": ""
+    },
+    {
+     "id": 951692,
+     "level": "B2",
+     "pos": "other",
+     "en": "tough decision",
+     "fa": ""
+    },
+    {
+     "id": 951693,
+     "level": "B2",
+     "pos": "other",
+     "en": "tough competition",
+     "fa": ""
+    },
+    {
+     "id": 951694,
+     "level": "B2",
+     "pos": "other",
+     "en": "tough choice",
+     "fa": ""
+    },
+    {
+     "id": 951695,
+     "level": "B2",
+     "pos": "other",
+     "en": "tough luck",
+     "fa": ""
+    },
+    {
+     "id": 951696,
+     "level": "B2",
+     "pos": "other",
+     "en": "tough questions",
+     "fa": ""
+    },
+    {
+     "id": 951697,
+     "level": "B2",
+     "pos": "other",
+     "en": "tough measures",
+     "fa": ""
+    },
+    {
+     "id": 951698,
+     "level": "B2",
+     "pos": "other",
+     "en": "vital role",
+     "fa": ""
+    },
+    {
+     "id": 951699,
+     "level": "B2",
+     "pos": "other",
+     "en": "vital importance",
+     "fa": ""
+    },
+    {
+     "id": 951700,
+     "level": "B2",
+     "pos": "other",
+     "en": "vital information",
+     "fa": ""
+    },
+    {
+     "id": 951701,
+     "level": "B2",
+     "pos": "other",
+     "en": "vital ingredient",
+     "fa": ""
+    },
+    {
+     "id": 951702,
+     "level": "B2",
+     "pos": "other",
+     "en": "vital part",
+     "fa": ""
+    },
+    {
+     "id": 951703,
+     "level": "B2",
+     "pos": "other",
+     "en": "crucial role",
+     "fa": ""
+    },
+    {
+     "id": 951704,
+     "level": "B2",
+     "pos": "other",
+     "en": "crucial factor",
+     "fa": ""
+    },
+    {
+     "id": 951705,
+     "level": "B2",
+     "pos": "other",
+     "en": "crucial decision",
+     "fa": ""
+    },
+    {
+     "id": 951706,
+     "level": "B2",
+     "pos": "other",
+     "en": "crucial difference",
+     "fa": ""
+    },
+    {
+     "id": 951707,
+     "level": "B2",
+     "pos": "other",
+     "en": "crucial moment",
+     "fa": ""
+    },
+    {
+     "id": 951708,
+     "level": "B2",
+     "pos": "other",
+     "en": "key factor",
+     "fa": ""
+    },
+    {
+     "id": 951709,
+     "level": "B2",
+     "pos": "other",
+     "en": "key role",
+     "fa": ""
+    },
+    {
+     "id": 951710,
+     "level": "B2",
+     "pos": "other",
+     "en": "key issue",
+     "fa": ""
+    },
+    {
+     "id": 951711,
+     "level": "B2",
+     "pos": "other",
+     "en": "key player",
+     "fa": ""
+    },
+    {
+     "id": 951712,
+     "level": "B2",
+     "pos": "other",
+     "en": "key point",
+     "fa": ""
+    },
+    {
+     "id": 951713,
+     "level": "B2",
+     "pos": "other",
+     "en": "key element",
+     "fa": ""
+    },
+    {
+     "id": 951714,
+     "level": "B2",
+     "pos": "other",
+     "en": "key priority",
+     "fa": ""
+    },
+    {
+     "id": 951715,
+     "level": "B2",
+     "pos": "other",
+     "en": "key figure",
+     "fa": ""
+    },
+    {
+     "id": 951716,
+     "level": "B2",
+     "pos": "other",
+     "en": "raw material",
+     "fa": ""
+    },
+    {
+     "id": 951717,
+     "level": "B2",
+     "pos": "other",
+     "en": "raw data",
+     "fa": ""
+    },
+    {
+     "id": 951718,
+     "level": "B2",
+     "pos": "other",
+     "en": "raw talent",
+     "fa": ""
+    },
+    {
+     "id": 951719,
+     "level": "B2",
+     "pos": "other",
+     "en": "raw emotion",
+     "fa": ""
+    },
+    {
+     "id": 951720,
+     "level": "B2",
+     "pos": "other",
+     "en": "plain sight",
+     "fa": ""
+    },
+    {
+     "id": 951721,
+     "level": "B2",
+     "pos": "other",
+     "en": "plain English",
+     "fa": ""
+    },
+    {
+     "id": 951722,
+     "level": "B2",
+     "pos": "other",
+     "en": "plain truth",
+     "fa": ""
+    },
+    {
+     "id": 951723,
+     "level": "B2",
+     "pos": "other",
+     "en": "plain clothes",
+     "fa": ""
+    },
+    {
+     "id": 951724,
+     "level": "B2",
+     "pos": "other",
+     "en": "plain fact",
+     "fa": ""
+    },
+    {
+     "id": 951725,
+     "level": "B2",
+     "pos": "other",
+     "en": "full time",
+     "fa": ""
+    },
+    {
+     "id": 951726,
+     "level": "B2",
+     "pos": "other",
+     "en": "full swing",
+     "fa": ""
+    },
+    {
+     "id": 951727,
+     "level": "B2",
+     "pos": "other",
+     "en": "full potential",
+     "fa": ""
+    },
+    {
+     "id": 951728,
+     "level": "B2",
+     "pos": "other",
+     "en": "full capacity",
+     "fa": ""
+    },
+    {
+     "id": 951729,
+     "level": "B2",
+     "pos": "other",
+     "en": "full refund",
+     "fa": ""
+    },
+    {
+     "id": 951730,
+     "level": "B2",
+     "pos": "other",
+     "en": "full support",
+     "fa": ""
+    },
+    {
+     "id": 951731,
+     "level": "B2",
+     "pos": "other",
+     "en": "full-blown",
+     "fa": ""
+    },
+    {
+     "id": 951732,
+     "level": "B2",
+     "pos": "other",
+     "en": "empty promise",
+     "fa": ""
+    },
+    {
+     "id": 951733,
+     "level": "B2",
+     "pos": "other",
+     "en": "empty threat",
+     "fa": ""
+    },
+    {
+     "id": 951734,
+     "level": "B2",
+     "pos": "other",
+     "en": "empty stomach",
+     "fa": ""
+    },
+    {
+     "id": 951735,
+     "level": "B2",
+     "pos": "other",
+     "en": "empty words",
+     "fa": ""
+    },
+    {
+     "id": 951736,
+     "level": "B2",
+     "pos": "other",
+     "en": "empty handed",
+     "fa": ""
+    },
+    {
+     "id": 951737,
+     "level": "B2",
+     "pos": "other",
+     "en": "general public",
+     "fa": ""
+    },
+    {
+     "id": 951738,
+     "level": "B2",
+     "pos": "other",
+     "en": "general knowledge",
+     "fa": ""
+    },
+    {
+     "id": 951739,
+     "level": "B2",
+     "pos": "other",
+     "en": "general principle",
+     "fa": ""
+    },
+    {
+     "id": 951740,
+     "level": "B2",
+     "pos": "other",
+     "en": "general trend",
+     "fa": ""
+    },
+    {
+     "id": 951741,
+     "level": "B2",
+     "pos": "other",
+     "en": "general rule",
+     "fa": ""
+    },
+    {
+     "id": 951742,
+     "level": "B2",
+     "pos": "other",
+     "en": "general consensus",
+     "fa": ""
+    },
+    {
+     "id": 951743,
+     "level": "B2",
+     "pos": "other",
+     "en": "public interest",
+     "fa": ""
+    },
+    {
+     "id": 951744,
+     "level": "B2",
+     "pos": "other",
+     "en": "public health",
+     "fa": ""
+    },
+    {
+     "id": 951745,
+     "level": "B2",
+     "pos": "other",
+     "en": "public image",
+     "fa": ""
+    },
+    {
+     "id": 951746,
+     "level": "B2",
+     "pos": "other",
+     "en": "public debate",
+     "fa": ""
+    },
+    {
+     "id": 951747,
+     "level": "B2",
+     "pos": "other",
+     "en": "private life",
+     "fa": ""
+    },
+    {
+     "id": 951748,
+     "level": "B2",
+     "pos": "other",
+     "en": "private property",
+     "fa": ""
+    },
+    {
+     "id": 951749,
+     "level": "B2",
+     "pos": "other",
+     "en": "private school",
+     "fa": ""
+    },
+    {
+     "id": 951750,
+     "level": "B2",
+     "pos": "other",
+     "en": "private company",
+     "fa": ""
+    },
+    {
+     "id": 951751,
+     "level": "B2",
+     "pos": "other",
+     "en": "common sense",
+     "fa": ""
+    },
+    {
+     "id": 951752,
+     "level": "B2",
+     "pos": "other",
+     "en": "common ground",
+     "fa": ""
+    },
+    {
+     "id": 951753,
+     "level": "B2",
+     "pos": "other",
+     "en": "common knowledge",
+     "fa": ""
+    },
+    {
+     "id": 951754,
+     "level": "B2",
+     "pos": "other",
+     "en": "common belief",
+     "fa": ""
+    },
+    {
+     "id": 951755,
+     "level": "B2",
+     "pos": "other",
+     "en": "common practice",
+     "fa": ""
+    },
+    {
+     "id": 951756,
+     "level": "B2",
+     "pos": "other",
+     "en": "common interest",
+     "fa": ""
+    },
+    {
+     "id": 951757,
+     "level": "B2",
+     "pos": "other",
+     "en": "mutual respect",
+     "fa": ""
+    },
+    {
+     "id": 951758,
+     "level": "B2",
+     "pos": "other",
+     "en": "mutual benefit",
+     "fa": ""
+    },
+    {
+     "id": 951759,
+     "level": "B2",
+     "pos": "other",
+     "en": "mutual agreement",
+     "fa": ""
+    },
+    {
+     "id": 951760,
+     "level": "B2",
+     "pos": "other",
+     "en": "mutual understanding",
+     "fa": ""
+    },
+    {
+     "id": 951761,
+     "level": "B2",
+     "pos": "other",
+     "en": "mutual friend",
+     "fa": ""
+    }
+   ]
+  },
+  {
+   "key": "coll_adv_1",
+   "fa": "هم‌نشینی قید + صفت/فعل (۱)",
+   "en": "Collocations: Adverb + Adjective/Verb (1/2)",
+   "group": "life",
+   "words": [
+    {
+     "id": 951762,
+     "level": "B2",
+     "pos": "other",
+     "en": "deeply concerned",
+     "fa": ""
+    },
+    {
+     "id": 951763,
+     "level": "B2",
+     "pos": "other",
+     "en": "deeply rooted",
+     "fa": ""
+    },
+    {
+     "id": 951764,
+     "level": "B2",
+     "pos": "other",
+     "en": "deeply moved",
+     "fa": ""
+    },
+    {
+     "id": 951765,
+     "level": "B2",
+     "pos": "other",
+     "en": "deeply regret",
+     "fa": ""
+    },
+    {
+     "id": 951766,
+     "level": "B2",
+     "pos": "other",
+     "en": "deeply grateful",
+     "fa": ""
+    },
+    {
+     "id": 951767,
+     "level": "B2",
+     "pos": "other",
+     "en": "deeply upset",
+     "fa": ""
+    },
+    {
+     "id": 951768,
+     "level": "B2",
+     "pos": "other",
+     "en": "highly likely",
+     "fa": ""
+    },
+    {
+     "id": 951769,
+     "level": "B2",
+     "pos": "other",
+     "en": "highly unlikely",
+     "fa": ""
+    },
+    {
+     "id": 951770,
+     "level": "B2",
+     "pos": "other",
+     "en": "highly recommended",
+     "fa": ""
+    },
+    {
+     "id": 951771,
+     "level": "B2",
+     "pos": "other",
+     "en": "highly effective",
+     "fa": ""
+    },
+    {
+     "id": 951772,
+     "level": "B2",
+     "pos": "other",
+     "en": "highly skilled",
+     "fa": ""
+    },
+    {
+     "id": 951773,
+     "level": "B2",
+     "pos": "other",
+     "en": "highly educated",
+     "fa": ""
+    },
+    {
+     "id": 951774,
+     "level": "B2",
+     "pos": "other",
+     "en": "highly competitive",
+     "fa": ""
+    },
+    {
+     "id": 951775,
+     "level": "B2",
+     "pos": "other",
+     "en": "highly sensitive",
+     "fa": ""
+    },
+    {
+     "id": 951776,
+     "level": "B2",
+     "pos": "other",
+     "en": "highly successful",
+     "fa": ""
+    },
+    {
+     "id": 951777,
+     "level": "B2",
+     "pos": "other",
+     "en": "highly regarded",
+     "fa": ""
+    },
+    {
+     "id": 951778,
+     "level": "B2",
+     "pos": "other",
+     "en": "widely known",
+     "fa": ""
+    },
+    {
+     "id": 951779,
+     "level": "B2",
+     "pos": "other",
+     "en": "widely believed",
+     "fa": ""
+    },
+    {
+     "id": 951780,
+     "level": "B2",
+     "pos": "other",
+     "en": "widely accepted",
+     "fa": ""
+    },
+    {
+     "id": 951781,
+     "level": "B2",
+     "pos": "other",
+     "en": "widely available",
+     "fa": ""
+    },
+    {
+     "id": 951782,
+     "level": "B2",
+     "pos": "other",
+     "en": "widely used",
+     "fa": ""
+    },
+    {
+     "id": 951783,
+     "level": "B2",
+     "pos": "other",
+     "en": "widely recognised",
+     "fa": ""
+    },
+    {
+     "id": 951784,
+     "level": "B2",
+     "pos": "other",
+     "en": "widely criticised",
+     "fa": ""
+    },
+    {
+     "id": 951785,
+     "level": "B2",
+     "pos": "other",
+     "en": "perfectly clear",
+     "fa": ""
+    },
+    {
+     "id": 951786,
+     "level": "B2",
+     "pos": "other",
+     "en": "perfectly normal",
+     "fa": ""
+    },
+    {
+     "id": 951787,
+     "level": "B2",
+     "pos": "other",
+     "en": "perfectly natural",
+     "fa": ""
+    },
+    {
+     "id": 951788,
+     "level": "B2",
+     "pos": "other",
+     "en": "perfectly safe",
+     "fa": ""
+    },
+    {
+     "id": 951789,
+     "level": "B2",
+     "pos": "other",
+     "en": "perfectly good",
+     "fa": ""
+    },
+    {
+     "id": 951790,
+     "level": "B2",
+     "pos": "other",
+     "en": "perfectly reasonable",
+     "fa": ""
+    },
+    {
+     "id": 951791,
+     "level": "B2",
+     "pos": "other",
+     "en": "completely different",
+     "fa": ""
+    },
+    {
+     "id": 951792,
+     "level": "B2",
+     "pos": "other",
+     "en": "completely wrong",
+     "fa": ""
+    },
+    {
+     "id": 951793,
+     "level": "B2",
+     "pos": "other",
+     "en": "completely unaware",
+     "fa": ""
+    },
+    {
+     "id": 951794,
+     "level": "B2",
+     "pos": "other",
+     "en": "completely satisfied",
+     "fa": ""
+    },
+    {
+     "id": 951795,
+     "level": "B2",
+     "pos": "other",
+     "en": "completely convinced",
+     "fa": ""
+    },
+    {
+     "id": 951796,
+     "level": "B2",
+     "pos": "other",
+     "en": "totally unexpected",
+     "fa": ""
+    },
+    {
+     "id": 951797,
+     "level": "B2",
+     "pos": "other",
+     "en": "totally unacceptable",
+     "fa": ""
+    },
+    {
+     "id": 951798,
+     "level": "B2",
+     "pos": "other",
+     "en": "totally different",
+     "fa": ""
+    },
+    {
+     "id": 951799,
+     "level": "B2",
+     "pos": "other",
+     "en": "totally agree",
+     "fa": ""
+    },
+    {
+     "id": 951800,
+     "level": "B2",
+     "pos": "other",
+     "en": "utterly ridiculous",
+     "fa": ""
+    },
+    {
+     "id": 951801,
+     "level": "B2",
+     "pos": "other",
+     "en": "utterly impossible",
+     "fa": ""
+    },
+    {
+     "id": 951802,
+     "level": "B2",
+     "pos": "other",
+     "en": "utterly exhausted",
+     "fa": ""
+    },
+    {
+     "id": 951803,
+     "level": "B2",
+     "pos": "other",
+     "en": "utterly devastated",
+     "fa": ""
+    },
+    {
+     "id": 951804,
+     "level": "B2",
+     "pos": "other",
+     "en": "entirely possible",
+     "fa": ""
+    },
+    {
+     "id": 951805,
+     "level": "B2",
+     "pos": "other",
+     "en": "entirely different",
+     "fa": ""
+    },
+    {
+     "id": 951806,
+     "level": "B2",
+     "pos": "other",
+     "en": "entirely my fault",
+     "fa": ""
+    },
+    {
+     "id": 951807,
+     "level": "B2",
+     "pos": "other",
+     "en": "entirely unnecessary",
+     "fa": ""
+    },
+    {
+     "id": 951808,
+     "level": "B2",
+     "pos": "other",
+     "en": "fully aware",
+     "fa": ""
+    },
+    {
+     "id": 951809,
+     "level": "B2",
+     "pos": "other",
+     "en": "fully understand",
+     "fa": ""
+    },
+    {
+     "id": 951810,
+     "level": "B2",
+     "pos": "other",
+     "en": "fully committed",
+     "fa": ""
+    },
+    {
+     "id": 951811,
+     "level": "B2",
+     "pos": "other",
+     "en": "fully equipped",
+     "fa": ""
+    },
+    {
+     "id": 951812,
+     "level": "B2",
+     "pos": "other",
+     "en": "fully qualified",
+     "fa": ""
+    },
+    {
+     "id": 951813,
+     "level": "B2",
+     "pos": "other",
+     "en": "fully recovered",
+     "fa": ""
+    },
+    {
+     "id": 951814,
+     "level": "B2",
+     "pos": "other",
+     "en": "bitterly cold",
+     "fa": ""
+    },
+    {
+     "id": 951815,
+     "level": "B2",
+     "pos": "other",
+     "en": "bitterly disappointed",
+     "fa": ""
+    },
+    {
+     "id": 951816,
+     "level": "B2",
+     "pos": "other",
+     "en": "bitterly opposed",
+     "fa": ""
+    },
+    {
+     "id": 951817,
+     "level": "B2",
+     "pos": "other",
+     "en": "bitterly resent",
+     "fa": ""
+    },
+    {
+     "id": 951818,
+     "level": "B2",
+     "pos": "other",
+     "en": "painfully slow",
+     "fa": ""
+    },
+    {
+     "id": 951819,
+     "level": "B2",
+     "pos": "other",
+     "en": "painfully shy",
+     "fa": ""
+    },
+    {
+     "id": 951820,
+     "level": "B2",
+     "pos": "other",
+     "en": "painfully obvious",
+     "fa": ""
+    },
+    {
+     "id": 951821,
+     "level": "B2",
+     "pos": "other",
+     "en": "painfully aware",
+     "fa": ""
+    },
+    {
+     "id": 951822,
+     "level": "B2",
+     "pos": "other",
+     "en": "extremely important",
+     "fa": ""
+    },
+    {
+     "id": 951823,
+     "level": "B2",
+     "pos": "other",
+     "en": "extremely difficult",
+     "fa": ""
+    },
+    {
+     "id": 951824,
+     "level": "B2",
+     "pos": "other",
+     "en": "extremely rare",
+     "fa": ""
+    },
+    {
+     "id": 951825,
+     "level": "B2",
+     "pos": "other",
+     "en": "extremely popular",
+     "fa": ""
+    },
+    {
+     "id": 951826,
+     "level": "B2",
+     "pos": "other",
+     "en": "extremely unlikely",
+     "fa": ""
+    },
+    {
+     "id": 951827,
+     "level": "B2",
+     "pos": "other",
+     "en": "remarkably well",
+     "fa": ""
+    },
+    {
+     "id": 951828,
+     "level": "B2",
+     "pos": "other",
+     "en": "remarkably similar",
+     "fa": ""
+    },
+    {
+     "id": 951829,
+     "level": "B2",
+     "pos": "other",
+     "en": "remarkably quick",
+     "fa": ""
+    },
+    {
+     "id": 951830,
+     "level": "B2",
+     "pos": "other",
+     "en": "remarkably calm",
+     "fa": ""
+    },
+    {
+     "id": 951831,
+     "level": "B2",
+     "pos": "other",
+     "en": "increasingly popular",
+     "fa": ""
+    },
+    {
+     "id": 951832,
+     "level": "B2",
+     "pos": "other",
+     "en": "increasingly difficult",
+     "fa": ""
+    },
+    {
+     "id": 951833,
+     "level": "B2",
+     "pos": "other",
+     "en": "increasingly common",
+     "fa": ""
+    },
+    {
+     "id": 951834,
+     "level": "B2",
+     "pos": "other",
+     "en": "increasingly clear",
+     "fa": ""
+    },
+    {
+     "id": 951835,
+     "level": "B2",
+     "pos": "other",
+     "en": "increasingly dependent",
+     "fa": ""
+    },
+    {
+     "id": 951836,
+     "level": "B2",
+     "pos": "other",
+     "en": "strictly speaking",
+     "fa": ""
+    },
+    {
+     "id": 951837,
+     "level": "B2",
+     "pos": "other",
+     "en": "strictly forbidden",
+     "fa": ""
+    },
+    {
+     "id": 951838,
+     "level": "B2",
+     "pos": "other",
+     "en": "strictly necessary",
+     "fa": ""
+    },
+    {
+     "id": 951839,
+     "level": "B2",
+     "pos": "other",
+     "en": "strictly confidential",
+     "fa": ""
+    },
+    {
+     "id": 951840,
+     "level": "B2",
+     "pos": "other",
+     "en": "strictly limited",
+     "fa": ""
+    },
+    {
+     "id": 951841,
+     "level": "B2",
+     "pos": "other",
+     "en": "strongly recommend",
+     "fa": ""
+    },
+    {
+     "id": 951842,
+     "level": "B2",
+     "pos": "other",
+     "en": "strongly believe",
+     "fa": ""
+    },
+    {
+     "id": 951843,
+     "level": "B2",
+     "pos": "other",
+     "en": "strongly oppose",
+     "fa": ""
+    },
+    {
+     "id": 951844,
+     "level": "B2",
+     "pos": "other",
+     "en": "strongly support",
+     "fa": ""
+    },
+    {
+     "id": 951845,
+     "level": "B2",
+     "pos": "other",
+     "en": "strongly disagree",
+     "fa": ""
+    },
+    {
+     "id": 951846,
+     "level": "B2",
+     "pos": "other",
+     "en": "strongly influenced",
+     "fa": ""
+    },
+    {
+     "id": 951847,
+     "level": "B2",
+     "pos": "other",
+     "en": "strongly advise",
+     "fa": ""
+    },
+    {
+     "id": 951848,
+     "level": "B2",
+     "pos": "other",
+     "en": "strongly criticise",
+     "fa": ""
+    },
+    {
+     "id": 951849,
+     "level": "B2",
+     "pos": "other",
+     "en": "seriously ill",
+     "fa": ""
+    },
+    {
+     "id": 951850,
+     "level": "B2",
+     "pos": "other",
+     "en": "seriously injured",
+     "fa": ""
+    },
+    {
+     "id": 951851,
+     "level": "B2",
+     "pos": "other",
+     "en": "seriously damaged",
+     "fa": ""
+    },
+    {
+     "id": 951852,
+     "level": "B2",
+     "pos": "other",
+     "en": "seriously consider",
+     "fa": ""
+    },
+    {
+     "id": 951853,
+     "level": "B2",
+     "pos": "other",
+     "en": "seriously worried",
+     "fa": ""
+    },
+    {
+     "id": 951854,
+     "level": "B2",
+     "pos": "other",
+     "en": "seriously affect",
+     "fa": ""
+    },
+    {
+     "id": 951855,
+     "level": "B2",
+     "pos": "other",
+     "en": "closely related",
+     "fa": ""
+    },
+    {
+     "id": 951856,
+     "level": "B2",
+     "pos": "other",
+     "en": "closely linked",
+     "fa": ""
+    },
+    {
+     "id": 951857,
+     "level": "B2",
+     "pos": "other",
+     "en": "closely connected",
+     "fa": ""
+    },
+    {
+     "id": 951858,
+     "level": "B2",
+     "pos": "other",
+     "en": "closely monitored",
+     "fa": ""
+    },
+    {
+     "id": 951859,
+     "level": "B2",
+     "pos": "other",
+     "en": "closely follow",
+     "fa": ""
+    },
+    {
+     "id": 951860,
+     "level": "B2",
+     "pos": "other",
+     "en": "closely involved",
+     "fa": ""
+    },
+    {
+     "id": 951861,
+     "level": "B2",
+     "pos": "other",
+     "en": "closely resemble",
+     "fa": ""
+    },
+    {
+     "id": 951862,
+     "level": "B2",
+     "pos": "other",
+     "en": "badly damaged",
+     "fa": ""
+    },
+    {
+     "id": 951863,
+     "level": "B2",
+     "pos": "other",
+     "en": "badly injured",
+     "fa": ""
+    },
+    {
+     "id": 951864,
+     "level": "B2",
+     "pos": "other",
+     "en": "badly needed",
+     "fa": ""
+    },
+    {
+     "id": 951865,
+     "level": "B2",
+     "pos": "other",
+     "en": "badly affected",
+     "fa": ""
+    },
+    {
+     "id": 951866,
+     "level": "B2",
+     "pos": "other",
+     "en": "badly wrong",
+     "fa": ""
+    },
+    {
+     "id": 951867,
+     "level": "B2",
+     "pos": "other",
+     "en": "badly behaved",
+     "fa": ""
+    },
+    {
+     "id": 951868,
+     "level": "B2",
+     "pos": "other",
+     "en": "readily available",
+     "fa": ""
+    },
+    {
+     "id": 951869,
+     "level": "B2",
+     "pos": "other",
+     "en": "readily accept",
+     "fa": ""
+    },
+    {
+     "id": 951870,
+     "level": "B2",
+     "pos": "other",
+     "en": "readily admit",
+     "fa": ""
+    },
+    {
+     "id": 951871,
+     "level": "B2",
+     "pos": "other",
+     "en": "readily apparent",
+     "fa": ""
+    },
+    {
+     "id": 951872,
+     "level": "B2",
+     "pos": "other",
+     "en": "firmly believe",
+     "fa": ""
+    },
+    {
+     "id": 951873,
+     "level": "B2",
+     "pos": "other",
+     "en": "firmly convinced",
+     "fa": ""
+    },
+    {
+     "id": 951874,
+     "level": "B2",
+     "pos": "other",
+     "en": "firmly established",
+     "fa": ""
+    },
+    {
+     "id": 951875,
+     "level": "B2",
+     "pos": "other",
+     "en": "firmly committed",
+     "fa": ""
+    },
+    {
+     "id": 951876,
+     "level": "B2",
+     "pos": "other",
+     "en": "firmly opposed",
+     "fa": ""
+    },
+    {
+     "id": 951877,
+     "level": "B2",
+     "pos": "other",
+     "en": "heavily influenced",
+     "fa": ""
+    },
+    {
+     "id": 951878,
+     "level": "B2",
+     "pos": "other",
+     "en": "heavily dependent",
+     "fa": ""
+    },
+    {
+     "id": 951879,
+     "level": "B2",
+     "pos": "other",
+     "en": "heavily criticised",
+     "fa": ""
+    },
+    {
+     "id": 951880,
+     "level": "B2",
+     "pos": "other",
+     "en": "heavily armed",
+     "fa": ""
+    },
+    {
+     "id": 951881,
+     "level": "B2",
+     "pos": "other",
+     "en": "heavily polluted",
+     "fa": ""
+    },
+    {
+     "id": 951882,
+     "level": "B2",
+     "pos": "other",
+     "en": "heavily populated",
+     "fa": ""
+    },
+    {
+     "id": 951883,
+     "level": "B2",
+     "pos": "other",
+     "en": "heavily reliant",
+     "fa": ""
+    },
+    {
+     "id": 951884,
+     "level": "B2",
+     "pos": "other",
+     "en": "barely noticeable",
+     "fa": ""
+    },
+    {
+     "id": 951885,
+     "level": "B2",
+     "pos": "other",
+     "en": "barely audible",
+     "fa": ""
+    },
+    {
+     "id": 951886,
+     "level": "B2",
+     "pos": "other",
+     "en": "barely visible",
+     "fa": ""
+    },
+    {
+     "id": 951887,
+     "level": "B2",
+     "pos": "other",
+     "en": "barely enough",
+     "fa": ""
+    },
+    {
+     "id": 951888,
+     "level": "B2",
+     "pos": "other",
+     "en": "barely alive",
+     "fa": ""
+    },
+    {
+     "id": 951889,
+     "level": "B2",
+     "pos": "other",
+     "en": "hardly surprising",
+     "fa": ""
+    },
+    {
+     "id": 951890,
+     "level": "B2",
+     "pos": "other",
+     "en": "hardly ever",
+     "fa": ""
+    },
+    {
+     "id": 951891,
+     "level": "B2",
+     "pos": "other",
+     "en": "hardly noticeable",
+     "fa": ""
+    }
+   ]
+  },
+  {
+   "key": "coll_adv_2",
+   "fa": "هم‌نشینی قید + صفت/فعل (۲)",
+   "en": "Collocations: Adverb + Adjective/Verb (2/2)",
+   "group": "life",
+   "words": [
+    {
+     "id": 951892,
+     "level": "B2",
+     "pos": "other",
+     "en": "hardly any",
+     "fa": ""
+    },
+    {
+     "id": 951893,
+     "level": "B2",
+     "pos": "other",
+     "en": "hardly a day goes by",
+     "fa": ""
+    },
+    {
+     "id": 951894,
+     "level": "B2",
+     "pos": "other",
+     "en": "scarcely believable",
+     "fa": ""
+    },
+    {
+     "id": 951895,
+     "level": "B2",
+     "pos": "other",
+     "en": "scarcely credible",
+     "fa": ""
+    },
+    {
+     "id": 951896,
+     "level": "B2",
+     "pos": "other",
+     "en": "sharply critical",
+     "fa": ""
+    },
+    {
+     "id": 951897,
+     "level": "B2",
+     "pos": "other",
+     "en": "sharply divided",
+     "fa": ""
+    },
+    {
+     "id": 951898,
+     "level": "B2",
+     "pos": "other",
+     "en": "sharply contrasted",
+     "fa": ""
+    },
+    {
+     "id": 951899,
+     "level": "B2",
+     "pos": "other",
+     "en": "sharply higher",
+     "fa": ""
+    },
+    {
+     "id": 951900,
+     "level": "B2",
+     "pos": "other",
+     "en": "sharply reduced",
+     "fa": ""
+    },
+    {
+     "id": 951901,
+     "level": "B2",
+     "pos": "other",
+     "en": "steadily improve",
+     "fa": ""
+    },
+    {
+     "id": 951902,
+     "level": "B2",
+     "pos": "other",
+     "en": "steadily increase",
+     "fa": ""
+    },
+    {
+     "id": 951903,
+     "level": "B2",
+     "pos": "other",
+     "en": "steadily growing",
+     "fa": ""
+    },
+    {
+     "id": 951904,
+     "level": "B2",
+     "pos": "other",
+     "en": "steadily decline",
+     "fa": ""
+    },
+    {
+     "id": 951905,
+     "level": "B2",
+     "pos": "other",
+     "en": "steadily rising",
+     "fa": ""
+    },
+    {
+     "id": 951906,
+     "level": "B2",
+     "pos": "other",
+     "en": "gradually change",
+     "fa": ""
+    },
+    {
+     "id": 951907,
+     "level": "B2",
+     "pos": "other",
+     "en": "gradually improve",
+     "fa": ""
+    },
+    {
+     "id": 951908,
+     "level": "B2",
+     "pos": "other",
+     "en": "gradually disappear",
+     "fa": ""
+    },
+    {
+     "id": 951909,
+     "level": "B2",
+     "pos": "other",
+     "en": "gradually realise",
+     "fa": ""
+    },
+    {
+     "id": 951910,
+     "level": "B2",
+     "pos": "other",
+     "en": "gradually become",
+     "fa": ""
+    },
+    {
+     "id": 951911,
+     "level": "B2",
+     "pos": "other",
+     "en": "rapidly changing",
+     "fa": ""
+    },
+    {
+     "id": 951912,
+     "level": "B2",
+     "pos": "other",
+     "en": "rapidly growing",
+     "fa": ""
+    },
+    {
+     "id": 951913,
+     "level": "B2",
+     "pos": "other",
+     "en": "rapidly expanding",
+     "fa": ""
+    },
+    {
+     "id": 951914,
+     "level": "B2",
+     "pos": "other",
+     "en": "rapidly increasing",
+     "fa": ""
+    },
+    {
+     "id": 951915,
+     "level": "B2",
+     "pos": "other",
+     "en": "rapidly spreading",
+     "fa": ""
+    },
+    {
+     "id": 951916,
+     "level": "B2",
+     "pos": "other",
+     "en": "thoroughly enjoy",
+     "fa": ""
+    },
+    {
+     "id": 951917,
+     "level": "B2",
+     "pos": "other",
+     "en": "thoroughly investigate",
+     "fa": ""
+    },
+    {
+     "id": 951918,
+     "level": "B2",
+     "pos": "other",
+     "en": "thoroughly prepared",
+     "fa": ""
+    },
+    {
+     "id": 951919,
+     "level": "B2",
+     "pos": "other",
+     "en": "thoroughly convinced",
+     "fa": ""
+    },
+    {
+     "id": 951920,
+     "level": "B2",
+     "pos": "other",
+     "en": "thoroughly researched",
+     "fa": ""
+    },
+    {
+     "id": 951921,
+     "level": "B2",
+     "pos": "other",
+     "en": "thoroughly modern",
+     "fa": ""
+    },
+    {
+     "id": 951922,
+     "level": "B2",
+     "pos": "other",
+     "en": "carefully planned",
+     "fa": ""
+    },
+    {
+     "id": 951923,
+     "level": "B2",
+     "pos": "other",
+     "en": "carefully considered",
+     "fa": ""
+    },
+    {
+     "id": 951924,
+     "level": "B2",
+     "pos": "other",
+     "en": "carefully chosen",
+     "fa": ""
+    },
+    {
+     "id": 951925,
+     "level": "B2",
+     "pos": "other",
+     "en": "carefully selected",
+     "fa": ""
+    },
+    {
+     "id": 951926,
+     "level": "B2",
+     "pos": "other",
+     "en": "carefully designed",
+     "fa": ""
+    },
+    {
+     "id": 951927,
+     "level": "B2",
+     "pos": "other",
+     "en": "carefully balanced",
+     "fa": ""
+    },
+    {
+     "id": 951928,
+     "level": "B2",
+     "pos": "other",
+     "en": "clearly visible",
+     "fa": ""
+    },
+    {
+     "id": 951929,
+     "level": "B2",
+     "pos": "other",
+     "en": "clearly defined",
+     "fa": ""
+    },
+    {
+     "id": 951930,
+     "level": "B2",
+     "pos": "other",
+     "en": "clearly stated",
+     "fa": ""
+    },
+    {
+     "id": 951931,
+     "level": "B2",
+     "pos": "other",
+     "en": "clearly understood",
+     "fa": ""
+    },
+    {
+     "id": 951932,
+     "level": "B2",
+     "pos": "other",
+     "en": "clearly demonstrate",
+     "fa": ""
+    },
+    {
+     "id": 951933,
+     "level": "B2",
+     "pos": "other",
+     "en": "clearly indicate",
+     "fa": ""
+    },
+    {
+     "id": 951934,
+     "level": "B2",
+     "pos": "other",
+     "en": "merely a matter of",
+     "fa": ""
+    },
+    {
+     "id": 951935,
+     "level": "B2",
+     "pos": "other",
+     "en": "simply impossible",
+     "fa": ""
+    },
+    {
+     "id": 951936,
+     "level": "B2",
+     "pos": "other",
+     "en": "simply because",
+     "fa": ""
+    },
+    {
+     "id": 951937,
+     "level": "B2",
+     "pos": "other",
+     "en": "simply put",
+     "fa": ""
+    },
+    {
+     "id": 951938,
+     "level": "B2",
+     "pos": "other",
+     "en": "simply wonderful",
+     "fa": ""
+    },
+    {
+     "id": 951939,
+     "level": "B2",
+     "pos": "other",
+     "en": "mildly surprised",
+     "fa": ""
+    },
+    {
+     "id": 951940,
+     "level": "B2",
+     "pos": "other",
+     "en": "mildly amused",
+     "fa": ""
+    },
+    {
+     "id": 951941,
+     "level": "B2",
+     "pos": "other",
+     "en": "mildly irritated",
+     "fa": ""
+    },
+    {
+     "id": 951942,
+     "level": "B2",
+     "pos": "other",
+     "en": "slightly different",
+     "fa": ""
+    },
+    {
+     "id": 951943,
+     "level": "B2",
+     "pos": "other",
+     "en": "slightly better",
+     "fa": ""
+    },
+    {
+     "id": 951944,
+     "level": "B2",
+     "pos": "other",
+     "en": "slightly worse",
+     "fa": ""
+    },
+    {
+     "id": 951945,
+     "level": "B2",
+     "pos": "other",
+     "en": "slightly higher",
+     "fa": ""
+    },
+    {
+     "id": 951946,
+     "level": "B2",
+     "pos": "other",
+     "en": "slightly lower",
+     "fa": ""
+    },
+    {
+     "id": 951947,
+     "level": "B2",
+     "pos": "other",
+     "en": "slightly confused",
+     "fa": ""
+    },
+    {
+     "id": 951948,
+     "level": "B2",
+     "pos": "other",
+     "en": "somewhat surprised",
+     "fa": ""
+    },
+    {
+     "id": 951949,
+     "level": "B2",
+     "pos": "other",
+     "en": "somewhat unusual",
+     "fa": ""
+    },
+    {
+     "id": 951950,
+     "level": "B2",
+     "pos": "other",
+     "en": "somewhat confusing",
+     "fa": ""
+    },
+    {
+     "id": 951951,
+     "level": "B2",
+     "pos": "other",
+     "en": "somewhat disappointing",
+     "fa": ""
+    },
+    {
+     "id": 951952,
+     "level": "B2",
+     "pos": "other",
+     "en": "fairly easy",
+     "fa": ""
+    },
+    {
+     "id": 951953,
+     "level": "B2",
+     "pos": "other",
+     "en": "fairly common",
+     "fa": ""
+    },
+    {
+     "id": 951954,
+     "level": "B2",
+     "pos": "other",
+     "en": "fairly quickly",
+     "fa": ""
+    },
+    {
+     "id": 951955,
+     "level": "B2",
+     "pos": "other",
+     "en": "pretty good",
+     "fa": ""
+    },
+    {
+     "id": 951956,
+     "level": "B2",
+     "pos": "other",
+     "en": "quite likely",
+     "fa": ""
+    },
+    {
+     "id": 951957,
+     "level": "B2",
+     "pos": "other",
+     "en": "quite honestly",
+     "fa": ""
+    },
+    {
+     "id": 951958,
+     "level": "B2",
+     "pos": "other",
+     "en": "quite a few",
+     "fa": ""
+    },
+    {
+     "id": 951959,
+     "level": "B2",
+     "pos": "other",
+     "en": "quite frankly",
+     "fa": ""
+    },
+    {
+     "id": 951960,
+     "level": "B2",
+     "pos": "other",
+     "en": "absolutely essential",
+     "fa": ""
+    },
+    {
+     "id": 951961,
+     "level": "B2",
+     "pos": "other",
+     "en": "absolutely certain",
+     "fa": ""
+    },
+    {
+     "id": 951962,
+     "level": "B2",
+     "pos": "other",
+     "en": "absolutely no idea",
+     "fa": ""
+    },
+    {
+     "id": 951963,
+     "level": "B2",
+     "pos": "other",
+     "en": "absolutely terrified",
+     "fa": ""
+    },
+    {
+     "id": 951964,
+     "level": "B2",
+     "pos": "other",
+     "en": "absolutely delighted",
+     "fa": ""
+    },
+    {
+     "id": 951965,
+     "level": "B2",
+     "pos": "other",
+     "en": "absolutely fascinating",
+     "fa": ""
+    },
+    {
+     "id": 951966,
+     "level": "B2",
+     "pos": "other",
+     "en": "absolutely right",
+     "fa": ""
+    },
+    {
+     "id": 951967,
+     "level": "B2",
+     "pos": "other",
+     "en": "absolutely brilliant",
+     "fa": ""
+    },
+    {
+     "id": 951968,
+     "level": "B2",
+     "pos": "other",
+     "en": "absolutely nothing",
+     "fa": ""
+    },
+    {
+     "id": 951969,
+     "level": "B2",
+     "pos": "other",
+     "en": "positively thrilled",
+     "fa": ""
+    },
+    {
+     "id": 951970,
+     "level": "B2",
+     "pos": "other",
+     "en": "positively dangerous",
+     "fa": ""
+    },
+    {
+     "id": 951971,
+     "level": "B2",
+     "pos": "other",
+     "en": "genuinely interested",
+     "fa": ""
+    },
+    {
+     "id": 951972,
+     "level": "B2",
+     "pos": "other",
+     "en": "genuinely surprised",
+     "fa": ""
+    },
+    {
+     "id": 951973,
+     "level": "B2",
+     "pos": "other",
+     "en": "genuinely concerned",
+     "fa": ""
+    },
+    {
+     "id": 951974,
+     "level": "B2",
+     "pos": "other",
+     "en": "genuinely believe",
+     "fa": ""
+    },
+    {
+     "id": 951975,
+     "level": "B2",
+     "pos": "other",
+     "en": "genuinely sorry",
+     "fa": ""
+    },
+    {
+     "id": 951976,
+     "level": "B2",
+     "pos": "other",
+     "en": "seemingly endless",
+     "fa": ""
+    },
+    {
+     "id": 951977,
+     "level": "B2",
+     "pos": "other",
+     "en": "seemingly impossible",
+     "fa": ""
+    },
+    {
+     "id": 951978,
+     "level": "B2",
+     "pos": "other",
+     "en": "seemingly innocent",
+     "fa": ""
+    },
+    {
+     "id": 951979,
+     "level": "B2",
+     "pos": "other",
+     "en": "seemingly unrelated",
+     "fa": ""
+    },
+    {
+     "id": 951980,
+     "level": "B2",
+     "pos": "other",
+     "en": "supposedly safe",
+     "fa": ""
+    },
+    {
+     "id": 951981,
+     "level": "B2",
+     "pos": "other",
+     "en": "allegedly stolen",
+     "fa": ""
+    },
+    {
+     "id": 951982,
+     "level": "B2",
+     "pos": "other",
+     "en": "reportedly injured",
+     "fa": ""
+    },
+    {
+     "id": 951983,
+     "level": "B2",
+     "pos": "other",
+     "en": "apparently unrelated",
+     "fa": ""
+    },
+    {
+     "id": 951984,
+     "level": "B2",
+     "pos": "other",
+     "en": "evidently true",
+     "fa": ""
+    },
+    {
+     "id": 951985,
+     "level": "B2",
+     "pos": "other",
+     "en": "undeniably true",
+     "fa": ""
+    },
+    {
+     "id": 951986,
+     "level": "B2",
+     "pos": "other",
+     "en": "undoubtedly true",
+     "fa": ""
+    },
+    {
+     "id": 951987,
+     "level": "B2",
+     "pos": "other",
+     "en": "inevitably lead to",
+     "fa": ""
+    },
+    {
+     "id": 951988,
+     "level": "B2",
+     "pos": "other",
+     "en": "ultimately responsible",
+     "fa": ""
+    },
+    {
+     "id": 951989,
+     "level": "B2",
+     "pos": "other",
+     "en": "directly affect",
+     "fa": ""
+    },
+    {
+     "id": 951990,
+     "level": "B2",
+     "pos": "other",
+     "en": "directly related",
+     "fa": ""
+    },
+    {
+     "id": 951991,
+     "level": "B2",
+     "pos": "other",
+     "en": "directly involved",
+     "fa": ""
+    },
+    {
+     "id": 951992,
+     "level": "B2",
+     "pos": "other",
+     "en": "indirectly affect",
+     "fa": ""
+    },
+    {
+     "id": 951993,
+     "level": "B2",
+     "pos": "other",
+     "en": "indirectly related",
+     "fa": ""
+    },
+    {
+     "id": 951994,
+     "level": "B2",
+     "pos": "other",
+     "en": "adversely affect",
+     "fa": ""
+    },
+    {
+     "id": 951995,
+     "level": "B2",
+     "pos": "other",
+     "en": "positively influence",
+     "fa": ""
+    },
+    {
+     "id": 951996,
+     "level": "B2",
+     "pos": "other",
+     "en": "profoundly affect",
+     "fa": ""
+    },
+    {
+     "id": 951997,
+     "level": "B2",
+     "pos": "other",
+     "en": "profoundly shocked",
+     "fa": ""
+    },
+    {
+     "id": 951998,
+     "level": "B2",
+     "pos": "other",
+     "en": "profoundly different",
+     "fa": ""
+    },
+    {
+     "id": 951999,
+     "level": "B2",
+     "pos": "other",
+     "en": "significantly improve",
+     "fa": ""
+    },
+    {
+     "id": 952000,
+     "level": "B2",
+     "pos": "other",
+     "en": "significantly different",
+     "fa": ""
+    },
+    {
+     "id": 952001,
+     "level": "B2",
+     "pos": "other",
+     "en": "significantly higher",
+     "fa": ""
+    },
+    {
+     "id": 952002,
+     "level": "B2",
+     "pos": "other",
+     "en": "significantly reduce",
+     "fa": ""
+    },
+    {
+     "id": 952003,
+     "level": "B2",
+     "pos": "other",
+     "en": "considerably higher",
+     "fa": ""
+    },
+    {
+     "id": 952004,
+     "level": "B2",
+     "pos": "other",
+     "en": "considerably better",
+     "fa": ""
+    },
+    {
+     "id": 952005,
+     "level": "B2",
+     "pos": "other",
+     "en": "considerably reduce",
+     "fa": ""
+    },
+    {
+     "id": 952006,
+     "level": "B2",
+     "pos": "other",
+     "en": "substantially higher",
+     "fa": ""
+    },
+    {
+     "id": 952007,
+     "level": "B2",
+     "pos": "other",
+     "en": "substantially increase",
+     "fa": ""
+    },
+    {
+     "id": 952008,
+     "level": "B2",
+     "pos": "other",
+     "en": "substantially reduce",
+     "fa": ""
+    },
+    {
+     "id": 952009,
+     "level": "B2",
+     "pos": "other",
+     "en": "notably absent",
+     "fa": ""
+    },
+    {
+     "id": 952010,
+     "level": "B2",
+     "pos": "other",
+     "en": "notably different",
+     "fa": ""
+    },
+    {
+     "id": 952011,
+     "level": "B2",
+     "pos": "other",
+     "en": "particularly important",
+     "fa": ""
+    },
+    {
+     "id": 952012,
+     "level": "B2",
+     "pos": "other",
+     "en": "particularly interesting",
+     "fa": ""
+    },
+    {
+     "id": 952013,
+     "level": "B2",
+     "pos": "other",
+     "en": "particularly difficult",
+     "fa": ""
+    },
+    {
+     "id": 952014,
+     "level": "B2",
+     "pos": "other",
+     "en": "especially useful",
+     "fa": ""
+    },
+    {
+     "id": 952015,
+     "level": "B2",
+     "pos": "other",
+     "en": "especially important",
+     "fa": ""
+    },
+    {
+     "id": 952016,
+     "level": "B2",
+     "pos": "other",
+     "en": "mainly because",
+     "fa": ""
+    },
+    {
+     "id": 952017,
+     "level": "B2",
+     "pos": "other",
+     "en": "largely because",
+     "fa": ""
+    },
+    {
+     "id": 952018,
+     "level": "B2",
+     "pos": "other",
+     "en": "largely responsible",
+     "fa": ""
+    },
+    {
+     "id": 952019,
+     "level": "B2",
+     "pos": "other",
+     "en": "largely unknown",
+     "fa": ""
+    },
+    {
+     "id": 952020,
+     "level": "B2",
+     "pos": "other",
+     "en": "largely ignored",
+     "fa": ""
+    },
+    {
+     "id": 952021,
+     "level": "B2",
+     "pos": "other",
+     "en": "largely irrelevant",
+     "fa": ""
+    }
+   ]
   }
  ]
 }
