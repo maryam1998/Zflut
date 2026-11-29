@@ -849,6 +849,244 @@
      "pos": "noun",
      "en": "invoice",
      "fa": ""
+    },
+    {
+     "id": 700455,
+     "level": "B1",
+     "pos": "noun",
+     "en": "brand",
+     "fa": ""
+    },
+    {
+     "id": 952666,
+     "level": "B2",
+     "pos": "noun",
+     "en": "logo",
+     "fa": ""
+    },
+    {
+     "id": 952667,
+     "level": "B2",
+     "pos": "noun",
+     "en": "rival",
+     "fa": ""
+    },
+    {
+     "id": 952668,
+     "level": "B2",
+     "pos": "noun",
+     "en": "wholesaler",
+     "fa": ""
+    },
+    {
+     "id": 952669,
+     "level": "B2",
+     "pos": "noun",
+     "en": "shareholder meeting",
+     "fa": ""
+    },
+    {
+     "id": 952670,
+     "level": "B2",
+     "pos": "noun",
+     "en": "overheads",
+     "fa": ""
+    },
+    {
+     "id": 952671,
+     "level": "B2",
+     "pos": "noun",
+     "en": "break-even point",
+     "fa": ""
+    },
+    {
+     "id": 952672,
+     "level": "B2",
+     "pos": "noun",
+     "en": "stock level",
+     "fa": ""
+    },
+    {
+     "id": 952673,
+     "level": "B2",
+     "pos": "noun",
+     "en": "outsourcing",
+     "fa": ""
+    },
+    {
+     "id": 952674,
+     "level": "B2",
+     "pos": "noun",
+     "en": "quality control",
+     "fa": ""
+    },
+    {
+     "id": 952675,
+     "level": "B2",
+     "pos": "noun",
+     "en": "product range",
+     "fa": ""
+    },
+    {
+     "id": 952676,
+     "level": "B2",
+     "pos": "noun",
+     "en": "launch",
+     "fa": ""
+    },
+    {
+     "id": 952677,
+     "level": "B2",
+     "pos": "noun",
+     "en": "marketing campaign",
+     "fa": ""
+    },
+    {
+     "id": 952678,
+     "level": "B2",
+     "pos": "noun",
+     "en": "loyalty scheme",
+     "fa": ""
+    },
+    {
+     "id": 910011,
+     "level": "A2",
+     "pos": "noun",
+     "en": "customer service",
+     "fa": ""
+    },
+    {
+     "id": 100848,
+     "level": "B1",
+     "pos": "noun",
+     "en": "complaint",
+     "fa": ""
+    },
+    {
+     "id": 952679,
+     "level": "B2",
+     "pos": "noun",
+     "en": "deal",
+     "fa": ""
+    },
+    {
+     "id": 952680,
+     "level": "B2",
+     "pos": "noun",
+     "en": "agreement",
+     "fa": ""
+    },
+    {
+     "id": 952681,
+     "level": "B2",
+     "pos": "noun",
+     "en": "tender",
+     "fa": ""
+    },
+    {
+     "id": 952682,
+     "level": "B2",
+     "pos": "noun",
+     "en": "bid",
+     "fa": ""
+    },
+    {
+     "id": 952683,
+     "level": "B2",
+     "pos": "noun",
+     "en": "quotation",
+     "fa": ""
+    },
+    {
+     "id": 952684,
+     "level": "B2",
+     "pos": "noun",
+     "en": "growth strategy",
+     "fa": ""
+    },
+    {
+     "id": 910206,
+     "level": "A2",
+     "pos": "verb",
+     "en": "found",
+     "fa": ""
+    },
+    {
+     "id": 700720,
+     "level": "A2",
+     "pos": "verb",
+     "en": "compete",
+     "fa": ""
+    },
+    {
+     "id": 952685,
+     "level": "B2",
+     "pos": "verb",
+     "en": "outperform",
+     "fa": ""
+    },
+    {
+     "id": 952686,
+     "level": "B2",
+     "pos": "verb",
+     "en": "advertise",
+     "fa": ""
+    },
+    {
+     "id": 952687,
+     "level": "B2",
+     "pos": "verb",
+     "en": "bargain",
+     "fa": ""
+    },
+    {
+     "id": 952688,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "entrepreneurial",
+     "fa": ""
+    },
+    {
+     "id": 952689,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "commercial",
+     "fa": ""
+    },
+    {
+     "id": 952690,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "corporate",
+     "fa": ""
+    },
+    {
+     "id": 952691,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "multinational",
+     "fa": ""
+    },
+    {
+     "id": 952692,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "family-run",
+     "fa": ""
+    },
+    {
+     "id": 952693,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "small-scale",
+     "fa": ""
+    },
+    {
+     "id": 952694,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "large-scale",
+     "fa": ""
     }
    ]
   },
@@ -1157,6 +1395,181 @@
      "level": "B2",
      "pos": "adjective",
      "en": "right-wing",
+     "fa": ""
+    },
+    {
+     "id": 701728,
+     "level": "A2",
+     "pos": "noun",
+     "en": "government",
+     "fa": ""
+    },
+    {
+     "id": 952695,
+     "level": "B2",
+     "pos": "noun",
+     "en": "congress",
+     "fa": ""
+    },
+    {
+     "id": 952696,
+     "level": "B2",
+     "pos": "noun",
+     "en": "senate",
+     "fa": ""
+    },
+    {
+     "id": 103159,
+     "level": "A1",
+     "pos": "noun",
+     "en": "party",
+     "fa": ""
+    },
+    {
+     "id": 952697,
+     "level": "B2",
+     "pos": "noun",
+     "en": "vote",
+     "fa": ""
+    },
+    {
+     "id": 952698,
+     "level": "B2",
+     "pos": "noun",
+     "en": "turnout",
+     "fa": ""
+    },
+    {
+     "id": 703600,
+     "level": "A2",
+     "pos": "noun",
+     "en": "speech",
+     "fa": ""
+    },
+    {
+     "id": 952699,
+     "level": "B2",
+     "pos": "noun",
+     "en": "law-maker",
+     "fa": ""
+    },
+    {
+     "id": 952700,
+     "level": "B2",
+     "pos": "noun",
+     "en": "riot",
+     "fa": ""
+    },
+    {
+     "id": 952701,
+     "level": "B2",
+     "pos": "noun",
+     "en": "petition",
+     "fa": ""
+    },
+    {
+     "id": 952702,
+     "level": "B2",
+     "pos": "noun",
+     "en": "constituency",
+     "fa": ""
+    },
+    {
+     "id": 700622,
+     "level": "B2",
+     "pos": "noun",
+     "en": "citizen",
+     "fa": ""
+    },
+    {
+     "id": 952703,
+     "level": "B2",
+     "pos": "noun",
+     "en": "public spending",
+     "fa": ""
+    },
+    {
+     "id": 952704,
+     "level": "B2",
+     "pos": "noun",
+     "en": "budget deficit",
+     "fa": ""
+    },
+    {
+     "id": 952705,
+     "level": "B2",
+     "pos": "verb",
+     "en": "govern",
+     "fa": ""
+    },
+    {
+     "id": 920521,
+     "level": "A2",
+     "pos": "verb",
+     "en": "rule",
+     "fa": ""
+    },
+    {
+     "id": 952706,
+     "level": "B2",
+     "pos": "verb",
+     "en": "lobby",
+     "fa": ""
+    },
+    {
+     "id": 952707,
+     "level": "B2",
+     "pos": "verb",
+     "en": "impeach",
+     "fa": ""
+    },
+    {
+     "id": 952708,
+     "level": "B2",
+     "pos": "verb",
+     "en": "legalise",
+     "fa": ""
+    },
+    {
+     "id": 952709,
+     "level": "B2",
+     "pos": "verb",
+     "en": "nominate",
+     "fa": ""
+    },
+    {
+     "id": 952710,
+     "level": "B2",
+     "pos": "verb",
+     "en": "represent",
+     "fa": ""
+    },
+    {
+     "id": 952711,
+     "level": "B2",
+     "pos": "verb",
+     "en": "overthrow",
+     "fa": ""
+    },
+    {
+     "id": 952712,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "bureaucratic",
+     "fa": ""
+    },
+    {
+     "id": 702504,
+     "level": "A2",
+     "pos": "adjective",
+     "en": "national",
+     "fa": ""
+    },
+    {
+     "id": 702264,
+     "level": "A1",
+     "pos": "adjective",
+     "en": "local",
      "fa": ""
     }
    ]
@@ -1860,6 +2273,349 @@
      "pos": "adjective",
      "en": "viral",
      "fa": ""
+    },
+    {
+     "id": 701078,
+     "level": "A2",
+     "pos": "noun",
+     "en": "device",
+     "fa": ""
+    },
+    {
+     "id": 703551,
+     "level": "B1",
+     "pos": "noun",
+     "en": "software",
+     "fa": ""
+    },
+    {
+     "id": 700211,
+     "level": "B1",
+     "pos": "noun",
+     "en": "application",
+     "fa": ""
+    },
+    {
+     "id": 952713,
+     "level": "B2",
+     "pos": "noun",
+     "en": "operating system",
+     "fa": ""
+    },
+    {
+     "id": 952714,
+     "level": "B2",
+     "pos": "noun",
+     "en": "update",
+     "fa": ""
+    },
+    {
+     "id": 910239,
+     "level": "A2",
+     "pos": "noun",
+     "en": "password",
+     "fa": ""
+    },
+    {
+     "id": 920445,
+     "level": "A2",
+     "pos": "noun",
+     "en": "username",
+     "fa": ""
+    },
+    {
+     "id": 700036,
+     "level": "B1",
+     "pos": "noun",
+     "en": "account",
+     "fa": ""
+    },
+    {
+     "id": 952715,
+     "level": "B2",
+     "pos": "noun",
+     "en": "cloud storage",
+     "fa": ""
+    },
+    {
+     "id": 952716,
+     "level": "B2",
+     "pos": "noun",
+     "en": "Wi-Fi",
+     "fa": ""
+    },
+    {
+     "id": 952717,
+     "level": "B2",
+     "pos": "noun",
+     "en": "router",
+     "fa": ""
+    },
+    {
+     "id": 952718,
+     "level": "B2",
+     "pos": "noun",
+     "en": "antivirus",
+     "fa": ""
+    },
+    {
+     "id": 920443,
+     "level": "A2",
+     "pos": "noun",
+     "en": "robot",
+     "fa": ""
+    },
+    {
+     "id": 952719,
+     "level": "B2",
+     "pos": "noun",
+     "en": "chip",
+     "fa": ""
+    },
+    {
+     "id": 702390,
+     "level": "A2",
+     "pos": "noun",
+     "en": "memory",
+     "fa": ""
+    },
+    {
+     "id": 920431,
+     "level": "A2",
+     "pos": "noun",
+     "en": "screen",
+     "fa": ""
+    },
+    {
+     "id": 952720,
+     "level": "B2",
+     "pos": "noun",
+     "en": "touchscreen",
+     "fa": ""
+    },
+    {
+     "id": 920430,
+     "level": "A2",
+     "pos": "noun",
+     "en": "keyboard",
+     "fa": ""
+    },
+    {
+     "id": 952721,
+     "level": "B2",
+     "pos": "noun",
+     "en": "wireless",
+     "fa": ""
+    },
+    {
+     "id": 952722,
+     "level": "B2",
+     "pos": "noun",
+     "en": "download",
+     "fa": ""
+    },
+    {
+     "id": 952723,
+     "level": "B2",
+     "pos": "noun",
+     "en": "upload",
+     "fa": ""
+    },
+    {
+     "id": 920434,
+     "level": "A2",
+     "pos": "noun",
+     "en": "website",
+     "fa": ""
+    },
+    {
+     "id": 930051,
+     "level": "B1",
+     "pos": "noun",
+     "en": "search engine",
+     "fa": ""
+    },
+    {
+     "id": 930052,
+     "level": "B1",
+     "pos": "noun",
+     "en": "social media",
+     "fa": ""
+    },
+    {
+     "id": 952724,
+     "level": "B2",
+     "pos": "noun",
+     "en": "user",
+     "fa": ""
+    },
+    {
+     "id": 952725,
+     "level": "B2",
+     "pos": "noun",
+     "en": "user interface",
+     "fa": ""
+    },
+    {
+     "id": 952726,
+     "level": "B2",
+     "pos": "noun",
+     "en": "digital divide",
+     "fa": ""
+    },
+    {
+     "id": 952727,
+     "level": "B2",
+     "pos": "noun",
+     "en": "data protection",
+     "fa": ""
+    },
+    {
+     "id": 952728,
+     "level": "B2",
+     "pos": "verb",
+     "en": "uninstall",
+     "fa": ""
+    },
+    {
+     "id": 952729,
+     "level": "B2",
+     "pos": "verb",
+     "en": "reboot",
+     "fa": ""
+    },
+    {
+     "id": 920083,
+     "level": "A2",
+     "pos": "verb",
+     "en": "freeze",
+     "fa": ""
+    },
+    {
+     "id": 952730,
+     "level": "B2",
+     "pos": "verb",
+     "en": "encrypt",
+     "fa": ""
+    },
+    {
+     "id": 703684,
+     "level": "B2",
+     "pos": "verb",
+     "en": "stream",
+     "fa": ""
+    },
+    {
+     "id": 952731,
+     "level": "B2",
+     "pos": "verb",
+     "en": "browse",
+     "fa": ""
+    },
+    {
+     "id": 920466,
+     "level": "A2",
+     "pos": "verb",
+     "en": "scroll",
+     "fa": ""
+    },
+    {
+     "id": 952732,
+     "level": "B2",
+     "pos": "verb",
+     "en": "swipe",
+     "fa": ""
+    },
+    {
+     "id": 952733,
+     "level": "B2",
+     "pos": "verb",
+     "en": "program",
+     "fa": ""
+    },
+    {
+     "id": 952734,
+     "level": "B2",
+     "pos": "verb",
+     "en": "code",
+     "fa": ""
+    },
+    {
+     "id": 952735,
+     "level": "B2",
+     "pos": "verb",
+     "en": "digitise",
+     "fa": ""
+    },
+    {
+     "id": 700777,
+     "level": "A2",
+     "pos": "verb",
+     "en": "connect",
+     "fa": ""
+    },
+    {
+     "id": 952736,
+     "level": "B2",
+     "pos": "verb",
+     "en": "sync",
+     "fa": ""
+    },
+    {
+     "id": 920468,
+     "level": "A2",
+     "pos": "adjective",
+     "en": "digital",
+     "fa": ""
+    },
+    {
+     "id": 952737,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "automatic",
+     "fa": ""
+    },
+    {
+     "id": 952738,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "high-tech",
+     "fa": ""
+    },
+    {
+     "id": 930059,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "portable",
+     "fa": ""
+    },
+    {
+     "id": 952739,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "interactive",
+     "fa": ""
+    },
+    {
+     "id": 702636,
+     "level": "A1",
+     "pos": "adjective",
+     "en": "online",
+     "fa": ""
+    },
+    {
+     "id": 930050,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "offline",
+     "fa": ""
+    },
+    {
+     "id": 952740,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "smart",
+     "fa": ""
     }
    ]
   },
@@ -2168,6 +2924,279 @@
      "level": "B2",
      "pos": "adjective",
      "en": "hybrid",
+     "fa": ""
+    },
+    {
+     "id": 920271,
+     "level": "A2",
+     "pos": "noun",
+     "en": "habitat",
+     "fa": ""
+    },
+    {
+     "id": 703588,
+     "level": "B2",
+     "pos": "noun",
+     "en": "species",
+     "fa": ""
+    },
+    {
+     "id": 920569,
+     "level": "A2",
+     "pos": "noun",
+     "en": "endangered species",
+     "fa": ""
+    },
+    {
+     "id": 952741,
+     "level": "B2",
+     "pos": "noun",
+     "en": "wildlife reserve",
+     "fa": ""
+    },
+    {
+     "id": 952742,
+     "level": "B2",
+     "pos": "noun",
+     "en": "national park",
+     "fa": ""
+    },
+    {
+     "id": 920162,
+     "level": "A2",
+     "pos": "noun",
+     "en": "rainforest",
+     "fa": ""
+    },
+    {
+     "id": 952743,
+     "level": "B2",
+     "pos": "noun",
+     "en": "erosion",
+     "fa": ""
+    },
+    {
+     "id": 952744,
+     "level": "B2",
+     "pos": "noun",
+     "en": "desertification",
+     "fa": ""
+    },
+    {
+     "id": 701208,
+     "level": "B2",
+     "pos": "noun",
+     "en": "drought",
+     "fa": ""
+    },
+    {
+     "id": 701574,
+     "level": "B1",
+     "pos": "noun",
+     "en": "flood",
+     "fa": ""
+    },
+    {
+     "id": 704335,
+     "level": "B2",
+     "pos": "noun",
+     "en": "wildfire",
+     "fa": ""
+    },
+    {
+     "id": 700645,
+     "level": "A2",
+     "pos": "noun",
+     "en": "climate",
+     "fa": ""
+    },
+    {
+     "id": 952745,
+     "level": "B2",
+     "pos": "noun",
+     "en": "greenhouse effect",
+     "fa": ""
+    },
+    {
+     "id": 952746,
+     "level": "B2",
+     "pos": "noun",
+     "en": "plastic waste",
+     "fa": ""
+    },
+    {
+     "id": 920564,
+     "level": "A2",
+     "pos": "noun",
+     "en": "compost",
+     "fa": ""
+    },
+    {
+     "id": 952747,
+     "level": "B2",
+     "pos": "noun",
+     "en": "renewable resources",
+     "fa": ""
+    },
+    {
+     "id": 952748,
+     "level": "B2",
+     "pos": "noun",
+     "en": "sea level",
+     "fa": ""
+    },
+    {
+     "id": 952749,
+     "level": "B2",
+     "pos": "noun",
+     "en": "ice cap",
+     "fa": ""
+    },
+    {
+     "id": 952750,
+     "level": "B2",
+     "pos": "noun",
+     "en": "fertiliser",
+     "fa": ""
+    },
+    {
+     "id": 952751,
+     "level": "B2",
+     "pos": "noun",
+     "en": "organic farming",
+     "fa": ""
+    },
+    {
+     "id": 952752,
+     "level": "B2",
+     "pos": "noun",
+     "en": "eco-friendly product",
+     "fa": ""
+    },
+    {
+     "id": 952753,
+     "level": "B2",
+     "pos": "noun",
+     "en": "climate summit",
+     "fa": ""
+    },
+    {
+     "id": 952754,
+     "level": "B2",
+     "pos": "noun",
+     "en": "carbon tax",
+     "fa": ""
+    },
+    {
+     "id": 952755,
+     "level": "B2",
+     "pos": "noun",
+     "en": "offset",
+     "fa": ""
+    },
+    {
+     "id": 920571,
+     "level": "A2",
+     "pos": "verb",
+     "en": "reuse",
+     "fa": ""
+    },
+    {
+     "id": 952756,
+     "level": "B2",
+     "pos": "verb",
+     "en": "dispose of",
+     "fa": ""
+    },
+    {
+     "id": 952757,
+     "level": "B2",
+     "pos": "verb",
+     "en": "dump",
+     "fa": ""
+    },
+    {
+     "id": 500267,
+     "level": "B1",
+     "pos": "verb",
+     "en": "destroy",
+     "fa": ""
+    },
+    {
+     "id": 952758,
+     "level": "B2",
+     "pos": "verb",
+     "en": "endanger",
+     "fa": ""
+    },
+    {
+     "id": 952759,
+     "level": "B2",
+     "pos": "verb",
+     "en": "replant",
+     "fa": ""
+    },
+    {
+     "id": 952760,
+     "level": "B2",
+     "pos": "verb",
+     "en": "reforest",
+     "fa": ""
+    },
+    {
+     "id": 930098,
+     "level": "B1",
+     "pos": "verb",
+     "en": "clean up",
+     "fa": ""
+    },
+    {
+     "id": 952761,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "environmental",
+     "fa": ""
+    },
+    {
+     "id": 952762,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "ecological",
+     "fa": ""
+    },
+    {
+     "id": 920297,
+     "level": "A2",
+     "pos": "adjective",
+     "en": "endangered",
+     "fa": ""
+    },
+    {
+     "id": 920833,
+     "level": "A2",
+     "pos": "adjective",
+     "en": "extinct",
+     "fa": ""
+    },
+    {
+     "id": 952763,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "contaminated",
+     "fa": ""
+    },
+    {
+     "id": 702662,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "organic",
+     "fa": ""
+    },
+    {
+     "id": 952764,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "protected",
      "fa": ""
     }
    ]
@@ -2892,6 +3921,202 @@
      "pos": "noun",
      "en": "law enforcement",
      "fa": ""
+    },
+    {
+     "id": 702178,
+     "level": "A2",
+     "pos": "noun",
+     "en": "law",
+     "fa": ""
+    },
+    {
+     "id": 920494,
+     "level": "A2",
+     "pos": "noun",
+     "en": "judge",
+     "fa": ""
+    },
+    {
+     "id": 702181,
+     "level": "A2",
+     "pos": "noun",
+     "en": "lawyer",
+     "fa": ""
+    },
+    {
+     "id": 952765,
+     "level": "B2",
+     "pos": "noun",
+     "en": "solicitor",
+     "fa": ""
+    },
+    {
+     "id": 952766,
+     "level": "B2",
+     "pos": "noun",
+     "en": "barrister",
+     "fa": ""
+    },
+    {
+     "id": 952767,
+     "level": "B2",
+     "pos": "noun",
+     "en": "claimant",
+     "fa": ""
+    },
+    {
+     "id": 952768,
+     "level": "B2",
+     "pos": "noun",
+     "en": "hearing",
+     "fa": ""
+    },
+    {
+     "id": 952769,
+     "level": "B2",
+     "pos": "noun",
+     "en": "case",
+     "fa": ""
+    },
+    {
+     "id": 952770,
+     "level": "B2",
+     "pos": "noun",
+     "en": "oath",
+     "fa": ""
+    },
+    {
+     "id": 952771,
+     "level": "B2",
+     "pos": "noun",
+     "en": "licence",
+     "fa": ""
+    },
+    {
+     "id": 952772,
+     "level": "B2",
+     "pos": "noun",
+     "en": "permit",
+     "fa": ""
+    },
+    {
+     "id": 952773,
+     "level": "B2",
+     "pos": "noun",
+     "en": "damages",
+     "fa": ""
+    },
+    {
+     "id": 952774,
+     "level": "B2",
+     "pos": "noun",
+     "en": "responsibility",
+     "fa": ""
+    },
+    {
+     "id": 952775,
+     "level": "B2",
+     "pos": "noun",
+     "en": "legal aid",
+     "fa": ""
+    },
+    {
+     "id": 952776,
+     "level": "B2",
+     "pos": "noun",
+     "en": "punishment",
+     "fa": ""
+    },
+    {
+     "id": 952777,
+     "level": "B2",
+     "pos": "verb",
+     "en": "forbid",
+     "fa": ""
+    },
+    {
+     "id": 952778,
+     "level": "B2",
+     "pos": "verb",
+     "en": "authorise",
+     "fa": ""
+    },
+    {
+     "id": 952779,
+     "level": "B2",
+     "pos": "verb",
+     "en": "comply",
+     "fa": ""
+    },
+    {
+     "id": 952780,
+     "level": "B2",
+     "pos": "verb",
+     "en": "breach",
+     "fa": ""
+    },
+    {
+     "id": 952781,
+     "level": "B2",
+     "pos": "verb",
+     "en": "infringe",
+     "fa": ""
+    },
+    {
+     "id": 952782,
+     "level": "B2",
+     "pos": "verb",
+     "en": "settle",
+     "fa": ""
+    },
+    {
+     "id": 952783,
+     "level": "B2",
+     "pos": "verb",
+     "en": "swear",
+     "fa": ""
+    },
+    {
+     "id": 952784,
+     "level": "B2",
+     "pos": "verb",
+     "en": "bail out",
+     "fa": ""
+    },
+    {
+     "id": 952785,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "lawful",
+     "fa": ""
+    },
+    {
+     "id": 952786,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "binding",
+     "fa": ""
+    },
+    {
+     "id": 952787,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "civil",
+     "fa": ""
+    },
+    {
+     "id": 952788,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "constitutional",
+     "fa": ""
+    },
+    {
+     "id": 952789,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "judicial",
+     "fa": ""
     }
    ]
   },
@@ -3172,6 +4397,286 @@
      "level": "B2",
      "pos": "noun",
      "en": "news story",
+     "fa": ""
+    },
+    {
+     "id": 702538,
+     "level": "A1",
+     "pos": "noun",
+     "en": "newspaper",
+     "fa": ""
+    },
+    {
+     "id": 702301,
+     "level": "A1",
+     "pos": "noun",
+     "en": "magazine",
+     "fa": ""
+    },
+    {
+     "id": 920490,
+     "level": "A2",
+     "pos": "noun",
+     "en": "journalist",
+     "fa": ""
+    },
+    {
+     "id": 703220,
+     "level": "A2",
+     "pos": "noun",
+     "en": "reporter",
+     "fa": ""
+    },
+    {
+     "id": 701804,
+     "level": "B1",
+     "pos": "noun",
+     "en": "headline",
+     "fa": ""
+    },
+    {
+     "id": 700239,
+     "level": "A1",
+     "pos": "noun",
+     "en": "article",
+     "fa": ""
+    },
+    {
+     "id": 920126,
+     "level": "A2",
+     "pos": "noun",
+     "en": "column",
+     "fa": ""
+    },
+    {
+     "id": 952790,
+     "level": "B2",
+     "pos": "noun",
+     "en": "broadcast",
+     "fa": ""
+    },
+    {
+     "id": 700583,
+     "level": "B1",
+     "pos": "noun",
+     "en": "channel",
+     "fa": ""
+    },
+    {
+     "id": 703004,
+     "level": "A1",
+     "pos": "noun",
+     "en": "programme",
+     "fa": ""
+    },
+    {
+     "id": 701173,
+     "level": "B1",
+     "pos": "noun",
+     "en": "documentary",
+     "fa": ""
+    },
+    {
+     "id": 952791,
+     "level": "B2",
+     "pos": "noun",
+     "en": "news bulletin",
+     "fa": ""
+    },
+    {
+     "id": 952792,
+     "level": "B2",
+     "pos": "noun",
+     "en": "live coverage",
+     "fa": ""
+    },
+    {
+     "id": 952793,
+     "level": "B2",
+     "pos": "noun",
+     "en": "scoop",
+     "fa": ""
+    },
+    {
+     "id": 930008,
+     "level": "B1",
+     "pos": "noun",
+     "en": "gossip",
+     "fa": ""
+    },
+    {
+     "id": 930212,
+     "level": "B1",
+     "pos": "noun",
+     "en": "fake news",
+     "fa": ""
+    },
+    {
+     "id": 952794,
+     "level": "B2",
+     "pos": "noun",
+     "en": "headline news",
+     "fa": ""
+    },
+    {
+     "id": 920355,
+     "level": "A2",
+     "pos": "noun",
+     "en": "audience",
+     "fa": ""
+    },
+    {
+     "id": 952795,
+     "level": "B2",
+     "pos": "noun",
+     "en": "reader",
+     "fa": ""
+    },
+    {
+     "id": 952796,
+     "level": "B2",
+     "pos": "noun",
+     "en": "follower",
+     "fa": ""
+    },
+    {
+     "id": 930211,
+     "level": "B1",
+     "pos": "noun",
+     "en": "influencer",
+     "fa": ""
+    },
+    {
+     "id": 952797,
+     "level": "B2",
+     "pos": "noun",
+     "en": "blogger",
+     "fa": ""
+    },
+    {
+     "id": 952798,
+     "level": "B2",
+     "pos": "noun",
+     "en": "podcast",
+     "fa": ""
+    },
+    {
+     "id": 700094,
+     "level": "A2",
+     "pos": "noun",
+     "en": "advertisement",
+     "fa": ""
+    },
+    {
+     "id": 952799,
+     "level": "B2",
+     "pos": "noun",
+     "en": "billboard",
+     "fa": ""
+    },
+    {
+     "id": 952800,
+     "level": "B2",
+     "pos": "noun",
+     "en": "ratings",
+     "fa": ""
+    },
+    {
+     "id": 952801,
+     "level": "B2",
+     "pos": "noun",
+     "en": "freedom of the press",
+     "fa": ""
+    },
+    {
+     "id": 700564,
+     "level": "A2",
+     "pos": "noun",
+     "en": "celebrity",
+     "fa": ""
+    },
+    {
+     "id": 952802,
+     "level": "B2",
+     "pos": "noun",
+     "en": "publicity",
+     "fa": ""
+    },
+    {
+     "id": 952803,
+     "level": "B2",
+     "pos": "noun",
+     "en": "viral video",
+     "fa": ""
+    },
+    {
+     "id": 920459,
+     "level": "A2",
+     "pos": "verb",
+     "en": "print",
+     "fa": ""
+    },
+    {
+     "id": 920637,
+     "level": "A2",
+     "pos": "verb",
+     "en": "cover",
+     "fa": ""
+    },
+    {
+     "id": 952804,
+     "level": "B2",
+     "pos": "verb",
+     "en": "edit",
+     "fa": ""
+    },
+    {
+     "id": 702891,
+     "level": "A1",
+     "pos": "verb",
+     "en": "post",
+     "fa": ""
+    },
+    {
+     "id": 952805,
+     "level": "B2",
+     "pos": "verb",
+     "en": "tweet",
+     "fa": ""
+    },
+    {
+     "id": 930210,
+     "level": "B1",
+     "pos": "verb",
+     "en": "subscribe",
+     "fa": ""
+    },
+    {
+     "id": 952806,
+     "level": "B2",
+     "pos": "verb",
+     "en": "go viral",
+     "fa": ""
+    },
+    {
+     "id": 952807,
+     "level": "B2",
+     "pos": "verb",
+     "en": "exaggerate",
+     "fa": ""
+    },
+    {
+     "id": 952808,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "live",
+     "fa": ""
+    },
+    {
+     "id": 952809,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "informative",
      "fa": ""
     }
    ]
@@ -3531,6 +5036,391 @@
      "pos": "noun",
      "en": "lineage",
      "fa": ""
+    },
+    {
+     "id": 700944,
+     "level": "A1",
+     "pos": "noun",
+     "en": "culture",
+     "fa": ""
+    },
+    {
+     "id": 104565,
+     "level": "A2",
+     "pos": "noun",
+     "en": "tradition",
+     "fa": ""
+    },
+    {
+     "id": 101103,
+     "level": "B1",
+     "pos": "noun",
+     "en": "custom",
+     "fa": ""
+    },
+    {
+     "id": 701522,
+     "level": "A1",
+     "pos": "noun",
+     "en": "festival",
+     "fa": ""
+    },
+    {
+     "id": 700571,
+     "level": "B1",
+     "pos": "noun",
+     "en": "ceremony",
+     "fa": ""
+    },
+    {
+     "id": 700375,
+     "level": "B1",
+     "pos": "noun",
+     "en": "belief",
+     "fa": ""
+    },
+    {
+     "id": 703196,
+     "level": "B1",
+     "pos": "noun",
+     "en": "religion",
+     "fa": ""
+    },
+    {
+     "id": 952810,
+     "level": "B2",
+     "pos": "noun",
+     "en": "superstition",
+     "fa": ""
+    },
+    {
+     "id": 700238,
+     "level": "A1",
+     "pos": "noun",
+     "en": "art",
+     "fa": ""
+    },
+    {
+     "id": 702717,
+     "level": "A1",
+     "pos": "noun",
+     "en": "painting",
+     "fa": ""
+    },
+    {
+     "id": 920314,
+     "level": "A2",
+     "pos": "noun",
+     "en": "sculpture",
+     "fa": ""
+    },
+    {
+     "id": 701673,
+     "level": "A2",
+     "pos": "noun",
+     "en": "gallery",
+     "fa": ""
+    },
+    {
+     "id": 701425,
+     "level": "B1",
+     "pos": "noun",
+     "en": "exhibition",
+     "fa": ""
+    },
+    {
+     "id": 702488,
+     "level": "A1",
+     "pos": "noun",
+     "en": "museum",
+     "fa": ""
+    },
+    {
+     "id": 700242,
+     "level": "A1",
+     "pos": "noun",
+     "en": "artist",
+     "fa": ""
+    },
+    {
+     "id": 952811,
+     "level": "B2",
+     "pos": "noun",
+     "en": "architect",
+     "fa": ""
+    },
+    {
+     "id": 952812,
+     "level": "B2",
+     "pos": "noun",
+     "en": "architecture",
+     "fa": ""
+    },
+    {
+     "id": 702460,
+     "level": "B2",
+     "pos": "noun",
+     "en": "monument",
+     "fa": ""
+    },
+    {
+     "id": 952813,
+     "level": "B2",
+     "pos": "noun",
+     "en": "theatre",
+     "fa": ""
+    },
+    {
+     "id": 103265,
+     "level": "A1",
+     "pos": "noun",
+     "en": "play",
+     "fa": ""
+    },
+    {
+     "id": 702785,
+     "level": "B1",
+     "pos": "noun",
+     "en": "performance",
+     "fa": ""
+    },
+    {
+     "id": 920354,
+     "level": "A2",
+     "pos": "noun",
+     "en": "stage",
+     "fa": ""
+    },
+    {
+     "id": 700547,
+     "level": "B2",
+     "pos": "noun",
+     "en": "cast",
+     "fa": ""
+    },
+    {
+     "id": 701112,
+     "level": "A2",
+     "pos": "noun",
+     "en": "director",
+     "fa": ""
+    },
+    {
+     "id": 920346,
+     "level": "A2",
+     "pos": "noun",
+     "en": "orchestra",
+     "fa": ""
+    },
+    {
+     "id": 700754,
+     "level": "A1",
+     "pos": "noun",
+     "en": "concert",
+     "fa": ""
+    },
+    {
+     "id": 920359,
+     "level": "A2",
+     "pos": "noun",
+     "en": "composer",
+     "fa": ""
+    },
+    {
+     "id": 920669,
+     "level": "A2",
+     "pos": "noun",
+     "en": "novel",
+     "fa": ""
+    },
+    {
+     "id": 920679,
+     "level": "A2",
+     "pos": "noun",
+     "en": "plot",
+     "fa": ""
+    },
+    {
+     "id": 920650,
+     "level": "A2",
+     "pos": "noun",
+     "en": "character",
+     "fa": ""
+    },
+    {
+     "id": 952814,
+     "level": "B2",
+     "pos": "noun",
+     "en": "theme",
+     "fa": ""
+    },
+    {
+     "id": 701697,
+     "level": "B2",
+     "pos": "noun",
+     "en": "genre",
+     "fa": ""
+    },
+    {
+     "id": 700615,
+     "level": "A1",
+     "pos": "noun",
+     "en": "cinema",
+     "fa": ""
+    },
+    {
+     "id": 952815,
+     "level": "B2",
+     "pos": "noun",
+     "en": "film festival",
+     "fa": ""
+    },
+    {
+     "id": 930208,
+     "level": "B1",
+     "pos": "noun",
+     "en": "soundtrack",
+     "fa": ""
+    },
+    {
+     "id": 930250,
+     "level": "B1",
+     "pos": "noun",
+     "en": "dialect",
+     "fa": ""
+    },
+    {
+     "id": 920364,
+     "level": "A2",
+     "pos": "verb",
+     "en": "perform",
+     "fa": ""
+    },
+    {
+     "id": 700562,
+     "level": "A2",
+     "pos": "verb",
+     "en": "celebrate",
+     "fa": ""
+    },
+    {
+     "id": 952816,
+     "level": "B2",
+     "pos": "verb",
+     "en": "commemorate",
+     "fa": ""
+    },
+    {
+     "id": 952817,
+     "level": "B2",
+     "pos": "verb",
+     "en": "assimilate",
+     "fa": ""
+    },
+    {
+     "id": 952818,
+     "level": "B2",
+     "pos": "verb",
+     "en": "appreciate",
+     "fa": ""
+    },
+    {
+     "id": 952819,
+     "level": "B2",
+     "pos": "verb",
+     "en": "perform live",
+     "fa": ""
+    },
+    {
+     "id": 920366,
+     "level": "A2",
+     "pos": "verb",
+     "en": "rehearse",
+     "fa": ""
+    },
+    {
+     "id": 952820,
+     "level": "B2",
+     "pos": "verb",
+     "en": "direct",
+     "fa": ""
+    },
+    {
+     "id": 952821,
+     "level": "B2",
+     "pos": "verb",
+     "en": "compose",
+     "fa": ""
+    },
+    {
+     "id": 900176,
+     "level": "A1",
+     "pos": "verb",
+     "en": "paint",
+     "fa": ""
+    },
+    {
+     "id": 703980,
+     "level": "B1",
+     "pos": "verb",
+     "en": "translate",
+     "fa": ""
+    },
+    {
+     "id": 952822,
+     "level": "B2",
+     "pos": "verb",
+     "en": "dub",
+     "fa": ""
+    },
+    {
+     "id": 700943,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "cultural",
+     "fa": ""
+    },
+    {
+     "id": 700173,
+     "level": "A2",
+     "pos": "adjective",
+     "en": "ancient",
+     "fa": ""
+    },
+    {
+     "id": 952823,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "contemporary",
+     "fa": ""
+    },
+    {
+     "id": 952824,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "classical",
+     "fa": ""
+    },
+    {
+     "id": 702448,
+     "level": "A1",
+     "pos": "adjective",
+     "en": "modern",
+     "fa": ""
+    },
+    {
+     "id": 952825,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "folk",
+     "fa": ""
+    },
+    {
+     "id": 930074,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "multicultural",
+     "fa": ""
     }
    ]
   },
@@ -3860,6 +5750,251 @@
      "level": "B2",
      "pos": "noun",
      "en": "global issue",
+     "fa": ""
+    },
+    {
+     "id": 952826,
+     "level": "B2",
+     "pos": "noun",
+     "en": "globalisation",
+     "fa": ""
+    },
+    {
+     "id": 952827,
+     "level": "B2",
+     "pos": "noun",
+     "en": "sanction",
+     "fa": ""
+    },
+    {
+     "id": 952828,
+     "level": "B2",
+     "pos": "noun",
+     "en": "embargo",
+     "fa": ""
+    },
+    {
+     "id": 952829,
+     "level": "B2",
+     "pos": "noun",
+     "en": "treaty",
+     "fa": ""
+    },
+    {
+     "id": 952830,
+     "level": "B2",
+     "pos": "noun",
+     "en": "alliance",
+     "fa": ""
+    },
+    {
+     "id": 500234,
+     "level": "B1",
+     "pos": "noun",
+     "en": "charity",
+     "fa": ""
+    },
+    {
+     "id": 952831,
+     "level": "B2",
+     "pos": "noun",
+     "en": "wealth gap",
+     "fa": ""
+    },
+    {
+     "id": 952832,
+     "level": "B2",
+     "pos": "noun",
+     "en": "third world",
+     "fa": ""
+    },
+    {
+     "id": 952833,
+     "level": "B2",
+     "pos": "noun",
+     "en": "war",
+     "fa": ""
+    },
+    {
+     "id": 952834,
+     "level": "B2",
+     "pos": "noun",
+     "en": "peace",
+     "fa": ""
+    },
+    {
+     "id": 952835,
+     "level": "B2",
+     "pos": "noun",
+     "en": "nuclear weapons",
+     "fa": ""
+    },
+    {
+     "id": 952836,
+     "level": "B2",
+     "pos": "noun",
+     "en": "disarmament",
+     "fa": ""
+    },
+    {
+     "id": 952837,
+     "level": "B2",
+     "pos": "noun",
+     "en": "ambassador",
+     "fa": ""
+    },
+    {
+     "id": 952838,
+     "level": "B2",
+     "pos": "noun",
+     "en": "global health",
+     "fa": ""
+    },
+    {
+     "id": 952839,
+     "level": "B2",
+     "pos": "noun",
+     "en": "vaccine access",
+     "fa": ""
+    },
+    {
+     "id": 952840,
+     "level": "B2",
+     "pos": "noun",
+     "en": "literacy rate",
+     "fa": ""
+    },
+    {
+     "id": 952841,
+     "level": "B2",
+     "pos": "noun",
+     "en": "fair trade",
+     "fa": ""
+    },
+    {
+     "id": 952842,
+     "level": "B2",
+     "pos": "verb",
+     "en": "globalise",
+     "fa": ""
+    },
+    {
+     "id": 952843,
+     "level": "B2",
+     "pos": "verb",
+     "en": "intervene",
+     "fa": ""
+    },
+    {
+     "id": 952844,
+     "level": "B2",
+     "pos": "verb",
+     "en": "mediate",
+     "fa": ""
+    },
+    {
+     "id": 952845,
+     "level": "B2",
+     "pos": "verb",
+     "en": "sign a treaty",
+     "fa": ""
+    },
+    {
+     "id": 952846,
+     "level": "B2",
+     "pos": "verb",
+     "en": "impose sanctions",
+     "fa": ""
+    },
+    {
+     "id": 952847,
+     "level": "B2",
+     "pos": "verb",
+     "en": "invade",
+     "fa": ""
+    },
+    {
+     "id": 952848,
+     "level": "B2",
+     "pos": "verb",
+     "en": "occupy",
+     "fa": ""
+    },
+    {
+     "id": 952849,
+     "level": "B2",
+     "pos": "verb",
+     "en": "migrate",
+     "fa": ""
+    },
+    {
+     "id": 952850,
+     "level": "B2",
+     "pos": "verb",
+     "en": "immigrate",
+     "fa": ""
+    },
+    {
+     "id": 952851,
+     "level": "B2",
+     "pos": "verb",
+     "en": "cooperate",
+     "fa": ""
+    },
+    {
+     "id": 952852,
+     "level": "B2",
+     "pos": "verb",
+     "en": "unite",
+     "fa": ""
+    },
+    {
+     "id": 702066,
+     "level": "A2",
+     "pos": "adjective",
+     "en": "international",
+     "fa": ""
+    },
+    {
+     "id": 952853,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "developing",
+     "fa": ""
+    },
+    {
+     "id": 952854,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "developed",
+     "fa": ""
+    },
+    {
+     "id": 952855,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "military",
+     "fa": ""
+    },
+    {
+     "id": 702768,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "peaceful",
+     "fa": ""
+    },
+    {
+     "id": 952856,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "poverty-stricken",
+     "fa": ""
+    },
+    {
+     "id": 952857,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "war-torn",
      "fa": ""
     }
    ]
@@ -24931,6 +27066,1513 @@
      "level": "B2",
      "pos": "adverb",
      "en": "henceforth",
+     "fa": ""
+    }
+   ]
+  },
+  {
+   "key": "vp_prep",
+   "fa": "فعل + حرف اضافه",
+   "en": "Verb + Preposition",
+   "group": "life",
+   "words": [
+    {
+     "id": 952858,
+     "level": "B2",
+     "pos": "other",
+     "en": "agree with",
+     "fa": ""
+    },
+    {
+     "id": 952859,
+     "level": "B2",
+     "pos": "other",
+     "en": "argue with",
+     "fa": ""
+    },
+    {
+     "id": 952860,
+     "level": "B2",
+     "pos": "other",
+     "en": "believe in",
+     "fa": ""
+    },
+    {
+     "id": 952861,
+     "level": "B2",
+     "pos": "other",
+     "en": "belong to",
+     "fa": ""
+    },
+    {
+     "id": 952862,
+     "level": "B2",
+     "pos": "other",
+     "en": "care about",
+     "fa": ""
+    },
+    {
+     "id": 952863,
+     "level": "B2",
+     "pos": "other",
+     "en": "complain about",
+     "fa": ""
+    },
+    {
+     "id": 952864,
+     "level": "B2",
+     "pos": "other",
+     "en": "consist of",
+     "fa": ""
+    },
+    {
+     "id": 952865,
+     "level": "B2",
+     "pos": "other",
+     "en": "specialise in",
+     "fa": ""
+    },
+    {
+     "id": 952866,
+     "level": "B2",
+     "pos": "other",
+     "en": "succeed in",
+     "fa": ""
+    },
+    {
+     "id": 952867,
+     "level": "B2",
+     "pos": "other",
+     "en": "participate in",
+     "fa": ""
+    },
+    {
+     "id": 952868,
+     "level": "B2",
+     "pos": "other",
+     "en": "engage in",
+     "fa": ""
+    },
+    {
+     "id": 952869,
+     "level": "B2",
+     "pos": "other",
+     "en": "invest in",
+     "fa": ""
+    },
+    {
+     "id": 952870,
+     "level": "B2",
+     "pos": "other",
+     "en": "object to",
+     "fa": ""
+    },
+    {
+     "id": 952871,
+     "level": "B2",
+     "pos": "other",
+     "en": "refer to",
+     "fa": ""
+    },
+    {
+     "id": 952872,
+     "level": "B2",
+     "pos": "other",
+     "en": "respond to",
+     "fa": ""
+    },
+    {
+     "id": 952873,
+     "level": "B2",
+     "pos": "other",
+     "en": "react to",
+     "fa": ""
+    },
+    {
+     "id": 952874,
+     "level": "B2",
+     "pos": "other",
+     "en": "adapt to",
+     "fa": ""
+    },
+    {
+     "id": 952875,
+     "level": "B2",
+     "pos": "other",
+     "en": "contribute to",
+     "fa": ""
+    },
+    {
+     "id": 952876,
+     "level": "B2",
+     "pos": "other",
+     "en": "subscribe to",
+     "fa": ""
+    },
+    {
+     "id": 952877,
+     "level": "B2",
+     "pos": "other",
+     "en": "apologise for",
+     "fa": ""
+    },
+    {
+     "id": 952878,
+     "level": "B2",
+     "pos": "other",
+     "en": "blame for",
+     "fa": ""
+    },
+    {
+     "id": 952879,
+     "level": "B2",
+     "pos": "other",
+     "en": "thank for",
+     "fa": ""
+    },
+    {
+     "id": 952880,
+     "level": "B2",
+     "pos": "other",
+     "en": "forgive for",
+     "fa": ""
+    },
+    {
+     "id": 952881,
+     "level": "B2",
+     "pos": "other",
+     "en": "criticise for",
+     "fa": ""
+    },
+    {
+     "id": 952882,
+     "level": "B2",
+     "pos": "other",
+     "en": "punish for",
+     "fa": ""
+    },
+    {
+     "id": 952883,
+     "level": "B2",
+     "pos": "other",
+     "en": "wait for",
+     "fa": ""
+    },
+    {
+     "id": 952884,
+     "level": "B2",
+     "pos": "other",
+     "en": "search for",
+     "fa": ""
+    },
+    {
+     "id": 952885,
+     "level": "B2",
+     "pos": "other",
+     "en": "hope for",
+     "fa": ""
+    },
+    {
+     "id": 952886,
+     "level": "B2",
+     "pos": "other",
+     "en": "prepare for",
+     "fa": ""
+    },
+    {
+     "id": 952887,
+     "level": "B2",
+     "pos": "other",
+     "en": "vote for",
+     "fa": ""
+    },
+    {
+     "id": 952888,
+     "level": "B2",
+     "pos": "other",
+     "en": "charge with",
+     "fa": ""
+    },
+    {
+     "id": 952889,
+     "level": "B2",
+     "pos": "other",
+     "en": "provide with",
+     "fa": ""
+    },
+    {
+     "id": 952890,
+     "level": "B2",
+     "pos": "other",
+     "en": "supply with",
+     "fa": ""
+    },
+    {
+     "id": 952891,
+     "level": "B2",
+     "pos": "other",
+     "en": "present with",
+     "fa": ""
+    },
+    {
+     "id": 952892,
+     "level": "B2",
+     "pos": "other",
+     "en": "equip with",
+     "fa": ""
+    },
+    {
+     "id": 952893,
+     "level": "B2",
+     "pos": "other",
+     "en": "compare with",
+     "fa": ""
+    },
+    {
+     "id": 952894,
+     "level": "B2",
+     "pos": "other",
+     "en": "collaborate with",
+     "fa": ""
+    },
+    {
+     "id": 952895,
+     "level": "B2",
+     "pos": "other",
+     "en": "interfere with",
+     "fa": ""
+    },
+    {
+     "id": 952896,
+     "level": "B2",
+     "pos": "other",
+     "en": "suffer from",
+     "fa": ""
+    },
+    {
+     "id": 952897,
+     "level": "B2",
+     "pos": "other",
+     "en": "recover from",
+     "fa": ""
+    },
+    {
+     "id": 952898,
+     "level": "B2",
+     "pos": "other",
+     "en": "benefit from",
+     "fa": ""
+    },
+    {
+     "id": 952899,
+     "level": "B2",
+     "pos": "other",
+     "en": "protect from",
+     "fa": ""
+    },
+    {
+     "id": 952900,
+     "level": "B2",
+     "pos": "other",
+     "en": "prevent from",
+     "fa": ""
+    },
+    {
+     "id": 952901,
+     "level": "B2",
+     "pos": "other",
+     "en": "stop from",
+     "fa": ""
+    },
+    {
+     "id": 952902,
+     "level": "B2",
+     "pos": "other",
+     "en": "escape from",
+     "fa": ""
+    },
+    {
+     "id": 952903,
+     "level": "B2",
+     "pos": "other",
+     "en": "differ from",
+     "fa": ""
+    },
+    {
+     "id": 952904,
+     "level": "B2",
+     "pos": "other",
+     "en": "result from",
+     "fa": ""
+    },
+    {
+     "id": 952905,
+     "level": "B2",
+     "pos": "other",
+     "en": "dream of",
+     "fa": ""
+    },
+    {
+     "id": 952906,
+     "level": "B2",
+     "pos": "other",
+     "en": "think of",
+     "fa": ""
+    },
+    {
+     "id": 952907,
+     "level": "B2",
+     "pos": "other",
+     "en": "approve of",
+     "fa": ""
+    },
+    {
+     "id": 952908,
+     "level": "B2",
+     "pos": "other",
+     "en": "disapprove of",
+     "fa": ""
+    },
+    {
+     "id": 952909,
+     "level": "B2",
+     "pos": "other",
+     "en": "die of",
+     "fa": ""
+    },
+    {
+     "id": 952910,
+     "level": "B2",
+     "pos": "other",
+     "en": "accuse of",
+     "fa": ""
+    },
+    {
+     "id": 952911,
+     "level": "B2",
+     "pos": "other",
+     "en": "suspect of",
+     "fa": ""
+    },
+    {
+     "id": 952912,
+     "level": "B2",
+     "pos": "other",
+     "en": "remind of",
+     "fa": ""
+    },
+    {
+     "id": 952913,
+     "level": "B2",
+     "pos": "other",
+     "en": "warn of",
+     "fa": ""
+    },
+    {
+     "id": 952914,
+     "level": "B2",
+     "pos": "other",
+     "en": "warn about",
+     "fa": ""
+    },
+    {
+     "id": 952915,
+     "level": "B2",
+     "pos": "other",
+     "en": "worry about",
+     "fa": ""
+    },
+    {
+     "id": 952916,
+     "level": "B2",
+     "pos": "other",
+     "en": "hear about",
+     "fa": ""
+    },
+    {
+     "id": 952917,
+     "level": "B2",
+     "pos": "other",
+     "en": "learn about",
+     "fa": ""
+    },
+    {
+     "id": 952918,
+     "level": "B2",
+     "pos": "other",
+     "en": "talk about",
+     "fa": ""
+    },
+    {
+     "id": 952919,
+     "level": "B2",
+     "pos": "other",
+     "en": "boast about",
+     "fa": ""
+    },
+    {
+     "id": 952920,
+     "level": "B2",
+     "pos": "other",
+     "en": "joke about",
+     "fa": ""
+    },
+    {
+     "id": 952921,
+     "level": "B2",
+     "pos": "other",
+     "en": "speak to",
+     "fa": ""
+    },
+    {
+     "id": 952922,
+     "level": "B2",
+     "pos": "other",
+     "en": "listen to",
+     "fa": ""
+    },
+    {
+     "id": 952923,
+     "level": "B2",
+     "pos": "other",
+     "en": "write to",
+     "fa": ""
+    },
+    {
+     "id": 952924,
+     "level": "B2",
+     "pos": "other",
+     "en": "apologise to",
+     "fa": ""
+    },
+    {
+     "id": 952925,
+     "level": "B2",
+     "pos": "other",
+     "en": "appeal to",
+     "fa": ""
+    },
+    {
+     "id": 952926,
+     "level": "B2",
+     "pos": "other",
+     "en": "confess to",
+     "fa": ""
+    },
+    {
+     "id": 952927,
+     "level": "B2",
+     "pos": "other",
+     "en": "look at",
+     "fa": ""
+    },
+    {
+     "id": 952928,
+     "level": "B2",
+     "pos": "other",
+     "en": "aim at",
+     "fa": ""
+    },
+    {
+     "id": 952929,
+     "level": "B2",
+     "pos": "other",
+     "en": "laugh at",
+     "fa": ""
+    },
+    {
+     "id": 952930,
+     "level": "B2",
+     "pos": "other",
+     "en": "stare at",
+     "fa": ""
+    },
+    {
+     "id": 952931,
+     "level": "B2",
+     "pos": "other",
+     "en": "glance at",
+     "fa": ""
+    },
+    {
+     "id": 952932,
+     "level": "B2",
+     "pos": "other",
+     "en": "arrive at",
+     "fa": ""
+    },
+    {
+     "id": 952933,
+     "level": "B2",
+     "pos": "other",
+     "en": "point at",
+     "fa": ""
+    },
+    {
+     "id": 952934,
+     "level": "B2",
+     "pos": "other",
+     "en": "divide into",
+     "fa": ""
+    },
+    {
+     "id": 952935,
+     "level": "B2",
+     "pos": "other",
+     "en": "translate into",
+     "fa": ""
+    },
+    {
+     "id": 952936,
+     "level": "B2",
+     "pos": "other",
+     "en": "divide by",
+     "fa": ""
+    },
+    {
+     "id": 952937,
+     "level": "B2",
+     "pos": "other",
+     "en": "be affected by",
+     "fa": ""
+    },
+    {
+     "id": 952938,
+     "level": "B2",
+     "pos": "other",
+     "en": "be influenced by",
+     "fa": ""
+    },
+    {
+     "id": 952939,
+     "level": "B2",
+     "pos": "other",
+     "en": "be surprised by",
+     "fa": ""
+    },
+    {
+     "id": 952940,
+     "level": "B2",
+     "pos": "other",
+     "en": "be shocked by",
+     "fa": ""
+    },
+    {
+     "id": 952941,
+     "level": "B2",
+     "pos": "other",
+     "en": "be impressed by",
+     "fa": ""
+    }
+   ]
+  },
+  {
+   "key": "adj_prep",
+   "fa": "صفت + حرف اضافه",
+   "en": "Adjective + Preposition",
+   "group": "life",
+   "words": [
+    {
+     "id": 952942,
+     "level": "B2",
+     "pos": "other",
+     "en": "afraid of",
+     "fa": ""
+    },
+    {
+     "id": 952943,
+     "level": "B2",
+     "pos": "other",
+     "en": "ashamed of",
+     "fa": ""
+    },
+    {
+     "id": 952944,
+     "level": "B2",
+     "pos": "other",
+     "en": "aware of",
+     "fa": ""
+    },
+    {
+     "id": 952945,
+     "level": "B2",
+     "pos": "other",
+     "en": "capable of",
+     "fa": ""
+    },
+    {
+     "id": 952946,
+     "level": "B2",
+     "pos": "other",
+     "en": "certain of",
+     "fa": ""
+    },
+    {
+     "id": 952947,
+     "level": "B2",
+     "pos": "other",
+     "en": "fond of",
+     "fa": ""
+    },
+    {
+     "id": 952948,
+     "level": "B2",
+     "pos": "other",
+     "en": "full of",
+     "fa": ""
+    },
+    {
+     "id": 952949,
+     "level": "B2",
+     "pos": "other",
+     "en": "guilty of",
+     "fa": ""
+    },
+    {
+     "id": 952950,
+     "level": "B2",
+     "pos": "other",
+     "en": "jealous of",
+     "fa": ""
+    },
+    {
+     "id": 952951,
+     "level": "B2",
+     "pos": "other",
+     "en": "proud of",
+     "fa": ""
+    },
+    {
+     "id": 952952,
+     "level": "B2",
+     "pos": "other",
+     "en": "scared of",
+     "fa": ""
+    },
+    {
+     "id": 952953,
+     "level": "B2",
+     "pos": "other",
+     "en": "short of",
+     "fa": ""
+    },
+    {
+     "id": 952954,
+     "level": "B2",
+     "pos": "other",
+     "en": "sick of",
+     "fa": ""
+    },
+    {
+     "id": 952955,
+     "level": "B2",
+     "pos": "other",
+     "en": "suspicious of",
+     "fa": ""
+    },
+    {
+     "id": 952956,
+     "level": "B2",
+     "pos": "other",
+     "en": "tired of",
+     "fa": ""
+    },
+    {
+     "id": 952957,
+     "level": "B2",
+     "pos": "other",
+     "en": "typical of",
+     "fa": ""
+    },
+    {
+     "id": 952958,
+     "level": "B2",
+     "pos": "other",
+     "en": "confident of",
+     "fa": ""
+    },
+    {
+     "id": 952959,
+     "level": "B2",
+     "pos": "other",
+     "en": "characteristic of",
+     "fa": ""
+    },
+    {
+     "id": 952960,
+     "level": "B2",
+     "pos": "other",
+     "en": "angry about",
+     "fa": ""
+    },
+    {
+     "id": 952961,
+     "level": "B2",
+     "pos": "other",
+     "en": "anxious about",
+     "fa": ""
+    },
+    {
+     "id": 952962,
+     "level": "B2",
+     "pos": "other",
+     "en": "concerned about",
+     "fa": ""
+    },
+    {
+     "id": 952963,
+     "level": "B2",
+     "pos": "other",
+     "en": "crazy about",
+     "fa": ""
+    },
+    {
+     "id": 952964,
+     "level": "B2",
+     "pos": "other",
+     "en": "enthusiastic about",
+     "fa": ""
+    },
+    {
+     "id": 952965,
+     "level": "B2",
+     "pos": "other",
+     "en": "excited about",
+     "fa": ""
+    },
+    {
+     "id": 952966,
+     "level": "B2",
+     "pos": "other",
+     "en": "nervous about",
+     "fa": ""
+    },
+    {
+     "id": 952967,
+     "level": "B2",
+     "pos": "other",
+     "en": "sorry about",
+     "fa": ""
+    },
+    {
+     "id": 952968,
+     "level": "B2",
+     "pos": "other",
+     "en": "upset about",
+     "fa": ""
+    },
+    {
+     "id": 952969,
+     "level": "B2",
+     "pos": "other",
+     "en": "worried about",
+     "fa": ""
+    },
+    {
+     "id": 952970,
+     "level": "B2",
+     "pos": "other",
+     "en": "passionate about",
+     "fa": ""
+    },
+    {
+     "id": 952971,
+     "level": "B2",
+     "pos": "other",
+     "en": "curious about",
+     "fa": ""
+    },
+    {
+     "id": 952972,
+     "level": "B2",
+     "pos": "other",
+     "en": "certain about",
+     "fa": ""
+    },
+    {
+     "id": 952973,
+     "level": "B2",
+     "pos": "other",
+     "en": "serious about",
+     "fa": ""
+    },
+    {
+     "id": 952974,
+     "level": "B2",
+     "pos": "other",
+     "en": "bored with",
+     "fa": ""
+    },
+    {
+     "id": 952975,
+     "level": "B2",
+     "pos": "other",
+     "en": "busy with",
+     "fa": ""
+    },
+    {
+     "id": 952976,
+     "level": "B2",
+     "pos": "other",
+     "en": "content with",
+     "fa": ""
+    },
+    {
+     "id": 952977,
+     "level": "B2",
+     "pos": "other",
+     "en": "delighted with",
+     "fa": ""
+    },
+    {
+     "id": 952978,
+     "level": "B2",
+     "pos": "other",
+     "en": "disappointed with",
+     "fa": ""
+    },
+    {
+     "id": 952979,
+     "level": "B2",
+     "pos": "other",
+     "en": "fed up with",
+     "fa": ""
+    },
+    {
+     "id": 952980,
+     "level": "B2",
+     "pos": "other",
+     "en": "familiar with",
+     "fa": ""
+    },
+    {
+     "id": 952981,
+     "level": "B2",
+     "pos": "other",
+     "en": "furious with",
+     "fa": ""
+    },
+    {
+     "id": 952982,
+     "level": "B2",
+     "pos": "other",
+     "en": "impressed with",
+     "fa": ""
+    },
+    {
+     "id": 952983,
+     "level": "B2",
+     "pos": "other",
+     "en": "pleased with",
+     "fa": ""
+    },
+    {
+     "id": 952984,
+     "level": "B2",
+     "pos": "other",
+     "en": "satisfied with",
+     "fa": ""
+    },
+    {
+     "id": 952985,
+     "level": "B2",
+     "pos": "other",
+     "en": "annoyed with",
+     "fa": ""
+    },
+    {
+     "id": 952986,
+     "level": "B2",
+     "pos": "other",
+     "en": "popular with",
+     "fa": ""
+    },
+    {
+     "id": 952987,
+     "level": "B2",
+     "pos": "other",
+     "en": "patient with",
+     "fa": ""
+    },
+    {
+     "id": 952988,
+     "level": "B2",
+     "pos": "other",
+     "en": "obsessed with",
+     "fa": ""
+    },
+    {
+     "id": 952989,
+     "level": "B2",
+     "pos": "other",
+     "en": "associated with",
+     "fa": ""
+    },
+    {
+     "id": 952990,
+     "level": "B2",
+     "pos": "other",
+     "en": "crowded with",
+     "fa": ""
+    },
+    {
+     "id": 952991,
+     "level": "B2",
+     "pos": "other",
+     "en": "involved in",
+     "fa": ""
+    },
+    {
+     "id": 952992,
+     "level": "B2",
+     "pos": "other",
+     "en": "interested in",
+     "fa": ""
+    },
+    {
+     "id": 952993,
+     "level": "B2",
+     "pos": "other",
+     "en": "experienced in",
+     "fa": ""
+    },
+    {
+     "id": 952994,
+     "level": "B2",
+     "pos": "other",
+     "en": "skilled in",
+     "fa": ""
+    },
+    {
+     "id": 952995,
+     "level": "B2",
+     "pos": "other",
+     "en": "rich in",
+     "fa": ""
+    },
+    {
+     "id": 952996,
+     "level": "B2",
+     "pos": "other",
+     "en": "lacking in",
+     "fa": ""
+    },
+    {
+     "id": 952997,
+     "level": "B2",
+     "pos": "other",
+     "en": "successful in",
+     "fa": ""
+    },
+    {
+     "id": 952998,
+     "level": "B2",
+     "pos": "other",
+     "en": "specialised in",
+     "fa": ""
+    },
+    {
+     "id": 952999,
+     "level": "B2",
+     "pos": "other",
+     "en": "absorbed in",
+     "fa": ""
+    },
+    {
+     "id": 953000,
+     "level": "B2",
+     "pos": "other",
+     "en": "engaged in",
+     "fa": ""
+    },
+    {
+     "id": 953001,
+     "level": "B2",
+     "pos": "other",
+     "en": "good at",
+     "fa": ""
+    },
+    {
+     "id": 953002,
+     "level": "B2",
+     "pos": "other",
+     "en": "bad at",
+     "fa": ""
+    },
+    {
+     "id": 953003,
+     "level": "B2",
+     "pos": "other",
+     "en": "brilliant at",
+     "fa": ""
+    },
+    {
+     "id": 953004,
+     "level": "B2",
+     "pos": "other",
+     "en": "hopeless at",
+     "fa": ""
+    },
+    {
+     "id": 953005,
+     "level": "B2",
+     "pos": "other",
+     "en": "skilful at",
+     "fa": ""
+    },
+    {
+     "id": 953006,
+     "level": "B2",
+     "pos": "other",
+     "en": "surprised at",
+     "fa": ""
+    },
+    {
+     "id": 953007,
+     "level": "B2",
+     "pos": "other",
+     "en": "amazed at",
+     "fa": ""
+    },
+    {
+     "id": 953008,
+     "level": "B2",
+     "pos": "other",
+     "en": "shocked at",
+     "fa": ""
+    },
+    {
+     "id": 953009,
+     "level": "B2",
+     "pos": "other",
+     "en": "terrified at",
+     "fa": ""
+    },
+    {
+     "id": 953010,
+     "level": "B2",
+     "pos": "other",
+     "en": "responsible for",
+     "fa": ""
+    },
+    {
+     "id": 953011,
+     "level": "B2",
+     "pos": "other",
+     "en": "famous for",
+     "fa": ""
+    },
+    {
+     "id": 953012,
+     "level": "B2",
+     "pos": "other",
+     "en": "grateful for",
+     "fa": ""
+    },
+    {
+     "id": 953013,
+     "level": "B2",
+     "pos": "other",
+     "en": "ready for",
+     "fa": ""
+    },
+    {
+     "id": 953014,
+     "level": "B2",
+     "pos": "other",
+     "en": "suitable for",
+     "fa": ""
+    },
+    {
+     "id": 953015,
+     "level": "B2",
+     "pos": "other",
+     "en": "known for",
+     "fa": ""
+    },
+    {
+     "id": 953016,
+     "level": "B2",
+     "pos": "other",
+     "en": "eligible for",
+     "fa": ""
+    },
+    {
+     "id": 953017,
+     "level": "B2",
+     "pos": "other",
+     "en": "essential for",
+     "fa": ""
+    },
+    {
+     "id": 953018,
+     "level": "B2",
+     "pos": "other",
+     "en": "necessary for",
+     "fa": ""
+    },
+    {
+     "id": 953019,
+     "level": "B2",
+     "pos": "other",
+     "en": "useful for",
+     "fa": ""
+    },
+    {
+     "id": 953020,
+     "level": "B2",
+     "pos": "other",
+     "en": "sorry for",
+     "fa": ""
+    },
+    {
+     "id": 953021,
+     "level": "B2",
+     "pos": "other",
+     "en": "late for",
+     "fa": ""
+    },
+    {
+     "id": 953022,
+     "level": "B2",
+     "pos": "other",
+     "en": "prepared for",
+     "fa": ""
+    },
+    {
+     "id": 953023,
+     "level": "B2",
+     "pos": "other",
+     "en": "qualified for",
+     "fa": ""
+    },
+    {
+     "id": 953024,
+     "level": "B2",
+     "pos": "other",
+     "en": "notorious for",
+     "fa": ""
+    },
+    {
+     "id": 953025,
+     "level": "B2",
+     "pos": "other",
+     "en": "different from",
+     "fa": ""
+    },
+    {
+     "id": 953026,
+     "level": "B2",
+     "pos": "other",
+     "en": "absent from",
+     "fa": ""
+    },
+    {
+     "id": 953027,
+     "level": "B2",
+     "pos": "other",
+     "en": "free from",
+     "fa": ""
+    },
+    {
+     "id": 953028,
+     "level": "B2",
+     "pos": "other",
+     "en": "safe from",
+     "fa": ""
+    },
+    {
+     "id": 953029,
+     "level": "B2",
+     "pos": "other",
+     "en": "protected from",
+     "fa": ""
+    },
+    {
+     "id": 953030,
+     "level": "B2",
+     "pos": "other",
+     "en": "exempt from",
+     "fa": ""
+    },
+    {
+     "id": 953031,
+     "level": "B2",
+     "pos": "other",
+     "en": "far from",
+     "fa": ""
+    },
+    {
+     "id": 953032,
+     "level": "B2",
+     "pos": "other",
+     "en": "divorced from",
+     "fa": ""
+    },
+    {
+     "id": 953033,
+     "level": "B2",
+     "pos": "other",
+     "en": "married to",
+     "fa": ""
+    },
+    {
+     "id": 953034,
+     "level": "B2",
+     "pos": "other",
+     "en": "engaged to",
+     "fa": ""
+    },
+    {
+     "id": 953035,
+     "level": "B2",
+     "pos": "other",
+     "en": "similar to",
+     "fa": ""
+    },
+    {
+     "id": 953036,
+     "level": "B2",
+     "pos": "other",
+     "en": "kind to",
+     "fa": ""
+    },
+    {
+     "id": 953037,
+     "level": "B2",
+     "pos": "other",
+     "en": "rude to",
+     "fa": ""
+    },
+    {
+     "id": 953038,
+     "level": "B2",
+     "pos": "other",
+     "en": "cruel to",
+     "fa": ""
+    },
+    {
+     "id": 953039,
+     "level": "B2",
+     "pos": "other",
+     "en": "polite to",
+     "fa": ""
+    },
+    {
+     "id": 953040,
+     "level": "B2",
+     "pos": "other",
+     "en": "friendly to",
+     "fa": ""
+    },
+    {
+     "id": 953041,
+     "level": "B2",
+     "pos": "other",
+     "en": "used to",
+     "fa": ""
+    },
+    {
+     "id": 953042,
+     "level": "B2",
+     "pos": "other",
+     "en": "accustomed to",
+     "fa": ""
+    },
+    {
+     "id": 953043,
+     "level": "B2",
+     "pos": "other",
+     "en": "addicted to",
+     "fa": ""
+    },
+    {
+     "id": 953044,
+     "level": "B2",
+     "pos": "other",
+     "en": "allergic to",
+     "fa": ""
+    },
+    {
+     "id": 953045,
+     "level": "B2",
+     "pos": "other",
+     "en": "exposed to",
+     "fa": ""
+    },
+    {
+     "id": 953046,
+     "level": "B2",
+     "pos": "other",
+     "en": "relevant to",
+     "fa": ""
+    },
+    {
+     "id": 953047,
+     "level": "B2",
+     "pos": "other",
+     "en": "committed to",
+     "fa": ""
+    },
+    {
+     "id": 953048,
+     "level": "B2",
+     "pos": "other",
+     "en": "devoted to",
+     "fa": ""
+    },
+    {
+     "id": 953049,
+     "level": "B2",
+     "pos": "other",
+     "en": "equal to",
+     "fa": ""
+    },
+    {
+     "id": 953050,
+     "level": "B2",
+     "pos": "other",
+     "en": "superior to",
+     "fa": ""
+    },
+    {
+     "id": 953051,
+     "level": "B2",
+     "pos": "other",
+     "en": "inferior to",
+     "fa": ""
+    },
+    {
+     "id": 953052,
+     "level": "B2",
+     "pos": "other",
+     "en": "opposed to",
+     "fa": ""
+    },
+    {
+     "id": 953053,
+     "level": "B2",
+     "pos": "other",
+     "en": "open to",
+     "fa": ""
+    },
+    {
+     "id": 953054,
+     "level": "B2",
+     "pos": "other",
+     "en": "sensitive to",
+     "fa": ""
+    },
+    {
+     "id": 953055,
+     "level": "B2",
+     "pos": "other",
+     "en": "vulnerable to",
+     "fa": ""
+    },
+    {
+     "id": 953056,
+     "level": "B2",
+     "pos": "other",
+     "en": "resistant to",
+     "fa": ""
+    },
+    {
+     "id": 953057,
+     "level": "B2",
+     "pos": "other",
+     "en": "subject to",
+     "fa": ""
+    },
+    {
+     "id": 910056,
+     "level": "A2",
+     "pos": "other",
+     "en": "next to",
+     "fa": ""
+    },
+    {
+     "id": 953058,
+     "level": "B2",
+     "pos": "other",
+     "en": "close to",
+     "fa": ""
+    },
+    {
+     "id": 953059,
+     "level": "B2",
+     "pos": "other",
+     "en": "related to",
+     "fa": ""
+    },
+    {
+     "id": 953060,
+     "level": "B2",
+     "pos": "other",
+     "en": "dependent on",
+     "fa": ""
+    },
+    {
+     "id": 953061,
+     "level": "B2",
+     "pos": "other",
+     "en": "keen on",
+     "fa": ""
+    },
+    {
+     "id": 953062,
+     "level": "B2",
+     "pos": "other",
+     "en": "intent on",
+     "fa": ""
+    },
+    {
+     "id": 953063,
+     "level": "B2",
+     "pos": "other",
+     "en": "reliant on",
+     "fa": ""
+    },
+    {
+     "id": 953064,
+     "level": "B2",
+     "pos": "other",
+     "en": "based on",
+     "fa": ""
+    },
+    {
+     "id": 953065,
+     "level": "B2",
+     "pos": "other",
+     "en": "focused on",
+     "fa": ""
+    },
+    {
+     "id": 953066,
+     "level": "B2",
+     "pos": "other",
+     "en": "hooked on",
+     "fa": ""
+    },
+    {
+     "id": 953067,
+     "level": "B2",
+     "pos": "other",
+     "en": "tolerant of",
+     "fa": ""
+    },
+    {
+     "id": 953068,
+     "level": "B2",
+     "pos": "other",
+     "en": "indifferent to",
+     "fa": ""
+    },
+    {
+     "id": 953069,
+     "level": "B2",
+     "pos": "other",
+     "en": "loyal to",
      "fa": ""
     }
    ]

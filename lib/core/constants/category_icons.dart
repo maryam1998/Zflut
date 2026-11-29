@@ -163,6 +163,9 @@ const Map<String, TopicVisual> _dict = {
   'abs_adj_ideas': TopicVisual(Icons.bubble_chart_rounded, _purple),
   'abs_adj_people': TopicVisual(Icons.face_rounded, _gold),
   'abs_adv': TopicVisual(Icons.format_italic_rounded, _teal),
+  // 🔤 حرف اضافه‌های همراه فعل و صفت (B2)
+  'vp_prep': TopicVisual(Icons.swap_calls_rounded, _blue),
+  'adj_prep': TopicVisual(Icons.attach_file_rounded, _orange),
 };
 
 const Map<String, TopicVisual> _slang = {
