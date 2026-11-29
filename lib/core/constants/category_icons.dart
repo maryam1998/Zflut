@@ -110,6 +110,24 @@ const Map<String, TopicVisual> _dict = {
   'senses': TopicVisual(Icons.visibility_rounded, _purple),
   'movement': TopicVisual(Icons.directions_walk_rounded, _green),
   'size': TopicVisual(Icons.straighten_rounded, _blue),
+  // 🎓 موضوع‌های Upper Secondary (B2) و موضوع‌های B1 که آیکونِ اختصاصی نداشتند
+  'economy': TopicVisual(Icons.show_chart_rounded, _green),
+  'business': TopicVisual(Icons.business_center_rounded, _blue),
+  'politics': TopicVisual(Icons.how_to_vote_rounded, _purple),
+  'technology': TopicVisual(Icons.memory_rounded, _teal),
+  'psychology': TopicVisual(Icons.psychology_rounded, _rose),
+  'law': TopicVisual(Icons.gavel_rounded, _brown),
+  'media': TopicVisual(Icons.campaign_rounded, _orange),
+  'culture': TopicVisual(Icons.theaters_rounded, _gold),
+  'global': TopicVisual(Icons.language_rounded, _blue),
+  'education': TopicVisual(Icons.menu_book_rounded, _purple),
+  'verbs': TopicVisual(Icons.directions_run_rounded, _green),
+  'phrasal': TopicVisual(Icons.sync_alt_rounded, _teal),
+  'idioms': TopicVisual(Icons.format_quote_rounded, _purple),
+  'money': TopicVisual(Icons.payments_rounded, _green),
+  'city': TopicVisual(Icons.location_city_rounded, _blue),
+  'linking': TopicVisual(Icons.link_rounded, _teal),
+  'describing': TopicVisual(Icons.description_rounded, _gold),
 };
 
 const Map<String, TopicVisual> _slang = {
