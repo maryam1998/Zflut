@@ -592,8 +592,10 @@ class _SyncPlayScopeState extends ConsumerState<SyncPlayScope> {
     if (word == null) return false;
     if (_notifier.isForeignItem(cur.id)) return false; // ترجمه‌ی انگلیسیِ لغتِ زبانِ دیگر
     // مثال‌های باز؛ اگر پنلِ مثال بسته بود، مثال‌های ذخیره‌شده‌ی همین لغت
-    final texts = ExamplesRegistry.textsFor(track.code, word); // فقط بازها
-    final allTexts = _examplesOf(word, track.code);
+    // ⚙️ تنظیماتِ «داخل برنامه»: خواندنِ مثال‌ها (مثال‌ساز) و ترجمه‌ی مثال‌ها جدا خاموش/روشن می‌شود
+    final readEx = _readExamples();
+    final texts = readEx ? ExamplesRegistry.textsFor(track.code, word) : null; // فقط بازها
+    final allTexts = readEx ? _examplesOf(word, track.code) : const <String>[];
     // 🌐 داخل برنامه (اگر در تنظیمات روشن باشد): ترجمه‌ی همه‌ی زبان‌های انتخاب‌شده
     final fgOn = _readTransFg() && !_inBackground();
     if (fgOn) {
@@ -628,6 +630,27 @@ class _SyncPlayScopeState extends ConsumerState<SyncPlayScope> {
           true;
     } catch (_) {
       return false;
+    }
+  }
+
+  /// 🌐 داخل برنامه: آیا جمله‌های مثال (مثال‌ساز) خوانده شوند؟ (پیش‌فرض روشن؛ پس‌زمینه بدونِ تغییر)
+  bool _readExamples() {
+    if (_inBackground()) return true;
+    try {
+      return _pc.read(sharedPrefsProvider).getBool('zflut-read-examples') ?? true;
+    } catch (_) {
+      return true;
+    }
+  }
+
+  /// 🌐 داخل برنامه: آیا ترجمه‌ی مثال‌های مثال‌ساز خوانده شود؟ (پیش‌فرض روشن)
+  bool _readExampleTrans() {
+    if (_inBackground()) return true;
+    try {
+      return _pc.read(sharedPrefsProvider).getBool('zflut-read-example-trans') ??
+          true;
+    } catch (_) {
+      return true;
     }
   }
 
@@ -891,9 +914,11 @@ class _SyncPlayScopeState extends ConsumerState<SyncPlayScope> {
             retry: () => _translationText(cur.id, track.code, l,
                 timeout: const Duration(seconds: 30))),
     ];
+    final exTr = _readExampleTrans();
     for (final ex in List<String>.of(texts)) {
       steps.add(_BgStep(track.code, false, ex, null,
           (t) => 'ai-ex-${track.code}-${ex.hashCode}'));
+      if (!exTr) continue; // ترجمه‌ی مثال‌ها خاموش است
       for (final l in langs) {
         steps.add(_BgStep(l, true, null,
             _exampleTranslation(word, track.code, ex, l),

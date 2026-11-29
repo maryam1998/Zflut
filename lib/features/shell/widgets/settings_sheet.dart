@@ -2512,12 +2512,101 @@ class _ReadTransFgSection extends ConsumerStatefulWidget {
 
 class _ReadTransFgSectionState extends ConsumerState<_ReadTransFgSection> {
   static const String _key = 'zflut-read-trans-fg';
+  static const String _keyEx = 'zflut-read-examples';
+  static const String _keyExTr = 'zflut-read-example-trans';
   late bool _on;
+  late bool _ex;
+  late bool _exTr;
+
+  // متن‌ها: fa / en / de / es / fr / ar (زبان‌های اپ)؛ زبانِ ناموجود ← انگلیسی
+  static const Map<String, Map<String, String>> _t = {
+    'exTitle': {
+      'fa': 'خواندن مثال‌ها',
+      'en': 'Read examples',
+      'de': 'Beispiele vorlesen',
+      'es': 'Leer los ejemplos',
+      'fr': 'Lire les exemples',
+      'ar': 'قراءة الأمثلة',
+    },
+    'exHint': {
+      'fa': 'جمله‌های مثال‌ساز',
+      'en': 'Sentences from the example maker',
+      'de': 'Sätze aus dem Beispiel-Generator',
+      'es': 'Frases del generador de ejemplos',
+      'fr': 'Phrases du générateur d’exemples',
+      'ar': 'جمل من مولّد الأمثلة',
+    },
+    'exTrTitle': {
+      'fa': 'خواندن ترجمه‌ی مثال‌ها',
+      'en': 'Read example translations',
+      'de': 'Übersetzungen der Beispiele vorlesen',
+      'es': 'Leer las traducciones de los ejemplos',
+      'fr': 'Lire les traductions des exemples',
+      'ar': 'قراءة ترجمة الأمثلة',
+    },
+    'exTrHint': {
+      'fa': 'ترجمه‌ی جمله‌های مثال‌ساز',
+      'en': 'Translations of the example-maker sentences',
+      'de': 'Übersetzungen der Beispiel-Sätze',
+      'es': 'Traducciones de las frases de ejemplo',
+      'fr': 'Traductions des phrases d’exemple',
+      'ar': 'ترجمة جمل مولّد الأمثلة',
+    },
+  };
 
   @override
   void initState() {
     super.initState();
-    _on = ref.read(sharedPrefsProvider).getBool(_key) ?? true;
+    final p = ref.read(sharedPrefsProvider);
+    _on = p.getBool(_key) ?? true;
+    _ex = p.getBool(_keyEx) ?? true;
+    _exTr = p.getBool(_keyExTr) ?? true;
+  }
+
+  String _s(BuildContext context, String k) {
+    final m = _t[k]!;
+    return m[Localizations.localeOf(context).languageCode] ?? m['en']!;
+  }
+
+  /// یک سطرِ فرعی: عنوان + توضیحِ یک‌خطی + سوییچِ کوچک. [enabled] false = کم‌رنگ و غیرفعال.
+  Widget _subRow(BuildContext context,
+      {required String title,
+      required String hint,
+      required bool value,
+      required ValueChanged<bool> onChanged,
+      bool enabled = true}) {
+    final c = context.appColors;
+    return Opacity(
+      opacity: enabled ? 1 : 0.45,
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title,
+                    style: TextStyle(
+                        color: c.ink,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700)),
+                const SizedBox(height: 1),
+                Text(hint,
+                    style: TextStyle(color: c.inkSoft, fontSize: 10.5)),
+              ],
+            ),
+          ),
+          Transform.scale(
+            scale: 0.85,
+            child: Switch(
+              value: value,
+              activeColor: c.gold,
+              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              onChanged: enabled ? onChanged : null,
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -2526,34 +2615,78 @@ class _ReadTransFgSectionState extends ConsumerState<_ReadTransFgSection> {
     final fa = Localizations.localeOf(context).languageCode == 'fa';
     return Padding(
       padding: const EdgeInsets.only(top: 6, bottom: 12),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  '🌐 ${fa ? 'خواندن ترجمه‌ها داخل برنامه' : 'Read translations inside the app'}',
-                  style: TextStyle(
-                      color: c.ink, fontSize: 12.5, fontWeight: FontWeight.w700),
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '🌐 ${fa ? 'خواندن ترجمه‌ها داخل برنامه' : 'Read translations inside the app'}',
+                      style: TextStyle(
+                          color: c.ink,
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w700),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      fa
+                          ? 'هنگام پخش داخل برنامه، بعد از هر لغت/مثال، ترجمه‌ی همه‌ی زبان‌هایی که انتخاب کرده‌ای (مبدأ و مقصدها) به‌ترتیب خوانده می‌شود.'
+                          : 'While playing inside the app, after each word/example the translations in all your selected languages (source and targets) are read in order.',
+                      style: TextStyle(
+                          color: c.inkSoft, fontSize: 11, height: 1.6),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 3),
-                Text(
-                  fa
-                      ? 'هنگام پخش داخل برنامه، بعد از هر لغت/مثال، ترجمه‌ی همه‌ی زبان‌هایی که انتخاب کرده‌ای (مبدأ و مقصدها) به‌ترتیب خوانده می‌شود.'
-                      : 'While playing inside the app, after each word/example the translations in all your selected languages (source and targets) are read in order.',
-                  style: TextStyle(color: c.inkSoft, fontSize: 11, height: 1.6),
-                ),
-              ],
-            ),
+              ),
+              Switch(
+                value: _on,
+                activeColor: c.gold,
+                onChanged: (v) {
+                  setState(() => _on = v);
+                  ref.read(sharedPrefsProvider).setBool(_key, v);
+                },
+              ),
+            ],
           ),
-          Switch(
-            value: _on,
-            activeColor: c.gold,
-            onChanged: (v) {
-              setState(() => _on = v);
-              ref.read(sharedPrefsProvider).setBool(_key, v);
-            },
+          // ⚙️ گزینه‌های فرعیِ مثال‌ساز: تورفته با خطِ کناری تا شلوغ نشود
+          Padding(
+            padding: const EdgeInsetsDirectional.only(start: 6, top: 4),
+            child: Container(
+              padding: const EdgeInsetsDirectional.only(start: 10),
+              decoration: BoxDecoration(
+                border: BorderDirectional(
+                    start: BorderSide(color: c.goldSoft, width: 2)),
+              ),
+              child: Column(
+                children: [
+                  _subRow(
+                    context,
+                    title: _s(context, 'exTitle'),
+                    hint: _s(context, 'exHint'),
+                    value: _ex,
+                    onChanged: (v) {
+                      setState(() => _ex = v);
+                      ref.read(sharedPrefsProvider).setBool(_keyEx, v);
+                    },
+                  ),
+                  _subRow(
+                    context,
+                    title: _s(context, 'exTrTitle'),
+                    hint: _s(context, 'exTrHint'),
+                    value: _exTr,
+                    enabled: _ex && _on,
+                    onChanged: (v) {
+                      setState(() => _exTr = v);
+                      ref.read(sharedPrefsProvider).setBool(_keyExTr, v);
+                    },
+                  ),
+                ],
+              ),
+            ),
           ),
         ],
       ),
