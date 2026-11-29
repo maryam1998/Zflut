@@ -23506,6 +23506,5242 @@
      "fa": ""
     }
    ]
+  },
+  {
+   "key": "pv_work",
+   "fa": "افعال دوکلمه‌ای: کار و تحصیل",
+   "en": "Phrasal Verbs: Work & Study",
+   "group": "life",
+   "words": [
+    {
+     "id": 952022,
+     "level": "B2",
+     "pos": "verb",
+     "en": "take on",
+     "fa": ""
+    },
+    {
+     "id": 952023,
+     "level": "B2",
+     "pos": "verb",
+     "en": "take over",
+     "fa": ""
+    },
+    {
+     "id": 952024,
+     "level": "B2",
+     "pos": "verb",
+     "en": "take up",
+     "fa": ""
+    },
+    {
+     "id": 952025,
+     "level": "B2",
+     "pos": "verb",
+     "en": "step down",
+     "fa": ""
+    },
+    {
+     "id": 952026,
+     "level": "B2",
+     "pos": "verb",
+     "en": "step up",
+     "fa": ""
+    },
+    {
+     "id": 952027,
+     "level": "B2",
+     "pos": "verb",
+     "en": "carry out",
+     "fa": ""
+    },
+    {
+     "id": 930108,
+     "level": "B1",
+     "pos": "verb",
+     "en": "carry on",
+     "fa": ""
+    },
+    {
+     "id": 952028,
+     "level": "B2",
+     "pos": "verb",
+     "en": "set up",
+     "fa": ""
+    },
+    {
+     "id": 952029,
+     "level": "B2",
+     "pos": "verb",
+     "en": "set out",
+     "fa": ""
+    },
+    {
+     "id": 952030,
+     "level": "B2",
+     "pos": "verb",
+     "en": "set back",
+     "fa": ""
+    },
+    {
+     "id": 952031,
+     "level": "B2",
+     "pos": "verb",
+     "en": "back up",
+     "fa": ""
+    },
+    {
+     "id": 952032,
+     "level": "B2",
+     "pos": "verb",
+     "en": "bring forward",
+     "fa": ""
+    },
+    {
+     "id": 930107,
+     "level": "B1",
+     "pos": "verb",
+     "en": "put off",
+     "fa": ""
+    },
+    {
+     "id": 952033,
+     "level": "B2",
+     "pos": "verb",
+     "en": "put forward",
+     "fa": ""
+    },
+    {
+     "id": 952034,
+     "level": "B2",
+     "pos": "verb",
+     "en": "put together",
+     "fa": ""
+    },
+    {
+     "id": 952035,
+     "level": "B2",
+     "pos": "verb",
+     "en": "put in",
+     "fa": ""
+    },
+    {
+     "id": 930093,
+     "level": "B1",
+     "pos": "verb",
+     "en": "hand in",
+     "fa": ""
+    },
+    {
+     "id": 952036,
+     "level": "B2",
+     "pos": "verb",
+     "en": "hand over",
+     "fa": ""
+    },
+    {
+     "id": 952037,
+     "level": "B2",
+     "pos": "verb",
+     "en": "hand out",
+     "fa": ""
+    },
+    {
+     "id": 930092,
+     "level": "B1",
+     "pos": "verb",
+     "en": "fill in",
+     "fa": ""
+    },
+    {
+     "id": 952038,
+     "level": "B2",
+     "pos": "verb",
+     "en": "fill out",
+     "fa": ""
+    },
+    {
+     "id": 952039,
+     "level": "B2",
+     "pos": "verb",
+     "en": "look into",
+     "fa": ""
+    },
+    {
+     "id": 930113,
+     "level": "B1",
+     "pos": "verb",
+     "en": "go over",
+     "fa": ""
+    },
+    {
+     "id": 952040,
+     "level": "B2",
+     "pos": "verb",
+     "en": "go through",
+     "fa": ""
+    },
+    {
+     "id": 952041,
+     "level": "B2",
+     "pos": "verb",
+     "en": "run through",
+     "fa": ""
+    },
+    {
+     "id": 952042,
+     "level": "B2",
+     "pos": "verb",
+     "en": "sum up",
+     "fa": ""
+    },
+    {
+     "id": 952043,
+     "level": "B2",
+     "pos": "verb",
+     "en": "point out",
+     "fa": ""
+    },
+    {
+     "id": 952044,
+     "level": "B2",
+     "pos": "verb",
+     "en": "come up with",
+     "fa": ""
+    },
+    {
+     "id": 930091,
+     "level": "B1",
+     "pos": "verb",
+     "en": "work out",
+     "fa": ""
+    },
+    {
+     "id": 952045,
+     "level": "B2",
+     "pos": "verb",
+     "en": "figure out",
+     "fa": ""
+    },
+    {
+     "id": 952046,
+     "level": "B2",
+     "pos": "verb",
+     "en": "sort out",
+     "fa": ""
+    },
+    {
+     "id": 952047,
+     "level": "B2",
+     "pos": "verb",
+     "en": "deal with",
+     "fa": ""
+    },
+    {
+     "id": 952048,
+     "level": "B2",
+     "pos": "verb",
+     "en": "cope with",
+     "fa": ""
+    },
+    {
+     "id": 952049,
+     "level": "B2",
+     "pos": "verb",
+     "en": "follow up",
+     "fa": ""
+    },
+    {
+     "id": 952050,
+     "level": "B2",
+     "pos": "verb",
+     "en": "follow through",
+     "fa": ""
+    },
+    {
+     "id": 952051,
+     "level": "B2",
+     "pos": "verb",
+     "en": "catch up with",
+     "fa": ""
+    },
+    {
+     "id": 952052,
+     "level": "B2",
+     "pos": "verb",
+     "en": "fall behind",
+     "fa": ""
+    },
+    {
+     "id": 952053,
+     "level": "B2",
+     "pos": "verb",
+     "en": "pull out",
+     "fa": ""
+    },
+    {
+     "id": 952054,
+     "level": "B2",
+     "pos": "verb",
+     "en": "back out",
+     "fa": ""
+    },
+    {
+     "id": 952055,
+     "level": "B2",
+     "pos": "verb",
+     "en": "opt out",
+     "fa": ""
+    },
+    {
+     "id": 930097,
+     "level": "B1",
+     "pos": "verb",
+     "en": "sign up",
+     "fa": ""
+    },
+    {
+     "id": 952056,
+     "level": "B2",
+     "pos": "verb",
+     "en": "sign off",
+     "fa": ""
+    },
+    {
+     "id": 920461,
+     "level": "A2",
+     "pos": "verb",
+     "en": "log in",
+     "fa": ""
+    },
+    {
+     "id": 920462,
+     "level": "A2",
+     "pos": "verb",
+     "en": "log out",
+     "fa": ""
+    },
+    {
+     "id": 952057,
+     "level": "B2",
+     "pos": "verb",
+     "en": "turn down",
+     "fa": ""
+    },
+    {
+     "id": 930095,
+     "level": "B1",
+     "pos": "verb",
+     "en": "turn up",
+     "fa": ""
+    },
+    {
+     "id": 930106,
+     "level": "B1",
+     "pos": "verb",
+     "en": "call off",
+     "fa": ""
+    },
+    {
+     "id": 952058,
+     "level": "B2",
+     "pos": "verb",
+     "en": "call for",
+     "fa": ""
+    },
+    {
+     "id": 952059,
+     "level": "B2",
+     "pos": "verb",
+     "en": "call back",
+     "fa": ""
+    },
+    {
+     "id": 952060,
+     "level": "B2",
+     "pos": "verb",
+     "en": "call in",
+     "fa": ""
+    },
+    {
+     "id": 952061,
+     "level": "B2",
+     "pos": "verb",
+     "en": "cut back",
+     "fa": ""
+    },
+    {
+     "id": 952062,
+     "level": "B2",
+     "pos": "verb",
+     "en": "cut down on",
+     "fa": ""
+    },
+    {
+     "id": 952063,
+     "level": "B2",
+     "pos": "verb",
+     "en": "cut off",
+     "fa": ""
+    },
+    {
+     "id": 952064,
+     "level": "B2",
+     "pos": "verb",
+     "en": "shut down",
+     "fa": ""
+    },
+    {
+     "id": 952065,
+     "level": "B2",
+     "pos": "verb",
+     "en": "close down",
+     "fa": ""
+    },
+    {
+     "id": 952066,
+     "level": "B2",
+     "pos": "verb",
+     "en": "wind up",
+     "fa": ""
+    },
+    {
+     "id": 952067,
+     "level": "B2",
+     "pos": "verb",
+     "en": "start up",
+     "fa": ""
+    },
+    {
+     "id": 952068,
+     "level": "B2",
+     "pos": "verb",
+     "en": "build up",
+     "fa": ""
+    },
+    {
+     "id": 952069,
+     "level": "B2",
+     "pos": "verb",
+     "en": "scale up",
+     "fa": ""
+    },
+    {
+     "id": 952070,
+     "level": "B2",
+     "pos": "verb",
+     "en": "scale down",
+     "fa": ""
+    },
+    {
+     "id": 952071,
+     "level": "B2",
+     "pos": "verb",
+     "en": "ramp up",
+     "fa": ""
+    },
+    {
+     "id": 952072,
+     "level": "B2",
+     "pos": "verb",
+     "en": "roll out",
+     "fa": ""
+    },
+    {
+     "id": 952073,
+     "level": "B2",
+     "pos": "verb",
+     "en": "rule out",
+     "fa": ""
+    },
+    {
+     "id": 952074,
+     "level": "B2",
+     "pos": "verb",
+     "en": "narrow down",
+     "fa": ""
+    },
+    {
+     "id": 930103,
+     "level": "B1",
+     "pos": "verb",
+     "en": "break down",
+     "fa": ""
+    },
+    {
+     "id": 952075,
+     "level": "B2",
+     "pos": "verb",
+     "en": "break into",
+     "fa": ""
+    },
+    {
+     "id": 952076,
+     "level": "B2",
+     "pos": "verb",
+     "en": "run into",
+     "fa": ""
+    },
+    {
+     "id": 300035,
+     "level": "A2",
+     "pos": "verb",
+     "en": "run out of",
+     "fa": ""
+    },
+    {
+     "id": 952077,
+     "level": "B2",
+     "pos": "verb",
+     "en": "run by",
+     "fa": ""
+    },
+    {
+     "id": 952078,
+     "level": "B2",
+     "pos": "verb",
+     "en": "draw up",
+     "fa": ""
+    },
+    {
+     "id": 952079,
+     "level": "B2",
+     "pos": "verb",
+     "en": "draw on",
+     "fa": ""
+    },
+    {
+     "id": 952080,
+     "level": "B2",
+     "pos": "verb",
+     "en": "make up for",
+     "fa": ""
+    },
+    {
+     "id": 952081,
+     "level": "B2",
+     "pos": "verb",
+     "en": "pay up",
+     "fa": ""
+    },
+    {
+     "id": 952082,
+     "level": "B2",
+     "pos": "verb",
+     "en": "charge up",
+     "fa": ""
+    },
+    {
+     "id": 952083,
+     "level": "B2",
+     "pos": "verb",
+     "en": "deliver on",
+     "fa": ""
+    },
+    {
+     "id": 952084,
+     "level": "B2",
+     "pos": "verb",
+     "en": "live up to",
+     "fa": ""
+    },
+    {
+     "id": 952085,
+     "level": "B2",
+     "pos": "verb",
+     "en": "stand for",
+     "fa": ""
+    },
+    {
+     "id": 952086,
+     "level": "B2",
+     "pos": "verb",
+     "en": "stand out",
+     "fa": ""
+    },
+    {
+     "id": 952087,
+     "level": "B2",
+     "pos": "verb",
+     "en": "stand in for",
+     "fa": ""
+    },
+    {
+     "id": 952088,
+     "level": "B2",
+     "pos": "verb",
+     "en": "stand by",
+     "fa": ""
+    },
+    {
+     "id": 952089,
+     "level": "B2",
+     "pos": "verb",
+     "en": "settle for",
+     "fa": ""
+    },
+    {
+     "id": 952090,
+     "level": "B2",
+     "pos": "verb",
+     "en": "sell out",
+     "fa": ""
+    },
+    {
+     "id": 952091,
+     "level": "B2",
+     "pos": "verb",
+     "en": "buy out",
+     "fa": ""
+    },
+    {
+     "id": 930101,
+     "level": "B1",
+     "pos": "verb",
+     "en": "take out",
+     "fa": ""
+    },
+    {
+     "id": 952092,
+     "level": "B2",
+     "pos": "verb",
+     "en": "ask for",
+     "fa": ""
+    },
+    {
+     "id": 952093,
+     "level": "B2",
+     "pos": "verb",
+     "en": "apply for",
+     "fa": ""
+    },
+    {
+     "id": 952094,
+     "level": "B2",
+     "pos": "verb",
+     "en": "report to",
+     "fa": ""
+    },
+    {
+     "id": 930014,
+     "level": "B1",
+     "pos": "verb",
+     "en": "count on",
+     "fa": ""
+    },
+    {
+     "id": 952095,
+     "level": "B2",
+     "pos": "verb",
+     "en": "insist on",
+     "fa": ""
+    },
+    {
+     "id": 952096,
+     "level": "B2",
+     "pos": "verb",
+     "en": "focus on",
+     "fa": ""
+    },
+    {
+     "id": 952097,
+     "level": "B2",
+     "pos": "verb",
+     "en": "concentrate on",
+     "fa": ""
+    },
+    {
+     "id": 952098,
+     "level": "B2",
+     "pos": "verb",
+     "en": "comply with",
+     "fa": ""
+    },
+    {
+     "id": 952099,
+     "level": "B2",
+     "pos": "verb",
+     "en": "get ahead",
+     "fa": ""
+    },
+    {
+     "id": 952100,
+     "level": "B2",
+     "pos": "verb",
+     "en": "get across",
+     "fa": ""
+    },
+    {
+     "id": 952101,
+     "level": "B2",
+     "pos": "verb",
+     "en": "get through",
+     "fa": ""
+    },
+    {
+     "id": 952102,
+     "level": "B2",
+     "pos": "verb",
+     "en": "get by",
+     "fa": ""
+    },
+    {
+     "id": 952103,
+     "level": "B2",
+     "pos": "verb",
+     "en": "get around to",
+     "fa": ""
+    },
+    {
+     "id": 952104,
+     "level": "B2",
+     "pos": "verb",
+     "en": "get down to",
+     "fa": ""
+    },
+    {
+     "id": 952105,
+     "level": "B2",
+     "pos": "verb",
+     "en": "hold up",
+     "fa": ""
+    },
+    {
+     "id": 952106,
+     "level": "B2",
+     "pos": "verb",
+     "en": "hold back",
+     "fa": ""
+    },
+    {
+     "id": 930109,
+     "level": "B1",
+     "pos": "verb",
+     "en": "hold on",
+     "fa": ""
+    },
+    {
+     "id": 952107,
+     "level": "B2",
+     "pos": "verb",
+     "en": "hold off",
+     "fa": ""
+    },
+    {
+     "id": 952108,
+     "level": "B2",
+     "pos": "verb",
+     "en": "knuckle down",
+     "fa": ""
+    },
+    {
+     "id": 952109,
+     "level": "B2",
+     "pos": "verb",
+     "en": "dig in",
+     "fa": ""
+    },
+    {
+     "id": 952110,
+     "level": "B2",
+     "pos": "verb",
+     "en": "chip in",
+     "fa": ""
+    },
+    {
+     "id": 952111,
+     "level": "B2",
+     "pos": "verb",
+     "en": "pitch in",
+     "fa": ""
+    },
+    {
+     "id": 952112,
+     "level": "B2",
+     "pos": "verb",
+     "en": "team up",
+     "fa": ""
+    },
+    {
+     "id": 952113,
+     "level": "B2",
+     "pos": "verb",
+     "en": "tie in with",
+     "fa": ""
+    }
+   ]
+  },
+  {
+   "key": "pv_people",
+   "fa": "افعال دوکلمه‌ای: روابط و احساسات",
+   "en": "Phrasal Verbs: People & Feelings",
+   "group": "life",
+   "words": [
+    {
+     "id": 952114,
+     "level": "B2",
+     "pos": "verb",
+     "en": "get along with",
+     "fa": ""
+    },
+    {
+     "id": 952115,
+     "level": "B2",
+     "pos": "verb",
+     "en": "fall out with",
+     "fa": ""
+    },
+    {
+     "id": 952116,
+     "level": "B2",
+     "pos": "verb",
+     "en": "make up with",
+     "fa": ""
+    },
+    {
+     "id": 952117,
+     "level": "B2",
+     "pos": "verb",
+     "en": "break up with",
+     "fa": ""
+    },
+    {
+     "id": 952118,
+     "level": "B2",
+     "pos": "verb",
+     "en": "get back together",
+     "fa": ""
+    },
+    {
+     "id": 952119,
+     "level": "B2",
+     "pos": "verb",
+     "en": "go out with",
+     "fa": ""
+    },
+    {
+     "id": 952120,
+     "level": "B2",
+     "pos": "verb",
+     "en": "ask out",
+     "fa": ""
+    },
+    {
+     "id": 952121,
+     "level": "B2",
+     "pos": "verb",
+     "en": "hit on",
+     "fa": ""
+    },
+    {
+     "id": 952122,
+     "level": "B2",
+     "pos": "verb",
+     "en": "look down on",
+     "fa": ""
+    },
+    {
+     "id": 952123,
+     "level": "B2",
+     "pos": "verb",
+     "en": "grow apart",
+     "fa": ""
+    },
+    {
+     "id": 952124,
+     "level": "B2",
+     "pos": "verb",
+     "en": "fall for",
+     "fa": ""
+    },
+    {
+     "id": 952125,
+     "level": "B2",
+     "pos": "verb",
+     "en": "fall in love with",
+     "fa": ""
+    },
+    {
+     "id": 952126,
+     "level": "B2",
+     "pos": "verb",
+     "en": "fall apart",
+     "fa": ""
+    },
+    {
+     "id": 952127,
+     "level": "B2",
+     "pos": "verb",
+     "en": "open up",
+     "fa": ""
+    },
+    {
+     "id": 952128,
+     "level": "B2",
+     "pos": "verb",
+     "en": "let down",
+     "fa": ""
+    },
+    {
+     "id": 952129,
+     "level": "B2",
+     "pos": "verb",
+     "en": "put up with",
+     "fa": ""
+    },
+    {
+     "id": 952130,
+     "level": "B2",
+     "pos": "verb",
+     "en": "stand up for",
+     "fa": ""
+    },
+    {
+     "id": 952131,
+     "level": "B2",
+     "pos": "verb",
+     "en": "stick up for",
+     "fa": ""
+    },
+    {
+     "id": 952132,
+     "level": "B2",
+     "pos": "verb",
+     "en": "side with",
+     "fa": ""
+    },
+    {
+     "id": 952133,
+     "level": "B2",
+     "pos": "verb",
+     "en": "lean on",
+     "fa": ""
+    },
+    {
+     "id": 952134,
+     "level": "B2",
+     "pos": "verb",
+     "en": "turn to",
+     "fa": ""
+    },
+    {
+     "id": 952135,
+     "level": "B2",
+     "pos": "verb",
+     "en": "turn against",
+     "fa": ""
+    },
+    {
+     "id": 920463,
+     "level": "A2",
+     "pos": "verb",
+     "en": "turn on",
+     "fa": ""
+    },
+    {
+     "id": 952136,
+     "level": "B2",
+     "pos": "verb",
+     "en": "hold against",
+     "fa": ""
+    },
+    {
+     "id": 952137,
+     "level": "B2",
+     "pos": "verb",
+     "en": "make out",
+     "fa": ""
+    },
+    {
+     "id": 952138,
+     "level": "B2",
+     "pos": "verb",
+     "en": "tell off",
+     "fa": ""
+    },
+    {
+     "id": 952139,
+     "level": "B2",
+     "pos": "verb",
+     "en": "bawl out",
+     "fa": ""
+    },
+    {
+     "id": 952140,
+     "level": "B2",
+     "pos": "verb",
+     "en": "chew out",
+     "fa": ""
+    },
+    {
+     "id": 952141,
+     "level": "B2",
+     "pos": "verb",
+     "en": "shout at",
+     "fa": ""
+    },
+    {
+     "id": 952142,
+     "level": "B2",
+     "pos": "verb",
+     "en": "snap at",
+     "fa": ""
+    },
+    {
+     "id": 952143,
+     "level": "B2",
+     "pos": "verb",
+     "en": "cheer up",
+     "fa": ""
+    },
+    {
+     "id": 930029,
+     "level": "B1",
+     "pos": "verb",
+     "en": "calm down",
+     "fa": ""
+    },
+    {
+     "id": 952144,
+     "level": "B2",
+     "pos": "verb",
+     "en": "wind down",
+     "fa": ""
+    },
+    {
+     "id": 952145,
+     "level": "B2",
+     "pos": "verb",
+     "en": "chill out",
+     "fa": ""
+    },
+    {
+     "id": 300026,
+     "level": "A2",
+     "pos": "verb",
+     "en": "hang out",
+     "fa": ""
+    },
+    {
+     "id": 952146,
+     "level": "B2",
+     "pos": "verb",
+     "en": "hang on",
+     "fa": ""
+    },
+    {
+     "id": 952147,
+     "level": "B2",
+     "pos": "verb",
+     "en": "hang up",
+     "fa": ""
+    },
+    {
+     "id": 952148,
+     "level": "B2",
+     "pos": "verb",
+     "en": "hang around",
+     "fa": ""
+    },
+    {
+     "id": 952149,
+     "level": "B2",
+     "pos": "verb",
+     "en": "drop in",
+     "fa": ""
+    },
+    {
+     "id": 952150,
+     "level": "B2",
+     "pos": "verb",
+     "en": "drop by",
+     "fa": ""
+    },
+    {
+     "id": 952151,
+     "level": "B2",
+     "pos": "verb",
+     "en": "pop in",
+     "fa": ""
+    },
+    {
+     "id": 952152,
+     "level": "B2",
+     "pos": "verb",
+     "en": "call round",
+     "fa": ""
+    },
+    {
+     "id": 930102,
+     "level": "B1",
+     "pos": "verb",
+     "en": "come over",
+     "fa": ""
+    },
+    {
+     "id": 930096,
+     "level": "B1",
+     "pos": "verb",
+     "en": "show up",
+     "fa": ""
+    },
+    {
+     "id": 952153,
+     "level": "B2",
+     "pos": "verb",
+     "en": "bump into",
+     "fa": ""
+    },
+    {
+     "id": 300032,
+     "level": "A2",
+     "pos": "verb",
+     "en": "catch up",
+     "fa": ""
+    },
+    {
+     "id": 952154,
+     "level": "B2",
+     "pos": "verb",
+     "en": "meet up",
+     "fa": ""
+    },
+    {
+     "id": 952155,
+     "level": "B2",
+     "pos": "verb",
+     "en": "see off",
+     "fa": ""
+    },
+    {
+     "id": 952156,
+     "level": "B2",
+     "pos": "verb",
+     "en": "show off",
+     "fa": ""
+    },
+    {
+     "id": 952157,
+     "level": "B2",
+     "pos": "verb",
+     "en": "play down",
+     "fa": ""
+    },
+    {
+     "id": 952158,
+     "level": "B2",
+     "pos": "verb",
+     "en": "play up",
+     "fa": ""
+    },
+    {
+     "id": 952159,
+     "level": "B2",
+     "pos": "verb",
+     "en": "talk into",
+     "fa": ""
+    },
+    {
+     "id": 952160,
+     "level": "B2",
+     "pos": "verb",
+     "en": "talk out of",
+     "fa": ""
+    },
+    {
+     "id": 952161,
+     "level": "B2",
+     "pos": "verb",
+     "en": "talk over",
+     "fa": ""
+    },
+    {
+     "id": 952162,
+     "level": "B2",
+     "pos": "verb",
+     "en": "talk down to",
+     "fa": ""
+    },
+    {
+     "id": 952163,
+     "level": "B2",
+     "pos": "verb",
+     "en": "speak up",
+     "fa": ""
+    },
+    {
+     "id": 952164,
+     "level": "B2",
+     "pos": "verb",
+     "en": "speak out",
+     "fa": ""
+    },
+    {
+     "id": 952165,
+     "level": "B2",
+     "pos": "verb",
+     "en": "back down",
+     "fa": ""
+    },
+    {
+     "id": 952166,
+     "level": "B2",
+     "pos": "verb",
+     "en": "give in",
+     "fa": ""
+    },
+    {
+     "id": 300022,
+     "level": "A2",
+     "pos": "verb",
+     "en": "give up",
+     "fa": ""
+    },
+    {
+     "id": 952167,
+     "level": "B2",
+     "pos": "verb",
+     "en": "own up",
+     "fa": ""
+    },
+    {
+     "id": 952168,
+     "level": "B2",
+     "pos": "verb",
+     "en": "come clean",
+     "fa": ""
+    },
+    {
+     "id": 952169,
+     "level": "B2",
+     "pos": "verb",
+     "en": "let on",
+     "fa": ""
+    },
+    {
+     "id": 952170,
+     "level": "B2",
+     "pos": "verb",
+     "en": "spill out",
+     "fa": ""
+    },
+    {
+     "id": 952171,
+     "level": "B2",
+     "pos": "verb",
+     "en": "blurt out",
+     "fa": ""
+    },
+    {
+     "id": 952172,
+     "level": "B2",
+     "pos": "verb",
+     "en": "brush off",
+     "fa": ""
+    },
+    {
+     "id": 952173,
+     "level": "B2",
+     "pos": "verb",
+     "en": "blow up",
+     "fa": ""
+    },
+    {
+     "id": 952174,
+     "level": "B2",
+     "pos": "verb",
+     "en": "fly off the handle",
+     "fa": ""
+    },
+    {
+     "id": 952175,
+     "level": "B2",
+     "pos": "verb",
+     "en": "work up",
+     "fa": ""
+    },
+    {
+     "id": 952176,
+     "level": "B2",
+     "pos": "verb",
+     "en": "hold in",
+     "fa": ""
+    },
+    {
+     "id": 952177,
+     "level": "B2",
+     "pos": "verb",
+     "en": "bottle up",
+     "fa": ""
+    },
+    {
+     "id": 300033,
+     "level": "A2",
+     "pos": "verb",
+     "en": "get over",
+     "fa": ""
+    },
+    {
+     "id": 952178,
+     "level": "B2",
+     "pos": "verb",
+     "en": "pull through",
+     "fa": ""
+    },
+    {
+     "id": 952179,
+     "level": "B2",
+     "pos": "verb",
+     "en": "shut out",
+     "fa": ""
+    },
+    {
+     "id": 952180,
+     "level": "B2",
+     "pos": "verb",
+     "en": "shut up",
+     "fa": ""
+    },
+    {
+     "id": 952181,
+     "level": "B2",
+     "pos": "verb",
+     "en": "leave out",
+     "fa": ""
+    },
+    {
+     "id": 952182,
+     "level": "B2",
+     "pos": "verb",
+     "en": "cover up",
+     "fa": ""
+    },
+    {
+     "id": 952183,
+     "level": "B2",
+     "pos": "verb",
+     "en": "play along",
+     "fa": ""
+    },
+    {
+     "id": 952184,
+     "level": "B2",
+     "pos": "verb",
+     "en": "go along with",
+     "fa": ""
+    },
+    {
+     "id": 952185,
+     "level": "B2",
+     "pos": "verb",
+     "en": "tag along",
+     "fa": ""
+    },
+    {
+     "id": 952186,
+     "level": "B2",
+     "pos": "verb",
+     "en": "join in",
+     "fa": ""
+    },
+    {
+     "id": 952187,
+     "level": "B2",
+     "pos": "verb",
+     "en": "take in",
+     "fa": ""
+    },
+    {
+     "id": 952188,
+     "level": "B2",
+     "pos": "verb",
+     "en": "see through",
+     "fa": ""
+    }
+   ]
+  },
+  {
+   "key": "pv_daily",
+   "fa": "افعال دوکلمه‌ای: زندگی روزمره",
+   "en": "Phrasal Verbs: Daily Life & Travel",
+   "group": "life",
+   "words": [
+    {
+     "id": 930081,
+     "level": "B1",
+     "pos": "verb",
+     "en": "wake up",
+     "fa": ""
+    },
+    {
+     "id": 930082,
+     "level": "B1",
+     "pos": "verb",
+     "en": "get up",
+     "fa": ""
+    },
+    {
+     "id": 952189,
+     "level": "B2",
+     "pos": "verb",
+     "en": "lie in",
+     "fa": ""
+    },
+    {
+     "id": 952190,
+     "level": "B2",
+     "pos": "verb",
+     "en": "sleep in",
+     "fa": ""
+    },
+    {
+     "id": 930112,
+     "level": "B1",
+     "pos": "verb",
+     "en": "stay up",
+     "fa": ""
+    },
+    {
+     "id": 952191,
+     "level": "B2",
+     "pos": "verb",
+     "en": "go off",
+     "fa": ""
+    },
+    {
+     "id": 952192,
+     "level": "B2",
+     "pos": "verb",
+     "en": "nod off",
+     "fa": ""
+    },
+    {
+     "id": 952193,
+     "level": "B2",
+     "pos": "verb",
+     "en": "doze off",
+     "fa": ""
+    },
+    {
+     "id": 300030,
+     "level": "A2",
+     "pos": "verb",
+     "en": "drop off",
+     "fa": ""
+    },
+    {
+     "id": 952194,
+     "level": "B2",
+     "pos": "verb",
+     "en": "pass out",
+     "fa": ""
+    },
+    {
+     "id": 952195,
+     "level": "B2",
+     "pos": "verb",
+     "en": "black out",
+     "fa": ""
+    },
+    {
+     "id": 952196,
+     "level": "B2",
+     "pos": "verb",
+     "en": "come round",
+     "fa": ""
+    },
+    {
+     "id": 952197,
+     "level": "B2",
+     "pos": "verb",
+     "en": "come to",
+     "fa": ""
+    },
+    {
+     "id": 952198,
+     "level": "B2",
+     "pos": "verb",
+     "en": "get dressed up",
+     "fa": ""
+    },
+    {
+     "id": 952199,
+     "level": "B2",
+     "pos": "verb",
+     "en": "dress up",
+     "fa": ""
+    },
+    {
+     "id": 930086,
+     "level": "B1",
+     "pos": "verb",
+     "en": "try on",
+     "fa": ""
+    },
+    {
+     "id": 930084,
+     "level": "B1",
+     "pos": "verb",
+     "en": "put on",
+     "fa": ""
+    },
+    {
+     "id": 952200,
+     "level": "B2",
+     "pos": "verb",
+     "en": "pick out",
+     "fa": ""
+    },
+    {
+     "id": 930100,
+     "level": "B1",
+     "pos": "verb",
+     "en": "throw away",
+     "fa": ""
+    },
+    {
+     "id": 952201,
+     "level": "B2",
+     "pos": "verb",
+     "en": "throw out",
+     "fa": ""
+    },
+    {
+     "id": 952202,
+     "level": "B2",
+     "pos": "verb",
+     "en": "clear out",
+     "fa": ""
+    },
+    {
+     "id": 952203,
+     "level": "B2",
+     "pos": "verb",
+     "en": "clear up",
+     "fa": ""
+    },
+    {
+     "id": 900534,
+     "level": "A1",
+     "pos": "verb",
+     "en": "tidy up",
+     "fa": ""
+    },
+    {
+     "id": 952204,
+     "level": "B2",
+     "pos": "verb",
+     "en": "wash up",
+     "fa": ""
+    },
+    {
+     "id": 952205,
+     "level": "B2",
+     "pos": "verb",
+     "en": "wipe up",
+     "fa": ""
+    },
+    {
+     "id": 952206,
+     "level": "B2",
+     "pos": "verb",
+     "en": "mop up",
+     "fa": ""
+    },
+    {
+     "id": 952207,
+     "level": "B2",
+     "pos": "verb",
+     "en": "sweep up",
+     "fa": ""
+    },
+    {
+     "id": 300029,
+     "level": "A2",
+     "pos": "verb",
+     "en": "pick up",
+     "fa": ""
+    },
+    {
+     "id": 930099,
+     "level": "B1",
+     "pos": "verb",
+     "en": "put away",
+     "fa": ""
+    },
+    {
+     "id": 952208,
+     "level": "B2",
+     "pos": "verb",
+     "en": "put back",
+     "fa": ""
+    },
+    {
+     "id": 952209,
+     "level": "B2",
+     "pos": "verb",
+     "en": "head for",
+     "fa": ""
+    },
+    {
+     "id": 952210,
+     "level": "B2",
+     "pos": "verb",
+     "en": "head back",
+     "fa": ""
+    },
+    {
+     "id": 952211,
+     "level": "B2",
+     "pos": "verb",
+     "en": "pull over",
+     "fa": ""
+    },
+    {
+     "id": 952212,
+     "level": "B2",
+     "pos": "verb",
+     "en": "pull up",
+     "fa": ""
+    },
+    {
+     "id": 952213,
+     "level": "B2",
+     "pos": "verb",
+     "en": "speed up",
+     "fa": ""
+    },
+    {
+     "id": 952214,
+     "level": "B2",
+     "pos": "verb",
+     "en": "slow down",
+     "fa": ""
+    },
+    {
+     "id": 952215,
+     "level": "B2",
+     "pos": "verb",
+     "en": "run over",
+     "fa": ""
+    },
+    {
+     "id": 952216,
+     "level": "B2",
+     "pos": "verb",
+     "en": "knock down",
+     "fa": ""
+    },
+    {
+     "id": 952217,
+     "level": "B2",
+     "pos": "verb",
+     "en": "turn around",
+     "fa": ""
+    },
+    {
+     "id": 930115,
+     "level": "B1",
+     "pos": "verb",
+     "en": "turn back",
+     "fa": ""
+    },
+    {
+     "id": 920464,
+     "level": "A2",
+     "pos": "verb",
+     "en": "turn off",
+     "fa": ""
+    },
+    {
+     "id": 952218,
+     "level": "B2",
+     "pos": "verb",
+     "en": "power up",
+     "fa": ""
+    },
+    {
+     "id": 952219,
+     "level": "B2",
+     "pos": "verb",
+     "en": "fill up",
+     "fa": ""
+    },
+    {
+     "id": 952220,
+     "level": "B2",
+     "pos": "verb",
+     "en": "top up",
+     "fa": ""
+    },
+    {
+     "id": 952221,
+     "level": "B2",
+     "pos": "verb",
+     "en": "use up",
+     "fa": ""
+    },
+    {
+     "id": 952222,
+     "level": "B2",
+     "pos": "verb",
+     "en": "eat out",
+     "fa": ""
+    },
+    {
+     "id": 952223,
+     "level": "B2",
+     "pos": "verb",
+     "en": "eat up",
+     "fa": ""
+    },
+    {
+     "id": 952224,
+     "level": "B2",
+     "pos": "verb",
+     "en": "dine out",
+     "fa": ""
+    },
+    {
+     "id": 952225,
+     "level": "B2",
+     "pos": "verb",
+     "en": "order in",
+     "fa": ""
+    },
+    {
+     "id": 952226,
+     "level": "B2",
+     "pos": "verb",
+     "en": "take away",
+     "fa": ""
+    },
+    {
+     "id": 952227,
+     "level": "B2",
+     "pos": "verb",
+     "en": "pay for",
+     "fa": ""
+    },
+    {
+     "id": 952228,
+     "level": "B2",
+     "pos": "verb",
+     "en": "treat to",
+     "fa": ""
+    },
+    {
+     "id": 952229,
+     "level": "B2",
+     "pos": "verb",
+     "en": "hand back",
+     "fa": ""
+    },
+    {
+     "id": 952230,
+     "level": "B2",
+     "pos": "verb",
+     "en": "pass on",
+     "fa": ""
+    },
+    {
+     "id": 952231,
+     "level": "B2",
+     "pos": "verb",
+     "en": "pass round",
+     "fa": ""
+    },
+    {
+     "id": 952232,
+     "level": "B2",
+     "pos": "verb",
+     "en": "give away",
+     "fa": ""
+    },
+    {
+     "id": 952233,
+     "level": "B2",
+     "pos": "verb",
+     "en": "give back",
+     "fa": ""
+    },
+    {
+     "id": 952234,
+     "level": "B2",
+     "pos": "verb",
+     "en": "give out",
+     "fa": ""
+    },
+    {
+     "id": 952235,
+     "level": "B2",
+     "pos": "verb",
+     "en": "give off",
+     "fa": ""
+    },
+    {
+     "id": 952236,
+     "level": "B2",
+     "pos": "verb",
+     "en": "send off",
+     "fa": ""
+    },
+    {
+     "id": 952237,
+     "level": "B2",
+     "pos": "verb",
+     "en": "send back",
+     "fa": ""
+    },
+    {
+     "id": 952238,
+     "level": "B2",
+     "pos": "verb",
+     "en": "mix up",
+     "fa": ""
+    },
+    {
+     "id": 952239,
+     "level": "B2",
+     "pos": "verb",
+     "en": "dig up",
+     "fa": ""
+    },
+    {
+     "id": 952240,
+     "level": "B2",
+     "pos": "verb",
+     "en": "plant out",
+     "fa": ""
+    },
+    {
+     "id": 952241,
+     "level": "B2",
+     "pos": "verb",
+     "en": "grow out",
+     "fa": ""
+    },
+    {
+     "id": 952242,
+     "level": "B2",
+     "pos": "verb",
+     "en": "rinse out",
+     "fa": ""
+    },
+    {
+     "id": 920420,
+     "level": "A2",
+     "pos": "verb",
+     "en": "warm up",
+     "fa": ""
+    },
+    {
+     "id": 952243,
+     "level": "B2",
+     "pos": "verb",
+     "en": "cool down",
+     "fa": ""
+    },
+    {
+     "id": 952244,
+     "level": "B2",
+     "pos": "verb",
+     "en": "slim down",
+     "fa": ""
+    },
+    {
+     "id": 952245,
+     "level": "B2",
+     "pos": "verb",
+     "en": "cut out",
+     "fa": ""
+    },
+    {
+     "id": 952246,
+     "level": "B2",
+     "pos": "verb",
+     "en": "look round",
+     "fa": ""
+    },
+    {
+     "id": 930090,
+     "level": "B1",
+     "pos": "verb",
+     "en": "look out",
+     "fa": ""
+    },
+    {
+     "id": 930088,
+     "level": "B1",
+     "pos": "verb",
+     "en": "look up",
+     "fa": ""
+    },
+    {
+     "id": 300021,
+     "level": "A2",
+     "pos": "verb",
+     "en": "look forward to",
+     "fa": ""
+    },
+    {
+     "id": 952247,
+     "level": "B2",
+     "pos": "verb",
+     "en": "check up on",
+     "fa": ""
+    },
+    {
+     "id": 952248,
+     "level": "B2",
+     "pos": "verb",
+     "en": "show round",
+     "fa": ""
+    },
+    {
+     "id": 952249,
+     "level": "B2",
+     "pos": "verb",
+     "en": "stop over",
+     "fa": ""
+    },
+    {
+     "id": 952250,
+     "level": "B2",
+     "pos": "verb",
+     "en": "stop off",
+     "fa": ""
+    },
+    {
+     "id": 952251,
+     "level": "B2",
+     "pos": "verb",
+     "en": "call at",
+     "fa": ""
+    },
+    {
+     "id": 952252,
+     "level": "B2",
+     "pos": "verb",
+     "en": "get in",
+     "fa": ""
+    },
+    {
+     "id": 952253,
+     "level": "B2",
+     "pos": "verb",
+     "en": "get out",
+     "fa": ""
+    },
+    {
+     "id": 930105,
+     "level": "B1",
+     "pos": "verb",
+     "en": "get off",
+     "fa": ""
+    },
+    {
+     "id": 930104,
+     "level": "B1",
+     "pos": "verb",
+     "en": "get on",
+     "fa": ""
+    },
+    {
+     "id": 952254,
+     "level": "B2",
+     "pos": "verb",
+     "en": "get away",
+     "fa": ""
+    },
+    {
+     "id": 952255,
+     "level": "B2",
+     "pos": "verb",
+     "en": "get back",
+     "fa": ""
+    },
+    {
+     "id": 952256,
+     "level": "B2",
+     "pos": "verb",
+     "en": "get around",
+     "fa": ""
+    },
+    {
+     "id": 952257,
+     "level": "B2",
+     "pos": "verb",
+     "en": "get away with",
+     "fa": ""
+    },
+    {
+     "id": 952258,
+     "level": "B2",
+     "pos": "verb",
+     "en": "board up",
+     "fa": ""
+    },
+    {
+     "id": 952259,
+     "level": "B2",
+     "pos": "verb",
+     "en": "lock up",
+     "fa": ""
+    },
+    {
+     "id": 952260,
+     "level": "B2",
+     "pos": "verb",
+     "en": "shut in",
+     "fa": ""
+    },
+    {
+     "id": 952261,
+     "level": "B2",
+     "pos": "verb",
+     "en": "break in",
+     "fa": ""
+    },
+    {
+     "id": 952262,
+     "level": "B2",
+     "pos": "verb",
+     "en": "pull down",
+     "fa": ""
+    },
+    {
+     "id": 952263,
+     "level": "B2",
+     "pos": "verb",
+     "en": "tear down",
+     "fa": ""
+    },
+    {
+     "id": 952264,
+     "level": "B2",
+     "pos": "verb",
+     "en": "do up",
+     "fa": ""
+    },
+    {
+     "id": 952265,
+     "level": "B2",
+     "pos": "verb",
+     "en": "do without",
+     "fa": ""
+    },
+    {
+     "id": 952266,
+     "level": "B2",
+     "pos": "verb",
+     "en": "fix up",
+     "fa": ""
+    },
+    {
+     "id": 952267,
+     "level": "B2",
+     "pos": "verb",
+     "en": "run down",
+     "fa": ""
+    }
+   ]
+  },
+  {
+   "key": "pv_problems",
+   "fa": "افعال دوکلمه‌ای: مشکل، تغییر و پیشرفت",
+   "en": "Phrasal Verbs: Problems, Change & Progress",
+   "group": "life",
+   "words": [
+    {
+     "id": 952268,
+     "level": "B2",
+     "pos": "verb",
+     "en": "break out",
+     "fa": ""
+    },
+    {
+     "id": 952269,
+     "level": "B2",
+     "pos": "verb",
+     "en": "break off",
+     "fa": ""
+    },
+    {
+     "id": 952270,
+     "level": "B2",
+     "pos": "verb",
+     "en": "break through",
+     "fa": ""
+    },
+    {
+     "id": 952271,
+     "level": "B2",
+     "pos": "verb",
+     "en": "turn out",
+     "fa": ""
+    },
+    {
+     "id": 952272,
+     "level": "B2",
+     "pos": "verb",
+     "en": "turn into",
+     "fa": ""
+    },
+    {
+     "id": 952273,
+     "level": "B2",
+     "pos": "verb",
+     "en": "come about",
+     "fa": ""
+    },
+    {
+     "id": 952274,
+     "level": "B2",
+     "pos": "verb",
+     "en": "come across",
+     "fa": ""
+    },
+    {
+     "id": 952275,
+     "level": "B2",
+     "pos": "verb",
+     "en": "come up",
+     "fa": ""
+    },
+    {
+     "id": 952276,
+     "level": "B2",
+     "pos": "verb",
+     "en": "come down to",
+     "fa": ""
+    },
+    {
+     "id": 952277,
+     "level": "B2",
+     "pos": "verb",
+     "en": "come to terms with",
+     "fa": ""
+    },
+    {
+     "id": 952278,
+     "level": "B2",
+     "pos": "verb",
+     "en": "go ahead",
+     "fa": ""
+    },
+    {
+     "id": 952279,
+     "level": "B2",
+     "pos": "verb",
+     "en": "go on",
+     "fa": ""
+    },
+    {
+     "id": 952280,
+     "level": "B2",
+     "pos": "verb",
+     "en": "go wrong",
+     "fa": ""
+    },
+    {
+     "id": 952281,
+     "level": "B2",
+     "pos": "verb",
+     "en": "go through with",
+     "fa": ""
+    },
+    {
+     "id": 952282,
+     "level": "B2",
+     "pos": "verb",
+     "en": "hold out",
+     "fa": ""
+    },
+    {
+     "id": 952283,
+     "level": "B2",
+     "pos": "verb",
+     "en": "hang in there",
+     "fa": ""
+    },
+    {
+     "id": 952284,
+     "level": "B2",
+     "pos": "verb",
+     "en": "fall through",
+     "fa": ""
+    },
+    {
+     "id": 952285,
+     "level": "B2",
+     "pos": "verb",
+     "en": "fall short of",
+     "fa": ""
+    },
+    {
+     "id": 952286,
+     "level": "B2",
+     "pos": "verb",
+     "en": "back off",
+     "fa": ""
+    },
+    {
+     "id": 952287,
+     "level": "B2",
+     "pos": "verb",
+     "en": "back away",
+     "fa": ""
+    },
+    {
+     "id": 952288,
+     "level": "B2",
+     "pos": "verb",
+     "en": "bounce back",
+     "fa": ""
+    },
+    {
+     "id": 952289,
+     "level": "B2",
+     "pos": "verb",
+     "en": "snap out of",
+     "fa": ""
+    },
+    {
+     "id": 952290,
+     "level": "B2",
+     "pos": "verb",
+     "en": "pull together",
+     "fa": ""
+    },
+    {
+     "id": 952291,
+     "level": "B2",
+     "pos": "verb",
+     "en": "pull off",
+     "fa": ""
+    },
+    {
+     "id": 952292,
+     "level": "B2",
+     "pos": "verb",
+     "en": "iron out",
+     "fa": ""
+    },
+    {
+     "id": 952293,
+     "level": "B2",
+     "pos": "verb",
+     "en": "smooth over",
+     "fa": ""
+    },
+    {
+     "id": 952294,
+     "level": "B2",
+     "pos": "verb",
+     "en": "patch up",
+     "fa": ""
+    },
+    {
+     "id": 952295,
+     "level": "B2",
+     "pos": "verb",
+     "en": "make do with",
+     "fa": ""
+    },
+    {
+     "id": 952296,
+     "level": "B2",
+     "pos": "verb",
+     "en": "make for",
+     "fa": ""
+    },
+    {
+     "id": 952297,
+     "level": "B2",
+     "pos": "verb",
+     "en": "bring about",
+     "fa": ""
+    },
+    {
+     "id": 952298,
+     "level": "B2",
+     "pos": "verb",
+     "en": "bring down",
+     "fa": ""
+    },
+    {
+     "id": 952299,
+     "level": "B2",
+     "pos": "verb",
+     "en": "bring in",
+     "fa": ""
+    },
+    {
+     "id": 952300,
+     "level": "B2",
+     "pos": "verb",
+     "en": "bring out",
+     "fa": ""
+    },
+    {
+     "id": 952301,
+     "level": "B2",
+     "pos": "verb",
+     "en": "bring on",
+     "fa": ""
+    },
+    {
+     "id": 952302,
+     "level": "B2",
+     "pos": "verb",
+     "en": "bring back",
+     "fa": ""
+    },
+    {
+     "id": 952303,
+     "level": "B2",
+     "pos": "verb",
+     "en": "cut down",
+     "fa": ""
+    },
+    {
+     "id": 952304,
+     "level": "B2",
+     "pos": "verb",
+     "en": "dwell on",
+     "fa": ""
+    },
+    {
+     "id": 952305,
+     "level": "B2",
+     "pos": "verb",
+     "en": "tackle head-on",
+     "fa": ""
+    },
+    {
+     "id": 952306,
+     "level": "B2",
+     "pos": "verb",
+     "en": "face up to",
+     "fa": ""
+    },
+    {
+     "id": 952307,
+     "level": "B2",
+     "pos": "verb",
+     "en": "let go of",
+     "fa": ""
+    },
+    {
+     "id": 952308,
+     "level": "B2",
+     "pos": "verb",
+     "en": "let off",
+     "fa": ""
+    },
+    {
+     "id": 952309,
+     "level": "B2",
+     "pos": "verb",
+     "en": "let up",
+     "fa": ""
+    },
+    {
+     "id": 952310,
+     "level": "B2",
+     "pos": "verb",
+     "en": "shake off",
+     "fa": ""
+    },
+    {
+     "id": 952311,
+     "level": "B2",
+     "pos": "verb",
+     "en": "wear out",
+     "fa": ""
+    },
+    {
+     "id": 952312,
+     "level": "B2",
+     "pos": "verb",
+     "en": "wear off",
+     "fa": ""
+    },
+    {
+     "id": 952313,
+     "level": "B2",
+     "pos": "verb",
+     "en": "wear down",
+     "fa": ""
+    },
+    {
+     "id": 952314,
+     "level": "B2",
+     "pos": "verb",
+     "en": "burn out",
+     "fa": ""
+    },
+    {
+     "id": 952315,
+     "level": "B2",
+     "pos": "verb",
+     "en": "wipe out",
+     "fa": ""
+    },
+    {
+     "id": 952316,
+     "level": "B2",
+     "pos": "verb",
+     "en": "die out",
+     "fa": ""
+    },
+    {
+     "id": 952317,
+     "level": "B2",
+     "pos": "verb",
+     "en": "die down",
+     "fa": ""
+    },
+    {
+     "id": 952318,
+     "level": "B2",
+     "pos": "verb",
+     "en": "die away",
+     "fa": ""
+    },
+    {
+     "id": 952319,
+     "level": "B2",
+     "pos": "verb",
+     "en": "fade away",
+     "fa": ""
+    },
+    {
+     "id": 952320,
+     "level": "B2",
+     "pos": "verb",
+     "en": "drag on",
+     "fa": ""
+    },
+    {
+     "id": 952321,
+     "level": "B2",
+     "pos": "verb",
+     "en": "linger on",
+     "fa": ""
+    },
+    {
+     "id": 952322,
+     "level": "B2",
+     "pos": "verb",
+     "en": "go downhill",
+     "fa": ""
+    },
+    {
+     "id": 952323,
+     "level": "B2",
+     "pos": "verb",
+     "en": "level off",
+     "fa": ""
+    },
+    {
+     "id": 952324,
+     "level": "B2",
+     "pos": "verb",
+     "en": "tail off",
+     "fa": ""
+    },
+    {
+     "id": 952325,
+     "level": "B2",
+     "pos": "verb",
+     "en": "shoot up",
+     "fa": ""
+    },
+    {
+     "id": 952326,
+     "level": "B2",
+     "pos": "verb",
+     "en": "go up",
+     "fa": ""
+    },
+    {
+     "id": 952327,
+     "level": "B2",
+     "pos": "verb",
+     "en": "go down",
+     "fa": ""
+    },
+    {
+     "id": 952328,
+     "level": "B2",
+     "pos": "verb",
+     "en": "rise up",
+     "fa": ""
+    },
+    {
+     "id": 952329,
+     "level": "B2",
+     "pos": "verb",
+     "en": "kick off",
+     "fa": ""
+    },
+    {
+     "id": 952330,
+     "level": "B2",
+     "pos": "verb",
+     "en": "pan out",
+     "fa": ""
+    },
+    {
+     "id": 952331,
+     "level": "B2",
+     "pos": "verb",
+     "en": "end up",
+     "fa": ""
+    },
+    {
+     "id": 952332,
+     "level": "B2",
+     "pos": "verb",
+     "en": "boil down to",
+     "fa": ""
+    },
+    {
+     "id": 952333,
+     "level": "B2",
+     "pos": "verb",
+     "en": "add up",
+     "fa": ""
+    },
+    {
+     "id": 952334,
+     "level": "B2",
+     "pos": "verb",
+     "en": "amount to",
+     "fa": ""
+    },
+    {
+     "id": 952335,
+     "level": "B2",
+     "pos": "verb",
+     "en": "account for",
+     "fa": ""
+    },
+    {
+     "id": 952336,
+     "level": "B2",
+     "pos": "verb",
+     "en": "result in",
+     "fa": ""
+    },
+    {
+     "id": 952337,
+     "level": "B2",
+     "pos": "verb",
+     "en": "lead to",
+     "fa": ""
+    },
+    {
+     "id": 952338,
+     "level": "B2",
+     "pos": "verb",
+     "en": "stem from",
+     "fa": ""
+    },
+    {
+     "id": 952339,
+     "level": "B2",
+     "pos": "verb",
+     "en": "arise from",
+     "fa": ""
+    },
+    {
+     "id": 952340,
+     "level": "B2",
+     "pos": "verb",
+     "en": "date back to",
+     "fa": ""
+    },
+    {
+     "id": 952341,
+     "level": "B2",
+     "pos": "verb",
+     "en": "centre around",
+     "fa": ""
+    },
+    {
+     "id": 952342,
+     "level": "B2",
+     "pos": "verb",
+     "en": "revolve around",
+     "fa": ""
+    },
+    {
+     "id": 952343,
+     "level": "B2",
+     "pos": "verb",
+     "en": "hinge on",
+     "fa": ""
+    },
+    {
+     "id": 952344,
+     "level": "B2",
+     "pos": "verb",
+     "en": "rest on",
+     "fa": ""
+    },
+    {
+     "id": 952345,
+     "level": "B2",
+     "pos": "verb",
+     "en": "point to",
+     "fa": ""
+    },
+    {
+     "id": 300023,
+     "level": "A2",
+     "pos": "verb",
+     "en": "find out",
+     "fa": ""
+    },
+    {
+     "id": 952346,
+     "level": "B2",
+     "pos": "verb",
+     "en": "make sense of",
+     "fa": ""
+    },
+    {
+     "id": 952347,
+     "level": "B2",
+     "pos": "verb",
+     "en": "think over",
+     "fa": ""
+    },
+    {
+     "id": 952348,
+     "level": "B2",
+     "pos": "verb",
+     "en": "think through",
+     "fa": ""
+    },
+    {
+     "id": 952349,
+     "level": "B2",
+     "pos": "verb",
+     "en": "think up",
+     "fa": ""
+    },
+    {
+     "id": 952350,
+     "level": "B2",
+     "pos": "verb",
+     "en": "think back",
+     "fa": ""
+    },
+    {
+     "id": 952351,
+     "level": "B2",
+     "pos": "verb",
+     "en": "mull over",
+     "fa": ""
+    },
+    {
+     "id": 952352,
+     "level": "B2",
+     "pos": "verb",
+     "en": "weigh up",
+     "fa": ""
+    },
+    {
+     "id": 952353,
+     "level": "B2",
+     "pos": "verb",
+     "en": "play out",
+     "fa": ""
+    },
+    {
+     "id": 952354,
+     "level": "B2",
+     "pos": "verb",
+     "en": "carry through",
+     "fa": ""
+    }
+   ]
+  },
+  {
+   "key": "abs_adj_ideas",
+   "fa": "صفت‌های انتزاعی: ایده‌ها و موقعیت‌ها",
+   "en": "Abstract Adjectives: Ideas & Situations",
+   "group": "life",
+   "words": [
+    {
+     "id": 952355,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "vague",
+     "fa": ""
+    },
+    {
+     "id": 952356,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "ambiguous",
+     "fa": ""
+    },
+    {
+     "id": 952357,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "obscure",
+     "fa": ""
+    },
+    {
+     "id": 952358,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "subtle",
+     "fa": ""
+    },
+    {
+     "id": 952359,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "complex",
+     "fa": ""
+    },
+    {
+     "id": 952360,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "complicated",
+     "fa": ""
+    },
+    {
+     "id": 952361,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "intricate",
+     "fa": ""
+    },
+    {
+     "id": 952362,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "straightforward",
+     "fa": ""
+    },
+    {
+     "id": 952363,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "simplistic",
+     "fa": ""
+    },
+    {
+     "id": 952364,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "shallow",
+     "fa": ""
+    },
+    {
+     "id": 952365,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "coherent",
+     "fa": ""
+    },
+    {
+     "id": 952366,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "incoherent",
+     "fa": ""
+    },
+    {
+     "id": 952367,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "illogical",
+     "fa": ""
+    },
+    {
+     "id": 952368,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "irrational",
+     "fa": ""
+    },
+    {
+     "id": 952369,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "implausible",
+     "fa": ""
+    },
+    {
+     "id": 952370,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "incredible",
+     "fa": ""
+    },
+    {
+     "id": 952371,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "convincing",
+     "fa": ""
+    },
+    {
+     "id": 952372,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "persuasive",
+     "fa": ""
+    },
+    {
+     "id": 952373,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "compelling",
+     "fa": ""
+    },
+    {
+     "id": 952374,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "invalid",
+     "fa": ""
+    },
+    {
+     "id": 952375,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "inaccurate",
+     "fa": ""
+    },
+    {
+     "id": 952376,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "imprecise",
+     "fa": ""
+    },
+    {
+     "id": 952377,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "exact",
+     "fa": ""
+    },
+    {
+     "id": 920099,
+     "level": "A2",
+     "pos": "adjective",
+     "en": "rough",
+     "fa": ""
+    },
+    {
+     "id": 952378,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "conclusive",
+     "fa": ""
+    },
+    {
+     "id": 952379,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "inconclusive",
+     "fa": ""
+    },
+    {
+     "id": 952380,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "definite",
+     "fa": ""
+    },
+    {
+     "id": 952381,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "indefinite",
+     "fa": ""
+    },
+    {
+     "id": 952382,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "certain",
+     "fa": ""
+    },
+    {
+     "id": 952383,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "uncertain",
+     "fa": ""
+    },
+    {
+     "id": 952384,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "doubtful",
+     "fa": ""
+    },
+    {
+     "id": 952385,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "dubious",
+     "fa": ""
+    },
+    {
+     "id": 952386,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "questionable",
+     "fa": ""
+    },
+    {
+     "id": 952387,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "debatable",
+     "fa": ""
+    },
+    {
+     "id": 952388,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "contentious",
+     "fa": ""
+    },
+    {
+     "id": 952389,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "arguable",
+     "fa": ""
+    },
+    {
+     "id": 952390,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "undeniable",
+     "fa": ""
+    },
+    {
+     "id": 952391,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "indisputable",
+     "fa": ""
+    },
+    {
+     "id": 952392,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "evident",
+     "fa": ""
+    },
+    {
+     "id": 952393,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "apparent",
+     "fa": ""
+    },
+    {
+     "id": 952394,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "blatant",
+     "fa": ""
+    },
+    {
+     "id": 952395,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "glaring",
+     "fa": ""
+    },
+    {
+     "id": 952396,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "noticeable",
+     "fa": ""
+    },
+    {
+     "id": 952397,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "striking",
+     "fa": ""
+    },
+    {
+     "id": 952398,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "conspicuous",
+     "fa": ""
+    },
+    {
+     "id": 952399,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "inconspicuous",
+     "fa": ""
+    },
+    {
+     "id": 952400,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "minor",
+     "fa": ""
+    },
+    {
+     "id": 952401,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "marginal",
+     "fa": ""
+    },
+    {
+     "id": 952402,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "insignificant",
+     "fa": ""
+    },
+    {
+     "id": 952403,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "momentous",
+     "fa": ""
+    },
+    {
+     "id": 952404,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "pivotal",
+     "fa": ""
+    },
+    {
+     "id": 952405,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "paramount",
+     "fa": ""
+    },
+    {
+     "id": 952406,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "indispensable",
+     "fa": ""
+    },
+    {
+     "id": 952407,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "superfluous",
+     "fa": ""
+    },
+    {
+     "id": 952408,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "irrelevant",
+     "fa": ""
+    },
+    {
+     "id": 952409,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "pertinent",
+     "fa": ""
+    },
+    {
+     "id": 952410,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "applicable",
+     "fa": ""
+    },
+    {
+     "id": 952411,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "universal",
+     "fa": ""
+    },
+    {
+     "id": 952412,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "absolute",
+     "fa": ""
+    },
+    {
+     "id": 952413,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "avoidable",
+     "fa": ""
+    },
+    {
+     "id": 952414,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "unavoidable",
+     "fa": ""
+    },
+    {
+     "id": 952415,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "feasible",
+     "fa": ""
+    },
+    {
+     "id": 952416,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "viable",
+     "fa": ""
+    },
+    {
+     "id": 952417,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "realistic",
+     "fa": ""
+    },
+    {
+     "id": 952418,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "unrealistic",
+     "fa": ""
+    },
+    {
+     "id": 952419,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "impractical",
+     "fa": ""
+    },
+    {
+     "id": 952420,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "ideal",
+     "fa": ""
+    },
+    {
+     "id": 952421,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "hypothetical",
+     "fa": ""
+    },
+    {
+     "id": 952422,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "conceptual",
+     "fa": ""
+    },
+    {
+     "id": 952423,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "intangible",
+     "fa": ""
+    },
+    {
+     "id": 952424,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "intrinsic",
+     "fa": ""
+    },
+    {
+     "id": 952425,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "underlying",
+     "fa": ""
+    },
+    {
+     "id": 952426,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "ongoing",
+     "fa": ""
+    },
+    {
+     "id": 952427,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "recurring",
+     "fa": ""
+    },
+    {
+     "id": 952428,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "transient",
+     "fa": ""
+    },
+    {
+     "id": 952429,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "lasting",
+     "fa": ""
+    },
+    {
+     "id": 952430,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "enduring",
+     "fa": ""
+    },
+    {
+     "id": 952431,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "gradual",
+     "fa": ""
+    },
+    {
+     "id": 952432,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "abrupt",
+     "fa": ""
+    },
+    {
+     "id": 703732,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "sudden",
+     "fa": ""
+    },
+    {
+     "id": 952433,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "drastic",
+     "fa": ""
+    },
+    {
+     "id": 952434,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "dramatic",
+     "fa": ""
+    },
+    {
+     "id": 952435,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "steady",
+     "fa": ""
+    },
+    {
+     "id": 952436,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "erratic",
+     "fa": ""
+    },
+    {
+     "id": 952437,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "inconsistent",
+     "fa": ""
+    },
+    {
+     "id": 952438,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "uniform",
+     "fa": ""
+    },
+    {
+     "id": 952439,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "diverse",
+     "fa": ""
+    },
+    {
+     "id": 952440,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "unique",
+     "fa": ""
+    },
+    {
+     "id": 952441,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "distinctive",
+     "fa": ""
+    },
+    {
+     "id": 704034,
+     "level": "A2",
+     "pos": "adjective",
+     "en": "typical",
+     "fa": ""
+    },
+    {
+     "id": 952442,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "atypical",
+     "fa": ""
+    },
+    {
+     "id": 952443,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "unconventional",
+     "fa": ""
+    },
+    {
+     "id": 920371,
+     "level": "A2",
+     "pos": "adjective",
+     "en": "traditional",
+     "fa": ""
+    },
+    {
+     "id": 952444,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "moderate",
+     "fa": ""
+    },
+    {
+     "id": 952445,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "extreme",
+     "fa": ""
+    },
+    {
+     "id": 952446,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "mainstream",
+     "fa": ""
+    }
+   ]
+  },
+  {
+   "key": "abs_adj_people",
+   "fa": "صفت‌های انتزاعی: نگرش و شخصیت",
+   "en": "Abstract Adjectives: Attitude & Character",
+   "group": "life",
+   "words": [
+    {
+     "id": 952447,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "sincere",
+     "fa": ""
+    },
+    {
+     "id": 952448,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "insincere",
+     "fa": ""
+    },
+    {
+     "id": 102149,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "honest",
+     "fa": ""
+    },
+    {
+     "id": 952449,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "truthful",
+     "fa": ""
+    },
+    {
+     "id": 952450,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "deceptive",
+     "fa": ""
+    },
+    {
+     "id": 952451,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "candid",
+     "fa": ""
+    },
+    {
+     "id": 952452,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "blunt",
+     "fa": ""
+    },
+    {
+     "id": 952453,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "tactful",
+     "fa": ""
+    },
+    {
+     "id": 952454,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "discreet",
+     "fa": ""
+    },
+    {
+     "id": 952455,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "sensitive",
+     "fa": ""
+    },
+    {
+     "id": 952456,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "insensitive",
+     "fa": ""
+    },
+    {
+     "id": 952457,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "considerate",
+     "fa": ""
+    },
+    {
+     "id": 952458,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "inconsiderate",
+     "fa": ""
+    },
+    {
+     "id": 952459,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "thoughtful",
+     "fa": ""
+    },
+    {
+     "id": 952460,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "thoughtless",
+     "fa": ""
+    },
+    {
+     "id": 101951,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "generous",
+     "fa": ""
+    },
+    {
+     "id": 930018,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "selfish",
+     "fa": ""
+    },
+    {
+     "id": 952461,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "greedy",
+     "fa": ""
+    },
+    {
+     "id": 952462,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "stingy",
+     "fa": ""
+    },
+    {
+     "id": 702449,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "modest",
+     "fa": ""
+    },
+    {
+     "id": 952463,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "humble",
+     "fa": ""
+    },
+    {
+     "id": 952464,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "arrogant",
+     "fa": ""
+    },
+    {
+     "id": 952465,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "conceited",
+     "fa": ""
+    },
+    {
+     "id": 952466,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "pompous",
+     "fa": ""
+    },
+    {
+     "id": 952467,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "vain",
+     "fa": ""
+    },
+    {
+     "id": 920791,
+     "level": "A2",
+     "pos": "adjective",
+     "en": "proud",
+     "fa": ""
+    },
+    {
+     "id": 101247,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "determined",
+     "fa": ""
+    },
+    {
+     "id": 930019,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "stubborn",
+     "fa": ""
+    },
+    {
+     "id": 952468,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "obstinate",
+     "fa": ""
+    },
+    {
+     "id": 952469,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "open-minded",
+     "fa": ""
+    },
+    {
+     "id": 952470,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "narrow-minded",
+     "fa": ""
+    },
+    {
+     "id": 952471,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "tolerant",
+     "fa": ""
+    },
+    {
+     "id": 952472,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "intolerant",
+     "fa": ""
+    },
+    {
+     "id": 952473,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "broad-minded",
+     "fa": ""
+    },
+    {
+     "id": 952474,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "cautious",
+     "fa": ""
+    },
+    {
+     "id": 952475,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "reckless",
+     "fa": ""
+    },
+    {
+     "id": 920538,
+     "level": "A2",
+     "pos": "adjective",
+     "en": "careful",
+     "fa": ""
+    },
+    {
+     "id": 952476,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "careless",
+     "fa": ""
+    },
+    {
+     "id": 952477,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "prudent",
+     "fa": ""
+    },
+    {
+     "id": 952478,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "impulsive",
+     "fa": ""
+    },
+    {
+     "id": 952479,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "spontaneous",
+     "fa": ""
+    },
+    {
+     "id": 952480,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "cynical",
+     "fa": ""
+    },
+    {
+     "id": 952481,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "sceptical",
+     "fa": ""
+    },
+    {
+     "id": 952482,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "naive",
+     "fa": ""
+    },
+    {
+     "id": 952483,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "gullible",
+     "fa": ""
+    },
+    {
+     "id": 702654,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "optimistic",
+     "fa": ""
+    },
+    {
+     "id": 930026,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "pessimistic",
+     "fa": ""
+    },
+    {
+     "id": 952484,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "idealistic",
+     "fa": ""
+    },
+    {
+     "id": 952485,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "fragile",
+     "fa": ""
+    },
+    {
+     "id": 100892,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "confident",
+     "fa": ""
+    },
+    {
+     "id": 952486,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "self-confident",
+     "fa": ""
+    },
+    {
+     "id": 952487,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "assertive",
+     "fa": ""
+    },
+    {
+     "id": 952488,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "aggressive",
+     "fa": ""
+    },
+    {
+     "id": 952489,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "passive",
+     "fa": ""
+    },
+    {
+     "id": 952490,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "submissive",
+     "fa": ""
+    },
+    {
+     "id": 930021,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "outgoing",
+     "fa": ""
+    },
+    {
+     "id": 952491,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "introverted",
+     "fa": ""
+    },
+    {
+     "id": 952492,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "extroverted",
+     "fa": ""
+    },
+    {
+     "id": 952493,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "reserved",
+     "fa": ""
+    },
+    {
+     "id": 952494,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "withdrawn",
+     "fa": ""
+    },
+    {
+     "id": 952495,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "sociable",
+     "fa": ""
+    },
+    {
+     "id": 952496,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "antisocial",
+     "fa": ""
+    },
+    {
+     "id": 952497,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "charming",
+     "fa": ""
+    },
+    {
+     "id": 952498,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "charismatic",
+     "fa": ""
+    },
+    {
+     "id": 952499,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "likeable",
+     "fa": ""
+    },
+    {
+     "id": 952500,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "unpleasant",
+     "fa": ""
+    },
+    {
+     "id": 952501,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "hostile",
+     "fa": ""
+    },
+    {
+     "id": 920729,
+     "level": "A2",
+     "pos": "adjective",
+     "en": "bitter",
+     "fa": ""
+    },
+    {
+     "id": 952502,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "resentful",
+     "fa": ""
+    },
+    {
+     "id": 952503,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "envious",
+     "fa": ""
+    },
+    {
+     "id": 102010,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "grateful",
+     "fa": ""
+    },
+    {
+     "id": 952504,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "ungrateful",
+     "fa": ""
+    },
+    {
+     "id": 952505,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "sympathetic",
+     "fa": ""
+    },
+    {
+     "id": 952506,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "compassionate",
+     "fa": ""
+    },
+    {
+     "id": 952507,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "ruthless",
+     "fa": ""
+    },
+    {
+     "id": 952508,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "merciless",
+     "fa": ""
+    },
+    {
+     "id": 952509,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "wise",
+     "fa": ""
+    },
+    {
+     "id": 952510,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "foolish",
+     "fa": ""
+    },
+    {
+     "id": 703398,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "sensible",
+     "fa": ""
+    },
+    {
+     "id": 952511,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "shrewd",
+     "fa": ""
+    },
+    {
+     "id": 952512,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "astute",
+     "fa": ""
+    },
+    {
+     "id": 952513,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "perceptive",
+     "fa": ""
+    },
+    {
+     "id": 952514,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "intuitive",
+     "fa": ""
+    },
+    {
+     "id": 500253,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "curious",
+     "fa": ""
+    },
+    {
+     "id": 952515,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "inquisitive",
+     "fa": ""
+    },
+    {
+     "id": 930022,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "imaginative",
+     "fa": ""
+    },
+    {
+     "id": 920324,
+     "level": "A2",
+     "pos": "adjective",
+     "en": "creative",
+     "fa": ""
+    },
+    {
+     "id": 952516,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "resourceful",
+     "fa": ""
+    },
+    {
+     "id": 952517,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "ingenious",
+     "fa": ""
+    },
+    {
+     "id": 952518,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "gifted",
+     "fa": ""
+    },
+    {
+     "id": 703810,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "talented",
+     "fa": ""
+    },
+    {
+     "id": 952519,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "incompetent",
+     "fa": ""
+    },
+    {
+     "id": 952520,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "diligent",
+     "fa": ""
+    },
+    {
+     "id": 702185,
+     "level": "A2",
+     "pos": "adjective",
+     "en": "lazy",
+     "fa": ""
+    },
+    {
+     "id": 952521,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "conscientious",
+     "fa": ""
+    },
+    {
+     "id": 952522,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "meticulous",
+     "fa": ""
+    },
+    {
+     "id": 952523,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "sloppy",
+     "fa": ""
+    },
+    {
+     "id": 952524,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "dependable",
+     "fa": ""
+    },
+    {
+     "id": 930016,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "trustworthy",
+     "fa": ""
+    },
+    {
+     "id": 952525,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "disloyal",
+     "fa": ""
+    },
+    {
+     "id": 952526,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "committed",
+     "fa": ""
+    },
+    {
+     "id": 952527,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "enthusiastic",
+     "fa": ""
+    },
+    {
+     "id": 952528,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "apathetic",
+     "fa": ""
+    },
+    {
+     "id": 952529,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "indifferent",
+     "fa": ""
+    },
+    {
+     "id": 952530,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "passionate",
+     "fa": ""
+    },
+    {
+     "id": 952531,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "eccentric",
+     "fa": ""
+    },
+    {
+     "id": 952532,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "quirky",
+     "fa": ""
+    },
+    {
+     "id": 952533,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "childish",
+     "fa": ""
+    },
+    {
+     "id": 952534,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "grown-up",
+     "fa": ""
+    },
+    {
+     "id": 952535,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "easy-going",
+     "fa": ""
+    },
+    {
+     "id": 952536,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "laid-back",
+     "fa": ""
+    },
+    {
+     "id": 952537,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "uptight",
+     "fa": ""
+    },
+    {
+     "id": 930025,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "moody",
+     "fa": ""
+    },
+    {
+     "id": 952538,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "temperamental",
+     "fa": ""
+    },
+    {
+     "id": 920799,
+     "level": "A2",
+     "pos": "adjective",
+     "en": "cheerful",
+     "fa": ""
+    },
+    {
+     "id": 952539,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "gloomy",
+     "fa": ""
+    },
+    {
+     "id": 952540,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "melancholy",
+     "fa": ""
+    },
+    {
+     "id": 952541,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "content",
+     "fa": ""
+    },
+    {
+     "id": 952542,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "restless",
+     "fa": ""
+    },
+    {
+     "id": 500213,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "anxious",
+     "fa": ""
+    },
+    {
+     "id": 920790,
+     "level": "A2",
+     "pos": "adjective",
+     "en": "nervous",
+     "fa": ""
+    },
+    {
+     "id": 952543,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "tense",
+     "fa": ""
+    },
+    {
+     "id": 952544,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "composed",
+     "fa": ""
+    },
+    {
+     "id": 952545,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "serene",
+     "fa": ""
+    }
+   ]
+  },
+  {
+   "key": "abs_adv",
+   "fa": "قیدهای انتزاعی",
+   "en": "Abstract Adverbs: Stance, Degree & Time",
+   "group": "life",
+   "words": [
+    {
+     "id": 952546,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "reluctantly",
+     "fa": ""
+    },
+    {
+     "id": 952547,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "willingly",
+     "fa": ""
+    },
+    {
+     "id": 952548,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "eagerly",
+     "fa": ""
+    },
+    {
+     "id": 952549,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "anxiously",
+     "fa": ""
+    },
+    {
+     "id": 932068,
+     "level": "B1",
+     "pos": "adverb",
+     "en": "nervously",
+     "fa": ""
+    },
+    {
+     "id": 952550,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "confidently",
+     "fa": ""
+    },
+    {
+     "id": 952551,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "hesitantly",
+     "fa": ""
+    },
+    {
+     "id": 952552,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "cautiously",
+     "fa": ""
+    },
+    {
+     "id": 932059,
+     "level": "B1",
+     "pos": "adverb",
+     "en": "carelessly",
+     "fa": ""
+    },
+    {
+     "id": 952553,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "recklessly",
+     "fa": ""
+    },
+    {
+     "id": 952554,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "deliberately",
+     "fa": ""
+    },
+    {
+     "id": 952555,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "intentionally",
+     "fa": ""
+    },
+    {
+     "id": 952556,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "accidentally",
+     "fa": ""
+    },
+    {
+     "id": 952557,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "unintentionally",
+     "fa": ""
+    },
+    {
+     "id": 952558,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "voluntarily",
+     "fa": ""
+    },
+    {
+     "id": 952559,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "spontaneously",
+     "fa": ""
+    },
+    {
+     "id": 952560,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "instinctively",
+     "fa": ""
+    },
+    {
+     "id": 952561,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "automatically",
+     "fa": ""
+    },
+    {
+     "id": 952562,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "gradually",
+     "fa": ""
+    },
+    {
+     "id": 952563,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "abruptly",
+     "fa": ""
+    },
+    {
+     "id": 703733,
+     "level": "A2",
+     "pos": "adverb",
+     "en": "suddenly",
+     "fa": ""
+    },
+    {
+     "id": 952564,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "steadily",
+     "fa": ""
+    },
+    {
+     "id": 952565,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "swiftly",
+     "fa": ""
+    },
+    {
+     "id": 952566,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "promptly",
+     "fa": ""
+    },
+    {
+     "id": 701918,
+     "level": "A2",
+     "pos": "adverb",
+     "en": "immediately",
+     "fa": ""
+    },
+    {
+     "id": 952567,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "instantly",
+     "fa": ""
+    },
+    {
+     "id": 952568,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "originally",
+     "fa": ""
+    },
+    {
+     "id": 952569,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "formerly",
+     "fa": ""
+    },
+    {
+     "id": 703141,
+     "level": "A2",
+     "pos": "adverb",
+     "en": "recently",
+     "fa": ""
+    },
+    {
+     "id": 702172,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "lately",
+     "fa": ""
+    },
+    {
+     "id": 952570,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "presently",
+     "fa": ""
+    },
+    {
+     "id": 952571,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "temporarily",
+     "fa": ""
+    },
+    {
+     "id": 952572,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "permanently",
+     "fa": ""
+    },
+    {
+     "id": 952573,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "constantly",
+     "fa": ""
+    },
+    {
+     "id": 952574,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "continually",
+     "fa": ""
+    },
+    {
+     "id": 952575,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "continuously",
+     "fa": ""
+    },
+    {
+     "id": 952576,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "repeatedly",
+     "fa": ""
+    },
+    {
+     "id": 932049,
+     "level": "B1",
+     "pos": "adverb",
+     "en": "occasionally",
+     "fa": ""
+    },
+    {
+     "id": 932048,
+     "level": "B1",
+     "pos": "adverb",
+     "en": "frequently",
+     "fa": ""
+    },
+    {
+     "id": 952577,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "regularly",
+     "fa": ""
+    },
+    {
+     "id": 932050,
+     "level": "B1",
+     "pos": "adverb",
+     "en": "rarely",
+     "fa": ""
+    },
+    {
+     "id": 932051,
+     "level": "B1",
+     "pos": "adverb",
+     "en": "seldom",
+     "fa": ""
+    },
+    {
+     "id": 952578,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "hardly",
+     "fa": ""
+    },
+    {
+     "id": 952579,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "scarcely",
+     "fa": ""
+    },
+    {
+     "id": 952580,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "barely",
+     "fa": ""
+    },
+    {
+     "id": 932086,
+     "level": "B1",
+     "pos": "adverb",
+     "en": "nearly",
+     "fa": ""
+    },
+    {
+     "id": 932085,
+     "level": "A2",
+     "pos": "adverb",
+     "en": "almost",
+     "fa": ""
+    },
+    {
+     "id": 952581,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "practically",
+     "fa": ""
+    },
+    {
+     "id": 952582,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "effectively",
+     "fa": ""
+    },
+    {
+     "id": 952583,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "efficiently",
+     "fa": ""
+    },
+    {
+     "id": 952584,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "ideally",
+     "fa": ""
+    },
+    {
+     "id": 952585,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "preferably",
+     "fa": ""
+    },
+    {
+     "id": 952586,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "ironically",
+     "fa": ""
+    },
+    {
+     "id": 952587,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "surprisingly",
+     "fa": ""
+    },
+    {
+     "id": 952588,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "unexpectedly",
+     "fa": ""
+    },
+    {
+     "id": 701610,
+     "level": "A2",
+     "pos": "adverb",
+     "en": "fortunately",
+     "fa": ""
+    },
+    {
+     "id": 704062,
+     "level": "A2",
+     "pos": "adverb",
+     "en": "unfortunately",
+     "fa": ""
+    },
+    {
+     "id": 930079,
+     "level": "B1",
+     "pos": "adverb",
+     "en": "luckily",
+     "fa": ""
+    },
+    {
+     "id": 932064,
+     "level": "A2",
+     "pos": "adverb",
+     "en": "sadly",
+     "fa": ""
+    },
+    {
+     "id": 932099,
+     "level": "B1",
+     "pos": "adverb",
+     "en": "hopefully",
+     "fa": ""
+    },
+    {
+     "id": 952589,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "regrettably",
+     "fa": ""
+    },
+    {
+     "id": 952590,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "unquestionably",
+     "fa": ""
+    },
+    {
+     "id": 932098,
+     "level": "B1",
+     "pos": "adverb",
+     "en": "certainly",
+     "fa": ""
+    },
+    {
+     "id": 701014,
+     "level": "A2",
+     "pos": "adverb",
+     "en": "definitely",
+     "fa": ""
+    },
+    {
+     "id": 702979,
+     "level": "A1",
+     "pos": "adverb",
+     "en": "probably",
+     "fa": ""
+    },
+    {
+     "id": 952591,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "possibly",
+     "fa": ""
+    },
+    {
+     "id": 952592,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "conceivably",
+     "fa": ""
+    },
+    {
+     "id": 952593,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "plainly",
+     "fa": ""
+    },
+    {
+     "id": 952594,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "strikingly",
+     "fa": ""
+    },
+    {
+     "id": 952595,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "remarkably",
+     "fa": ""
+    },
+    {
+     "id": 952596,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "particularly",
+     "fa": ""
+    },
+    {
+     "id": 952597,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "specifically",
+     "fa": ""
+    },
+    {
+     "id": 952598,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "precisely",
+     "fa": ""
+    },
+    {
+     "id": 932092,
+     "level": "A2",
+     "pos": "adverb",
+     "en": "exactly",
+     "fa": ""
+    },
+    {
+     "id": 952599,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "strictly",
+     "fa": ""
+    },
+    {
+     "id": 952600,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "literally",
+     "fa": ""
+    },
+    {
+     "id": 952601,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "figuratively",
+     "fa": ""
+    },
+    {
+     "id": 952602,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "broadly",
+     "fa": ""
+    },
+    {
+     "id": 952603,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "comparatively",
+     "fa": ""
+    },
+    {
+     "id": 952604,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "somewhat",
+     "fa": ""
+    },
+    {
+     "id": 932083,
+     "level": "B1",
+     "pos": "adverb",
+     "en": "fairly",
+     "fa": ""
+    },
+    {
+     "id": 952605,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "moderately",
+     "fa": ""
+    },
+    {
+     "id": 952606,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "drastically",
+     "fa": ""
+    },
+    {
+     "id": 952607,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "dramatically",
+     "fa": ""
+    },
+    {
+     "id": 952608,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "markedly",
+     "fa": ""
+    },
+    {
+     "id": 952609,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "progressively",
+     "fa": ""
+    },
+    {
+     "id": 952610,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "exceedingly",
+     "fa": ""
+    },
+    {
+     "id": 952611,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "immensely",
+     "fa": ""
+    },
+    {
+     "id": 952612,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "tremendously",
+     "fa": ""
+    },
+    {
+     "id": 952613,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "enormously",
+     "fa": ""
+    },
+    {
+     "id": 952614,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "extraordinarily",
+     "fa": ""
+    },
+    {
+     "id": 952615,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "exceptionally",
+     "fa": ""
+    },
+    {
+     "id": 952616,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "thoroughly",
+     "fa": ""
+    },
+    {
+     "id": 952617,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "utterly",
+     "fa": ""
+    },
+    {
+     "id": 952618,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "entirely",
+     "fa": ""
+    },
+    {
+     "id": 952619,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "wholly",
+     "fa": ""
+    },
+    {
+     "id": 952620,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "partly",
+     "fa": ""
+    },
+    {
+     "id": 952621,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "mostly",
+     "fa": ""
+    },
+    {
+     "id": 952622,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "mainly",
+     "fa": ""
+    },
+    {
+     "id": 952623,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "chiefly",
+     "fa": ""
+    },
+    {
+     "id": 952624,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "largely",
+     "fa": ""
+    },
+    {
+     "id": 952625,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "solely",
+     "fa": ""
+    },
+    {
+     "id": 952626,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "simply",
+     "fa": ""
+    },
+    {
+     "id": 952627,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "purely",
+     "fa": ""
+    },
+    {
+     "id": 952628,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "exclusively",
+     "fa": ""
+    },
+    {
+     "id": 952629,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "understandably",
+     "fa": ""
+    },
+    {
+     "id": 952630,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "justifiably",
+     "fa": ""
+    },
+    {
+     "id": 952631,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "rightly",
+     "fa": ""
+    },
+    {
+     "id": 952632,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "wrongly",
+     "fa": ""
+    },
+    {
+     "id": 952633,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "mistakenly",
+     "fa": ""
+    },
+    {
+     "id": 952634,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "incorrectly",
+     "fa": ""
+    },
+    {
+     "id": 932071,
+     "level": "B1",
+     "pos": "adverb",
+     "en": "correctly",
+     "fa": ""
+    },
+    {
+     "id": 952635,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "properly",
+     "fa": ""
+    },
+    {
+     "id": 952636,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "adequately",
+     "fa": ""
+    },
+    {
+     "id": 952637,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "sufficiently",
+     "fa": ""
+    },
+    {
+     "id": 952638,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "insufficiently",
+     "fa": ""
+    },
+    {
+     "id": 952639,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "readily",
+     "fa": ""
+    },
+    {
+     "id": 952640,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "openly",
+     "fa": ""
+    },
+    {
+     "id": 952641,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "publicly",
+     "fa": ""
+    },
+    {
+     "id": 952642,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "privately",
+     "fa": ""
+    },
+    {
+     "id": 952643,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "secretly",
+     "fa": ""
+    },
+    {
+     "id": 952644,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "discreetly",
+     "fa": ""
+    },
+    {
+     "id": 952645,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "bluntly",
+     "fa": ""
+    },
+    {
+     "id": 952646,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "sincerely",
+     "fa": ""
+    },
+    {
+     "id": 952647,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "genuinely",
+     "fa": ""
+    },
+    {
+     "id": 952648,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "reasonably",
+     "fa": ""
+    },
+    {
+     "id": 952649,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "logically",
+     "fa": ""
+    },
+    {
+     "id": 952650,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "rationally",
+     "fa": ""
+    },
+    {
+     "id": 952651,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "objectively",
+     "fa": ""
+    },
+    {
+     "id": 952652,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "subjectively",
+     "fa": ""
+    },
+    {
+     "id": 952653,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "theoretically",
+     "fa": ""
+    },
+    {
+     "id": 952654,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "technically",
+     "fa": ""
+    },
+    {
+     "id": 952655,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "financially",
+     "fa": ""
+    },
+    {
+     "id": 952656,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "politically",
+     "fa": ""
+    },
+    {
+     "id": 952657,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "socially",
+     "fa": ""
+    },
+    {
+     "id": 952658,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "economically",
+     "fa": ""
+    },
+    {
+     "id": 952659,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "internationally",
+     "fa": ""
+    },
+    {
+     "id": 952660,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "nationally",
+     "fa": ""
+    },
+    {
+     "id": 952661,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "locally",
+     "fa": ""
+    },
+    {
+     "id": 952662,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "globally",
+     "fa": ""
+    },
+    {
+     "id": 702580,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "nowadays",
+     "fa": ""
+    },
+    {
+     "id": 952663,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "beforehand",
+     "fa": ""
+    },
+    {
+     "id": 952664,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "thereafter",
+     "fa": ""
+    },
+    {
+     "id": 952665,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "henceforth",
+     "fa": ""
+    }
+   ]
   }
  ]
 }

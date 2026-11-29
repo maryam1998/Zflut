@@ -154,6 +154,15 @@ const Map<String, TopicVisual> _dict = {
   'coll_adj_2': TopicVisual(Icons.star_half_rounded, _rose),
   'coll_adv_1': TopicVisual(Icons.trending_up_rounded, _teal),
   'coll_adv_2': TopicVisual(Icons.format_size_rounded, _brown),
+  // 🔀 Phrasal verbs (B2)
+  'pv_work': TopicVisual(Icons.assignment_rounded, _blue),
+  'pv_people': TopicVisual(Icons.sentiment_satisfied_alt_rounded, _rose),
+  'pv_daily': TopicVisual(Icons.wb_twilight_rounded, _orange),
+  'pv_problems': TopicVisual(Icons.build_circle_rounded, _green),
+  // 🎭 صفت و قیدِ انتزاعی (B2)
+  'abs_adj_ideas': TopicVisual(Icons.bubble_chart_rounded, _purple),
+  'abs_adj_people': TopicVisual(Icons.face_rounded, _gold),
+  'abs_adv': TopicVisual(Icons.format_italic_rounded, _teal),
 };
 
 const Map<String, TopicVisual> _slang = {
