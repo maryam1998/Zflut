@@ -2211,12 +2211,19 @@ public class MagnifierService extends Service {
 
     /** لمس بیرونِ کادرِ ترجمه: کادرِ لغتِ بازشده بسته می‌شود (لمس به برنامه‌ی زیرین هم می‌رسد). */
     private void onOutsideTouch(MotionEvent ev) {
-        if (wordCard == null || wordCard.getVisibility() != View.VISIBLE) return;
+        if (popup == null) return;
         if (selView != null && selLp != null) {                       // لمس روی لغت‌های هایلایت‌شده = انتخابِ لغت، نه بستن
             float x = ev.getRawX(), y = ev.getRawY();
             if (x >= selLp.x && x <= selLp.x + selLp.width && y >= selLp.y && y <= selLp.y + selLp.height) return;
         }
-        main.post(() -> closeWordCard());
+        main.post(() -> dismissFromOutside());
+    }
+
+    /** لمس بیرونِ کادر: اول کادرِ لغت بسته می‌شود؛ اگر باز نبود، کلِ پنجره‌ی ترجمه + هایلایت (حتی با 📌 سنجاق: سنجاق فقط بستنِ خودکارِ زمانی را خاموش می‌کند). */
+    private void dismissFromOutside() {
+        if (popup == null || busy) return;
+        if (wordCard != null && wordCard.getVisibility() == View.VISIBLE) { closeWordCard(); return; }
+        clearSelection();
     }
 
     /** ✕ی کادرِ لغت: فقط کادرِ «ذخیره برای داستان بعدی / گرامر / لایتنر» را می‌بندد؛ پنجره‌ی ترجمه می‌ماند. */
@@ -3281,6 +3288,8 @@ public class MagnifierService extends Service {
             }
         }
 
+        private boolean farDown = false;   // لمسِ شروع‌شده دور از هر لغت (حاشیه‌ی خالی) = لمسِ بیرون → بستن
+
         private int nearest(float x, float y) {
             int best = -1; double bd = Double.MAX_VALUE;
             for (int i = 0; i < el.size(); i++) {
@@ -3300,19 +3309,31 @@ public class MagnifierService extends Service {
 
         @Override public boolean onTouchEvent(MotionEvent e) {
             switch (e.getActionMasked()) {
-                case MotionEvent.ACTION_DOWN:
-                    a = b = nearest(e.getX(), e.getY());
+                case MotionEvent.ACTION_DOWN: {
+                    int n0 = nearest(e.getX(), e.getY());
+                    boolean far = n0 < 0;
+                    if (!far) {
+                        Rect nr = el.get(n0).r;
+                        far = dist(new Rect(nr.left - ox, nr.top - oy, nr.right - ox, nr.bottom - oy), e.getX(), e.getY()) > dp(16);
+                    }
+                    farDown = far;
+                    if (far) { a = b = -1; invalidate(); return true; }
+                    a = b = n0;
                     invalidate();
                     return true;
+                }
                 case MotionEvent.ACTION_MOVE: {
+                    if (farDown) return true;
                     int i = nearest(e.getX(), e.getY());
                     if (i >= 0 && i != b) { b = i; invalidate(); }
                     return true;
                 }
                 case MotionEvent.ACTION_UP:
+                    if (farDown) { farDown = false; main.post(() -> dismissFromOutside()); return true; }
                     if (a >= 0 && b >= 0) onRangePicked(Math.min(a, b), Math.max(a, b), el);
                     return true;
                 case MotionEvent.ACTION_CANCEL:
+                    farDown = false;
                     return true;
             }
             return true;
