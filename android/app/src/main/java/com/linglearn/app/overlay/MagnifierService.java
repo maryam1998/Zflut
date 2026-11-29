@@ -662,7 +662,10 @@ public class MagnifierService extends Service {
         hiView = null;
     }
 
-    private void endPreview(final int tok, final Rect r) {
+    private void endPreview(final int tok, final Rect r) { endPreview(tok, r, null); }
+
+    /** wordR != null: ذره‌بین روی یک لغت است → فقط همان لغت هایلایت می‌شود؛ نگه‌داشتن (extendMode) کلِ بلوک را نشان می‌دهد. */
+    private void endPreview(final int tok, final Rect r, final Rect wordR) {
         main.post(() -> {
             previewBusy = false;
             if (tok != previewSeq || !dragging || busy) return;
@@ -673,7 +676,7 @@ public class MagnifierService extends Service {
                     if (t - dwellSince >= DWELL_MS) { extendMode = true; extendAnchor = new Rect(r); extendA11y = previewA11y; }
                 } else { dwellRect = new Rect(r); dwellSince = t; }
             }
-            showHilite(r);
+            showHilite(!extendMode && wordR != null ? wordR : r);
         });
     }
 
@@ -717,17 +720,20 @@ public class MagnifierService extends Service {
                     rec.process(InputImage.fromBitmap(bmp, 0))
                             .addOnSuccessListener(text -> {
                                 Rect box = null; double bd = Double.MAX_VALUE;
+                                Text.TextBlock boxBlk = null;
                                 for (Text.TextBlock b : text.getTextBlocks()) {
                                     Rect r = b.getBoundingBox();
                                     if (r == null) continue;
                                     double d = dist(r, cx, cy);
-                                    if (d < bd) { bd = d; box = r; }
+                                    if (d < bd) { bd = d; box = r; boxBlk = b; }
                                 }
                                 if (box != null && bd > dp(40)) box = null;
                                 Rect pick;
                                 if (ar != null && (box == null || aRtl || !Rect.intersects(box, ar))) { pick = ar; previewA11y = true; }
                                 else { pick = box != null ? new Rect(box) : null; previewA11y = false; }
-                                endPreview(tok, pick);
+                                // 🔤 لغت‌اول: ذره‌بین روی یک لغتِ OCR است → فقط همان لغت (نگه‌داشتن = کلِ بلوک)
+                                Rect wordR = (pick != null && !previewA11y && boxBlk != null) ? wordRectIn(boxBlk, cx, cy, dp(12)) : null;
+                                endPreview(tok, pick, wordR);
                             })
                             .addOnFailureListener(e -> endPreview(tok, ar));
                 } catch (Throwable t) {
@@ -737,6 +743,20 @@ public class MagnifierService extends Service {
         } catch (Exception e) {
             previewBusy = false;
         }
+    }
+
+    /** نزدیک‌ترین لغتِ OCR در بلوک به نقطه‌ی (x,y)؛ اگر دورتر از tol باشد null (= کلِ بلوک). */
+    private static Rect wordRectIn(Text.TextBlock b, float x, float y, double tol) {
+        Rect best = null; double bd = Double.MAX_VALUE;
+        for (Text.Line l : b.getLines()) {
+            for (Text.Element e : l.getElements()) {
+                Rect r = e.getBoundingBox();
+                if (r == null || e.getText().trim().isEmpty()) continue;
+                double d = dist(r, x, y);
+                if (d < bd) { bd = d; best = r; }
+            }
+        }
+        return (best != null && bd <= tol) ? new Rect(best) : null;
     }
 
     // ───────────────────────── رها شدنِ ذره‌بین روی متن ─────────────────────────
@@ -830,9 +850,11 @@ public class MagnifierService extends Service {
         if (rec0 == null) rec0 = recognizerFor("en");   // زبانِ ذخیره‌شده OCR ندارد (مثلاً فارسی): با OCR لاتین بخوان و زبانِ واقعیِ متن را خودکار تشخیص بده
         final TextRecognizer rec = rec0;
         final boolean ext = extendMode && extendAnchor != null && !extendAnchor.contains((int) x, (int) y);
+        // 🔤 لغت‌اول: رها کردن روی یک لغت = فقط همان لغت؛ اگر ذره‌بین نگه داشته شده بود (extendMode) و جابه‌جا نشد = کلِ بلوک
+        final boolean wordFirst = !(extendMode && extendAnchor != null);
         rec.process(InputImage.fromBitmap(bmp, 0))
-                .addOnSuccessListener(text -> runSafe(() -> { if (ext) handleRange(text, src, x, y); else handleText(text, src, x, y); }))
-                .addOnFailureListener(e -> runSafe(() -> { if (ext) handleRange(null, src, x, y); else handleText(null, src, x, y); }));
+                .addOnSuccessListener(text -> runSafe(() -> { if (ext) handleRange(text, src, x, y); else handleText(text, src, x, y, wordFirst); }))
+                .addOnFailureListener(e -> runSafe(() -> { if (ext) handleRange(null, src, x, y); else handleText(null, src, x, y, wordFirst); }));
     }
 
     // ───────────────────────── ↧ گسترشِ انتخاب (محدوده‌ی چندخطی/چندپاراگرافی) ─────────────────────────
@@ -986,7 +1008,7 @@ public class MagnifierService extends Service {
         });
     }
 
-    private void handleText(Text text, String src, float x, float y) {
+    private void handleText(Text text, String src, float x, float y, boolean wordFirst) {
         pendingA11y = false;
         Text.TextBlock best = null;
         double bestD = Double.MAX_VALUE;
@@ -1117,6 +1139,27 @@ public class MagnifierService extends Service {
                 if (det != null && !det.equals(src)) src = det;
             }
         } catch (Throwable ignored) { }
+
+        // 🔤 لغت‌اول: ذره‌بین روی یک لغتِ (OCR دقیق) رها شد → فقط همان لغت انتخاب و ترجمه می‌شود
+        // (زبان بالا از کلِ بلوک تشخیص داده شد، چون تشخیصِ زبانِ یک لغت نامطمئن است).
+        if (wordFirst && !pendingA11y && elems.size() > 1) {
+            int wi = -1; double wd = Double.MAX_VALUE;
+            for (int i = 0; i < elems.size(); i++) {
+                double d = dist(elems.get(i).r, x, y);
+                if (d < wd) { wd = d; wi = i; }
+            }
+            if (wi >= 0 && wd <= dp(12)) {
+                ElemInfo we = elems.get(wi);
+                String wt = we.t.trim().replaceAll("^[\\p{Punct}\\u2018\\u2019\\u201C\\u201D]+|[\\p{Punct}\\u2018\\u2019\\u201C\\u201D]+$", "");
+                if (!wt.isEmpty() && hasLetterChar(wt)) {
+                    ElemInfo one = new ElemInfo(new Rect(we.r), wt);
+                    elems.clear();
+                    elems.add(one);
+                    orig = wt;
+                    box = new Rect(we.r);
+                }
+            }
+        }
 
         final ArrayList<String[]> results = new ArrayList<>();
         for (String tgt : targets(src)) {
