@@ -138,6 +138,10 @@ const Map<String, TopicVisual> _dict = {
   'energy': TopicVisual(Icons.bolt_rounded, _gold),
   'urban': TopicVisual(Icons.apartment_rounded, _teal),
   'relationships': TopicVisual(Icons.favorite_rounded, _rose),
+  // 🎓 Academic Word List (B2)
+  'acad_verbs': TopicVisual(Icons.edit_note_rounded, _purple),
+  'acad_nouns': TopicVisual(Icons.lightbulb_rounded, _gold),
+  'acad_adj': TopicVisual(Icons.tune_rounded, _teal),
 };
 
 const Map<String, TopicVisual> _slang = {

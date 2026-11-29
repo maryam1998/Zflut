@@ -14267,6 +14267,2417 @@
      "fa": ""
     }
    ]
+  },
+  {
+   "key": "acad_verbs",
+   "fa": "افعال آکادمیک",
+   "en": "Academic Verbs (AWL)",
+   "group": "life",
+   "words": [
+    {
+     "id": 950776,
+     "level": "B2",
+     "pos": "verb",
+     "en": "assume",
+     "fa": ""
+    },
+    {
+     "id": 950777,
+     "level": "C1",
+     "pos": "verb",
+     "en": "attribute",
+     "fa": ""
+    },
+    {
+     "id": 950778,
+     "level": "B2",
+     "pos": "verb",
+     "en": "clarify",
+     "fa": ""
+    },
+    {
+     "id": 500242,
+     "level": "B1",
+     "pos": "verb",
+     "en": "conclude",
+     "fa": ""
+    },
+    {
+     "id": 950779,
+     "level": "B2",
+     "pos": "verb",
+     "en": "conduct",
+     "fa": ""
+    },
+    {
+     "id": 950780,
+     "level": "B2",
+     "pos": "verb",
+     "en": "consist",
+     "fa": ""
+    },
+    {
+     "id": 950781,
+     "level": "C1",
+     "pos": "verb",
+     "en": "constitute",
+     "fa": ""
+    },
+    {
+     "id": 950782,
+     "level": "C1",
+     "pos": "verb",
+     "en": "contradict",
+     "fa": ""
+    },
+    {
+     "id": 950783,
+     "level": "C1",
+     "pos": "verb",
+     "en": "derive",
+     "fa": ""
+    },
+    {
+     "id": 950784,
+     "level": "B2",
+     "pos": "verb",
+     "en": "determine",
+     "fa": ""
+    },
+    {
+     "id": 950785,
+     "level": "B2",
+     "pos": "verb",
+     "en": "distinguish",
+     "fa": ""
+    },
+    {
+     "id": 950786,
+     "level": "B2",
+     "pos": "verb",
+     "en": "emphasise",
+     "fa": ""
+    },
+    {
+     "id": 950787,
+     "level": "B2",
+     "pos": "verb",
+     "en": "estimate",
+     "fa": ""
+    },
+    {
+     "id": 950788,
+     "level": "B2",
+     "pos": "verb",
+     "en": "evolve",
+     "fa": ""
+    },
+    {
+     "id": 950789,
+     "level": "B2",
+     "pos": "verb",
+     "en": "exclude",
+     "fa": ""
+    },
+    {
+     "id": 950790,
+     "level": "B2",
+     "pos": "verb",
+     "en": "identify",
+     "fa": ""
+    },
+    {
+     "id": 950791,
+     "level": "B2",
+     "pos": "verb",
+     "en": "illustrate",
+     "fa": ""
+    },
+    {
+     "id": 950792,
+     "level": "B2",
+     "pos": "verb",
+     "en": "imply",
+     "fa": ""
+    },
+    {
+     "id": 950793,
+     "level": "B2",
+     "pos": "verb",
+     "en": "indicate",
+     "fa": ""
+    },
+    {
+     "id": 950794,
+     "level": "B2",
+     "pos": "verb",
+     "en": "justify",
+     "fa": ""
+    },
+    {
+     "id": 950795,
+     "level": "B2",
+     "pos": "verb",
+     "en": "maintain",
+     "fa": ""
+    },
+    {
+     "id": 950796,
+     "level": "B2",
+     "pos": "verb",
+     "en": "modify",
+     "fa": ""
+    },
+    {
+     "id": 950797,
+     "level": "B2",
+     "pos": "verb",
+     "en": "obtain",
+     "fa": ""
+    },
+    {
+     "id": 500341,
+     "level": "B1",
+     "pos": "verb",
+     "en": "occur",
+     "fa": ""
+    },
+    {
+     "id": 920090,
+     "level": "A2",
+     "pos": "verb",
+     "en": "predict",
+     "fa": ""
+    },
+    {
+     "id": 950798,
+     "level": "C1",
+     "pos": "verb",
+     "en": "presume",
+     "fa": ""
+    },
+    {
+     "id": 950799,
+     "level": "B2",
+     "pos": "verb",
+     "en": "rely",
+     "fa": ""
+    },
+    {
+     "id": 950800,
+     "level": "C1",
+     "pos": "verb",
+     "en": "reinforce",
+     "fa": ""
+    },
+    {
+     "id": 950801,
+     "level": "B2",
+     "pos": "verb",
+     "en": "reject",
+     "fa": ""
+    },
+    {
+     "id": 950802,
+     "level": "B2",
+     "pos": "verb",
+     "en": "restrict",
+     "fa": ""
+    },
+    {
+     "id": 950803,
+     "level": "C1",
+     "pos": "verb",
+     "en": "retain",
+     "fa": ""
+    },
+    {
+     "id": 950804,
+     "level": "B2",
+     "pos": "verb",
+     "en": "reveal",
+     "fa": ""
+    },
+    {
+     "id": 950805,
+     "level": "B2",
+     "pos": "verb",
+     "en": "select",
+     "fa": ""
+    },
+    {
+     "id": 950806,
+     "level": "C1",
+     "pos": "verb",
+     "en": "specify",
+     "fa": ""
+    },
+    {
+     "id": 950807,
+     "level": "B2",
+     "pos": "verb",
+     "en": "strengthen",
+     "fa": ""
+    },
+    {
+     "id": 950808,
+     "level": "B2",
+     "pos": "verb",
+     "en": "transform",
+     "fa": ""
+    },
+    {
+     "id": 950809,
+     "level": "C1",
+     "pos": "verb",
+     "en": "undertake",
+     "fa": ""
+    },
+    {
+     "id": 950810,
+     "level": "B2",
+     "pos": "verb",
+     "en": "acquire",
+     "fa": ""
+    },
+    {
+     "id": 950811,
+     "level": "B2",
+     "pos": "verb",
+     "en": "adapt",
+     "fa": ""
+    },
+    {
+     "id": 950812,
+     "level": "B2",
+     "pos": "verb",
+     "en": "adjust",
+     "fa": ""
+    },
+    {
+     "id": 950813,
+     "level": "C1",
+     "pos": "verb",
+     "en": "advocate",
+     "fa": ""
+    },
+    {
+     "id": 950814,
+     "level": "C1",
+     "pos": "verb",
+     "en": "allocate",
+     "fa": ""
+    },
+    {
+     "id": 950815,
+     "level": "B2",
+     "pos": "verb",
+     "en": "anticipate",
+     "fa": ""
+    },
+    {
+     "id": 950816,
+     "level": "B2",
+     "pos": "verb",
+     "en": "approach",
+     "fa": ""
+    },
+    {
+     "id": 950817,
+     "level": "B2",
+     "pos": "verb",
+     "en": "benefit",
+     "fa": ""
+    },
+    {
+     "id": 950818,
+     "level": "C1",
+     "pos": "verb",
+     "en": "commence",
+     "fa": ""
+    },
+    {
+     "id": 950819,
+     "level": "C1",
+     "pos": "verb",
+     "en": "compensate",
+     "fa": ""
+    },
+    {
+     "id": 950820,
+     "level": "C1",
+     "pos": "verb",
+     "en": "compile",
+     "fa": ""
+    },
+    {
+     "id": 950821,
+     "level": "C1",
+     "pos": "verb",
+     "en": "complement",
+     "fa": ""
+    },
+    {
+     "id": 950822,
+     "level": "C1",
+     "pos": "verb",
+     "en": "comprise",
+     "fa": ""
+    },
+    {
+     "id": 950823,
+     "level": "C1",
+     "pos": "verb",
+     "en": "conceive",
+     "fa": ""
+    },
+    {
+     "id": 950824,
+     "level": "B2",
+     "pos": "verb",
+     "en": "confirm",
+     "fa": ""
+    },
+    {
+     "id": 950825,
+     "level": "B2",
+     "pos": "verb",
+     "en": "confront",
+     "fa": ""
+    },
+    {
+     "id": 950826,
+     "level": "B2",
+     "pos": "verb",
+     "en": "consult",
+     "fa": ""
+    },
+    {
+     "id": 950827,
+     "level": "C1",
+     "pos": "verb",
+     "en": "coordinate",
+     "fa": ""
+    },
+    {
+     "id": 950828,
+     "level": "B2",
+     "pos": "verb",
+     "en": "define",
+     "fa": ""
+    },
+    {
+     "id": 701036,
+     "level": "B2",
+     "pos": "verb",
+     "en": "deny",
+     "fa": ""
+    },
+    {
+     "id": 950829,
+     "level": "C1",
+     "pos": "verb",
+     "en": "depict",
+     "fa": ""
+    },
+    {
+     "id": 950830,
+     "level": "C1",
+     "pos": "verb",
+     "en": "deviate",
+     "fa": ""
+    },
+    {
+     "id": 950831,
+     "level": "B2",
+     "pos": "verb",
+     "en": "devote",
+     "fa": ""
+    },
+    {
+     "id": 950832,
+     "level": "C1",
+     "pos": "verb",
+     "en": "differentiate",
+     "fa": ""
+    },
+    {
+     "id": 950833,
+     "level": "C1",
+     "pos": "verb",
+     "en": "diminish",
+     "fa": ""
+    },
+    {
+     "id": 950834,
+     "level": "C1",
+     "pos": "verb",
+     "en": "discriminate",
+     "fa": ""
+    },
+    {
+     "id": 950835,
+     "level": "B2",
+     "pos": "verb",
+     "en": "display",
+     "fa": ""
+    },
+    {
+     "id": 950836,
+     "level": "C1",
+     "pos": "verb",
+     "en": "dispose",
+     "fa": ""
+    },
+    {
+     "id": 950837,
+     "level": "B2",
+     "pos": "verb",
+     "en": "distribute",
+     "fa": ""
+    },
+    {
+     "id": 950838,
+     "level": "B2",
+     "pos": "verb",
+     "en": "emerge",
+     "fa": ""
+    },
+    {
+     "id": 950839,
+     "level": "B2",
+     "pos": "verb",
+     "en": "enable",
+     "fa": ""
+    },
+    {
+     "id": 950840,
+     "level": "B2",
+     "pos": "verb",
+     "en": "encounter",
+     "fa": ""
+    },
+    {
+     "id": 950841,
+     "level": "C1",
+     "pos": "verb",
+     "en": "enhance",
+     "fa": ""
+    },
+    {
+     "id": 950842,
+     "level": "B2",
+     "pos": "verb",
+     "en": "ensure",
+     "fa": ""
+    },
+    {
+     "id": 950843,
+     "level": "C1",
+     "pos": "verb",
+     "en": "enforce",
+     "fa": ""
+    },
+    {
+     "id": 950844,
+     "level": "C1",
+     "pos": "verb",
+     "en": "facilitate",
+     "fa": ""
+    },
+    {
+     "id": 950845,
+     "level": "C1",
+     "pos": "verb",
+     "en": "formulate",
+     "fa": ""
+    },
+    {
+     "id": 950846,
+     "level": "B2",
+     "pos": "verb",
+     "en": "highlight",
+     "fa": ""
+    },
+    {
+     "id": 950847,
+     "level": "B2",
+     "pos": "verb",
+     "en": "implement",
+     "fa": ""
+    },
+    {
+     "id": 950848,
+     "level": "C1",
+     "pos": "verb",
+     "en": "incorporate",
+     "fa": ""
+    },
+    {
+     "id": 950849,
+     "level": "C1",
+     "pos": "verb",
+     "en": "initiate",
+     "fa": ""
+    },
+    {
+     "id": 950850,
+     "level": "C1",
+     "pos": "verb",
+     "en": "integrate",
+     "fa": ""
+    },
+    {
+     "id": 950851,
+     "level": "B2",
+     "pos": "verb",
+     "en": "isolate",
+     "fa": ""
+    },
+    {
+     "id": 950852,
+     "level": "B2",
+     "pos": "verb",
+     "en": "lack",
+     "fa": ""
+    },
+    {
+     "id": 950853,
+     "level": "B2",
+     "pos": "verb",
+     "en": "link",
+     "fa": ""
+    },
+    {
+     "id": 950854,
+     "level": "B2",
+     "pos": "verb",
+     "en": "locate",
+     "fa": ""
+    },
+    {
+     "id": 950855,
+     "level": "B2",
+     "pos": "verb",
+     "en": "neglect",
+     "fa": ""
+    },
+    {
+     "id": 950856,
+     "level": "B2",
+     "pos": "verb",
+     "en": "overcome",
+     "fa": ""
+    },
+    {
+     "id": 950857,
+     "level": "C1",
+     "pos": "verb",
+     "en": "oversee",
+     "fa": ""
+    },
+    {
+     "id": 950858,
+     "level": "B2",
+     "pos": "verb",
+     "en": "pose",
+     "fa": ""
+    },
+    {
+     "id": 950859,
+     "level": "B2",
+     "pos": "verb",
+     "en": "relate",
+     "fa": ""
+    },
+    {
+     "id": 950860,
+     "level": "B2",
+     "pos": "verb",
+     "en": "resolve",
+     "fa": ""
+    },
+    {
+     "id": 500376,
+     "level": "B1",
+     "pos": "verb",
+     "en": "respond",
+     "fa": ""
+    },
+    {
+     "id": 950861,
+     "level": "C1",
+     "pos": "verb",
+     "en": "supplement",
+     "fa": ""
+    },
+    {
+     "id": 950862,
+     "level": "C1",
+     "pos": "verb",
+     "en": "suppress",
+     "fa": ""
+    },
+    {
+     "id": 500399,
+     "level": "B1",
+     "pos": "verb",
+     "en": "survive",
+     "fa": ""
+    },
+    {
+     "id": 950863,
+     "level": "B2",
+     "pos": "verb",
+     "en": "tackle",
+     "fa": ""
+    },
+    {
+     "id": 950864,
+     "level": "B2",
+     "pos": "verb",
+     "en": "target",
+     "fa": ""
+    },
+    {
+     "id": 950865,
+     "level": "B2",
+     "pos": "verb",
+     "en": "tend",
+     "fa": ""
+    },
+    {
+     "id": 950866,
+     "level": "C1",
+     "pos": "verb",
+     "en": "terminate",
+     "fa": ""
+    },
+    {
+     "id": 950867,
+     "level": "B2",
+     "pos": "verb",
+     "en": "trace",
+     "fa": ""
+    },
+    {
+     "id": 950868,
+     "level": "C1",
+     "pos": "verb",
+     "en": "transmit",
+     "fa": ""
+    },
+    {
+     "id": 950869,
+     "level": "C1",
+     "pos": "verb",
+     "en": "underlie",
+     "fa": ""
+    },
+    {
+     "id": 950870,
+     "level": "C1",
+     "pos": "verb",
+     "en": "undermine",
+     "fa": ""
+    },
+    {
+     "id": 950871,
+     "level": "C1",
+     "pos": "verb",
+     "en": "utilise",
+     "fa": ""
+    },
+    {
+     "id": 950872,
+     "level": "B2",
+     "pos": "verb",
+     "en": "vary",
+     "fa": ""
+    }
+   ]
+  },
+  {
+   "key": "acad_nouns",
+   "fa": "اسم‌های آکادمیک",
+   "en": "Academic Nouns (AWL)",
+   "group": "life",
+   "words": [
+    {
+     "id": 950873,
+     "level": "B2",
+     "pos": "noun",
+     "en": "aspect",
+     "fa": ""
+    },
+    {
+     "id": 950874,
+     "level": "C1",
+     "pos": "noun",
+     "en": "consensus",
+     "fa": ""
+    },
+    {
+     "id": 950875,
+     "level": "B2",
+     "pos": "noun",
+     "en": "consequence",
+     "fa": ""
+    },
+    {
+     "id": 950876,
+     "level": "C1",
+     "pos": "noun",
+     "en": "constraint",
+     "fa": ""
+    },
+    {
+     "id": 950877,
+     "level": "B2",
+     "pos": "noun",
+     "en": "context",
+     "fa": ""
+    },
+    {
+     "id": 950878,
+     "level": "B2",
+     "pos": "noun",
+     "en": "contrast",
+     "fa": ""
+    },
+    {
+     "id": 950879,
+     "level": "B2",
+     "pos": "noun",
+     "en": "contribution",
+     "fa": ""
+    },
+    {
+     "id": 950880,
+     "level": "C1",
+     "pos": "noun",
+     "en": "criterion",
+     "fa": ""
+    },
+    {
+     "id": 950881,
+     "level": "B2",
+     "pos": "noun",
+     "en": "definition",
+     "fa": ""
+    },
+    {
+     "id": 950882,
+     "level": "C1",
+     "pos": "noun",
+     "en": "derivation",
+     "fa": ""
+    },
+    {
+     "id": 950883,
+     "level": "B2",
+     "pos": "noun",
+     "en": "distribution",
+     "fa": ""
+    },
+    {
+     "id": 950884,
+     "level": "B2",
+     "pos": "noun",
+     "en": "element",
+     "fa": ""
+    },
+    {
+     "id": 920553,
+     "level": "A2",
+     "pos": "noun",
+     "en": "environment",
+     "fa": ""
+    },
+    {
+     "id": 950885,
+     "level": "B2",
+     "pos": "noun",
+     "en": "factor",
+     "fa": ""
+    },
+    {
+     "id": 950886,
+     "level": "B2",
+     "pos": "noun",
+     "en": "feature",
+     "fa": ""
+    },
+    {
+     "id": 950887,
+     "level": "C1",
+     "pos": "noun",
+     "en": "framework",
+     "fa": ""
+    },
+    {
+     "id": 950888,
+     "level": "B2",
+     "pos": "noun",
+     "en": "function",
+     "fa": ""
+    },
+    {
+     "id": 950889,
+     "level": "B2",
+     "pos": "noun",
+     "en": "impact",
+     "fa": ""
+    },
+    {
+     "id": 950890,
+     "level": "B2",
+     "pos": "noun",
+     "en": "implication",
+     "fa": ""
+    },
+    {
+     "id": 950891,
+     "level": "C1",
+     "pos": "noun",
+     "en": "incentive",
+     "fa": ""
+    },
+    {
+     "id": 950892,
+     "level": "B2",
+     "pos": "noun",
+     "en": "indication",
+     "fa": ""
+    },
+    {
+     "id": 950893,
+     "level": "B2",
+     "pos": "noun",
+     "en": "individual",
+     "fa": ""
+    },
+    {
+     "id": 950894,
+     "level": "C1",
+     "pos": "noun",
+     "en": "initiative",
+     "fa": ""
+    },
+    {
+     "id": 950895,
+     "level": "B2",
+     "pos": "noun",
+     "en": "instance",
+     "fa": ""
+    },
+    {
+     "id": 950896,
+     "level": "B2",
+     "pos": "noun",
+     "en": "issue",
+     "fa": ""
+    },
+    {
+     "id": 950897,
+     "level": "C1",
+     "pos": "noun",
+     "en": "mechanism",
+     "fa": ""
+    },
+    {
+     "id": 950898,
+     "level": "B2",
+     "pos": "noun",
+     "en": "method",
+     "fa": ""
+    },
+    {
+     "id": 950899,
+     "level": "C1",
+     "pos": "noun",
+     "en": "parameter",
+     "fa": ""
+    },
+    {
+     "id": 950900,
+     "level": "B2",
+     "pos": "noun",
+     "en": "perspective",
+     "fa": ""
+    },
+    {
+     "id": 950901,
+     "level": "B2",
+     "pos": "noun",
+     "en": "phase",
+     "fa": ""
+    },
+    {
+     "id": 950902,
+     "level": "C1",
+     "pos": "noun",
+     "en": "phenomenon",
+     "fa": ""
+    },
+    {
+     "id": 950903,
+     "level": "B2",
+     "pos": "noun",
+     "en": "potential",
+     "fa": ""
+    },
+    {
+     "id": 950904,
+     "level": "B2",
+     "pos": "noun",
+     "en": "procedure",
+     "fa": ""
+    },
+    {
+     "id": 950905,
+     "level": "B2",
+     "pos": "noun",
+     "en": "process",
+     "fa": ""
+    },
+    {
+     "id": 950906,
+     "level": "B2",
+     "pos": "noun",
+     "en": "proportion",
+     "fa": ""
+    },
+    {
+     "id": 950907,
+     "level": "B2",
+     "pos": "noun",
+     "en": "reaction",
+     "fa": ""
+    },
+    {
+     "id": 950908,
+     "level": "C1",
+     "pos": "noun",
+     "en": "rationale",
+     "fa": ""
+    },
+    {
+     "id": 500375,
+     "level": "B1",
+     "pos": "noun",
+     "en": "resource",
+     "fa": ""
+    },
+    {
+     "id": 950909,
+     "level": "B2",
+     "pos": "noun",
+     "en": "response",
+     "fa": ""
+    },
+    {
+     "id": 950910,
+     "level": "B2",
+     "pos": "noun",
+     "en": "role",
+     "fa": ""
+    },
+    {
+     "id": 950911,
+     "level": "C1",
+     "pos": "noun",
+     "en": "scope",
+     "fa": ""
+    },
+    {
+     "id": 950912,
+     "level": "B2",
+     "pos": "noun",
+     "en": "sequence",
+     "fa": ""
+    },
+    {
+     "id": 950913,
+     "level": "B2",
+     "pos": "noun",
+     "en": "significance",
+     "fa": ""
+    },
+    {
+     "id": 500391,
+     "level": "B1",
+     "pos": "noun",
+     "en": "source",
+     "fa": ""
+    },
+    {
+     "id": 950914,
+     "level": "B2",
+     "pos": "noun",
+     "en": "structure",
+     "fa": ""
+    },
+    {
+     "id": 950915,
+     "level": "B2",
+     "pos": "noun",
+     "en": "survey",
+     "fa": ""
+    },
+    {
+     "id": 703878,
+     "level": "B1",
+     "pos": "noun",
+     "en": "theory",
+     "fa": ""
+    },
+    {
+     "id": 703996,
+     "level": "B1",
+     "pos": "noun",
+     "en": "trend",
+     "fa": ""
+    },
+    {
+     "id": 950917,
+     "level": "B2",
+     "pos": "noun",
+     "en": "variation",
+     "fa": ""
+    },
+    {
+     "id": 950918,
+     "level": "B2",
+     "pos": "noun",
+     "en": "viewpoint",
+     "fa": ""
+    },
+    {
+     "id": 950919,
+     "level": "B2",
+     "pos": "noun",
+     "en": "volume",
+     "fa": ""
+    },
+    {
+     "id": 950920,
+     "level": "C1",
+     "pos": "noun",
+     "en": "abstraction",
+     "fa": ""
+    },
+    {
+     "id": 950921,
+     "level": "C1",
+     "pos": "noun",
+     "en": "accumulation",
+     "fa": ""
+    },
+    {
+     "id": 950922,
+     "level": "B2",
+     "pos": "noun",
+     "en": "alternative",
+     "fa": ""
+    },
+    {
+     "id": 950923,
+     "level": "C1",
+     "pos": "noun",
+     "en": "ambiguity",
+     "fa": ""
+    },
+    {
+     "id": 500219,
+     "level": "B1",
+     "pos": "noun",
+     "en": "attitude",
+     "fa": ""
+    },
+    {
+     "id": 950924,
+     "level": "B2",
+     "pos": "noun",
+     "en": "category",
+     "fa": ""
+    },
+    {
+     "id": 950925,
+     "level": "B2",
+     "pos": "noun",
+     "en": "challenge",
+     "fa": ""
+    },
+    {
+     "id": 950926,
+     "level": "B2",
+     "pos": "noun",
+     "en": "characteristic",
+     "fa": ""
+    },
+    {
+     "id": 950927,
+     "level": "C1",
+     "pos": "noun",
+     "en": "classification",
+     "fa": ""
+    },
+    {
+     "id": 950928,
+     "level": "B2",
+     "pos": "noun",
+     "en": "clarity",
+     "fa": ""
+    },
+    {
+     "id": 950929,
+     "level": "C1",
+     "pos": "noun",
+     "en": "coherence",
+     "fa": ""
+    },
+    {
+     "id": 950930,
+     "level": "B2",
+     "pos": "noun",
+     "en": "complexity",
+     "fa": ""
+    },
+    {
+     "id": 950931,
+     "level": "B2",
+     "pos": "noun",
+     "en": "component",
+     "fa": ""
+    },
+    {
+     "id": 950932,
+     "level": "B2",
+     "pos": "noun",
+     "en": "conclusion",
+     "fa": ""
+    },
+    {
+     "id": 950933,
+     "level": "C1",
+     "pos": "noun",
+     "en": "consistency",
+     "fa": ""
+    },
+    {
+     "id": 950934,
+     "level": "C1",
+     "pos": "noun",
+     "en": "controversy",
+     "fa": ""
+    },
+    {
+     "id": 950936,
+     "level": "C1",
+     "pos": "noun",
+     "en": "deficiency",
+     "fa": ""
+    },
+    {
+     "id": 950937,
+     "level": "B2",
+     "pos": "noun",
+     "en": "dimension",
+     "fa": ""
+    },
+    {
+     "id": 950938,
+     "level": "C1",
+     "pos": "noun",
+     "en": "discourse",
+     "fa": ""
+    },
+    {
+     "id": 950939,
+     "level": "C1",
+     "pos": "noun",
+     "en": "disparity",
+     "fa": ""
+    },
+    {
+     "id": 950940,
+     "level": "C1",
+     "pos": "noun",
+     "en": "domain",
+     "fa": ""
+    },
+    {
+     "id": 950941,
+     "level": "C1",
+     "pos": "noun",
+     "en": "dynamics",
+     "fa": ""
+    },
+    {
+     "id": 950942,
+     "level": "B2",
+     "pos": "noun",
+     "en": "emphasis",
+     "fa": ""
+    },
+    {
+     "id": 950943,
+     "level": "B2",
+     "pos": "noun",
+     "en": "equation",
+     "fa": ""
+    },
+    {
+     "id": 950944,
+     "level": "C1",
+     "pos": "noun",
+     "en": "equivalent",
+     "fa": ""
+    },
+    {
+     "id": 950945,
+     "level": "B2",
+     "pos": "noun",
+     "en": "error",
+     "fa": ""
+    },
+    {
+     "id": 950946,
+     "level": "B2",
+     "pos": "noun",
+     "en": "ethic",
+     "fa": ""
+    },
+    {
+     "id": 950947,
+     "level": "B2",
+     "pos": "noun",
+     "en": "evaluation",
+     "fa": ""
+    },
+    {
+     "id": 950948,
+     "level": "B2",
+     "pos": "noun",
+     "en": "exception",
+     "fa": ""
+    },
+    {
+     "id": 950949,
+     "level": "B2",
+     "pos": "noun",
+     "en": "exposure",
+     "fa": ""
+    },
+    {
+     "id": 950950,
+     "level": "B2",
+     "pos": "noun",
+     "en": "extent",
+     "fa": ""
+    },
+    {
+     "id": 950951,
+     "level": "C1",
+     "pos": "noun",
+     "en": "fluctuation",
+     "fa": ""
+    },
+    {
+     "id": 950952,
+     "level": "B2",
+     "pos": "noun",
+     "en": "foundation",
+     "fa": ""
+    },
+    {
+     "id": 950953,
+     "level": "C1",
+     "pos": "noun",
+     "en": "hierarchy",
+     "fa": ""
+    },
+    {
+     "id": 950954,
+     "level": "C1",
+     "pos": "noun",
+     "en": "incidence",
+     "fa": ""
+    },
+    {
+     "id": 950955,
+     "level": "B2",
+     "pos": "noun",
+     "en": "insight",
+     "fa": ""
+    },
+    {
+     "id": 950956,
+     "level": "C1",
+     "pos": "noun",
+     "en": "integrity",
+     "fa": ""
+    },
+    {
+     "id": 950957,
+     "level": "B2",
+     "pos": "noun",
+     "en": "intention",
+     "fa": ""
+    },
+    {
+     "id": 950958,
+     "level": "B2",
+     "pos": "noun",
+     "en": "interaction",
+     "fa": ""
+    },
+    {
+     "id": 950959,
+     "level": "C1",
+     "pos": "noun",
+     "en": "intervention",
+     "fa": ""
+    },
+    {
+     "id": 950960,
+     "level": "C1",
+     "pos": "noun",
+     "en": "justification",
+     "fa": ""
+    },
+    {
+     "id": 950961,
+     "level": "B2",
+     "pos": "noun",
+     "en": "limitation",
+     "fa": ""
+    },
+    {
+     "id": 950962,
+     "level": "B2",
+     "pos": "noun",
+     "en": "margin",
+     "fa": ""
+    },
+    {
+     "id": 950963,
+     "level": "C1",
+     "pos": "noun",
+     "en": "norm",
+     "fa": ""
+    },
+    {
+     "id": 950964,
+     "level": "B2",
+     "pos": "noun",
+     "en": "notion",
+     "fa": ""
+    },
+    {
+     "id": 950965,
+     "level": "C1",
+     "pos": "noun",
+     "en": "orientation",
+     "fa": ""
+    },
+    {
+     "id": 950966,
+     "level": "C1",
+     "pos": "noun",
+     "en": "paradigm",
+     "fa": ""
+    },
+    {
+     "id": 950967,
+     "level": "C1",
+     "pos": "noun",
+     "en": "paradox",
+     "fa": ""
+    },
+    {
+     "id": 950968,
+     "level": "B2",
+     "pos": "noun",
+     "en": "participant",
+     "fa": ""
+    },
+    {
+     "id": 920124,
+     "level": "A2",
+     "pos": "noun",
+     "en": "pattern",
+     "fa": ""
+    },
+    {
+     "id": 950969,
+     "level": "C1",
+     "pos": "noun",
+     "en": "predecessor",
+     "fa": ""
+    },
+    {
+     "id": 950970,
+     "level": "C1",
+     "pos": "noun",
+     "en": "premise",
+     "fa": ""
+    },
+    {
+     "id": 950971,
+     "level": "B2",
+     "pos": "noun",
+     "en": "priority",
+     "fa": ""
+    },
+    {
+     "id": 950972,
+     "level": "B2",
+     "pos": "noun",
+     "en": "prospect",
+     "fa": ""
+    },
+    {
+     "id": 950973,
+     "level": "C1",
+     "pos": "noun",
+     "en": "ratio",
+     "fa": ""
+    },
+    {
+     "id": 950974,
+     "level": "B2",
+     "pos": "noun",
+     "en": "relevance",
+     "fa": ""
+    },
+    {
+     "id": 950975,
+     "level": "B2",
+     "pos": "noun",
+     "en": "reputation",
+     "fa": ""
+    },
+    {
+     "id": 950976,
+     "level": "B2",
+     "pos": "noun",
+     "en": "scenario",
+     "fa": ""
+    },
+    {
+     "id": 950977,
+     "level": "B2",
+     "pos": "noun",
+     "en": "scheme",
+     "fa": ""
+    },
+    {
+     "id": 703447,
+     "level": "B1",
+     "pos": "noun",
+     "en": "shift",
+     "fa": ""
+    },
+    {
+     "id": 950978,
+     "level": "B2",
+     "pos": "noun",
+     "en": "status",
+     "fa": ""
+    },
+    {
+     "id": 950979,
+     "level": "B2",
+     "pos": "noun",
+     "en": "subsequent",
+     "fa": ""
+    },
+    {
+     "id": 950980,
+     "level": "C1",
+     "pos": "noun",
+     "en": "substitute",
+     "fa": ""
+    },
+    {
+     "id": 950981,
+     "level": "C1",
+     "pos": "noun",
+     "en": "threshold",
+     "fa": ""
+    },
+    {
+     "id": 950982,
+     "level": "B2",
+     "pos": "noun",
+     "en": "transition",
+     "fa": ""
+    },
+    {
+     "id": 950983,
+     "level": "B2",
+     "pos": "noun",
+     "en": "uncertainty",
+     "fa": ""
+    },
+    {
+     "id": 951017,
+     "level": "B2",
+     "pos": "noun",
+     "en": "magnitude",
+     "fa": ""
+    }
+   ]
+  },
+  {
+   "key": "acad_adj",
+   "fa": "صفت و قید آکادمیک",
+   "en": "Academic Adjectives & Adverbs (AWL)",
+   "group": "life",
+   "words": [
+    {
+     "id": 950984,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "adequate",
+     "fa": ""
+    },
+    {
+     "id": 950985,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "appropriate",
+     "fa": ""
+    },
+    {
+     "id": 950986,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "approximate",
+     "fa": ""
+    },
+    {
+     "id": 950987,
+     "level": "C1",
+     "pos": "adjective",
+     "en": "arbitrary",
+     "fa": ""
+    },
+    {
+     "id": 950988,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "authentic",
+     "fa": ""
+    },
+    {
+     "id": 500221,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "available",
+     "fa": ""
+    },
+    {
+     "id": 950989,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "beneficial",
+     "fa": ""
+    },
+    {
+     "id": 950990,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "capable",
+     "fa": ""
+    },
+    {
+     "id": 950991,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "comprehensive",
+     "fa": ""
+    },
+    {
+     "id": 950992,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "concrete",
+     "fa": ""
+    },
+    {
+     "id": 950993,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "consistent",
+     "fa": ""
+    },
+    {
+     "id": 950994,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "considerable",
+     "fa": ""
+    },
+    {
+     "id": 950995,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "controversial",
+     "fa": ""
+    },
+    {
+     "id": 950996,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "conventional",
+     "fa": ""
+    },
+    {
+     "id": 950997,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "critical",
+     "fa": ""
+    },
+    {
+     "id": 950998,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "decisive",
+     "fa": ""
+    },
+    {
+     "id": 950999,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "deliberate",
+     "fa": ""
+    },
+    {
+     "id": 951000,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "dominant",
+     "fa": ""
+    },
+    {
+     "id": 951001,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "dynamic",
+     "fa": ""
+    },
+    {
+     "id": 951002,
+     "level": "C1",
+     "pos": "adjective",
+     "en": "elaborate",
+     "fa": ""
+    },
+    {
+     "id": 951003,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "essential",
+     "fa": ""
+    },
+    {
+     "id": 951004,
+     "level": "C1",
+     "pos": "adjective",
+     "en": "explicit",
+     "fa": ""
+    },
+    {
+     "id": 951005,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "external",
+     "fa": ""
+    },
+    {
+     "id": 951006,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "extensive",
+     "fa": ""
+    },
+    {
+     "id": 951007,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "genuine",
+     "fa": ""
+    },
+    {
+     "id": 951008,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "hence",
+     "fa": ""
+    },
+    {
+     "id": 951009,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "identical",
+     "fa": ""
+    },
+    {
+     "id": 951010,
+     "level": "C1",
+     "pos": "adjective",
+     "en": "implicit",
+     "fa": ""
+    },
+    {
+     "id": 951011,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "inevitable",
+     "fa": ""
+    },
+    {
+     "id": 951012,
+     "level": "C1",
+     "pos": "adjective",
+     "en": "inherent",
+     "fa": ""
+    },
+    {
+     "id": 951013,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "initial",
+     "fa": ""
+    },
+    {
+     "id": 951014,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "internal",
+     "fa": ""
+    },
+    {
+     "id": 951015,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "intense",
+     "fa": ""
+    },
+    {
+     "id": 951016,
+     "level": "C1",
+     "pos": "adjective",
+     "en": "legitimate",
+     "fa": ""
+    },
+    {
+     "id": 951018,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "mutual",
+     "fa": ""
+    },
+    {
+     "id": 951019,
+     "level": "C1",
+     "pos": "adjective",
+     "en": "negligible",
+     "fa": ""
+    },
+    {
+     "id": 951020,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "obvious",
+     "fa": ""
+    },
+    {
+     "id": 951021,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "overall",
+     "fa": ""
+    },
+    {
+     "id": 951022,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "partial",
+     "fa": ""
+    },
+    {
+     "id": 951023,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "persistent",
+     "fa": ""
+    },
+    {
+     "id": 951024,
+     "level": "C1",
+     "pos": "adjective",
+     "en": "plausible",
+     "fa": ""
+    },
+    {
+     "id": 951025,
+     "level": "C1",
+     "pos": "adjective",
+     "en": "preliminary",
+     "fa": ""
+    },
+    {
+     "id": 951026,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "primary",
+     "fa": ""
+    },
+    {
+     "id": 951027,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "prior",
+     "fa": ""
+    },
+    {
+     "id": 951028,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "profound",
+     "fa": ""
+    },
+    {
+     "id": 951029,
+     "level": "C1",
+     "pos": "adjective",
+     "en": "prominent",
+     "fa": ""
+    },
+    {
+     "id": 951030,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "radical",
+     "fa": ""
+    },
+    {
+     "id": 951031,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "random",
+     "fa": ""
+    },
+    {
+     "id": 951032,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "rational",
+     "fa": ""
+    },
+    {
+     "id": 951033,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "relevant",
+     "fa": ""
+    },
+    {
+     "id": 951034,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "reluctant",
+     "fa": ""
+    },
+    {
+     "id": 951035,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "remarkable",
+     "fa": ""
+    },
+    {
+     "id": 951036,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "rigid",
+     "fa": ""
+    },
+    {
+     "id": 951037,
+     "level": "C1",
+     "pos": "adjective",
+     "en": "robust",
+     "fa": ""
+    },
+    {
+     "id": 951038,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "scarce",
+     "fa": ""
+    },
+    {
+     "id": 951039,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "significant",
+     "fa": ""
+    },
+    {
+     "id": 951040,
+     "level": "C1",
+     "pos": "adjective",
+     "en": "simultaneous",
+     "fa": ""
+    },
+    {
+     "id": 951041,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "substantial",
+     "fa": ""
+    },
+    {
+     "id": 951042,
+     "level": "C1",
+     "pos": "adjective",
+     "en": "superficial",
+     "fa": ""
+    },
+    {
+     "id": 951043,
+     "level": "C1",
+     "pos": "adjective",
+     "en": "supplementary",
+     "fa": ""
+    },
+    {
+     "id": 951044,
+     "level": "C1",
+     "pos": "adjective",
+     "en": "tangible",
+     "fa": ""
+    },
+    {
+     "id": 951045,
+     "level": "C1",
+     "pos": "adjective",
+     "en": "tentative",
+     "fa": ""
+    },
+    {
+     "id": 951046,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "thorough",
+     "fa": ""
+    },
+    {
+     "id": 920095,
+     "level": "A2",
+     "pos": "adjective",
+     "en": "transparent",
+     "fa": ""
+    },
+    {
+     "id": 951047,
+     "level": "C1",
+     "pos": "adjective",
+     "en": "trivial",
+     "fa": ""
+    },
+    {
+     "id": 951048,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "ultimate",
+     "fa": ""
+    },
+    {
+     "id": 951049,
+     "level": "C1",
+     "pos": "adjective",
+     "en": "unprecedented",
+     "fa": ""
+    },
+    {
+     "id": 951050,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "valid",
+     "fa": ""
+    },
+    {
+     "id": 951051,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "vast",
+     "fa": ""
+    },
+    {
+     "id": 951052,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "visible",
+     "fa": ""
+    },
+    {
+     "id": 951053,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "vital",
+     "fa": ""
+    },
+    {
+     "id": 951054,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "voluntary",
+     "fa": ""
+    },
+    {
+     "id": 951055,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "accordingly",
+     "fa": ""
+    },
+    {
+     "id": 951056,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "consequently",
+     "fa": ""
+    },
+    {
+     "id": 951057,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "considerably",
+     "fa": ""
+    },
+    {
+     "id": 951058,
+     "level": "C1",
+     "pos": "adverb",
+     "en": "conversely",
+     "fa": ""
+    },
+    {
+     "id": 951059,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "currently",
+     "fa": ""
+    },
+    {
+     "id": 701385,
+     "level": "B1",
+     "pos": "adverb",
+     "en": "eventually",
+     "fa": ""
+    },
+    {
+     "id": 951060,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "evidently",
+     "fa": ""
+    },
+    {
+     "id": 951061,
+     "level": "C1",
+     "pos": "adverb",
+     "en": "explicitly",
+     "fa": ""
+    },
+    {
+     "id": 951062,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "fundamentally",
+     "fa": ""
+    },
+    {
+     "id": 951063,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "increasingly",
+     "fa": ""
+    },
+    {
+     "id": 951064,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "inevitably",
+     "fa": ""
+    },
+    {
+     "id": 951065,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "nevertheless",
+     "fa": ""
+    },
+    {
+     "id": 951066,
+     "level": "C1",
+     "pos": "adverb",
+     "en": "nonetheless",
+     "fa": ""
+    },
+    {
+     "id": 951067,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "notably",
+     "fa": ""
+    },
+    {
+     "id": 951068,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "partially",
+     "fa": ""
+    },
+    {
+     "id": 951069,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "presumably",
+     "fa": ""
+    },
+    {
+     "id": 951070,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "primarily",
+     "fa": ""
+    },
+    {
+     "id": 951071,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "relatively",
+     "fa": ""
+    },
+    {
+     "id": 951072,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "respectively",
+     "fa": ""
+    },
+    {
+     "id": 951073,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "roughly",
+     "fa": ""
+    },
+    {
+     "id": 951074,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "significantly",
+     "fa": ""
+    },
+    {
+     "id": 951075,
+     "level": "C1",
+     "pos": "adverb",
+     "en": "simultaneously",
+     "fa": ""
+    },
+    {
+     "id": 951076,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "subsequently",
+     "fa": ""
+    },
+    {
+     "id": 951077,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "substantially",
+     "fa": ""
+    },
+    {
+     "id": 951078,
+     "level": "C1",
+     "pos": "adverb",
+     "en": "thereby",
+     "fa": ""
+    },
+    {
+     "id": 951079,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "thus",
+     "fa": ""
+    },
+    {
+     "id": 951080,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "ultimately",
+     "fa": ""
+    },
+    {
+     "id": 951081,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "undoubtedly",
+     "fa": ""
+    },
+    {
+     "id": 951082,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "virtually",
+     "fa": ""
+    },
+    {
+     "id": 951084,
+     "level": "C1",
+     "pos": "adverb",
+     "en": "whereby",
+     "fa": ""
+    },
+    {
+     "id": 951085,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "widely",
+     "fa": ""
+    },
+    {
+     "id": 951086,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "moreover",
+     "fa": ""
+    },
+    {
+     "id": 951087,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "furthermore",
+     "fa": ""
+    },
+    {
+     "id": 951088,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "namely",
+     "fa": ""
+    },
+    {
+     "id": 951089,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "merely",
+     "fa": ""
+    },
+    {
+     "id": 951090,
+     "level": "C1",
+     "pos": "adverb",
+     "en": "predominantly",
+     "fa": ""
+    },
+    {
+     "id": 951091,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "approximately",
+     "fa": ""
+    },
+    {
+     "id": 951092,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "arguably",
+     "fa": ""
+    },
+    {
+     "id": 700202,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "apparently",
+     "fa": ""
+    },
+    {
+     "id": 951093,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "supposedly",
+     "fa": ""
+    },
+    {
+     "id": 951094,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "essentially",
+     "fa": ""
+    },
+    {
+     "id": 951095,
+     "level": "C1",
+     "pos": "adverb",
+     "en": "inherently",
+     "fa": ""
+    },
+    {
+     "id": 951096,
+     "level": "C1",
+     "pos": "adverb",
+     "en": "intrinsically",
+     "fa": ""
+    },
+    {
+     "id": 951097,
+     "level": "C1",
+     "pos": "adverb",
+     "en": "marginally",
+     "fa": ""
+    },
+    {
+     "id": 951098,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "potentially",
+     "fa": ""
+    },
+    {
+     "id": 951099,
+     "level": "B2",
+     "pos": "adverb",
+     "en": "seemingly",
+     "fa": ""
+    },
+    {
+     "id": 950916,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "sufficient",
+     "fa": ""
+    },
+    {
+     "id": 950935,
+     "level": "B2",
+     "pos": "adjective",
+     "en": "crucial",
+     "fa": ""
+    }
+   ]
   }
  ]
 }
