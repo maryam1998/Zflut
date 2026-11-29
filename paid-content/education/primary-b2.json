@@ -80,13 +80,6 @@
      "fa": ""
     },
     {
-     "id": 702995,
-     "level": "C1",
-     "pos": "noun",
-     "en": "productivity",
-     "fa": ""
-    },
-    {
      "id": 703378,
      "level": "B2",
      "pos": "noun",
@@ -150,20 +143,6 @@
      "fa": ""
     },
     {
-     "id": 703436,
-     "level": "C1",
-     "pos": "noun",
-     "en": "shareholder",
-     "fa": ""
-    },
-    {
-     "id": 704391,
-     "level": "C1",
-     "pos": "noun",
-     "en": "dividend",
-     "fa": ""
-    },
-    {
      "id": 702084,
      "level": "B2",
      "pos": "noun",
@@ -206,13 +185,6 @@
      "fa": ""
     },
     {
-     "id": 701436,
-     "level": "C1",
-     "pos": "noun",
-     "en": "expenditure",
-     "fa": ""
-    },
-    {
      "id": 500289,
      "level": "B1",
      "pos": "noun",
@@ -224,20 +196,6 @@
      "level": "B1",
      "pos": "noun",
      "en": "loss",
-     "fa": ""
-    },
-    {
-     "id": 701012,
-     "level": "C1",
-     "pos": "noun",
-     "en": "deficit",
-     "fa": ""
-    },
-    {
-     "id": 703768,
-     "level": "C1",
-     "pos": "noun",
-     "en": "surplus",
      "fa": ""
     },
     {
@@ -273,27 +231,6 @@
      "level": "B2",
      "pos": "noun",
      "en": "taxation",
-     "fa": ""
-    },
-    {
-     "id": 703714,
-     "level": "C1",
-     "pos": "noun",
-     "en": "subsidy",
-     "fa": ""
-    },
-    {
-     "id": 703669,
-     "level": "C1",
-     "pos": "noun",
-     "en": "stimulus",
-     "fa": ""
-    },
-    {
-     "id": 704388,
-     "level": "C1",
-     "pos": "noun",
-     "en": "austerity",
      "fa": ""
     },
     {
@@ -388,13 +325,6 @@
      "fa": ""
     },
     {
-     "id": 700704,
-     "level": "C1",
-     "pos": "noun",
-     "en": "commodity",
-     "fa": ""
-    },
-    {
      "id": 500386,
      "level": "B1",
      "pos": "noun",
@@ -479,20 +409,6 @@
      "fa": ""
     },
     {
-     "id": 703001,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "profitable",
-     "fa": ""
-    },
-    {
-     "id": 700435,
-     "level": "C1",
-     "pos": "noun",
-     "en": "boom",
-     "fa": ""
-    },
-    {
      "id": 940022,
      "level": "B2",
      "pos": "noun",
@@ -521,20 +437,6 @@
      "fa": ""
     },
     {
-     "id": 704361,
-     "level": "C1",
-     "pos": "noun",
-     "en": "bankruptcy",
-     "fa": ""
-    },
-    {
-     "id": 500201,
-     "level": "C2",
-     "pos": "adjective",
-     "en": "volatile",
-     "fa": ""
-    },
-    {
      "id": 700436,
      "level": "B2",
      "pos": "noun",
@@ -549,31 +451,10 @@
      "fa": ""
     },
     {
-     "id": 705178,
-     "level": "C1",
-     "pos": "other",
-     "en": "fluctuate",
-     "fa": ""
-    },
-    {
-     "id": 703544,
-     "level": "C1",
-     "pos": "verb",
-     "en": "soar",
-     "fa": ""
-    },
-    {
      "id": 940024,
      "level": "B2",
      "pos": "verb",
      "en": "plummet",
-     "fa": ""
-    },
-    {
-     "id": 703634,
-     "level": "C1",
-     "pos": "verb",
-     "en": "stabilize",
      "fa": ""
     },
     {
@@ -603,13 +484,6 @@
      "level": "B2",
      "pos": "noun",
      "en": "corporation",
-     "fa": ""
-    },
-    {
-     "id": 701338,
-     "level": "C1",
-     "pos": "noun",
-     "en": "enterprise",
      "fa": ""
     },
     {
@@ -704,27 +578,6 @@
      "fa": ""
     },
     {
-     "id": 702457,
-     "level": "C1",
-     "pos": "noun",
-     "en": "monopoly",
-     "fa": ""
-    },
-    {
-     "id": 702542,
-     "level": "C1",
-     "pos": "noun",
-     "en": "niche",
-     "fa": ""
-    },
-    {
-     "id": 702292,
-     "level": "C1",
-     "pos": "noun",
-     "en": "loyalty",
-     "fa": ""
-    },
-    {
      "id": 702340,
      "level": "B1",
      "pos": "noun",
@@ -795,27 +648,6 @@
      "fa": ""
     },
     {
-     "id": 703451,
-     "level": "C1",
-     "pos": "noun",
-     "en": "shipping",
-     "fa": ""
-    },
-    {
-     "id": 704175,
-     "level": "C1",
-     "pos": "noun",
-     "en": "warehouse",
-     "fa": ""
-    },
-    {
-     "id": 701258,
-     "level": "C1",
-     "pos": "noun",
-     "en": "efficiency",
-     "fa": ""
-    },
-    {
      "id": 500394,
      "level": "B1",
      "pos": "noun",
@@ -869,69 +701,6 @@
      "level": "B2",
      "pos": "noun",
      "en": "milestone",
-     "fa": ""
-    },
-    {
-     "id": 702397,
-     "level": "C1",
-     "pos": "verb",
-     "en": "merge",
-     "fa": ""
-    },
-    {
-     "id": 702398,
-     "level": "C1",
-     "pos": "noun",
-     "en": "merger",
-     "fa": ""
-    },
-    {
-     "id": 700051,
-     "level": "C1",
-     "pos": "noun",
-     "en": "acquisition",
-     "fa": ""
-    },
-    {
-     "id": 704360,
-     "level": "C1",
-     "pos": "noun",
-     "en": "takeover",
-     "fa": ""
-    },
-    {
-     "id": 701628,
-     "level": "C1",
-     "pos": "noun",
-     "en": "franchise",
-     "fa": ""
-    },
-    {
-     "id": 704025,
-     "level": "C1",
-     "pos": "noun",
-     "en": "turnover",
-     "fa": ""
-    },
-    {
-     "id": 704123,
-     "level": "C1",
-     "pos": "noun",
-     "en": "venture",
-     "fa": ""
-    },
-    {
-     "id": 703907,
-     "level": "C1",
-     "pos": "verb",
-     "en": "thrive",
-     "fa": ""
-    },
-    {
-     "id": 705056,
-     "level": "C1",
-     "pos": "other",
-     "en": "lucrative",
      "fa": ""
     },
     {
@@ -998,27 +767,6 @@
      "fa": ""
     },
     {
-     "id": 940034,
-     "level": "C1",
-     "pos": "noun",
-     "en": "stakeholder",
-     "fa": ""
-    },
-    {
-     "id": 940035,
-     "level": "C1",
-     "pos": "noun",
-     "en": "subsidiary",
-     "fa": ""
-    },
-    {
-     "id": 940036,
-     "level": "C1",
-     "pos": "noun",
-     "en": "joint venture",
-     "fa": ""
-    },
-    {
      "id": 940037,
      "level": "B2",
      "pos": "noun",
@@ -1030,13 +778,6 @@
      "level": "B2",
      "pos": "noun",
      "en": "market research",
-     "fa": ""
-    },
-    {
-     "id": 940039,
-     "level": "C1",
-     "pos": "noun",
-     "en": "competitive advantage",
      "fa": ""
     },
     {
@@ -1103,108 +844,10 @@
      "fa": ""
     },
     {
-     "id": 940049,
-     "level": "C1",
-     "pos": "noun",
-     "en": "distributor",
-     "fa": ""
-    },
-    {
-     "id": 940050,
-     "level": "C1",
-     "pos": "noun",
-     "en": "supply chain",
-     "fa": ""
-    },
-    {
-     "id": 940051,
-     "level": "C1",
-     "pos": "noun",
-     "en": "logistics",
-     "fa": ""
-    },
-    {
-     "id": 940052,
-     "level": "C1",
-     "pos": "noun",
-     "en": "inventory",
-     "fa": ""
-    },
-    {
      "id": 940053,
      "level": "B2",
      "pos": "noun",
      "en": "invoice",
-     "fa": ""
-    },
-    {
-     "id": 940054,
-     "level": "C1",
-     "pos": "verb",
-     "en": "outsource",
-     "fa": ""
-    },
-    {
-     "id": 940055,
-     "level": "C1",
-     "pos": "noun",
-     "en": "cash flow",
-     "fa": ""
-    },
-    {
-     "id": 940056,
-     "level": "C1",
-     "pos": "noun",
-     "en": "profit margin",
-     "fa": ""
-    },
-    {
-     "id": 940057,
-     "level": "C1",
-     "pos": "verb",
-     "en": "break even",
-     "fa": ""
-    },
-    {
-     "id": 940058,
-     "level": "C1",
-     "pos": "noun",
-     "en": "bottom line",
-     "fa": ""
-    },
-    {
-     "id": 940059,
-     "level": "C1",
-     "pos": "noun",
-     "en": "venture capital",
-     "fa": ""
-    },
-    {
-     "id": 940060,
-     "level": "C1",
-     "pos": "verb",
-     "en": "diversify",
-     "fa": ""
-    },
-    {
-     "id": 940061,
-     "level": "C1",
-     "pos": "verb",
-     "en": "restructure",
-     "fa": ""
-    },
-    {
-     "id": 940062,
-     "level": "C1",
-     "pos": "verb",
-     "en": "downsize",
-     "fa": ""
-    },
-    {
-     "id": 940063,
-     "level": "C1",
-     "pos": "verb",
-     "en": "streamline",
      "fa": ""
     }
    ]
@@ -1272,27 +915,6 @@
      "fa": ""
     },
     {
-     "id": 700327,
-     "level": "C1",
-     "pos": "noun",
-     "en": "ballot",
-     "fa": ""
-    },
-    {
-     "id": 702869,
-     "level": "C1",
-     "pos": "noun",
-     "en": "poll",
-     "fa": ""
-    },
-    {
-     "id": 703161,
-     "level": "C1",
-     "pos": "noun",
-     "en": "referendum",
-     "fa": ""
-    },
-    {
      "id": 702733,
      "level": "B2",
      "pos": "noun",
@@ -1314,13 +936,6 @@
      "fa": ""
     },
     {
-     "id": 700509,
-     "level": "C1",
-     "pos": "noun",
-     "en": "cabinet",
-     "fa": ""
-    },
-    {
      "id": 700883,
      "level": "B2",
      "pos": "noun",
@@ -1335,13 +950,6 @@
      "fa": ""
     },
     {
-     "id": 700495,
-     "level": "C1",
-     "pos": "noun",
-     "en": "bureaucracy",
-     "fa": ""
-    },
-    {
      "id": 701514,
      "level": "B2",
      "pos": "adjective",
@@ -1349,45 +957,10 @@
      "fa": ""
     },
     {
-     "id": 703577,
-     "level": "C1",
-     "pos": "noun",
-     "en": "sovereignty",
-     "fa": ""
-    },
-    {
      "id": 102268,
      "level": "B2",
      "pos": "noun",
      "en": "independence",
-     "fa": ""
-    },
-    {
-     "id": 704386,
-     "level": "C1",
-     "pos": "noun",
-     "en": "monarchy",
-     "fa": ""
-    },
-    {
-     "id": 703226,
-     "level": "C1",
-     "pos": "noun",
-     "en": "republic",
-     "fa": ""
-    },
-    {
-     "id": 703170,
-     "level": "C1",
-     "pos": "noun",
-     "en": "regime",
-     "fa": ""
-    },
-    {
-     "id": 701089,
-     "level": "C1",
-     "pos": "noun",
-     "en": "dictator",
      "fa": ""
     },
     {
@@ -1426,20 +999,6 @@
      "fa": ""
     },
     {
-     "id": 700660,
-     "level": "C1",
-     "pos": "noun",
-     "en": "coalition",
-     "fa": ""
-    },
-    {
-     "id": 703163,
-     "level": "C1",
-     "pos": "noun",
-     "en": "reform",
-     "fa": ""
-    },
-    {
      "id": 703270,
      "level": "B2",
      "pos": "noun",
@@ -1461,27 +1020,6 @@
      "fa": ""
     },
     {
-     "id": 703098,
-     "level": "C1",
-     "pos": "noun",
-     "en": "rally",
-     "fa": ""
-    },
-    {
-     "id": 700059,
-     "level": "C1",
-     "pos": "noun",
-     "en": "activist",
-     "fa": ""
-    },
-    {
-     "id": 701903,
-     "level": "C1",
-     "pos": "noun",
-     "en": "ideology",
-     "fa": ""
-    },
-    {
      "id": 700789,
      "level": "B2",
      "pos": "adjective",
@@ -1489,45 +1027,10 @@
      "fa": ""
     },
     {
-     "id": 702222,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "liberal",
-     "fa": ""
-    },
-    {
      "id": 703006,
      "level": "B2",
      "pos": "adjective",
      "en": "progressive",
-     "fa": ""
-    },
-    {
-     "id": 701107,
-     "level": "C1",
-     "pos": "noun",
-     "en": "diplomat",
-     "fa": ""
-    },
-    {
-     "id": 704329,
-     "level": "C1",
-     "pos": "noun",
-     "en": "diplomacy",
-     "fa": ""
-    },
-    {
-     "id": 701288,
-     "level": "C1",
-     "pos": "noun",
-     "en": "embassy",
-     "fa": ""
-    },
-    {
-     "id": 704328,
-     "level": "C1",
-     "pos": "noun",
-     "en": "ceasefire",
      "fa": ""
     },
     {
@@ -1545,45 +1048,10 @@
      "fa": ""
     },
     {
-     "id": 700876,
-     "level": "C1",
-     "pos": "noun",
-     "en": "corruption",
-     "fa": ""
-    },
-    {
      "id": 703346,
      "level": "B2",
      "pos": "noun",
      "en": "scandal",
-     "fa": ""
-    },
-    {
-     "id": 704347,
-     "level": "C1",
-     "pos": "noun",
-     "en": "bribery",
-     "fa": ""
-    },
-    {
-     "id": 703984,
-     "level": "C1",
-     "pos": "noun",
-     "en": "transparency",
-     "fa": ""
-    },
-    {
-     "id": 700037,
-     "level": "C1",
-     "pos": "noun",
-     "en": "accountability",
-     "fa": ""
-    },
-    {
-     "id": 700623,
-     "level": "C1",
-     "pos": "noun",
-     "en": "citizenship",
      "fa": ""
     },
     {
@@ -1594,31 +1062,10 @@
      "fa": ""
     },
     {
-     "id": 705143,
-     "level": "C1",
-     "pos": "other",
-     "en": "incumbent",
-     "fa": ""
-    },
-    {
-     "id": 700894,
-     "level": "C1",
-     "pos": "noun",
-     "en": "coup",
-     "fa": ""
-    },
-    {
      "id": 940064,
      "level": "B2",
      "pos": "noun",
      "en": "prime minister",
-     "fa": ""
-    },
-    {
-     "id": 940065,
-     "level": "C1",
-     "pos": "noun",
-     "en": "head of state",
      "fa": ""
     },
     {
@@ -1647,13 +1094,6 @@
      "level": "B2",
      "pos": "noun",
      "en": "voter",
-     "fa": ""
-    },
-    {
-     "id": 940070,
-     "level": "C1",
-     "pos": "noun",
-     "en": "voter turnout",
      "fa": ""
     },
     {
@@ -1699,66 +1139,10 @@
      "fa": ""
     },
     {
-     "id": 940077,
-     "level": "C1",
-     "pos": "noun",
-     "en": "welfare state",
-     "fa": ""
-    },
-    {
-     "id": 940078,
-     "level": "C1",
-     "pos": "noun",
-     "en": "term of office",
-     "fa": ""
-    },
-    {
-     "id": 940079,
-     "level": "C1",
-     "pos": "noun",
-     "en": "policymaker",
-     "fa": ""
-    },
-    {
-     "id": 940080,
-     "level": "C1",
-     "pos": "noun",
-     "en": "manifesto",
-     "fa": ""
-    },
-    {
-     "id": 940081,
-     "level": "C1",
-     "pos": "noun",
-     "en": "superpower",
-     "fa": ""
-    },
-    {
-     "id": 940082,
-     "level": "C1",
-     "pos": "noun",
-     "en": "sanctions",
-     "fa": ""
-    },
-    {
      "id": 940083,
      "level": "B2",
      "pos": "noun",
      "en": "peace talks",
-     "fa": ""
-    },
-    {
-     "id": 940084,
-     "level": "C1",
-     "pos": "noun",
-     "en": "dictatorship",
-     "fa": ""
-    },
-    {
-     "id": 940085,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "authoritarian",
      "fa": ""
     },
     {
@@ -1773,55 +1157,6 @@
      "level": "B2",
      "pos": "adjective",
      "en": "right-wing",
-     "fa": ""
-    },
-    {
-     "id": 940088,
-     "level": "C1",
-     "pos": "noun",
-     "en": "nationalism",
-     "fa": ""
-    },
-    {
-     "id": 940089,
-     "level": "C1",
-     "pos": "noun",
-     "en": "populism",
-     "fa": ""
-    },
-    {
-     "id": 940090,
-     "level": "C1",
-     "pos": "noun",
-     "en": "extremism",
-     "fa": ""
-    },
-    {
-     "id": 940091,
-     "level": "C1",
-     "pos": "noun",
-     "en": "socialism",
-     "fa": ""
-    },
-    {
-     "id": 940092,
-     "level": "C1",
-     "pos": "noun",
-     "en": "activism",
-     "fa": ""
-    },
-    {
-     "id": 940093,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "bipartisan",
-     "fa": ""
-    },
-    {
-     "id": 940094,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "grassroots",
      "fa": ""
     }
    ]
@@ -1854,24 +1189,10 @@
      "fa": ""
     },
     {
-     "id": 702404,
-     "level": "C1",
-     "pos": "noun",
-     "en": "methodology",
-     "fa": ""
-    },
-    {
      "id": 703824,
      "level": "B1",
      "pos": "noun",
      "en": "technique",
-     "fa": ""
-    },
-    {
-     "id": 701439,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "experimental",
      "fa": ""
     },
     {
@@ -1917,13 +1238,6 @@
      "fa": ""
     },
     {
-     "id": 700460,
-     "level": "C1",
-     "pos": "noun",
-     "en": "breakthrough",
-     "fa": ""
-    },
-    {
      "id": 700043,
      "level": "B2",
      "pos": "adjective",
@@ -1942,34 +1256,6 @@
      "level": "B2",
      "pos": "adjective",
      "en": "precise",
-     "fa": ""
-    },
-    {
-     "id": 702917,
-     "level": "C1",
-     "pos": "noun",
-     "en": "precision",
-     "fa": ""
-    },
-    {
-     "id": 704110,
-     "level": "C1",
-     "pos": "noun",
-     "en": "validity",
-     "fa": ""
-    },
-    {
-     "id": 700869,
-     "level": "C1",
-     "pos": "noun",
-     "en": "correlation",
-     "fa": ""
-    },
-    {
-     "id": 703652,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "statistical",
      "fa": ""
     },
     {
@@ -2057,24 +1343,10 @@
      "fa": ""
     },
     {
-     "id": 702269,
-     "level": "C1",
-     "pos": "noun",
-     "en": "logic",
-     "fa": ""
-    },
-    {
      "id": 702270,
      "level": "B2",
      "pos": "adjective",
      "en": "logical",
-     "fa": ""
-    },
-    {
-     "id": 703132,
-     "level": "C1",
-     "pos": "noun",
-     "en": "reasoning",
      "fa": ""
     },
     {
@@ -2124,20 +1396,6 @@
      "level": "B2",
      "pos": "adjective",
      "en": "fundamental",
-     "fa": ""
-    },
-    {
-     "id": 703877,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "theoretical",
-     "fa": ""
-    },
-    {
-     "id": 701300,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "empirical",
      "fa": ""
     },
     {
@@ -2239,13 +1497,6 @@
      "fa": ""
     },
     {
-     "id": 704376,
-     "level": "C1",
-     "pos": "noun",
-     "en": "quantum",
-     "fa": ""
-    },
-    {
      "id": 940095,
      "level": "B2",
      "pos": "noun",
@@ -2257,13 +1508,6 @@
      "level": "B2",
      "pos": "noun",
      "en": "research method",
-     "fa": ""
-    },
-    {
-     "id": 940097,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "evidence-based",
      "fa": ""
     },
     {
@@ -2288,20 +1532,6 @@
      "fa": ""
     },
     {
-     "id": 940101,
-     "level": "C1",
-     "pos": "noun",
-     "en": "data set",
-     "fa": ""
-    },
-    {
-     "id": 940102,
-     "level": "C1",
-     "pos": "noun",
-     "en": "sample size",
-     "fa": ""
-    },
-    {
      "id": 940103,
      "level": "B2",
      "pos": "noun",
@@ -2309,52 +1539,10 @@
      "fa": ""
     },
     {
-     "id": 940104,
-     "level": "C1",
-     "pos": "noun",
-     "en": "clinical trial",
-     "fa": ""
-    },
-    {
-     "id": 940105,
-     "level": "C1",
-     "pos": "noun",
-     "en": "peer review",
-     "fa": ""
-    },
-    {
-     "id": 940106,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "peer-reviewed",
-     "fa": ""
-    },
-    {
-     "id": 940107,
-     "level": "C1",
-     "pos": "noun",
-     "en": "literature review",
-     "fa": ""
-    },
-    {
      "id": 940108,
      "level": "B2",
      "pos": "noun",
      "en": "statistics",
-     "fa": ""
-    },
-    {
-     "id": 940109,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "statistically significant",
-     "fa": ""
-    },
-    {
-     "id": 940110,
-     "level": "C1",
-     "pos": "noun",
-     "en": "margin of error",
      "fa": ""
     },
     {
@@ -2376,55 +1564,6 @@
      "level": "B2",
      "pos": "adjective",
      "en": "subjective",
-     "fa": ""
-    },
-    {
-     "id": 940114,
-     "level": "C1",
-     "pos": "noun",
-     "en": "inference",
-     "fa": ""
-    },
-    {
-     "id": 940115,
-     "level": "C1",
-     "pos": "verb",
-     "en": "deduce",
-     "fa": ""
-    },
-    {
-     "id": 940116,
-     "level": "C1",
-     "pos": "verb",
-     "en": "replicate",
-     "fa": ""
-    },
-    {
-     "id": 940117,
-     "level": "C1",
-     "pos": "noun",
-     "en": "citation",
-     "fa": ""
-    },
-    {
-     "id": 940118,
-     "level": "C1",
-     "pos": "noun",
-     "en": "dissertation",
-     "fa": ""
-    },
-    {
-     "id": 940119,
-     "level": "C1",
-     "pos": "noun",
-     "en": "fieldwork",
-     "fa": ""
-    },
-    {
-     "id": 940120,
-     "level": "C1",
-     "pos": "noun",
-     "en": "genome",
      "fa": ""
     },
     {
@@ -2464,13 +1603,6 @@
    "group": "life",
    "words": [
     {
-     "id": 704323,
-     "level": "C1",
-     "pos": "noun",
-     "en": "artificial intelligence",
-     "fa": ""
-    },
-    {
      "id": 703825,
      "level": "B2",
      "pos": "adjective",
@@ -2499,27 +1631,6 @@
      "fa": ""
     },
     {
-     "id": 704374,
-     "level": "C1",
-     "pos": "noun",
-     "en": "automation",
-     "fa": ""
-    },
-    {
-     "id": 702299,
-     "level": "C1",
-     "pos": "noun",
-     "en": "machinery",
-     "fa": ""
-    },
-    {
-     "id": 701792,
-     "level": "C1",
-     "pos": "noun",
-     "en": "hardware",
-     "fa": ""
-    },
-    {
      "id": 703005,
      "level": "B2",
      "pos": "noun",
@@ -2541,66 +1652,10 @@
      "fa": ""
     },
     {
-     "id": 700481,
-     "level": "C1",
-     "pos": "noun",
-     "en": "browser",
-     "fa": ""
-    },
-    {
-     "id": 702059,
-     "level": "C1",
-     "pos": "noun",
-     "en": "interface",
-     "fa": ""
-    },
-    {
-     "id": 702988,
-     "level": "C1",
-     "pos": "noun",
-     "en": "processor",
-     "fa": ""
-    },
-    {
-     "id": 700475,
-     "level": "C1",
-     "pos": "noun",
-     "en": "broadband",
-     "fa": ""
-    },
-    {
-     "id": 705087,
-     "level": "C1",
-     "pos": "other",
-     "en": "compatible",
-     "fa": ""
-    },
-    {
      "id": 702972,
      "level": "B2",
      "pos": "noun",
      "en": "privacy",
-     "fa": ""
-    },
-    {
-     "id": 704327,
-     "level": "C1",
-     "pos": "noun",
-     "en": "cybersecurity",
-     "fa": ""
-    },
-    {
-     "id": 704381,
-     "level": "C1",
-     "pos": "noun",
-     "en": "encryption",
-     "fa": ""
-    },
-    {
-     "id": 703775,
-     "level": "C1",
-     "pos": "noun",
-     "en": "surveillance",
      "fa": ""
     },
     {
@@ -2611,13 +1666,6 @@
      "fa": ""
     },
     {
-     "id": 703579,
-     "level": "C1",
-     "pos": "noun",
-     "en": "spam",
-     "fa": ""
-    },
-    {
      "id": 704151,
      "level": "B2",
      "pos": "adjective",
@@ -2625,45 +1673,10 @@
      "fa": ""
     },
     {
-     "id": 703488,
-     "level": "C1",
-     "pos": "noun",
-     "en": "simulation",
-     "fa": ""
-    },
-    {
-     "id": 704087,
-     "level": "C1",
-     "pos": "noun",
-     "en": "upgrade",
-     "fa": ""
-    },
-    {
      "id": 703570,
      "level": "B2",
      "pos": "adjective",
      "en": "sophisticated",
-     "fa": ""
-    },
-    {
-     "id": 703271,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "revolutionary",
-     "fa": ""
-    },
-    {
-     "id": 701148,
-     "level": "C1",
-     "pos": "verb",
-     "en": "disrupt",
-     "fa": ""
-    },
-    {
-     "id": 701149,
-     "level": "C1",
-     "pos": "noun",
-     "en": "disruption",
      "fa": ""
     },
     {
@@ -2688,38 +1701,10 @@
      "fa": ""
     },
     {
-     "id": 704313,
-     "level": "C1",
-     "pos": "noun",
-     "en": "blockchain",
-     "fa": ""
-    },
-    {
-     "id": 704312,
-     "level": "C1",
-     "pos": "noun",
-     "en": "cryptocurrency",
-     "fa": ""
-    },
-    {
      "id": 700488,
      "level": "B2",
      "pos": "noun",
      "en": "bug",
-     "fa": ""
-    },
-    {
-     "id": 700314,
-     "level": "C1",
-     "pos": "noun",
-     "en": "backup",
-     "fa": ""
-    },
-    {
-     "id": 703674,
-     "level": "C1",
-     "pos": "noun",
-     "en": "storage",
      "fa": ""
     },
     {
@@ -2751,31 +1736,10 @@
      "fa": ""
     },
     {
-     "id": 940126,
-     "level": "C1",
-     "pos": "noun",
-     "en": "deep learning",
-     "fa": ""
-    },
-    {
-     "id": 940127,
-     "level": "C1",
-     "pos": "noun",
-     "en": "neural network",
-     "fa": ""
-    },
-    {
      "id": 940128,
      "level": "B2",
      "pos": "noun",
      "en": "chatbot",
-     "fa": ""
-    },
-    {
-     "id": 940129,
-     "level": "C1",
-     "pos": "verb",
-     "en": "automate",
      "fa": ""
     },
     {
@@ -2786,24 +1750,10 @@
      "fa": ""
     },
     {
-     "id": 940131,
-     "level": "C1",
-     "pos": "noun",
-     "en": "big data",
-     "fa": ""
-    },
-    {
      "id": 940132,
      "level": "B2",
      "pos": "noun",
      "en": "cloud computing",
-     "fa": ""
-    },
-    {
-     "id": 940133,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "open source",
      "fa": ""
     },
     {
@@ -2828,66 +1778,10 @@
      "fa": ""
     },
     {
-     "id": 940137,
-     "level": "C1",
-     "pos": "noun",
-     "en": "malware",
-     "fa": ""
-    },
-    {
-     "id": 940138,
-     "level": "C1",
-     "pos": "noun",
-     "en": "phishing",
-     "fa": ""
-    },
-    {
      "id": 940139,
      "level": "B2",
      "pos": "noun",
      "en": "scam",
-     "fa": ""
-    },
-    {
-     "id": 940140,
-     "level": "C1",
-     "pos": "noun",
-     "en": "firewall",
-     "fa": ""
-    },
-    {
-     "id": 940141,
-     "level": "C1",
-     "pos": "noun",
-     "en": "data breach",
-     "fa": ""
-    },
-    {
-     "id": 704326,
-     "level": "C1",
-     "pos": "noun",
-     "en": "cyberattack",
-     "fa": ""
-    },
-    {
-     "id": 940142,
-     "level": "C1",
-     "pos": "noun",
-     "en": "digital footprint",
-     "fa": ""
-    },
-    {
-     "id": 940143,
-     "level": "C1",
-     "pos": "noun",
-     "en": "bandwidth",
-     "fa": ""
-    },
-    {
-     "id": 940144,
-     "level": "C1",
-     "pos": "noun",
-     "en": "connectivity",
      "fa": ""
     },
     {
@@ -2898,38 +1792,10 @@
      "fa": ""
     },
     {
-     "id": 940146,
-     "level": "C1",
-     "pos": "noun",
-     "en": "wearable",
-     "fa": ""
-    },
-    {
-     "id": 940147,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "biometric",
-     "fa": ""
-    },
-    {
-     "id": 940148,
-     "level": "C1",
-     "pos": "noun",
-     "en": "facial recognition",
-     "fa": ""
-    },
-    {
      "id": 940149,
      "level": "B2",
      "pos": "noun",
      "en": "virtual reality",
-     "fa": ""
-    },
-    {
-     "id": 940150,
-     "level": "C1",
-     "pos": "noun",
-     "en": "augmented reality",
      "fa": ""
     },
     {
@@ -2961,20 +1827,6 @@
      "fa": ""
     },
     {
-     "id": 940155,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "cutting-edge",
-     "fa": ""
-    },
-    {
-     "id": 940156,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "state-of-the-art",
-     "fa": ""
-    },
-    {
      "id": 940157,
      "level": "B2",
      "pos": "adjective",
@@ -2982,24 +1834,10 @@
      "fa": ""
     },
     {
-     "id": 940158,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "obsolete",
-     "fa": ""
-    },
-    {
      "id": 940159,
      "level": "B2",
      "pos": "adjective",
      "en": "outdated",
-     "fa": ""
-    },
-    {
-     "id": 940160,
-     "level": "C1",
-     "pos": "noun",
-     "en": "glitch",
      "fa": ""
     },
     {
@@ -3039,13 +1877,6 @@
      "fa": ""
     },
     {
-     "id": 704319,
-     "level": "C1",
-     "pos": "noun",
-     "en": "biodiversity",
-     "fa": ""
-    },
-    {
      "id": 704236,
      "level": "B2",
      "pos": "noun",
@@ -3078,13 +1909,6 @@
      "level": "B2",
      "pos": "noun",
      "en": "protection",
-     "fa": ""
-    },
-    {
-     "id": 704395,
-     "level": "C1",
-     "pos": "noun",
-     "en": "pollutant",
      "fa": ""
     },
     {
@@ -3137,38 +1961,10 @@
      "fa": ""
     },
     {
-     "id": 703783,
-     "level": "C1",
-     "pos": "verb",
-     "en": "sustain",
-     "fa": ""
-    },
-    {
-     "id": 704396,
-     "level": "C1",
-     "pos": "noun",
-     "en": "landfill",
-     "fa": ""
-    },
-    {
-     "id": 704318,
-     "level": "C1",
-     "pos": "noun",
-     "en": "deforestation",
-     "fa": ""
-    },
-    {
      "id": 704570,
      "level": "B2",
      "pos": "noun",
      "en": "glacier",
-     "fa": ""
-    },
-    {
-     "id": 702337,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "marine",
      "fa": ""
     },
     {
@@ -3186,24 +1982,10 @@
      "fa": ""
     },
     {
-     "id": 701752,
-     "level": "C1",
-     "pos": "noun",
-     "en": "grid",
-     "fa": ""
-    },
-    {
      "id": 700275,
      "level": "B1",
      "pos": "noun",
      "en": "atmosphere",
-     "fa": ""
-    },
-    {
-     "id": 703958,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "toxic",
      "fa": ""
     },
     {
@@ -3221,45 +2003,10 @@
      "fa": ""
     },
     {
-     "id": 701448,
-     "level": "C1",
-     "pos": "noun",
-     "en": "exploitation",
-     "fa": ""
-    },
-    {
-     "id": 703745,
-     "level": "C1",
-     "pos": "noun",
-     "en": "summit",
-     "fa": ""
-    },
-    {
-     "id": 700067,
-     "level": "C1",
-     "pos": "noun",
-     "en": "adaptation",
-     "fa": ""
-    },
-    {
-     "id": 500111,
-     "level": "C2",
-     "pos": "verb",
-     "en": "mitigate",
-     "fa": ""
-    },
-    {
      "id": 704512,
      "level": "B2",
      "pos": "noun",
      "en": "resilience",
-     "fa": ""
-    },
-    {
-     "id": 704169,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "vulnerable",
      "fa": ""
     },
     {
@@ -3312,20 +2059,6 @@
      "fa": ""
     },
     {
-     "id": 940168,
-     "level": "C1",
-     "pos": "noun",
-     "en": "hydropower",
-     "fa": ""
-    },
-    {
-     "id": 704317,
-     "level": "C1",
-     "pos": "noun",
-     "en": "fossil fuel",
-     "fa": ""
-    },
-    {
      "id": 940169,
      "level": "B2",
      "pos": "noun",
@@ -3337,34 +2070,6 @@
      "level": "B2",
      "pos": "noun",
      "en": "carbon emissions",
-     "fa": ""
-    },
-    {
-     "id": 704321,
-     "level": "C1",
-     "pos": "noun",
-     "en": "greenhouse gas",
-     "fa": ""
-    },
-    {
-     "id": 704322,
-     "level": "C1",
-     "pos": "noun",
-     "en": "carbon footprint",
-     "fa": ""
-    },
-    {
-     "id": 940171,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "carbon neutral",
-     "fa": ""
-    },
-    {
-     "id": 940172,
-     "level": "C1",
-     "pos": "noun",
-     "en": "net zero",
      "fa": ""
     },
     {
@@ -3382,27 +2087,6 @@
      "fa": ""
     },
     {
-     "id": 940175,
-     "level": "C1",
-     "pos": "verb",
-     "en": "contaminate",
-     "fa": ""
-    },
-    {
-     "id": 940176,
-     "level": "C1",
-     "pos": "noun",
-     "en": "contamination",
-     "fa": ""
-    },
-    {
-     "id": 940177,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "hazardous",
-     "fa": ""
-    },
-    {
      "id": 940178,
      "level": "B2",
      "pos": "noun",
@@ -3414,13 +2098,6 @@
      "level": "B2",
      "pos": "noun",
      "en": "ozone layer",
-     "fa": ""
-    },
-    {
-     "id": 940180,
-     "level": "C1",
-     "pos": "noun",
-     "en": "ecology",
      "fa": ""
     },
     {
@@ -3445,45 +2122,10 @@
      "fa": ""
     },
     {
-     "id": 940184,
-     "level": "C1",
-     "pos": "noun",
-     "en": "overfishing",
-     "fa": ""
-    },
-    {
-     "id": 940185,
-     "level": "C1",
-     "pos": "noun",
-     "en": "logging",
-     "fa": ""
-    },
-    {
-     "id": 940186,
-     "level": "C1",
-     "pos": "noun",
-     "en": "sea level rise",
-     "fa": ""
-    },
-    {
      "id": 940187,
      "level": "B2",
      "pos": "noun",
      "en": "polar ice caps",
-     "fa": ""
-    },
-    {
-     "id": 940188,
-     "level": "C1",
-     "pos": "noun",
-     "en": "soil erosion",
-     "fa": ""
-    },
-    {
-     "id": 940189,
-     "level": "C1",
-     "pos": "noun",
-     "en": "pesticide",
      "fa": ""
     },
     {
@@ -3494,31 +2136,10 @@
      "fa": ""
     },
     {
-     "id": 940191,
-     "level": "C1",
-     "pos": "noun",
-     "en": "scarcity",
-     "fa": ""
-    },
-    {
      "id": 940192,
      "level": "B2",
      "pos": "noun",
      "en": "natural resources",
-     "fa": ""
-    },
-    {
-     "id": 940193,
-     "level": "C1",
-     "pos": "noun",
-     "en": "depletion",
-     "fa": ""
-    },
-    {
-     "id": 940194,
-     "level": "C1",
-     "pos": "verb",
-     "en": "deplete",
      "fa": ""
     },
     {
@@ -3529,31 +2150,10 @@
      "fa": ""
     },
     {
-     "id": 940196,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "biodegradable",
-     "fa": ""
-    },
-    {
-     "id": 940197,
-     "level": "C1",
-     "pos": "noun",
-     "en": "waste management",
-     "fa": ""
-    },
-    {
      "id": 940198,
      "level": "B2",
      "pos": "noun",
      "en": "energy efficiency",
-     "fa": ""
-    },
-    {
-     "id": 940199,
-     "level": "C1",
-     "pos": "noun",
-     "en": "insulation",
      "fa": ""
     },
     {
@@ -3568,34 +2168,6 @@
      "level": "B2",
      "pos": "adjective",
      "en": "hybrid",
-     "fa": ""
-    },
-    {
-     "id": 940202,
-     "level": "C1",
-     "pos": "noun",
-     "en": "urban sprawl",
-     "fa": ""
-    },
-    {
-     "id": 940203,
-     "level": "C1",
-     "pos": "noun",
-     "en": "catastrophe",
-     "fa": ""
-    },
-    {
-     "id": 940204,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "resilient",
-     "fa": ""
-    },
-    {
-     "id": 940205,
-     "level": "C1",
-     "pos": "noun",
-     "en": "mitigation",
      "fa": ""
     }
    ]
@@ -3719,38 +2291,10 @@
      "fa": ""
     },
     {
-     "id": 704487,
-     "level": "C1",
-     "pos": "noun",
-     "en": "subconscious",
-     "fa": ""
-    },
-    {
-     "id": 700783,
-     "level": "C1",
-     "pos": "noun",
-     "en": "consciousness",
-     "fa": ""
-    },
-    {
-     "id": 702026,
-     "level": "C1",
-     "pos": "noun",
-     "en": "instinct",
-     "fa": ""
-    },
-    {
      "id": 704488,
      "level": "B2",
      "pos": "noun",
      "en": "intuition",
-     "fa": ""
-    },
-    {
-     "id": 700666,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "cognitive",
      "fa": ""
     },
     {
@@ -3796,13 +2340,6 @@
      "fa": ""
     },
     {
-     "id": 703988,
-     "level": "C1",
-     "pos": "noun",
-     "en": "trauma",
-     "fa": ""
-    },
-    {
      "id": 704511,
      "level": "B2",
      "pos": "noun",
@@ -3817,38 +2354,10 @@
      "fa": ""
     },
     {
-     "id": 700111,
-     "level": "C1",
-     "pos": "noun",
-     "en": "aggression",
-     "fa": ""
-    },
-    {
-     "id": 704489,
-     "level": "C1",
-     "pos": "noun",
-     "en": "empathy",
-     "fa": ""
-    },
-    {
      "id": 104369,
      "level": "B2",
      "pos": "noun",
      "en": "sympathy",
-     "fa": ""
-    },
-    {
-     "id": 700715,
-     "level": "C1",
-     "pos": "noun",
-     "en": "compassion",
-     "fa": ""
-    },
-    {
-     "id": 701768,
-     "level": "C1",
-     "pos": "noun",
-     "en": "guilt",
      "fa": ""
     },
     {
@@ -3866,38 +2375,10 @@
      "fa": ""
     },
     {
-     "id": 701753,
-     "level": "C1",
-     "pos": "noun",
-     "en": "grief",
-     "fa": ""
-    },
-    {
-     "id": 704602,
-     "level": "C1",
-     "pos": "noun",
-     "en": "bereavement",
-     "fa": ""
-    },
-    {
-     "id": 704201,
-     "level": "C1",
-     "pos": "noun",
-     "en": "well-being",
-     "fa": ""
-    },
-    {
      "id": 703338,
      "level": "B2",
      "pos": "noun",
      "en": "satisfaction",
-     "fa": ""
-    },
-    {
-     "id": 702653,
-     "level": "C1",
-     "pos": "noun",
-     "en": "optimism",
      "fa": ""
     },
     {
@@ -3943,13 +2424,6 @@
      "fa": ""
     },
     {
-     "id": 704514,
-     "level": "C1",
-     "pos": "noun",
-     "en": "procrastination",
-     "fa": ""
-    },
-    {
      "id": 704515,
      "level": "B2",
      "pos": "noun",
@@ -3992,13 +2466,6 @@
      "fa": ""
     },
     {
-     "id": 704499,
-     "level": "C1",
-     "pos": "noun",
-     "en": "reinforcement",
-     "fa": ""
-    },
-    {
      "id": 704003,
      "level": "B2",
      "pos": "verb",
@@ -4020,13 +2487,6 @@
      "fa": ""
     },
     {
-     "id": 102718,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "mature",
-     "fa": ""
-    },
-    {
      "id": 704341,
      "level": "B2",
      "pos": "noun",
@@ -4041,38 +2501,10 @@
      "fa": ""
     },
     {
-     "id": 704524,
-     "level": "C1",
-     "pos": "noun",
-     "en": "peer pressure",
-     "fa": ""
-    },
-    {
-     "id": 704520,
-     "level": "C1",
-     "pos": "noun",
-     "en": "mindfulness",
-     "fa": ""
-    },
-    {
-     "id": 700990,
-     "level": "C1",
-     "pos": "noun",
-     "en": "decision-making",
-     "fa": ""
-    },
-    {
      "id": 940206,
      "level": "B2",
      "pos": "noun",
      "en": "emotional intelligence",
-     "fa": ""
-    },
-    {
-     "id": 940207,
-     "level": "C1",
-     "pos": "noun",
-     "en": "cognitive bias",
      "fa": ""
     },
     {
@@ -4090,13 +2522,6 @@
      "fa": ""
     },
     {
-     "id": 940210,
-     "level": "C1",
-     "pos": "noun",
-     "en": "self-image",
-     "fa": ""
-    },
-    {
      "id": 940211,
      "level": "B2",
      "pos": "noun",
@@ -4108,13 +2533,6 @@
      "level": "B2",
      "pos": "noun",
      "en": "comfort zone",
-     "fa": ""
-    },
-    {
-     "id": 940213,
-     "level": "C1",
-     "pos": "noun",
-     "en": "intrinsic motivation",
      "fa": ""
     },
     {
@@ -4153,13 +2571,6 @@
      "fa": ""
     },
     {
-     "id": 940219,
-     "level": "C1",
-     "pos": "noun",
-     "en": "insecurity",
-     "fa": ""
-    },
-    {
      "id": 940220,
      "level": "B2",
      "pos": "noun",
@@ -4185,13 +2596,6 @@
      "level": "B2",
      "pos": "noun",
      "en": "gratitude",
-     "fa": ""
-    },
-    {
-     "id": 940224,
-     "level": "C1",
-     "pos": "noun",
-     "en": "fulfillment",
      "fa": ""
     },
     {
@@ -4223,13 +2627,6 @@
      "fa": ""
     },
     {
-     "id": 940230,
-     "level": "C1",
-     "pos": "noun",
-     "en": "conditioning",
-     "fa": ""
-    },
-    {
      "id": 940233,
      "level": "B2",
      "pos": "noun",
@@ -4248,27 +2645,6 @@
      "level": "B2",
      "pos": "noun",
      "en": "maturity",
-     "fa": ""
-    },
-    {
-     "id": 940237,
-     "level": "C1",
-     "pos": "verb",
-     "en": "conform",
-     "fa": ""
-    },
-    {
-     "id": 940238,
-     "level": "C1",
-     "pos": "noun",
-     "en": "persuasion",
-     "fa": ""
-    },
-    {
-     "id": 940239,
-     "level": "C1",
-     "pos": "noun",
-     "en": "defense mechanism",
      "fa": ""
     },
     {
@@ -4315,13 +2691,6 @@
      "fa": ""
     },
     {
-     "id": 702205,
-     "level": "C1",
-     "pos": "noun",
-     "en": "legislation",
-     "fa": ""
-    },
-    {
      "id": 703178,
      "level": "B2",
      "pos": "noun",
@@ -4336,20 +2705,6 @@
      "fa": ""
     },
     {
-     "id": 703313,
-     "level": "C1",
-     "pos": "noun",
-     "en": "ruling",
-     "fa": ""
-    },
-    {
-     "id": 700803,
-     "level": "C1",
-     "pos": "noun",
-     "en": "constitution",
-     "fa": ""
-    },
-    {
      "id": 701632,
      "level": "B2",
      "pos": "noun",
@@ -4357,31 +2712,10 @@
      "fa": ""
     },
     {
-     "id": 702224,
-     "level": "C1",
-     "pos": "noun",
-     "en": "liberty",
-     "fa": ""
-    },
-    {
-     "id": 702975,
-     "level": "C1",
-     "pos": "noun",
-     "en": "privilege",
-     "fa": ""
-    },
-    {
      "id": 702596,
      "level": "B2",
      "pos": "noun",
      "en": "obligation",
-     "fa": ""
-    },
-    {
-     "id": 702221,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "liable",
      "fa": ""
     },
     {
@@ -4399,94 +2733,10 @@
      "fa": ""
     },
     {
-     "id": 704126,
-     "level": "C1",
-     "pos": "noun",
-     "en": "verdict",
-     "fa": ""
-    },
-    {
-     "id": 702180,
-     "level": "C1",
-     "pos": "noun",
-     "en": "lawsuit",
-     "fa": ""
-    },
-    {
-     "id": 703734,
-     "level": "C1",
-     "pos": "verb",
-     "en": "sue",
-     "fa": ""
-    },
-    {
-     "id": 705336,
-     "level": "C1",
-     "pos": "other",
-     "en": "plaintiff",
-     "fa": ""
-    },
-    {
-     "id": 703025,
-     "level": "C1",
-     "pos": "noun",
-     "en": "prosecutor",
-     "fa": ""
-    },
-    {
-     "id": 703024,
-     "level": "C1",
-     "pos": "noun",
-     "en": "prosecution",
-     "fa": ""
-    },
-    {
-     "id": 700285,
-     "level": "C1",
-     "pos": "noun",
-     "en": "attorney",
-     "fa": ""
-    },
-    {
-     "id": 703859,
-     "level": "C1",
-     "pos": "noun",
-     "en": "testimony",
-     "fa": ""
-    },
-    {
-     "id": 703858,
-     "level": "C1",
-     "pos": "verb",
-     "en": "testify",
-     "fa": ""
-    },
-    {
      "id": 702005,
      "level": "B1",
      "pos": "adjective",
      "en": "innocent",
-     "fa": ""
-    },
-    {
-     "id": 700847,
-     "level": "C1",
-     "pos": "verb",
-     "en": "convict",
-     "fa": ""
-    },
-    {
-     "id": 700848,
-     "level": "C1",
-     "pos": "noun",
-     "en": "conviction",
-     "fa": ""
-    },
-    {
-     "id": 704340,
-     "level": "C1",
-     "pos": "verb",
-     "en": "acquit",
      "fa": ""
     },
     {
@@ -4497,38 +2747,10 @@
      "fa": ""
     },
     {
-     "id": 701937,
-     "level": "C1",
-     "pos": "noun",
-     "en": "imprisonment",
-     "fa": ""
-    },
-    {
-     "id": 101102,
-     "level": "C1",
-     "pos": "noun",
-     "en": "custody",
-     "fa": ""
-    },
-    {
-     "id": 700320,
-     "level": "C1",
-     "pos": "noun",
-     "en": "bail",
-     "fa": ""
-    },
-    {
      "id": 700235,
      "level": "B1",
      "pos": "noun",
      "en": "arrest",
-     "fa": ""
-    },
-    {
-     "id": 701074,
-     "level": "C1",
-     "pos": "noun",
-     "en": "detention",
      "fa": ""
     },
     {
@@ -4539,13 +2761,6 @@
      "fa": ""
     },
     {
-     "id": 700137,
-     "level": "C1",
-     "pos": "noun",
-     "en": "allegation",
-     "fa": ""
-    },
-    {
      "id": 702618,
      "level": "B2",
      "pos": "noun",
@@ -4553,101 +2768,10 @@
      "fa": ""
     },
     {
-     "id": 704148,
-     "level": "C1",
-     "pos": "noun",
-     "en": "violation",
-     "fa": ""
-    },
-    {
-     "id": 704147,
-     "level": "C1",
-     "pos": "verb",
-     "en": "violate",
-     "fa": ""
-    },
-    {
-     "id": 700732,
-     "level": "C1",
-     "pos": "noun",
-     "en": "compliance",
-     "fa": ""
-    },
-    {
-     "id": 701321,
-     "level": "C1",
-     "pos": "noun",
-     "en": "enforcement",
-     "fa": ""
-    },
-    {
-     "id": 700004,
-     "level": "C1",
-     "pos": "verb",
-     "en": "abolish",
-     "fa": ""
-    },
-    {
-     "id": 700162,
-     "level": "C1",
-     "pos": "verb",
-     "en": "amend",
-     "fa": ""
-    },
-    {
-     "id": 700163,
-     "level": "C1",
-     "pos": "noun",
-     "en": "amendment",
-     "fa": ""
-    },
-    {
-     "id": 702125,
-     "level": "C1",
-     "pos": "noun",
-     "en": "jurisdiction",
-     "fa": ""
-    },
-    {
-     "id": 702913,
-     "level": "C1",
-     "pos": "noun",
-     "en": "precedent",
-     "fa": ""
-    },
-    {
      "id": 700203,
      "level": "B2",
      "pos": "noun",
      "en": "appeal",
-     "fa": ""
-    },
-    {
-     "id": 702700,
-     "level": "C1",
-     "pos": "verb",
-     "en": "overturn",
-     "fa": ""
-    },
-    {
-     "id": 704088,
-     "level": "C1",
-     "pos": "verb",
-     "en": "uphold",
-     "fa": ""
-    },
-    {
-     "id": 703417,
-     "level": "C1",
-     "pos": "noun",
-     "en": "settlement",
-     "fa": ""
-    },
-    {
-     "id": 700719,
-     "level": "C1",
-     "pos": "noun",
-     "en": "compensation",
      "fa": ""
     },
     {
@@ -4679,52 +2803,10 @@
      "fa": ""
     },
     {
-     "id": 700860,
-     "level": "C1",
-     "pos": "noun",
-     "en": "copyright",
-     "fa": ""
-    },
-    {
-     "id": 702759,
-     "level": "C1",
-     "pos": "noun",
-     "en": "patent",
-     "fa": ""
-    },
-    {
-     "id": 703963,
-     "level": "C1",
-     "pos": "noun",
-     "en": "trademark",
-     "fa": ""
-    },
-    {
-     "id": 701134,
-     "level": "C1",
-     "pos": "noun",
-     "en": "discrimination",
-     "fa": ""
-    },
-    {
-     "id": 701357,
-     "level": "C1",
-     "pos": "noun",
-     "en": "equality",
-     "fa": ""
-    },
-    {
      "id": 500329,
      "level": "B1",
      "pos": "noun",
      "en": "justice",
-     "fa": ""
-    },
-    {
-     "id": 702001,
-     "level": "C1",
-     "pos": "noun",
-     "en": "injustice",
      "fa": ""
     },
     {
@@ -4756,80 +2838,10 @@
      "fa": ""
     },
     {
-     "id": 940247,
-     "level": "C1",
-     "pos": "noun",
-     "en": "right to privacy",
-     "fa": ""
-    },
-    {
-     "id": 940248,
-     "level": "C1",
-     "pos": "noun",
-     "en": "rule of law",
-     "fa": ""
-    },
-    {
      "id": 940250,
      "level": "B2",
      "pos": "noun",
      "en": "lawmaker",
-     "fa": ""
-    },
-    {
-     "id": 940251,
-     "level": "C1",
-     "pos": "noun",
-     "en": "statute",
-     "fa": ""
-    },
-    {
-     "id": 940252,
-     "level": "C1",
-     "pos": "verb",
-     "en": "repeal",
-     "fa": ""
-    },
-    {
-     "id": 940253,
-     "level": "C1",
-     "pos": "verb",
-     "en": "ratify",
-     "fa": ""
-    },
-    {
-     "id": 940256,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "legally binding",
-     "fa": ""
-    },
-    {
-     "id": 940257,
-     "level": "C1",
-     "pos": "noun",
-     "en": "entitlement",
-     "fa": ""
-    },
-    {
-     "id": 940258,
-     "level": "C1",
-     "pos": "noun",
-     "en": "liability",
-     "fa": ""
-    },
-    {
-     "id": 940260,
-     "level": "C1",
-     "pos": "noun",
-     "en": "infringement",
-     "fa": ""
-    },
-    {
-     "id": 940261,
-     "level": "C1",
-     "pos": "noun",
-     "en": "intellectual property",
      "fa": ""
     },
     {
@@ -4847,45 +2859,10 @@
      "fa": ""
     },
     {
-     "id": 940264,
-     "level": "C1",
-     "pos": "noun",
-     "en": "confidentiality",
-     "fa": ""
-    },
-    {
-     "id": 940265,
-     "level": "C1",
-     "pos": "noun",
-     "en": "defendant",
-     "fa": ""
-    },
-    {
-     "id": 940266,
-     "level": "C1",
-     "pos": "noun",
-     "en": "acquittal",
-     "fa": ""
-    },
-    {
      "id": 940268,
      "level": "B2",
      "pos": "noun",
      "en": "fair trial",
-     "fa": ""
-    },
-    {
-     "id": 940269,
-     "level": "C1",
-     "pos": "noun",
-     "en": "due process",
-     "fa": ""
-    },
-    {
-     "id": 940270,
-     "level": "C1",
-     "pos": "noun",
-     "en": "burden of proof",
      "fa": ""
     },
     {
@@ -4946,13 +2923,6 @@
      "fa": ""
     },
     {
-     "id": 700685,
-     "level": "C1",
-     "pos": "noun",
-     "en": "columnist",
-     "fa": ""
-    },
-    {
      "id": 702946,
      "level": "B1",
      "pos": "noun",
@@ -4964,13 +2934,6 @@
      "level": "B2",
      "pos": "noun",
      "en": "publisher",
-     "fa": ""
-    },
-    {
-     "id": 700619,
-     "level": "C1",
-     "pos": "noun",
-     "en": "circulation",
      "fa": ""
     },
     {
@@ -4995,59 +2958,10 @@
      "fa": ""
     },
     {
-     "id": 940284,
-     "level": "C1",
-     "pos": "noun",
-     "en": "objectivity",
-     "fa": ""
-    },
-    {
-     "id": 940285,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "impartial",
-     "fa": ""
-    },
-    {
-     "id": 700915,
-     "level": "C1",
-     "pos": "noun",
-     "en": "credibility",
-     "fa": ""
-    },
-    {
-     "id": 700916,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "credible",
-     "fa": ""
-    },
-    {
      "id": 940286,
      "level": "B2",
      "pos": "noun",
      "en": "misinformation",
-     "fa": ""
-    },
-    {
-     "id": 940287,
-     "level": "C1",
-     "pos": "noun",
-     "en": "disinformation",
-     "fa": ""
-    },
-    {
-     "id": 703017,
-     "level": "C1",
-     "pos": "noun",
-     "en": "propaganda",
-     "fa": ""
-    },
-    {
-     "id": 703314,
-     "level": "C1",
-     "pos": "noun",
-     "en": "rumour",
      "fa": ""
     },
     {
@@ -5065,34 +2979,6 @@
      "fa": ""
     },
     {
-     "id": 704127,
-     "level": "C1",
-     "pos": "verb",
-     "en": "verify",
-     "fa": ""
-    },
-    {
-     "id": 940289,
-     "level": "C1",
-     "pos": "noun",
-     "en": "verification",
-     "fa": ""
-    },
-    {
-     "id": 940290,
-     "level": "C1",
-     "pos": "noun",
-     "en": "censorship",
-     "fa": ""
-    },
-    {
-     "id": 940291,
-     "level": "C1",
-     "pos": "verb",
-     "en": "censor",
-     "fa": ""
-    },
-    {
      "id": 940292,
      "level": "B2",
      "pos": "noun",
@@ -5100,31 +2986,10 @@
      "fa": ""
     },
     {
-     "id": 940293,
-     "level": "C1",
-     "pos": "noun",
-     "en": "investigative journalism",
-     "fa": ""
-    },
-    {
      "id": 940294,
      "level": "B2",
      "pos": "noun",
      "en": "interviewee",
-     "fa": ""
-    },
-    {
-     "id": 701418,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "exclusive",
-     "fa": ""
-    },
-    {
-     "id": 940295,
-     "level": "C1",
-     "pos": "noun",
-     "en": "tabloid",
      "fa": ""
     },
     {
@@ -5142,13 +3007,6 @@
      "fa": ""
     },
     {
-     "id": 700872,
-     "level": "C1",
-     "pos": "noun",
-     "en": "correspondent",
-     "fa": ""
-    },
-    {
      "id": 940296,
      "level": "B2",
      "pos": "noun",
@@ -5160,41 +3018,6 @@
      "level": "B1",
      "pos": "noun",
      "en": "viewer",
-     "fa": ""
-    },
-    {
-     "id": 940297,
-     "level": "C1",
-     "pos": "noun",
-     "en": "readership",
-     "fa": ""
-    },
-    {
-     "id": 703710,
-     "level": "C1",
-     "pos": "noun",
-     "en": "subscriber",
-     "fa": ""
-    },
-    {
-     "id": 703711,
-     "level": "C1",
-     "pos": "noun",
-     "en": "subscription",
-     "fa": ""
-    },
-    {
-     "id": 940298,
-     "level": "C1",
-     "pos": "noun",
-     "en": "paywall",
-     "fa": ""
-    },
-    {
-     "id": 400043,
-     "level": "C1",
-     "pos": "other",
-     "en": "clickbait",
      "fa": ""
     },
     {
@@ -5212,66 +3035,10 @@
      "fa": ""
     },
     {
-     "id": 940301,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "sensational",
-     "fa": ""
-    },
-    {
-     "id": 940302,
-     "level": "C1",
-     "pos": "noun",
-     "en": "sensationalism",
-     "fa": ""
-    },
-    {
-     "id": 702325,
-     "level": "C1",
-     "pos": "verb",
-     "en": "manipulate",
-     "fa": ""
-    },
-    {
-     "id": 702326,
-     "level": "C1",
-     "pos": "noun",
-     "en": "manipulation",
-     "fa": ""
-    },
-    {
      "id": 940303,
      "level": "B2",
      "pos": "verb",
      "en": "mislead",
-     "fa": ""
-    },
-    {
-     "id": 702433,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "misleading",
-     "fa": ""
-    },
-    {
-     "id": 940304,
-     "level": "C1",
-     "pos": "verb",
-     "en": "retract",
-     "fa": ""
-    },
-    {
-     "id": 940305,
-     "level": "C1",
-     "pos": "noun",
-     "en": "retraction",
-     "fa": ""
-    },
-    {
-     "id": 700866,
-     "level": "C1",
-     "pos": "noun",
-     "en": "correction",
      "fa": ""
     },
     {
@@ -5282,45 +3049,10 @@
      "fa": ""
     },
     {
-     "id": 940306,
-     "level": "C1",
-     "pos": "noun",
-     "en": "op-ed",
-     "fa": ""
-    },
-    {
-     "id": 940307,
-     "level": "C1",
-     "pos": "noun",
-     "en": "whistleblower",
-     "fa": ""
-    },
-    {
-     "id": 702193,
-     "level": "C1",
-     "pos": "noun",
-     "en": "leak",
-     "fa": ""
-    },
-    {
      "id": 500293,
      "level": "B1",
      "pos": "verb",
      "en": "expose",
-     "fa": ""
-    },
-    {
-     "id": 940308,
-     "level": "C1",
-     "pos": "noun",
-     "en": "defamation",
-     "fa": ""
-    },
-    {
-     "id": 705334,
-     "level": "C1",
-     "pos": "other",
-     "en": "libel",
      "fa": ""
     },
     {
@@ -5345,20 +3077,6 @@
      "fa": ""
     },
     {
-     "id": 701315,
-     "level": "C1",
-     "pos": "verb",
-     "en": "endorse",
-     "fa": ""
-    },
-    {
-     "id": 701316,
-     "level": "C1",
-     "pos": "noun",
-     "en": "endorsement",
-     "fa": ""
-    },
-    {
      "id": 940310,
      "level": "B2",
      "pos": "noun",
@@ -5380,24 +3098,10 @@
      "fa": ""
     },
     {
-     "id": 940313,
-     "level": "C1",
-     "pos": "noun",
-     "en": "eyewitness",
-     "fa": ""
-    },
-    {
      "id": 940314,
      "level": "B2",
      "pos": "noun",
      "en": "mass media",
-     "fa": ""
-    },
-    {
-     "id": 940315,
-     "level": "C1",
-     "pos": "noun",
-     "en": "fact-checker",
      "fa": ""
     },
     {
@@ -5408,38 +3112,10 @@
      "fa": ""
     },
     {
-     "id": 940317,
-     "level": "C1",
-     "pos": "noun",
-     "en": "media literacy",
-     "fa": ""
-    },
-    {
-     "id": 940318,
-     "level": "C1",
-     "pos": "noun",
-     "en": "echo chamber",
-     "fa": ""
-    },
-    {
-     "id": 940319,
-     "level": "C1",
-     "pos": "noun",
-     "en": "filter bubble",
-     "fa": ""
-    },
-    {
      "id": 940320,
      "level": "B2",
      "pos": "noun",
      "en": "press release",
-     "fa": ""
-    },
-    {
-     "id": 940321,
-     "level": "C1",
-     "pos": "noun",
-     "en": "newsroom",
      "fa": ""
     },
     {
@@ -5464,24 +3140,10 @@
      "fa": ""
     },
     {
-     "id": 940325,
-     "level": "C1",
-     "pos": "noun",
-     "en": "journalistic integrity",
-     "fa": ""
-    },
-    {
      "id": 940326,
      "level": "B2",
      "pos": "noun",
      "en": "freedom of expression",
-     "fa": ""
-    },
-    {
-     "id": 940327,
-     "level": "C1",
-     "pos": "noun",
-     "en": "satire",
      "fa": ""
     },
     {
@@ -5499,52 +3161,10 @@
      "fa": ""
     },
     {
-     "id": 703193,
-     "level": "C1",
-     "pos": "noun",
-     "en": "reliability",
-     "fa": ""
-    },
-    {
-     "id": 940330,
-     "level": "C1",
-     "pos": "verb",
-     "en": "misreport",
-     "fa": ""
-    },
-    {
      "id": 940331,
      "level": "B2",
      "pos": "noun",
      "en": "false claim",
-     "fa": ""
-    },
-    {
-     "id": 940332,
-     "level": "C1",
-     "pos": "noun",
-     "en": "conspiracy theory",
-     "fa": ""
-    },
-    {
-     "id": 940333,
-     "level": "C1",
-     "pos": "verb",
-     "en": "debunk",
-     "fa": ""
-    },
-    {
-     "id": 940334,
-     "level": "C1",
-     "pos": "noun",
-     "en": "pundit",
-     "fa": ""
-    },
-    {
-     "id": 940335,
-     "level": "C1",
-     "pos": "noun",
-     "en": "paparazzi",
      "fa": ""
     },
     {
@@ -5563,20 +3183,6 @@
    "group": "life",
    "words": [
     {
-     "id": 102110,
-     "level": "C1",
-     "pos": "noun",
-     "en": "heritage",
-     "fa": ""
-    },
-    {
-     "id": 703284,
-     "level": "C1",
-     "pos": "noun",
-     "en": "ritual",
-     "fa": ""
-    },
-    {
      "id": 704445,
      "level": "B2",
      "pos": "noun",
@@ -5591,24 +3197,10 @@
      "fa": ""
     },
     {
-     "id": 940337,
-     "level": "C1",
-     "pos": "noun",
-     "en": "mythology",
-     "fa": ""
-    },
-    {
      "id": 100192,
      "level": "B2",
      "pos": "noun",
      "en": "ancestor",
-     "fa": ""
-    },
-    {
-     "id": 940338,
-     "level": "C1",
-     "pos": "noun",
-     "en": "ancestry",
      "fa": ""
     },
     {
@@ -5633,13 +3225,6 @@
      "fa": ""
     },
     {
-     "id": 940340,
-     "level": "C1",
-     "pos": "noun",
-     "en": "multiculturalism",
-     "fa": ""
-    },
-    {
      "id": 701378,
      "level": "B2",
      "pos": "adjective",
@@ -5651,13 +3236,6 @@
      "level": "B2",
      "pos": "noun",
      "en": "ethnicity",
-     "fa": ""
-    },
-    {
-     "id": 701964,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "indigenous",
      "fa": ""
     },
     {
@@ -5682,24 +3260,10 @@
      "fa": ""
     },
     {
-     "id": 703320,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "sacred",
-     "fa": ""
-    },
-    {
      "id": 704579,
      "level": "B2",
      "pos": "noun",
      "en": "pilgrimage",
-     "fa": ""
-    },
-    {
-     "id": 703795,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "symbolic",
      "fa": ""
     },
     {
@@ -5714,20 +3278,6 @@
      "level": "B2",
      "pos": "noun",
      "en": "masterpiece",
-     "fa": ""
-    },
-    {
-     "id": 940343,
-     "level": "C1",
-     "pos": "noun",
-     "en": "curator",
-     "fa": ""
-    },
-    {
-     "id": 940344,
-     "level": "C1",
-     "pos": "noun",
-     "en": "sculptor",
      "fa": ""
     },
     {
@@ -5773,31 +3323,10 @@
      "fa": ""
     },
     {
-     "id": 704128,
-     "level": "C1",
-     "pos": "noun",
-     "en": "verse",
-     "fa": ""
-    },
-    {
-     "id": 940345,
-     "level": "C1",
-     "pos": "noun",
-     "en": "playwright",
-     "fa": ""
-    },
-    {
      "id": 940346,
      "level": "B2",
      "pos": "noun",
      "en": "folk music",
-     "fa": ""
-    },
-    {
-     "id": 702161,
-     "level": "C1",
-     "pos": "noun",
-     "en": "landmark",
      "fa": ""
     },
     {
@@ -5822,13 +3351,6 @@
      "fa": ""
     },
     {
-     "id": 940347,
-     "level": "C1",
-     "pos": "noun",
-     "en": "relic",
-     "fa": ""
-    },
-    {
      "id": 940348,
      "level": "B2",
      "pos": "noun",
@@ -5840,13 +3362,6 @@
      "level": "B2",
      "pos": "noun",
      "en": "handicraft",
-     "fa": ""
-    },
-    {
-     "id": 940349,
-     "level": "C1",
-     "pos": "noun",
-     "en": "calligraphy",
      "fa": ""
     },
     {
@@ -5871,45 +3386,10 @@
      "fa": ""
     },
     {
-     "id": 940351,
-     "level": "C1",
-     "pos": "noun",
-     "en": "assimilation",
-     "fa": ""
-    },
-    {
-     "id": 104216,
-     "level": "C1",
-     "pos": "noun",
-     "en": "stereotype",
-     "fa": ""
-    },
-    {
-     "id": 104529,
-     "level": "C1",
-     "pos": "noun",
-     "en": "tolerance",
-     "fa": ""
-    },
-    {
-     "id": 705020,
-     "level": "C1",
-     "pos": "other",
-     "en": "taboo",
-     "fa": ""
-    },
-    {
      "id": 940352,
      "level": "B2",
      "pos": "noun",
      "en": "etiquette",
-     "fa": ""
-    },
-    {
-     "id": 702940,
-     "level": "C1",
-     "pos": "noun",
-     "en": "preservation",
      "fa": ""
     },
     {
@@ -5920,24 +3400,10 @@
      "fa": ""
     },
     {
-     "id": 703249,
-     "level": "C1",
-     "pos": "noun",
-     "en": "restoration",
-     "fa": ""
-    },
-    {
      "id": 940353,
      "level": "B2",
      "pos": "noun",
      "en": "world heritage site",
-     "fa": ""
-    },
-    {
-     "id": 940354,
-     "level": "C1",
-     "pos": "noun",
-     "en": "oral tradition",
      "fa": ""
     },
     {
@@ -5969,38 +3435,10 @@
      "fa": ""
     },
     {
-     "id": 940359,
-     "level": "C1",
-     "pos": "noun",
-     "en": "mosaic",
-     "fa": ""
-    },
-    {
-     "id": 940360,
-     "level": "C1",
-     "pos": "noun",
-     "en": "tapestry",
-     "fa": ""
-    },
-    {
-     "id": 940361,
-     "level": "C1",
-     "pos": "noun",
-     "en": "textile",
-     "fa": ""
-    },
-    {
      "id": 940362,
      "level": "B2",
      "pos": "noun",
      "en": "pottery",
-     "fa": ""
-    },
-    {
-     "id": 940363,
-     "level": "C1",
-     "pos": "noun",
-     "en": "ceramics",
      "fa": ""
     },
     {
@@ -6015,13 +3453,6 @@
      "level": "B2",
      "pos": "noun",
      "en": "tribe",
-     "fa": ""
-    },
-    {
-     "id": 704416,
-     "level": "C1",
-     "pos": "noun",
-     "en": "nomad",
      "fa": ""
     },
     {
@@ -6046,20 +3477,6 @@
      "fa": ""
     },
     {
-     "id": 700097,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "aesthetic",
-     "fa": ""
-    },
-    {
-     "id": 702019,
-     "level": "C1",
-     "pos": "noun",
-     "en": "inspiration",
-     "fa": ""
-    },
-    {
      "id": 702020,
      "level": "B2",
      "pos": "verb",
@@ -6074,13 +3491,6 @@
      "fa": ""
     },
     {
-     "id": 940365,
-     "level": "C1",
-     "pos": "noun",
-     "en": "craftsmanship",
-     "fa": ""
-    },
-    {
      "id": 940366,
      "level": "B2",
      "pos": "noun",
@@ -6088,24 +3498,10 @@
      "fa": ""
     },
     {
-     "id": 940367,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "customary",
-     "fa": ""
-    },
-    {
      "id": 940368,
      "level": "B2",
      "pos": "noun",
      "en": "cultural norms",
-     "fa": ""
-    },
-    {
-     "id": 940369,
-     "level": "C1",
-     "pos": "noun",
-     "en": "rite of passage",
      "fa": ""
     },
     {
@@ -6130,66 +3526,10 @@
      "fa": ""
     },
     {
-     "id": 940371,
-     "level": "C1",
-     "pos": "verb",
-     "en": "sculpt",
-     "fa": ""
-    },
-    {
-     "id": 940372,
-     "level": "C1",
-     "pos": "noun",
-     "en": "motif",
-     "fa": ""
-    },
-    {
-     "id": 940373,
-     "level": "C1",
-     "pos": "noun",
-     "en": "artisan",
-     "fa": ""
-    },
-    {
-     "id": 940374,
-     "level": "C1",
-     "pos": "noun",
-     "en": "embroidery",
-     "fa": ""
-    },
-    {
-     "id": 940375,
-     "level": "C1",
-     "pos": "noun",
-     "en": "ornament",
-     "fa": ""
-    },
-    {
-     "id": 940376,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "ancestral",
-     "fa": ""
-    },
-    {
      "id": 704451,
      "level": "B2",
      "pos": "noun",
      "en": "lineage",
-     "fa": ""
-    },
-    {
-     "id": 940377,
-     "level": "C1",
-     "pos": "noun",
-     "en": "reverence",
-     "fa": ""
-    },
-    {
-     "id": 940378,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "ceremonial",
      "fa": ""
     }
    ]
@@ -6222,34 +3562,6 @@
      "fa": ""
     },
     {
-     "id": 704786,
-     "level": "C1",
-     "pos": "other",
-     "en": "malnutrition",
-     "fa": ""
-    },
-    {
-     "id": 940380,
-     "level": "C1",
-     "pos": "noun",
-     "en": "starvation",
-     "fa": ""
-    },
-    {
-     "id": 701973,
-     "level": "C1",
-     "pos": "noun",
-     "en": "inequality",
-     "fa": ""
-    },
-    {
-     "id": 701879,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "humanitarian",
-     "fa": ""
-    },
-    {
      "id": 700118,
      "level": "B2",
      "pos": "noun",
@@ -6271,24 +3583,10 @@
      "fa": ""
     },
     {
-     "id": 701184,
-     "level": "C1",
-     "pos": "noun",
-     "en": "donor",
-     "fa": ""
-    },
-    {
      "id": 703165,
      "level": "B2",
      "pos": "noun",
      "en": "refugee",
-     "fa": ""
-    },
-    {
-     "id": 700272,
-     "level": "C1",
-     "pos": "noun",
-     "en": "asylum",
      "fa": ""
     },
     {
@@ -6306,13 +3604,6 @@
      "fa": ""
     },
     {
-     "id": 702410,
-     "level": "C1",
-     "pos": "noun",
-     "en": "migration",
-     "fa": ""
-    },
-    {
      "id": 701921,
      "level": "B2",
      "pos": "noun",
@@ -6327,59 +3618,10 @@
      "fa": ""
     },
     {
-     "id": 940383,
-     "level": "C1",
-     "pos": "verb",
-     "en": "emigrate",
-     "fa": ""
-    },
-    {
-     "id": 940384,
-     "level": "C1",
-     "pos": "noun",
-     "en": "deportation",
-     "fa": ""
-    },
-    {
-     "id": 940385,
-     "level": "C1",
-     "pos": "noun",
-     "en": "displacement",
-     "fa": ""
-    },
-    {
-     "id": 940386,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "displaced",
-     "fa": ""
-    },
-    {
-     "id": 940387,
-     "level": "C1",
-     "pos": "noun",
-     "en": "peacekeeping",
-     "fa": ""
-    },
-    {
-     "id": 701108,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "diplomatic",
-     "fa": ""
-    },
-    {
      "id": 703856,
      "level": "B2",
      "pos": "noun",
      "en": "terrorist",
-     "fa": ""
-    },
-    {
-     "id": 701696,
-     "level": "C1",
-     "pos": "noun",
-     "en": "genocide",
      "fa": ""
     },
     {
@@ -6397,31 +3639,10 @@
      "fa": ""
     },
     {
-     "id": 940388,
-     "level": "C1",
-     "pos": "noun",
-     "en": "human trafficking",
-     "fa": ""
-    },
-    {
-     "id": 703519,
-     "level": "C1",
-     "pos": "noun",
-     "en": "slavery",
-     "fa": ""
-    },
-    {
      "id": 940389,
      "level": "B2",
      "pos": "noun",
      "en": "child labour",
-     "fa": ""
-    },
-    {
-     "id": 940390,
-     "level": "C1",
-     "pos": "noun",
-     "en": "sweatshop",
      "fa": ""
     },
     {
@@ -6446,34 +3667,6 @@
      "fa": ""
     },
     {
-     "id": 940393,
-     "level": "C1",
-     "pos": "noun",
-     "en": "debt relief",
-     "fa": ""
-    },
-    {
-     "id": 701354,
-     "level": "C1",
-     "pos": "noun",
-     "en": "epidemic",
-     "fa": ""
-    },
-    {
-     "id": 704301,
-     "level": "C1",
-     "pos": "noun",
-     "en": "pandemic",
-     "fa": ""
-    },
-    {
-     "id": 702678,
-     "level": "C1",
-     "pos": "noun",
-     "en": "outbreak",
-     "fa": ""
-    },
-    {
      "id": 704303,
      "level": "B2",
      "pos": "noun",
@@ -6481,31 +3674,10 @@
      "fa": ""
     },
     {
-     "id": 940394,
-     "level": "C1",
-     "pos": "noun",
-     "en": "sanitation",
-     "fa": ""
-    },
-    {
      "id": 940395,
      "level": "B2",
      "pos": "noun",
      "en": "clean water",
-     "fa": ""
-    },
-    {
-     "id": 702251,
-     "level": "C1",
-     "pos": "noun",
-     "en": "literacy",
-     "fa": ""
-    },
-    {
-     "id": 940396,
-     "level": "C1",
-     "pos": "noun",
-     "en": "illiteracy",
      "fa": ""
     },
     {
@@ -6530,52 +3702,10 @@
      "fa": ""
     },
     {
-     "id": 103355,
-     "level": "C1",
-     "pos": "noun",
-     "en": "prejudice",
-     "fa": ""
-    },
-    {
-     "id": 940398,
-     "level": "C1",
-     "pos": "noun",
-     "en": "oppression",
-     "fa": ""
-    },
-    {
-     "id": 940399,
-     "level": "C1",
-     "pos": "noun",
-     "en": "persecution",
-     "fa": ""
-    },
-    {
      "id": 940400,
      "level": "B2",
      "pos": "noun",
      "en": "natural disaster",
-     "fa": ""
-    },
-    {
-     "id": 940401,
-     "level": "C1",
-     "pos": "noun",
-     "en": "overpopulation",
-     "fa": ""
-    },
-    {
-     "id": 940402,
-     "level": "C1",
-     "pos": "noun",
-     "en": "urbanisation",
-     "fa": ""
-    },
-    {
-     "id": 940403,
-     "level": "C1",
-     "pos": "noun",
-     "en": "slum",
      "fa": ""
     },
     {
@@ -6600,20 +3730,6 @@
      "fa": ""
     },
     {
-     "id": 703559,
-     "level": "C1",
-     "pos": "noun",
-     "en": "solidarity",
-     "fa": ""
-    },
-    {
-     "id": 940407,
-     "level": "C1",
-     "pos": "noun",
-     "en": "sustainable development",
-     "fa": ""
-    },
-    {
      "id": 701712,
      "level": "B1",
      "pos": "adjective",
@@ -6625,13 +3741,6 @@
      "level": "B1",
      "pos": "adjective",
      "en": "worldwide",
-     "fa": ""
-    },
-    {
-     "id": 701880,
-     "level": "C1",
-     "pos": "noun",
-     "en": "humanity",
      "fa": ""
     },
     {
@@ -6653,27 +3762,6 @@
      "level": "B2",
      "pos": "noun",
      "en": "life expectancy",
-     "fa": ""
-    },
-    {
-     "id": 701380,
-     "level": "C1",
-     "pos": "verb",
-     "en": "evacuate",
-     "fa": ""
-    },
-    {
-     "id": 700549,
-     "level": "C1",
-     "pos": "noun",
-     "en": "casualty",
-     "fa": ""
-    },
-    {
-     "id": 700626,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "civilian",
      "fa": ""
     },
     {
@@ -6712,27 +3800,6 @@
      "fa": ""
     },
     {
-     "id": 940412,
-     "level": "C1",
-     "pos": "noun",
-     "en": "human development",
-     "fa": ""
-    },
-    {
-     "id": 940413,
-     "level": "C1",
-     "pos": "noun",
-     "en": "poverty line",
-     "fa": ""
-    },
-    {
-     "id": 940414,
-     "level": "C1",
-     "pos": "noun",
-     "en": "income inequality",
-     "fa": ""
-    },
-    {
      "id": 940415,
      "level": "B2",
      "pos": "noun",
@@ -6751,34 +3818,6 @@
      "level": "B2",
      "pos": "noun",
      "en": "peace treaty",
-     "fa": ""
-    },
-    {
-     "id": 940418,
-     "level": "C1",
-     "pos": "noun",
-     "en": "war crime",
-     "fa": ""
-    },
-    {
-     "id": 940419,
-     "level": "C1",
-     "pos": "verb",
-     "en": "persecute",
-     "fa": ""
-    },
-    {
-     "id": 940420,
-     "level": "C1",
-     "pos": "verb",
-     "en": "oppress",
-     "fa": ""
-    },
-    {
-     "id": 940421,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "marginalised",
      "fa": ""
     },
     {
@@ -6821,13 +3860,6 @@
      "level": "B2",
      "pos": "noun",
      "en": "global issue",
-     "fa": ""
-    },
-    {
-     "id": 940427,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "cross-border",
      "fa": ""
     }
    ]
@@ -7371,13 +4403,6 @@
      "fa": ""
     },
     {
-     "id": 950053,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "hereditary",
-     "fa": ""
-    },
-    {
      "id": 950054,
      "level": "B2",
      "pos": "adjective",
@@ -7820,13 +4845,6 @@
      "fa": ""
     },
     {
-     "id": 950101,
-     "level": "C1",
-     "pos": "noun",
-     "en": "curriculum",
-     "fa": ""
-    },
-    {
      "id": 950102,
      "level": "B2",
      "pos": "noun",
@@ -7887,13 +4905,6 @@
      "level": "B2",
      "pos": "noun",
      "en": "bibliography",
-     "fa": ""
-    },
-    {
-     "id": 950109,
-     "level": "C1",
-     "pos": "noun",
-     "en": "plagiarism",
      "fa": ""
     },
     {
@@ -8314,13 +5325,6 @@
      "level": "B2",
      "pos": "verb",
      "en": "submit",
-     "fa": ""
-    },
-    {
-     "id": 950153,
-     "level": "C1",
-     "pos": "verb",
-     "en": "plagiarise",
      "fa": ""
     },
     {
@@ -14282,13 +11286,6 @@
      "fa": ""
     },
     {
-     "id": 950777,
-     "level": "C1",
-     "pos": "verb",
-     "en": "attribute",
-     "fa": ""
-    },
-    {
      "id": 950778,
      "level": "B2",
      "pos": "verb",
@@ -14314,27 +11311,6 @@
      "level": "B2",
      "pos": "verb",
      "en": "consist",
-     "fa": ""
-    },
-    {
-     "id": 950781,
-     "level": "C1",
-     "pos": "verb",
-     "en": "constitute",
-     "fa": ""
-    },
-    {
-     "id": 950782,
-     "level": "C1",
-     "pos": "verb",
-     "en": "contradict",
-     "fa": ""
-    },
-    {
-     "id": 950783,
-     "level": "C1",
-     "pos": "verb",
-     "en": "derive",
      "fa": ""
     },
     {
@@ -14450,24 +11426,10 @@
      "fa": ""
     },
     {
-     "id": 950798,
-     "level": "C1",
-     "pos": "verb",
-     "en": "presume",
-     "fa": ""
-    },
-    {
      "id": 950799,
      "level": "B2",
      "pos": "verb",
      "en": "rely",
-     "fa": ""
-    },
-    {
-     "id": 950800,
-     "level": "C1",
-     "pos": "verb",
-     "en": "reinforce",
      "fa": ""
     },
     {
@@ -14485,13 +11447,6 @@
      "fa": ""
     },
     {
-     "id": 950803,
-     "level": "C1",
-     "pos": "verb",
-     "en": "retain",
-     "fa": ""
-    },
-    {
      "id": 950804,
      "level": "B2",
      "pos": "verb",
@@ -14506,13 +11461,6 @@
      "fa": ""
     },
     {
-     "id": 950806,
-     "level": "C1",
-     "pos": "verb",
-     "en": "specify",
-     "fa": ""
-    },
-    {
      "id": 950807,
      "level": "B2",
      "pos": "verb",
@@ -14524,13 +11472,6 @@
      "level": "B2",
      "pos": "verb",
      "en": "transform",
-     "fa": ""
-    },
-    {
-     "id": 950809,
-     "level": "C1",
-     "pos": "verb",
-     "en": "undertake",
      "fa": ""
     },
     {
@@ -14555,20 +11496,6 @@
      "fa": ""
     },
     {
-     "id": 950813,
-     "level": "C1",
-     "pos": "verb",
-     "en": "advocate",
-     "fa": ""
-    },
-    {
-     "id": 950814,
-     "level": "C1",
-     "pos": "verb",
-     "en": "allocate",
-     "fa": ""
-    },
-    {
      "id": 950815,
      "level": "B2",
      "pos": "verb",
@@ -14587,48 +11514,6 @@
      "level": "B2",
      "pos": "verb",
      "en": "benefit",
-     "fa": ""
-    },
-    {
-     "id": 950818,
-     "level": "C1",
-     "pos": "verb",
-     "en": "commence",
-     "fa": ""
-    },
-    {
-     "id": 950819,
-     "level": "C1",
-     "pos": "verb",
-     "en": "compensate",
-     "fa": ""
-    },
-    {
-     "id": 950820,
-     "level": "C1",
-     "pos": "verb",
-     "en": "compile",
-     "fa": ""
-    },
-    {
-     "id": 950821,
-     "level": "C1",
-     "pos": "verb",
-     "en": "complement",
-     "fa": ""
-    },
-    {
-     "id": 950822,
-     "level": "C1",
-     "pos": "verb",
-     "en": "comprise",
-     "fa": ""
-    },
-    {
-     "id": 950823,
-     "level": "C1",
-     "pos": "verb",
-     "en": "conceive",
      "fa": ""
     },
     {
@@ -14653,13 +11538,6 @@
      "fa": ""
     },
     {
-     "id": 950827,
-     "level": "C1",
-     "pos": "verb",
-     "en": "coordinate",
-     "fa": ""
-    },
-    {
      "id": 950828,
      "level": "B2",
      "pos": "verb",
@@ -14674,20 +11552,6 @@
      "fa": ""
     },
     {
-     "id": 950829,
-     "level": "C1",
-     "pos": "verb",
-     "en": "depict",
-     "fa": ""
-    },
-    {
-     "id": 950830,
-     "level": "C1",
-     "pos": "verb",
-     "en": "deviate",
-     "fa": ""
-    },
-    {
      "id": 950831,
      "level": "B2",
      "pos": "verb",
@@ -14695,38 +11559,10 @@
      "fa": ""
     },
     {
-     "id": 950832,
-     "level": "C1",
-     "pos": "verb",
-     "en": "differentiate",
-     "fa": ""
-    },
-    {
-     "id": 950833,
-     "level": "C1",
-     "pos": "verb",
-     "en": "diminish",
-     "fa": ""
-    },
-    {
-     "id": 950834,
-     "level": "C1",
-     "pos": "verb",
-     "en": "discriminate",
-     "fa": ""
-    },
-    {
      "id": 950835,
      "level": "B2",
      "pos": "verb",
      "en": "display",
-     "fa": ""
-    },
-    {
-     "id": 950836,
-     "level": "C1",
-     "pos": "verb",
-     "en": "dispose",
      "fa": ""
     },
     {
@@ -14758,38 +11594,10 @@
      "fa": ""
     },
     {
-     "id": 950841,
-     "level": "C1",
-     "pos": "verb",
-     "en": "enhance",
-     "fa": ""
-    },
-    {
      "id": 950842,
      "level": "B2",
      "pos": "verb",
      "en": "ensure",
-     "fa": ""
-    },
-    {
-     "id": 950843,
-     "level": "C1",
-     "pos": "verb",
-     "en": "enforce",
-     "fa": ""
-    },
-    {
-     "id": 950844,
-     "level": "C1",
-     "pos": "verb",
-     "en": "facilitate",
-     "fa": ""
-    },
-    {
-     "id": 950845,
-     "level": "C1",
-     "pos": "verb",
-     "en": "formulate",
      "fa": ""
     },
     {
@@ -14804,27 +11612,6 @@
      "level": "B2",
      "pos": "verb",
      "en": "implement",
-     "fa": ""
-    },
-    {
-     "id": 950848,
-     "level": "C1",
-     "pos": "verb",
-     "en": "incorporate",
-     "fa": ""
-    },
-    {
-     "id": 950849,
-     "level": "C1",
-     "pos": "verb",
-     "en": "initiate",
-     "fa": ""
-    },
-    {
-     "id": 950850,
-     "level": "C1",
-     "pos": "verb",
-     "en": "integrate",
      "fa": ""
     },
     {
@@ -14870,13 +11657,6 @@
      "fa": ""
     },
     {
-     "id": 950857,
-     "level": "C1",
-     "pos": "verb",
-     "en": "oversee",
-     "fa": ""
-    },
-    {
      "id": 950858,
      "level": "B2",
      "pos": "verb",
@@ -14902,20 +11682,6 @@
      "level": "B1",
      "pos": "verb",
      "en": "respond",
-     "fa": ""
-    },
-    {
-     "id": 950861,
-     "level": "C1",
-     "pos": "verb",
-     "en": "supplement",
-     "fa": ""
-    },
-    {
-     "id": 950862,
-     "level": "C1",
-     "pos": "verb",
-     "en": "suppress",
      "fa": ""
     },
     {
@@ -14947,45 +11713,10 @@
      "fa": ""
     },
     {
-     "id": 950866,
-     "level": "C1",
-     "pos": "verb",
-     "en": "terminate",
-     "fa": ""
-    },
-    {
      "id": 950867,
      "level": "B2",
      "pos": "verb",
      "en": "trace",
-     "fa": ""
-    },
-    {
-     "id": 950868,
-     "level": "C1",
-     "pos": "verb",
-     "en": "transmit",
-     "fa": ""
-    },
-    {
-     "id": 950869,
-     "level": "C1",
-     "pos": "verb",
-     "en": "underlie",
-     "fa": ""
-    },
-    {
-     "id": 950870,
-     "level": "C1",
-     "pos": "verb",
-     "en": "undermine",
-     "fa": ""
-    },
-    {
-     "id": 950871,
-     "level": "C1",
-     "pos": "verb",
-     "en": "utilise",
      "fa": ""
     },
     {
@@ -15011,24 +11742,10 @@
      "fa": ""
     },
     {
-     "id": 950874,
-     "level": "C1",
-     "pos": "noun",
-     "en": "consensus",
-     "fa": ""
-    },
-    {
      "id": 950875,
      "level": "B2",
      "pos": "noun",
      "en": "consequence",
-     "fa": ""
-    },
-    {
-     "id": 950876,
-     "level": "C1",
-     "pos": "noun",
-     "en": "constraint",
      "fa": ""
     },
     {
@@ -15053,24 +11770,10 @@
      "fa": ""
     },
     {
-     "id": 950880,
-     "level": "C1",
-     "pos": "noun",
-     "en": "criterion",
-     "fa": ""
-    },
-    {
      "id": 950881,
      "level": "B2",
      "pos": "noun",
      "en": "definition",
-     "fa": ""
-    },
-    {
-     "id": 950882,
-     "level": "C1",
-     "pos": "noun",
-     "en": "derivation",
      "fa": ""
     },
     {
@@ -15109,13 +11812,6 @@
      "fa": ""
     },
     {
-     "id": 950887,
-     "level": "C1",
-     "pos": "noun",
-     "en": "framework",
-     "fa": ""
-    },
-    {
      "id": 950888,
      "level": "B2",
      "pos": "noun",
@@ -15137,13 +11833,6 @@
      "fa": ""
     },
     {
-     "id": 950891,
-     "level": "C1",
-     "pos": "noun",
-     "en": "incentive",
-     "fa": ""
-    },
-    {
      "id": 950892,
      "level": "B2",
      "pos": "noun",
@@ -15155,13 +11844,6 @@
      "level": "B2",
      "pos": "noun",
      "en": "individual",
-     "fa": ""
-    },
-    {
-     "id": 950894,
-     "level": "C1",
-     "pos": "noun",
-     "en": "initiative",
      "fa": ""
     },
     {
@@ -15179,24 +11861,10 @@
      "fa": ""
     },
     {
-     "id": 950897,
-     "level": "C1",
-     "pos": "noun",
-     "en": "mechanism",
-     "fa": ""
-    },
-    {
      "id": 950898,
      "level": "B2",
      "pos": "noun",
      "en": "method",
-     "fa": ""
-    },
-    {
-     "id": 950899,
-     "level": "C1",
-     "pos": "noun",
-     "en": "parameter",
      "fa": ""
     },
     {
@@ -15211,13 +11879,6 @@
      "level": "B2",
      "pos": "noun",
      "en": "phase",
-     "fa": ""
-    },
-    {
-     "id": 950902,
-     "level": "C1",
-     "pos": "noun",
-     "en": "phenomenon",
      "fa": ""
     },
     {
@@ -15256,13 +11917,6 @@
      "fa": ""
     },
     {
-     "id": 950908,
-     "level": "C1",
-     "pos": "noun",
-     "en": "rationale",
-     "fa": ""
-    },
-    {
      "id": 500375,
      "level": "B1",
      "pos": "noun",
@@ -15281,13 +11935,6 @@
      "level": "B2",
      "pos": "noun",
      "en": "role",
-     "fa": ""
-    },
-    {
-     "id": 950911,
-     "level": "C1",
-     "pos": "noun",
-     "en": "scope",
      "fa": ""
     },
     {
@@ -15361,31 +12008,10 @@
      "fa": ""
     },
     {
-     "id": 950920,
-     "level": "C1",
-     "pos": "noun",
-     "en": "abstraction",
-     "fa": ""
-    },
-    {
-     "id": 950921,
-     "level": "C1",
-     "pos": "noun",
-     "en": "accumulation",
-     "fa": ""
-    },
-    {
      "id": 950922,
      "level": "B2",
      "pos": "noun",
      "en": "alternative",
-     "fa": ""
-    },
-    {
-     "id": 950923,
-     "level": "C1",
-     "pos": "noun",
-     "en": "ambiguity",
      "fa": ""
     },
     {
@@ -15417,24 +12043,10 @@
      "fa": ""
     },
     {
-     "id": 950927,
-     "level": "C1",
-     "pos": "noun",
-     "en": "classification",
-     "fa": ""
-    },
-    {
      "id": 950928,
      "level": "B2",
      "pos": "noun",
      "en": "clarity",
-     "fa": ""
-    },
-    {
-     "id": 950929,
-     "level": "C1",
-     "pos": "noun",
-     "en": "coherence",
      "fa": ""
     },
     {
@@ -15459,59 +12071,10 @@
      "fa": ""
     },
     {
-     "id": 950933,
-     "level": "C1",
-     "pos": "noun",
-     "en": "consistency",
-     "fa": ""
-    },
-    {
-     "id": 950934,
-     "level": "C1",
-     "pos": "noun",
-     "en": "controversy",
-     "fa": ""
-    },
-    {
-     "id": 950936,
-     "level": "C1",
-     "pos": "noun",
-     "en": "deficiency",
-     "fa": ""
-    },
-    {
      "id": 950937,
      "level": "B2",
      "pos": "noun",
      "en": "dimension",
-     "fa": ""
-    },
-    {
-     "id": 950938,
-     "level": "C1",
-     "pos": "noun",
-     "en": "discourse",
-     "fa": ""
-    },
-    {
-     "id": 950939,
-     "level": "C1",
-     "pos": "noun",
-     "en": "disparity",
-     "fa": ""
-    },
-    {
-     "id": 950940,
-     "level": "C1",
-     "pos": "noun",
-     "en": "domain",
-     "fa": ""
-    },
-    {
-     "id": 950941,
-     "level": "C1",
-     "pos": "noun",
-     "en": "dynamics",
      "fa": ""
     },
     {
@@ -15526,13 +12089,6 @@
      "level": "B2",
      "pos": "noun",
      "en": "equation",
-     "fa": ""
-    },
-    {
-     "id": 950944,
-     "level": "C1",
-     "pos": "noun",
-     "en": "equivalent",
      "fa": ""
     },
     {
@@ -15578,13 +12134,6 @@
      "fa": ""
     },
     {
-     "id": 950951,
-     "level": "C1",
-     "pos": "noun",
-     "en": "fluctuation",
-     "fa": ""
-    },
-    {
      "id": 950952,
      "level": "B2",
      "pos": "noun",
@@ -15592,31 +12141,10 @@
      "fa": ""
     },
     {
-     "id": 950953,
-     "level": "C1",
-     "pos": "noun",
-     "en": "hierarchy",
-     "fa": ""
-    },
-    {
-     "id": 950954,
-     "level": "C1",
-     "pos": "noun",
-     "en": "incidence",
-     "fa": ""
-    },
-    {
      "id": 950955,
      "level": "B2",
      "pos": "noun",
      "en": "insight",
-     "fa": ""
-    },
-    {
-     "id": 950956,
-     "level": "C1",
-     "pos": "noun",
-     "en": "integrity",
      "fa": ""
     },
     {
@@ -15634,20 +12162,6 @@
      "fa": ""
     },
     {
-     "id": 950959,
-     "level": "C1",
-     "pos": "noun",
-     "en": "intervention",
-     "fa": ""
-    },
-    {
-     "id": 950960,
-     "level": "C1",
-     "pos": "noun",
-     "en": "justification",
-     "fa": ""
-    },
-    {
      "id": 950961,
      "level": "B2",
      "pos": "noun",
@@ -15662,38 +12176,10 @@
      "fa": ""
     },
     {
-     "id": 950963,
-     "level": "C1",
-     "pos": "noun",
-     "en": "norm",
-     "fa": ""
-    },
-    {
      "id": 950964,
      "level": "B2",
      "pos": "noun",
      "en": "notion",
-     "fa": ""
-    },
-    {
-     "id": 950965,
-     "level": "C1",
-     "pos": "noun",
-     "en": "orientation",
-     "fa": ""
-    },
-    {
-     "id": 950966,
-     "level": "C1",
-     "pos": "noun",
-     "en": "paradigm",
-     "fa": ""
-    },
-    {
-     "id": 950967,
-     "level": "C1",
-     "pos": "noun",
-     "en": "paradox",
      "fa": ""
     },
     {
@@ -15711,20 +12197,6 @@
      "fa": ""
     },
     {
-     "id": 950969,
-     "level": "C1",
-     "pos": "noun",
-     "en": "predecessor",
-     "fa": ""
-    },
-    {
-     "id": 950970,
-     "level": "C1",
-     "pos": "noun",
-     "en": "premise",
-     "fa": ""
-    },
-    {
      "id": 950971,
      "level": "B2",
      "pos": "noun",
@@ -15736,13 +12208,6 @@
      "level": "B2",
      "pos": "noun",
      "en": "prospect",
-     "fa": ""
-    },
-    {
-     "id": 950973,
-     "level": "C1",
-     "pos": "noun",
-     "en": "ratio",
      "fa": ""
     },
     {
@@ -15795,20 +12260,6 @@
      "fa": ""
     },
     {
-     "id": 950980,
-     "level": "C1",
-     "pos": "noun",
-     "en": "substitute",
-     "fa": ""
-    },
-    {
-     "id": 950981,
-     "level": "C1",
-     "pos": "noun",
-     "en": "threshold",
-     "fa": ""
-    },
-    {
      "id": 950982,
      "level": "B2",
      "pos": "noun",
@@ -15856,13 +12307,6 @@
      "level": "B2",
      "pos": "adjective",
      "en": "approximate",
-     "fa": ""
-    },
-    {
-     "id": 950987,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "arbitrary",
      "fa": ""
     },
     {
@@ -15971,24 +12415,10 @@
      "fa": ""
     },
     {
-     "id": 951002,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "elaborate",
-     "fa": ""
-    },
-    {
      "id": 951003,
      "level": "B2",
      "pos": "adjective",
      "en": "essential",
-     "fa": ""
-    },
-    {
-     "id": 951004,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "explicit",
      "fa": ""
     },
     {
@@ -16027,24 +12457,10 @@
      "fa": ""
     },
     {
-     "id": 951010,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "implicit",
-     "fa": ""
-    },
-    {
      "id": 951011,
      "level": "B2",
      "pos": "adjective",
      "en": "inevitable",
-     "fa": ""
-    },
-    {
-     "id": 951012,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "inherent",
      "fa": ""
     },
     {
@@ -16069,24 +12485,10 @@
      "fa": ""
     },
     {
-     "id": 951016,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "legitimate",
-     "fa": ""
-    },
-    {
      "id": 951018,
      "level": "B2",
      "pos": "adjective",
      "en": "mutual",
-     "fa": ""
-    },
-    {
-     "id": 951019,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "negligible",
      "fa": ""
     },
     {
@@ -16118,20 +12520,6 @@
      "fa": ""
     },
     {
-     "id": 951024,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "plausible",
-     "fa": ""
-    },
-    {
-     "id": 951025,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "preliminary",
-     "fa": ""
-    },
-    {
      "id": 951026,
      "level": "B2",
      "pos": "adjective",
@@ -16150,13 +12538,6 @@
      "level": "B2",
      "pos": "adjective",
      "en": "profound",
-     "fa": ""
-    },
-    {
-     "id": 951029,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "prominent",
      "fa": ""
     },
     {
@@ -16209,13 +12590,6 @@
      "fa": ""
     },
     {
-     "id": 951037,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "robust",
-     "fa": ""
-    },
-    {
      "id": 951038,
      "level": "B2",
      "pos": "adjective",
@@ -16230,45 +12604,10 @@
      "fa": ""
     },
     {
-     "id": 951040,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "simultaneous",
-     "fa": ""
-    },
-    {
      "id": 951041,
      "level": "B2",
      "pos": "adjective",
      "en": "substantial",
-     "fa": ""
-    },
-    {
-     "id": 951042,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "superficial",
-     "fa": ""
-    },
-    {
-     "id": 951043,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "supplementary",
-     "fa": ""
-    },
-    {
-     "id": 951044,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "tangible",
-     "fa": ""
-    },
-    {
-     "id": 951045,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "tentative",
      "fa": ""
     },
     {
@@ -16286,24 +12625,10 @@
      "fa": ""
     },
     {
-     "id": 951047,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "trivial",
-     "fa": ""
-    },
-    {
      "id": 951048,
      "level": "B2",
      "pos": "adjective",
      "en": "ultimate",
-     "fa": ""
-    },
-    {
-     "id": 951049,
-     "level": "C1",
-     "pos": "adjective",
-     "en": "unprecedented",
      "fa": ""
     },
     {
@@ -16363,13 +12688,6 @@
      "fa": ""
     },
     {
-     "id": 951058,
-     "level": "C1",
-     "pos": "adverb",
-     "en": "conversely",
-     "fa": ""
-    },
-    {
      "id": 951059,
      "level": "B2",
      "pos": "adverb",
@@ -16388,13 +12706,6 @@
      "level": "B2",
      "pos": "adverb",
      "en": "evidently",
-     "fa": ""
-    },
-    {
-     "id": 951061,
-     "level": "C1",
-     "pos": "adverb",
-     "en": "explicitly",
      "fa": ""
     },
     {
@@ -16423,13 +12734,6 @@
      "level": "B2",
      "pos": "adverb",
      "en": "nevertheless",
-     "fa": ""
-    },
-    {
-     "id": 951066,
-     "level": "C1",
-     "pos": "adverb",
-     "en": "nonetheless",
      "fa": ""
     },
     {
@@ -16489,13 +12793,6 @@
      "fa": ""
     },
     {
-     "id": 951075,
-     "level": "C1",
-     "pos": "adverb",
-     "en": "simultaneously",
-     "fa": ""
-    },
-    {
      "id": 951076,
      "level": "B2",
      "pos": "adverb",
@@ -16507,13 +12804,6 @@
      "level": "B2",
      "pos": "adverb",
      "en": "substantially",
-     "fa": ""
-    },
-    {
-     "id": 951078,
-     "level": "C1",
-     "pos": "adverb",
-     "en": "thereby",
      "fa": ""
     },
     {
@@ -16542,13 +12832,6 @@
      "level": "B2",
      "pos": "adverb",
      "en": "virtually",
-     "fa": ""
-    },
-    {
-     "id": 951084,
-     "level": "C1",
-     "pos": "adverb",
-     "en": "whereby",
      "fa": ""
     },
     {
@@ -16587,13 +12870,6 @@
      "fa": ""
     },
     {
-     "id": 951090,
-     "level": "C1",
-     "pos": "adverb",
-     "en": "predominantly",
-     "fa": ""
-    },
-    {
      "id": 951091,
      "level": "B2",
      "pos": "adverb",
@@ -16626,27 +12902,6 @@
      "level": "B2",
      "pos": "adverb",
      "en": "essentially",
-     "fa": ""
-    },
-    {
-     "id": 951095,
-     "level": "C1",
-     "pos": "adverb",
-     "en": "inherently",
-     "fa": ""
-    },
-    {
-     "id": 951096,
-     "level": "C1",
-     "pos": "adverb",
-     "en": "intrinsically",
-     "fa": ""
-    },
-    {
-     "id": 951097,
-     "level": "C1",
-     "pos": "adverb",
-     "en": "marginally",
      "fa": ""
     },
     {
@@ -16868,13 +13123,6 @@
      "fa": ""
     },
     {
-     "id": 951115,
-     "level": "C1",
-     "pos": "adverb",
-     "en": "admittedly",
-     "fa": ""
-    },
-    {
      "id": 951116,
      "level": "B2",
      "pos": "adverb",
@@ -17008,20 +13256,6 @@
      "fa": ""
     },
     {
-     "id": 951127,
-     "level": "C1",
-     "pos": "preposition",
-     "en": "contrary to",
-     "fa": ""
-    },
-    {
-     "id": 951128,
-     "level": "C1",
-     "pos": "preposition",
-     "en": "notwithstanding",
-     "fa": ""
-    },
-    {
      "id": 951129,
      "level": "B2",
      "pos": "preposition",
@@ -17054,20 +13288,6 @@
      "level": "B2",
      "pos": "other",
      "en": "that said",
-     "fa": ""
-    },
-    {
-     "id": 951134,
-     "level": "C1",
-     "pos": "other",
-     "en": "be that as it may",
-     "fa": ""
-    },
-    {
-     "id": 951135,
-     "level": "C1",
-     "pos": "other",
-     "en": "for all that",
      "fa": ""
     },
     {
@@ -17135,13 +13355,6 @@
      "fa": ""
     },
     {
-     "id": 951140,
-     "level": "C1",
-     "pos": "conjunction",
-     "en": "in order that",
-     "fa": ""
-    },
-    {
      "id": 932167,
      "level": "A1",
      "pos": "conjunction",
@@ -17174,20 +13387,6 @@
      "level": "B2",
      "pos": "conjunction",
      "en": "seeing that",
-     "fa": ""
-    },
-    {
-     "id": 951144,
-     "level": "C1",
-     "pos": "conjunction",
-     "en": "on the grounds that",
-     "fa": ""
-    },
-    {
-     "id": 951145,
-     "level": "C1",
-     "pos": "conjunction",
-     "en": "lest",
      "fa": ""
     },
     {
@@ -17805,13 +14004,6 @@
      "level": "B2",
      "pos": "adverb",
      "en": "basically",
-     "fa": ""
-    },
-    {
-     "id": 951217,
-     "level": "C1",
-     "pos": "adverb",
-     "en": "undeniably",
      "fa": ""
     },
     {
