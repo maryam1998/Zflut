@@ -12,6 +12,7 @@ import '../theme/app_theme_colors.dart';
 import '../translate/translation_service.dart' show runWithConcurrencyLimit;
 import '../utils/html_entities.dart';
 import '../../features/reader/widgets/neural_path_dialog.dart';
+import 'roman_line.dart' show RomanLine;
 import 'sync_item_card.dart' show NeuralPathButton;
 import 'selection_card.dart' show SelectableSyncText;
 import 'translation_alt_row.dart';
@@ -461,6 +462,9 @@ class _AiAnswerToolsState extends ConsumerState<AiAnswerTools> {
           ],
         ],
       ),
+          // 🔤 خوانشِ لاتین زیرِ ترجمه (هندی/چینی/ژاپنی/کره‌ای/روسی)
+          if (!loading && !failed && text != null && text.trim().isNotEmpty)
+            RomanLine(langCode: lang, text: text, leftInset: 0),
           if (alt != null)
             TranslationAltRow(
               alt: alt,

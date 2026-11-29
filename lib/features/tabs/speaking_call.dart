@@ -24,6 +24,8 @@ import '../../core/constants/app_fonts.dart';
 import '../../core/providers/language_selection_provider.dart';
 import '../../core/providers/translation_provider.dart';
 import '../../core/translate/in_text_translation.dart';
+import '../../core/translate/local_romanizer.dart' show LocalRomanizer;
+import '../../core/translate/romanization.dart' show Romanization;
 import '../../core/translate/translation_service.dart' show TranslationService;
 import '../../core/utils/html_entities.dart';
 import '../../core/storage/local_storage.dart';
@@ -559,6 +561,24 @@ class PersonaChangeChip extends StatelessWidget {
       ),
     );
   }
+}
+
+/// 🔤 آیا [text] واقعاً به خطِ زبانِ [lang] (هندی/چینی/ژاپنی/کره‌ای/روسی) نوشته شده؟
+/// تا برای جمله‌ی انگلیسی/فارسی رومی‌سازیِ بی‌معنی نشان داده نشود.
+bool romanScriptFits(String lang, String text) {
+  switch (lang) {
+    case 'zh':
+      return RegExp(r'[\u3400-\u9FFF]').hasMatch(text);
+    case 'ja':
+      return RegExp(r'[\u3040-\u30FF\u3400-\u9FFF]').hasMatch(text);
+    case 'ko':
+      return RegExp(r'[\uAC00-\uD7A3\u1100-\u11FF\u3130-\u318F]').hasMatch(text);
+    case 'hi':
+      return RegExp(r'[\u0900-\u097F]').hasMatch(text);
+    case 'ru':
+      return RegExp(r'[\u0400-\u04FF]').hasMatch(text);
+  }
+  return false;
 }
 
 class CallTurn {
@@ -3282,6 +3302,15 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                               height: 1.4,
                               shadows: _ccShadow),
                         ),
+                      // 🔤 خوانشِ لاتینِ جمله/لغتِ تمرین (هندی/چینی/ژاپنی/کره‌ای/روسی)
+                      if (showTarget)
+                        _ccRoman(
+                          wordMode ? _listenLcFor(_practiceTarget) : widget.langCode,
+                          _practiceTarget ?? '',
+                          size: 12.5,
+                          opacity: 0.85,
+                          align: TextAlign.center,
+                        ),
                       if (tr.isNotEmpty)
                         Padding(
                           padding: EdgeInsets.only(top: _tp.langGap.toDouble()),
@@ -3423,6 +3452,54 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     }
   }
 
+  bool _romanKick = false;
+
+  /// 🔤 خوانشِ لاتین (پین‌یین/روماجی/…) زیرِ جمله‌ی زیرنویس یا تمرین.
+  Widget _ccRoman(String lang, String text,
+      {required double size,
+      double opacity = 0.8,
+      TextAlign align = TextAlign.start}) {
+    if (!Romanization.langs.contains(lang) || !romanScriptFits(lang, text)) {
+      return const SizedBox.shrink();
+    }
+    if (!_romanKick && !Romanization.isLoaded) {
+      _romanKick = true;
+      Romanization.ensureLoaded().then((_) {
+        if (mounted) setState(() {});
+      });
+    }
+    final native = _nativeCode;
+    return ValueListenableBuilder<int>(
+      valueListenable: LocalRomanizer.updates,
+      builder: (ctx, _, __) {
+        final r = Romanization.lookup(lang, text, native: native);
+        if (r == null || r.trim().isEmpty) return const SizedBox.shrink();
+        return Padding(
+          padding: const EdgeInsets.only(top: 1),
+          child: Directionality(
+            textDirection: TextDirection.ltr,
+            child: SizedBox(
+              width: double.infinity,
+              child: Text(
+                r,
+                textAlign: align,
+                style: TextStyle(
+                  color: Colors.white.withOpacity(opacity),
+                  fontSize: size * _tp.scaleFactor,
+                  fontStyle: FontStyle.italic,
+                  fontFamily: _ccFontFamily,
+                  fontFamilyFallback: _ccFontFallback,
+                  height: 1.3,
+                  shadows: _ccShadow,
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   /// محتوای کادر شیشه‌ای زیرنویس: تاریخچه‌ی اسکرول‌پذیر؛ آخرین خط پررنگ.
   Widget _ccGlassBody(bool showTr, bool nativeRtl) {
     if (_practiceTarget != null) {
@@ -3491,6 +3568,13 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                 height: 1.35,
                 shadows: _ccShadow,
               ),
+            ),
+            // 🔤 خوانشِ لاتینِ جمله‌ی زیرنویس
+            _ccRoman(
+              widget.langCode,
+              e.text,
+              size: cur ? 12 : 11,
+              opacity: cur ? 0.8 : 0.34,
             ),
             if (tr.isNotEmpty)
               Padding(

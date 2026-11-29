@@ -20,6 +20,7 @@ import '../tts/speech_state.dart';
 import 'selection_card.dart' show SelectableSyncText;
 import 'feature_coach.dart';
 import 'translation_alt_row.dart';
+import 'roman_line.dart' show RomanLine;
 import '../storage/local_storage.dart' show sharedPrefsProvider;
 import 'sync_item_card.dart' show NeuralPathButton;
 import '../theme/app_theme_colors.dart';
@@ -593,6 +594,13 @@ class _ExampleRow extends ConsumerWidget {
                 ),
               ],
             ),
+            // 🔤 خوانشِ لاتینِ خودِ مثال (اگر زبانِ مثال هندی/چینی/ژاپنی/کره‌ای/روسی باشد)
+            RomanLine(
+              langCode: langCode,
+              text: example.text,
+              compact: true,
+              leftInset: 0,
+            ),
             for (final t in targets)
               _ExampleTranslation(
                 key: ValueKey('${example.id}::${example.text.hashCode}::$t'),
@@ -799,6 +807,14 @@ class _ExampleTranslationState extends ConsumerState<_ExampleTranslation> {
                               height: 1.45)),
                     ),
             ),
+            // 🔤 خوانشِ لاتین زیرِ ترجمه (هندی/چینی/ژاپنی/کره‌ای/روسی)
+            if (_text.isNotEmpty)
+              RomanLine(
+                langCode: widget.target,
+                text: _text,
+                compact: true,
+                leftInset: 0,
+              ),
             if (altRow != null) altRow,
               ],
             ),

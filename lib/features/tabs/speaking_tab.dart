@@ -34,6 +34,7 @@ import '../../core/providers/app_prefs_provider.dart';
 import '_hope_panel.dart';
 import 'ai_demo_sheet.dart';
 import '../../core/practice/practice_follow.dart' show KeepAliveCall;
+import '../../core/widgets/roman_line.dart' show RomanLine;
 import 'speaking_call.dart';
 
 // ═══════════════════════════════════════════════════════════════════
@@ -3762,6 +3763,17 @@ Now respond to: "$sentence"
         textDirection: dir,
         style: TextStyle(color: c.ink, fontSize: 13, height: 1.7),
       );
+      // 🔤 خوانشِ لاتینِ جمله‌ی کاربر (هندی/چینی/ژاپنی/کره‌ای/روسی)
+      if (romanScriptFits(_activeLang(), m.text)) {
+        content = Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            content,
+            RomanLine(langCode: _activeLang(), text: m.text, leftInset: 0),
+          ],
+        );
+      }
     } else {
       final segs = _segments(m.text, m.corrections);
       content = SelectableSyncText(
@@ -3791,6 +3803,18 @@ Now respond to: "$sentence"
             ),
         ],
       );
+      // 🔤 خوانشِ لاتینِ جوابِ AI (بدونِ خط‌های «Instead of …»)
+      final aiSpoken = callSpokenBody(m.text);
+      if (romanScriptFits(_activeLang(), aiSpoken)) {
+        content = Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            content,
+            RomanLine(langCode: _activeLang(), text: aiSpoken, leftInset: 0),
+          ],
+        );
+      }
     }
 
     // 🧬 🔊 داخلِ کادرِ جوابِ AI، بالا سمتِ راست

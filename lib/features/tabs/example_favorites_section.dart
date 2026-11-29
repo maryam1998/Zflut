@@ -9,6 +9,7 @@ import '../../core/providers/speech_provider.dart';
 import '../../core/providers/translation_provider.dart';
 import '../../core/translate/example_translate.dart' show translateExample;
 import '../../core/theme/app_theme_colors.dart';
+import '../../core/widgets/roman_line.dart' show RomanLine;
 import '../../core/widgets/selection_card.dart' show SelectableSyncText;
 import '../../core/widgets/sync_item_card.dart' show NeuralPathButton;
 import '../reader/widgets/neural_path_dialog.dart';
@@ -105,6 +106,12 @@ class _FavCard extends ConsumerWidget {
                       _Btns(text: fav.text, lang: fav.lang, base: fav.text),
                     ],
                   ),
+                  // 🔤 خوانشِ لاتینِ خودِ مثال
+                  RomanLine(
+                      langCode: fav.lang,
+                      text: fav.text,
+                      compact: true,
+                      leftInset: 0),
                   for (final t in targets)
                     _FavTranslation(
                       key: ValueKey('${fav.key}::$t'),
@@ -232,26 +239,39 @@ class _FavTranslationState extends ConsumerState<_FavTranslation> {
           ),
           const SizedBox(width: 8),
           Expanded(
-            child: Padding(
-              padding: const EdgeInsets.only(top: 5),
-              child: _text.isEmpty
-                  ? Text(_failed ? '—' : 'در حال ترجمه...',
-                      style: TextStyle(color: c.inkSoft, fontSize: 11))
-                  : Directionality(
-                      textDirection:
-                          rtl ? TextDirection.rtl : TextDirection.ltr,
-                      child: SelectableSyncText(
-                          code: widget.target,
-                          id: 'fav-ex-tr-${widget.target}-${_text.hashCode}',
-                          text: _text,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 5),
+                  child: _text.isEmpty
+                      ? Text(_failed ? '—' : 'در حال ترجمه...',
+                          style: TextStyle(color: c.inkSoft, fontSize: 11))
+                      : Directionality(
                           textDirection:
                               rtl ? TextDirection.rtl : TextDirection.ltr,
-                          style: TextStyle(
-                              color: context.appColors.translationText,
-                              fontSize: 12.5,
-                              fontWeight: FontWeight.w700,
-                              height: 1.45)),
-                    ),
+                          child: SelectableSyncText(
+                              code: widget.target,
+                              id: 'fav-ex-tr-${widget.target}-${_text.hashCode}',
+                              text: _text,
+                              textDirection:
+                                  rtl ? TextDirection.rtl : TextDirection.ltr,
+                              style: TextStyle(
+                                  color: context.appColors.translationText,
+                                  fontSize: 12.5,
+                                  fontWeight: FontWeight.w700,
+                                  height: 1.45)),
+                        ),
+                ),
+                // 🔤 خوانشِ لاتین زیرِ ترجمه
+                if (_text.isNotEmpty)
+                  RomanLine(
+                      langCode: widget.target,
+                      text: _text,
+                      compact: true,
+                      leftInset: 0),
+              ],
             ),
           ),
           if (_text.isNotEmpty)
