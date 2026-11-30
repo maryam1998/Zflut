@@ -20,11 +20,6 @@ import '../../core/native/native_bridge.dart';
 import '../../core/player_sync/playback_origin.dart';
 import '../../core/player_sync/player_track.dart';
 import '../../core/player_sync/sync_widgets.dart';
-import '../../core/player_sync/player_sync_provider.dart'
-    show ActiveSync, activeSyncProvider;
-import '../../core/providers/speech_provider.dart'
-    show speechControllerProvider;
-import '../../core/tts/speech_state.dart' show SpeechStatus;
 import '../../core/providers/conversation_provider.dart';
 import '../../core/providers/language_selection_provider.dart';
 import '../../core/providers/read_ids_provider.dart';
@@ -988,44 +983,6 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
     final openSc = (openIdx != null && openIdx < topic.scenarios.length)
         ? topic.scenarios[openIdx]
         : null;
-
-    // ✅ وقتی پلیر به آخرین جمله‌ی سناریوی بازشده برسد، آن سناریو «خوانده‌شده» می‌شود؛
-    // و اگر همه‌ی سناریوهای موضوع خوانده شده باشند، خودِ موضوع هم تیک می‌خورد.
-    String? lastLineId;
-    if (openSc != null) {
-      final n = math.max(openSc.speakerA.length, openSc.speakerB.length);
-      for (var i = n - 1; i >= 0 && lastLineId == null; i--) {
-        if (i < openSc.speakerB.length && _lvOk(openSc.speakerB[i].level)) {
-          lastLineId = 'b$i';
-        } else if (i < openSc.speakerA.length &&
-            _lvOk(openSc.speakerA[i].level)) {
-          lastLineId = 'a$i';
-        }
-      }
-    }
-    ref.listen<ActiveSync?>(activeSyncProvider, (prev, next) {
-      if (next == null || openIdx == null || lastLineId == null) return;
-      if (next.id != lastLineId) return;
-      if (ref.read(speechControllerProvider).status != SpeechStatus.playing) {
-        return;
-      }
-      scenarioReadN.markRead(['${topic.topic}::$openIdx']);
-      final done = ref.read(readIdsProvider('conv-scenarios'));
-      var allRead = true;
-      for (var i = 0; i < topic.scenarios.length; i++) {
-        final sc = topic.scenarios[i];
-        final shown = _effLevels.isEmpty ||
-            sc.speakerA.any((l) => _lvOk(l.level)) ||
-            sc.speakerB.any((l) => _lvOk(l.level));
-        if (shown && !done.contains('${topic.topic}::$i')) {
-          allRead = false;
-          break;
-        }
-      }
-      if (allRead) {
-        ref.read(readIdsProvider('conv-topics').notifier).markRead([topic.topic]);
-      }
-    });
 
     return SyncPlayScope(
       revision: openSc ?? topic,
