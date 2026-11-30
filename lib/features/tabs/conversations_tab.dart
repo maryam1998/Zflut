@@ -937,20 +937,13 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
     );
   }
 
-  /// ✅ سناریو «خوانده‌شده» می‌شود؛ اگر همه‌ی سناریوهای موضوع خوانده شده باشند، خودِ موضوع هم.
+  /// ✅ سناریو «خوانده‌شده» می‌شود و کارتِ موضوع هم بلافاصله علامت می‌خورد
+  /// (دیگر لازم نیست همه‌ی سناریوهای موضوع خوانده شوند).
   void _markScenarioRead(ConversationTopic topic, int idx) {
     try {
       ref
           .read(readIdsProvider('conv-scenarios').notifier)
           .markRead(['${topic.topic}::$idx']);
-      final done = ref.read(readIdsProvider('conv-scenarios'));
-      for (var i = 0; i < topic.scenarios.length; i++) {
-        final sc = topic.scenarios[i];
-        final shown = _effLevels.isEmpty ||
-            sc.speakerA.any((l) => _lvOk(l.level)) ||
-            sc.speakerB.any((l) => _lvOk(l.level));
-        if (shown && !done.contains('${topic.topic}::$i')) return;
-      }
       ref.read(readIdsProvider('conv-topics').notifier).markRead([topic.topic]);
     } catch (_) {}
   }
