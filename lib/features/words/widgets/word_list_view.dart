@@ -12,6 +12,11 @@ import '../../../core/widgets/level_chips.dart';
 import '../../../core/models/daily_word.dart';
 import '../../../core/player_sync/player_track.dart';
 import '../../../core/player_sync/sync_widgets.dart';
+import '../../../core/player_sync/player_sync_provider.dart'
+    show ActiveSync, activeSyncProvider;
+import '../../../core/providers/speech_provider.dart'
+    show speechControllerProvider;
+import '../../../core/tts/speech_state.dart' show SpeechStatus;
 import '../../../core/providers/language_selection_provider.dart';
 import '../../../core/providers/my_dictionary_provider.dart';
 import '../../../core/providers/read_ids_provider.dart';
@@ -292,6 +297,17 @@ class _WordListViewState extends ConsumerState<WordListView> {
       _visibleTo = to;
     }
     final visible = _visible;
+
+    // ✅ لغتی که پلیر به آن می‌رسد خودکار «خوانده‌شده» می‌شود (فقط لغاتِ بازه‌ی نمایش‌داده‌شده)
+    ref.listen<ActiveSync?>(activeSyncProvider, (prev, next) {
+      if (next == null) return;
+      if (ref.read(speechControllerProvider).status != SpeechStatus.playing) {
+        return;
+      }
+      final id = next.id;
+      if (!visible.any((w) => w.sid == id)) return;
+      readNotifier.markRead([id]);
+    });
     final readInRange =
         visible.where((w) => readIds.contains(w.sid)).length;
     final readTotal = words.where((w) => readIds.contains(w.sid)).length;

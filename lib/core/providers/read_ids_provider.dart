@@ -32,6 +32,14 @@ class ReadIdsNotifier extends StateNotifier<Set<String>> {
     _persist(next);
   }
 
+  /// ✅ علامت‌گذاریِ خودکار (فقط اضافه می‌کند، هرگز برنمی‌دارد؛ اگر همه از قبل
+  /// علامت داشتند چیزی نمی‌نویسد).
+  void markRead(Iterable<String> ids) {
+    final add = ids.where((e) => !state.contains(e)).toList();
+    if (add.isEmpty) return;
+    _persist({...state, ...add});
+  }
+
   /// علامت‌گذاری/پاک‌کردنِ علامتِ یک دسته (مثلاً کلِ بازه) با یک بار نوشتن.
   void setMany(Iterable<String> ids, bool read) {
     final next = {...state};
