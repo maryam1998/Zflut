@@ -9,6 +9,7 @@ import '../../../core/models/daily_word.dart';
 import '../../../core/practice/practice_follow.dart';
 import '../../../core/providers/ai_settings_provider.dart';
 import '../../../core/providers/language_selection_provider.dart';
+import '../../../core/providers/my_dictionary_provider.dart' show wordsTabTopicsProvider;
 import '../../../core/providers/read_ids_provider.dart';
 import '../../../core/providers/speech_provider.dart' show speechControllerProvider;
 import '../../../core/providers/translation_provider.dart';
@@ -161,6 +162,13 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
       if (lid == null || lid.isEmpty) return;
       if (_wi < 0 || _wi >= _ws.length) return;
       _pc.read(readIdsProvider(lid).notifier).markRead([_ws[_wi].sid]);
+      // ✅ کارتِ موضوعِ این لغت هم (در تب لغات) خودکار «خوانده‌شده» می‌شود
+      if (lid == 'words') {
+        final topic = _pc.read(wordsTabTopicsProvider)[_ws[_wi].sid];
+        if (topic != null && topic.isNotEmpty) {
+          _pc.read(readIdsProvider('words-topics').notifier).markRead([topic]);
+        }
+      }
     } catch (_) {}
   }
 
