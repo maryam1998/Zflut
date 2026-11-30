@@ -16,6 +16,8 @@ import '../native/native_bridge.dart';
 import '../player_sync/playback_origin.dart';
 import '../player_sync/player_sync_provider.dart';
 import '../router/app_router.dart' show appRouterProvider, kRestorableTabs;
+import '../providers/my_dictionary_provider.dart' show wordsTabTopicsProvider;
+import '../providers/read_ids_provider.dart';
 import '../providers/speech_provider.dart';
 import '../storage/local_storage.dart';
 import '../tts/speech_controller.dart' show SpeechController;
@@ -453,6 +455,20 @@ final listeningStatsProvider =
       final pt = c?.point;
       if (c == null || pt == null || pt.id == null) return;
       t.noteRead(c.route, pt.extra, pt.id!);
+      // ✅ کارتِ بیرونیِ موضوع (فقط خودِ کارت، نه آیتم‌های داخلش) خودکار «خوانده‌شده» می‌شود
+      try {
+        if (c.route == '/conversations') {
+          final topic = pt.extra['topic'];
+          if (topic is String && topic.isNotEmpty) {
+            ref.read(readIdsProvider('conv-topics').notifier).markRead([topic]);
+          }
+        } else if (c.route == '/words') {
+          final topic = ref.read(wordsTabTopicsProvider)[pt.id!];
+          if (topic != null && topic.isNotEmpty) {
+            ref.read(readIdsProvider('words-topics').notifier).markRead([topic]);
+          }
+        }
+      } catch (_) {}
     } catch (_) {}
   });
   return t;

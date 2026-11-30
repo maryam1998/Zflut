@@ -75,12 +75,18 @@ class CategoryGrid extends StatelessWidget {
 
   /// فاصله‌ی پایینِ شبکه (برای بخش‌های میانیِ شبکه‌ی گروه‌بندی‌شده کم می‌شود)
   final double bottomPadding;
+
+  /// ✅ اختیاری: کلیدِ دسته‌های «خوانده‌شده». اگر داده شود، روی هر کارت دایره‌ی علامت نشان داده می‌شود.
+  final Set<String>? readKeys;
+  final ValueChanged<String>? onToggleRead;
   const CategoryGrid({
     super.key,
     required this.list,
     required this.items,
     required this.onTap,
     this.bottomPadding = 90,
+    this.readKeys,
+    this.onToggleRead,
   });
 
   @override
@@ -106,6 +112,11 @@ class CategoryGrid extends StatelessWidget {
                 ? kAllCategoriesVisual
                 : categoryVisual(list, it.key!),
             onTap: () => onTap(it.key),
+            showRead: readKeys != null && it.key != null,
+            isRead: it.key != null && (readKeys?.contains(it.key) ?? false),
+            onToggleRead: it.key == null || onToggleRead == null
+                ? null
+                : () => onToggleRead!(it.key!),
           );
         },
       ),
@@ -117,10 +128,16 @@ class _CategoryCard extends StatelessWidget {
   final CategoryItem item;
   final TopicVisual visual;
   final VoidCallback onTap;
+  final bool showRead;
+  final bool isRead;
+  final VoidCallback? onToggleRead;
   const _CategoryCard({
     required this.item,
     required this.visual,
     required this.onTap,
+    this.showRead = false,
+    this.isRead = false,
+    this.onToggleRead,
   });
 
   @override
@@ -159,9 +176,13 @@ class _CategoryCard extends StatelessWidget {
             border: Border.all(color: c.gold.withOpacity(0.55), width: 1.1),
           )
         : BoxDecoration(
-            color: c.surface,
+            color: (showRead && isRead) ? c.surfaceRead : c.surface,
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: c.cardBorder, width: 1),
+            border: Border.all(
+                color: (showRead && isRead)
+                    ? const Color(0xFFE3D2A2)
+                    : c.cardBorder,
+                width: 1),
           );
 
     return GestureDetector(
@@ -225,6 +246,32 @@ class _CategoryCard extends StatelessWidget {
                 ),
                 alignment: Alignment.center,
                 child: const Icon(Icons.lock, size: 12, color: Colors.white),
+              ),
+            )
+          else if (showRead)
+            Positioned(
+              top: 4,
+              right: 4,
+              child: GestureDetector(
+                onTap: onToggleRead,
+                child: Container(
+                  width: 20,
+                  height: 20,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: isRead ? const Color(0xFF3F9B72) : Colors.white,
+                    border: Border.all(
+                      color: isRead
+                          ? const Color(0xFF276E4F)
+                          : const Color(0xFFC8BE95),
+                      width: 1.5,
+                    ),
+                  ),
+                  alignment: Alignment.center,
+                  child: isRead
+                      ? const Icon(Icons.check, size: 11, color: Colors.white)
+                      : null,
+                ),
               ),
             ),
         ],

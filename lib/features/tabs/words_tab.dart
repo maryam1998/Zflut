@@ -7,6 +7,7 @@ import '../../core/models/daily_word.dart';
 import '../../core/providers/conversation_provider.dart';
 import '../../core/providers/my_dictionary_provider.dart';
 import '../../core/providers/primary_school_provider.dart';
+import '../../core/providers/read_ids_provider.dart';
 import '../../core/providers/words_filter_provider.dart';
 import '../../core/theme/app_theme_colors.dart';
 import '../../core/usage/free_limit.dart';
@@ -114,6 +115,9 @@ class WordsTab extends ConsumerWidget {
                 free: free,
                 levels: filter.levels,
               ),
+              readKeys: ref.watch(readIdsProvider('words-topics')),
+              onToggleRead: (k) =>
+                  ref.read(readIdsProvider('words-topics').notifier).toggle(k),
               onTap: (k) {
                 if (k == null) {
                   ref.read(categoryAllOpenProvider('words').notifier).state =
