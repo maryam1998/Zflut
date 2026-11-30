@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_theme_colors.dart';
+import '../../core/widgets/roman_line.dart'
+    show RomanSpeakRow, romanSegments, romanLangFor;
 import '../../core/widgets/selection_card.dart' show SelectableSyncText, SelectableRun;
 import '../shell/widgets/shell_header.dart';
 
@@ -383,35 +385,53 @@ class MiniMarkdown extends StatelessWidget {
           textAlign: TextAlign.start,
         );
       }
-      out.add(Padding(
-        padding: const EdgeInsets.symmetric(vertical: 1),
-        child: bullet
-            ? Directionality(
-                textDirection: dir,
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(top: 9, left: 4, right: 4),
-                      child: Container(
-                        width: 5,
-                        height: 5,
-                        decoration: BoxDecoration(
-                          color: c.gold,
-                          shape: BoxShape.circle,
-                        ),
+      final Widget lineWidget = bullet
+          ? Directionality(
+              textDirection: dir,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 9, left: 4, right: 4),
+                    child: Container(
+                      width: 5,
+                      height: 5,
+                      decoration: BoxDecoration(
+                        color: c.gold,
+                        shape: BoxShape.circle,
                       ),
                     ),
-                    const SizedBox(width: 4),
-                    Expanded(child: rich),
-                  ],
-                ),
-              )
-            : Align(
-                alignment: dir == TextDirection.rtl
-                    ? Alignment.centerRight
-                    : Alignment.centerLeft,
-                child: rich,
+                  ),
+                  const SizedBox(width: 4),
+                  Expanded(child: rich),
+                ],
+              ),
+            )
+          : Align(
+              alignment: dir == TextDirection.rtl
+                  ? Alignment.centerRight
+                  : Alignment.centerLeft,
+              child: rich,
+            );
+      // 🔤🔊 جمله‌های هندی/چینی/ژاپنی/کره‌ای/روسیِ داخلِ این خط (مثلاً مثال‌ها):
+      // زیرِ خط، خوانشِ لاتین + دکمه‌ی پخش
+      final romanRows = <Widget>[];
+      for (final seg in romanSegments(body.replaceAll(RegExp(r'\*\*|__|\*|`'), ''))) {
+        final rl = romanLangFor(code ?? '', seg);
+        if (rl == null) continue;
+        romanRows.add(RomanSpeakRow(
+          key: ValueKey('rs-${text.hashCode}-$lineNo-$rl-${seg.hashCode}'),
+          langCode: rl,
+          text: seg,
+        ));
+      }
+      out.add(Padding(
+        padding: const EdgeInsets.symmetric(vertical: 1),
+        child: romanRows.isEmpty
+            ? lineWidget
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [lineWidget, ...romanRows],
               ),
       ));
     }

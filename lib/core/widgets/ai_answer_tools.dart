@@ -12,7 +12,8 @@ import '../theme/app_theme_colors.dart';
 import '../translate/translation_service.dart' show runWithConcurrencyLimit;
 import '../utils/html_entities.dart';
 import '../../features/reader/widgets/neural_path_dialog.dart';
-import 'roman_line.dart' show RomanLine;
+import '../translate/romanization.dart' show Romanization;
+import 'roman_line.dart' show RomanLine, romanLangFor, splitRomanSentences;
 import 'sync_item_card.dart' show NeuralPathButton;
 import 'selection_card.dart' show SelectableSyncText;
 import 'translation_alt_row.dart';
@@ -385,6 +386,65 @@ class _AiAnswerToolsState extends ConsumerState<AiAnswerTools> {
     );
   }
 
+  /// 🔤🔊 هندی/چینی/ژاپنی/کره‌ای/روسی: هر جمله جدا — کنارش 🔊 و زیرش خوانشِ لاتین.
+  Widget _romanSentences(
+      AppThemeColorsExt c, String lang, String text, bool rtl) {
+    final dir = rtl ? TextDirection.rtl : TextDirection.ltr;
+    final rows = <Widget>[];
+    var n = 0;
+    for (final line in text.split('\n')) {
+      if (line.trim().isEmpty) {
+        rows.add(const SizedBox(height: 6));
+        continue;
+      }
+      for (final s in splitRomanSentences(line)) {
+        n++;
+        final rl = romanLangFor(lang, s);
+        final body = Directionality(
+          textDirection: dir,
+          child: SelectableSyncText(
+            code: lang,
+            id: 'ai-tr-$lang-${text.hashCode}-$n',
+            text: s,
+            textDirection: dir,
+            style: TextStyle(color: c.ink, fontSize: 14, height: 1.6),
+          ),
+        );
+        if (rl == null) {
+          rows.add(body);
+          continue;
+        }
+        rows.add(Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: body),
+                InkResponse(
+                  onTap: () => _speak(s, rl),
+                  radius: 16,
+                  child: Padding(
+                    padding: const EdgeInsets.all(5),
+                    child: Icon(Icons.volume_up_outlined,
+                        size: 18, color: c.gold),
+                  ),
+                ),
+              ],
+            ),
+            RomanLine(langCode: rl, text: s, leftInset: 0),
+          ],
+        ));
+      }
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: rows,
+    );
+  }
+
   /// جعبه‌ی ترجمه‌ی سفید زیرِ چیپ‌ها؛ از راست به چپ: 🧬 ← 🔊 ← 🔁
   Widget _resultRow(AppThemeColorsExt c, String lang) {
     final text = _results[lang];
@@ -416,7 +476,9 @@ class _AiAnswerToolsState extends ConsumerState<AiAnswerTools> {
                   : failed || text == null
                       ? Text(context.l10n.reader_not_translated_retry,
                           style: TextStyle(color: c.rose, fontSize: 13))
-                      : Directionality(
+                      : Romanization.langs.contains(lang)
+                          ? _romanSentences(c, lang, text, rtl)
+                          : Directionality(
                           textDirection:
                               rtl ? TextDirection.rtl : TextDirection.ltr,
                           child: SelectableSyncText(
@@ -463,7 +525,11 @@ class _AiAnswerToolsState extends ConsumerState<AiAnswerTools> {
         ],
       ),
           // 🔤 خوانشِ لاتین زیرِ ترجمه (هندی/چینی/ژاپنی/کره‌ای/روسی)
-          if (!loading && !failed && text != null && text.trim().isNotEmpty)
+          if (!loading &&
+              !failed &&
+              text != null &&
+              text.trim().isNotEmpty &&
+              !Romanization.langs.contains(lang))
             RomanLine(langCode: lang, text: text, leftInset: 0),
           if (alt != null)
             TranslationAltRow(

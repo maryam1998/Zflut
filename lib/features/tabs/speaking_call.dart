@@ -25,6 +25,7 @@ import '../../core/providers/language_selection_provider.dart';
 import '../../core/providers/translation_provider.dart';
 import '../../core/translate/in_text_translation.dart';
 import '../../core/translate/local_romanizer.dart' show LocalRomanizer;
+import '../../core/widgets/roman_line.dart' show romanLangFor;
 import '../../core/translate/romanization.dart' show Romanization;
 import '../../core/translate/translation_service.dart' show TranslationService;
 import '../../core/utils/html_entities.dart';
@@ -3689,9 +3690,12 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
       {required double size,
       double opacity = 0.8,
       TextAlign align = TextAlign.start}) {
-    if (!Romanization.langs.contains(lang) || !romanScriptFits(lang, text)) {
+    // زبانِ جمله ممکن است با زبانِ پنل فرق کند (تمرینِ چندزبانه/حالتِ گوش‌دادن) → از روی خط تشخیص بده
+    final rl = romanLangFor(lang, text);
+    if (rl == null || !Romanization.langs.contains(rl)) {
       return const SizedBox.shrink();
     }
+    lang = rl;
     if (!_romanKick && !Romanization.isLoaded) {
       _romanKick = true;
       Romanization.ensureLoaded().then((_) {
@@ -4101,6 +4105,10 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                                                 ? FontWeight.w800
                                                 : FontWeight.w400,
                                             height: 1.4)),
+                                    // 🔤 خوانشِ لاتینِ جمله (هندی/چینی/ژاپنی/کره‌ای/روسی)
+                                    _ccRoman(widget.langCode, t,
+                                        size: live ? 12.5 : 11.5,
+                                        opacity: 0.8),
                                     if (showEndTr &&
                                         (_trCache[t.trim()] ?? '').isNotEmpty)
                                       Padding(
