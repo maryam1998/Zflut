@@ -517,9 +517,16 @@ final class TtsEngine {
 
     /** forSpeak فقط برای سازگاری است؛ عقب‌انداختنِ لودِ پس‌زمینه در TtsService.obtainEngine (قبل از قفلِ ساخت) انجام می‌شود. */
     static TtsEngine create(Context ctx, String lang, boolean forSpeak) {
+        return create(ctx, lang, forSpeak, null);
+    }
+
+    /** forced != null: به‌جای صدای فعالِ زبان، همان صدای مشخص (مدلِ جدا) لود می‌شود. */
+    static TtsEngine create(Context ctx, String lang, boolean forSpeak,
+                            SherpaModelManager.TtsVoice forced) {
         lastCreateError = null;
         dbgCtx = ctx.getApplicationContext();
-        final SherpaModelManager.TtsVoice voice = SherpaModelManager.getReadyVoice(ctx, lang);
+        final SherpaModelManager.TtsVoice voice =
+                forced != null ? forced : SherpaModelManager.getReadyVoice(ctx, lang);
         final File dir = voice == null ? null : SherpaModelManager.voiceDir(ctx, lang, voice);
         if (dir == null) {
             Log.w(TAG, "TTS model not found for " + lang);

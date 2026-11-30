@@ -150,7 +150,7 @@ public class TtsService extends Service {
                             for (TtsSegmenter.Seg s : segsPf) {
                                 try {
                                     if (seqPf != speakSeq.get()) return;   // بینِ راه speak/stop ی جدید اومد
-                                    TtsEngine e = obtainEngine(s.lang, false);
+                                    TtsEngine e = obtainEngine(s.lang, false, forcedVoiceFor(s.lang, langPf, voicePf));
                                     if (e != null && !e.isReleased()) {
                                         e.plain = plainPf;
                                         e.prefetch(s.text, speed, sidFor(s.lang, langPf, voicePf), s.lang);
@@ -242,7 +242,7 @@ public class TtsService extends Service {
                 return;
             }
             final TtsSegmenter.Seg s = segs.get(i);
-            TtsEngine engine = obtainEngine(s.lang, true);
+            TtsEngine engine = obtainEngine(s.lang, true, forcedVoiceFor(s.lang, reqLang, voice));
             if (engine == null) {
                 String err = TtsEngine.lastCreateError;
                 replyFail(reqLang, id, segs, i, err == null ? "failed to load TTS engine" : err);
@@ -264,7 +264,7 @@ public class TtsService extends Service {
                     loader.execute(() -> {
                         try {
                             if (mySeq != speakSeq.get()) return;
-                            TtsEngine ne = obtainEngine(nx.lang, false);
+                            TtsEngine ne = obtainEngine(nx.lang, false, forcedVoiceFor(nx.lang, reqLang, voice));
                             if (ne != null && !ne.isReleased()) { ne.plain = plain; ne.prefetch(nx.text, speed, sidFor(nx.lang, reqLang, voice), nx.lang); }
                         } catch (Throwable ignored) {}
                     });
@@ -299,11 +299,32 @@ public class TtsService extends Service {
 
     /** sid برای تکه‌ای از زبانِ segLang؛ اگر voice داده شده و تکه هم‌زبانِ درخواست است، همان گوینده. */
     private int sidFor(String segLang, String reqLang, String voice) {
+        SherpaModelManager.TtsVoice fv = forcedVoiceFor(segLang, reqLang, voice);
+        if (fv != null) return fv.sid;
         if (voice != null && !voice.isEmpty() && segLang != null && segLang.equals(reqLang)) {
             int sid = SherpaModelManager.sidForVoice(getApplicationContext(), segLang, voice);
             if (sid >= 0) return sid;
         }
         return sidFor(segLang);
+    }
+
+    /**
+     * 🎭 صدای هر جمله وقتی با صدای فعال «مدلِ جدا» دارد (مثلاً دو صدای Piper: مرد و زن):
+     * فقط تعویضِ sid کافی نیست؛ برای همان صدا یک موتورِ جدا لود می‌شود.
+     * null = لازم نیست (همان موتورِ عادی یا تعویضِ sid داخلِ بسته‌ی مشترک).
+     */
+    private SherpaModelManager.TtsVoice forcedVoiceFor(String segLang, String reqLang, String voice) {
+        try {
+            if (voice == null || voice.isEmpty() || segLang == null || !segLang.equals(reqLang)) return null;
+            final android.content.Context ctx = getApplicationContext();
+            if (SherpaModelManager.sidForVoice(ctx, segLang, voice) >= 0) return null;
+            SherpaModelManager.TtsVoice v = SherpaModelManager.readyVoiceById(ctx, segLang, voice);
+            SherpaModelManager.TtsVoice av = SherpaModelManager.getReadyVoice(ctx, segLang);
+            if (v == null || av == null || v.id.equals(av.id)) return null;
+            return v;
+        } catch (Throwable t) {
+            return null;
+        }
     }
 
     private int sidFor(String lang) {
@@ -317,7 +338,11 @@ public class TtsService extends Service {
 
     /** موتورِ این زبان رو برمی‌گردونه (اگه لود نیست، لودش می‌کنه). */
     private TtsEngine obtainEngine(String lang, boolean forSpeak) {
-        final String key = poolKey(lang);
+        return obtainEngine(lang, forSpeak, null);
+    }
+
+    private TtsEngine obtainEngine(String lang, boolean forSpeak, SherpaModelManager.TtsVoice forced) {
+        final String key = forced == null ? poolKey(lang) : "v:" + lang + ":" + forced.id;
         final Object lk = createLocks.computeIfAbsent(key, k -> new Object());
         // ⚡ لودِ پس‌زمینه (preload/prefetch) وقتی خوانشی در حالِ ساخته‌شدن است کمی عقب می‌افتد (بدون نگه‌داشتنِ قفل)،
         // تا لودِ چندثانیه‌ایِ مدلِ زبانِ دیگر جمله‌ی در حالِ خوانش را معطل نکند.
@@ -337,7 +362,7 @@ public class TtsService extends Service {
                     if (!forSpeak && engines.size() >= MAX_ENGINES) return null;
                     gen0 = releaseGen.get();
                 }
-                TtsEngine ne = TtsEngine.create(getApplicationContext(), lang, forSpeak);
+                TtsEngine ne = TtsEngine.create(getApplicationContext(), lang, forSpeak, forced);
                 if (ne == null) return null;
                 boolean stale = false;
                 synchronized (this) {

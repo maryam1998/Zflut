@@ -404,6 +404,18 @@ final class SherpaModelManager {
         }
     }
 
+    /** 🎭 صدای مشخص (با شناسه) اگر فایل‌هایش کامل نصب باشد؛ وگرنه null. (برای دو صدای متفاوت در مکالمه) */
+    static TtsVoice readyVoiceById(Context ctx, String lang, String vid) {
+        try {
+            String l = normalize(lang);
+            if (l == null || vid == null || vid.isEmpty()) return null;
+            TtsVoice v = findVoice(l, vid);
+            return voiceFilesReady(ctx, l, v) ? v : null;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
     static List<TtsVoice> ttsVoices(String lang) {
         String l = normalize(lang);
         List<TtsVoice> v = l == null ? null : TTS_VOICES.get(l);
