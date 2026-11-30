@@ -92,8 +92,10 @@ jobs:
             if unzip -l "$f" | grep -E "(^|/)lib/(armeabi-v7a|x86|x86_64)/"; then
               echo "::error::non-arm64 native libs found in $f"; exit 1
             fi
-            echo "--- biggest entries"
-            unzip -l "$f" | sort -rn | head -12 || true
+            echo "--- 25 biggest entries (compressed size)"
+            unzip -lv "$f" | awk 'NR>3 && $1 ~ /^[0-9]+$/ {printf "%7.1f MB (raw %6.1f MB)  %s\n", $3/1048576, $1/1048576, $8}' | sort -rn | head -25 || true
+            echo "--- total by group (compressed)"
+            unzip -lv "$f" | awk 'NR>3 && $1 ~ /^[0-9]+$/ {g="other"; if ($8 ~ /(^|\/)lib\//) g="native libs (.so)"; else if ($8 ~ /\.dex$/) g="code (dex)"; else if ($8 ~ /(^|\/)assets\//) g="assets"; else if ($8 ~ /(^|\/)res\//) g="res"; t[g]+=$3} END {for (k in t) printf "%7.1f MB  %s\n", t[k]/1048576, k}' | sort -rn || true
           done
 
       - name: Show errors only
