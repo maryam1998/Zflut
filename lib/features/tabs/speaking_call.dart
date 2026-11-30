@@ -2749,6 +2749,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
   String _practiceHeard = ''; // آنچه تشخیصِ گفتار شنید
   int _practiceState = 0; // 0 = منتظرِ خواندن، 1 = درست خواند، 2 = اشتباه خواند
   int _practiceTries = 0; // چندبار همین جمله را اشتباه خوانده (بعد از ۲ بار می‌رویم جلو)
+  int _userRep = 0; // 🔁 چندبار کاربر همین لغت/جمله را (طبقِ دکمه‌ی تکرارِ پلیر) خوانده است
   // ◀ قبلی / بعدی ▶ در حالتِ تمرین: تاریخچه‌ی جمله‌های تمرین‌شده (بدونِ دست‌زدن به state‌ی صفحه‌های بیرونی)
   final List<_PItem> _pHist = [];
   int _pIdx = -1;
@@ -3270,6 +3271,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
       _practiceHeard = '';
       _practiceState = 0;
       _practiceTries = 0;
+      _userRep = 0;
       _phase = _Phase.ready;
       _info = '';
       _error = '';
@@ -3299,6 +3301,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
       _practiceHeard = '';
       _practiceState = 0;
       _practiceTries = 0;
+      _userRep = 0;
       _phase = _Phase.ready;
       _info = '';
       _error = '';
@@ -3408,11 +3411,52 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
       });
       // 🔁 اشتباه خواند → AI فقط «یک بار» جمله/لغت/مثالِ درست را می‌خواند و بدونِ منتظر ماندنِ
       // تلفظِ دوبارِ کاربر می‌رود سراغِ بعدی
-      await _speak(target, lang: _listenLcFor(target));
+      // (تکرارِ پلیر برای همین یک‌بارِ تصحیح خاموش می‌شود؛ تکرار مالِ خواندنِ خودِ کاربر است)
+      final reps0 = _userRepeatTarget;
+      if (reps0 != 0) _ctl.setRepeat(0);
+      try {
+        await _speak(target, lang: _listenLcFor(target));
+      } finally {
+        if (reps0 != 0) _ctl.setRepeat(reps0);
+      }
       if (!mounted || _closed || token != _turn) return;
     }
+    // 🔁 دکمه‌ی تکرارِ پلیر (۲/۳/∞) برای خواندنِ خودِ کاربر هم اعمال می‌شود:
+    // تا N بار نگفته باشد، لغت/جمله‌ی بعدی نمی‌آید. ∞ = تا «بعدی» را نزند ادامه دارد.
+    final reps = _userRepeatTarget;
+    if (reps != 0) {
+      _userRep++;
+      if (reps == -1 || _userRep < reps) {
+        if (ok) await Future<void>.delayed(const Duration(milliseconds: 450));
+        if (!mounted || _closed || token != _turn) return;
+        setState(() {
+          _practiceHeard = '';
+          _practiceState = 0;
+          _phase = _Phase.ready;
+          _error = '';
+          _info = reps == -1
+              ? _tr(context, 'تکرار $_userRep — دوباره بگو (برای رفتن جلو «بعدی» را بزن)',
+                  'Repeat $_userRep — say it again (tap Next to move on)')
+              : _tr(context, 'تکرار $_userRep از $reps — دوباره بگو',
+                  'Repeat $_userRep of $reps — say it again');
+        });
+        await _startRec();
+        return;
+      }
+    }
+    _userRep = 0;
     _practiceTries = 0;
     await _submit(target, pre: pre);
+  }
+
+  /// تعدادِ تکرارِ انتخاب‌شده روی پلیرِ پایین: 0 = خاموش | N = N بار | -1 = بی‌نهایت
+  int get _userRepeatTarget {
+    try {
+      final r = ref.read(speechControllerProvider).globalRepeat;
+      return (r == -1 || r >= 2) ? r : 0;
+    } catch (_) {
+      return 0;
+    }
   }
 
   /// 🕒 تمرینِ لغات: کاربر ۳ ثانیه چیزی نگفت → فرض: بلد نیست.
@@ -4605,6 +4649,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
       _practiceFuture = null;
       _practiceHeard = '';
       _practiceState = 0;
+      _userRep = 0;
       _heard = t;
       _ccAdd(true, t);
       _lastText = t;
