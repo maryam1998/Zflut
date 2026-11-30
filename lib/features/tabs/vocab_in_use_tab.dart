@@ -5,6 +5,7 @@ import '../../core/constants/vocab_topics.dart';
 import '../../core/models/daily_word.dart';
 import '../../core/models/filter_state.dart';
 import '../../core/providers/category_search_provider.dart';
+import '../../core/providers/read_ids_provider.dart';
 import '../../core/providers/word_sources_provider.dart';
 import '../../core/providers/words_filter_provider.dart';
 import '../../core/theme/app_theme_colors.dart';
@@ -88,6 +89,9 @@ class VocabInUseTab extends ConsumerWidget {
                 index: proIndex,
                 filter: filter,
               ),
+              readKeys: ref.watch(readIdsProvider('vocab-topics')),
+              onToggleRead: (k) =>
+                  ref.read(readIdsProvider('vocab-topics').notifier).toggle(k),
               onTap: (k) {
                 ref.read(vocabCategoryProvider.notifier).state = null;
                 if (k == null) {

@@ -28,6 +28,19 @@ final vocabInUseWordsProvider = FutureProvider<List<DailyWord>>((ref) {
   return _loadWords('assets/data/vocab_in_use_words.json', 'vocab');
 });
 
+/// 🗂️ کارتِ موضوعِ یک لغت در تب‌های «اسلنگ» و «Vocabulary in Use» (برای علامتِ خودکارِ
+/// «خوانده‌شده»). خروجی: (شناسه‌ی لیستِ ذخیره‌ی علامت‌ها، کلیدِ موضوع) یا null.
+({String listId, String topic})? topicReadTarget(String listId, DailyWord w) {
+  if (listId == 'slang') {
+    return w.category.isEmpty ? null : (listId: 'slang-topics', topic: w.category);
+  }
+  if (listId == 'vocab-in-use') {
+    final t = vocabTopicOfCategory(w.category);
+    return t == null ? null : (listId: 'vocab-topics', topic: t.key);
+  }
+  return null;
+}
+
 List<DailyWord> _applyFilter(List<DailyWord> all, WordsFilterState f) {
   final q = f.query.trim().toLowerCase();
   if (f.levels.isEmpty && q.isEmpty) return all;

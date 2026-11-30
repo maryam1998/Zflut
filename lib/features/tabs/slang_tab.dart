@@ -5,6 +5,7 @@ import '../../core/constants/slang_topics.dart';
 import '../../core/models/daily_word.dart';
 import '../../core/models/filter_state.dart';
 import '../../core/providers/category_search_provider.dart';
+import '../../core/providers/read_ids_provider.dart';
 import '../../core/providers/word_sources_provider.dart';
 import '../../core/providers/words_filter_provider.dart';
 import '../../core/theme/app_theme_colors.dart';
@@ -78,6 +79,9 @@ class SlangTab extends ConsumerWidget {
                 index: proIndex,
                 filter: filter,
               ),
+              readKeys: ref.watch(readIdsProvider('slang-topics')),
+              onToggleRead: (k) =>
+                  ref.read(readIdsProvider('slang-topics').notifier).toggle(k),
               onTap: (k) {
                 if (k == null) {
                   ref.read(categoryAllOpenProvider('slang').notifier).state =

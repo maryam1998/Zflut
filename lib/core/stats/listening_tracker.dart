@@ -19,6 +19,8 @@ import '../router/app_router.dart' show appRouterProvider, kRestorableTabs;
 import '../providers/my_dictionary_provider.dart' show wordsTabTopicsProvider;
 import '../providers/read_ids_provider.dart';
 import '../providers/speech_provider.dart';
+import '../providers/word_sources_provider.dart'
+    show slangWordsProvider, vocabInUseWordsProvider, topicReadTarget;
 import '../storage/local_storage.dart';
 import '../tts/speech_controller.dart' show SpeechController;
 import '../tts/speech_state.dart';
@@ -466,6 +468,22 @@ final listeningStatsProvider =
           final topic = ref.read(wordsTabTopicsProvider)[pt.id!];
           if (topic != null && topic.isNotEmpty) {
             ref.read(readIdsProvider('words-topics').notifier).markRead([topic]);
+          }
+        } else if (c.route == '/slang' || c.route == '/vocab-in-use') {
+          final isSlang = c.route == '/slang';
+          final list = (isSlang
+                  ? ref.read(slangWordsProvider)
+                  : ref.read(vocabInUseWordsProvider))
+              .valueOrNull;
+          if (list != null) {
+            for (final w in list) {
+              if (w.sid != pt.id) continue;
+              final tg = topicReadTarget(isSlang ? 'slang' : 'vocab-in-use', w);
+              if (tg != null) {
+                ref.read(readIdsProvider(tg.listId).notifier).markRead([tg.topic]);
+              }
+              break;
+            }
           }
         }
       } catch (_) {}

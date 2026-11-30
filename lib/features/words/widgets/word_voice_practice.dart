@@ -11,6 +11,7 @@ import '../../../core/providers/ai_settings_provider.dart';
 import '../../../core/providers/language_selection_provider.dart';
 import '../../../core/providers/my_dictionary_provider.dart' show wordsTabTopicsProvider;
 import '../../../core/providers/read_ids_provider.dart';
+import '../../../core/providers/word_sources_provider.dart' show topicReadTarget;
 import '../../../core/providers/speech_provider.dart' show speechControllerProvider;
 import '../../../core/providers/translation_provider.dart';
 import '../../../core/storage/local_storage.dart';
@@ -167,6 +168,12 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
         final topic = _pc.read(wordsTabTopicsProvider)[_ws[_wi].sid];
         if (topic != null && topic.isNotEmpty) {
           _pc.read(readIdsProvider('words-topics').notifier).markRead([topic]);
+        }
+      } else {
+        // اسلنگ / Vocabulary in Use
+        final tg = topicReadTarget(lid, _ws[_wi]);
+        if (tg != null) {
+          _pc.read(readIdsProvider(tg.listId).notifier).markRead([tg.topic]);
         }
       }
     } catch (_) {}
