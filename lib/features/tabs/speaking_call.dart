@@ -347,7 +347,28 @@ class PersonaVoice {
       SpeechController ctl, AiPersona p, String text, String lang) async {
     final id = await _secondIdFor(lang, p.voiceGender);
     if (id == null) {
-      await speak(ctl, p, text, lang);
+      // فقط یک صدا نصب است: صدای جنسیتِ مخالف خودکار دانلود می‌شود (مثلِ تبِ «مکالمه») تا دفعه‌ی بعد
+      // دو صدا داشته باشیم؛ تا آن موقع برای صدای گوشی/آنلاین راهنمای جنسیتِ مخالف داده می‌شود.
+      final og = await _fetchOppositeVoice(lang, p.voiceGender);
+      if (og == null) {
+        await speak(ctl, p, text, lang);
+        return false;
+      }
+      final o1 = _resolver;
+      if (o1 != null) {
+        ctl.removeChunkVoiceResolver(o1);
+        _resolver = null;
+      }
+      final o2 = _resolverG;
+      if (o2 != null) {
+        ctl.removeChunkVoiceResolver(o2);
+        _resolverG = null;
+      }
+      final gk = '${TtsConfig.locale[lang] ?? 'en-US'}::$text';
+      String? rg(String? k, int o) => k == gk ? 'gender:$og' : null;
+      _resolverG = rg;
+      ctl.addChunkVoiceResolver(rg);
+      await ctl.toggle(text, lang);
       return false;
     }
     final old = _resolver;
@@ -366,6 +387,68 @@ class PersonaVoice {
     ctl.addChunkVoiceResolver(res);
     await ctl.toggle(text, lang);
     return true;
+  }
+
+  static final Set<String> _oppAsked = <String>{};
+
+  /// جنسیتِ مخالفِ آواتار ('male'/'female') را برمی‌گرداند و اگر صدای آن جنسیت نصب نیست،
+  /// یک‌بار (سبک/متوسط اول) بی‌صدا دانلودش می‌کند و صدای فعالِ قبلیِ کاربر را پس از دانلود برمی‌گرداند.
+  static Future<String?> _fetchOppositeVoice(
+      String lang, String? avatarGender) async {
+    if (!NativeBridge.instance.isSupported) return null;
+    try {
+      final r = await NativeBridge.instance.getTtsVoices(lang: lang);
+      final raw = r['voices'];
+      if (raw is! List) return null;
+      String? gOf(Map e) {
+        final l = '${e['label']}';
+        if (RegExp(r'·\s*F(\s*·|\s*$)').hasMatch(l)) return 'female';
+        if (RegExp(r'·\s*M(\s*·|\s*$)').hasMatch(l)) return 'male';
+        return null;
+      }
+
+      String? prevActive;
+      String? avatarG = avatarGender;
+      for (final e in raw) {
+        if (e is Map && e['downloaded'] == true && e['active'] == true) {
+          prevActive = '${e['id']}';
+          avatarG ??= gOf(e);
+        }
+      }
+      final want = avatarG == 'male' ? 'female' : 'male';
+      final key = '$lang:$want';
+      if (_oppAsked.contains(key)) return want;
+      for (final allowHigh in const [false, true]) {
+        for (final e in raw) {
+          if (e is! Map) continue;
+          if (e['downloaded'] == true || e['downloading'] == true) continue;
+          if (gOf(e) != want) continue;
+          final label = '${e['label']}'.toLowerCase();
+          if (!allowHigh && label.contains('· high')) continue;
+          final id = '${e['id']}';
+          if (id.isEmpty) continue;
+          _oppAsked.add(key);
+          late StreamSubscription<Map<String, dynamic>> sub;
+          sub = NativeBridge.instance.on('ttsModelDownloadDone').listen((d) async {
+            if ('${d['lang'] ?? ''}'.trim().toLowerCase() != lang) return;
+            await sub.cancel();
+            try {
+              if (prevActive != null && prevActive.isNotEmpty && prevActive != id) {
+                await NativeBridge.instance
+                    .setTtsVoice(lang: lang, voice: prevActive);
+              }
+            } catch (_) {}
+          });
+          unawaited(NativeBridge.instance
+              .downloadTtsModel(lang: lang, voice: id)
+              .catchError((_) => <String, dynamic>{}));
+          return want;
+        }
+      }
+      return want;
+    } catch (_) {
+      return null;
+    }
   }
 
   static Future<String?> _secondIdFor(String lang, String? avatarGender) async {
@@ -2856,8 +2939,8 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
           _warnOneVoice = true;
           setState(() => _info = _tr(
               context,
-              'برای این زبان فقط یک صدا دانلود شده؛ برای شنیدنِ دو صدای متفاوت یک صدای دیگر دانلود کن.',
-              'Only one voice is downloaded for this language; download another voice to hear two different voices.'));
+              'برای این زبان فقط یک صدا نصب بود؛ صدای دوم در حال دانلود است و دفعه‌ی بعد دو صدای متفاوت می‌شنوی.',
+              'Only one voice was installed for this language; a second voice is downloading, so next time you will hear two different voices.'));
         }
       } else {
         await PersonaVoice.speak(
