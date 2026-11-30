@@ -338,6 +338,103 @@ class PersonaVoice {
     }
     return ctl.toggle(text, lang);
   }
+
+  /// 🎧 صدای دوم (نقشِ «تو» در حالتِ گوش‌دادن): از بینِ صداهای دانلودشده‌ی همین زبان، صدایی که با صدای
+  /// آواتار فرق دارد (اول جنسیتِ مخالف، بعد هر صدای دیگر؛ همیشه همان یکی برای هر زبان).
+  /// false = برای این زبان فقط یک صدا دانلود شده و ناچار با همان صدای آواتار خوانده شد.
+  static Future<bool> speakSecond(
+      SpeechController ctl, AiPersona p, String text, String lang) async {
+    final id = await _secondIdFor(lang, p.voiceGender);
+    if (id == null) {
+      await speak(ctl, p, text, lang);
+      return false;
+    }
+    final old = _resolver;
+    if (old != null) {
+      ctl.removeChunkVoiceResolver(old);
+      _resolver = null;
+    }
+    final oldG = _resolverG;
+    if (oldG != null) {
+      ctl.removeChunkVoiceResolver(oldG);
+      _resolverG = null;
+    }
+    final key = '${TtsConfig.locale[lang] ?? 'en-US'}::$text';
+    String? res(String? k, int o) => k == key ? id : null;
+    _resolver = res;
+    ctl.addChunkVoiceResolver(res);
+    await ctl.toggle(text, lang);
+    return true;
+  }
+
+  static Future<String?> _secondIdFor(String lang, String? avatarGender) async {
+    if (!NativeBridge.instance.isSupported) return null;
+    try {
+      final r = await NativeBridge.instance.getTtsVoices(lang: lang);
+      final raw = r['voices'];
+      if (raw is! List) return null;
+      final voices = <Map>[
+        for (final e in raw)
+          if (e is Map && e['downloaded'] == true && '${e['id']}'.isNotEmpty) e,
+      ];
+      if (voices.length < 2) return null;
+      String? gOf(Map e) {
+        final l = '${e['label']}';
+        if (RegExp(r'·\s*F(\s*·|\s*$)').hasMatch(l)) return 'female';
+        if (RegExp(r'·\s*M(\s*·|\s*$)').hasMatch(l)) return 'male';
+        return null;
+      }
+
+      int rank(Map e) {
+        final t = '${e['tier'] ?? ''}'.toLowerCase();
+        final l = '${e['label']}'.toLowerCase();
+        if (t == 'low' || (t.isEmpty && l.contains('· low'))) return 0;
+        if (t == 'medium' || (t.isEmpty && l.contains('· medium'))) return 1;
+        return 2;
+      }
+
+      // صدایی که آواتار همین الان با آن می‌خواند (همان قاعده‌ی speak)
+      String? avatarId;
+      if (avatarGender != null) {
+        avatarId =
+            await _idFor(lang, avatarGender) ?? _idCache['$lang::$avatarGender'];
+      }
+      if (avatarId == null) {
+        for (final e in voices) {
+          if (e['active'] == true) {
+            avatarId = '${e['id']}';
+            break;
+          }
+        }
+      }
+      String? avatarG = avatarGender;
+      if (avatarG == null && avatarId != null) {
+        for (final e in voices) {
+          if ('${e['id']}' == avatarId) avatarG = gOf(e);
+        }
+      }
+      final others = [
+        for (final e in voices)
+          if ('${e['id']}' != avatarId) e,
+      ];
+      if (others.isEmpty) return null;
+      int opp(Map e) {
+        final g = gOf(e);
+        return (g != null && avatarG != null && g != avatarG) ? 0 : 1;
+      }
+
+      others.sort((a, b) {
+        final c1 = opp(a).compareTo(opp(b));
+        if (c1 != 0) return c1;
+        final c2 = rank(a).compareTo(rank(b));
+        if (c2 != 0) return c2;
+        return '${a['id']}'.compareTo('${b['id']}');
+      });
+      return '${others.first['id']}';
+    } catch (_) {
+      return null;
+    }
+  }
 }
 
 class PersonaStore {
@@ -2482,6 +2579,10 @@ class SpeakingCallPanel extends ConsumerStatefulWidget {
   /// و چکِ تلفظ نیست. ▶/⏸ وسطِ صفحه، ◀ ▶ جمله‌ی قبلی/بعدی؛ آخر که رسید تماس تمام می‌شود.
   final bool listenMode;
 
+  /// 🎧 دکمه‌ی کنارِ ⇄ در ویدیو کال: رفتن به/برگشت از «فقط گوش بده» بدونِ قطعِ تماس.
+  /// میزبان باید با setState حالتش را عوض کند؛ پنل بعد از آن خودش دوباره وصل می‌شود.
+  final VoidCallback? onToggleListen;
+
   const SpeakingCallPanel({
     super.key,
     required this.persona,
@@ -2507,6 +2608,7 @@ class SpeakingCallPanel extends ConsumerStatefulWidget {
     this.onPickPersona,
     this.isExample,
     this.listenMode = false,
+    this.onToggleListen,
   });
 
   @override
@@ -2726,14 +2828,8 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     return widget.langCode;
   }
 
-  /// 🎧 صدای نقشِ دوم (کاربر) در حالتِ گوش‌دادن: شخصیتِ آماده‌ی هم‌جنسِ مخالف؛ نبود = همان صدا.
-  AiPersona get _altVoice {
-    final want = widget.persona.voiceGender == 'male' ? 'female' : 'male';
-    for (final p in PersonaStore.builtIns) {
-      if (p.voiceGender == want) return p;
-    }
-    return widget.persona;
-  }
+  /// 🎧 هشدارِ «فقط یک صدا برای این زبان دانلود شده» فقط یک بار در هر تماس نشان داده شود
+  bool _warnOneVoice = false;
 
   Future<void> _speak(String text, {String? lang, bool second = false}) async {
     final t = text.trim();
@@ -2751,8 +2847,21 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     });
     try {
       await _ctl.stop();
-      await PersonaVoice.speak(
-          _ctl, second ? _altVoice : widget.persona, t, lang ?? widget.langCode);
+      if (second) {
+        // 🎧 صدای دومِ «تو»: صدای دانلودشده‌ی متفاوت با آواتار
+        final distinct = await PersonaVoice.speakSecond(
+            _ctl, widget.persona, t, lang ?? widget.langCode);
+        if (!distinct && !_warnOneVoice && mounted) {
+          _warnOneVoice = true;
+          setState(() => _info = _tr(
+              context,
+              'برای این زبان فقط یک صدا دانلود شده؛ برای شنیدنِ دو صدای متفاوت یک صدای دیگر دانلود کن.',
+              'Only one voice is downloaded for this language; download another voice to hear two different voices.'));
+        }
+      } else {
+        await PersonaVoice.speak(
+            _ctl, widget.persona, t, lang ?? widget.langCode);
+      }
       await done.future.timeout(const Duration(seconds: 150), onTimeout: () {});
     } catch (_) {
     } finally {
@@ -2815,6 +2924,19 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     final fn = widget.onSwapRoles;
     if (fn == null) return;
     _restartPractice(fn);
+  }
+
+  /// 🎧 رفتن به/برگشت از «فقط گوش بده» با یک کلیک: تماس قطع نمی‌شود.
+  /// میزبان حالتش را عوض می‌کند (setState)؛ بعد از ساخته‌شدنِ فریمِ جدید پنل از اول وصل می‌شود.
+  void _toggleListenMode() {
+    final fn = widget.onToggleListen;
+    if (fn == null || _closed || _ended || !mounted) return;
+    if (_phase == _Phase.ringing || _hintLoading) return;
+    fn();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || _closed || _ended) return;
+      _restartPractice(() {});
+    });
   }
 
   /// 🌐 تغییر زبان با یک کلیک: تماس قطع نمی‌شود؛ فقط ترجمه و صدا به زبانِ جدید عوض می‌شود.
@@ -2954,11 +3076,17 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
         return _afterAiTurn(token);
       }
     }
-    // 🎧 همه‌ی جمله‌ها خوانده شد: میکروفون باز نمی‌شود؛ تماس تمام می‌شود (صفحه‌ی پایان + «تماس مجدد»)
+    // 🎧 همه‌ی جمله‌ها خوانده شد: میکروفون باز نمی‌شود. اگر چیزی گفته شده بود «تماس مجدد» خودکار
+    // و پخش از اول؛ وگرنه (محتوایی نبود) تماس تمام می‌شود تا حلقه‌ی بی‌پایانِ خالی نشود.
     if (widget.listenMode) {
       if (!mounted || _closed) return;
-      await Future<void>.delayed(const Duration(milliseconds: 900));
+      await Future<void>.delayed(const Duration(milliseconds: 1200));
       if (!mounted || _closed || token != _turn) return;
+      final redial = widget.onRedial;
+      if (_lHist.isNotEmpty && redial != null) {
+        redial();
+        return;
+      }
       _endCallHere();
       return;
     }
@@ -4958,6 +5086,23 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                   onTap: _practiceBack,
                 ),
               ),
+              // 🎧 فقط گوش بده ⇄ تمرین (بدونِ قطعِ تماس)
+              if (widget.onToggleListen != null) ...[
+                const SizedBox(width: 6),
+                Opacity(
+                  opacity: (_phase == _Phase.ringing || _hintLoading) ? 0.45 : 1,
+                  child: _circleBtn(
+                    icon: Icons.headphones_rounded,
+                    tip: widget.listenMode
+                        ? _tr(context, 'برگشت به تمرین', 'Back to practice')
+                        : _tr(context, 'فقط گوش بده', 'Listen only'),
+                    size: 38,
+                    bg: widget.listenMode ? c.gold : c.gold.withOpacity(0.18),
+                    fg: widget.listenMode ? Colors.white : c.gold,
+                    onTap: _toggleListenMode,
+                  ),
+                ),
+              ],
               // ⇄ جابجایی نقش‌ها (فقط در تمرین)
               if (widget.onSwapRoles != null) ...[
                 const SizedBox(width: 6),

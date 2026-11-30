@@ -761,6 +761,21 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
     });
   }
 
+  /// 🎧 رفتن به/برگشت از «فقط گوش بده» (پنل بعد از ساخته‌شدنِ فریمِ جدید خودش از اول وصل می‌شود).
+  void _toggleListen() {
+    if (!mounted || !_mode) return;
+    setState(() {
+      _listen = !_listen;
+      _reverse = false;
+      _listenDone = false;
+      _pi = 0;
+      _hintWi = -1;
+      _lastTurn = null;
+      _plans.clear();
+      _langOf.clear();
+    });
+  }
+
   /// زبانِ صدای اولین جمله‌ی AI در حالتِ جابجا (معنی به اولین زبانِ انتخابی)
   String? get _revLang {
     if (!_reverse || _ws.isEmpty) return null;
@@ -952,6 +967,7 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
           nativeTr: _exampleTr,
           onSwapRoles: _listen ? null : _swapRoles, // ⇄ جابجایی نقش‌ها (AI معنی را می‌گوید، تو لغت را)
           listenMode: _listen,
+          onToggleListen: _toggleListen, // 🎧 کنارِ ⇄: رفتن به/برگشت از «فقط گوش بده» بدونِ قطعِ تماس
           onChangeLang: _changeLangs, // 🌐 تغییرِ زبان‌ها (مثلِ تمرینِ Talk)
           listenLang: _listenLang,
           onCcChanged: _onCc,

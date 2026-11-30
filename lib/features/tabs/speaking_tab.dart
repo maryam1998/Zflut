@@ -2841,6 +2841,18 @@ Now respond to: "$sentence"
     _swapReset();
   }
 
+  /// 🎧 رفتن به/برگشت از «فقط گوش بده» (پنل بعد از ساخته‌شدنِ فریمِ جدید خودش از اول وصل می‌شود).
+  void _toggleListen() {
+    if (!mounted || !_practiceMode) return;
+    setState(() {
+      _practiceListen = !_practiceListen;
+      _practiceSwap = false;
+      _practiceK = 0;
+      _lp = 0;
+      _swapReset();
+    });
+  }
+
   /// 🌐 کنارِ ⇄: لیستِ زبان‌ها در Bottom Sheet؛ زبانِ تمرین بدونِ قطعِ تماس عوض می‌شود.
   /// ترجمه‌ها اول در یک نقشه‌ی جدا آماده می‌شوند؛ اگر نشد، تمرینِ جاری دست‌نخورده می‌ماند.
   /// true = زبان عوض شد (پنل همان لحظه با ترجمه و صدای جدید ادامه می‌دهد).
@@ -3462,6 +3474,7 @@ Now respond to: "$sentence"
             onPickPersona: _pickPracticePersona,
             nativeTr: _practiceNativeTr,
             listenMode: _practiceListen,
+            onToggleListen: _toggleListen, // 🎧 کنارِ ⇄: رفتن به/برگشت از «فقط گوش بده» بدونِ قطعِ تماس
             onAiContinue: _practiceListen ? _listenNext : null,
           ),
         ),

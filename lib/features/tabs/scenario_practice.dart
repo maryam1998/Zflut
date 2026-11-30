@@ -113,6 +113,7 @@ class _ScenarioPracticeSectionState
       onChangeLang: _changeLang,
       onPickPersona: _pickPersona, // ✎ روی اسمِ بالای ویدیو
       listenMode: _listen,
+      onToggleListen: _toggleListen, // 🎧 کنارِ ⇄: رفتن به/برگشت از «فقط گوش بده» بدونِ قطعِ تماس
       onAiContinue: _listen ? _listenNext : null,
       // 🎯 بعد از حرفِ AI جمله‌ی بعدیِ کاربر نشان داده می‌شود و ضبط خودکار شروع می‌شود
       autoHint: true,
@@ -566,6 +567,19 @@ class _ScenarioPracticeSectionState
     _swap = !_swap;
     _k = 0;
     _swapReset();
+  }
+
+  /// 🎧 رفتن به/برگشت از «فقط گوش بده» (پنل بعد از ساخته‌شدنِ فریمِ جدید خودش از اول وصل می‌شود).
+  void _toggleListen() {
+    if (!mounted || !_mode) return;
+    _follow.clear();
+    setState(() {
+      _listen = !_listen;
+      _swap = false;
+      _k = 0;
+      _lp = 0;
+      _swapReset();
+    });
   }
 
   /// 🌐 کنارِ ⇄: لیستِ زبان‌ها در Bottom Sheet؛ زبانِ تمرین بدونِ قطعِ تماس عوض می‌شود.
