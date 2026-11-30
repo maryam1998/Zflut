@@ -9,6 +9,7 @@ import '../../../core/models/daily_word.dart';
 import '../../../core/practice/practice_follow.dart';
 import '../../../core/providers/ai_settings_provider.dart';
 import '../../../core/providers/language_selection_provider.dart';
+import '../../../core/providers/read_ids_provider.dart';
 import '../../../core/providers/speech_provider.dart' show speechControllerProvider;
 import '../../../core/providers/translation_provider.dart';
 import '../../../core/storage/local_storage.dart';
@@ -97,7 +98,12 @@ class WordVoicePractice extends ConsumerStatefulWidget {
   /// لغاتِ بازه‌ی نمایش‌داده‌شده
   final List<DailyWord> words;
   final WordVoiceController? controller;
-  const WordVoicePractice({super.key, required this.words, this.controller});
+
+  /// شناسه‌ی لیستِ «خوانده‌شده‌ها» ('words' / 'slang' / …): لغتی که تمرین/گوش‌دادن به آن می‌رسد
+  /// خودکار «خوانده‌شده» می‌شود (مثل پلیرِ پایین). null = علامت‌گذاری نمی‌شود.
+  final String? listId;
+  const WordVoicePractice(
+      {super.key, required this.words, this.controller, this.listId});
 
   @override
   ConsumerState<WordVoicePractice> createState() => _WordVoicePracticeState();
@@ -147,6 +153,16 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
   // 🎥 ویدیو کال بالای صفحه سنجاق می‌شود + لغتِ در حالِ تمرین در لیستِ پایین هایلایت/اسکرول می‌شود
   late final ProviderContainer _pc;
   late final PracticeFollow _follow;
+
+  /// ✅ لغتِ فعلیِ تمرین/گوش‌دادن خودکار «خوانده‌شده» می‌شود (مستقل از CC و هایلایت).
+  void _markRead() {
+    try {
+      final lid = widget.listId;
+      if (lid == null || lid.isEmpty) return;
+      if (_wi < 0 || _wi >= _ws.length) return;
+      _pc.read(readIdsProvider(lid).notifier).markRead([_ws[_wi].sid]);
+    } catch (_) {}
+  }
 
   /// لغتِ فعلیِ تمرین را در لیستِ لغات هایلایت می‌کند و به آن اسکرول می‌کند.
   void _hlWord() {
@@ -840,6 +856,7 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
     final first = await _peek();
     _prefetch();
     if (first == null) return CallTurn(_doneMsg, <CallFix>[], lang: 'en');
+    _markRead();
     _hlWord();
     // پیشوندِ انگلیسی فقط وقتی صدای اولین جمله هم انگلیسی است (وگرنه با صدای زبانِ دیگر خوانده می‌شود)
     final intro = first.leadLang == 'en'
@@ -858,6 +875,7 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
     if (p == null) {
       return 'Sorry, I could not get the translations. Check your connection and call again.';
     }
+    _markRead();
     _hlWord();
     return p.lead;
   }
@@ -868,7 +886,10 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
     _pi++;
     final nx = await _peek();
     _prefetch();
-    if (nx != null) _hlWord();
+    if (nx != null) {
+      _markRead();
+      _hlWord();
+    }
     final t = await _nextOrRestart(nx);
     _lastTurn = t;
     return t;
@@ -885,6 +906,7 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
     }
     _hintWi = _wi; // «ادامه‌ی تماس» همین نوبت را دوباره می‌گوید
     _hintPi = _pi;
+    _markRead();
     _pi++;
     _prefetch();
     _hlWord();
@@ -900,7 +922,10 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
     _pi++;
     final nx = await _peek();
     _prefetch();
-    if (nx != null) _hlWord();
+    if (nx != null) {
+      _markRead();
+      _hlWord();
+    }
     final t = await _nextOrRestart(nx);
     _lastTurn = t;
     return t;

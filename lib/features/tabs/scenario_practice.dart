@@ -60,10 +60,15 @@ class ScenarioPracticeSection extends ConsumerStatefulWidget {
   /// سطح‌های فعالِ صفحه (همان فیلترِ متنِ بازشده)؛ خالی = همه‌ی سطح‌ها.
   /// تمرین فقط جمله‌هایی را می‌خواند که همین الان در متنِ باز نمایش داده می‌شوند.
   final Set<String> levelFilter;
+
+  /// ✅ تمرین/گوش‌دادن به آخرینِ جمله‌ی مکالمه رسید → سناریو «خوانده‌شده» می‌شود
+  /// (مثل پلیرِ پایین؛ میزبان تیک را می‌زند).
+  final VoidCallback? onReached;
   const ScenarioPracticeSection(
       {super.key,
       required this.scenario,
-      this.levelFilter = const <String>{}});
+      this.levelFilter = const <String>{},
+      this.onReached});
 
   @override
   ConsumerState<ScenarioPracticeSection> createState() =>
@@ -675,6 +680,7 @@ class _ScenarioPracticeSectionState
     if (_lp >= g.length) return null;
     final x = g[_lp++];
     _hl(x.ids);
+    if (_lp >= g.length) widget.onReached?.call(); // آخرین جمله‌ی مکالمه گفته شد
     return CallTurn(_gText(x), <CallFix>[], asUser: x.role == 'user');
   }
 
@@ -716,6 +722,7 @@ class _ScenarioPracticeSectionState
         _swapLast = _swapNext(g, _swapP, 'user');
         if (_swapLast < 0) return null;
         _swapP = _swapNext(g, _swapLast, 'ai');
+        if (_swapP < 0) widget.onReached?.call(); // آخرین جمله‌ی کاربر
       }
       _hl(g[_swapLast].ids);
       return CallTurn(_gText(g[_swapLast]), <CallFix>[]);
@@ -724,6 +731,7 @@ class _ScenarioPracticeSectionState
     if (ts.isEmpty) return null;
     if (!retry) _k++;
     final t = ts[(_k - 1) % ts.length];
+    if (!retry && _k >= ts.length) widget.onReached?.call(); // آخرین نوبتِ مکالمه
     _hl(t.reply.ids);
     return CallTurn(_gText(t.reply), <CallFix>[]);
   }

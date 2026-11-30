@@ -942,6 +942,24 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
     );
   }
 
+  /// ✅ سناریو «خوانده‌شده» می‌شود؛ اگر همه‌ی سناریوهای موضوع خوانده شده باشند، خودِ موضوع هم.
+  void _markScenarioRead(ConversationTopic topic, int idx) {
+    try {
+      ref
+          .read(readIdsProvider('conv-scenarios').notifier)
+          .markRead(['${topic.topic}::$idx']);
+      final done = ref.read(readIdsProvider('conv-scenarios'));
+      for (var i = 0; i < topic.scenarios.length; i++) {
+        final sc = topic.scenarios[i];
+        final shown = _effLevels.isEmpty ||
+            sc.speakerA.any((l) => _lvOk(l.level)) ||
+            sc.speakerB.any((l) => _lvOk(l.level));
+        if (shown && !done.contains('${topic.topic}::$i')) return;
+      }
+      ref.read(readIdsProvider('conv-topics').notifier).markRead([topic.topic]);
+    } catch (_) {}
+  }
+
   Widget _buildTopicView(BuildContext context, ConversationTopic topic,
       ConversationsIndex? index) {
     final c = context.appColors;
@@ -1091,6 +1109,7 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
             onToggle: () =>
                 setState(() => _openScenario = isOpen ? null : i),
             onToggleRead: () => scenarioReadN.toggle(readKey),
+            onPracticeReached: () => _markScenarioRead(topic, i),
             onRetry: () =>
                 ref.invalidate(conversationTopicProvider(topic.topic)),
           );
@@ -1365,6 +1384,9 @@ class _ScenarioCard extends StatelessWidget {
   /// تلاشِ دوباره برای لودِ متنِ کاملِ موضوع (وقتی سناریو متن ندارد)
   final VoidCallback? onRetry;
 
+  /// ✅ تمرین/گوش‌دادنِ ویدیو کال به آخرِ مکالمه رسید → خودکار «خوانده‌شده»
+  final VoidCallback? onPracticeReached;
+
   const _ScenarioCard({
     required this.scenario,
     required this.levelFilter,
@@ -1373,6 +1395,7 @@ class _ScenarioCard extends StatelessWidget {
     required this.onToggle,
     required this.onToggleRead,
     this.onRetry,
+    this.onPracticeReached,
   });
 
   /// سناریو با فیلترِ فعلی هیچ جمله‌ای برای نمایش ندارد
@@ -1497,7 +1520,8 @@ class _ScenarioCard extends StatelessWidget {
             ScenarioPracticeSection(
                 key: ObjectKey(scenario),
                 scenario: scenario,
-                levelFilter: levelFilter),
+                levelFilter: levelFilter,
+                onReached: onPracticeReached),
             _DialogueBox(
                 levelFilter: levelFilter,
                 hear: scenario.speakerA,

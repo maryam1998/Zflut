@@ -498,7 +498,8 @@ class _WordListViewState extends ConsumerState<WordListView> {
               !widget.gridMode &&
               widget.listId != 'favorites')
             SliverToBoxAdapter(
-              child: WordVoicePractice(words: visible, controller: _voice),
+              child: WordVoicePractice(
+                  words: visible, controller: _voice, listId: widget.listId),
             ),
           // (کاربرِ رایگان با جستجوی بی‌نتیجه هم «Nothing found» نمی‌بیند؛ کارتِ قفل
           // توضیح می‌دهد جستجو فقط روی لغاتِ رایگان است)
