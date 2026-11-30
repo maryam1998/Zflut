@@ -264,6 +264,9 @@ class PlayerBar extends ConsumerWidget {
                           await ua!.nextLine();
                           return;
                         }
+                        // وسطِ خوانشِ ترجمه‌ها/مثال‌ها: لغتِ بعدیِ لیست (مثلِ نوتیفیکیشن)؛
+                        // وگرنه فقط همان ترجمه از اول تکرار می‌شد.
+                        if (syncSkipWord(1)) return;
                         if (_isActive(ref)) {
                           await ctrl.nextChunk();
                         } else {
@@ -301,6 +304,8 @@ class PlayerBar extends ConsumerWidget {
                           await ua!.prevLine();
                           return;
                         }
+                        // وسطِ خوانشِ ترجمه‌ها/مثال‌ها: لغتِ قبلیِ لیست (مثلِ نوتیفیکیشن)
+                        if (syncSkipWord(-1)) return;
                         if (_isActive(ref)) {
                           await ctrl.prevChunk();
                         } else {
