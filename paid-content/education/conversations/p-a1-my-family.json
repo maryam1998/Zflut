@@ -16,6 +16,14 @@
     {
      "en": "Do you have a brother?",
      "level": "A1"
+    },
+    {
+     "en": "What are their names?",
+     "level": "A1"
+    },
+    {
+     "en": "Are they older than you?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "Yes, I have one brother and one sister.",
+     "level": "A1"
+    },
+    {
+     "en": "My brother is Max and my sister is Zoe.",
+     "level": "A1"
+    },
+    {
+     "en": "Max is older. Zoe is younger.",
      "level": "A1"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "How old are they?",
      "level": "A1"
+    },
+    {
+     "en": "What are their names?",
+     "level": "A1"
+    },
+    {
+     "en": "Do they go to school?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "My son is six and my daughter is four.",
+     "level": "A1"
+    },
+    {
+     "en": "Their names are Ben and Lily.",
+     "level": "A1"
+    },
+    {
+     "en": "Ben does. Lily is too young.",
      "level": "A1"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "That's nice. I love my grandmother.",
      "level": "A1"
+    },
+    {
+     "en": "Does your grandfather live there, too?",
+     "level": "A1"
+    },
+    {
+     "en": "I want to hear one!",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "Me too. She makes good soup.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, he tells funny stories.",
+     "level": "A1"
+    },
+    {
+     "en": "Come to my house on Sunday.",
      "level": "A1"
     }
    ]
@@ -116,6 +164,14 @@
     {
      "en": "No, she is younger.",
      "level": "A1"
+    },
+    {
+     "en": "She is five.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, every day.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -129,6 +185,14 @@
     },
     {
      "en": "Is she older than you?",
+     "level": "A1"
+    },
+    {
+     "en": "How old is she?",
+     "level": "A1"
+    },
+    {
+     "en": "Do you play together?",
      "level": "A1"
     }
    ]
@@ -148,6 +212,14 @@
     {
      "en": "Is your dad tall?",
      "level": "A1"
+    },
+    {
+     "en": "Do you have a brother?",
+     "level": "A1"
+    },
+    {
+     "en": "What is its name?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -161,6 +233,14 @@
     },
     {
      "en": "Yes, he is very tall.",
+     "level": "A1"
+    },
+    {
+     "en": "No, but I have a cat.",
+     "level": "A1"
+    },
+    {
+     "en": "Its name is Coco.",
      "level": "A1"
     }
    ]

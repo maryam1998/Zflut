@@ -16,6 +16,14 @@
     {
      "en": "Not very big, but it's nice.",
      "level": "A1"
+    },
+    {
+     "en": "Do you want to see my room?",
+     "level": "A1"
+    },
+    {
+     "en": "It's upstairs. Come with me.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "I like it.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, please!",
+     "level": "A1"
+    },
+    {
+     "en": "OK. I'm coming.",
      "level": "A1"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "I'm hungry. Can I help?",
      "level": "A1"
+    },
+    {
+     "en": "Where are the forks?",
+     "level": "A1"
+    },
+    {
+     "en": "Dinner smells good!",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "Yes. Put the plates on the table.",
+     "level": "A1"
+    },
+    {
+     "en": "They are in the drawer.",
+     "level": "A1"
+    },
+    {
+     "en": "Thank you. It's ready in five minutes.",
      "level": "A1"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "Yes, I read here at night.",
      "level": "A1"
+    },
+    {
+     "en": "Thank you. Do you have a bedroom?",
+     "level": "A1"
+    },
+    {
+     "en": "Is it big?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "It's a lovely room.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, I share it with my brother.",
+     "level": "A1"
+    },
+    {
+     "en": "No, it's small, but it's fun.",
      "level": "A1"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "Can I watch TV?",
      "level": "A1"
+    },
+    {
+     "en": "Thanks. Can I have some water, too?",
+     "level": "A1"
+    },
+    {
+     "en": "Where is the kitchen?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "Sure. The remote is on the table.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, the glass is in the kitchen.",
+     "level": "A1"
+    },
+    {
+     "en": "It's next to the living room.",
      "level": "A1"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "Found it! It's sleeping.",
      "level": "A1"
+    },
+    {
+     "en": "Is it a boy or a girl?",
+     "level": "A1"
+    },
+    {
+     "en": "She is so cute.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "Shh! Don't wake it up.",
+     "level": "A1"
+    },
+    {
+     "en": "It's a girl. Her name is Luna.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, she likes to sleep here.",
      "level": "A1"
     }
    ]
