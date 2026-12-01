@@ -86,12 +86,13 @@ class ConversationRepository {
             scenarios: const [],
           ),
       ];
-      // 🎒 مکالمه‌های Education stage (A1/A2/B1/B2): فقط «نام» داخلِ اپ است (پولی؛ متنشان فقط روی سرور)
+      // 🎒 مکالمه‌های Education stage (A1/A2/B1/B2/C1): فقط «نام» داخلِ اپ است (پولی؛ متنشان فقط روی سرور)
       for (final pf in const [
         'assets/data/primary_conversations_index.json',
         'assets/data/primary_a2_conversations_index.json',
         'assets/data/primary_b1_conversations_index.json',
         'assets/data/primary_b2_conversations_index.json',
+        'assets/data/primary_c1_conversations_index.json',
       ]) {
         try {
           final pr = await rootBundle.loadString(pf);

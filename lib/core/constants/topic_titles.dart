@@ -175,6 +175,10 @@ const Map<String, String> _kSecondaryFa = {
   "Health and Lifestyle (IELTS style)": "سلامت و سبک زندگی (IELTS style)",
   "Free Time and Media (IELTS style)": "اوقات فراغت و رسانه (IELTS style)",
   "People and Community (IELTS style)": "مردم و جامعه (IELTS style)",
+  // 🎓 Undergraduate (C1)
+  "Academic and University Presentations": "ارائه علمی و دانشگاهی",
+  "Defending a Thesis": "دفاع از پایان‌نامه",
+  "Analysing and Critiquing a Paper": "تحلیل و نقد یک مقاله",
 };
 
 // 🌍 نامِ موضوع‌ها به زبان‌های رابط — ترتیبِ فهرست: [ar, de, es, fr]
@@ -229,6 +233,10 @@ const Map<String, List<String>> _kTopicTr = {
   "Health and Lifestyle (IELTS style)": ["الصحة ونمط الحياة (بأسلوب IELTS)", "Gesundheit und Lebensstil (IELTS-Stil)", "Salud y estilo de vida (estilo IELTS)", "Santé et mode de vie (style IELTS)"],
   "Free Time and Media (IELTS style)": ["وقت الفراغ ووسائل الإعلام (بأسلوب IELTS)", "Freizeit und Medien (IELTS-Stil)", "Tiempo libre y medios (estilo IELTS)", "Loisirs et médias (style IELTS)"],
   "People and Community (IELTS style)": ["الناس والمجتمع (بأسلوب IELTS)", "Menschen und Gemeinschaft (IELTS-Stil)", "Personas y comunidad (estilo IELTS)", "Personnes et communauté (style IELTS)"],
+  // 🎓 Undergraduate (C1)
+  "Academic and University Presentations": ["العروض الأكاديمية والجامعية", "Wissenschaftliche und universitäre Präsentationen", "Presentaciones académicas y universitarias", "Présentations académiques et universitaires"],
+  "Defending a Thesis": ["الدفاع عن الأطروحة", "Verteidigung einer Abschlussarbeit", "Defensa de una tesis", "Soutenance de thèse"],
+  "Analysing and Critiquing a Paper": ["تحليل ورقة بحثية ونقدها", "Einen Fachartikel analysieren und kritisieren", "Analizar y criticar un artículo", "Analyser et critiquer un article"],
 };
 
 /// نامِ نمایشیِ موضوع. [uiLang] کدِ زبانِ رابط (مثلاً 'fa' یا 'en').

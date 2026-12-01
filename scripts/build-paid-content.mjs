@@ -456,7 +456,7 @@ if (si >= 0) {
   // 🧪 هر موضوعِ فهرستِ primary باید فایل داشته باشد (و برعکس) — وگرنه همین‌جا هشدار می‌دهد
   {
     const have = new Set(eduT.map((t) => t.id));
-    for (const f of ["primary_conversations_index", "primary_a2_conversations_index", "primary_b1_conversations_index", "primary_b2_conversations_index"]) {
+    for (const f of ["primary_conversations_index", "primary_a2_conversations_index", "primary_b1_conversations_index", "primary_b2_conversations_index", "primary_c1_conversations_index"]) {
       const fp = path.join("assets", "data", f + ".json");
       if (!fs.existsSync(fp)) continue;
       for (const e of JSON.parse(fs.readFileSync(fp, "utf8")).list || []) {
