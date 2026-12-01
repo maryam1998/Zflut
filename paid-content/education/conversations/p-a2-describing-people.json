@@ -16,6 +16,14 @@
     {
      "en": "How old is she?",
      "level": "A2"
+    },
+    {
+     "en": "Is she married?",
+     "level": "A2"
+    },
+    {
+     "en": "Can you introduce me to her?",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "I think she's about thirty.",
+     "level": "A2"
+    },
+    {
+     "en": "No, she isn't. She lives with her sister.",
+     "level": "A2"
+    },
+    {
+     "en": "Sure. Come with me.",
      "level": "A2"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "I think I can see him. Is that him?",
      "level": "A2"
+    },
+    {
+     "en": "He's smiling at us. He looks happy.",
+     "level": "A2"
+    },
+    {
+     "en": "Let's go and say hello.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "Yes, that's him. Thank you!",
+     "level": "A2"
+    },
+    {
+     "en": "He is always happy. He loves traveling.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, let's. I missed him a lot.",
      "level": "A2"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "He sounds like a good boss.",
      "level": "A2"
+    },
+    {
+     "en": "Does he give you a lot of work?",
+     "level": "A2"
+    },
+    {
+     "en": "That's important. I want a boss like that.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "He is. I really like working for him.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, but he always says thank you.",
+     "level": "A2"
+    },
+    {
+     "en": "Maybe there's a job in our team.",
      "level": "A2"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "Who is taller?",
      "level": "A2"
+    },
+    {
+     "en": "Do you have the same hobbies?",
+     "level": "A2"
+    },
+    {
+     "en": "That's interesting. Do you get on well?",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "She is. She's ten centimeters taller than me.",
+     "level": "A2"
+    },
+    {
+     "en": "No. She likes reading, and I like sports.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, we're best friends.",
      "level": "A2"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "A green sweater and brown trousers.",
      "level": "A2"
+    },
+    {
+     "en": "Thank you. He's near the shoe department, I think.",
+     "level": "A2"
+    },
+    {
+     "en": "His name is Peter.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "I'll call him on the speaker. Please wait here.",
+     "level": "A2"
+    },
+    {
+     "en": "I'll look there. What's his name?",
+     "level": "A2"
+    },
+    {
+     "en": "Peter, please come to the information desk.",
      "level": "A2"
     }
    ]
@@ -176,6 +256,14 @@
     {
      "en": "She is beautiful!",
      "level": "A2"
+    },
+    {
+     "en": "When did you get married?",
+     "level": "A2"
+    },
+    {
+     "en": "That's wonderful. Do you have children?",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -189,6 +277,14 @@
     },
     {
      "en": "Thank you!",
+     "level": "A2"
+    },
+    {
+     "en": "Six years ago, in the summer.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, we have a little boy. He's four.",
      "level": "A2"
     }
    ]

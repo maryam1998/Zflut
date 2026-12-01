@@ -16,6 +16,14 @@
     {
      "en": "Thank you. Now I understand.",
      "level": "A2"
+    },
+    {
+     "en": "Can you write the time for me?",
+     "level": "A2"
+    },
+    {
+     "en": "That's very helpful. Thank you.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "No problem. Ask me anytime.",
+     "level": "A2"
+    },
+    {
+     "en": "Sure. I'll send you a message.",
+     "level": "A2"
+    },
+    {
+     "en": "You're welcome. Don't worry about English.",
      "level": "A2"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "Thanks. Can you write it for me?",
      "level": "A2"
+    },
+    {
+     "en": "What's the plural of this word?",
+     "level": "A2"
+    },
+    {
+     "en": "Umbrellas. Is that right?",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "Sure. Here, I'll write it in your notebook.",
+     "level": "A2"
+    },
+    {
+     "en": "You just add -s. Umbrellas.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, perfect! Your spelling is good.",
      "level": "A2"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "Oh, I see. Thank you!",
      "level": "A2"
+    },
+    {
+     "en": "Is \"delay\" a noun or a verb?",
+     "level": "A2"
+    },
+    {
+     "en": "I see. Can I use it in a sentence?",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "You're welcome.",
+     "level": "A2"
+    },
+    {
+     "en": "Both. For example: There is a delay.",
+     "level": "A2"
+    },
+    {
+     "en": "Of course. Try one now.",
      "level": "A2"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "And this box?",
      "level": "A2"
+    },
+    {
+     "en": "What should I write in this box?",
+     "level": "A2"
+    },
+    {
+     "en": "Day, month, then year?",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "That's for your phone number.",
+     "level": "A2"
+    },
+    {
+     "en": "That's for your date of birth.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, and sign here at the bottom.",
      "level": "A2"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "Great. I'll bring my notebook.",
      "level": "A2"
+    },
+    {
+     "en": "What time on Wednesday?",
+     "level": "A2"
+    },
+    {
+     "en": "Perfect. I finish work at five thirty.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "And I'll bring some questions for us.",
+     "level": "A2"
+    },
+    {
+     "en": "How about six in the evening?",
+     "level": "A2"
+    },
+    {
+     "en": "Great. See you at the library!",
      "level": "A2"
     }
    ]
@@ -176,6 +256,14 @@
     {
      "en": "You're welcome.",
      "level": "A2"
+    },
+    {
+     "en": "Next time, put your name on it.",
+     "level": "A2"
+    },
+    {
+     "en": "Do you want a name tag? I have one.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -185,6 +273,18 @@
     },
     {
      "en": "Yes, it is! Thank you!",
+     "level": "A2"
+    },
+    {
+     "en": "Thanks again. I was worried.",
+     "level": "A2"
+    },
+    {
+     "en": "Good idea. I'll write it today.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, please. That's very kind.",
      "level": "A2"
     }
    ]

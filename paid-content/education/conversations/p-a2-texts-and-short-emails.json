@@ -16,6 +16,14 @@
     {
      "en": "How do I end the email?",
      "level": "A2"
+    },
+    {
+     "en": "Can I add a question about his family?",
+     "level": "A2"
+    },
+    {
+     "en": "Good. I think my email is ready.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "Write \"See you soon\" and then your name.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, write: How is your family?",
+     "level": "A2"
+    },
+    {
+     "en": "Read it once more, then send it.",
      "level": "A2"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "Should I say thank you?",
      "level": "A2"
+    },
+    {
+     "en": "Should I write the date?",
+     "level": "A2"
+    },
+    {
+     "en": "OK. I'll write it now.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "Yes, end with \"Thank you for understanding.\"",
+     "level": "A2"
+    },
+    {
+     "en": "No, but write the time of the meeting.",
+     "level": "A2"
+    },
+    {
+     "en": "Good. Send it before nine o'clock.",
      "level": "A2"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "Should I write \"Dear Sir or Madam\"?",
      "level": "A2"
+    },
+    {
+     "en": "Should I write my name at the end?",
+     "level": "A2"
+    },
+    {
+     "en": "OK. I'll write it and send it today.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "Yes, and end with \"Best regards\".",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, and add your phone number.",
+     "level": "A2"
+    },
+    {
+     "en": "Good. They usually answer in two days.",
      "level": "A2"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "Let's reply that we'll wait at the cafe.",
      "level": "A2"
+    },
+    {
+     "en": "Should we order coffee now?",
+     "level": "A2"
+    },
+    {
+     "en": "Good idea. I'll tell the waiter.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "OK. I'll send it now.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, let's get two coffees and a cake.",
+     "level": "A2"
+    },
+    {
+     "en": "Anna will be happy to see the cake.",
      "level": "A2"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "Done. Can you see it now?",
      "level": "A2"
+    },
+    {
+     "en": "Please open the second photo.",
+     "level": "A2"
+    },
+    {
+     "en": "Thanks. I'll send you a few more.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "Yes, I got it. Thanks!",
+     "level": "A2"
+    },
+    {
+     "en": "It looks great! The colors are beautiful.",
+     "level": "A2"
+    },
+    {
+     "en": "Please do. I want to show them to the team.",
      "level": "A2"
     }
    ]

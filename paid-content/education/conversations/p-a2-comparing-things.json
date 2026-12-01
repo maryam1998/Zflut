@@ -16,6 +16,14 @@
     {
      "en": "Hmm. The cheaper one is bigger.",
      "level": "A2"
+    },
+    {
+     "en": "Does the new one have a bigger screen?",
+     "level": "A2"
+    },
+    {
+     "en": "I think I'll buy the new one.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "Yes, but the battery is not as good.",
+     "level": "A2"
+    },
+    {
+     "en": "No, the screen is smaller, but it's brighter.",
+     "level": "A2"
+    },
+    {
+     "en": "Good choice. It's the best phone we have.",
      "level": "A2"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "Which city is more expensive?",
      "level": "A2"
+    },
+    {
+     "en": "Is Paris more beautiful than London?",
+     "level": "A2"
+    },
+    {
+     "en": "I want to see both someday.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "London, I think. Everything costs more there.",
+     "level": "A2"
+    },
+    {
+     "en": "I think so, but London is more exciting.",
+     "level": "A2"
+    },
+    {
+     "en": "Go in spring. The weather is better.",
      "level": "A2"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "Then I'll take the bus. I'm not in a hurry.",
      "level": "A2"
+    },
+    {
+     "en": "How long is the bus trip?",
+     "level": "A2"
+    },
+    {
+     "en": "That's one hour longer, but OK.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "Good choice. The seats are more comfortable too.",
+     "level": "A2"
+    },
+    {
+     "en": "Three hours. The train takes two.",
+     "level": "A2"
+    },
+    {
+     "en": "Take a book. It's a long ride.",
      "level": "A2"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "Wow. Then it's the best choice.",
      "level": "A2"
+    },
+    {
+     "en": "Is the service better here, too?",
+     "level": "A2"
+    },
+    {
+     "en": "Then let's bring our colleagues next time.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "I think so. Let's come here again.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, the waiters are friendlier than at the other place.",
+     "level": "A2"
+    },
+    {
+     "en": "Good idea. I'll make a reservation.",
      "level": "A2"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "Which one is the most famous?",
      "level": "A2"
+    },
+    {
+     "en": "Is the church bigger than the tower?",
+     "level": "A2"
+    },
+    {
+     "en": "Can I go to the top of the tower?",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "I think the Blue Tower. Everyone takes a photo of it.",
+     "level": "A2"
+    },
+    {
+     "en": "No, the tower is much bigger. The church is smaller.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, it's the best view in the city.",
      "level": "A2"
     }
    ]

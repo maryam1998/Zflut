@@ -16,6 +16,14 @@
     {
      "en": "What time does it leave?",
      "level": "A2"
+    },
+    {
+     "en": "Do I need to validate my ticket?",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you. Where is platform three?",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "At ten forty. Don't be late!",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, use the machine before you get on.",
+     "level": "A2"
+    },
+    {
+     "en": "Go through the gate and turn left.",
      "level": "A2"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "Thanks. Is the train on time?",
      "level": "A2"
+    },
+    {
+     "en": "Does it stop at the city center first?",
+     "level": "A2"
+    },
+    {
+     "en": "Good. How long is the trip?",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "It's five minutes late today.",
+     "level": "A2"
+    },
+    {
+     "en": "No, it goes straight to the airport.",
+     "level": "A2"
+    },
+    {
+     "en": "About thirty minutes.",
      "level": "A2"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "About twenty dollars. You can pay by card.",
      "level": "A2"
+    },
+    {
+     "en": "Is this your first time in the city?",
+     "level": "A2"
+    },
+    {
+     "en": "Welcome! The hotel is near a nice park.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "That's fine. Thank you.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, it is. I'm here for work.",
+     "level": "A2"
+    },
+    {
+     "en": "That sounds lovely. I'd like to walk there later.",
      "level": "A2"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "Thank you so much.",
      "level": "A2"
+    },
+    {
+     "en": "Thank you. Do you know where the main entrance is?",
+     "level": "A2"
+    },
+    {
+     "en": "Thanks. Do you work at the hospital?",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "No problem. Here is our stop now.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, it's on the left, next to the café.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, I'm a nurse. I'll show you the way.",
      "level": "A2"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "Good idea. Where is the nearest station?",
      "level": "A2"
+    },
+    {
+     "en": "Thanks. Does the metro go to my office?",
+     "level": "A2"
+    },
+    {
+     "en": "How many stops is that?",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "Just across the road, behind the bank.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, take line two and get off at Central.",
+     "level": "A2"
+    },
+    {
+     "en": "Only three. You'll be on time.",
      "level": "A2"
     }
    ]
