@@ -16,6 +16,14 @@
     {
      "en": "Thanks. Is it cold outside?",
      "level": "A2"
+    },
+    {
+     "en": "Thanks. Will it stop raining in the evening?",
+     "level": "A2"
+    },
+    {
+     "en": "Good. I want to walk in the park later.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "A little. Take a jacket too.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, the sun will come out around six.",
+     "level": "A2"
+    },
+    {
+     "en": "Then wait until it's dry. The paths are muddy.",
      "level": "A2"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "Don't forget to bring sun cream.",
      "level": "A2"
+    },
+    {
+     "en": "Should we take some cold drinks?",
+     "level": "A2"
+    },
+    {
+     "en": "Perfect. I'll bring a watermelon.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "I won't. See you at five.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, and some fruit. It's too hot for heavy food.",
+     "level": "A2"
+    },
+    {
+     "en": "Great! I'll bring towels.",
      "level": "A2"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "What's winter like in your city?",
      "level": "A2"
+    },
+    {
+     "en": "Do you like the snow?",
+     "level": "A2"
+    },
+    {
+     "en": "That sounds lovely. Maybe I'll visit in winter.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "It's very cold, and it snows a lot.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, I do. We make snowmen and drink hot chocolate.",
+     "level": "A2"
+    },
+    {
+     "en": "Please do! Bring a warm coat.",
      "level": "A2"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "Sure. Should I bring a blanket?",
      "level": "A2"
+    },
+    {
+     "en": "What about food? Should I bring fruit?",
+     "level": "A2"
+    },
+    {
+     "en": "OK. What time shall we meet?",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "Yes, please. And a hat for the sun.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, grapes and apples are perfect.",
+     "level": "A2"
+    },
+    {
+     "en": "Let's meet at eleven at the main gate.",
      "level": "A2"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "Really? Is everything OK?",
      "level": "A2"
+    },
+    {
+     "en": "Was there any damage near your house?",
+     "level": "A2"
+    },
+    {
+     "en": "I can help you if you want.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "Yes, and today is much better. It's clear and sunny.",
+     "level": "A2"
+    },
+    {
+     "en": "Only the tree. I'll cut it this weekend.",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you! That's very kind of you.",
      "level": "A2"
     }
    ]

@@ -16,6 +16,14 @@
     {
      "en": "Yes, please. Where is the fitting room?",
      "level": "A2"
+    },
+    {
+     "en": "It fits well. Do you have it in gray?",
+     "level": "A2"
+    },
+    {
+     "en": "I'll take the gray one, please.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "It's at the back of the store, next to the shoes.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, we have gray and dark blue.",
+     "level": "A2"
+    },
+    {
+     "en": "Great. You can pay at the counter over there.",
      "level": "A2"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "Yes, we have it in blue and black.",
      "level": "A2"
+    },
+    {
+     "en": "Here is a blue medium. Please try it on.",
+     "level": "A2"
+    },
+    {
+     "en": "Great. Would you like to pay at the desk?",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "I'll take the blue one.",
+     "level": "A2"
+    },
+    {
+     "en": "It fits well. The sleeves are the right length.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, I can pay by card, right?",
      "level": "A2"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "They are very popular. Would you like to try them?",
      "level": "A2"
+    },
+    {
+     "en": "Would you like some socks to go with them?",
+     "level": "A2"
+    },
+    {
+     "en": "They are sixty dollars today.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "Yes, they fit well. I'll buy them.",
+     "level": "A2"
+    },
+    {
+     "en": "No, thanks. How much are the shoes?",
+     "level": "A2"
+    },
+    {
+     "en": "That's fine. Here is my card.",
      "level": "A2"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "It's lovely, but it's a little expensive.",
      "level": "A2"
+    },
+    {
+     "en": "Cotton is fine. Is it easy to wash?",
+     "level": "A2"
+    },
+    {
+     "en": "Good. I'll take the gray cotton one.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "We have a cotton one for twenty dollars.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, you can wash it at home.",
+     "level": "A2"
+    },
+    {
+     "en": "I'll put it in a gift box for you.",
      "level": "A2"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "It's perfect. I also need gloves and a scarf.",
      "level": "A2"
+    },
+    {
+     "en": "Do you like these gloves?",
+     "level": "A2"
+    },
+    {
+     "en": "OK, let's take the black ones and a gray scarf.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "They are over there, next to the hats.",
+     "level": "A2"
+    },
+    {
+     "en": "They are nice. I prefer the black ones.",
+     "level": "A2"
+    },
+    {
+     "en": "Perfect. We can pay at the counter.",
      "level": "A2"
     }
    ]
@@ -176,6 +256,14 @@
     {
      "en": "OK. I want two, please.",
      "level": "A2"
+    },
+    {
+     "en": "Can I pay by card?",
+     "level": "A2"
+    },
+    {
+     "en": "Here you go. Can I have a bag?",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -189,6 +277,14 @@
     },
     {
      "en": "Sure.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, of course. Please put your card here.",
+     "level": "A2"
+    },
+    {
+     "en": "Sure. Here is your bag. Thank you!",
      "level": "A2"
     }
    ]

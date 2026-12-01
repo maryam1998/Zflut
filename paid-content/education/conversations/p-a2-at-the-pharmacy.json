@@ -20,6 +20,10 @@
     {
      "en": "No, you don't. It's sixteen dollars.",
      "level": "A2"
+    },
+    {
+     "en": "Yes, and rest. If it doesn't get better, see a doctor.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -33,6 +37,14 @@
     },
     {
      "en": "Thank you. Do I need a prescription?",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you. Should I drink a lot of water?",
+     "level": "A2"
+    },
+    {
+     "en": "OK. Thank you for your help.",
      "level": "A2"
     }
    ]
@@ -52,6 +64,14 @@
     {
      "en": "How often do I take it?",
      "level": "A2"
+    },
+    {
+     "en": "OK. Can I take it before bed?",
+     "level": "A2"
+    },
+    {
+     "en": "Good. I'll buy some tea with honey, too.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -65,6 +85,14 @@
     },
     {
      "en": "Three times a day. If you don't feel better in three days, see a doctor.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, it will help you sleep.",
+     "level": "A2"
+    },
+    {
+     "en": "That's a good idea. Get well soon.",
      "level": "A2"
     }
    ]
@@ -84,6 +112,14 @@
     {
      "en": "Is it OK to take it with food?",
      "level": "A2"
+    },
+    {
+     "en": "What if I forget a pill?",
+     "level": "A2"
+    },
+    {
+     "en": "I understand. How much is it?",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -97,6 +133,14 @@
     },
     {
      "en": "Yes, it's better with breakfast.",
+     "level": "A2"
+    },
+    {
+     "en": "Take it when you remember, but don't take two together.",
+     "level": "A2"
+    },
+    {
+     "en": "It's eight dollars. You can pay at the desk.",
      "level": "A2"
     }
    ]
@@ -116,6 +160,14 @@
     {
      "en": "Then I'll take one in the evening.",
      "level": "A2"
+    },
+    {
+     "en": "Will it work all day?",
+     "level": "A2"
+    },
+    {
+     "en": "Great. I'll start this evening.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -129,6 +181,14 @@
     },
     {
      "en": "Good idea. Don't drive after taking one.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, one tablet works for twenty-four hours.",
+     "level": "A2"
+    },
+    {
+     "en": "Good. Come back if your eyes are still red.",
      "level": "A2"
     }
    ]
@@ -148,6 +208,14 @@
     {
      "en": "Should I put some cream on it?",
      "level": "A2"
+    },
+    {
+     "en": "Can I take a shower with the bandage?",
+     "level": "A2"
+    },
+    {
+     "en": "OK. How much are the cream and the bandage?",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -161,6 +229,14 @@
     },
     {
      "en": "Yes, this cream will help. Keep it clean and dry.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, but dry it well afterwards.",
+     "level": "A2"
+    },
+    {
+     "en": "It's nine dollars in total.",
      "level": "A2"
     }
    ]

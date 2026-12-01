@@ -16,6 +16,14 @@
     {
      "en": "Then I have fifteen minutes.",
      "level": "A2"
+    },
+    {
+     "en": "Where can I buy a ticket?",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you for your help.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "Yes, you have time for a coffee.",
+     "level": "A2"
+    },
+    {
+     "en": "There's a ticket machine near platform two.",
+     "level": "A2"
+    },
+    {
+     "en": "You're welcome. Have a good trip!",
      "level": "A2"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "Perfect. Thursday at ten fifteen.",
      "level": "A2"
+    },
+    {
+     "en": "How long is the appointment?",
+     "level": "A2"
+    },
+    {
+     "en": "Do I need to bring anything?",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "Great. Please arrive ten minutes early.",
+     "level": "A2"
+    },
+    {
+     "en": "About thirty minutes.",
+     "level": "A2"
+    },
+    {
+     "en": "Please bring your insurance card.",
      "level": "A2"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "When is the passport office open?",
      "level": "A2"
+    },
+    {
+     "en": "I'll go to the passport office on Friday.",
+     "level": "A2"
+    },
+    {
+     "en": "Thanks for the reminder.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "From nine to five, Monday to Friday.",
+     "level": "A2"
+    },
+    {
+     "en": "Take your photos and your old passport.",
+     "level": "A2"
+    },
+    {
+     "en": "No problem. Good luck!",
      "level": "A2"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "Good idea. What time is best?",
      "level": "A2"
+    },
+    {
+     "en": "Where do you want to eat?",
+     "level": "A2"
+    },
+    {
+     "en": "Great. I'll book a table for Saturday at seven.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "Around seven in the evening.",
+     "level": "A2"
+    },
+    {
+     "en": "Let's try the Italian restaurant on Main Street.",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you! I can't wait.",
      "level": "A2"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "OK. We'll wait for you.",
      "level": "A2"
+    },
+    {
+     "en": "Please send me a message next time.",
+     "level": "A2"
+    },
+    {
+     "en": "It's fine. Everyone is ready for the meeting.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "Thanks. I'll arrive before nine fifteen.",
+     "level": "A2"
+    },
+    {
+     "en": "I will. I'm sorry about this morning.",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you. See you in a few minutes.",
      "level": "A2"
     }
    ]
