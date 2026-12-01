@@ -1,6 +1,6 @@
 // 📁 مسیر: lib/core/practice/video_practice.dart
 //
-// 🎥 «تمرین از این ویدیو» — مرحله‌ی A (پنجره) + مرحله‌ی B (گفتگو با AI).
+// 🎥 «تمرین از این ویدیو» — A (پنجره) + B (گفتگو با AI) + C (ساخت درس).
 // دکمه‌ی 🎥 در کادرِ شناور، عنوان/کانالِ ویدیو + لغت‌هایی که کاربر در همین جلسه ذخیره کرده را
 // به اپ می‌فرستد. اینجا فقط یک پنجره‌ی انتخاب نشان داده می‌شود.
 // ‼️ متنِ زیرنویس/صدا هرگز به اپ نمی‌آید و ذخیره نمی‌شود.
@@ -13,8 +13,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/tabs/speaking_call.dart' show AiPersona, PersonaStore;
+import '../constants/supported_languages.dart' show kRtlLangCodes;
 import '../storage/local_storage.dart' show localStorageProvider;
 import '../usage/free_limit.dart';
+import 'video_lessons.dart';
 
 class PracticeWord {
   final String word;
@@ -131,6 +133,29 @@ class VideoPractice {
   }
 }
 
+extension VideoLessonPersona on VideoPractice {
+  /// شخصیتِ «تمرین این درس»: همان موقعیتِ گفتگوی ساخته‌شده؛ AI نقشِ A و کاربر نقشِ B.
+  static AiPersona build(VideoLesson l) {
+    final ex = l.lines
+        .take(10)
+        .map((x) => '${x.who}: ${x.text.replaceAll(RegExp(r'\s+'), ' ')}')
+        .join(' | ');
+    return AiPersona(
+      id: VideoPractice.personaId,
+      name: 'Maya',
+      emoji: '🎬',
+      color: 0xFF0F766E,
+      role: 'a friendly conversation partner',
+      roleFa: 'تمرین درس ویدیو',
+      personality: 'warm, patient, speaks naturally, asks one clear question at a time',
+      scenario: 'role-play the situation of this example dialogue with the learner: '
+          'you play speaker A and the learner plays B. Start with a natural opening in '
+          'the same situation, then continue the conversation naturally instead of '
+          'repeating the example. Example dialogue: $ex',
+    );
+  }
+}
+
 class VideoPracticeLaunch {
   final String personaId;
   final String lang;
@@ -147,8 +172,13 @@ class VideoPracticeHost extends StatefulWidget {
   State<VideoPracticeHost> createState() => _VideoPracticeHostState();
 }
 
+enum _View { menu, loading, lesson, list }
+
 class _VideoPracticeHostState extends State<VideoPracticeHost> {
+  _View _view = _View.menu;
+  VideoLesson? _lesson;
   String _note = '';
+  int _token = 0; // پاسخِ دیرِ AI برای درخواستِ بسته‌شده نادیده گرفته شود
 
   @override
   void initState() {
@@ -164,28 +194,99 @@ class _VideoPracticeHostState extends State<VideoPracticeHost> {
 
   void _onChanged() {
     if (!mounted) return;
-    setState(() => _note = '');
+    setState(() {
+      _view = _View.menu;
+      _lesson = null;
+      _note = '';
+      _token++;
+    });
   }
 
   void _close() => VideoPractice.pending.value = null;
 
-  /// 🎥 گزینه‌ی ۲: گفتگو درباره‌ی ویدیو (ویدیو کالِ تب Talk با شخصیتِ موقتِ همین ویدیو).
-  void _startConversation(VideoPracticeRequest req) {
-    final container = ProviderScope.containerOf(context, listen: false);
+  ProviderContainer get _container =>
+      ProviderScope.containerOf(context, listen: false);
+
+  /// 🎥 گفتگو با AI (ویدیو کالِ تب Talk) — شخصیتِ موقت از ویدیو یا از یک درس.
+  void _startConversation(VideoPracticeRequest req, {VideoLesson? lesson}) {
+    final container = _container;
     _close();
     if (FreeLimit.blockUnlessPro()) return; // ویدیو کالِ زنده فقط Pro
     try {
       final ls = container.read(localStorageProvider);
-      final p = VideoPractice.buildPersona(req);
+      final p = lesson != null
+          ? VideoLessonPersona.build(lesson)
+          : VideoPractice.buildPersona(req);
       PersonaStore.upsert(ls, p);
       PersonaStore.setActive(ls, p.id);
-      VideoPractice.launch.value =
-          VideoPracticeLaunch(personaId: p.id, lang: req.lang);
+      VideoPractice.launch.value = VideoPracticeLaunch(
+          personaId: p.id, lang: lesson != null ? lesson.lang : req.lang);
       widget.router?.go('/speaking');
     } catch (_) {
       // خطا فقط همین دکمه را بی‌اثر می‌کند
     }
   }
+
+  /// 📖 گزینه‌ی ۱: ساخت درس (یا نشان‌دادنِ درسِ ذخیره‌شده، بدونِ AI).
+  Future<void> _makeLesson(VideoPracticeRequest req, bool fa) async {
+    if (FreeLimit.blockUnlessPro()) {
+      _close();
+      return;
+    }
+    final my = ++_token;
+    setState(() {
+      _view = _View.loading;
+      _note = '';
+    });
+    LessonOutcome o;
+    try {
+      o = await VideoLessonStore.obtain(_container, req);
+    } catch (_) {
+      o = const LessonOutcome(LessonResult.failed);
+    }
+    if (!mounted || my != _token || VideoPractice.pending.value == null) return;
+    String t(String f, String e) => fa ? f : e;
+    setState(() {
+      switch (o.result) {
+        case LessonResult.created:
+          _lesson = o.lesson;
+          _view = _View.lesson;
+          _note = t('درس ساخته و ذخیره شد ✓', 'Lesson created and saved ✓');
+          break;
+        case LessonResult.reused:
+          _lesson = o.lesson;
+          _view = _View.lesson;
+          _note = t('درسِ ذخیره‌شده‌ی همین ویدیو', 'Saved lesson for this video');
+          break;
+        case LessonResult.reusedCapped:
+          _lesson = o.lesson;
+          _view = _View.lesson;
+          _note = t(
+              'برای این ویدیو به سقفِ ساختِ درسِ تازه رسیده‌ای؛ آخرین درس نشان داده شد',
+              'You reached the new-lesson limit for this video; showing the latest lesson');
+          break;
+        case LessonResult.dayCap:
+          _view = _View.menu;
+          _note = t('سقفِ ساختِ درسِ امروز تمام شد؛ فردا دوباره یا از «درس‌های ذخیره‌شده»',
+              "Today's lesson limit is reached; try tomorrow or open a saved lesson");
+          break;
+        case LessonResult.failed:
+          _view = _View.menu;
+          _note = t('درس ساخته نشد؛ دوباره امتحان کن', 'Could not create the lesson; try again');
+          break;
+      }
+    });
+  }
+
+  TextStyle _ts(ColorScheme cs, double size,
+          {FontWeight? w, double? op, double? h, Color? color}) =>
+      TextStyle(
+        fontSize: size,
+        fontWeight: w,
+        height: h,
+        color: color ?? cs.onSurface.withOpacity(op ?? 1),
+        decoration: TextDecoration.none,
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -195,13 +296,226 @@ class _VideoPracticeHostState extends State<VideoPracticeHost> {
     final lang = Localizations.maybeLocaleOf(context)?.languageCode ?? 'fa';
     final fa = lang == 'fa';
     String t(String f, String e) => fa ? f : e;
-    final theme = Theme.of(context);
-    final cs = theme.colorScheme;
+    final cs = Theme.of(context).colorScheme;
+    final saved = VideoLessonStore.list(_container.read(localStorageProvider));
 
-    final hasTitle = req.title.isNotEmpty;
-    final titleLine = hasTitle
-        ? req.title
-        : t('عنوانِ ویدیو نامشخص است', 'Video title unknown');
+    final children = <Widget>[
+      Row(
+        children: [
+          if (_view != _View.menu && _view != _View.loading)
+            IconButton(
+              onPressed: () => setState(() {
+                _view = _View.menu;
+                _note = '';
+              }),
+              icon: Icon(fa ? Icons.arrow_forward : Icons.arrow_back),
+              visualDensity: VisualDensity.compact,
+            )
+          else
+            const Text('🎥', style: TextStyle(fontSize: 24)),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              _view == _View.lesson
+                  ? t('درس این ویدیو', 'Lesson from this video')
+                  : _view == _View.list
+                      ? t('درس‌های ذخیره‌شده', 'Saved lessons')
+                      : t('تمرین از این ویدیو', 'Practice from this video'),
+              style: _ts(cs, 16, w: FontWeight.w700),
+            ),
+          ),
+          IconButton(
+            onPressed: _close,
+            icon: const Icon(Icons.close),
+            visualDensity: VisualDensity.compact,
+          ),
+        ],
+      ),
+      const SizedBox(height: 8),
+    ];
+
+    switch (_view) {
+      case _View.loading:
+        children.addAll([
+          const SizedBox(height: 18),
+          const Center(child: CircularProgressIndicator()),
+          const SizedBox(height: 14),
+          Text(t('در حال ساختِ درس…', 'Creating the lesson…'),
+              textAlign: TextAlign.center, style: _ts(cs, 13, op: 0.7)),
+          const SizedBox(height: 10),
+        ]);
+        break;
+
+      case _View.lesson:
+        final l = _lesson;
+        if (l == null) break;
+        final rtl = kRtlLangCodes.contains(l.lang);
+        if (_note.isNotEmpty)
+          children.add(Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(_note,
+                textAlign: TextAlign.center,
+                style: _ts(cs, 12, h: 1.5, color: cs.primary)),
+          ));
+        if (l.title.isNotEmpty)
+          children.add(Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(l.title,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: _ts(cs, 12, op: 0.6)),
+          ));
+        children.add(Directionality(
+          textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final x in l.lines)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+                    decoration: BoxDecoration(
+                      color: (x.who == 'A' ? cs.primary : cs.secondary)
+                          .withOpacity(0.10),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Text('${x.who}: ${x.text}',
+                        style: _ts(cs, 13.5, h: 1.5)),
+                  ),
+                ),
+            ],
+          ),
+        ));
+        children.addAll([
+          const SizedBox(height: 10),
+          FilledButton.icon(
+            onPressed: () => _startConversation(req, lesson: l),
+            icon: const Icon(Icons.videocam_outlined),
+            label: Text(t('تمرین در Video call', 'Practice in Video call')),
+          ),
+        ]);
+        break;
+
+      case _View.list:
+        if (saved.isEmpty) {
+          children.add(Padding(
+            padding: const EdgeInsets.symmetric(vertical: 14),
+            child: Text(t('هنوز درسی ذخیره نشده', 'No saved lessons yet'),
+                textAlign: TextAlign.center, style: _ts(cs, 13, op: 0.7)),
+          ));
+        }
+        for (final l in saved) {
+          children.add(ListTile(
+            dense: true,
+            contentPadding: EdgeInsets.zero,
+            title: Text(
+              l.title.isEmpty ? t('بدون عنوان', 'Untitled') : l.title,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: _ts(cs, 13, w: FontWeight.w600),
+            ),
+            subtitle: Text(
+                '${l.lang.toUpperCase()} · ${l.level == 'auto' ? '' : l.level}',
+                style: _ts(cs, 11, op: 0.6)),
+            onTap: () => setState(() {
+              _lesson = l;
+              _view = _View.lesson;
+              _note = '';
+            }),
+            trailing: IconButton(
+              icon: const Icon(Icons.delete_outline, size: 20),
+              onPressed: () {
+                VideoLessonStore.delete(_container.read(localStorageProvider), l.id);
+                setState(() {});
+              },
+            ),
+          ));
+        }
+        break;
+
+      case _View.menu:
+        children.addAll([
+          Text(
+            req.title.isNotEmpty
+                ? req.title
+                : t('عنوانِ ویدیو نامشخص است', 'Video title unknown'),
+            maxLines: 3,
+            overflow: TextOverflow.ellipsis,
+            style: _ts(cs, 13.5, w: FontWeight.w600, h: 1.5),
+          ),
+          if (req.channel.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: Text(req.channel,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: _ts(cs, 12, op: 0.6)),
+            ),
+          const SizedBox(height: 12),
+          Text(
+            req.words.isEmpty
+                ? t('هنوز لغتی در این جلسه ذخیره نکرده‌ای',
+                    'No words saved in this session yet')
+                : t('لغت‌های این جلسه (${req.words.length})',
+                    'Words from this session (${req.words.length})'),
+            style: _ts(cs, 12, op: 0.7),
+          ),
+          if (req.words.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Directionality(
+              textDirection: TextDirection.ltr,
+              child: Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  for (final w in req.words)
+                    Container(
+                      padding:
+                          const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: cs.primary.withOpacity(0.10),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Text(w.word, style: _ts(cs, 12.5)),
+                    ),
+                ],
+              ),
+            ),
+          ],
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            onPressed: () => _startConversation(req),
+            icon: const Icon(Icons.videocam_outlined),
+            label: Text(t('تمرین گفتگو درباره‌ی این ویدیو',
+                'Practice a conversation about this video')),
+          ),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: () => _makeLesson(req, fa),
+            icon: const Icon(Icons.auto_stories_outlined),
+            label: Text(t('ساخت درس از این ویدیو', 'Build a lesson from this video')),
+          ),
+          if (saved.isNotEmpty)
+            TextButton(
+              onPressed: () => setState(() {
+                _view = _View.list;
+                _note = '';
+              }),
+              child: Text(t('درس‌های ذخیره‌شده (${saved.length})',
+                  'Saved lessons (${saved.length})')),
+            ),
+          if (_note.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 10),
+              child: Text(_note,
+                  textAlign: TextAlign.center,
+                  style: _ts(cs, 12, h: 1.5, color: cs.primary)),
+            ),
+        ]);
+        break;
+    }
 
     return Stack(
       children: [
@@ -230,133 +544,7 @@ class _VideoPracticeHostState extends State<VideoPracticeHost> {
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              Row(
-                                children: [
-                                  const Text('🎥',
-                                      style: TextStyle(fontSize: 24)),
-                                  const SizedBox(width: 8),
-                                  Expanded(
-                                    child: Text(
-                                      t('تمرین از این ویدیو',
-                                          'Practice from this video'),
-                                      style: TextStyle(
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w700,
-                                        color: cs.onSurface,
-                                        decoration: TextDecoration.none,
-                                      ),
-                                    ),
-                                  ),
-                                  IconButton(
-                                    onPressed: _close,
-                                    icon: const Icon(Icons.close),
-                                    visualDensity: VisualDensity.compact,
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 8),
-                              Text(
-                                titleLine,
-                                maxLines: 3,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  fontSize: 13.5,
-                                  height: 1.5,
-                                  fontWeight: FontWeight.w600,
-                                  color: cs.onSurface,
-                                  decoration: TextDecoration.none,
-                                ),
-                              ),
-                              if (req.channel.isNotEmpty)
-                                Padding(
-                                  padding: const EdgeInsets.only(top: 2),
-                                  child: Text(
-                                    req.channel,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      color: cs.onSurface.withOpacity(0.6),
-                                      decoration: TextDecoration.none,
-                                    ),
-                                  ),
-                                ),
-                              const SizedBox(height: 12),
-                              Text(
-                                req.words.isEmpty
-                                    ? t('هنوز لغتی در این جلسه ذخیره نکرده‌ای',
-                                        'No words saved in this session yet')
-                                    : t('لغت‌های این جلسه (${req.words.length})',
-                                        'Words from this session (${req.words.length})'),
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: cs.onSurface.withOpacity(0.7),
-                                  decoration: TextDecoration.none,
-                                ),
-                              ),
-                              if (req.words.isNotEmpty) ...[
-                                const SizedBox(height: 6),
-                                Directionality(
-                                  textDirection: TextDirection.ltr,
-                                  child: Wrap(
-                                    spacing: 6,
-                                    runSpacing: 6,
-                                    children: [
-                                      for (final w in req.words)
-                                        Container(
-                                          padding: const EdgeInsets.symmetric(
-                                              horizontal: 9, vertical: 4),
-                                          decoration: BoxDecoration(
-                                            color: cs.primary.withOpacity(0.10),
-                                            borderRadius:
-                                                BorderRadius.circular(12),
-                                          ),
-                                          child: Text(
-                                            w.word,
-                                            style: TextStyle(
-                                              fontSize: 12.5,
-                                              color: cs.onSurface,
-                                              decoration: TextDecoration.none,
-                                            ),
-                                          ),
-                                        ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                              const SizedBox(height: 16),
-                              // دکمه‌ی اول (مرحله‌ی B) فعال است؛ دکمه‌ی دوم (ساخت درس، مرحله‌ی C) فعلاً فقط پیام نشان می‌دهد.
-                              FilledButton.icon(
-                                onPressed: () => _startConversation(req),
-                                icon: const Icon(Icons.videocam_outlined),
-                                label: Text(t('تمرین گفتگو درباره‌ی این ویدیو',
-                                    'Practice a conversation about this video')),
-                              ),
-                              const SizedBox(height: 8),
-                              OutlinedButton.icon(
-                                onPressed: () => setState(() => _note = t(
-                                    'ساخت درس در مرحله‌ی بعد فعال می‌شود',
-                                    'Lesson builder arrives in the next step')),
-                                icon: const Icon(Icons.auto_stories_outlined),
-                                label: Text(t('ساخت درس از این ویدیو',
-                                    'Build a lesson from this video')),
-                              ),
-                              if (_note.isNotEmpty)
-                                Padding(
-                                  padding: const EdgeInsets.only(top: 10),
-                                  child: Text(
-                                    _note,
-                                    textAlign: TextAlign.center,
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      height: 1.5,
-                                      color: cs.primary,
-                                      decoration: TextDecoration.none,
-                                    ),
-                                  ),
-                                ),
-                            ],
+                            children: children,
                           ),
                         ),
                       ),
