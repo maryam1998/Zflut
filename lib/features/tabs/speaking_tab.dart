@@ -217,6 +217,16 @@ const Map<String, List<String>> _kStarters = {
     'How was your day?',
     'Did you do anything fun this weekend?',
   ],
+  'lily': [
+    'Hi Lily! How are you today?',
+    'What are you up to this week?',
+    'Tell me something interesting about your day!',
+  ],
+  'maya': [
+    'Hi Maya! How is your day going?',
+    'How do you make videos?',
+    'What is live translation?',
+  ],
   'emma': [
     'Hi! Can I have a coffee, please?',
     'What do you recommend?',

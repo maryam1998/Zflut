@@ -206,6 +206,44 @@ const PhotoFaceSpec kLiamFace = PhotoFaceSpec(
   focusY: 340,
 );
 
+/// «Maya» — عکسِ assets/personas/maya.jpg (۱۰۲۴×۱۰۲۴)
+const PhotoFaceSpec kMayaFace = PhotoFaceSpec(
+  asset: 'assets/personas/maya.jpg',
+  avatar: 'assets/personas/maya_avatar.jpg',
+  refW: 1024,
+  refH: 1024,
+  mouthX: 512,
+  mouthHalfW: 77,
+  cornerY: 541,
+  seamY: 548,
+  patchLeft: 390,
+  patchRight: 634,
+  patchTop: 525,
+  patchBottom: 655,
+  maxOpen: 23,
+  focusX: 512,
+  focusY: 470,
+);
+
+/// «Lily» — عکسِ assets/personas/lily.jpg (۱۰۲۴×۱۰۲۴)
+const PhotoFaceSpec kLilyFace = PhotoFaceSpec(
+  asset: 'assets/personas/lily.jpg',
+  avatar: 'assets/personas/lily_avatar.jpg',
+  refW: 1024,
+  refH: 1024,
+  mouthX: 513,
+  mouthHalfW: 78,
+  cornerY: 572,
+  seamY: 581,
+  patchLeft: 388,
+  patchRight: 638,
+  patchTop: 556,
+  patchBottom: 680,
+  maxOpen: 24,
+  focusX: 513,
+  focusY: 495,
+);
+
 const Map<String, PhotoFaceSpec> kPhotoFaces = {
   'assets/personas/ryan.jpg': kRyanFace,
   'assets/personas/sara.jpg': kSaraFace,
@@ -213,6 +251,8 @@ const Map<String, PhotoFaceSpec> kPhotoFaces = {
   'assets/personas/sofia.jpg': kSofiaFace,
   'assets/personas/daniel.jpg': kDanielFace,
   'assets/personas/liam.jpg': kLiamFace,
+  'assets/personas/maya.jpg': kMayaFace,
+  'assets/personas/lily.jpg': kLilyFace,
 };
 
 /// حالتِ دهان در یک لحظه: open = بازشدگیِ فک (۰..۱)، round = گردیِ لب مثلِ «او» (۰..۱)

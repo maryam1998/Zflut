@@ -142,7 +142,9 @@ class AiPersona {
   /// جنسیتِ صدای این شخصیت: 'male' / 'female' / null (نامعلوم → همان صدای فعالِ کاربر).
   /// شخصیت‌های آماده ثابت‌اند؛ شخصیتِ سفارشی از روی ایموجی حدس زده می‌شود.
   String? get voiceGender {
-    if (id == jimmyId || id == 'sofia' || id == 'alex') return 'female';
+    if (id == jimmyId || id == 'sofia' || id == 'alex' || id == 'maya' || id == 'lily') {
+      return 'female';
+    }
     if (id == 'ryan' || id == 'emma' || id == 'daniel' || id == 'drlee') {
       return 'male';
     }
@@ -545,6 +547,30 @@ class PersonaStore {
       roleFa: 'مکالمه دوستانه',
       personality: 'warm, upbeat, curious, speaks naturally like a real friend',
       scenario: 'a relaxed video call catching up about everyday life, work and hobbies',
+      builtIn: true,
+    ),
+    AiPersona(
+      id: 'lily',
+      name: 'Lily',
+      emoji: '👩',
+      asset: 'assets/personas/lily.jpg',
+      color: 0xFF0D9488,
+      role: 'a warm, easygoing podcast host who loves chatting with people',
+      roleFa: 'مکالمه دوستانه و پادکستی',
+      personality: 'calm, friendly, curious, speaks naturally and encourages the learner',
+      scenario: 'a relaxed conversation about everyday life, interests and plans',
+      builtIn: true,
+    ),
+    AiPersona(
+      id: 'maya',
+      name: 'Maya',
+      emoji: '👩',
+      asset: 'assets/personas/maya.jpg',
+      color: 0xFFB45309,
+      role: 'a friendly, confident video creator and live interpreter',
+      roleFa: 'گفتگو درباره ویدئو و ترجمه زنده',
+      personality: 'warm, confident, upbeat, patient and loves talking about video and languages',
+      scenario: 'a casual chat about making videos, live translation and learning languages',
       builtIn: true,
     ),
     AiPersona(
