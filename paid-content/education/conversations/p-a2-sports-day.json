@@ -1,0 +1,245 @@
+{
+ "topic": "Sports Day",
+ "scenarios": [
+  {
+   "scenario": "Signing up for races",
+   "context": "Students choose their events for Sports Day.",
+   "speakerA": [
+    {
+     "en": "Sports Day is next week. Which race do you want to run?",
+     "level": "A2"
+    },
+    {
+     "en": "I'm not very fast, so I'll do the sack race.",
+     "level": "A2"
+    },
+    {
+     "en": "Is there a team race too?",
+     "level": "A2"
+    },
+    {
+     "en": "Can we be in the same team?",
+     "level": "A2"
+    },
+    {
+     "en": "Good idea. I hope we get the red team.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I want to run the hundred meters. What about you?",
+     "level": "A2"
+    },
+    {
+     "en": "That's a funny race! I think you'll enjoy it.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, there's a relay race with four students.",
+     "level": "A2"
+    },
+    {
+     "en": "Let's ask the teacher. She writes the names.",
+     "level": "A2"
+    },
+    {
+     "en": "Me too. Red is my favorite color.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "Morning of Sports Day",
+   "context": "Students get ready before the events.",
+   "speakerA": [
+    {
+     "en": "Good morning! Are you ready for Sports Day?",
+     "level": "A2"
+    },
+    {
+     "en": "Don't worry. Did you bring your sports shoes?",
+     "level": "A2"
+    },
+    {
+     "en": "Remember to wear your sun hat. It's very hot today.",
+     "level": "A2"
+    },
+    {
+     "en": "It starts at ten thirty on the big field.",
+     "level": "A2"
+    },
+    {
+     "en": "I'll watch you from the side. Good luck!",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, but I'm a little nervous.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, they're in my bag. And I have my water bottle.",
+     "level": "A2"
+    },
+    {
+     "en": "Thanks. Do you know when my race starts?",
+     "level": "A2"
+    },
+    {
+     "en": "Good. I have time to warm up first.",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you. I'll do my best.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "Cheering for a friend",
+   "context": "Two friends watch a race.",
+   "speakerA": [
+    {
+     "en": "Look! Tom is in the next race.",
+     "level": "A2"
+    },
+    {
+     "en": "He's in lane three, with the blue shirt.",
+     "level": "A2"
+    },
+    {
+     "en": "He's in front of everybody now!",
+     "level": "A2"
+    },
+    {
+     "en": "He did it! He's the winner!",
+     "level": "A2"
+    },
+    {
+     "en": "He looks very happy and tired.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Where is he? I can't see him.",
+     "level": "A2"
+    },
+    {
+     "en": "Oh yes! Go, Tom! Run faster!",
+     "level": "A2"
+    },
+    {
+     "en": "He's so fast. I can't believe it.",
+     "level": "A2"
+    },
+    {
+     "en": "Hooray! Let's go and say congratulations.",
+     "level": "A2"
+    },
+    {
+     "en": "Let's give him some water.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "Winning and losing",
+   "context": "A child talks about losing a race.",
+   "speakerA": [
+    {
+     "en": "Why do you look sad? You ran very well.",
+     "level": "A2"
+    },
+    {
+     "en": "But you ran faster than last year.",
+     "level": "A2"
+    },
+    {
+     "en": "That's the most important thing, I think.",
+     "level": "A2"
+    },
+    {
+     "en": "Next year you can win. I'm sure of it.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes. We can run in the park every Saturday.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I came fourth. I wanted to win.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, that's true. My time was better.",
+     "level": "A2"
+    },
+    {
+     "en": "You're right. I can try again next year.",
+     "level": "A2"
+    },
+    {
+     "en": "Thanks. Will you practice with me?",
+     "level": "A2"
+    },
+    {
+     "en": "That would be great. Let's start this weekend.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "The prizes",
+   "context": "The teacher gives out prizes at the end.",
+   "speakerA": [
+    {
+     "en": "Everybody, please sit down. It's time for the prizes.",
+     "level": "A2"
+    },
+    {
+     "en": "The red team has fifty points. The blue team has forty-five.",
+     "level": "A2"
+    },
+    {
+     "en": "Well done, everyone. You all tried very hard.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes. Every student gets a small medal.",
+     "level": "A2"
+    },
+    {
+     "en": "It was a great day. See you all on Monday.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I hope our team wins.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes! We won! The red team is the winner!",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you, teacher. Is there a prize for each student?",
+     "level": "A2"
+    },
+    {
+     "en": "Wow, mine is gold and shiny.",
+     "level": "A2"
+    },
+    {
+     "en": "Goodbye, teacher. We loved Sports Day.",
+     "level": "A2"
+    }
+   ]
+  }
+ ]
+}

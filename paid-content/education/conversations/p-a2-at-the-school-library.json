@@ -1,0 +1,245 @@
+{
+ "topic": "At the School Library",
+ "scenarios": [
+  {
+   "scenario": "Joining the library",
+   "context": "A new student asks about the library card.",
+   "speakerA": [
+    {
+     "en": "Hello. I'm new here. Can I use the library?",
+     "level": "A2"
+    },
+    {
+     "en": "How can I get one?",
+     "level": "A2"
+    },
+    {
+     "en": "Here you are. Is it free?",
+     "level": "A2"
+    },
+    {
+     "en": "How many books can I borrow?",
+     "level": "A2"
+    },
+    {
+     "en": "That's great. Thank you for your help.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Welcome! Yes, you can. You need a library card.",
+     "level": "A2"
+    },
+    {
+     "en": "Just write your name and class on this paper.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, it's free for all students.",
+     "level": "A2"
+    },
+    {
+     "en": "You can borrow three books for two weeks.",
+     "level": "A2"
+    },
+    {
+     "en": "You're welcome. Enjoy your reading!",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "Finding a book",
+   "context": "A student asks the librarian for a book about space.",
+   "speakerA": [
+    {
+     "en": "Excuse me, do you have books about space?",
+     "level": "A2"
+    },
+    {
+     "en": "I can see some books, but they're too difficult.",
+     "level": "A2"
+    },
+    {
+     "en": "This one looks interesting. Is it new?",
+     "level": "A2"
+    },
+    {
+     "en": "Can I take it home today?",
+     "level": "A2"
+    },
+    {
+     "en": "Here it is. I'll bring it back soon.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, we do. They're on the second shelf, near the window.",
+     "level": "A2"
+    },
+    {
+     "en": "Try this one. It has big pictures and short texts.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, it came last week. Nobody has borrowed it yet.",
+     "level": "A2"
+    },
+    {
+     "en": "Of course. Please give me your library card.",
+     "level": "A2"
+    },
+    {
+     "en": "Take your time. You have two weeks.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "Quiet, please!",
+   "context": "Two friends are too noisy in the library.",
+   "speakerA": [
+    {
+     "en": "Look at this funny picture! Ha ha ha!",
+     "level": "A2"
+    },
+    {
+     "en": "Oh, sorry. Is the librarian angry?",
+     "level": "A2"
+    },
+    {
+     "en": "I'll talk more quietly. Can we read this book together?",
+     "level": "A2"
+    },
+    {
+     "en": "Can we whisper in the library?",
+     "level": "A2"
+    },
+    {
+     "en": "OK. I like the library when it's quiet.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Shh! We must be quiet in the library.",
+     "level": "A2"
+    },
+    {
+     "en": "No, but the other students are reading.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, let's sit at that table.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, but only a little. It's better to be silent.",
+     "level": "A2"
+    },
+    {
+     "en": "Me too. It's a good place to think.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "Returning a book late",
+   "context": "A student returns a book after the due date.",
+   "speakerA": [
+    {
+     "en": "Hello. I want to return this book. I'm sorry, it's late.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes. I was sick and I couldn't come to school.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, thank you. Do I have to pay something?",
+     "level": "A2"
+    },
+    {
+     "en": "That's good. Can I borrow another book today?",
+     "level": "A2"
+    },
+    {
+     "en": "I'd like a funny story, please.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Let me check. It was due last Friday.",
+     "level": "A2"
+    },
+    {
+     "en": "I'm sorry to hear that. Are you better now?",
+     "level": "A2"
+    },
+    {
+     "en": "No, you don't. It's only two days late.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes. What kind of book do you want?",
+     "level": "A2"
+    },
+    {
+     "en": "I have the perfect one. Follow me.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "Studying in the library",
+   "context": "Two students plan to study in the library.",
+   "speakerA": [
+    {
+     "en": "Are you going to the library at lunchtime?",
+     "level": "A2"
+    },
+    {
+     "en": "Can I come with you? I have a test tomorrow.",
+     "level": "A2"
+    },
+    {
+     "en": "Is it quiet there? I can't study at home.",
+     "level": "A2"
+    },
+    {
+     "en": "Good. Do they have computers for students?",
+     "level": "A2"
+    },
+    {
+     "en": "Great! Let's meet there after we eat.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes. I need to finish my homework there.",
+     "level": "A2"
+    },
+    {
+     "en": "Sure. There are some free tables at the back.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, it is. Only a few students go there at lunchtime.",
+     "level": "A2"
+    },
+    {
+     "en": "They have four. We can use one for twenty minutes.",
+     "level": "A2"
+    },
+    {
+     "en": "OK. I'll save a table for us.",
+     "level": "A2"
+    }
+   ]
+  }
+ ]
+}

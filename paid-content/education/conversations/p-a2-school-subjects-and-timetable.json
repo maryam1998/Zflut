@@ -1,0 +1,245 @@
+{
+ "topic": "School Subjects and Timetable",
+ "scenarios": [
+  {
+   "scenario": "My favorite subject",
+   "context": "Two classmates talk about school subjects.",
+   "speakerA": [
+    {
+     "en": "What's your favorite subject at school?",
+     "level": "A2"
+    },
+    {
+     "en": "Really? I think science is difficult for me.",
+     "level": "A2"
+    },
+    {
+     "en": "I love art. We draw and paint every Tuesday.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, I am. My teacher says my pictures are colorful.",
+     "level": "A2"
+    },
+    {
+     "en": "Maybe we can help each other with our homework.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I like science the most. We do fun experiments.",
+     "level": "A2"
+    },
+    {
+     "en": "Which subject do you like, then?",
+     "level": "A2"
+    },
+    {
+     "en": "That sounds nice. Are you good at drawing?",
+     "level": "A2"
+    },
+    {
+     "en": "I can't draw well, but I'm good at math.",
+     "level": "A2"
+    },
+    {
+     "en": "Good idea! You can teach me art, and I can teach you math.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "Reading the timetable",
+   "context": "A student checks the class timetable.",
+   "speakerA": [
+    {
+     "en": "Excuse me, what do we have after break today?",
+     "level": "A2"
+    },
+    {
+     "en": "And what's after English?",
+     "level": "A2"
+    },
+    {
+     "en": "Do we have any sport this week?",
+     "level": "A2"
+    },
+    {
+     "en": "Which lesson is the longest?",
+     "level": "A2"
+    },
+    {
+     "en": "Thanks! Can I take a photo of the timetable?",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Let me look at the timetable. We have English.",
+     "level": "A2"
+    },
+    {
+     "en": "After English, we have geography with Mr. Brown.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, we have sport on Thursday and Friday.",
+     "level": "A2"
+    },
+    {
+     "en": "The science lesson. It's one hour and ten minutes.",
+     "level": "A2"
+    },
+    {
+     "en": "Sure. Then you can look at it at home.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "I forgot my book",
+   "context": "A student forgets a book for the next lesson.",
+   "speakerA": [
+    {
+     "en": "Oh no! I forgot my math book at home.",
+     "level": "A2"
+    },
+    {
+     "en": "We have math in five minutes. What can I do?",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you! Is that all right with the teacher?",
+     "level": "A2"
+    },
+    {
+     "en": "I'll bring two books tomorrow. I promise.",
+     "level": "A2"
+    },
+    {
+     "en": "Good idea. I'll check the timetable tonight.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Don't worry. What lesson do we have now?",
+     "level": "A2"
+    },
+    {
+     "en": "You can share my book. We can sit together.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, it is. Teachers usually say yes.",
+     "level": "A2"
+    },
+    {
+     "en": "Put your books in your bag the night before.",
+     "level": "A2"
+    },
+    {
+     "en": "Then you won't forget anything again.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "A difficult subject",
+   "context": "A student talks about a hard subject.",
+   "speakerA": [
+    {
+     "en": "I don't like history. It's very hard for me.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, there are too many dates and names.",
+     "level": "A2"
+    },
+    {
+     "en": "That's a clever idea. Do you read them in the morning?",
+     "level": "A2"
+    },
+    {
+     "en": "I'll try it. Our test is next week.",
+     "level": "A2"
+    },
+    {
+     "en": "OK. Maybe she can give me some easy exercises.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Why is it hard? Is it the dates?",
+     "level": "A2"
+    },
+    {
+     "en": "I make small cards and read them every day.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, on the bus. It only takes ten minutes.",
+     "level": "A2"
+    },
+    {
+     "en": "You can also ask the teacher for extra help.",
+     "level": "A2"
+    },
+    {
+     "en": "I'm sure she can. She's very kind.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "Choosing a school club",
+   "context": "Two friends choose an after-school club.",
+   "speakerA": [
+    {
+     "en": "There are new clubs after school. Do you want to join one?",
+     "level": "A2"
+    },
+    {
+     "en": "There is a music club, a chess club and a football club.",
+     "level": "A2"
+    },
+    {
+     "en": "I can't play music, so I'm going to join chess.",
+     "level": "A2"
+    },
+    {
+     "en": "I like quiet games. When does the club start?",
+     "level": "A2"
+    },
+    {
+     "en": "Then let's go to the office and write our names.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, I do. What clubs are there?",
+     "level": "A2"
+    },
+    {
+     "en": "I'd like to join the music club. I can play the piano.",
+     "level": "A2"
+    },
+    {
+     "en": "Chess is great, but it's a quiet game.",
+     "level": "A2"
+    },
+    {
+     "en": "It starts at four o'clock on Monday.",
+     "level": "A2"
+    },
+    {
+     "en": "OK. I hope we both enjoy our new clubs.",
+     "level": "A2"
+    }
+   ]
+  }
+ ]
+}

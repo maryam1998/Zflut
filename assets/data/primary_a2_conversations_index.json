@@ -122,6 +122,46 @@
    "id": "p-a2-birthdays-and-celebrations",
    "kind": "primary",
    "topic": "Birthdays and Celebrations"
+  },
+  {
+   "id": "p-a2-school-subjects-and-timetable",
+   "kind": "primary",
+   "topic": "School Subjects and Timetable"
+  },
+  {
+   "id": "p-a2-homework-help",
+   "kind": "primary",
+   "topic": "Homework Help"
+  },
+  {
+   "id": "p-a2-at-the-school-library",
+   "kind": "primary",
+   "topic": "At the School Library"
+  },
+  {
+   "id": "p-a2-playground-games",
+   "kind": "primary",
+   "topic": "Playground Games"
+  },
+  {
+   "id": "p-a2-a-school-trip",
+   "kind": "primary",
+   "topic": "A School Trip"
+  },
+  {
+   "id": "p-a2-sports-day",
+   "kind": "primary",
+   "topic": "Sports Day"
+  },
+  {
+   "id": "p-a2-my-best-friend-at-school",
+   "kind": "primary",
+   "topic": "My Best Friend at School"
+  },
+  {
+   "id": "p-a2-what-happened-today",
+   "kind": "primary",
+   "topic": "What Happened Today?"
   }
  ],
  "topics": {
@@ -575,6 +615,158 @@
    "f": [
     0,
     70,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "School Subjects and Timetable": {
+   "s": 5,
+   "t": [
+    0,
+    50,
+    0,
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    50,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "Homework Help": {
+   "s": 5,
+   "t": [
+    0,
+    50,
+    0,
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    50,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "At the School Library": {
+   "s": 5,
+   "t": [
+    0,
+    50,
+    0,
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    50,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "Playground Games": {
+   "s": 5,
+   "t": [
+    0,
+    50,
+    0,
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    50,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "A School Trip": {
+   "s": 5,
+   "t": [
+    0,
+    50,
+    0,
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    50,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "Sports Day": {
+   "s": 5,
+   "t": [
+    0,
+    50,
+    0,
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    50,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "My Best Friend at School": {
+   "s": 5,
+   "t": [
+    0,
+    50,
+    0,
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    50,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "What Happened Today?": {
+   "s": 5,
+   "t": [
+    0,
+    50,
+    0,
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    50,
     0,
     0,
     0,

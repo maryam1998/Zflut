@@ -1,0 +1,245 @@
+{
+ "topic": "What Happened Today?",
+ "scenarios": [
+  {
+   "scenario": "Telling Mom about my day",
+   "context": "A child tells a parent about school.",
+   "speakerA": [
+    {
+     "en": "Hi, sweetie. How was your day at school?",
+     "level": "A2"
+    },
+    {
+     "en": "What did you do in class?",
+     "level": "A2"
+    },
+    {
+     "en": "That sounds nice. Did you eat your lunch?",
+     "level": "A2"
+    },
+    {
+     "en": "Who did you play with at break time?",
+     "level": "A2"
+    },
+    {
+     "en": "I'm glad you had a good day. Now wash your hands.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "It was good. We had a lot of fun.",
+     "level": "A2"
+    },
+    {
+     "en": "We read a story and painted pictures.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, I ate everything, and I drank all my juice.",
+     "level": "A2"
+    },
+    {
+     "en": "I played football with Ali and Tom.",
+     "level": "A2"
+    },
+    {
+     "en": "OK, Mom. Can I have a snack, please?",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "Something funny",
+   "context": "Two friends talk about a funny moment.",
+   "speakerA": [
+    {
+     "en": "Did you see what happened in math class today?",
+     "level": "A2"
+    },
+    {
+     "en": "The teacher sat on his chair, and it broke!",
+     "level": "A2"
+    },
+    {
+     "en": "No, he was fine. He laughed with us.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes! Everybody laughed for five minutes.",
+     "level": "A2"
+    },
+    {
+     "en": "Don't worry. I'll tell you again at lunch.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "No, I was late. What happened?",
+     "level": "A2"
+    },
+    {
+     "en": "Oh no! Was he hurt?",
+     "level": "A2"
+    },
+    {
+     "en": "That sounds very funny.",
+     "level": "A2"
+    },
+    {
+     "en": "I'm sorry I missed it.",
+     "level": "A2"
+    },
+    {
+     "en": "OK. I can't wait to hear it again.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "A bad day",
+   "context": "A child talks about a bad day.",
+   "speakerA": [
+    {
+     "en": "You look tired. Was today a bad day?",
+     "level": "A2"
+    },
+    {
+     "en": "Oh no. How did you get to school?",
+     "level": "A2"
+    },
+    {
+     "en": "Did the teacher say anything?",
+     "level": "A2"
+    },
+    {
+     "en": "I'm sorry. Did anything good happen?",
+     "level": "A2"
+    },
+    {
+     "en": "See? It wasn't all bad. Tomorrow will be better.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, it was. I woke up late and missed the bus.",
+     "level": "A2"
+    },
+    {
+     "en": "My dad drove me, but I was late for class.",
+     "level": "A2"
+    },
+    {
+     "en": "She was angry, and I had to stand outside.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, I got a sticker for my drawing.",
+     "level": "A2"
+    },
+    {
+     "en": "I hope so. I'm going to sleep early tonight.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "My test result",
+   "context": "A student gets a test result.",
+   "speakerA": [
+    {
+     "en": "Did you get your math test back today?",
+     "level": "A2"
+    },
+    {
+     "en": "That's very good! I got only six.",
+     "level": "A2"
+    },
+    {
+     "en": "Which questions were wrong?",
+     "level": "A2"
+    },
+    {
+     "en": "I didn't understand the last question at all.",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you. Maybe I'll get ten next time.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, I did. I got eight out of ten.",
+     "level": "A2"
+    },
+    {
+     "en": "Don't be sad. You can do better next time.",
+     "level": "A2"
+    },
+    {
+     "en": "I made mistakes in the last two. I was too fast.",
+     "level": "A2"
+    },
+    {
+     "en": "I can show you how I did it at break.",
+     "level": "A2"
+    },
+    {
+     "en": "I'm sure you will. We can practice together.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "Something I lost",
+   "context": "A student lost something and finds it.",
+   "speakerA": [
+    {
+     "en": "Excuse me, I lost my jacket today. Have you seen it?",
+     "level": "A2"
+    },
+    {
+     "en": "It's green, and I think I left it on the playground.",
+     "level": "A2"
+    },
+    {
+     "en": "Is there anything in the box?",
+     "level": "A2"
+    },
+    {
+     "en": "That's mine! There is my name inside.",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you very much. I'm so happy.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "What color is it, and when did you lose it?",
+     "level": "A2"
+    },
+    {
+     "en": "Let me check the lost and found box.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, there's a blue scarf and a green jacket.",
+     "level": "A2"
+    },
+    {
+     "en": "Here you are. Please be careful next time.",
+     "level": "A2"
+    },
+    {
+     "en": "You're welcome. Have a nice evening.",
+     "level": "A2"
+    }
+   ]
+  }
+ ]
+}

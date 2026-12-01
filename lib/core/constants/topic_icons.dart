@@ -23,6 +23,14 @@ TopicVisual visualForTopic(String topic) {
   if (t.contains('ielts')) return const TopicVisual(Icons.record_voice_over_rounded, _purple);
 
   // ═══ Primary School ▸ A2 (قبل از قاعده‌های عمومیِ روزمره) ═══
+  if (t.contains('my best friend at school')) return const TopicVisual(Icons.people_alt_rounded, _rose);
+  if (t.contains('school subjects')) return const TopicVisual(Icons.calendar_view_week_rounded, _blue);
+  if (t.contains('homework help')) return const TopicVisual(Icons.edit_note_rounded, _gold);
+  if (t.contains('school library')) return const TopicVisual(Icons.local_library_rounded, _brown);
+  if (t.contains('playground games')) return const TopicVisual(Icons.toys_rounded, _orange);
+  if (t.contains('a school trip')) return const TopicVisual(Icons.directions_bus_rounded, _green);
+  if (t.contains('sports day')) return const TopicVisual(Icons.emoji_events_rounded, _orange);
+  if (t.contains('what happened today')) return const TopicVisual(Icons.chat_bubble_rounded, _teal);
   if (t.contains('shopping at a store')) return const TopicVisual(Icons.shopping_bag_rounded, _purple);
   if (t.contains('ordering food')) return const TopicVisual(Icons.restaurant_rounded, _orange);
   if (t.contains('asking the way')) return const TopicVisual(Icons.explore_rounded, _teal);

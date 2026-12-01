@@ -1,0 +1,245 @@
+{
+ "topic": "My Best Friend at School",
+ "scenarios": [
+  {
+   "scenario": "Describing my best friend",
+   "context": "A student describes a best friend.",
+   "speakerA": [
+    {
+     "en": "Who is your best friend at school?",
+     "level": "A2"
+    },
+    {
+     "en": "What is he like?",
+     "level": "A2"
+    },
+    {
+     "en": "How long have you known him?",
+     "level": "A2"
+    },
+    {
+     "en": "Is he in your class this year?",
+     "level": "A2"
+    },
+    {
+     "en": "He sounds great. I'd like to meet him.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "My best friend is Ali. We sit next to each other.",
+     "level": "A2"
+    },
+    {
+     "en": "He's funny and very kind. He has short black hair.",
+     "level": "A2"
+    },
+    {
+     "en": "Since the first year. We were six years old.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, he is. We're lucky because we are together.",
+     "level": "A2"
+    },
+    {
+     "en": "OK. You can sit with us at lunch tomorrow.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "Things we do together",
+   "context": "Two friends talk about their free time.",
+   "speakerA": [
+    {
+     "en": "What do you and your friend do after school?",
+     "level": "A2"
+    },
+    {
+     "en": "Do you ever play together at the weekend?",
+     "level": "A2"
+    },
+    {
+     "en": "What else do you like to do?",
+     "level": "A2"
+    },
+    {
+     "en": "Do you ever study together?",
+     "level": "A2"
+    },
+    {
+     "en": "That's a good way to learn. You're a good team.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "We usually walk home together and talk.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, we often ride our bikes in the park.",
+     "level": "A2"
+    },
+    {
+     "en": "We like drawing comics. We make funny stories.",
+     "level": "A2"
+    },
+    {
+     "en": "Sometimes. He helps me with math, and I help him with English.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, we are. I'm happy to have a friend like him.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "An argument",
+   "context": "Two friends have a small problem.",
+   "speakerA": [
+    {
+     "en": "I'm sorry about yesterday. I was angry and I said bad things.",
+     "level": "A2"
+    },
+    {
+     "en": "I didn't want to share my pencil case, and that wasn't nice.",
+     "level": "A2"
+    },
+    {
+     "en": "Can we still be friends?",
+     "level": "A2"
+    },
+    {
+     "en": "I'm glad. I didn't like feeling sad all day.",
+     "level": "A2"
+    },
+    {
+     "en": "Deal! Do you want my new pencils?",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Thank you for saying that. I was angry too.",
+     "level": "A2"
+    },
+    {
+     "en": "And I shouted at you. That wasn't nice either.",
+     "level": "A2"
+    },
+    {
+     "en": "Of course. You're my best friend.",
+     "level": "A2"
+    },
+    {
+     "en": "Me neither. Let's not argue about small things again.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, please. And you can use my colors too.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "Helping a friend",
+   "context": "A student helps a sad friend.",
+   "speakerA": [
+    {
+     "en": "You look sad today. What's wrong?",
+     "level": "A2"
+    },
+    {
+     "en": "When did you last see it?",
+     "level": "A2"
+    },
+    {
+     "en": "Let's go and look in the art room together.",
+     "level": "A2"
+    },
+    {
+     "en": "Look! It's under the table near the door.",
+     "level": "A2"
+    },
+    {
+     "en": "Next time, put your name on it.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I lost my favorite pen, and I can't find it.",
+     "level": "A2"
+    },
+    {
+     "en": "I think I used it in art class.",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you. That's very kind of you.",
+     "level": "A2"
+    },
+    {
+     "en": "Oh, you found it! I'm so happy now.",
+     "level": "A2"
+    },
+    {
+     "en": "Good idea. A true friend is always there to help.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "Weekend plans with my friend",
+   "context": "Two friends make plans.",
+   "speakerA": [
+    {
+     "en": "What are you doing this weekend?",
+     "level": "A2"
+    },
+    {
+     "en": "Do you want to come to my house on Saturday?",
+     "level": "A2"
+    },
+    {
+     "en": "We can play video games and watch a movie.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, my mom is making pizza for us.",
+     "level": "A2"
+    },
+    {
+     "en": "Come at two o'clock, and bring your tablet.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Nothing special. Why do you ask?",
+     "level": "A2"
+    },
+    {
+     "en": "Yes! What are we going to do?",
+     "level": "A2"
+    },
+    {
+     "en": "Sounds fun. Can I stay for dinner?",
+     "level": "A2"
+    },
+    {
+     "en": "Great! I love pizza. What time shall I come?",
+     "level": "A2"
+    },
+    {
+     "en": "OK. I'll ask my parents tonight.",
+     "level": "A2"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,245 @@
+{
+ "topic": "Playground Games",
+ "scenarios": [
+  {
+   "scenario": "Joining a game",
+   "context": "A child asks to join a game at break time.",
+   "speakerA": [
+    {
+     "en": "Hi! Can I play with you?",
+     "level": "A2"
+    },
+    {
+     "en": "I don't know the rules. Can you tell me?",
+     "level": "A2"
+    },
+    {
+     "en": "And what happens when he touches me?",
+     "level": "A2"
+    },
+    {
+     "en": "OK, I understand. Who is 'it' now?",
+     "level": "A2"
+    },
+    {
+     "en": "Ha ha! I'm fast, but she is faster.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, of course. We're playing tag.",
+     "level": "A2"
+    },
+    {
+     "en": "It's easy. One person runs after the others.",
+     "level": "A2"
+    },
+    {
+     "en": "Then you are 'it', and you must catch someone else.",
+     "level": "A2"
+    },
+    {
+     "en": "Sara is 'it'. Run! She's coming!",
+     "level": "A2"
+    },
+    {
+     "en": "Don't worry. Now you're 'it', so run after us!",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "Choosing a game",
+   "context": "Friends decide what to play.",
+   "speakerA": [
+    {
+     "en": "What shall we play today?",
+     "level": "A2"
+    },
+    {
+     "en": "I played football yesterday. Let's play something different.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes! But the playground isn't very big.",
+     "level": "A2"
+    },
+    {
+     "en": "Who is going to count first?",
+     "level": "A2"
+    },
+    {
+     "en": "Good idea. One, two, three... I lost!",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "How about football? It's sunny and dry.",
+     "level": "A2"
+    },
+    {
+     "en": "OK. Do you want to play hide and seek?",
+     "level": "A2"
+    },
+    {
+     "en": "There are many good places behind the trees.",
+     "level": "A2"
+    },
+    {
+     "en": "Let's play rock, paper, scissors to choose.",
+     "level": "A2"
+    },
+    {
+     "en": "Close your eyes and count to twenty, please.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "A hurt knee",
+   "context": "A child falls and a friend helps.",
+   "speakerA": [
+    {
+     "en": "Ouch! I fell down and hurt my knee.",
+     "level": "A2"
+    },
+    {
+     "en": "It hurts a little, and there's some blood.",
+     "level": "A2"
+    },
+    {
+     "en": "Can you come with me? I don't want to go alone.",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you. I was running too fast.",
+     "level": "A2"
+    },
+    {
+     "en": "I feel better now. You're a good friend.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Are you OK? Let me see.",
+     "level": "A2"
+    },
+    {
+     "en": "Let's go and find a teacher. She can help you.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, of course. Hold my arm.",
+     "level": "A2"
+    },
+    {
+     "en": "It's OK. Everybody falls sometimes.",
+     "level": "A2"
+    },
+    {
+     "en": "Thanks. Now we can sit down and rest.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "Jumping rope",
+   "context": "Two girls play with a rope.",
+   "speakerA": [
+    {
+     "en": "Do you want to jump rope with me?",
+     "level": "A2"
+    },
+    {
+     "en": "It's easy. You just jump when the rope comes.",
+     "level": "A2"
+    },
+    {
+     "en": "Sure. One, two, three... jump! That's good!",
+     "level": "A2"
+    },
+    {
+     "en": "Yes! Now try ten times. I can count.",
+     "level": "A2"
+    },
+    {
+     "en": "Don't worry. Let's try again together.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes! But I'm not very good at it.",
+     "level": "A2"
+    },
+    {
+     "en": "I'll try. Can you turn the rope slowly?",
+     "level": "A2"
+    },
+    {
+     "en": "Wow, I jumped five times! Did you see?",
+     "level": "A2"
+    },
+    {
+     "en": "Oh, I made a mistake. The rope hit my foot.",
+     "level": "A2"
+    },
+    {
+     "en": "OK. This game is really fun.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "Break time is over",
+   "context": "The bell rings and children go back.",
+   "speakerA": [
+    {
+     "en": "Listen! The bell is ringing.",
+     "level": "A2"
+    },
+    {
+     "en": "We have to go back to class now.",
+     "level": "A2"
+    },
+    {
+     "en": "Who has the key to the box?",
+     "level": "A2"
+    },
+    {
+     "en": "Do we have a long lesson now?",
+     "level": "A2"
+    },
+    {
+     "en": "OK. We can play again at lunchtime.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Already? Break time is so short.",
+     "level": "A2"
+    },
+    {
+     "en": "Let's put the ball in the box first.",
+     "level": "A2"
+    },
+    {
+     "en": "The teacher has it. I'll give her the ball.",
+     "level": "A2"
+    },
+    {
+     "en": "No, only math for forty minutes.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, and tomorrow we can play a new game.",
+     "level": "A2"
+    }
+   ]
+  }
+ ]
+}

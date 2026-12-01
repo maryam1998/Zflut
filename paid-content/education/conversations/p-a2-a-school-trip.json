@@ -1,0 +1,245 @@
+{
+ "topic": "A School Trip",
+ "scenarios": [
+  {
+   "scenario": "The permission slip",
+   "context": "A child talks about a school trip with a parent.",
+   "speakerA": [
+    {
+     "en": "Mom, our class is going on a trip next Friday.",
+     "level": "A2"
+    },
+    {
+     "en": "We're going to the science museum in the city.",
+     "level": "A2"
+    },
+    {
+     "en": "I need a lunch box and a bottle of water.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, this paper. The teacher needs it by Wednesday.",
+     "level": "A2"
+    },
+    {
+     "en": "No, it costs ten dollars for the bus and the tickets.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "That sounds nice. Where are you going?",
+     "level": "A2"
+    },
+    {
+     "en": "Do you need to take anything?",
+     "level": "A2"
+    },
+    {
+     "en": "OK. Is there anything for me to sign?",
+     "level": "A2"
+    },
+    {
+     "en": "Let me read it. Is the trip free?",
+     "level": "A2"
+    },
+    {
+     "en": "That's fine. I'll give you the money tomorrow.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "On the bus",
+   "context": "Two friends travel to the museum.",
+   "speakerA": [
+    {
+     "en": "Where are you sitting? Is this seat free?",
+     "level": "A2"
+    },
+    {
+     "en": "How long is the trip to the museum?",
+     "level": "A2"
+    },
+    {
+     "en": "Look! There are many cows in that field.",
+     "level": "A2"
+    },
+    {
+     "en": "Did you bring some snacks?",
+     "level": "A2"
+    },
+    {
+     "en": "Thanks. I forgot my snack at home.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, sit here next to the window.",
+     "level": "A2"
+    },
+    {
+     "en": "About forty-five minutes, the teacher says.",
+     "level": "A2"
+    },
+    {
+     "en": "I love looking out of the window on a bus.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, I have some apples. Do you want one?",
+     "level": "A2"
+    },
+    {
+     "en": "No problem. We can eat together.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "At the museum",
+   "context": "A student asks a guide a question.",
+   "speakerA": [
+    {
+     "en": "Excuse me, where can we see the dinosaurs?",
+     "level": "A2"
+    },
+    {
+     "en": "Can we touch the bones?",
+     "level": "A2"
+    },
+    {
+     "en": "How old are these bones?",
+     "level": "A2"
+    },
+    {
+     "en": "Wow! That's a very long time.",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you. This is the best part of the trip!",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "They're in the big room on the first floor.",
+     "level": "A2"
+    },
+    {
+     "en": "No, you can't touch them, but you can take photos.",
+     "level": "A2"
+    },
+    {
+     "en": "They are about sixty-five million years old.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, it is. Look at the picture on the wall.",
+     "level": "A2"
+    },
+    {
+     "en": "I'm glad you like it. Enjoy your visit.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "Lunch outside",
+   "context": "Students have lunch at a park near the museum.",
+   "speakerA": [
+    {
+     "en": "Let's sit on the grass over there.",
+     "level": "A2"
+    },
+    {
+     "en": "What do you have for lunch today?",
+     "level": "A2"
+    },
+    {
+     "en": "I have rice and chicken. My mom made it this morning.",
+     "level": "A2"
+    },
+    {
+     "en": "Sure. Please take some. I have a lot.",
+     "level": "A2"
+    },
+    {
+     "en": "Of course. We must keep the park clean.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "OK. Be careful. The ground is a little wet.",
+     "level": "A2"
+    },
+    {
+     "en": "I have a cheese sandwich and some grapes.",
+     "level": "A2"
+    },
+    {
+     "en": "It smells delicious. Can I try a little?",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you. Don't forget to put your rubbish in the bin.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes. The teacher says we have ten more minutes.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "Telling about the trip",
+   "context": "A child tells a friend about the trip.",
+   "speakerA": [
+    {
+     "en": "I was sick on Friday. How was the school trip?",
+     "level": "A2"
+    },
+    {
+     "en": "Lucky you! Did you take any photos?",
+     "level": "A2"
+    },
+    {
+     "en": "What was your favorite part?",
+     "level": "A2"
+    },
+    {
+     "en": "That sounds amazing. Was the bus ride long?",
+     "level": "A2"
+    },
+    {
+     "en": "I'm sad I missed it. Is there another trip this year?",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "It was great! We saw dinosaur bones at the museum.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, I took about twenty. I can show you.",
+     "level": "A2"
+    },
+    {
+     "en": "The planetarium. We saw the stars on the ceiling.",
+     "level": "A2"
+    },
+    {
+     "en": "A little, but we sang songs and it was fun.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, in June. Maybe you can come then.",
+     "level": "A2"
+    }
+   ]
+  }
+ ]
+}

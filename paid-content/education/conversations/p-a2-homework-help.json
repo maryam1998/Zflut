@@ -1,0 +1,245 @@
+{
+ "topic": "Homework Help",
+ "scenarios": [
+  {
+   "scenario": "Asking a friend for help",
+   "context": "A student asks a classmate about homework.",
+   "speakerA": [
+    {
+     "en": "Hi, do you have a minute? I need help with my homework.",
+     "level": "A2"
+    },
+    {
+     "en": "It's math. I don't understand question five.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes. I don't know how to add them.",
+     "level": "A2"
+    },
+    {
+     "en": "Ah, now I see. So two quarters plus one quarter is three quarters?",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you so much. You explain very well.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Sure. Which subject is it?",
+     "level": "A2"
+    },
+    {
+     "en": "Let me see. Oh, it's about fractions.",
+     "level": "A2"
+    },
+    {
+     "en": "First, you need the same number at the bottom.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, that's right. Well done!",
+     "level": "A2"
+    },
+    {
+     "en": "No problem. I can help you again tomorrow.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "I forgot to do my homework",
+   "context": "A student talks to the teacher.",
+   "speakerA": [
+    {
+     "en": "Excuse me, Mrs. Green. I don't have my homework today.",
+     "level": "A2"
+    },
+    {
+     "en": "I did it, but I left it on the kitchen table.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, I can. I'm very sorry.",
+     "level": "A2"
+    },
+    {
+     "en": "I'll put it in my bag tonight. I promise.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, I wrote a story about my dog.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Why not? Did you forget it?",
+     "level": "A2"
+    },
+    {
+     "en": "I see. Can you bring it tomorrow?",
+     "level": "A2"
+    },
+    {
+     "en": "It's OK this time, but please be careful.",
+     "level": "A2"
+    },
+    {
+     "en": "Good. Do you want to show me what you did?",
+     "level": "A2"
+    },
+    {
+     "en": "That sounds lovely. I can't wait to read it.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "Help from a parent",
+   "context": "A child asks a parent for help with a project.",
+   "speakerA": [
+    {
+     "en": "Dad, can you help me with my school project?",
+     "level": "A2"
+    },
+    {
+     "en": "It's about animals. I need to write ten sentences.",
+     "level": "A2"
+    },
+    {
+     "en": "I want to write about elephants. I like them a lot.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes. They live in Africa and Asia.",
+     "level": "A2"
+    },
+    {
+     "en": "Can we find some pictures on the computer?",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Of course. What is it about?",
+     "level": "A2"
+    },
+    {
+     "en": "That's easy. Which animal do you want to write about?",
+     "level": "A2"
+    },
+    {
+     "en": "Good choice. Do you know where they live?",
+     "level": "A2"
+    },
+    {
+     "en": "Great. Write that down, and we can look for more facts.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, after dinner. Now let's start writing.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "Our homework plan",
+   "context": "Two friends make a plan to do homework together.",
+   "speakerA": [
+    {
+     "en": "I have a lot of homework tonight. Do you?",
+     "level": "A2"
+    },
+    {
+     "en": "Let's do it together at my house after school.",
+     "level": "A2"
+    },
+    {
+     "en": "Come at four. My mom can make us some snacks.",
+     "level": "A2"
+    },
+    {
+     "en": "We can finish English first. It's easier.",
+     "level": "A2"
+    },
+    {
+     "en": "After that, we can play a game for half an hour.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, I have English and science.",
+     "level": "A2"
+    },
+    {
+     "en": "That's a good idea. What time can I come?",
+     "level": "A2"
+    },
+    {
+     "en": "Great! I'll bring my books and my notebook.",
+     "level": "A2"
+    },
+    {
+     "en": "OK. Then we can do science and check our answers.",
+     "level": "A2"
+    },
+    {
+     "en": "Perfect. Homework first, and then fun!",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "A hard question",
+   "context": "A student can't find an answer.",
+   "speakerA": [
+    {
+     "en": "I can't answer this question. It's too difficult.",
+     "level": "A2"
+    },
+    {
+     "en": "It asks, 'Why is the sky blue?' I don't know.",
+     "level": "A2"
+    },
+    {
+     "en": "Maybe. I didn't write anything in my notebook.",
+     "level": "A2"
+    },
+    {
+     "en": "Oh, here it is. It's about light from the sun.",
+     "level": "A2"
+    },
+    {
+     "en": "OK. I think I understand it now.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Read it again slowly. What is it asking?",
+     "level": "A2"
+    },
+    {
+     "en": "Did the teacher talk about this in class?",
+     "level": "A2"
+    },
+    {
+     "en": "Then let's look in the book. There's a short text on page twelve.",
+     "level": "A2"
+    },
+    {
+     "en": "Good. Now write the answer in your own words.",
+     "level": "A2"
+    },
+    {
+     "en": "Great. Next time, write notes in class too.",
+     "level": "A2"
+    }
+   ]
+  }
+ ]
+}
