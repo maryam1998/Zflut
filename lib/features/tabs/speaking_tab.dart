@@ -34,6 +34,7 @@ import '../../core/providers/app_prefs_provider.dart';
 import '_hope_panel.dart';
 import 'ai_demo_sheet.dart';
 import '../../core/practice/practice_follow.dart' show KeepAliveCall;
+import '../../core/practice/video_practice.dart' show VideoPractice;
 import '../../core/widgets/roman_line.dart' show RomanLine;
 import 'speaking_call.dart';
 
@@ -1178,6 +1179,30 @@ class _ChatPaneState extends ConsumerState<_ChatPane> {
         WidgetsBinding.instance.addPostFrameCallback((_) => _chatOpener());
       }
     }
+    // 🎥 «گفتگو درباره‌ی این ویدیو» از کادرِ شناور/پنجره‌ی ویدیو
+    VideoPractice.launch.addListener(_onVideoLaunch);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _onVideoLaunch());
+  }
+
+  /// 🎥 گفتگوی تازه با شخصیتِ موقتِ ویدیو + وصل‌کردنِ فوریِ ویدیو کال. گفتگوهای قبلی می‌مانند.
+  void _onVideoLaunch() {
+    if (!mounted || _embedded) return;
+    final l = VideoPractice.launch.value;
+    if (l == null) return;
+    VideoPractice.launch.value = null;
+    try {
+      final p = PersonaStore.byId(ref.read(localStorageProvider), l.personaId);
+      setState(() {
+        _persona = p;
+        _callMode = false;
+        _practiceMode = false;
+      });
+      _setChatLang(l.lang);
+      _clearChat();
+      // _callMode تا پیش از اجرای _chatOpener (پس‌فریم) true می‌شود و آن را رد می‌کند
+      setState(() => _callNonce++);
+      _setCallMode(true);
+    } catch (_) {}
   }
 
   bool get _introSeen =>
@@ -1370,6 +1395,7 @@ class _ChatPaneState extends ConsumerState<_ChatPane> {
   @override
   void dispose() {
     _practicePinSub?.cancel();
+    VideoPractice.launch.removeListener(_onVideoLaunch);
     _pagePos?.removeListener(_updateJump);
     _jumpEntry?.remove();
     _jumpEntry = null;

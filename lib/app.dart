@@ -77,6 +77,7 @@ class LingoLearnApp extends ConsumerWidget {
             // 💎 پنجره‌ی «سقف استفاده‌ی رایگان تمام شده» (روی کلِ اپ)
             // 🎥 پنجره‌ی «تمرین از این ویدیو» (از کادرِ شناور)
             child: VideoPracticeHost(
+              router: router,
               child: FreeLimitHost(child: child ?? const SizedBox.shrink()),
             ),
           ),
