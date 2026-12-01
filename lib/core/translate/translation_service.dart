@@ -512,7 +512,7 @@ class TranslationService {
       StreamController<String>.broadcast();
 
   /// سقفِ ↻ برای هر متن (و هر زبانِ مقصد) در روز، روی همین دستگاه.
-  static const int kRefreshPerTextPerDay = 2;
+  static const int kRefreshPerTextPerDay = 1;
 
   TranslationService()
       : _dio = Dio(BaseOptions(
@@ -726,12 +726,48 @@ class TranslationService {
     return (v == null || v.trim().isEmpty) ? null : v;
   }
 
+  /// 🧭 متنِ «زمینه» برای AI: جمله‌ی قبل، (جمله‌ی کامل اگر [text] فقط تکه‌ای از آن است) و جمله‌ی بعد.
+  /// خالی = زمینه‌ای نیست. هر تکه حداکثر ۳۰۰ نویسه.
+  static String buildContext(
+      {String before = '', String sentence = '', String after = '', String text = ''}) {
+    String cut(String s) {
+      final t = s.trim();
+      return t.length <= 300 ? t : '${t.substring(0, 300)}…';
+    }
+
+    final b = cut(before), a = cut(after), s = cut(sentence);
+    final showSentence = s.isNotEmpty && s.toLowerCase() != text.trim().toLowerCase();
+    if (b.isEmpty && a.isEmpty && !showSentence) return '';
+    final o = StringBuffer();
+    if (b.isNotEmpty) o.writeln('Previous sentence: $b');
+    if (showSentence) o.writeln('Full sentence containing the text: $s');
+    if (a.isNotEmpty) o.writeln('Next sentence: $a');
+    return o.toString().trim();
+  }
+
+  static String _ctxPrompt(String? ctx) {
+    final c = ctx?.trim() ?? '';
+    if (c.isEmpty) return '';
+    return 'Surrounding context — use it ONLY to choose the right meaning, tone and formality; '
+        'never translate it and never include it in the answer:\n$c\n\n';
+  }
+
   /// کاربر گزینه‌ی دوم را برگزید → قفل می‌شود و جای قبلی را می‌گیرد.
+  /// ↔️ ترجمه‌ی قبلی به‌جای حذف، «گزینه‌ی دوم» می‌شود تا اگر قبلی بهتر بود با یک ✓ برگردد.
+  /// 🗳️ انتخابِ کاربر به‌عنوان «رأی» برای سرور هم می‌رود (سرور تصمیم می‌گیرد؛ جایگزینِ مستقیم نمی‌کند).
   Future<String?> chooseAlternative(String text, String from, String to) async {
     final v = alternative(text, to);
     if (v == null) return null;
+    final old = (pinned(text, to) ?? _db.peek(_cacheKey(text, from, to)) ?? '').trim();
     await pinPut(text, from, to, v);
-    await _db.put(_altKey(text, to), '');
+    final keepOld = old.isNotEmpty &&
+        old != v.trim() &&
+        old.toLowerCase() != text.trim().toLowerCase();
+    await _db.put(_altKey(text, to), keepOld ? old : '');
+    try {
+      SharedTranslations.share(kDefaultBackendUrl, text, from, to, v.trim(),
+          aiVerified: true);
+    } catch (_) {}
     return v;
   }
 
@@ -794,6 +830,8 @@ class TranslationService {
     bool skipQuota = false,
     // true = ترجمه‌ی جدید جایگزینِ قبلی نمی‌شود؛ به‌عنوان «گزینه‌ی دوم» ذخیره می‌شود (alternative) و قبلی برمی‌گردد.
     bool keepPrevious = false,
+    // 🧭 جمله‌ی قبل/بعد (buildContext) — فقط در پرامپتِ AI استفاده می‌شود.
+    String? context,
   }) async {
     final hard = _hardcodedFarewell(text, sourceLang, targetLang);
     if (hard != null) return hard;
@@ -851,6 +889,7 @@ class TranslationService {
       aiSettings: aiSettings,
       previous: hasBase ? base : previous,
       onSame: () => sameHit = true,
+      context: context,
     );
     // ✅ تأییدِ هوشمند: ترجمه‌ی جدید با قبلی یکی بود → AI صدا زده نشد
     if (sameHit && hasBase) {
@@ -902,6 +941,7 @@ class TranslationService {
     AiSettings? aiSettings,
     String? previous,
     void Function()? onSame,
+    String? context,
   }) async {
     _retranslateWeak = false;
     if (text.trim().isEmpty) return (text: text, aiApproved: false);
@@ -961,7 +1001,7 @@ class TranslationService {
       if (ai != null && result.trim().isNotEmpty &&
           (bad(result) || same(result))) {
         final v = await _verifyWithAIQ(text, targetLang, result, ai,
-            sourceLang: sourceLang, viaWorker: false);
+            sourceLang: sourceLang, viaWorker: false, context: context);
         result = v.text;
         approved = v.approved;
       }
@@ -974,7 +1014,7 @@ class TranslationService {
       if (ai != null) {
         try {
           final r = await translateViaAI(text, targetLang, sourceLang, ai,
-              useShared: false);
+              useShared: false, context: context);
           if (!bad(r)) {
             await cachePut(text, sourceLang, targetLang, r);
             return (text: r, aiApproved: true);
@@ -1454,6 +1494,7 @@ class TranslationService {
     String source,
     AiSettings? settings, {
     bool useShared = true,
+    String? context,
   }) async {
     if (settings == null) throw Exception('translate-ai-no-settings');
     // 🗄️ اول کشِ مشترکِ سرور (ترجمه‌ی قبلیِ بقیه‌ی کاربرها)؛ اگر نبود/در دسترس نبود همان مسیرِ قبلی.
@@ -1468,6 +1509,7 @@ class TranslationService {
         'or a natural $targetLabel equivalent — never word for word '
         '(e.g. "See you later, alligator!" is just a playful goodbye: drop the animal and the rhyme). '
         'Respond with ONLY the translation itself — no quotes, no explanation, no original text, nothing else.\n\n'
+        '${_ctxPrompt(context)}'
         'Text: $text';
 
     String clean(String r) => _stripQuotes(stripAIReasoning(r));
@@ -1483,6 +1525,7 @@ class TranslationService {
       final strict =
           'Output ONLY the $targetLabel translation of the text below, as a single line. '
           'Do not think aloud, do not analyze, do not explain, do not use lists or markdown.\n\n'
+          '${_ctxPrompt(context)}'
           'Text: $text\n\n$targetLabel translation:';
       cleaned = clean(await callAI(
           prompt: strict, maxTokens: tr, retries: 0, settings: settings));
@@ -1739,6 +1782,7 @@ class TranslationService {
     AiSettings settings, {
     String sourceLang = 'auto',
     bool viaWorker = true,
+    String? context,
   }) async {
     // 🧠 اول مسیرِ بازبینیِ Worker (/api/translate-text با draft): زنجیره‌ی DeepSeek + ذخیره در D1 برای همه.
     // اگر Workerِ قدیمی بود/نشد، همان مسیرِ قبلیِ /api/generate ادامه می‌یابد.
@@ -1754,6 +1798,7 @@ class TranslationService {
     try {
       final targetLabel = englishLangName(target);
       final prompt =
+          '${_ctxPrompt(context)}'
           'Source text: "$source"\n'
           'Draft translation into $targetLabel: "$draft"\n\n'
           'Judge the draft by meaning, not wording. If the source is an idiom, slang, a rhyming or fixed expression, '

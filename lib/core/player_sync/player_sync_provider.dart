@@ -72,6 +72,20 @@ class PlayerSyncNotifier extends StateNotifier<PlayerSyncState> {
     return null;
   }
 
+  /// 🧭 جمله‌ی قبل/بعدِ آیتمی که متنش دقیقاً [text] است (زمینه‌ی ترجمه‌ی AI در ↻).
+  /// فقط با تطابقِ دقیق؛ وگرنه هر دو خالی (حدس نمی‌زند).
+  ({String before, String after}) neighborsOfText(String text) {
+    final t = text.trim().toLowerCase();
+    if (t.isEmpty) return (before: '', after: '');
+    for (var i = 0; i < _items.length; i++) {
+      if (_items[i].text.trim().toLowerCase() != t) continue;
+      final b = i > 0 ? _items[i - 1].text.trim() : '';
+      final a = i < _items.length - 1 ? _items[i + 1].text.trim() : '';
+      return (before: b, after: a);
+    }
+    return (before: '', after: '');
+  }
+
   /// ترکِ زبانِ [code] (اگر null: ترکِ اصلی) — برای ادامه‌ی خوانش بعد از ترکِ تب.
   PlayerTrack? trackFor(String? code) => state.tracks[code ?? state.mainCode];
 

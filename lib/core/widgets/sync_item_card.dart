@@ -7,6 +7,7 @@ import '../../app.dart';
 import '../ai/word_examples.dart' show wordExamplesStoreProvider;
 import '../constants/level_colors.dart';
 import '../constants/supported_languages.dart';
+import '../player_sync/player_sync_provider.dart' show playerSyncProvider;
 import '../player_sync/sync_widgets.dart';
 import '../providers/ai_settings_provider.dart';
 import '../models/text_prefs.dart';
@@ -794,6 +795,14 @@ class _SyncTranslationRowState extends ConsumerState<SyncTranslationRow> {
       _forceBack = true;
     });
 
+    // 🧭 زمینه‌ی ↻: جمله‌ی قبل/بعدِ همین آیتم (از لیستِ پلیرِ همین صفحه)
+    var ctx = '';
+    try {
+      final nb = ref.read(playerSyncProvider.notifier).neighborsOfText(en);
+      ctx = TranslationService.buildContext(
+          before: nb.before, after: nb.after, text: en);
+    } catch (_) {}
+
     String? result;
     try {
       result = await service.retranslate(
@@ -803,6 +812,7 @@ class _SyncTranslationRowState extends ConsumerState<SyncTranslationRow> {
         aiSettings: ai,
         previous: _text,
         keepPrevious: true,
+        context: ctx.isEmpty ? null : ctx,
       );
     } catch (_) {
       result = null;

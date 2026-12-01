@@ -632,6 +632,7 @@ class _SelectionCardState extends ConsumerState<SelectionCard>
                           to: code,
                           ui: ui,
                           showBadge: langs.length > 1,
+                          sentence: _whole ? _text : widget.sentence,
                           onNeural: (word, code) =>
                               _openNeural(word, code, _text),
                           onResolved: _onResolved,
@@ -748,6 +749,9 @@ class _TranslationLine extends ConsumerStatefulWidget {
   final void Function(String word, String code) onNeural;
   final void Function(String lang, String value) onResolved;
 
+  /// جمله‌ی کاملی که [text] از آن انتخاب شده (برای زمینه‌ی ترجمه‌ی AI در ↻)
+  final String sentence;
+
   const _TranslationLine({
     super.key,
     required this.text,
@@ -757,6 +761,7 @@ class _TranslationLine extends ConsumerStatefulWidget {
     required this.onResolved,
     required this.onNeural,
     this.showBadge = true,
+    this.sentence = '',
   });
 
   @override
@@ -829,6 +834,19 @@ class _TranslationLineState extends ConsumerState<_TranslationLine> {
       });
     }
 
+    // 🧭 زمینه‌ی ↻: جمله‌ی کامل + جمله‌ی قبل/بعد (از لیستِ پلیرِ همین صفحه)
+    var ctx = '';
+    if (retry) {
+      try {
+        final sen = widget.sentence.trim();
+        final nb = ref
+            .read(playerSyncProvider.notifier)
+            .neighborsOfText(sen.isEmpty ? text : sen);
+        ctx = TranslationService.buildContext(
+            before: nb.before, sentence: sen, after: nb.after, text: text);
+      } catch (_) {}
+    }
+
     String? r;
     try {
       r = retry
@@ -838,7 +856,8 @@ class _TranslationLineState extends ConsumerState<_TranslationLine> {
               sourceLang: from,
               aiSettings: ai,
               previous: _res,
-              keepPrevious: true)
+              keepPrevious: true,
+              context: ctx.isEmpty ? null : ctx)
           : await service.translate(
               text: text, targetLang: to, sourceLang: from, aiSettings: ai);
     } catch (_) {
