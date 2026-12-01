@@ -160,6 +160,38 @@
      "level": "A2"
     }
    ]
+  },
+  {
+   "scenario": "Do you have a pet?",
+   "context": "Two coworkers talk about pets.",
+   "speakerA": [
+    {
+     "en": "Do you have a pet?",
+     "level": "A1"
+    },
+    {
+     "en": "What color is it?",
+     "level": "A1"
+    },
+    {
+     "en": "What's its name?",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, I have a cat.",
+     "level": "A1"
+    },
+    {
+     "en": "It's white and black.",
+     "level": "A1"
+    },
+    {
+     "en": "Luna. She is very small.",
+     "level": "A1"
+    }
+   ]
   }
  ]
 }

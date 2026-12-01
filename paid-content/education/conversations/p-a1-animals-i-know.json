@@ -34,19 +34,19 @@
    ]
   },
   {
-   "scenario": "Do you have a pet?",
-   "context": "Two coworkers talk about pets.",
+   "scenario": "A pet at home",
+   "context": "Two children talk about pets.",
    "speakerA": [
     {
      "en": "Do you have a pet?",
      "level": "A1"
     },
     {
-     "en": "What color is it?",
+     "en": "What is its name?",
      "level": "A1"
     },
     {
-     "en": "What's its name?",
+     "en": "Can I see it?",
      "level": "A1"
     }
    ],
@@ -56,11 +56,11 @@
      "level": "A1"
     },
     {
-     "en": "It's white and black.",
+     "en": "Her name is Mimi.",
      "level": "A1"
     },
     {
-     "en": "Luna. She is very small.",
+     "en": "Yes, come to my house!",
      "level": "A1"
     }
    ]

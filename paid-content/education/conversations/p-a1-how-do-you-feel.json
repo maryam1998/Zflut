@@ -35,18 +35,18 @@
   },
   {
    "scenario": "Hungry and thirsty",
-   "context": "Two coworkers want lunch.",
+   "context": "Two children want lunch.",
    "speakerA": [
     {
      "en": "Are you hungry?",
      "level": "A1"
     },
     {
-     "en": "Me too. And I'm thirsty.",
+     "en": "Are you thirsty, too?",
      "level": "A1"
     },
     {
-     "en": "Good idea!",
+     "en": "Let's eat lunch.",
      "level": "A1"
     }
    ],
@@ -56,11 +56,11 @@
      "level": "A1"
     },
     {
-     "en": "Let's eat lunch.",
+     "en": "Yes, I want some water.",
      "level": "A1"
     },
     {
-     "en": "Let's go.",
+     "en": "OK, let's go!",
      "level": "A1"
     }
    ]
@@ -130,33 +130,33 @@
    ]
   },
   {
-   "scenario": "Good news",
-   "context": "A friend has a new job.",
+   "scenario": "I'm happy!",
+   "context": "A child tells a friend good news.",
    "speakerA": [
     {
-     "en": "Why are you happy today?",
+     "en": "You look happy!",
      "level": "A1"
     },
     {
-     "en": "That's great! I'm happy for you.",
+     "en": "Why are you happy?",
      "level": "A1"
     },
     {
-     "en": "Don't worry. You are good.",
+     "en": "That's great!",
      "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "I have a new job!",
+     "en": "Yes, I'm very happy.",
      "level": "A1"
     },
     {
-     "en": "Thank you. I'm a little scared too.",
+     "en": "I have a new bike.",
      "level": "A1"
     },
     {
-     "en": "Thanks.",
+     "en": "Thank you!",
      "level": "A1"
     }
    ]

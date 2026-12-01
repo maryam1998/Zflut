@@ -126,33 +126,33 @@
    ]
   },
   {
-   "scenario": "Buying a shirt",
-   "context": "A customer asks about a shirt.",
+   "scenario": "My red shirt",
+   "context": "Two children talk about a shirt.",
    "speakerA": [
     {
-     "en": "Do you have this shirt in blue?",
+     "en": "What color is your shirt?",
      "level": "A1"
     },
     {
-     "en": "How much is it?",
+     "en": "I like it.",
      "level": "A1"
     },
     {
-     "en": "OK. I want two, please.",
+     "en": "How many buttons are there?",
      "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "Yes, we do.",
+     "en": "It's red.",
      "level": "A1"
     },
     {
-     "en": "It's twenty dollars.",
+     "en": "Thank you!",
      "level": "A1"
     },
     {
-     "en": "Sure.",
+     "en": "There are four.",
      "level": "A1"
     }
    ]

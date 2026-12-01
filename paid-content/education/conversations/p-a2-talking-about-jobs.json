@@ -224,6 +224,38 @@
      "level": "A1"
     }
    ]
+  },
+  {
+   "scenario": "Good news",
+   "context": "A friend has a new job.",
+   "speakerA": [
+    {
+     "en": "Why are you happy today?",
+     "level": "A1"
+    },
+    {
+     "en": "That's great! I'm happy for you.",
+     "level": "A1"
+    },
+    {
+     "en": "Don't worry. You are good.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I have a new job!",
+     "level": "A1"
+    },
+    {
+     "en": "Thank you. I'm a little scared too.",
+     "level": "A1"
+    },
+    {
+     "en": "Thanks.",
+     "level": "A1"
+    }
+   ]
   }
  ]
 }

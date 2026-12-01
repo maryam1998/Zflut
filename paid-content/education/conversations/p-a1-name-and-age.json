@@ -38,29 +38,29 @@
    ]
   },
   {
-   "scenario": "At the front desk",
-   "context": "A receptionist fills in a form.",
+   "scenario": "A new child in class",
+   "context": "A teacher asks a new child.",
    "speakerA": [
     {
-     "en": "What's your name, please?",
+     "en": "What's your name?",
      "level": "A1"
     },
     {
-     "en": "How old are you, Hana?",
+     "en": "How old are you?",
      "level": "A1"
     },
     {
-     "en": "Thank you. Please sit here.",
+     "en": "Welcome to our class, Mia.",
      "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "My name is Hana Kim.",
+     "en": "My name is Mia.",
      "level": "A1"
     },
     {
-     "en": "I'm twenty-eight.",
+     "en": "I'm six years old.",
      "level": "A1"
     },
     {
@@ -102,9 +102,13 @@
    ]
   },
   {
-   "scenario": "A birthday question",
-   "context": "Two coworkers talk about birthdays.",
+   "scenario": "Friends' birthdays",
+   "context": "Two friends talk about birthdays.",
    "speakerA": [
+    {
+     "en": "How old are you?",
+     "level": "A1"
+    },
     {
      "en": "When is your birthday?",
      "level": "A1"
@@ -112,23 +116,19 @@
     {
      "en": "Mine is in June.",
      "level": "A1"
-    },
-    {
-     "en": "I'm thirty. And you?",
-     "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "It's in May. And yours?",
+     "en": "I'm seven.",
      "level": "A1"
     },
     {
-     "en": "How old are you now?",
+     "en": "My birthday is in May.",
      "level": "A1"
     },
     {
-     "en": "I'm thirty-one.",
+     "en": "Happy early birthday!",
      "level": "A1"
     }
    ]

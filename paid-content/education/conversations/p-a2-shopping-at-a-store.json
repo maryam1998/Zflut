@@ -160,6 +160,38 @@
      "level": "A2"
     }
    ]
+  },
+  {
+   "scenario": "Shopping for a bag",
+   "context": "A customer looks at bags.",
+   "speakerA": [
+    {
+     "en": "Do you want this bag?",
+     "level": "A1"
+    },
+    {
+     "en": "Do you want that one?",
+     "level": "A1"
+    },
+    {
+     "en": "It's thirty dollars.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "No, I don't want it. It's too big.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, I want that one. It's small and nice.",
+     "level": "A1"
+    },
+    {
+     "en": "OK, I want it.",
+     "level": "A1"
+    }
+   ]
   }
  ]
 }

@@ -160,6 +160,38 @@
      "level": "A2"
     }
    ]
+  },
+  {
+   "scenario": "Buying a shirt",
+   "context": "A customer asks about a shirt.",
+   "speakerA": [
+    {
+     "en": "Do you have this shirt in blue?",
+     "level": "A1"
+    },
+    {
+     "en": "How much is it?",
+     "level": "A1"
+    },
+    {
+     "en": "OK. I want two, please.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, we do.",
+     "level": "A1"
+    },
+    {
+     "en": "It's twenty dollars.",
+     "level": "A1"
+    },
+    {
+     "en": "Sure.",
+     "level": "A1"
+    }
+   ]
   }
  ]
 }

@@ -66,33 +66,33 @@
    ]
   },
   {
-   "scenario": "Shopping for a bag",
-   "context": "A customer looks at bags.",
+   "scenario": "Which toy do you want?",
+   "context": "A father shops with his child.",
    "speakerA": [
     {
-     "en": "Do you want this bag?",
+     "en": "Do you want the car or the doll?",
      "level": "A1"
     },
     {
-     "en": "Do you want that one?",
+     "en": "Do you want the blue one?",
      "level": "A1"
     },
     {
-     "en": "It's thirty dollars.",
+     "en": "OK, let's buy it.",
      "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "No, I don't want it. It's too big.",
+     "en": "I want the car.",
      "level": "A1"
     },
     {
-     "en": "Yes, I want that one. It's small and nice.",
+     "en": "Yes, I do.",
      "level": "A1"
     },
     {
-     "en": "OK, I want it.",
+     "en": "Thank you, Dad!",
      "level": "A1"
     }
    ]

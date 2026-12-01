@@ -224,6 +224,70 @@
      "level": "A1"
     }
    ]
+  },
+  {
+   "scenario": "Hungry and thirsty",
+   "context": "Two coworkers want lunch.",
+   "speakerA": [
+    {
+     "en": "Are you hungry?",
+     "level": "A1"
+    },
+    {
+     "en": "Me too. And I'm thirsty.",
+     "level": "A1"
+    },
+    {
+     "en": "Good idea!",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, I'm very hungry.",
+     "level": "A1"
+    },
+    {
+     "en": "Let's eat lunch.",
+     "level": "A1"
+    },
+    {
+     "en": "Let's go.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "At a café",
+   "context": "A customer orders.",
+   "speakerA": [
+    {
+     "en": "Hello. A coffee and a sandwich, please.",
+     "level": "A1"
+    },
+    {
+     "en": "No, thank you. How much is it?",
+     "level": "A1"
+    },
+    {
+     "en": "Here you are.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Anything else?",
+     "level": "A1"
+    },
+    {
+     "en": "It's seven dollars.",
+     "level": "A1"
+    },
+    {
+     "en": "Thank you. Enjoy!",
+     "level": "A1"
+    }
+   ]
   }
  ]
 }

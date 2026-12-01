@@ -160,6 +160,38 @@
      "level": "A2"
     }
    ]
+  },
+  {
+   "scenario": "A birthday question",
+   "context": "Two coworkers talk about birthdays.",
+   "speakerA": [
+    {
+     "en": "When is your birthday?",
+     "level": "A1"
+    },
+    {
+     "en": "Mine is in June.",
+     "level": "A1"
+    },
+    {
+     "en": "I'm thirty. And you?",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "It's in May. And yours?",
+     "level": "A1"
+    },
+    {
+     "en": "How old are you now?",
+     "level": "A1"
+    },
+    {
+     "en": "I'm thirty-one.",
+     "level": "A1"
+    }
+   ]
   }
  ]
 }

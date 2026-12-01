@@ -34,33 +34,33 @@
    ]
   },
   {
-   "scenario": "At a café",
-   "context": "A customer orders.",
+   "scenario": "I'm hungry",
+   "context": "A child asks Dad for food.",
    "speakerA": [
     {
-     "en": "Hello. A coffee and a sandwich, please.",
+     "en": "Dad, I'm hungry.",
      "level": "A1"
     },
     {
-     "en": "No, thank you. How much is it?",
+     "en": "Can I have a sandwich?",
      "level": "A1"
     },
     {
-     "en": "Here you are.",
+     "en": "And some milk, please?",
      "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "Anything else?",
+     "en": "What do you want?",
      "level": "A1"
     },
     {
-     "en": "It's seven dollars.",
+     "en": "Yes, you can.",
      "level": "A1"
     },
     {
-     "en": "Thank you. Enjoy!",
+     "en": "Of course. Here you are.",
      "level": "A1"
     }
    ]
