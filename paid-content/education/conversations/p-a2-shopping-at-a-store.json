@@ -167,29 +167,29 @@
    "speakerA": [
     {
      "en": "Do you want this bag?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Do you want that one?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "It's thirty dollars.",
-     "level": "A1"
+     "level": "A2"
     }
    ],
    "speakerB": [
     {
      "en": "No, I don't want it. It's too big.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Yes, I want that one. It's small and nice.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "OK, I want it.",
-     "level": "A1"
+     "level": "A2"
     }
    ]
   },
@@ -199,29 +199,29 @@
    "speakerA": [
     {
      "en": "Hello! How many apples do you want?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Red or green?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Here you are. That's two dollars.",
-     "level": "A1"
+     "level": "A2"
     }
    ],
    "speakerB": [
     {
      "en": "Five apples, please.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Red, please.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Thank you.",
-     "level": "A1"
+     "level": "A2"
     }
    ]
   }

@@ -167,29 +167,29 @@
    "speakerA": [
     {
      "en": "Do you have this shirt in blue?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "How much is it?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "OK. I want two, please.",
-     "level": "A1"
+     "level": "A2"
     }
    ],
    "speakerB": [
     {
      "en": "Yes, we do.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "It's twenty dollars.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Sure.",
-     "level": "A1"
+     "level": "A2"
     }
    ]
   }

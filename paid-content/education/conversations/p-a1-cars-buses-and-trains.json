@@ -1,0 +1,165 @@
+{
+ "topic": "Cars, Buses and Trains",
+ "scenarios": [
+  {
+   "scenario": "Cars and buses",
+   "context": "Two children watch the street.",
+   "speakerA": [
+    {
+     "en": "Look at the red car!",
+     "level": "A1"
+    },
+    {
+     "en": "What is that?",
+     "level": "A1"
+    },
+    {
+     "en": "I like big buses.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I see it! It's fast.",
+     "level": "A1"
+    },
+    {
+     "en": "It's a bus.",
+     "level": "A1"
+    },
+    {
+     "en": "Me too. It's yellow.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "The train",
+   "context": "A child and Dad are at the train station.",
+   "speakerA": [
+    {
+     "en": "Dad, is that a train?",
+     "level": "A1"
+    },
+    {
+     "en": "Is it big?",
+     "level": "A1"
+    },
+    {
+     "en": "Can we go on a train?",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, it is.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, it's very long.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, next week.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "A plane in the sky",
+   "context": "Two children look up.",
+   "speakerA": [
+    {
+     "en": "Look at the sky!",
+     "level": "A1"
+    },
+    {
+     "en": "Where is it going?",
+     "level": "A1"
+    },
+    {
+     "en": "I want to fly.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I see a plane!",
+     "level": "A1"
+    },
+    {
+     "en": "I don't know.",
+     "level": "A1"
+    },
+    {
+     "en": "Me too!",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "My bike",
+   "context": "A child shows a new bike.",
+   "speakerA": [
+    {
+     "en": "Is this your bike?",
+     "level": "A1"
+    },
+    {
+     "en": "What color is it?",
+     "level": "A1"
+    },
+    {
+     "en": "Can I ride it?",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, it is new.",
+     "level": "A1"
+    },
+    {
+     "en": "It's blue.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, but wear a helmet.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "A boat on the lake",
+   "context": "A family is at the lake.",
+   "speakerA": [
+    {
+     "en": "Look at the boat!",
+     "level": "A1"
+    },
+    {
+     "en": "Is it fast?",
+     "level": "A1"
+    },
+    {
+     "en": "Can we go in the boat?",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "It's a big boat.",
+     "level": "A1"
+    },
+    {
+     "en": "No, it's slow.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, let's go!",
+     "level": "A1"
+    }
+   ]
+  }
+ ]
+}

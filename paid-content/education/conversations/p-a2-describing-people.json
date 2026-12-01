@@ -167,29 +167,29 @@
    "speakerA": [
     {
      "en": "Are you married?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Do you have a photo?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "She is beautiful!",
-     "level": "A1"
+     "level": "A2"
     }
    ],
    "speakerB": [
     {
      "en": "Yes, I am. My wife's name is Laura.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Yes, here. This is my wife.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Thank you!",
-     "level": "A1"
+     "level": "A2"
     }
    ]
   }

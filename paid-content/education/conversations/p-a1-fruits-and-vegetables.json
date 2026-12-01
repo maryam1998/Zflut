@@ -1,0 +1,165 @@
+{
+ "topic": "Fruits and Vegetables",
+ "scenarios": [
+  {
+   "scenario": "At the fruit stand",
+   "context": "A child and Mom buy fruit.",
+   "speakerA": [
+    {
+     "en": "Mom, can I have a banana?",
+     "level": "A1"
+    },
+    {
+     "en": "What fruit is this?",
+     "level": "A1"
+    },
+    {
+     "en": "I like red apples.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, you can.",
+     "level": "A1"
+    },
+    {
+     "en": "It's an orange.",
+     "level": "A1"
+    },
+    {
+     "en": "Me too. Let's buy three.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Red, yellow, green",
+   "context": "Two children name the colors of fruit.",
+   "speakerA": [
+    {
+     "en": "What color is a banana?",
+     "level": "A1"
+    },
+    {
+     "en": "Is a lemon yellow, too?",
+     "level": "A1"
+    },
+    {
+     "en": "What is green?",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "It's yellow.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, it is.",
+     "level": "A1"
+    },
+    {
+     "en": "A pear is green.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Eat your carrots",
+   "context": "A father and a child at dinner.",
+   "speakerA": [
+    {
+     "en": "I don't like carrots.",
+     "level": "A1"
+    },
+    {
+     "en": "Are they good for me?",
+     "level": "A1"
+    },
+    {
+     "en": "OK. Just one carrot.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Please try one.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, they are. They make you strong.",
+     "level": "A1"
+    },
+    {
+     "en": "Good job!",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "In the garden",
+   "context": "A grandmother and a child pick vegetables.",
+   "speakerA": [
+    {
+     "en": "Look! A big tomato!",
+     "level": "A1"
+    },
+    {
+     "en": "Can I pick it?",
+     "level": "A1"
+    },
+    {
+     "en": "Can I eat it now?",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, it is big and red.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, you can. Be careful.",
+     "level": "A1"
+    },
+    {
+     "en": "Wash it first, please.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Fruit salad",
+   "context": "Two children make a fruit salad.",
+   "speakerA": [
+    {
+     "en": "What do we need for fruit salad?",
+     "level": "A1"
+    },
+    {
+     "en": "Can you cut the apple?",
+     "level": "A1"
+    },
+    {
+     "en": "It's so yummy!",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "We need apples and grapes.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, I can. Here you are.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes! Can I have more?",
+     "level": "A1"
+    }
+   ]
+  }
+ ]
+}

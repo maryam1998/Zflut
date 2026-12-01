@@ -167,29 +167,29 @@
    "speakerA": [
     {
      "en": "What's your name, please?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "How old are you, Hana?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Thank you. Please sit here.",
-     "level": "A1"
+     "level": "A2"
     }
    ],
    "speakerB": [
     {
      "en": "My name is Hana Kim.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "I'm twenty-eight.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Thank you.",
-     "level": "A1"
+     "level": "A2"
     }
    ]
   }

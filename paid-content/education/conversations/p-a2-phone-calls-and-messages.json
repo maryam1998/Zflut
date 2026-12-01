@@ -167,29 +167,29 @@
    "speakerA": [
     {
      "en": "Hello, everyone. I'm Paul.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Yes, I can hear you. Can you hear me?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Nice to meet you too.",
-     "level": "A1"
+     "level": "A2"
     }
    ],
    "speakerB": [
     {
      "en": "Hello, Paul. I'm Eva. Can you hear me?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Yes, I can. Nice to meet you.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Okay, let's start.",
-     "level": "A1"
+     "level": "A2"
     }
    ]
   }

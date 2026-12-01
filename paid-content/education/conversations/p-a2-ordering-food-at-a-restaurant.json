@@ -167,29 +167,29 @@
    "speakerA": [
     {
      "en": "Hi! Your name, please?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Alex, with an X?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "OK. One coffee for Alex!",
-     "level": "A1"
+     "level": "A2"
     }
    ],
    "speakerB": [
     {
      "en": "It's Alex.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Yes, A-L-E-X.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Thank you!",
-     "level": "A1"
+     "level": "A2"
     }
    ]
   },
@@ -199,29 +199,29 @@
    "speakerA": [
     {
      "en": "Do you want tea or coffee?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "With sugar?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Here is your tea.",
-     "level": "A1"
+     "level": "A2"
     }
    ],
    "speakerB": [
     {
      "en": "I want tea, please.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "No, I don't want sugar.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Thank you.",
-     "level": "A1"
+     "level": "A2"
     }
    ]
   },
@@ -231,29 +231,29 @@
    "speakerA": [
     {
      "en": "Are you hungry?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Me too. And I'm thirsty.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Good idea!",
-     "level": "A1"
+     "level": "A2"
     }
    ],
    "speakerB": [
     {
      "en": "Yes, I'm very hungry.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Let's eat lunch.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Let's go.",
-     "level": "A1"
+     "level": "A2"
     }
    ]
   },
@@ -263,29 +263,29 @@
    "speakerA": [
     {
      "en": "Hello. A coffee and a sandwich, please.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "No, thank you. How much is it?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Here you are.",
-     "level": "A1"
+     "level": "A2"
     }
    ],
    "speakerB": [
     {
      "en": "Anything else?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "It's seven dollars.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Thank you. Enjoy!",
-     "level": "A1"
+     "level": "A2"
     }
    ]
   }

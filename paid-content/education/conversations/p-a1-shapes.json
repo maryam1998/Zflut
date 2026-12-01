@@ -1,0 +1,165 @@
+{
+ "topic": "Shapes",
+ "scenarios": [
+  {
+   "scenario": "Circle and square",
+   "context": "A teacher shows shapes to the class.",
+   "speakerA": [
+    {
+     "en": "What shape is this?",
+     "level": "A1"
+    },
+    {
+     "en": "And what shape is this?",
+     "level": "A1"
+    },
+    {
+     "en": "Very good!",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "It's a circle.",
+     "level": "A1"
+    },
+    {
+     "en": "It's a square.",
+     "level": "A1"
+    },
+    {
+     "en": "Thank you, teacher.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Shapes at home",
+   "context": "Two children look around the room.",
+   "speakerA": [
+    {
+     "en": "The clock is round.",
+     "level": "A1"
+    },
+    {
+     "en": "What shape is the window?",
+     "level": "A1"
+    },
+    {
+     "en": "The door is a rectangle.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, it's a circle.",
+     "level": "A1"
+    },
+    {
+     "en": "It's a square.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, you are right.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Draw a star",
+   "context": "Two children draw pictures.",
+   "speakerA": [
+    {
+     "en": "Can you draw a star?",
+     "level": "A1"
+    },
+    {
+     "en": "How many points does it have?",
+     "level": "A1"
+    },
+    {
+     "en": "Nice! Can I color it?",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, I can.",
+     "level": "A1"
+    },
+    {
+     "en": "It has five points.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, use yellow.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "The shape game",
+   "context": "Two children play a looking game.",
+   "speakerA": [
+    {
+     "en": "I see a triangle.",
+     "level": "A1"
+    },
+    {
+     "en": "It's on the wall.",
+     "level": "A1"
+    },
+    {
+     "en": "Good! Now it's your turn.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Where is it?",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, I see it!",
+     "level": "A1"
+    },
+    {
+     "en": "I see a circle.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Building blocks",
+   "context": "Two children play with blocks.",
+   "speakerA": [
+    {
+     "en": "I have a red square.",
+     "level": "A1"
+    },
+    {
+     "en": "Do you have a triangle?",
+     "level": "A1"
+    },
+    {
+     "en": "Great! A house!",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I have a blue circle.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, I do. Here you are.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, look at our house!",
+     "level": "A1"
+    }
+   ]
+  }
+ ]
+}

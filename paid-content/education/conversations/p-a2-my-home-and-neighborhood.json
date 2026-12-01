@@ -167,29 +167,29 @@
    "speakerA": [
     {
      "en": "What's in this box?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "And in that box?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Where is the table?",
-     "level": "A1"
+     "level": "A2"
     }
    ],
    "speakerB": [
     {
      "en": "Books and cups.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "A lamp and a clock.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "It's next to the window.",
-     "level": "A1"
+     "level": "A2"
     }
    ]
   },
@@ -199,29 +199,29 @@
    "speakerA": [
     {
      "en": "Hello! I'm Sara. I live in 5B.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Nice to meet you, Ali. Are you new here?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Welcome! I'm happy to meet you.",
-     "level": "A1"
+     "level": "A2"
     }
    ],
    "speakerB": [
     {
      "en": "Hi Sara! I'm Ali. Nice to meet you.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Yes, I am. I live in 6B.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Thank you. See you soon!",
-     "level": "A1"
+     "level": "A2"
     }
    ]
   }

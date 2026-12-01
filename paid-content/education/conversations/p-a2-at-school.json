@@ -167,29 +167,29 @@
    "speakerA": [
     {
      "en": "Hello! I'm Lina. I'm from Spain.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Nice to meet you, Omar.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Yes, I am. And you?",
-     "level": "A1"
+     "level": "A2"
     }
    ],
    "speakerB": [
     {
      "en": "Hi Lina! I'm Omar. I'm from Egypt.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Nice to meet you too. Are you a student?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Yes, I am. I like English.",
-     "level": "A1"
+     "level": "A2"
     }
    ]
   }

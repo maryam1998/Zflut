@@ -167,29 +167,29 @@
    "speakerA": [
     {
      "en": "When is your birthday?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Mine is in June.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "I'm thirty. And you?",
-     "level": "A1"
+     "level": "A2"
     }
    ],
    "speakerB": [
     {
      "en": "It's in May. And yours?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "How old are you now?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "I'm thirty-one.",
-     "level": "A1"
+     "level": "A2"
     }
    ]
   },
@@ -199,29 +199,29 @@
    "speakerA": [
     {
      "en": "Hi! I'm Tom. What's your name?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Nice to meet you, Nora. Do you know Anna?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "She is my friend too!",
-     "level": "A1"
+     "level": "A2"
     }
    ],
    "speakerB": [
     {
      "en": "Hi Tom. My name is Nora.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Yes, she is my friend.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "That's nice!",
-     "level": "A1"
+     "level": "A2"
     }
    ]
   }

@@ -167,29 +167,29 @@
    "speakerA": [
     {
      "en": "What do you want for dinner?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "I don't want chicken. I want fish.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Great! Let's cook.",
-     "level": "A1"
+     "level": "A2"
     }
    ],
    "speakerB": [
     {
      "en": "I want rice and chicken.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "OK, fish is good. I want fish too.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Good idea.",
-     "level": "A1"
+     "level": "A2"
     }
    ]
   },
@@ -199,29 +199,29 @@
    "speakerA": [
     {
      "en": "What do you want to do today?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "I want to go to the park.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "OK, let's go tomorrow.",
-     "level": "A1"
+     "level": "A2"
     }
    ],
    "speakerB": [
     {
      "en": "I want to stay home.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "I don't want to walk. I'm tired.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Good, thank you.",
-     "level": "A1"
+     "level": "A2"
     }
    ]
   }

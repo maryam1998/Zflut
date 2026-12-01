@@ -167,29 +167,29 @@
    "speakerA": [
     {
      "en": "Good morning! I'm Mina. I'm new.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Thank you. Where is my desk?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Great! Thanks, David.",
-     "level": "A1"
+     "level": "A2"
     }
    ],
    "speakerB": [
     {
      "en": "Good morning, Mina. I'm David. Welcome!",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "It's here. This is your desk.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "You're welcome.",
-     "level": "A1"
+     "level": "A2"
     }
    ]
   },
@@ -199,29 +199,29 @@
    "speakerA": [
     {
      "en": "What is this?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "And what is that?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Is it your notebook?",
-     "level": "A1"
+     "level": "A2"
     }
    ],
    "speakerB": [
     {
      "en": "It's a pen.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "That is a notebook.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Yes, it is.",
-     "level": "A1"
+     "level": "A2"
     }
    ]
   },
@@ -231,29 +231,29 @@
    "speakerA": [
     {
      "en": "Why are you happy today?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "That's great! I'm happy for you.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Don't worry. You are good.",
-     "level": "A1"
+     "level": "A2"
     }
    ],
    "speakerB": [
     {
      "en": "I have a new job!",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Thank you. I'm a little scared too.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Thanks.",
-     "level": "A1"
+     "level": "A2"
     }
    ]
   }

@@ -167,29 +167,29 @@
    "speakerA": [
     {
      "en": "Do you have a pet?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "What color is it?",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "What's its name?",
-     "level": "A1"
+     "level": "A2"
     }
    ],
    "speakerB": [
     {
      "en": "Yes, I have a cat.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "It's white and black.",
-     "level": "A1"
+     "level": "A2"
     },
     {
      "en": "Luna. She is very small.",
-     "level": "A1"
+     "level": "A2"
     }
    ]
   }
