@@ -1431,6 +1431,10 @@ class _ChatPaneState extends ConsumerState<_ChatPane> {
       // اولین پیامِ واقعی (از کاربر یا AI) = معرفیِ اولیه انجام شده
       if (_messages.any((m) => !m.isWelcome)) _markIntroSeen();
     }
+    // 🎥 گفتگوی «تمرین از ویدیو» خودکار در تاریخچه ذخیره می‌شود (بدون زدنِ دکمه‌ی ذخیره)
+    if (!_embedded && !_inHistory && _persona.id == VideoPractice.personaId && _hasUserMsg) {
+      _inHistory = true;
+    }
     if (history && _inHistory) _syncHistory();
   }
 
@@ -3235,7 +3239,9 @@ Now respond to: "$sentence"
     final askedNew = fresh; // «تماس مجدد» = گفتگوی تازه؛ AI همیشه شروع می‌کند
     // 🎲 شروعِ تازه: سلام و احوال‌پرسی از بانکِ ذخیره‌شده (بدونِ AI)؛ کاربر «جدید» را
     // انتخاب کرده پس همیشه می‌گوید. بدونِ پرسش: رندوم و غیرقابل‌پیش‌بینی (گاهی منتظر می‌ماند).
-    if (_introSeen || real.isNotEmpty) {
+    // 🎥 شخصیتِ «تمرین از ویدیو»: سلامِ عمومیِ بانک نه؛ باید از همان موضوعِ ویدیو شروع شود
+    final bool videoPersona = _persona.id == VideoPractice.personaId;
+    if ((_introSeen || real.isNotEmpty) && !videoPersona) {
       if (!askedNew && math.Random().nextInt(100) >= 85) return null;
       final sid = _sessionId;
       final String o = _callOpener();
@@ -3256,9 +3262,8 @@ Now respond to: "$sentence"
       final r = await _callAi(
           '${_persona.partnerIntro(langLabel)}\n${_levelPrompt()}'
           'A live video call with a $langLabel learner (native language: $native) '
-          'has just connected. Greet them warmly in $langLabel in 1-2 short spoken '
-          'sentences, say your name, and ask one simple question to start the '
-          'conversation. Plain text only, no markdown, no emojis.',
+          'has just connected. ${videoPersona ? 'Do not give a generic greeting. Open directly inside the situation described above, in character, in 1-2 short spoken sentences, and ask one simple question about that topic. ' : 'Greet them warmly in $langLabel in 1-2 short spoken sentences, say your name, and ask one simple question to start the conversation. '}'
+          'Speak in $langLabel. Plain text only, no markdown, no emojis.',
           140);
       final t = _normalizeAiText(r).trim();
       if (!mounted) return null;

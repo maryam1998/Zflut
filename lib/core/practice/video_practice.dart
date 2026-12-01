@@ -456,8 +456,8 @@ class _VideoPracticeHostState extends State<VideoPracticeHost> {
           const SizedBox(height: 12),
           Text(
             req.words.isEmpty
-                ? t('هنوز لغتی در این جلسه ذخیره نکرده‌ای',
-                    'No words saved in this session yet')
+                ? t('لغتی ذخیره نکرده‌ای؛ لازم نیست، از موضوع ویدیو شروع می‌کنیم',
+                    'No saved words needed; we will start from the video topic')
                 : t('لغت‌های این جلسه (${req.words.length})',
                     'Words from this session (${req.words.length})'),
             style: _ts(cs, 12, op: 0.7),
