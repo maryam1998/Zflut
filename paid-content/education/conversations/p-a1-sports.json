@@ -1,0 +1,165 @@
+{
+ "topic": "Sports",
+ "scenarios": [
+  {
+   "scenario": "Kick the ball",
+   "context": "Two children play football.",
+   "speakerA": [
+    {
+     "en": "Can you kick the ball?",
+     "level": "A1"
+    },
+    {
+     "en": "Kick it to me!",
+     "level": "A1"
+    },
+    {
+     "en": "Goal!",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, I can.",
+     "level": "A1"
+    },
+    {
+     "en": "Here it comes!",
+     "level": "A1"
+    },
+    {
+     "en": "Great job!",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "I can swim",
+   "context": "Two friends are at the pool.",
+   "speakerA": [
+    {
+     "en": "Can you swim?",
+     "level": "A1"
+    },
+    {
+     "en": "Can you swim fast?",
+     "level": "A1"
+    },
+    {
+     "en": "I can help you.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, I can.",
+     "level": "A1"
+    },
+    {
+     "en": "No, I swim slowly.",
+     "level": "A1"
+    },
+    {
+     "en": "Thank you!",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Run and jump",
+   "context": "Children run in the yard.",
+   "speakerA": [
+    {
+     "en": "Let's run!",
+     "level": "A1"
+    },
+    {
+     "en": "You are fast!",
+     "level": "A1"
+    },
+    {
+     "en": "One, two, three, jump!",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Ready, go!",
+     "level": "A1"
+    },
+    {
+     "en": "Now let's jump.",
+     "level": "A1"
+    },
+    {
+     "en": "I can jump high!",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "My favorite sport",
+   "context": "Two friends talk about sports.",
+   "speakerA": [
+    {
+     "en": "What's your favorite sport?",
+     "level": "A1"
+    },
+    {
+     "en": "Is it hard?",
+     "level": "A1"
+    },
+    {
+     "en": "I like tennis.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I like basketball.",
+     "level": "A1"
+    },
+    {
+     "en": "A little. But it's fun.",
+     "level": "A1"
+    },
+    {
+     "en": "Let's play tomorrow.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Time for PE",
+   "context": "A teacher talks to the class.",
+   "speakerA": [
+    {
+     "en": "Time for PE, children.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, it's sunny today.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, please.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Can we play outside?",
+     "level": "A1"
+    },
+    {
+     "en": "Do we need our sports shoes?",
+     "level": "A1"
+    },
+    {
+     "en": "OK, let's go!",
+     "level": "A1"
+    }
+   ]
+  }
+ ]
+}

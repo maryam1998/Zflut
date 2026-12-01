@@ -1,0 +1,165 @@
+{
+ "topic": "Books and Stories",
+ "scenarios": [
+  {
+   "scenario": "At the library",
+   "context": "A child is at the library.",
+   "speakerA": [
+    {
+     "en": "Hello! Can I take this book?",
+     "level": "A1"
+    },
+    {
+     "en": "How long can I keep it?",
+     "level": "A1"
+    },
+    {
+     "en": "Thank you!",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, you can.",
+     "level": "A1"
+    },
+    {
+     "en": "For two weeks.",
+     "level": "A1"
+    },
+    {
+     "en": "You're welcome.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Story time",
+   "context": "A teacher starts story time.",
+   "speakerA": [
+    {
+     "en": "Sit down. It's story time.",
+     "level": "A1"
+    },
+    {
+     "en": "It's about a little bear.",
+     "level": "A1"
+    },
+    {
+     "en": "Listen carefully.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "What's the story about?",
+     "level": "A1"
+    },
+    {
+     "en": "I love bears!",
+     "level": "A1"
+    },
+    {
+     "en": "OK, I'm ready.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "My favorite book",
+   "context": "Two friends look at a book.",
+   "speakerA": [
+    {
+     "en": "Do you like this book?",
+     "level": "A1"
+    },
+    {
+     "en": "Why?",
+     "level": "A1"
+    },
+    {
+     "en": "Can I see it?",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, it's my favorite.",
+     "level": "A1"
+    },
+    {
+     "en": "It has big pictures.",
+     "level": "A1"
+    },
+    {
+     "en": "Sure. Here you are.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Read to me",
+   "context": "A child and Mom at bedtime.",
+   "speakerA": [
+    {
+     "en": "Mom, read to me, please.",
+     "level": "A1"
+    },
+    {
+     "en": "The one with the cat.",
+     "level": "A1"
+    },
+    {
+     "en": "Is it a happy story?",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Which book do you want?",
+     "level": "A1"
+    },
+    {
+     "en": "OK. Come and sit here.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, it is.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Turn the page",
+   "context": "Two children read together.",
+   "speakerA": [
+    {
+     "en": "What's on this page?",
+     "level": "A1"
+    },
+    {
+     "en": "Turn the page, please.",
+     "level": "A1"
+    },
+    {
+     "en": "OK, I'll wait.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I see a dog and a ball.",
+     "level": "A1"
+    },
+    {
+     "en": "Wait. I'm not finished.",
+     "level": "A1"
+    },
+    {
+     "en": "Now we can turn it.",
+     "level": "A1"
+    }
+   ]
+  }
+ ]
+}
