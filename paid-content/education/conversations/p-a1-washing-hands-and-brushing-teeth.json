@@ -16,6 +16,14 @@
     {
      "en": "Use soap and water.",
      "level": "A1"
+    },
+    {
+     "en": "Wash between your fingers, too.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes. Now rinse your hands.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "OK. I'm washing my hands.",
+     "level": "A1"
+    },
+    {
+     "en": "Like this?",
+     "level": "A1"
+    },
+    {
+     "en": "They're clean. I'm ready for lunch.",
      "level": "A1"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "Great! Dry them with the towel.",
      "level": "A1"
+    },
+    {
+     "en": "Is the towel soft?",
+     "level": "A1"
+    },
+    {
+     "en": "Now turn off the water.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "I like the blue towel.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, it's very soft.",
+     "level": "A1"
+    },
+    {
+     "en": "OK. Done!",
      "level": "A1"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "Put a little toothpaste on it.",
      "level": "A1"
+    },
+    {
+     "en": "Brush the front and the back.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, up and down. Good.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "OK. Now I brush.",
+     "level": "A1"
+    },
+    {
+     "en": "Up and down?",
+     "level": "A1"
+    },
+    {
+     "en": "Now I rinse my mouth with water.",
      "level": "A1"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "Brush for two minutes.",
      "level": "A1"
+    },
+    {
+     "en": "Do you use a big toothbrush?",
+     "level": "A1"
+    },
+    {
+     "en": "Mine is red.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "OK. I count: one, two, three.",
+     "level": "A1"
+    },
+    {
+     "en": "No, mine is small and blue.",
+     "level": "A1"
+    },
+    {
+     "en": "Let's brush together tonight.",
      "level": "A1"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "Don't eat too much candy.",
      "level": "A1"
+    },
+    {
+     "en": "Do you drink milk?",
+     "level": "A1"
+    },
+    {
+     "en": "Good. See you in six months.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "OK. I eat fruit.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, every morning.",
+     "level": "A1"
+    },
+    {
+     "en": "Thank you, Doctor. Bye!",
      "level": "A1"
     }
    ]

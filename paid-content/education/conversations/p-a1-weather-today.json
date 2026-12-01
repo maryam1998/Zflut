@@ -16,6 +16,14 @@
     {
      "en": "OK. I love sunny days.",
      "level": "A1"
+    },
+    {
+     "en": "What do we need for the park?",
+     "level": "A1"
+    },
+    {
+     "en": "I have a ball.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "Me too.",
+     "level": "A1"
+    },
+    {
+     "en": "We need a ball and water.",
+     "level": "A1"
+    },
+    {
+     "en": "Great! Let's go.",
      "level": "A1"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "Let's draw and read a book.",
      "level": "A1"
+    },
+    {
+     "en": "What do you want to draw?",
+     "level": "A1"
+    },
+    {
+     "en": "I'll draw the rain.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "Good idea!",
+     "level": "A1"
+    },
+    {
+     "en": "I want to draw a rainbow.",
+     "level": "A1"
+    },
+    {
+     "en": "This is fun!",
      "level": "A1"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "Take your umbrella, then.",
      "level": "A1"
+    },
+    {
+     "en": "Do you have your scarf?",
+     "level": "A1"
+    },
+    {
+     "en": "Good. Let's go to the bus.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "Good idea. Thanks!",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, it's in my bag.",
+     "level": "A1"
+    },
+    {
+     "en": "OK. I'm ready.",
      "level": "A1"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "Yes, but wear warm clothes.",
      "level": "A1"
+    },
+    {
+     "en": "Let's make a snowman.",
+     "level": "A1"
+    },
+    {
+     "en": "I'll find a carrot for the nose.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "I'll get my gloves!",
+     "level": "A1"
+    },
+    {
+     "en": "Yes! We need a big ball of snow.",
+     "level": "A1"
+    },
+    {
+     "en": "Great! And two buttons for the eyes.",
      "level": "A1"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "Good idea. The sun is strong.",
      "level": "A1"
+    },
+    {
+     "en": "Do you have a hat?",
+     "level": "A1"
+    },
+    {
+     "en": "Good. The sun is very strong.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "Let's go swimming later.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, and sun cream, too.",
+     "level": "A1"
+    },
+    {
+     "en": "Let's drink more water.",
      "level": "A1"
     }
    ]

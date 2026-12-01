@@ -16,6 +16,14 @@
     {
      "en": "And the bananas?",
      "level": "A1"
+    },
+    {
+     "en": "How many bananas are there?",
+     "level": "A1"
+    },
+    {
+     "en": "Do you want an apple or a banana?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "They are yellow.",
+     "level": "A1"
+    },
+    {
+     "en": "There are three.",
+     "level": "A1"
+    },
+    {
+     "en": "I want a red apple.",
      "level": "A1"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "No, it's white.",
      "level": "A1"
+    },
+    {
+     "en": "Do you like orange?",
+     "level": "A1"
+    },
+    {
+     "en": "Yellow is like the sun.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "Mine is black.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, I like orange and yellow.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, it's bright and happy.",
      "level": "A1"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "Thank you.",
      "level": "A1"
+    },
+    {
+     "en": "How many chairs are there?",
+     "level": "A1"
+    },
+    {
+     "en": "We need two more.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "You're welcome.",
+     "level": "A1"
+    },
+    {
+     "en": "There are twelve chairs.",
+     "level": "A1"
+    },
+    {
+     "en": "OK. I can get them.",
      "level": "A1"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "Thank you.",
      "level": "A1"
+    },
+    {
+     "en": "My number is six, six, six, one, two, three, four.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, that's right.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -121,6 +177,14 @@
     },
     {
      "en": "Yes, that's right.",
+     "level": "A1"
+    },
+    {
+     "en": "You're welcome. What's your number?",
+     "level": "A1"
+    },
+    {
+     "en": "Six, six, six, one, two, three, four. Is that right?",
      "level": "A1"
     }
    ]
@@ -140,6 +204,14 @@
     {
      "en": "How many buttons are there?",
      "level": "A1"
+    },
+    {
+     "en": "What color are your pants?",
+     "level": "A1"
+    },
+    {
+     "en": "Blue and red. I like it.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -153,6 +225,14 @@
     },
     {
      "en": "There are four.",
+     "level": "A1"
+    },
+    {
+     "en": "They are blue.",
+     "level": "A1"
+    },
+    {
+     "en": "Thank you. You look nice, too.",
      "level": "A1"
     }
    ]

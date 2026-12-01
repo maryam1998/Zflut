@@ -16,6 +16,14 @@
     {
      "en": "Its name is Max.",
      "level": "A1"
+    },
+    {
+     "en": "Can we play with him?",
+     "level": "A1"
+    },
+    {
+     "en": "Does he like balls?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "I like dogs.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, he is friendly.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, he loves them.",
      "level": "A1"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "Can I see it?",
      "level": "A1"
+    },
+    {
+     "en": "Does she like milk?",
+     "level": "A1"
+    },
+    {
+     "en": "Does she sleep a lot?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "Yes, come to my house!",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, she drinks a little milk.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, she sleeps all day.",
      "level": "A1"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "Let's go and see them.",
      "level": "A1"
+    },
+    {
+     "en": "What does the monkey eat?",
+     "level": "A1"
+    },
+    {
+     "en": "I like bananas, too.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "OK, let's go.",
+     "level": "A1"
+    },
+    {
+     "en": "It eats bananas.",
+     "level": "A1"
+    },
+    {
+     "en": "Let's buy some for later.",
      "level": "A1"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "I have two fish at home.",
      "level": "A1"
+    },
+    {
+     "en": "My fish are orange and small.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, Bubble and Splash.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "Fish are nice.",
+     "level": "A1"
+    },
+    {
+     "en": "Do they have names?",
+     "level": "A1"
+    },
+    {
+     "en": "Those are funny names.",
      "level": "A1"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "Do you have a dog?",
      "level": "A1"
+    },
+    {
+     "en": "Do you want a dog?",
+     "level": "A1"
+    },
+    {
+     "en": "Maybe you can have a cat.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "No, I don't.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, but my mom says no.",
+     "level": "A1"
+    },
+    {
+     "en": "Maybe. I'll ask her.",
      "level": "A1"
     }
    ]
