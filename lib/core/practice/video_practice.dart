@@ -524,12 +524,6 @@ class _VideoPracticeHostState extends State<VideoPracticeHost> {
             label: Text(t('تمرین گفتگو درباره‌ی این ویدیو',
                 'Practice a conversation about this video')),
           ),
-          const SizedBox(height: 8),
-          OutlinedButton.icon(
-            onPressed: () => _makeLesson(req, fa),
-            icon: const Icon(Icons.auto_stories_outlined),
-            label: Text(t('ساخت درس از این ویدیو', 'Build a lesson from this video')),
-          ),
           if (saved.isNotEmpty)
             TextButton(
               onPressed: () => setState(() {
