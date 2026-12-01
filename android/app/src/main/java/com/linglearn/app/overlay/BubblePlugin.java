@@ -81,6 +81,13 @@ public class BubblePlugin extends Plugin {
         try { p.notifyListeners("wordQueued", new JSObject()); } catch (Throwable ignored) {}
     }
 
+    /** از پنلِ شناور: 🎥 «تمرین از این ویدیو» زده شد — اگر اپ زنده است همان لحظه practiceTake را می‌خواند. */
+    static void notifyPracticeRequested() {
+        BubblePlugin p = inst;
+        if (p == null) return;
+        try { p.notifyListeners("practiceRequested", new JSObject()); } catch (Throwable ignored) {}
+    }
+
     /** از پنلِ شناور: کاربر زبان‌های مقصد را داخلِ کادر عوض کرد — اگر اپ زنده است همان لحظه هماهنگ می‌شود. */
     static void notifyTargetsChanged() {
         BubblePlugin p = inst;
@@ -527,6 +534,17 @@ public class BubblePlugin extends Plugin {
             WordQueue.ack(getContext(), call.getArray("items"));
         } catch (Exception ignored) {}
         call.resolve();
+    }
+
+    // practiceTake() → { payload? } — بسته‌ی «تمرین از این ویدیو» (JSON به‌صورت رشته)؛ با خواندن پاک می‌شود
+    @PluginMethod
+    public void practiceTake(PluginCall call) {
+        JSObject ret = new JSObject();
+        try {
+            String s = PracticeSession.take(getContext());
+            if (s != null) ret.put("payload", s);
+        } catch (Throwable ignored) {}
+        call.resolve(ret);
     }
 
     // ytSeek({ ms }) — جلو/عقب بردنِ ویدیوی یوتیوب (از همان MediaController)

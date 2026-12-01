@@ -448,6 +448,7 @@ public class BubbleService extends Service {
     private volatile boolean fullLoop = false;
     private int fullIdx = 0, fullToken = 0;
     private TextView tvSave;              // دکمه‌ی 💾 (هم حالت یوتیوب، هم ترجمه‌ی زنده)
+    private TextView tvPractice;          // دکمه‌ی 🎥 «تمرین از این ویدیو» (به اپ می‌رود؛ فقط عنوان + لغت‌های ذخیره‌شده)
     private String lastSourceKey = "";     // پلیر|عنوانِ آخرین منبعِ صدا؛ برای نگه داشتنِ تاریخچه وقتی همان فایل ادامه پیدا می‌کند
     private String liveKey = null;        // شناسه‌ی جلسه‌ی ترجمه‌ی زنده برای ذخیره (با پاک کردنِ تاریخچه ریست می‌شود)
     private long liveStartMs = 0;
@@ -1826,6 +1827,8 @@ public class BubbleService extends Service {
         tvYtAll.setVisibility(View.GONE);
         header.addView(tvYtAll);
         tvSave = headerButton("\uD83D\uDCBE", v -> saveCurrent());
+        tvPractice = headerButton("\uD83C\uDFA5", v -> openPractice());
+        tvPractice.setContentDescription(msg("تمرین از این ویدیو", "Practice from this video"));
         loadRepeatPref();
         tvRepeat = headerButton("\u21BA", v -> cycleRepeat());
         tvRepeat.setContentDescription(msg("تکرارِ هر جمله (خاموش / ۲ / ۳ / ∞)", "Repeat each sentence (off / 2 / 3 / ∞)"));
@@ -1929,11 +1932,13 @@ public class BubbleService extends Service {
         tvYtPause.setPadding(dp(5), dp(4), dp(5), dp(4));
         tvRepeat.setPadding(dp(5), dp(4), dp(5), dp(4));
         tvSave.setPadding(dp(5), dp(4), dp(5), dp(4));
+        tvPractice.setPadding(dp(4), dp(4), dp(4), dp(4));
         pinRow.addView(tvYtRestart);
         pinRow.addView(tvYtLoop);
         pinRow.addView(tvYtPause);
         pinRow.addView(tvRepeat);
         pinRow.addView(tvSave);
+        pinRow.addView(tvPractice);
         pinRow.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
         tvPin = new IconText(this);
         tvPin.setText("\uD83D\uDCCC");
@@ -3711,6 +3716,7 @@ public class BubbleService extends Service {
                     .put("rev", System.currentTimeMillis());
             WordQueue.add(this, o);
             BubblePlugin.notifyWordQueued();
+            PracticeSession.addWord(this, cardWord, lc, cardMeaning);
         } catch (Throwable t) {
             showNotice(msg("ذخیره نشد", "Save failed"));
         }
@@ -5805,6 +5811,18 @@ public class BubbleService extends Service {
     private void saveCurrent() {
         if (yt != null && yt.isActive()) saveYoutube();
         else saveLive();
+    }
+
+    /** 🎥 «تمرین از این ویدیو»: عنوان/کانال + لغت‌های همین جلسه را به اپ می‌دهد (متنِ زیرنویس هرگز نه). */
+    private void openPractice() {
+        try {
+            YtMedia.Now np = null;
+            try { np = YtMedia.nowPlaying(this); } catch (Throwable ignored) {}
+            boolean ok = PracticeSession.request(this, np, effectiveSource());
+            if (!ok) showNotice(msg("باز نشد", "Could not open"));
+        } catch (Throwable t) {
+            showNotice(msg("باز نشد", "Could not open"));
+        }
     }
 
     /**

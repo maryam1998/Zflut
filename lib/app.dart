@@ -9,6 +9,7 @@ import 'core/constants/app_themes.dart';
 import 'core/native/auto_models.dart';
 import 'core/providers/app_prefs_provider.dart';
 import 'core/providers/native_sync_provider.dart';
+import 'core/practice/video_practice.dart';
 import 'core/providers/preload.dart';
 import 'core/router/app_router.dart';
 import 'core/stats/listening_tracker.dart';
@@ -74,7 +75,10 @@ class LingoLearnApp extends ConsumerWidget {
               textScaler: TextScaler.linear(sizePreset.scale),
             ),
             // 💎 پنجره‌ی «سقف استفاده‌ی رایگان تمام شده» (روی کلِ اپ)
-            child: FreeLimitHost(child: child ?? const SizedBox.shrink()),
+            // 🎥 پنجره‌ی «تمرین از این ویدیو» (از کادرِ شناور)
+            child: VideoPracticeHost(
+              child: FreeLimitHost(child: child ?? const SizedBox.shrink()),
+            ),
           ),
         );
       },

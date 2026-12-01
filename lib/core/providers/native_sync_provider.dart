@@ -17,6 +17,7 @@ import '../bridge/linlearn_bridge.dart';
 import '../models/grammar_note.dart';
 import '../models/language_selection.dart';
 import '../models/saved_word.dart';
+import '../practice/video_practice.dart';
 import '../native/native_bridge.dart';
 import 'app_prefs_provider.dart';
 import 'language_selection_provider.dart';
@@ -31,6 +32,7 @@ class NativeSync with WidgetsBindingObserver {
   StreamSubscription<Map<String, dynamic>>? _sub;
   StreamSubscription<Map<String, dynamic>>? _tSub;
   StreamSubscription<Map<String, dynamic>>? _rSub;
+  StreamSubscription<Map<String, dynamic>>? _pSub;
   bool _busy = false;
 
   NativeSync(this._ref) {
@@ -55,6 +57,10 @@ class NativeSync with WidgetsBindingObserver {
         }
       } catch (_) {}
     }, onError: (Object _) {});
+    // 🎥 دکمه‌ی «تمرین از این ویدیو» در کادرِ شناور
+    _pSub = NativeBridge.instance
+        .on('practiceRequested')
+        .listen((_) => _takePractice(), onError: (Object _) {});
     // مثل Hope (useEffect در SettingsMenu): هر بار زبان‌های مقصد یا زبان رابط عوض شد،
     // به حبابِ در حال اجرا هم خبر بده — وگرنه زیرنویسِ یوتیوب به زبان‌های قبلی ترجمه می‌شد.
     _ref.listen<LanguageSelection>(languageSelectionProvider, (_, __) => pushLangs());
@@ -69,6 +75,7 @@ class NativeSync with WidgetsBindingObserver {
     _sub?.cancel();
     _tSub?.cancel();
     _rSub?.cancel();
+    _pSub?.cancel();
     if (NativeBridge.instance.isSupported) {
       WidgetsBinding.instance.removeObserver(this);
     }
@@ -83,6 +90,7 @@ class NativeSync with WidgetsBindingObserver {
     if (_busy) return;
     _busy = true;
     try {
+      await _takePractice();
       await pushLangs();
       await _ref.read(bubbleProvider.notifier).syncFromNative();
       await _importWordQueue();
@@ -154,6 +162,19 @@ class NativeSync with WidgetsBindingObserver {
               sttAuto: sttAuto)
           .catchError((Object _) => <String, dynamic>{});
     } catch (_) {}
+  }
+
+  // ───────────── 🎥 تمرین از این ویدیو ─────────────
+  Future<void> _takePractice() async {
+    try {
+      if (!NativeBridge.instance.isSupported) return;
+      final r = await NativeBridge.instance.practiceTake();
+      final req = VideoPracticeRequest.fromJsonString(r['payload']?.toString());
+      if (req == null) return;
+      VideoPractice.pending.value = req;
+    } catch (_) {
+      // خطا فقط همین دکمه را بی‌اثر می‌کند
+    }
   }
 
   // ───────────── صفِ لغت‌های حباب ─────────────

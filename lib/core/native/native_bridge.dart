@@ -112,6 +112,9 @@ class NativeBridge {
   Future<Map<String, dynamic>> wordQueueAck({List<dynamic>? items}) =>
       _call('wordQueueAck', {if (items != null) 'items': items});
 
+  /// 🎥 بسته‌ی «تمرین از این ویدیو» که از کادرِ شناور آمده → { payload: '<json>' } (با خواندن پاک می‌شود)
+  Future<Map<String, dynamic>> practiceTake() => _call('practiceTake');
+
   Future<Map<String, dynamic>> ytSeek({num? ms}) =>
       _call('ytSeek', {if (ms != null) 'ms': ms});
 
