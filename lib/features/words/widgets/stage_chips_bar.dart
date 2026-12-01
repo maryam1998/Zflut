@@ -198,7 +198,10 @@ class StageChipsBar extends ConsumerWidget {
     // 🎒 چندانتخابی: چند مقطع هم‌زمان (A1 / A2 / B1 / Upper) در نمای Primary
     final activeLevels = ref.watch(primaryActiveLevelsProvider);
     final Set<String> eduSelected = stage == kStagePrimary
-        ? {for (final lv in activeLevels) lv == 'B2' ? kStageUpper : lv}
+        ? {
+            for (final lv in activeLevels)
+              lv == 'B2' ? kStageUpper : (lv == 'C1' ? kStageUniversity : lv),
+          }
         : (stage == kStageUpper || stage == kStageUniversity
             ? {stage!}
             : <String>{});
@@ -277,11 +280,14 @@ class StageChipsBar extends ConsumerWidget {
             color: _eduColor(st.$1),
             active: eduSelected.contains(st.$1) && !practice,
             onTap: () {
-              final lv = st.$1 == kStageUpper ? 'B2' : st.$1;
+              final lv = st.$1 == kStageUpper
+                  ? 'B2'
+                  : (st.$1 == kStageUniversity ? 'C1' : st.$1);
               // 🎒 چندانتخابی: وقتی در نمای Primary هستیم (و Practice باز نیست) لمسِ چیپ = افزودن/برداشتن
               if (stage == kStagePrimary &&
                   !practice &&
-                  st.$1 != kStageUniversity) {
+                  st.$1 != kStageUniversity &&
+                  !activeLevels.contains('C1')) {
                 if (activeLevels.contains(lv)) {
                   if (activeLevels.length > 1) {
                     final rest = [
@@ -305,13 +311,9 @@ class StageChipsBar extends ConsumerWidget {
               reset();
               clearMore();
               ref.read(wordsFilterProvider.notifier).setLevels(<String>{});
-              if (st.$1 == kStageUniversity) {
-                ref.read(wordsStageProvider.notifier).state = st.$1;
-              } else {
-                // Upper Secondary = لغاتِ B2 در همان نمای Primary
-                ref.read(primaryLevelProvider.notifier).state = lv;
-                ref.read(wordsStageProvider.notifier).state = kStagePrimary;
-              }
+              // Upper Secondary = لغاتِ B2 و University = لغاتِ C1 در همان نمای Primary
+              ref.read(primaryLevelProvider.notifier).state = lv;
+              ref.read(wordsStageProvider.notifier).state = kStagePrimary;
             },
           ),
           if (hasPractice) ...[

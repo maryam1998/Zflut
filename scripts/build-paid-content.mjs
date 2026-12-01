@@ -309,7 +309,7 @@ function buildIndex(prepared) {
 
 // ─────────── 🎒 مرحله‌های تحصیلی (Education stage) ───────────
 const EDU = path.join(SRC, "education");
-const EDU_LEVELS = ["a1", "a2", "b1", "b2"];
+const EDU_LEVELS = ["a1", "a2", "b1", "b2", "c1"];
 
 /** بلاب‌ها: کلید → نامِ فایل (کلید همان کلیدِ /api/content/blob است) */
 function eduBlobs() {

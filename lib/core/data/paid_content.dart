@@ -38,6 +38,7 @@ class PaidContent {
     'primary-a2',
     'primary-b1',
     'primary-b2',
+    'primary-c1',
     'primary-a1-listening',
     'primary-a1-questions',
     'primary-a1-writing',

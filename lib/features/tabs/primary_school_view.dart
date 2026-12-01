@@ -133,6 +133,7 @@ class PrimarySchoolView extends ConsumerWidget {
                 ref.invalidate(primaryA2TopicsProvider);
                 ref.invalidate(primaryB1TopicsProvider);
                 ref.invalidate(primaryB2TopicsProvider);
+                ref.invalidate(primaryC1TopicsProvider);
                 PaidContent.prefetchEducation();
               },
             )

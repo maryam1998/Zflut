@@ -33,7 +33,7 @@ final primaryLevelProvider = StateProvider<String>((ref) => 'A1');
 final primaryMoreLevelsProvider =
     StateProvider<Set<String>>((ref) => const <String>{});
 
-const List<String> _kPrimaryLevelOrder = ['A1', 'A2', 'B1', 'B2'];
+const List<String> _kPrimaryLevelOrder = ['A1', 'A2', 'B1', 'B2', 'C1'];
 
 /// همه‌ی مقاطعِ انتخاب‌شده در تبِ لغات (به ترتیبِ A1 → B2)
 final primaryActiveLevelsProvider = Provider<List<String>>((ref) {
@@ -147,11 +147,16 @@ final primaryB1TopicsProvider = _levelProvider('B1');
 /// موضوع‌های Upper Secondary ▸ B2 (لغاتِ جدید: ۹۴۰۰۰۱ به بالا).
 final primaryB2TopicsProvider = _levelProvider('B2');
 
+/// موضوع‌های University ▸ C1 (لغاتِ جدید: ۹۶۰۰۰۱ به بالا؛ منبع: primary-c1.json).
+final primaryC1TopicsProvider = _levelProvider('C1');
+
 /// موضوع‌های مقطعِ (یا مقاطعِ) انتخاب‌شده. با چند مقطع، موضوع‌های هم‌کلید (مثلاً home در A1 و A2)
 /// یکی می‌شوند و لغاتشان بدونِ تکرار ترکیب می‌شود.
 final primaryTopicsProvider = Provider<AsyncValue<List<PrimaryTopic>>>((ref) {
   AsyncValue<List<PrimaryTopic>> one(String lv) {
     switch (lv) {
+      case 'C1':
+        return ref.watch(primaryC1TopicsProvider);
       case 'B2':
         return ref.watch(primaryB2TopicsProvider);
       case 'B1':
