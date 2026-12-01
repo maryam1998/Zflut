@@ -16,6 +16,14 @@
     {
      "en": "A double room, please. How much is it per night?",
      "level": "A2"
+    },
+    {
+     "en": "That sounds good. Is parking free?",
+     "level": "A2"
+    },
+    {
+     "en": "Great. Please book the room for Anna Park.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "It's ninety dollars, and breakfast is included.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, we have free parking for guests.",
+     "level": "A2"
+    },
+    {
+     "en": "Done. Your reservation is confirmed, Ms. Park.",
      "level": "A2"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "Thank you. What time is breakfast?",
      "level": "A2"
+    },
+    {
+     "en": "Where is the lift?",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you. Can I get a wake-up call at six?",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "From seven to ten, in the restaurant downstairs.",
+     "level": "A2"
+    },
+    {
+     "en": "It's on your left, next to the stairs.",
+     "level": "A2"
+    },
+    {
+     "en": "Of course. We'll call your room at six.",
      "level": "A2"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "Thank you. Could I have an extra towel too?",
      "level": "A2"
+    },
+    {
+     "en": "Do you have another room if it's not fixed?",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you. I'll wait in my room.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "Of course. We'll bring it with the technician.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, we do. We'll move you if there's a problem.",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you for your patience.",
      "level": "A2"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "And is there a good restaurant nearby?",
      "level": "A2"
+    },
+    {
+     "en": "What time does the restaurant open for dinner?",
+     "level": "A2"
+    },
+    {
+     "en": "Do I need to book a table?",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "Yes, there's a nice one around the corner.",
+     "level": "A2"
+    },
+    {
+     "en": "It opens at six thirty and closes at ten.",
+     "level": "A2"
+    },
+    {
+     "en": "Not on weekdays, but I can book one for you.",
      "level": "A2"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "Can I leave my suitcase here until the evening?",
      "level": "A2"
+    },
+    {
+     "en": "Could you call a taxi to the airport?",
+     "level": "A2"
+    },
+    {
+     "en": "At six this evening, please.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "No problem. We'll keep it behind the desk.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, what time do you need it?",
+     "level": "A2"
+    },
+    {
+     "en": "OK. The taxi will wait outside at six.",
      "level": "A2"
     }
    ]
@@ -176,6 +256,14 @@
     {
      "en": "Thank you. Please sit here.",
      "level": "A2"
+    },
+    {
+     "en": "One more thing. What is your email address?",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you. Your form is complete.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -189,6 +277,14 @@
     },
     {
      "en": "Thank you.",
+     "level": "A2"
+    },
+    {
+     "en": "It's hana dot kim at mail dot com.",
+     "level": "A2"
+    },
+    {
+     "en": "Great. Thank you for your help.",
      "level": "A2"
     }
    ]

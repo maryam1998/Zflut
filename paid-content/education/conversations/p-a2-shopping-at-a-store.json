@@ -16,6 +16,14 @@
     {
      "en": "Oh, it's nice. How much is it?",
      "level": "A2"
+    },
+    {
+     "en": "That's a good price. Do you have a card to go with it?",
+     "level": "A2"
+    },
+    {
+     "en": "Great. I'll take the tea set and a card.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "It's twenty-five dollars, and it comes in a gift box.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, we do. The cards are by the door.",
+     "level": "A2"
+    },
+    {
+     "en": "Perfect. I'll wrap it for you at the counter.",
      "level": "A2"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "Here you go. Can I have the receipt?",
      "level": "A2"
+    },
+    {
+     "en": "Thanks. Is the shop open on Sunday?",
+     "level": "A2"
+    },
+    {
+     "en": "Good to know. Have a nice day, too.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "Sure. Have a nice day!",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, we open at nine and close at eight.",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you. See you next time!",
      "level": "A2"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "Good idea. I need a small wallet too.",
      "level": "A2"
+    },
+    {
+     "en": "Look, this black bag is only twenty dollars.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, it is. And the wallets are over there.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "Great, then we can have lunch after that.",
+     "level": "A2"
+    },
+    {
+     "en": "That's a good price. Is it big enough for my laptop?",
+     "level": "A2"
+    },
+    {
+     "en": "Let's look at them after I try this bag.",
      "level": "A2"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "No problem. It happens.",
      "level": "A2"
+    },
+    {
+     "en": "Thank you. Can you check the receipt, too?",
+     "level": "A2"
+    },
+    {
+     "en": "It's fine. Have a good day.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "Here is your change. Thank you for telling me.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, it's correct now. Sorry again.",
+     "level": "A2"
+    },
+    {
+     "en": "You too. Come back soon!",
      "level": "A2"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "A refund, please. I paid with cash.",
      "level": "A2"
+    },
+    {
+     "en": "How long does it take?",
+     "level": "A2"
+    },
+    {
+     "en": "OK. Do I need to write my phone number?",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "OK. Please wait a moment while I get the money.",
+     "level": "A2"
+    },
+    {
+     "en": "Just two minutes. Please fill in this form.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, please write your name and number here.",
      "level": "A2"
     }
    ]
@@ -176,6 +256,14 @@
     {
      "en": "It's thirty dollars.",
      "level": "A2"
+    },
+    {
+     "en": "Do you want to pay by card or cash?",
+     "level": "A2"
+    },
+    {
+     "en": "Please put your card here.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -189,6 +277,14 @@
     },
     {
      "en": "OK, I want it.",
+     "level": "A2"
+    },
+    {
+     "en": "By card, please.",
+     "level": "A2"
+    },
+    {
+     "en": "Done. Thank you for your help.",
      "level": "A2"
     }
    ]
@@ -208,6 +304,14 @@
     {
      "en": "Here you are. That's two dollars.",
      "level": "A2"
+    },
+    {
+     "en": "Do you want anything else?",
+     "level": "A2"
+    },
+    {
+     "en": "OK. That's five dollars in total.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -221,6 +325,14 @@
     },
     {
      "en": "Thank you.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, three pears, please.",
+     "level": "A2"
+    },
+    {
+     "en": "Here you are. Thank you!",
      "level": "A2"
     }
    ]

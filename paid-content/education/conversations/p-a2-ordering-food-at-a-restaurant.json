@@ -16,6 +16,14 @@
     {
      "en": "Perfect. My name is Daniel Rossi.",
      "level": "A2"
+    },
+    {
+     "en": "Do you have a high chair for a baby?",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you. We'll arrive a few minutes early.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "Thank you, Mr. Rossi. We'll see you tomorrow.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, we do. I'll put one at your table.",
+     "level": "A2"
+    },
+    {
+     "en": "That's fine. Please call us if you are late.",
      "level": "A2"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "Anything else?",
      "level": "A2"
+    },
+    {
+     "en": "Would you like a salad with the fish?",
+     "level": "A2"
+    },
+    {
+     "en": "The food will take about fifteen minutes.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "No, thanks. That's all for now.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, a small green salad, please.",
+     "level": "A2"
+    },
+    {
+     "en": "That's fine. We're not in a hurry.",
      "level": "A2"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "Thank you. That's very kind.",
      "level": "A2"
+    },
+    {
+     "en": "Is there any sauce on the pasta?",
+     "level": "A2"
+    },
+    {
+     "en": "Great. I'll have the pasta with the tomato sauce.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "You're welcome. I'll be back in a minute.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, a tomato sauce. It has no nuts in it.",
+     "level": "A2"
+    },
+    {
+     "en": "Perfect. I'll tell the chef about your allergy.",
      "level": "A2"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "Of course. I'll bring a bottle for the table.",
      "level": "A2"
+    },
+    {
+     "en": "Would you like to see the dessert menu?",
+     "level": "A2"
+    },
+    {
+     "en": "The chocolate cake is very popular.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "Great. Everything else is delicious.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, please. What do you recommend?",
+     "level": "A2"
+    },
+    {
+     "en": "Then I'll have a small piece, thank you.",
      "level": "A2"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "OK. We'll add ten percent.",
      "level": "A2"
+    },
+    {
+     "en": "Thank you. The food was excellent.",
+     "level": "A2"
+    },
+    {
+     "en": "We will. Could you call a taxi for us?",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "Thank you very much. Have a nice evening!",
+     "level": "A2"
+    },
+    {
+     "en": "I'm glad you liked it. Please come again.",
+     "level": "A2"
+    },
+    {
+     "en": "Of course. It will be here in ten minutes.",
      "level": "A2"
     }
    ]
@@ -176,6 +256,14 @@
     {
      "en": "OK. One coffee for Alex!",
      "level": "A2"
+    },
+    {
+     "en": "Sorry, do you want it small or large?",
+     "level": "A2"
+    },
+    {
+     "en": "Large with milk. That's four dollars.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -189,6 +277,14 @@
     },
     {
      "en": "Thank you!",
+     "level": "A2"
+    },
+    {
+     "en": "Large, please. And with milk.",
+     "level": "A2"
+    },
+    {
+     "en": "Here you are. Thank you!",
      "level": "A2"
     }
    ]
@@ -208,6 +304,14 @@
     {
      "en": "Here is your tea.",
      "level": "A2"
+    },
+    {
+     "en": "Would you like a biscuit with your tea?",
+     "level": "A2"
+    },
+    {
+     "en": "Take two. We have a lot.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -221,6 +325,14 @@
     },
     {
      "en": "Thank you.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, please. I love biscuits.",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you. You are very kind.",
      "level": "A2"
     }
    ]
@@ -240,6 +352,14 @@
     {
      "en": "Good idea!",
      "level": "A2"
+    },
+    {
+     "en": "Where do you want to eat?",
+     "level": "A2"
+    },
+    {
+     "en": "Is it expensive?",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -253,6 +373,14 @@
     },
     {
      "en": "Let's go.",
+     "level": "A2"
+    },
+    {
+     "en": "There is a nice café near the office.",
+     "level": "A2"
+    },
+    {
+     "en": "No, the sandwiches are cheap and tasty.",
      "level": "A2"
     }
    ]
@@ -272,6 +400,14 @@
     {
      "en": "Here you are.",
      "level": "A2"
+    },
+    {
+     "en": "Excuse me, could I have a napkin?",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you. Is there wifi here?",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -285,6 +421,14 @@
     },
     {
      "en": "Thank you. Enjoy!",
+     "level": "A2"
+    },
+    {
+     "en": "Sure. They are next to the milk.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, the password is on the receipt.",
      "level": "A2"
     }
    ]

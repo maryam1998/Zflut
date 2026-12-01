@@ -16,6 +16,14 @@
     {
      "en": "Is it next to the post office?",
      "level": "A2"
+    },
+    {
+     "en": "Thank you. Is there a cash machine near it?",
+     "level": "A2"
+    },
+    {
+     "en": "That's very helpful. Thanks a lot.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "Yes, it's right next to it.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, there's one outside the bank.",
+     "level": "A2"
+    },
+    {
+     "en": "You're welcome. Enjoy your day!",
      "level": "A2"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "And how much is a ticket?",
      "level": "A2"
+    },
+    {
+     "en": "Does the bus run every ten minutes?",
+     "level": "A2"
+    },
+    {
+     "en": "I'm going on Saturday, so that's fine.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "Two dollars. You can pay the driver.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, but on Sundays it comes every twenty minutes.",
+     "level": "A2"
+    },
+    {
+     "en": "Good. Get off at the stop after the park.",
      "level": "A2"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "Turn right at the bridge. Then?",
      "level": "A2"
+    },
+    {
+     "en": "Is there a café near the station?",
+     "level": "A2"
+    },
+    {
+     "en": "Good, I'm hungry. Thank you for your help.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "You'll see the station in front of you.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, there is a small one next to the entrance.",
+     "level": "A2"
+    },
+    {
+     "en": "No problem. Have a safe trip!",
      "level": "A2"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "Is it better to walk or take a taxi?",
      "level": "A2"
+    },
+    {
+     "en": "Let's go. Which street do we take first?",
+     "level": "A2"
+    },
+    {
+     "en": "OK. Is there a supermarket on the way?",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "Walk. It's only ten minutes, and the weather is nice.",
+     "level": "A2"
+    },
+    {
+     "en": "We take Park Road and turn right at the bakery.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, we can buy some water there.",
      "level": "A2"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "OK. Which apartment is yours?",
      "level": "A2"
+    },
+    {
+     "en": "OK. I'm on the third floor now. I can't see number twelve.",
+     "level": "A2"
+    },
+    {
+     "en": "I see it! I'm knocking now.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "Number twelve, at the end of the hall.",
+     "level": "A2"
+    },
+    {
+     "en": "Walk to the end of the hall. The door is blue.",
+     "level": "A2"
+    },
+    {
+     "en": "Coming! I'll open the door.",
      "level": "A2"
     }
    ]
