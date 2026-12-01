@@ -183,6 +183,54 @@ final class YtSubtitles {
 
     boolean isActive() { return active; }
 
+    /**
+     * 🎥 «بحث درباره‌ی ویدیو»: نمونه‌ای از متنِ زیرنویسِ همین ویدیو برای AI.
+     * اگر متن از سقف کوتاه‌تر باشد کامل برمی‌گردد؛ وگرنه چند تکه‌ی پیوسته از سراسرِ ویدیو (ابتدا تا انتها).
+     * فقط در حافظه و برای همین یک درخواست؛ چیزی ذخیره نمی‌شود. هر خطایی → رشته‌ی خالی.
+     */
+    String transcriptSample(int maxChars) {
+        try {
+            final List<String> src = sentTexts;
+            final ArrayList<String> all = new ArrayList<>();
+            int total = 0;
+            for (int i = 0; i < src.size(); i++) {
+                String t = src.get(i);
+                if (t == null) continue;
+                t = t.replaceAll("\\s+", " ").trim();
+                if (t.isEmpty()) continue;
+                all.add(t);
+                total += t.length() + 1;
+            }
+            if (all.isEmpty()) return "";
+            StringBuilder out = new StringBuilder();
+            if (total <= maxChars) {
+                for (String t : all) { if (out.length() > 0) out.append(' '); out.append(t); }
+                return out.toString();
+            }
+            final int parts = 6;
+            final int per = Math.max(200, maxChars / parts);
+            final int n = all.size();
+            int lastEnd = 0;
+            for (int p = 0; p < parts; p++) {
+                int from = Math.max(lastEnd, (int) ((long) p * n / parts));
+                StringBuilder seg = new StringBuilder();
+                int i = from;
+                while (i < n && seg.length() + all.get(i).length() + 1 <= per) {
+                    if (seg.length() > 0) seg.append(' ');
+                    seg.append(all.get(i));
+                    i++;
+                }
+                lastEnd = i;
+                if (seg.length() == 0) continue;
+                if (out.length() > 0) out.append(" […] ");
+                out.append(seg);
+            }
+            return out.toString();
+        } catch (Throwable t) {
+            return "";
+        }
+    }
+
     /** 🎵 الان پلیرِ فعلی یک آهنگ (غیرِ یوتیوب) است و ترانه نشان داده می‌شود. */
     boolean isSongMode() { YtMedia.State s = last; return s != null && s.hasSession && s.song; }
 

@@ -5818,7 +5818,30 @@ public class BubbleService extends Service {
         try {
             YtMedia.Now np = null;
             try { np = YtMedia.nowPlaying(this); } catch (Throwable ignored) {}
-            boolean ok = PracticeSession.request(this, np, effectiveSource());
+            // محتوای ویدیو برای «بحث درباره‌ی ویدیو»: زیرنویسِ حالتِ یوتیوب، وگرنه جمله‌های ترجمه‌ی زنده‌ی همین جلسه
+            String content = "";
+            try {
+                if (yt != null && yt.isActive()) content = yt.transcriptSample(6000);
+            } catch (Throwable ignored) {}
+            if (content.isEmpty()) {
+                try {
+                    ArrayList<String> got = new ArrayList<>();
+                    int len = 0;
+                    for (int i = history.size() - 1; i >= 0 && len < 6000; i--) {
+                        Entry e = history.get(i);
+                        if (e == null || e.src == null) continue;
+                        String t = e.src.replaceAll("\\s+", " ").trim();
+                        if (t.isEmpty()) continue;
+                        got.add(0, t);
+                        len += t.length() + 1;
+                    }
+                    StringBuilder sb = new StringBuilder();
+                    for (String t : got) { if (sb.length() > 0) sb.append(' '); sb.append(t); }
+                    content = sb.toString();
+                    if (content.length() > 6000) content = content.substring(content.length() - 6000);
+                } catch (Throwable ignored) {}
+            }
+            boolean ok = PracticeSession.request(this, np, effectiveSource(), content);
             if (!ok) showNotice(msg("باز نشد", "Could not open"));
         } catch (Throwable t) {
             showNotice(msg("باز نشد", "Could not open"));

@@ -75,6 +75,11 @@ final class PracticeSession {
 
     /** 🎥 زده شد: بسته را بساز، ذخیره کن، به اپ خبر بده و اپ را جلو بیاور. */
     static boolean request(Context ctx, YtMedia.Now np, String srcLang) {
+        return request(ctx, np, srcLang, "");
+    }
+
+    /** مثلِ بالا + «content» = نمونه‌ای از متنِ ویدیو تا AI بتواند درباره‌ی محتوای آن گفتگو کند. */
+    static boolean request(Context ctx, YtMedia.Now np, String srcLang, String content) {
         try {
             JSONArray arr = new JSONArray();
             String k = keyOf(np);
@@ -91,6 +96,7 @@ final class PracticeSession {
                     .put("pkg", np == null || np.pkg == null ? "" : np.pkg)
                     .put("lang", srcLang == null || srcLang.isEmpty() || "auto".equals(srcLang) ? "en" : srcLang)
                     .put("words", arr)
+                    .put("content", content == null ? "" : content)
                     .put("at", System.currentTimeMillis());
             SharedPreferences sp = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
             sp.edit().putString(KEY_PENDING, p.toString()).apply();
