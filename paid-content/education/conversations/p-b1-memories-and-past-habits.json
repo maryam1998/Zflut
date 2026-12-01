@@ -1,0 +1,245 @@
+{
+ "topic": "Memories and Past Habits",
+ "scenarios": [
+  {
+   "scenario": "When I was little",
+   "context": "Two friends talk about where they lived as children.",
+   "speakerA": [
+    {
+     "en": "Did you live in the same house when you were little?",
+     "level": "B1"
+    },
+    {
+     "en": "Did you like it there?",
+     "level": "B1"
+    },
+    {
+     "en": "What did you use to do in the evenings?",
+     "level": "B1"
+    },
+    {
+     "en": "That sounds lovely. Do you ever miss those days?",
+     "level": "B1"
+    },
+    {
+     "en": "Maybe children today should spend less time on screens.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "No, we used to live in a small flat near the market.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, I used to play outside with the neighbours every afternoon.",
+     "level": "B1"
+    },
+    {
+     "en": "We would sit on the balcony, and my grandfather would tell us stories.",
+     "level": "B1"
+    },
+    {
+     "en": "Sometimes. We didn't use to have a TV, but we were never bored.",
+     "level": "B1"
+    },
+    {
+     "en": "I agree. I'd love to take my cousins outside and teach them the old games.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "My old school",
+   "context": "A student remembers primary school.",
+   "speakerA": [
+    {
+     "en": "What was your primary school like?",
+     "level": "B1"
+    },
+    {
+     "en": "Did you have a favourite teacher?",
+     "level": "B1"
+    },
+    {
+     "en": "Were you a good student?",
+     "level": "B1"
+    },
+    {
+     "en": "Ha ha! Did you get into trouble often?",
+     "level": "B1"
+    },
+    {
+     "en": "What happened then?",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "It was small, and there were only about sixty students.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, Mrs. Azimi. She used to read us a story every Friday.",
+     "level": "B1"
+    },
+    {
+     "en": "Not really. I used to talk too much, so I often had to sit at the front.",
+     "level": "B1"
+    },
+    {
+     "en": "Only sometimes. Once I forgot my homework three times in a week.",
+     "level": "B1"
+    },
+    {
+     "en": "My teacher called my mum, and after that I never forgot it again.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Changes in the town",
+   "context": "Two neighbours talk about how their town has changed.",
+   "speakerA": [
+    {
+     "en": "Our town has changed a lot since I was a child.",
+     "level": "B1"
+    },
+    {
+     "en": "The old cinema used to be on this corner, didn't it?",
+     "level": "B1"
+    },
+    {
+     "en": "Do you prefer the town now or then?",
+     "level": "B1"
+    },
+    {
+     "en": "People used to know all their neighbours.",
+     "level": "B1"
+    },
+    {
+     "en": "Maybe we should organise a street party to meet them.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, there didn't use to be so many cars.",
+     "level": "B1"
+    },
+    {
+     "en": "That's right. Now it's a shopping centre.",
+     "level": "B1"
+    },
+    {
+     "en": "It's more convenient now, but it used to be quieter and friendlier.",
+     "level": "B1"
+    },
+    {
+     "en": "Exactly. Now I hardly know anybody in my building.",
+     "level": "B1"
+    },
+    {
+     "en": "That's a great idea. I'd be happy to help.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Grandpa's stories",
+   "context": "A girl asks her grandfather about his youth.",
+   "speakerA": [
+    {
+     "en": "Grandpa, what was life like when you were young?",
+     "level": "B1"
+    },
+    {
+     "en": "Every day? Even in winter?",
+     "level": "B1"
+    },
+    {
+     "en": "Did you have mobile phones?",
+     "level": "B1"
+    },
+    {
+     "en": "I can't imagine that. I'd go crazy without my phone.",
+     "level": "B1"
+    },
+    {
+     "en": "Maybe I should put my phone away at dinner.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Very different. We used to walk five kilometres to school every day.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, even in snow. We wore thick coats, and we sang songs on the way.",
+     "level": "B1"
+    },
+    {
+     "en": "Of course not! We used to write letters and wait weeks for an answer.",
+     "level": "B1"
+    },
+    {
+     "en": "You get used to it. People talked to each other more, I think.",
+     "level": "B1"
+    },
+    {
+     "en": "That would make an old man very happy.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "A childhood hobby",
+   "context": "Two friends talk about hobbies they once had.",
+   "speakerA": [
+    {
+     "en": "Did you have any hobbies when you were a child?",
+     "level": "B1"
+    },
+    {
+     "en": "Do you still collect them?",
+     "level": "B1"
+    },
+    {
+     "en": "Do you still have the stamps?",
+     "level": "B1"
+    },
+    {
+     "en": "I'd love to see them. I used to collect stickers.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, a shiny dinosaur. I wish I had kept it.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I used to collect stamps. I had about two hundred.",
+     "level": "B1"
+    },
+    {
+     "en": "No, I stopped when I started secondary school. I got interested in music.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, they're in a box under my bed. I'd like to show you one day.",
+     "level": "B1"
+    },
+    {
+     "en": "Really? Did you have a favourite one?",
+     "level": "B1"
+    },
+    {
+     "en": "Maybe you can find another one online.",
+     "level": "B1"
+    }
+   ]
+  }
+ ]
+}

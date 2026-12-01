@@ -1,0 +1,245 @@
+{
+ "topic": "Sports, Fitness and Healthy Habits",
+ "scenarios": [
+  {
+   "scenario": "Choosing a sport",
+   "context": "A student asks a friend about joining a team.",
+   "speakerA": [
+    {
+     "en": "I've decided to get fit this year. Which sport should I try?",
+     "level": "B1"
+    },
+    {
+     "en": "I prefer team sports. I get bored when I'm alone.",
+     "level": "B1"
+    },
+    {
+     "en": "Do I need any experience?",
+     "level": "B1"
+    },
+    {
+     "en": "What should I wear?",
+     "level": "B1"
+    },
+    {
+     "en": "Great. I'll come with you on Tuesday.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "What do you enjoy? Team sports or individual ones?",
+     "level": "B1"
+    },
+    {
+     "en": "Then volleyball is a good choice. There's a team at our school.",
+     "level": "B1"
+    },
+    {
+     "en": "No, beginners are welcome. Training is on Tuesdays and Thursdays.",
+     "level": "B1"
+    },
+    {
+     "en": "Comfortable clothes and sports shoes. The club gives you a shirt.",
+     "level": "B1"
+    },
+    {
+     "en": "You won't regret it.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Training progress",
+   "context": "Two friends talk about running.",
+   "speakerA": [
+    {
+     "en": "You've been running a lot recently. How's it going?",
+     "level": "B1"
+    },
+    {
+     "en": "That's impressive. How long have you been doing it?",
+     "level": "B1"
+    },
+    {
+     "en": "What helped you most?",
+     "level": "B1"
+    },
+    {
+     "en": "Are you going to run in the school race?",
+     "level": "B1"
+    },
+    {
+     "en": "You'll manage it. You're strong enough.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I've been training for two months, and I can run five kilometres without stopping.",
+     "level": "B1"
+    },
+    {
+     "en": "Since September. At first I could only run for five minutes.",
+     "level": "B1"
+    },
+    {
+     "en": "Setting small goals. I've also been sleeping more, which helps a lot.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, if I'm not too tired. It's a ten-kilometre race, which is a bit too long for me.",
+     "level": "B1"
+    },
+    {
+     "en": "Thanks. I hope so.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Watching a match",
+   "context": "Two fans talk about last night's game.",
+   "speakerA": [
+    {
+     "en": "Did you watch the match last night? It was incredible.",
+     "level": "B1"
+    },
+    {
+     "en": "True. Our team should have won in the first half.",
+     "level": "B1"
+    },
+    {
+     "en": "The goalkeeper played brilliantly, didn't he?",
+     "level": "B1"
+    },
+    {
+     "en": "Do you think we'll reach the final?",
+     "level": "B1"
+    },
+    {
+     "en": "I hope you're right. Shall we watch the next game together?",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I did. The referee made a few bad decisions, though.",
+     "level": "B1"
+    },
+    {
+     "en": "They weren't quick enough in defence. They'll have to train harder.",
+     "level": "B1"
+    },
+    {
+     "en": "He saved three goals. Without him, we would have lost four-nil.",
+     "level": "B1"
+    },
+    {
+     "en": "If we play like that again, we'll definitely reach it.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, at my house. I'll make some snacks.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Healthy lifestyle advice",
+   "context": "A tired student asks a friend for tips.",
+   "speakerA": [
+    {
+     "en": "I feel tired all the time. What do you think I should do?",
+     "level": "B1"
+    },
+    {
+     "en": "About six. I stay up late playing games.",
+     "level": "B1"
+    },
+    {
+     "en": "And what about food? I eat a lot of snacks.",
+     "level": "B1"
+    },
+    {
+     "en": "I'll try. Should I exercise, too?",
+     "level": "B1"
+    },
+    {
+     "en": "I'll start with that. Thanks for the advice.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "How many hours do you sleep?",
+     "level": "B1"
+    },
+    {
+     "en": "That's not enough. You ought to sleep at least eight hours.",
+     "level": "B1"
+    },
+    {
+     "en": "Try to eat more fruit and fewer sweets. And drink plenty of water.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, even a thirty-minute walk every day makes a difference.",
+     "level": "B1"
+    },
+    {
+     "en": "No problem. Let me know how you feel in a week.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Learning to swim",
+   "context": "A boy talks about his fear of deep water.",
+   "speakerA": [
+    {
+     "en": "I'd like to learn to swim, but I'm afraid of deep water.",
+     "level": "B1"
+    },
+    {
+     "en": "Not yet. Do you think I'm too old to start?",
+     "level": "B1"
+    },
+    {
+     "en": "Really? How long did it take him?",
+     "level": "B1"
+    },
+    {
+     "en": "Did he have a good teacher?",
+     "level": "B1"
+    },
+    {
+     "en": "That would be great. I'll call her tomorrow.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Many people feel the same way. Have you tried lessons?",
+     "level": "B1"
+    },
+    {
+     "en": "Of course not. My uncle learned when he was forty.",
+     "level": "B1"
+    },
+    {
+     "en": "About three months. He went twice a week.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, a patient one. I can give you her number if you like.",
+     "level": "B1"
+    },
+    {
+     "en": "I'm sure you'll enjoy it.",
+     "level": "B1"
+    }
+   ]
+  }
+ ]
+}

@@ -58,6 +58,16 @@ TopicVisual visualForTopic(String topic) {
   if (t.contains('birthdays and celebrations')) return const TopicVisual(Icons.cake_rounded, _rose);
 
   // ═══ Lower Secondary ▸ B1 ═══
+  if (t.contains('memories and past habits')) return const TopicVisual(Icons.history_edu_rounded, _brown);
+  if (t.contains('what was happening at the time')) return const TopicVisual(Icons.hourglass_bottom_rounded, _gold);
+  if (t.contains('returning an item')) return const TopicVisual(Icons.assignment_return_rounded, _rose);
+  if (t.contains('at the airport')) return const TopicVisual(Icons.flight_takeoff_rounded, _blue);
+  if (t.contains('renting a flat')) return const TopicVisual(Icons.apartment_rounded, _teal);
+  if (t.contains('talking about the news')) return const TopicVisual(Icons.newspaper_rounded, _purple);
+  if (t.contains('food, cooking')) return const TopicVisual(Icons.restaurant_menu_rounded, _orange);
+  if (t.contains('sports, fitness')) return const TopicVisual(Icons.directions_run_rounded, _green);
+  if (t.contains('movies, music and books')) return const TopicVisual(Icons.theaters_rounded, _purple);
+  if (t.contains('giving and following instructions')) return const TopicVisual(Icons.checklist_rounded, _teal);
   if (t.contains('relationships and feelings')) return const TopicVisual(Icons.diversity_1_rounded, _rose);
   if (t.contains('unexpected event')) return const TopicVisual(Icons.bolt_rounded, _gold);
   if (t.contains('planning a trip')) return const TopicVisual(Icons.luggage_rounded, _blue);

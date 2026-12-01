@@ -1,0 +1,245 @@
+{
+ "topic": "Talking About the News",
+ "scenarios": [
+  {
+   "scenario": "Local news",
+   "context": "Two neighbours talk about a news story.",
+   "speakerA": [
+    {
+     "en": "Did you see the news last night? A new library is going to be built in our area.",
+     "level": "B1"
+    },
+    {
+     "en": "They said it will be opened next summer.",
+     "level": "B1"
+    },
+    {
+     "en": "The mayor said that it would have a computer room for students.",
+     "level": "B1"
+    },
+    {
+     "en": "It must be expensive to build.",
+     "level": "B1"
+    },
+    {
+     "en": "That's generous. I'm going to sign up for a card as soon as it opens.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Really? When will it be finished?",
+     "level": "B1"
+    },
+    {
+     "en": "That's great. The old library was closed years ago.",
+     "level": "B1"
+    },
+    {
+     "en": "I hope it will be open in the evenings.",
+     "level": "B1"
+    },
+    {
+     "en": "It is, but the money was given by a local company.",
+     "level": "B1"
+    },
+    {
+     "en": "Me too.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "A weather warning",
+   "context": "Two friends talk about a storm forecast.",
+   "speakerA": [
+    {
+     "en": "Have you heard the weather report? There's going to be a storm tomorrow.",
+     "level": "B1"
+    },
+    {
+     "en": "Do you think the schools will be closed?",
+     "level": "B1"
+    },
+    {
+     "en": "The news said people should stay at home.",
+     "level": "B1"
+    },
+    {
+     "en": "Good idea. Last time the electricity was cut for two days.",
+     "level": "B1"
+    },
+    {
+     "en": "Let's check the news again in the morning.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, the forecaster said it might be the worst storm this year.",
+     "level": "B1"
+    },
+    {
+     "en": "They must be. It isn't safe to travel in strong winds.",
+     "level": "B1"
+    },
+    {
+     "en": "I'll buy some food and charge my phone tonight.",
+     "level": "B1"
+    },
+    {
+     "en": "I remember. We had to cook outside.",
+     "level": "B1"
+    },
+    {
+     "en": "Okay. I'll send you a message.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "A school achievement",
+   "context": "Two students read about their school in the paper.",
+   "speakerA": [
+    {
+     "en": "Have you read the article about our school? It says our team won the national robotics contest.",
+     "level": "B1"
+    },
+    {
+     "en": "It was reported that the prize was a thousand dollars.",
+     "level": "B1"
+    },
+    {
+     "en": "I can't believe it. Our school was almost unknown last year.",
+     "level": "B1"
+    },
+    {
+     "en": "The students must be very proud.",
+     "level": "B1"
+    },
+    {
+     "en": "That's amazing news. We should congratulate them.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes! The reporter said that the team had worked on the project for a year.",
+     "level": "B1"
+    },
+    {
+     "en": "They'll probably spend it on new equipment.",
+     "level": "B1"
+    },
+    {
+     "en": "Now it'll be famous. The article was shared by thousands of people.",
+     "level": "B1"
+    },
+    {
+     "en": "They are. The principal told me they'd be invited to the capital to meet the minister.",
+     "level": "B1"
+    },
+    {
+     "en": "Let's make a card for them.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Fake news",
+   "context": "A student shows a strange headline to a friend.",
+   "speakerA": [
+    {
+     "en": "Look at this headline. It says a city in our country will be covered by snow in July.",
+     "level": "B1"
+    },
+    {
+     "en": "A friend sent it to me on social media.",
+     "level": "B1"
+    },
+    {
+     "en": "How can I check if news is real?",
+     "level": "B1"
+    },
+    {
+     "en": "I see. I almost shared it with everyone.",
+     "level": "B1"
+    },
+    {
+     "en": "From now on, I'll check before I share.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "That can't be true. Where did you see it?",
+     "level": "B1"
+    },
+    {
+     "en": "It might be a joke. Always check the source first.",
+     "level": "B1"
+    },
+    {
+     "en": "Look for the same story on trusted websites. If nobody else is reporting it, it's probably false.",
+     "level": "B1"
+    },
+    {
+     "en": "Fortunately you didn't. Fake news spreads very quickly.",
+     "level": "B1"
+    },
+    {
+     "en": "That's a smart habit.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Discussing a news story",
+   "context": "Two friends talk about an animal rescue.",
+   "speakerA": [
+    {
+     "en": "Did you read about the whale that was found near the beach?",
+     "level": "B1"
+    },
+    {
+     "en": "I think it's wonderful that so many people came to help.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, and a TV reporter said that it had been the biggest rescue in years.",
+     "level": "B1"
+    },
+    {
+     "en": "Do you think we'll see more stories like this?",
+     "level": "B1"
+    },
+    {
+     "en": "I'd like to be a volunteer one day.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, it had been lost for three days before volunteers helped it back to sea.",
+     "level": "B1"
+    },
+    {
+     "en": "Me too. They worked all night, didn't they?",
+     "level": "B1"
+    },
+    {
+     "en": "Imagine how heavy a whale is. It must have taken a lot of people.",
+     "level": "B1"
+    },
+    {
+     "en": "Probably. More people care about animals these days.",
+     "level": "B1"
+    },
+    {
+     "en": "Let's join the local group together.",
+     "level": "B1"
+    }
+   ]
+  }
+ ]
+}

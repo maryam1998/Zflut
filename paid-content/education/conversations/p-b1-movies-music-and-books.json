@@ -1,0 +1,245 @@
+{
+ "topic": "Movies, Music and Books",
+ "scenarios": [
+  {
+   "scenario": "Talking about a film",
+   "context": "Two friends discuss a new movie.",
+   "speakerA": [
+    {
+     "en": "Have you seen the new adventure film?",
+     "level": "B1"
+    },
+    {
+     "en": "What did you think of it?",
+     "level": "B1"
+    },
+    {
+     "en": "The actors are good, aren't they?",
+     "level": "B1"
+    },
+    {
+     "en": "I'd like to watch it this weekend.",
+     "level": "B1"
+    },
+    {
+     "en": "Will you come with me again?",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, I saw it on Saturday. It was directed by the same person who made 'The Island'.",
+     "level": "B1"
+    },
+    {
+     "en": "I thought the story was exciting, but the ending was a bit disappointing.",
+     "level": "B1"
+    },
+    {
+     "en": "They are. The main character was played by a young actress I'd never seen before.",
+     "level": "B1"
+    },
+    {
+     "en": "I'd recommend going to the cinema. The sound is amazing.",
+     "level": "B1"
+    },
+    {
+     "en": "Why not? I wouldn't mind seeing it twice.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Favourite music",
+   "context": "Two classmates talk about the music they like.",
+   "speakerA": [
+    {
+     "en": "What kind of music do you listen to?",
+     "level": "B1"
+    },
+    {
+     "en": "I prefer classical music when I'm studying. It helps me concentrate.",
+     "level": "B1"
+    },
+    {
+     "en": "Do you play an instrument?",
+     "level": "B1"
+    },
+    {
+     "en": "It's never too late to start again.",
+     "level": "B1"
+    },
+    {
+     "en": "That's a good start. You could even play at our school concert.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I like pop and a bit of rock. What about you?",
+     "level": "B1"
+    },
+    {
+     "en": "I can't study with music. I get distracted by the words.",
+     "level": "B1"
+    },
+    {
+     "en": "I used to play the piano, but I gave it up. I wish I'd continued.",
+     "level": "B1"
+    },
+    {
+     "en": "Maybe. A friend said she'd teach me some easy songs.",
+     "level": "B1"
+    },
+    {
+     "en": "I'd be too nervous, but I'll think about it.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "A book club",
+   "context": "A girl recommends a book to a friend.",
+   "speakerA": [
+    {
+     "en": "I've just finished a really good book. It was written by a famous journalist.",
+     "level": "B1"
+    },
+    {
+     "en": "It's the story of a girl who travels around the world alone. It made me want to travel.",
+     "level": "B1"
+    },
+    {
+     "en": "About three hundred pages, but you read it quickly because the story is so gripping.",
+     "level": "B1"
+    },
+    {
+     "en": "Of course, as soon as my sister gives it back. She's reading it now.",
+     "level": "B1"
+    },
+    {
+     "en": "We could start a book club at school.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "What was it about?",
+     "level": "B1"
+    },
+    {
+     "en": "Is it a long book?",
+     "level": "B1"
+    },
+    {
+     "en": "I'd like to read it. Can I borrow it?",
+     "level": "B1"
+    },
+    {
+     "en": "No hurry. I've got two other books to finish first.",
+     "level": "B1"
+    },
+    {
+     "en": "Good idea. We could choose a book every month and discuss it.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Concert plans",
+   "context": "Two friends plan to see a band.",
+   "speakerA": [
+    {
+     "en": "A band I love is playing in the city next month. Do you want to go?",
+     "level": "B1"
+    },
+    {
+     "en": "The Blue Waves. Their last album was number one for weeks.",
+     "level": "B1"
+    },
+    {
+     "en": "That's right. Tickets cost forty dollars each.",
+     "level": "B1"
+    },
+    {
+     "en": "Let's buy them online now. They'll probably be sold out soon.",
+     "level": "B1"
+    },
+    {
+     "en": "Perfect. I can't wait.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Who is it?",
+     "level": "B1"
+    },
+    {
+     "en": "I've heard of them. Aren't they the ones who sing about the sea?",
+     "level": "B1"
+    },
+    {
+     "en": "That's a lot. If I save my pocket money, I'll be able to afford one.",
+     "level": "B1"
+    },
+    {
+     "en": "Okay. I'll ask my dad to pay with his card, and I'll give him the money back.",
+     "level": "B1"
+    },
+    {
+     "en": "Me neither. It'll be my first real concert.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Reviewing a series",
+   "context": "Two friends talk about a detective series.",
+   "speakerA": [
+    {
+     "en": "Are you still watching that detective series?",
+     "level": "B1"
+    },
+    {
+     "en": "Is it as good as everybody says?",
+     "level": "B1"
+    },
+    {
+     "en": "Don't tell me the ending! Who is the criminal?",
+     "level": "B1"
+    },
+    {
+     "en": "Now I'm even more curious. How many episodes are there?",
+     "level": "B1"
+    },
+    {
+     "en": "I'll start tonight. If it's boring, I'll blame you.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, I'm on the last season. I've been watching it every evening.",
+     "level": "B1"
+    },
+    {
+     "en": "It is. The plot is clever, and you never know who did it.",
+     "level": "B1"
+    },
+    {
+     "en": "I won't. But I'll say that it isn't who you'd expect.",
+     "level": "B1"
+    },
+    {
+     "en": "Ten per season. You could finish the first one in a week.",
+     "level": "B1"
+    },
+    {
+     "en": "It won't be. I promise.",
+     "level": "B1"
+    }
+   ]
+  }
+ ]
+}

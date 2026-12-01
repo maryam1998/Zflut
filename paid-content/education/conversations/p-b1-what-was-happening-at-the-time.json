@@ -1,0 +1,245 @@
+{
+ "topic": "What Was Happening at the Time",
+ "scenarios": [
+  {
+   "scenario": "A noisy night",
+   "context": "A student explains why he is tired.",
+   "speakerA": [
+    {
+     "en": "Why do you look so tired today?",
+     "level": "B1"
+    },
+    {
+     "en": "Did you hear anything else?",
+     "level": "B1"
+    },
+    {
+     "en": "Oh no. What did you do?",
+     "level": "B1"
+    },
+    {
+     "en": "Did that help?",
+     "level": "B1"
+    },
+    {
+     "en": "You should talk to the neighbours.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I couldn't sleep. The neighbours were having a party until three.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, while I was trying to sleep, a dog was barking outside.",
+     "level": "B1"
+    },
+    {
+     "en": "I was lying in bed when I decided to put my headphones on.",
+     "level": "B1"
+    },
+    {
+     "en": "A little. I was listening to music when I finally fell asleep.",
+     "level": "B1"
+    },
+    {
+     "en": "I will, if it happens again.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "A stolen wallet",
+   "context": "A man reports a theft to a police officer.",
+   "speakerA": [
+    {
+     "en": "Excuse me, officer. Someone took my wallet at the market.",
+     "level": "B1"
+    },
+    {
+     "en": "I was buying vegetables when I felt someone push me.",
+     "level": "B1"
+    },
+    {
+     "en": "Not clearly. A man in a grey jacket was running away.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, a black bag. The people nearby were shouting at him.",
+     "level": "B1"
+    },
+    {
+     "en": "Do you think I'll get my wallet back?",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm sorry to hear that. What were you doing at the time?",
+     "level": "B1"
+    },
+    {
+     "en": "Did you see who it was?",
+     "level": "B1"
+    },
+    {
+     "en": "Was he carrying anything?",
+     "level": "B1"
+    },
+    {
+     "en": "Thank you. I'll write it down, and we'll look for him.",
+     "level": "B1"
+    },
+    {
+     "en": "We'll try. Call us if you remember anything else.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Where were you?",
+   "context": "Two friends talk about a missed call.",
+   "speakerA": [
+    {
+     "en": "I called you at six, but you didn't answer. Where were you?",
+     "level": "B1"
+    },
+    {
+     "en": "I wanted to tell you about the match.",
+     "level": "B1"
+    },
+    {
+     "en": "We were winning two to one when the rain started.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, but while the players were waiting, the sun came out again.",
+     "level": "B1"
+    },
+    {
+     "en": "They did. Our team scored in the last minute!",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I was taking a shower, and then I was cooking dinner.",
+     "level": "B1"
+    },
+    {
+     "en": "What happened? I was working all afternoon.",
+     "level": "B1"
+    },
+    {
+     "en": "Did they stop the match?",
+     "level": "B1"
+    },
+    {
+     "en": "So they finished it?",
+     "level": "B1"
+    },
+    {
+     "en": "I can't believe I missed it.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "The fire alarm",
+   "context": "Two students talk about an alarm at school.",
+   "speakerA": [
+    {
+     "en": "Did you hear the fire alarm at school today?",
+     "level": "B1"
+    },
+    {
+     "en": "What did the teacher say?",
+     "level": "B1"
+    },
+    {
+     "en": "Was it a real fire?",
+     "level": "B1"
+    },
+    {
+     "en": "What were you thinking about?",
+     "level": "B1"
+    },
+    {
+     "en": "Ha ha! Did you get extra time?",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, we were doing a test when it started.",
+     "level": "B1"
+    },
+    {
+     "en": "She told us to leave our things and go outside. Everybody was talking while we were walking.",
+     "level": "B1"
+    },
+    {
+     "en": "No, somebody was cooking in the canteen, and the smoke set it off.",
+     "level": "B1"
+    },
+    {
+     "en": "I was thinking about my unfinished test!",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, the teacher let us finish it tomorrow.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Meeting by chance",
+   "context": "A girl tells her friend about an unexpected meeting.",
+   "speakerA": [
+    {
+     "en": "You'll never guess who I saw yesterday. I was waiting for the bus when Sam appeared.",
+     "level": "B1"
+    },
+    {
+     "en": "He was carrying a huge guitar case. He's in a band now.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, we were chatting when my bus arrived, so I missed it.",
+     "level": "B1"
+    },
+    {
+     "en": "We did. He was telling me about a concert on Friday.",
+     "level": "B1"
+    },
+    {
+     "en": "Great. I'll ask him for tickets.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Sam from primary school? What was he doing?",
+     "level": "B1"
+    },
+    {
+     "en": "Wow! Did you talk to him?",
+     "level": "B1"
+    },
+    {
+     "en": "Typical! Did you swap numbers?",
+     "level": "B1"
+    },
+    {
+     "en": "Let's go. I'd love to hear him play.",
+     "level": "B1"
+    },
+    {
+     "en": "Perfect. I'll bring some friends.",
+     "level": "B1"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,245 @@
+{
+ "topic": "Returning an Item and Making a Complaint",
+ "scenarios": [
+  {
+   "scenario": "A broken zip",
+   "context": "A customer returns a jacket.",
+   "speakerA": [
+    {
+     "en": "Hello. I bought this jacket last week, but the zip is broken.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, here it is. I only wore it twice.",
+     "level": "B1"
+    },
+    {
+     "en": "I'd like a refund, please. If the zip hadn't broken, I would have kept it.",
+     "level": "B1"
+    },
+    {
+     "en": "Will the money go back on my card?",
+     "level": "B1"
+    },
+    {
+     "en": "Thank you for your help.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm sorry about that. Do you have the receipt?",
+     "level": "B1"
+    },
+    {
+     "en": "Would you like a refund or a different jacket?",
+     "level": "B1"
+    },
+    {
+     "en": "Of course. It'll take a few minutes to process.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, it'll appear in three to five working days.",
+     "level": "B1"
+    },
+    {
+     "en": "You're welcome. We apologise for the problem.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "The wrong size",
+   "context": "A customer wants to change a pair of trainers.",
+   "speakerA": [
+    {
+     "en": "Excuse me, I'd like to change these trainers. They're too small.",
+     "level": "B1"
+    },
+    {
+     "en": "No, I only tried them on at home.",
+     "level": "B1"
+    },
+    {
+     "en": "Forty-two, please. If you don't have them, I'll choose another pair.",
+     "level": "B1"
+    },
+    {
+     "en": "Great. Can I pay the difference if the new pair is more expensive?",
+     "level": "B1"
+    },
+    {
+     "en": "That's fine. Here's my card.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Have you worn them outside?",
+     "level": "B1"
+    },
+    {
+     "en": "Then it's no problem. What size would you like?",
+     "level": "B1"
+    },
+    {
+     "en": "Let me check the stockroom. I think we have them.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, these are five dollars more.",
+     "level": "B1"
+    },
+    {
+     "en": "Thank you. Please keep the receipt this time.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "A problem in a restaurant",
+   "context": "A guest complains about the food.",
+   "speakerA": [
+    {
+     "en": "Excuse me, I ordered the chicken, but this is fish.",
+     "level": "B1"
+    },
+    {
+     "en": "I've been waiting for forty minutes, and now the food is cold.",
+     "level": "B1"
+    },
+    {
+     "en": "If it takes another half hour, we'll have to leave.",
+     "level": "B1"
+    },
+    {
+     "en": "Thank you. Could we also have some water?",
+     "level": "B1"
+    },
+    {
+     "en": "That's very kind of you.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Oh, I'm so sorry. Let me check the order.",
+     "level": "B1"
+    },
+    {
+     "en": "I apologise. I'll ask the kitchen to prepare a new dish immediately.",
+     "level": "B1"
+    },
+    {
+     "en": "It won't. It'll be ready in ten minutes.",
+     "level": "B1"
+    },
+    {
+     "en": "Of course, and the drinks are free tonight.",
+     "level": "B1"
+    },
+    {
+     "en": "We want you to enjoy your evening.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "A late delivery",
+   "context": "A customer phones a shop about a missing parcel.",
+   "speakerA": [
+    {
+     "en": "Hello. I'm calling about my order. It was supposed to arrive on Monday.",
+     "level": "B1"
+    },
+    {
+     "en": "It's 4417. It's Thursday now, and nothing has arrived.",
+     "level": "B1"
+    },
+    {
+     "en": "That's not acceptable. I needed the books for school.",
+     "level": "B1"
+    },
+    {
+     "en": "How long will that take?",
+     "level": "B1"
+    },
+    {
+     "en": "Okay, thank you. Please send me an email to confirm.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Let me check. What's your order number?",
+     "level": "B1"
+    },
+    {
+     "en": "I'm sorry. It seems the parcel was sent to the wrong address.",
+     "level": "B1"
+    },
+    {
+     "en": "I understand. We can send a new parcel by express delivery.",
+     "level": "B1"
+    },
+    {
+     "en": "It should arrive tomorrow morning, and you won't pay anything extra.",
+     "level": "B1"
+    },
+    {
+     "en": "I will. Thank you for your patience.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "A phone that doesn't work",
+   "context": "A customer talks to a phone shop assistant.",
+   "speakerA": [
+    {
+     "en": "Hi. I bought this phone two months ago, and the screen keeps freezing.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, it has a one-year warranty. I have the card here.",
+     "level": "B1"
+    },
+    {
+     "en": "If I had known it was so unreliable, I wouldn't have bought it.",
+     "level": "B1"
+    },
+    {
+     "en": "Can I have a temporary phone until then?",
+     "level": "B1"
+    },
+    {
+     "en": "Thanks. I'll come back next week.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Is it still under warranty?",
+     "level": "B1"
+    },
+    {
+     "en": "Then we can repair it for free, or replace it if it can't be fixed.",
+     "level": "B1"
+    },
+    {
+     "en": "I understand. We'll check it and call you in a week.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, we lend phones to customers. Please sign this form.",
+     "level": "B1"
+    },
+    {
+     "en": "Perfect. We'll do our best to help.",
+     "level": "B1"
+    }
+   ]
+  }
+ ]
+}

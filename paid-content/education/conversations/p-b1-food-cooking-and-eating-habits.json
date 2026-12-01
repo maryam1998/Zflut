@@ -1,0 +1,245 @@
+{
+ "topic": "Food, Cooking and Eating Habits",
+ "scenarios": [
+  {
+   "scenario": "Cooking together",
+   "context": "Two brothers make soup.",
+   "speakerA": [
+    {
+     "en": "Would you like to help me make vegetable soup tonight?",
+     "level": "B1"
+    },
+    {
+     "en": "Four big ones, and a little salt. Could you peel them first?",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, and then we'll fry the onions until they're soft.",
+     "level": "B1"
+    },
+    {
+     "en": "About ten minutes. If you stir it often, it won't burn.",
+     "level": "B1"
+    },
+    {
+     "en": "Perfect. When the soup is ready, we'll add some fresh herbs.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Sure. How many potatoes do we need?",
+     "level": "B1"
+    },
+    {
+     "en": "Okay. Should I cut them into small pieces?",
+     "level": "B1"
+    },
+    {
+     "en": "How long does it take?",
+     "level": "B1"
+    },
+    {
+     "en": "I'll stay next to the pot.",
+     "level": "B1"
+    },
+    {
+     "en": "It already smells wonderful.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Eating habits",
+   "context": "Two friends talk about breakfast and drinks.",
+   "speakerA": [
+    {
+     "en": "What do you usually eat for breakfast?",
+     "level": "B1"
+    },
+    {
+     "en": "That isn't healthy. You should eat something in the morning.",
+     "level": "B1"
+    },
+    {
+     "en": "How about a banana or some yoghurt?",
+     "level": "B1"
+    },
+    {
+     "en": "I'd also drink less fizzy drink if I were you.",
+     "level": "B1"
+    },
+    {
+     "en": "Try water with a slice of lemon.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I've never been a big breakfast person. I just have a cup of tea.",
+     "level": "B1"
+    },
+    {
+     "en": "I know, but I'm never hungry before ten.",
+     "level": "B1"
+    },
+    {
+     "en": "That's easy. I could take them to school.",
+     "level": "B1"
+    },
+    {
+     "en": "You're right. I've been drinking too much of it lately.",
+     "level": "B1"
+    },
+    {
+     "en": "Okay. I'll start tomorrow.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "A family recipe",
+   "context": "A girl asks her friend about a dish.",
+   "speakerA": [
+    {
+     "en": "This rice is delicious. Who taught you to make it?",
+     "level": "B1"
+    },
+    {
+     "en": "What's the secret?",
+     "level": "B1"
+    },
+    {
+     "en": "Do you add any spices?",
+     "level": "B1"
+    },
+    {
+     "en": "Could you write the recipe for me?",
+     "level": "B1"
+    },
+    {
+     "en": "Then I'll practise every weekend.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "My grandmother. The recipe has been used in our family for generations.",
+     "level": "B1"
+    },
+    {
+     "en": "The rice is washed three times, and then it's cooked slowly with a little butter.",
+     "level": "B1"
+    },
+    {
+     "en": "Just saffron. Too much saffron makes it bitter, so you have to be careful.",
+     "level": "B1"
+    },
+    {
+     "en": "Of course. But practice is the real secret. Mine didn't taste good at first.",
+     "level": "B1"
+    },
+    {
+     "en": "And invite me to taste it.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Planning a party menu",
+   "context": "Two cousins plan food for a birthday party.",
+   "speakerA": [
+    {
+     "en": "We're having a birthday party on Saturday. What shall we cook?",
+     "level": "B1"
+    },
+    {
+     "en": "Good idea. We could make it ourselves. We'll need flour, cheese and tomatoes.",
+     "level": "B1"
+    },
+    {
+     "en": "Some olives and mushrooms. And lemonade, but not too sweet.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, for those who don't eat meat. Many of the guests are vegetarian.",
+     "level": "B1"
+    },
+    {
+     "en": "Thank you. If we start at four, everything will be ready by six.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "How about pizza? Everyone likes it.",
+     "level": "B1"
+    },
+    {
+     "en": "I'll go shopping this afternoon. Is there anything else we need?",
+     "level": "B1"
+    },
+    {
+     "en": "Should we prepare a salad as well?",
+     "level": "B1"
+    },
+    {
+     "en": "Then I'll buy extra vegetables.",
+     "level": "B1"
+    },
+    {
+     "en": "I'll come early to help you.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Trying new food",
+   "context": "A boy is nervous about a new cuisine.",
+   "speakerA": [
+    {
+     "en": "Have you ever tried Japanese food?",
+     "level": "B1"
+    },
+    {
+     "en": "You don't have to eat that. There are many other dishes, like noodles and rice balls.",
+     "level": "B1"
+    },
+    {
+     "en": "They're soft and salty, and usually served in a hot soup.",
+     "level": "B1"
+    },
+    {
+     "en": "There's a small one near the station. It's cheap, and the food is very fresh.",
+     "level": "B1"
+    },
+    {
+     "en": "Deal. I think you'll be surprised.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Never. I'm not sure I'd like raw fish.",
+     "level": "B1"
+    },
+    {
+     "en": "Hmm, noodles sound okay. What do they taste like?",
+     "level": "B1"
+    },
+    {
+     "en": "That doesn't sound bad. Would you recommend a restaurant?",
+     "level": "B1"
+    },
+    {
+     "en": "Let's go on Friday. If I don't like it, I'll just order rice.",
+     "level": "B1"
+    },
+    {
+     "en": "I hope so. I'd like to be more adventurous with food.",
+     "level": "B1"
+    }
+   ]
+  }
+ ]
+}

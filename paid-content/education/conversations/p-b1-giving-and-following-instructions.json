@@ -1,0 +1,245 @@
+{
+ "topic": "Giving and Following Instructions",
+ "scenarios": [
+  {
+   "scenario": "Using the school printer",
+   "context": "A student asks a friend how to print.",
+   "speakerA": [
+    {
+     "en": "Excuse me, could you show me how to use the printer?",
+     "level": "B1"
+    },
+    {
+     "en": "Then what do I do?",
+     "level": "B1"
+    },
+    {
+     "en": "Should I press 'print' straight away?",
+     "level": "B1"
+    },
+    {
+     "en": "Got it. And if the paper gets stuck?",
+     "level": "B1"
+    },
+    {
+     "en": "Thank you. That was easier than I thought.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Sure. First, switch it on with the green button.",
+     "level": "B1"
+    },
+    {
+     "en": "Put your paper in the tray and select your document on the computer.",
+     "level": "B1"
+    },
+    {
+     "en": "No, make sure you choose the right printer from the list first.",
+     "level": "B1"
+    },
+    {
+     "en": "Don't pull it hard. Open the cover slowly and take it out.",
+     "level": "B1"
+    },
+    {
+     "en": "You're welcome. Don't forget to log out when you finish.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Directions inside a building",
+   "context": "A visitor asks how to find a room.",
+   "speakerA": [
+    {
+     "en": "Excuse me, how do I get to the science lab?",
+     "level": "B1"
+    },
+    {
+     "en": "Is it on this floor?",
+     "level": "B1"
+    },
+    {
+     "en": "Do I need a key?",
+     "level": "B1"
+    },
+    {
+     "en": "Is it far from here?",
+     "level": "B1"
+    },
+    {
+     "en": "Thanks a lot.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Go along this corridor and turn left at the end.",
+     "level": "B1"
+    },
+    {
+     "en": "No, take the stairs to the second floor. The lab is opposite the library.",
+     "level": "B1"
+    },
+    {
+     "en": "You don't need one, but the door is only opened by the teacher.",
+     "level": "B1"
+    },
+    {
+     "en": "No, it takes about two minutes. You can't miss it.",
+     "level": "B1"
+    },
+    {
+     "en": "No problem. Be careful on the stairs. The floor is wet.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Setting up a new game",
+   "context": "A boy asks his sister for help with an app.",
+   "speakerA": [
+    {
+     "en": "I've downloaded the game, but I don't know how to start.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes. What should I write for the password?",
+     "level": "B1"
+    },
+    {
+     "en": "Do I need to give my real name?",
+     "level": "B1"
+    },
+    {
+     "en": "Right. It's asking me to choose a character.",
+     "level": "B1"
+    },
+    {
+     "en": "This is fun! Thanks for helping me.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "First, you have to create an account. Do you have an email address?",
+     "level": "B1"
+    },
+    {
+     "en": "Choose something that's easy for you to remember but difficult for others to guess.",
+     "level": "B1"
+    },
+    {
+     "en": "No, it's better to use a nickname. Never share personal information online, remember?",
+     "level": "B1"
+    },
+    {
+     "en": "Pick any you like. You can change it later.",
+     "level": "B1"
+    },
+    {
+     "en": "My pleasure. Just remember to log out when you've finished.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Building a shelf",
+   "context": "A girl follows written instructions with her father.",
+   "speakerA": [
+    {
+     "en": "Dad, I'm following the instructions to build this shelf, but I'm stuck.",
+     "level": "B1"
+    },
+    {
+     "en": "Step four. It says to attach the side panels to the base with six screws.",
+     "level": "B1"
+    },
+    {
+     "en": "Which screwdriver should I use?",
+     "level": "B1"
+    },
+    {
+     "en": "Okay, I've done that. What's next?",
+     "level": "B1"
+    },
+    {
+     "en": "It's perfect! Can I put my books on it now?",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Where are you?",
+     "level": "B1"
+    },
+    {
+     "en": "Make sure the panels are straight first, and then tighten the screws.",
+     "level": "B1"
+    },
+    {
+     "en": "The small one with the cross on the end. If you use the wrong one, the screws will be damaged.",
+     "level": "B1"
+    },
+    {
+     "en": "Now stand the shelf up carefully, and check that it doesn't move.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, but put the heavy ones at the bottom.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "A science experiment",
+   "context": "A teacher explains a simple experiment.",
+   "speakerA": [
+    {
+     "en": "Class, today we'll do a simple experiment. Please put on your safety glasses.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes. First, pour fifty millilitres of water into the glass.",
+     "level": "B1"
+    },
+    {
+     "en": "Perfect. Now add a spoonful of salt and stir until it disappears.",
+     "level": "B1"
+    },
+    {
+     "en": "Write down what you see. If you don't understand something, don't be afraid to ask.",
+     "level": "B1"
+    },
+    {
+     "en": "Good idea. Just clean the table when you've finished.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Do we have to wear gloves, too?",
+     "level": "B1"
+    },
+    {
+     "en": "Like this? Is that enough?",
+     "level": "B1"
+    },
+    {
+     "en": "It's dissolving. What should we do next?",
+     "level": "B1"
+    },
+    {
+     "en": "Okay. Can we try it with sugar, too?",
+     "level": "B1"
+    },
+    {
+     "en": "Of course, sir. Thank you.",
+     "level": "B1"
+    }
+   ]
+  }
+ ]
+}

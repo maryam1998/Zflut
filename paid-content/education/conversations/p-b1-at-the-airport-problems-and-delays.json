@@ -1,0 +1,245 @@
+{
+ "topic": "At the Airport: Problems and Delays",
+ "scenarios": [
+  {
+   "scenario": "A delayed flight",
+   "context": "A passenger asks about a flight.",
+   "speakerA": [
+    {
+     "en": "Excuse me, has flight 204 to Istanbul left yet?",
+     "level": "B1"
+    },
+    {
+     "en": "Why has it been delayed?",
+     "level": "B1"
+    },
+    {
+     "en": "Will we get any information?",
+     "level": "B1"
+    },
+    {
+     "en": "Can I get something to eat in the meantime?",
+     "level": "B1"
+    },
+    {
+     "en": "Thank you. That's very helpful.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "No, I'm afraid it has been delayed by two hours.",
+     "level": "B1"
+    },
+    {
+     "en": "There's a technical problem with the plane. It's being checked now.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, the next announcement will be at five o'clock.",
+     "level": "B1"
+    },
+    {
+     "en": "You'll receive a meal voucher at the information desk.",
+     "level": "B1"
+    },
+    {
+     "en": "You're welcome. We're sorry for the delay.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Lost luggage",
+   "context": "A passenger reports a missing suitcase.",
+   "speakerA": [
+    {
+     "en": "Hello. My suitcase didn't arrive on the belt. I think it was lost.",
+     "level": "B1"
+    },
+    {
+     "en": "It's a large blue case with a yellow ribbon on the handle.",
+     "level": "B1"
+    },
+    {
+     "en": "Rome? That's terrible! When will I get it back?",
+     "level": "B1"
+    },
+    {
+     "en": "I only have the clothes I'm wearing.",
+     "level": "B1"
+    },
+    {
+     "en": "That would help. Where do I sign?",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm sorry. What does it look like?",
+     "level": "B1"
+    },
+    {
+     "en": "Let me check the system. It says it was sent to Rome by mistake.",
+     "level": "B1"
+    },
+    {
+     "en": "It'll be delivered to your hotel within two days.",
+     "level": "B1"
+    },
+    {
+     "en": "We can give you some money to buy basic things.",
+     "level": "B1"
+    },
+    {
+     "en": "Here, please. Keep a copy of the form.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "A missed connection",
+   "context": "A family arrives late for their second flight.",
+   "speakerA": [
+    {
+     "en": "Our first flight arrived late, so we missed the connection to Berlin.",
+     "level": "B1"
+    },
+    {
+     "en": "When does it leave?",
+     "level": "B1"
+    },
+    {
+     "en": "Will our bags be moved to the new flight?",
+     "level": "B1"
+    },
+    {
+     "en": "Is it possible to get seats together?",
+     "level": "B1"
+    },
+    {
+     "en": "That's fine. Thank you very much.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Don't worry. You'll be put on the next flight.",
+     "level": "B1"
+    },
+    {
+     "en": "At eight forty. The gate was changed, so go to gate fourteen.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, they'll be transferred automatically.",
+     "level": "B1"
+    },
+    {
+     "en": "I'll try. The plane is nearly full, but I can see two seats at the back.",
+     "level": "B1"
+    },
+    {
+     "en": "Have a safe flight.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Passport control",
+   "context": "An officer asks a traveller some questions.",
+   "speakerA": [
+    {
+     "en": "Good morning. May I see your passport and boarding card?",
+     "level": "B1"
+    },
+    {
+     "en": "What's the purpose of your trip?",
+     "level": "B1"
+    },
+    {
+     "en": "Where will you be staying?",
+     "level": "B1"
+    },
+    {
+     "en": "Thank you. You were told to remove your belt and watch at security, weren't you?",
+     "level": "B1"
+    },
+    {
+     "en": "No, that's all. Enjoy your holiday.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Here you are. I'm travelling with my family.",
+     "level": "B1"
+    },
+    {
+     "en": "We're going on holiday for ten days.",
+     "level": "B1"
+    },
+    {
+     "en": "In a hotel near the beach. I've got the booking here.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, we did. Is there anything else?",
+     "level": "B1"
+    },
+    {
+     "en": "Thank you. Goodbye.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "A cancelled flight",
+   "context": "A student asks for help after a storm.",
+   "speakerA": [
+    {
+     "en": "Excuse me, my flight has been cancelled. What can I do?",
+     "level": "B1"
+    },
+    {
+     "en": "I have an important exam tomorrow. Is there another flight today?",
+     "level": "B1"
+    },
+    {
+     "en": "If I can't get there tonight, I'll miss my exam.",
+     "level": "B1"
+    },
+    {
+     "en": "Will the airline pay for a hotel?",
+     "level": "B1"
+    },
+    {
+     "en": "Thank you. I hope I can still take the exam.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm very sorry. Because of the storm, all flights to the north were cancelled.",
+     "level": "B1"
+    },
+    {
+     "en": "I'm afraid not. The airport will be closed until the morning.",
+     "level": "B1"
+    },
+    {
+     "en": "I understand. I'll put you on the first flight tomorrow at six.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, you'll be given a free room and breakfast.",
+     "level": "B1"
+    },
+    {
+     "en": "Ask your school to contact us. We'll send a letter.",
+     "level": "B1"
+    }
+   ]
+  }
+ ]
+}
