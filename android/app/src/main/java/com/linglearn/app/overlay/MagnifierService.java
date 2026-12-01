@@ -1586,7 +1586,7 @@ public class MagnifierService extends Service {
 
     private final class IconText extends TextView {
         private static final int I_PLAY = 4, I_STOP = 6, I_REPLAY = 8, I_DROP = 10,
-                I_SPEAKER = 14, I_DOC = 15, I_CLOSE = 16, I_PAUSE = 3, I_PIN = 11, I_TRASH = 12, I_REFRESH = 13;
+                I_SPEAKER = 14, I_DOC = 15, I_CLOSE = 16, I_PAUSE = 3, I_PIN = 11, I_TRASH = 12, I_REFRESH = 13, I_CHAT = 17;
         private int icon;
         private String suffix;
         private float iconDp = 18f;
@@ -1628,6 +1628,7 @@ public class MagnifierService extends Service {
                 case "\uD83D\uDCCC": return I_PIN;
                 case "\uD83D\uDDD1": return I_TRASH;
                 case "\u21BB": return I_REFRESH;
+                case "\uD83D\uDCAC": return I_CHAT;
                 default: return 0;
             }
         }
@@ -1712,6 +1713,19 @@ public class MagnifierService extends Service {
                     r.set(5f, 5f, 19f, 19f);
                     p.arcTo(r, -40f, 275f, true);
                     p.moveTo(5.49f, 4.1f); p.lineTo(10.61f, 4.43f); p.lineTo(9.17f, 9.35f);
+                    break;
+                case I_CHAT:   // 💬 حبابِ گفتگو (خطی)
+                    p.moveTo(7f, 5f); p.lineTo(17f, 5f);
+                    p.cubicTo(18.7f, 5f, 20f, 6.3f, 20f, 8f);
+                    p.lineTo(20f, 12.5f);
+                    p.cubicTo(20f, 14.2f, 18.7f, 15.5f, 17f, 15.5f);
+                    p.lineTo(11.5f, 15.5f); p.lineTo(7.5f, 19f); p.lineTo(7.5f, 15.5f);
+                    p.lineTo(7f, 15.5f);
+                    p.cubicTo(5.3f, 15.5f, 4f, 14.2f, 4f, 12.5f);
+                    p.lineTo(4f, 8f);
+                    p.cubicTo(4f, 6.3f, 5.3f, 5f, 7f, 5f);
+                    p.close();
+                    p.moveTo(8.5f, 10.2f); p.lineTo(15.5f, 10.2f);
                     break;
                 case I_CLOSE:
                     p.moveTo(6.5f, 6.5f); p.lineTo(17.5f, 17.5f);
@@ -1840,6 +1854,9 @@ public class MagnifierService extends Service {
         LinearLayout.LayoutParams wrapLp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         wrapLp.setMarginStart(dp(4));
         bar.addView(langWrap, wrapLp);
+        TextView chatBtn = headBtn("\uD83D\uDCAC", v -> openChat());   // 💬 گفتگو با AI درباره‌ی این متن
+        chatBtn.setContentDescription(msg("گفتگو درباره‌ی این متن", "Chat about this text"));
+        bar.addView(chatBtn);
         bar.addView(headBtn("\u2715", v -> clearSelection()));
         bar.setOnTouchListener(new PopupMover());
         popup.addView(bar);
@@ -1966,6 +1983,22 @@ public class MagnifierService extends Service {
     }
 
     private void toggleOpacityRow() { toggleRow(opacityRow); }
+
+    /** 💬 «گفتگو درباره‌ی این متن»: متنِ خوانده‌شده‌ی ذره‌بین را به اپ می‌دهد تا در تب Talk با AI گفتگو شود. */
+    private void openChat() {
+        try {
+            String t = selOrig == null ? "" : selOrig.replaceAll("\\s+", " ").trim();
+            if (t.isEmpty()) {
+                Toast.makeText(this, msg("متنی برای گفتگو نیست", "No text to chat about"), Toast.LENGTH_SHORT).show();
+                return;
+            }
+            if (t.length() > 6000) t = t.substring(0, 6000);
+            boolean ok = PracticeSession.request(this, null, selSrc, t, "text");
+            if (!ok) Toast.makeText(this, msg("باز نشد", "Could not open"), Toast.LENGTH_SHORT).show();
+        } catch (Throwable e) {
+            try { Toast.makeText(this, msg("باز نشد", "Could not open"), Toast.LENGTH_SHORT).show(); } catch (Throwable ignored) {}
+        }
+    }
 
     // 🔁 تکرارِ خوانش: خاموش ← ۲ ← ۳ ← ∞ (همان تنظیمِ حبابِ ترجمه‌ی زنده)
     private int repeatSetting() {

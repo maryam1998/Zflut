@@ -80,13 +80,22 @@ final class PracticeSession {
 
     /** مثلِ بالا + «content» = نمونه‌ای از متنِ ویدیو تا AI بتواند درباره‌ی محتوای آن گفتگو کند. */
     static boolean request(Context ctx, YtMedia.Now np, String srcLang, String content) {
+        return request(ctx, np, srcLang, content, "");
+    }
+
+    /**
+     * مثلِ بالا + «kind»: '' = ویدیو (رفتارِ قبلی) | 'text' = 💬 «گفتگو درباره‌ی متنِ ذره‌بین»
+     * (متنِ خوانده‌شده از صفحه؛ عنوان/کانال/لغت‌های ویدیو نمی‌آید).
+     */
+    static boolean request(Context ctx, YtMedia.Now np, String srcLang, String content, String kind) {
         try {
+            final boolean textKind = "text".equals(kind);
             JSONArray arr = new JSONArray();
             String k = keyOf(np);
             synchronized (LOCK) {
                 // اگر ویدیو عوض شده و هنوز لغتی برایش نزده‌اند، لغت‌های ویدیوی قبلی نباید بیایند
                 boolean same = k.isEmpty() || k.equals(sessionKey);
-                if (same) for (JSONObject o : words.values()) arr.put(o);
+                if (same && !textKind) for (JSONObject o : words.values()) arr.put(o);
             }
             JSONObject p = new JSONObject()
                     .put("title", np == null || np.title == null ? "" : np.title)
@@ -97,6 +106,7 @@ final class PracticeSession {
                     .put("lang", srcLang == null || srcLang.isEmpty() || "auto".equals(srcLang) ? "en" : srcLang)
                     .put("words", arr)
                     .put("content", content == null ? "" : content)
+                    .put("kind", textKind ? "text" : "")
                     .put("at", System.currentTimeMillis());
             SharedPreferences sp = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
             sp.edit().putString(KEY_PENDING, p.toString()).apply();
