@@ -160,6 +160,70 @@
      "level": "A2"
     }
    ]
+  },
+  {
+   "scenario": "A name on a coffee cup",
+   "context": "A barista writes a name on a cup.",
+   "speakerA": [
+    {
+     "en": "Hi! Your name, please?",
+     "level": "A1"
+    },
+    {
+     "en": "Alex, with an X?",
+     "level": "A1"
+    },
+    {
+     "en": "OK. One coffee for Alex!",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "It's Alex.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, A-L-E-X.",
+     "level": "A1"
+    },
+    {
+     "en": "Thank you!",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Tea or coffee",
+   "context": "A host asks a guest.",
+   "speakerA": [
+    {
+     "en": "Do you want tea or coffee?",
+     "level": "A1"
+    },
+    {
+     "en": "With sugar?",
+     "level": "A1"
+    },
+    {
+     "en": "Here is your tea.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I want tea, please.",
+     "level": "A1"
+    },
+    {
+     "en": "No, I don't want sugar.",
+     "level": "A1"
+    },
+    {
+     "en": "Thank you.",
+     "level": "A1"
+    }
+   ]
   }
  ]
 }

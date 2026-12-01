@@ -2,33 +2,33 @@
  "topic": "I Want / I Don't Want",
  "scenarios": [
   {
-   "scenario": "Tea or coffee",
-   "context": "A host asks a guest.",
+   "scenario": "Milk or juice?",
+   "context": "A mother asks her child.",
    "speakerA": [
     {
-     "en": "Do you want tea or coffee?",
+     "en": "Do you want milk or juice?",
      "level": "A1"
     },
     {
-     "en": "With sugar?",
+     "en": "Do you want a banana, too?",
      "level": "A1"
     },
     {
-     "en": "Here is your tea.",
+     "en": "Here you are.",
      "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "I want tea, please.",
+     "en": "I want juice, please.",
      "level": "A1"
     },
     {
-     "en": "No, I don't want sugar.",
+     "en": "No, thank you. I don't want a banana.",
      "level": "A1"
     },
     {
-     "en": "Thank you.",
+     "en": "Thank you, Mom.",
      "level": "A1"
     }
    ]

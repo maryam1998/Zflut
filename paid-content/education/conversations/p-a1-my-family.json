@@ -134,33 +134,33 @@
    ]
   },
   {
-   "scenario": "My husband and my wife",
-   "context": "Two coworkers talk about their partners.",
+   "scenario": "My mom and my dad",
+   "context": "A child talks about her parents.",
    "speakerA": [
     {
-     "en": "Are you married?",
+     "en": "Do you live with your mom and dad?",
      "level": "A1"
     },
     {
-     "en": "Do you have a photo?",
+     "en": "What is your mom's name?",
      "level": "A1"
     },
     {
-     "en": "She is beautiful!",
+     "en": "Is your dad tall?",
      "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "Yes, I am. My wife's name is Laura.",
+     "en": "Yes, I do.",
      "level": "A1"
     },
     {
-     "en": "Yes, here. This is my wife.",
+     "en": "Her name is Anna.",
      "level": "A1"
     },
     {
-     "en": "Thank you!",
+     "en": "Yes, he is very tall.",
      "level": "A1"
     }
    ]

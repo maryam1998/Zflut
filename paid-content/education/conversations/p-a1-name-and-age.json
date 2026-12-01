@@ -134,29 +134,29 @@
    ]
   },
   {
-   "scenario": "A name on a coffee cup",
-   "context": "A barista writes a name on a cup.",
+   "scenario": "A name on my cup",
+   "context": "A teacher writes a child's name on a cup.",
    "speakerA": [
     {
-     "en": "Hi! Your name, please?",
+     "en": "What's your name?",
      "level": "A1"
     },
     {
-     "en": "Alex, with an X?",
+     "en": "How do you spell it?",
      "level": "A1"
     },
     {
-     "en": "OK. One coffee for Alex!",
+     "en": "Here is your cup, Tom.",
      "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "It's Alex.",
+     "en": "My name is Tom.",
      "level": "A1"
     },
     {
-     "en": "Yes, A-L-E-X.",
+     "en": "T-O-M.",
      "level": "A1"
     },
     {

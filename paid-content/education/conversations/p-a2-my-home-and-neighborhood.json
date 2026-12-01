@@ -160,6 +160,38 @@
      "level": "A2"
     }
    ]
+  },
+  {
+   "scenario": "Moving to a new apartment",
+   "context": "Two friends carry boxes.",
+   "speakerA": [
+    {
+     "en": "What's in this box?",
+     "level": "A1"
+    },
+    {
+     "en": "And in that box?",
+     "level": "A1"
+    },
+    {
+     "en": "Where is the table?",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Books and cups.",
+     "level": "A1"
+    },
+    {
+     "en": "A lamp and a clock.",
+     "level": "A1"
+    },
+    {
+     "en": "It's next to the window.",
+     "level": "A1"
+    }
+   ]
   }
  ]
 }

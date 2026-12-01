@@ -160,6 +160,70 @@
      "level": "A2"
     }
    ]
+  },
+  {
+   "scenario": "First day at work",
+   "context": "A new employee meets a coworker.",
+   "speakerA": [
+    {
+     "en": "Good morning! I'm Mina. I'm new.",
+     "level": "A1"
+    },
+    {
+     "en": "Thank you. Where is my desk?",
+     "level": "A1"
+    },
+    {
+     "en": "Great! Thanks, David.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Good morning, Mina. I'm David. Welcome!",
+     "level": "A1"
+    },
+    {
+     "en": "It's here. This is your desk.",
+     "level": "A1"
+    },
+    {
+     "en": "You're welcome.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "In an office",
+   "context": "Two coworkers talk about things on a desk.",
+   "speakerA": [
+    {
+     "en": "What is this?",
+     "level": "A1"
+    },
+    {
+     "en": "And what is that?",
+     "level": "A1"
+    },
+    {
+     "en": "Is it your notebook?",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "It's a pen.",
+     "level": "A1"
+    },
+    {
+     "en": "That is a notebook.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, it is.",
+     "level": "A1"
+    }
+   ]
   }
  ]
 }

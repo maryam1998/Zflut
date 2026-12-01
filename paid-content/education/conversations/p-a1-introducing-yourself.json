@@ -34,33 +34,33 @@
    ]
   },
   {
-   "scenario": "First day at work",
-   "context": "A new employee meets a coworker.",
+   "scenario": "First day at school",
+   "context": "A new child meets a classmate.",
    "speakerA": [
     {
-     "en": "Good morning! I'm Mina. I'm new.",
+     "en": "Hello! I'm Sam. What's your name?",
      "level": "A1"
     },
     {
-     "en": "Thank you. Where is my desk?",
+     "en": "Nice to meet you, Lily.",
      "level": "A1"
     },
     {
-     "en": "Great! Thanks, David.",
+     "en": "Do you want to sit with me?",
      "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "Good morning, Mina. I'm David. Welcome!",
+     "en": "Hi, Sam. My name is Lily.",
      "level": "A1"
     },
     {
-     "en": "It's here. This is your desk.",
+     "en": "Nice to meet you, too.",
      "level": "A1"
     },
     {
-     "en": "You're welcome.",
+     "en": "Yes, please!",
      "level": "A1"
     }
    ]

@@ -2,29 +2,29 @@
  "topic": "What Is This?",
  "scenarios": [
   {
-   "scenario": "In an office",
-   "context": "Two coworkers talk about things on a desk.",
+   "scenario": "In my bag",
+   "context": "Two children look inside a school bag.",
    "speakerA": [
     {
      "en": "What is this?",
      "level": "A1"
     },
     {
-     "en": "And what is that?",
+     "en": "And what is this?",
      "level": "A1"
     },
     {
-     "en": "Is it your notebook?",
+     "en": "Is this your pencil?",
      "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "It's a pen.",
+     "en": "It's a book.",
      "level": "A1"
     },
     {
-     "en": "That is a notebook.",
+     "en": "It's a lunch box.",
      "level": "A1"
     },
     {
@@ -62,33 +62,33 @@
    ]
   },
   {
-   "scenario": "Moving to a new apartment",
-   "context": "Two friends carry boxes.",
+   "scenario": "Toys in a box",
+   "context": "Two children open a toy box.",
    "speakerA": [
     {
-     "en": "What's in this box?",
+     "en": "What is this?",
      "level": "A1"
     },
     {
-     "en": "And in that box?",
+     "en": "What's that red thing?",
      "level": "A1"
     },
     {
-     "en": "Where is the table?",
+     "en": "Can I play with it?",
      "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "Books and cups.",
+     "en": "It's a toy car.",
      "level": "A1"
     },
     {
-     "en": "A lamp and a clock.",
+     "en": "It's a ball.",
      "level": "A1"
     },
     {
-     "en": "It's next to the window.",
+     "en": "Yes, you can.",
      "level": "A1"
     }
    ]

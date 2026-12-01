@@ -160,6 +160,38 @@
      "level": "A2"
     }
    ]
+  },
+  {
+   "scenario": "My husband and my wife",
+   "context": "Two coworkers talk about their partners.",
+   "speakerA": [
+    {
+     "en": "Are you married?",
+     "level": "A1"
+    },
+    {
+     "en": "Do you have a photo?",
+     "level": "A1"
+    },
+    {
+     "en": "She is beautiful!",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, I am. My wife's name is Laura.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, here. This is my wife.",
+     "level": "A1"
+    },
+    {
+     "en": "Thank you!",
+     "level": "A1"
+    }
+   ]
   }
  ]
 }
