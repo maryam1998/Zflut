@@ -541,11 +541,19 @@ class _Session {
   final DateTime updatedAt;
   final List<_Msg> messages;
 
+  /// برچسبِ جلسه: '' = معمولی، 'discuss' = «بحث درباره‌ی ویدیو» (خودکار ذخیره می‌شود).
+  final String tag;
+
+  /// عنوانِ نمایشی (برای جلسه‌های برچسب‌دار = عنوانِ ویدیو).
+  final String title;
+
   const _Session({
     required this.id,
     required this.lang,
     required this.updatedAt,
     required this.messages,
+    this.tag = '',
+    this.title = '',
   });
 
   Map<String, dynamic> toJson() => {
@@ -553,6 +561,8 @@ class _Session {
         'lang': lang,
         'updatedAt': updatedAt.toIso8601String(),
         'messages': messages.map((m) => m.toJson()).toList(),
+        if (tag.isNotEmpty) 'tag': tag,
+        if (title.isNotEmpty) 'title': title,
       };
 
   static _Session? fromJson(Map<String, dynamic> j) {
@@ -572,6 +582,8 @@ class _Session {
       lang: (j['lang'] ?? 'en').toString(),
       updatedAt: at,
       messages: msgs,
+      tag: (j['tag'] ?? '').toString(),
+      title: (j['title'] ?? '').toString(),
     );
   }
 }
@@ -624,6 +636,7 @@ class _HistoryStore {
 String _newId() => DateTime.now().microsecondsSinceEpoch.toString();
 
 String _sessionTitle(_Session s) {
+  if (s.tag.isNotEmpty && s.title.trim().isNotEmpty) return s.title.trim();
   for (final m in s.messages) {
     if (m.role == 'user' && m.text.trim().isNotEmpty) {
       return m.text.trim().replaceAll(RegExp(r'\s+'), ' ');
@@ -972,9 +985,38 @@ class _HistoryListState extends ConsumerState<_HistoryList> {
                           fontWeight: FontWeight.w700,
                         ),
                       ),
-                      Text(
-                        '${langDisplayName(context, x.lang)} · ${_timeLabel(x.updatedAt)}',
-                        style: TextStyle(color: c.inkSoft, fontSize: 11),
+                      Row(
+                        children: [
+                          if (x.tag == 'discuss')
+                            Container(
+                              margin: const EdgeInsetsDirectional.only(end: 6),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 7, vertical: 1),
+                              decoration: BoxDecoration(
+                                color: c.teal.withOpacity(0.12),
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Text(
+                                Localizations.localeOf(context).languageCode ==
+                                        'fa'
+                                    ? '🎬 بحث (گفتگو)'
+                                    : '🎬 Discussion',
+                                style: TextStyle(
+                                  color: c.teal,
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                          Flexible(
+                            child: Text(
+                              '${langDisplayName(context, x.lang)} · ${_timeLabel(x.updatedAt)}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(color: c.inkSoft, fontSize: 11),
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
@@ -1112,6 +1154,8 @@ class _ChatPaneState extends ConsumerState<_ChatPane> {
   String _sessionId = '';
   bool _inHistory = false;
   DateTime? _syncedAt;
+  String _tag = ''; // برچسبِ جلسه ('discuss' = بحث درباره‌ی ویدیو)
+  String _tagTitle = ''; // عنوانِ ویدیو برای نمایش در تاریخچه
 
   // انتخاب/حذفِ پیام‌ها
   bool _selectMode = false;
@@ -1144,6 +1188,8 @@ class _ChatPaneState extends ConsumerState<_ChatPane> {
       _messages = s?.messages ?? [];
       _inHistory = s != null;
       _syncedAt = s?.updatedAt;
+      _tag = s?.tag ?? '';
+      _tagTitle = s?.title ?? '';
       _persona = PersonaStore.byId(ls, PersonaStore.forSession(ls, _sessionId));
       return;
     }
@@ -1164,6 +1210,8 @@ class _ChatPaneState extends ConsumerState<_ChatPane> {
     final hs = _HistoryStore.find(ls, _sessionId);
     _inHistory = hs != null;
     _syncedAt = hs?.updatedAt;
+    _tag = hs?.tag ?? '';
+    _tagTitle = hs?.title ?? '';
     // اگر فقط پیامِ خوش‌آمد هست، با زبانِ فعلی بازسازی شود
     // کاربرِ قدیمی (که قبلاً گفتگو داشته) دیگر «بارِ اول» حساب نمی‌شود
     if (!_introSeen &&
@@ -1199,6 +1247,9 @@ class _ChatPaneState extends ConsumerState<_ChatPane> {
       });
       _setChatLang(l.lang);
       _clearChat();
+      // 🎬 «بحث درباره‌ی این ویدیو»: با اولین پیام (حتی فقط شروعِ AI) خودکار در تاریخچه ذخیره می‌شود و برچسب «بحث» می‌خورد
+      _tag = l.discuss ? 'discuss' : '';
+      _tagTitle = l.discuss ? l.title : '';
       // _callMode تا پیش از اجرای _chatOpener (پس‌فریم) true می‌شود و آن را رد می‌کند
       setState(() => _callNonce++);
       _setCallMode(true);
@@ -1432,7 +1483,11 @@ class _ChatPaneState extends ConsumerState<_ChatPane> {
       if (_messages.any((m) => !m.isWelcome)) _markIntroSeen();
     }
     // 🎥 گفتگوی «تمرین از ویدیو» خودکار در تاریخچه ذخیره می‌شود (بدون زدنِ دکمه‌ی ذخیره)
-    if (!_embedded && !_inHistory && _persona.id == VideoPractice.personaId && _hasUserMsg) {
+    if (!_embedded &&
+        !_inHistory &&
+        _persona.id == VideoPractice.personaId &&
+        (_hasUserMsg ||
+            (_tag == 'discuss' && _messages.any((m) => !m.isWelcome)))) {
       _inHistory = true;
     }
     if (history && _inHistory) _syncHistory();
@@ -1458,6 +1513,8 @@ class _ChatPaneState extends ConsumerState<_ChatPane> {
         lang: _activeLang(),
         updatedAt: now,
         messages: real,
+        tag: _tag,
+        title: _tagTitle,
       ),
     );
     _inHistory = true;
@@ -2412,6 +2469,8 @@ Now respond to: "$sentence"
       _sessionId = _newId(); // مکالمه‌ی جدید = جلسه‌ی جدید؛ قبلی (اگر ذخیره شده) می‌ماند
       _inHistory = false;
       _syncedAt = null;
+      _tag = '';
+      _tagTitle = '';
       _selectMode = false;
       _sel.clear();
       _messages = _freshMessages(_activeLang());

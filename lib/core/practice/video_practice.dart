@@ -177,7 +177,18 @@ extension VideoLessonPersona on VideoPractice {
 class VideoPracticeLaunch {
   final String personaId;
   final String lang;
-  const VideoPracticeLaunch({required this.personaId, required this.lang});
+
+  /// true = «بحث درباره‌ی این ویدیو»: گفتگو خودکار در تاریخچه ذخیره می‌شود و برچسب «بحث» می‌خورد.
+  final bool discuss;
+
+  /// عنوانِ ویدیو (برای نمایش در تاریخچه).
+  final String title;
+  const VideoPracticeLaunch({
+    required this.personaId,
+    required this.lang,
+    this.discuss = false,
+    this.title = '',
+  });
 }
 
 /// روی کلِ اپ می‌نشیند (مثل FreeLimitHost). اگر درخواستی نباشد، فقط child را برمی‌گرداند.
@@ -238,7 +249,11 @@ class _VideoPracticeHostState extends State<VideoPracticeHost> {
       PersonaStore.upsert(ls, p);
       PersonaStore.setActive(ls, p.id);
       VideoPractice.launch.value = VideoPracticeLaunch(
-          personaId: p.id, lang: lesson != null ? lesson.lang : req.lang);
+        personaId: p.id,
+        lang: lesson != null ? lesson.lang : req.lang,
+        discuss: lesson == null,
+        title: lesson == null ? VideoPractice._clean(req.title, 120) : '',
+      );
       widget.router?.go('/speaking');
     } catch (_) {
       // خطا فقط همین دکمه را بی‌اثر می‌کند
