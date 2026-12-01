@@ -192,6 +192,38 @@
      "level": "A1"
     }
    ]
+  },
+  {
+   "scenario": "Meeting a new neighbor",
+   "context": "Two neighbors meet for the first time.",
+   "speakerA": [
+    {
+     "en": "Hello! I'm Sara. I live in 5B.",
+     "level": "A1"
+    },
+    {
+     "en": "Nice to meet you, Ali. Are you new here?",
+     "level": "A1"
+    },
+    {
+     "en": "Welcome! I'm happy to meet you.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Hi Sara! I'm Ali. Nice to meet you.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, I am. I live in 6B.",
+     "level": "A1"
+    },
+    {
+     "en": "Thank you. See you soon!",
+     "level": "A1"
+    }
+   ]
   }
  ]
 }

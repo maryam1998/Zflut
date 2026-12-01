@@ -2,33 +2,33 @@
  "topic": "Introducing Yourself",
  "scenarios": [
   {
-   "scenario": "Meeting a new neighbor",
-   "context": "Two neighbors meet for the first time.",
+   "scenario": "A new friend next door",
+   "context": "Two children meet next door.",
    "speakerA": [
     {
-     "en": "Hello! I'm Sara. I live in 5B.",
+     "en": "Hi! Are you new here?",
      "level": "A1"
     },
     {
-     "en": "Nice to meet you, Ali. Are you new here?",
+     "en": "I'm Ben. I live next door.",
      "level": "A1"
     },
     {
-     "en": "Welcome! I'm happy to meet you.",
+     "en": "Do you want to play?",
      "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "Hi Sara! I'm Ali. Nice to meet you.",
+     "en": "Yes, I am. I'm Sara.",
      "level": "A1"
     },
     {
-     "en": "Yes, I am. I live in 6B.",
+     "en": "Nice to meet you, Ben.",
      "level": "A1"
     },
     {
-     "en": "Thank you. See you soon!",
+     "en": "Yes, I do!",
      "level": "A1"
     }
    ]
@@ -66,97 +66,97 @@
    ]
   },
   {
-   "scenario": "In a language class",
-   "context": "Two students meet on the first day.",
+   "scenario": "The first day of class",
+   "context": "Two children meet in class.",
    "speakerA": [
     {
-     "en": "Hello! I'm Lina. I'm from Spain.",
+     "en": "Hello! What's your name?",
      "level": "A1"
     },
     {
-     "en": "Nice to meet you, Omar.",
+     "en": "I'm Nina. Nice to meet you.",
      "level": "A1"
     },
     {
-     "en": "Yes, I am. And you?",
+     "en": "Let's be friends.",
      "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "Hi Lina! I'm Omar. I'm from Egypt.",
+     "en": "My name is Omar.",
      "level": "A1"
     },
     {
-     "en": "Nice to meet you too. Are you a student?",
+     "en": "Nice to meet you, too.",
      "level": "A1"
     },
     {
-     "en": "Yes, I am. I like English.",
+     "en": "OK!",
      "level": "A1"
     }
    ]
   },
   {
-   "scenario": "At a party",
-   "context": "Two guests talk at a party.",
+   "scenario": "At a children's party",
+   "context": "Two children meet at a party.",
    "speakerA": [
     {
-     "en": "Hi! I'm Tom. What's your name?",
+     "en": "Hi! What's your name?",
      "level": "A1"
     },
     {
-     "en": "Nice to meet you, Nora. Do you know Anna?",
+     "en": "Nice to meet you. Do you like cake?",
      "level": "A1"
     },
     {
-     "en": "She is my friend too!",
+     "en": "Me too. Let's play.",
      "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "Hi Tom. My name is Nora.",
+     "en": "I'm Jack.",
      "level": "A1"
     },
     {
-     "en": "Yes, she is my friend.",
+     "en": "Yes, I love cake!",
      "level": "A1"
     },
     {
-     "en": "That's nice!",
+     "en": "OK!",
      "level": "A1"
     }
    ]
   },
   {
-   "scenario": "An online class",
-   "context": "Two people check their sound at the start of a video class.",
+   "scenario": "Hello, teacher!",
+   "context": "A child says hello in class.",
    "speakerA": [
     {
-     "en": "Hello, everyone. I'm Paul.",
+     "en": "Good morning, teacher!",
      "level": "A1"
     },
     {
-     "en": "Yes, I can hear you. Can you hear me?",
+     "en": "My name is Leo.",
      "level": "A1"
     },
     {
-     "en": "Nice to meet you too.",
+     "en": "Nice to meet you, too.",
      "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "Hello, Paul. I'm Eva. Can you hear me?",
+     "en": "Good morning! What's your name?",
      "level": "A1"
     },
     {
-     "en": "Yes, I can. Nice to meet you.",
+     "en": "Nice to meet you, Leo.",
      "level": "A1"
     },
     {
-     "en": "Okay, let's start.",
+     "en": "Sit down, please.",
      "level": "A1"
     }
    ]

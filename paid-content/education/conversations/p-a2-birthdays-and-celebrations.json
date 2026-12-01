@@ -192,6 +192,38 @@
      "level": "A1"
     }
    ]
+  },
+  {
+   "scenario": "At a party",
+   "context": "Two guests talk at a party.",
+   "speakerA": [
+    {
+     "en": "Hi! I'm Tom. What's your name?",
+     "level": "A1"
+    },
+    {
+     "en": "Nice to meet you, Nora. Do you know Anna?",
+     "level": "A1"
+    },
+    {
+     "en": "She is my friend too!",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Hi Tom. My name is Nora.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, she is my friend.",
+     "level": "A1"
+    },
+    {
+     "en": "That's nice!",
+     "level": "A1"
+    }
+   ]
   }
  ]
 }

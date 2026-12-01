@@ -160,6 +160,38 @@
      "level": "A2"
     }
    ]
+  },
+  {
+   "scenario": "An online class",
+   "context": "Two people check their sound at the start of a video class.",
+   "speakerA": [
+    {
+     "en": "Hello, everyone. I'm Paul.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, I can hear you. Can you hear me?",
+     "level": "A1"
+    },
+    {
+     "en": "Nice to meet you too.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Hello, Paul. I'm Eva. Can you hear me?",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, I can. Nice to meet you.",
+     "level": "A1"
+    },
+    {
+     "en": "Okay, let's start.",
+     "level": "A1"
+    }
+   ]
   }
  ]
 }

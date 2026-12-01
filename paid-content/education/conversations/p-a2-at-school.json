@@ -160,6 +160,38 @@
      "level": "A2"
     }
    ]
+  },
+  {
+   "scenario": "In a language class",
+   "context": "Two students meet on the first day.",
+   "speakerA": [
+    {
+     "en": "Hello! I'm Lina. I'm from Spain.",
+     "level": "A1"
+    },
+    {
+     "en": "Nice to meet you, Omar.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, I am. And you?",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Hi Lina! I'm Omar. I'm from Egypt.",
+     "level": "A1"
+    },
+    {
+     "en": "Nice to meet you too. Are you a student?",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, I am. I like English.",
+     "level": "A1"
+    }
+   ]
   }
  ]
 }

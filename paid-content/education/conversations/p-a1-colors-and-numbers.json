@@ -2,33 +2,33 @@
  "topic": "Colors and Numbers",
  "scenarios": [
   {
-   "scenario": "Buying apples",
-   "context": "A customer buys fruit.",
+   "scenario": "Apples and bananas",
+   "context": "Two children look at fruit.",
    "speakerA": [
     {
-     "en": "Hello! How many apples do you want?",
+     "en": "How many apples do you see?",
      "level": "A1"
     },
     {
-     "en": "Red or green?",
+     "en": "What color are they?",
      "level": "A1"
     },
     {
-     "en": "Here you are. That's two dollars.",
+     "en": "And the bananas?",
      "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "Five apples, please.",
+     "en": "I see five.",
      "level": "A1"
     },
     {
-     "en": "Red, please.",
+     "en": "They are red.",
      "level": "A1"
     },
     {
-     "en": "Thank you.",
+     "en": "They are yellow.",
      "level": "A1"
     }
    ]

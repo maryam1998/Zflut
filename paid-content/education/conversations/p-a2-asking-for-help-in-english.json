@@ -160,6 +160,34 @@
      "level": "A2"
     }
    ]
+  },
+  {
+   "scenario": "A lost bag",
+   "context": "Someone finds a bag in a room.",
+   "speakerA": [
+    {
+     "en": "Excuse me, is this your bag?",
+     "level": "A1"
+    },
+    {
+     "en": "Is that your bag?",
+     "level": "A1"
+    },
+    {
+     "en": "You're welcome.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "No, it isn't. My bag is black.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, it is! Thank you!",
+     "level": "A1"
+    }
+   ]
   }
  ]
 }

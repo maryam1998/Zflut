@@ -34,33 +34,33 @@
    ]
   },
   {
-   "scenario": "Dinner plans",
-   "context": "Two people choose dinner.",
+   "scenario": "What's for dinner?",
+   "context": "A child and Mom choose dinner.",
    "speakerA": [
     {
-     "en": "What do you want for dinner?",
+     "en": "What's for dinner, Mom?",
      "level": "A1"
     },
     {
-     "en": "I don't want chicken. I want fish.",
+     "en": "I want pasta, please.",
      "level": "A1"
     },
     {
-     "en": "Great! Let's cook.",
+     "en": "Thank you!",
      "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "I want rice and chicken.",
+     "en": "Do you want rice or pasta?",
      "level": "A1"
     },
     {
-     "en": "OK, fish is good. I want fish too.",
+     "en": "OK. Dinner is ready at six.",
      "level": "A1"
     },
     {
-     "en": "Good idea.",
+     "en": "You're welcome.",
      "level": "A1"
     }
    ]
@@ -98,33 +98,33 @@
    ]
   },
   {
-   "scenario": "Weekend plans",
-   "context": "Two friends plan a day.",
+   "scenario": "Let's play on Saturday",
+   "context": "Two friends plan to play.",
    "speakerA": [
     {
-     "en": "What do you want to do today?",
+     "en": "What do you want to do on Saturday?",
      "level": "A1"
     },
     {
-     "en": "I want to go to the park.",
+     "en": "Good idea! Can I bring my ball?",
      "level": "A1"
     },
     {
-     "en": "OK, let's go tomorrow.",
+     "en": "See you at ten.",
      "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "I want to stay home.",
+     "en": "I want to go to the park.",
      "level": "A1"
     },
     {
-     "en": "I don't want to walk. I'm tired.",
+     "en": "Yes, please.",
      "level": "A1"
     },
     {
-     "en": "Good, thank you.",
+     "en": "See you!",
      "level": "A1"
     }
    ]

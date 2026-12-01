@@ -160,6 +160,70 @@
      "level": "A2"
     }
    ]
+  },
+  {
+   "scenario": "Dinner plans",
+   "context": "Two people choose dinner.",
+   "speakerA": [
+    {
+     "en": "What do you want for dinner?",
+     "level": "A1"
+    },
+    {
+     "en": "I don't want chicken. I want fish.",
+     "level": "A1"
+    },
+    {
+     "en": "Great! Let's cook.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I want rice and chicken.",
+     "level": "A1"
+    },
+    {
+     "en": "OK, fish is good. I want fish too.",
+     "level": "A1"
+    },
+    {
+     "en": "Good idea.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Weekend plans",
+   "context": "Two friends plan a day.",
+   "speakerA": [
+    {
+     "en": "What do you want to do today?",
+     "level": "A1"
+    },
+    {
+     "en": "I want to go to the park.",
+     "level": "A1"
+    },
+    {
+     "en": "OK, let's go tomorrow.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I want to stay home.",
+     "level": "A1"
+    },
+    {
+     "en": "I don't want to walk. I'm tired.",
+     "level": "A1"
+    },
+    {
+     "en": "Good, thank you.",
+     "level": "A1"
+    }
+   ]
   }
  ]
 }

@@ -192,6 +192,38 @@
      "level": "A1"
     }
    ]
+  },
+  {
+   "scenario": "Buying apples",
+   "context": "A customer buys fruit.",
+   "speakerA": [
+    {
+     "en": "Hello! How many apples do you want?",
+     "level": "A1"
+    },
+    {
+     "en": "Red or green?",
+     "level": "A1"
+    },
+    {
+     "en": "Here you are. That's two dollars.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Five apples, please.",
+     "level": "A1"
+    },
+    {
+     "en": "Red, please.",
+     "level": "A1"
+    },
+    {
+     "en": "Thank you.",
+     "level": "A1"
+    }
+   ]
   }
  ]
 }
