@@ -1,0 +1,285 @@
+{
+  "topic": "AI and the Future of Work",
+  "scenarios": [
+    {
+      "scenario": "Is my job at risk?",
+      "context": "Two colleagues in a marketing agency talk about new AI software.",
+      "speakerA": [
+        {
+          "en": "Have you seen the new AI tool the management is testing? It wrote a whole campaign draft in under a minute.",
+          "level": "B2"
+        },
+        {
+          "en": "I wouldn't panic yet. The draft was fast, but it had no real understanding of our client's brand.",
+          "level": "B2"
+        },
+        {
+          "en": "That's likely, but history suggests that technology tends to change jobs rather than simply remove them.",
+          "level": "B2"
+        },
+        {
+          "en": "Which is why we should be learning how to use these tools instead of ignoring them.",
+          "level": "B2"
+        },
+        {
+          "en": "Exactly. Had I started experimenting earlier, I'd already be saving hours every week.",
+          "level": "B2"
+        },
+        {
+          "en": "I'll draft an email this afternoon. Would you be willing to sign it with me?",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I have, and frankly it worries me. If it keeps improving at this rate, some of our tasks will have been automated within a few years.",
+          "level": "B2"
+        },
+        {
+          "en": "That's a fair point. Still, what concerns me is that junior roles might disappear first, since they involve the most routine work.",
+          "level": "B2"
+        },
+        {
+          "en": "Maybe so, although the transition could be painful for those who aren't given time to adapt.",
+          "level": "B2"
+        },
+        {
+          "en": "Agreed. I'd rather be the person who directs the software than the one it replaces.",
+          "level": "B2"
+        },
+        {
+          "en": "Then let's ask management for a training session. It's better to be proactive than to wait for decisions to be made for us.",
+          "level": "B2"
+        },
+        {
+          "en": "Certainly. The more of us who ask, the harder it will be to ignore.",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "Introducing AI tools in a company",
+      "context": "A manager and a team leader discuss using an AI assistant for customer enquiries.",
+      "speakerA": [
+        {
+          "en": "As you know, we're considering introducing an AI assistant to handle customer enquiries. What's your view as team leader?",
+          "level": "B2"
+        },
+        {
+          "en": "That's what the supplier claims. However, I'm concerned about how customers will react to talking to a machine.",
+          "level": "B2"
+        },
+        {
+          "en": "Good point. We could make that option clearly visible from the start.",
+          "level": "B2"
+        },
+        {
+          "en": "How long would you suggest the pilot should last?",
+          "level": "B2"
+        },
+        {
+          "en": "And what about staff? Some people are bound to feel that their jobs are being threatened.",
+          "level": "B2"
+        },
+        {
+          "en": "I agree. I'll arrange a meeting next week where everyone can raise their concerns.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I'm cautiously positive. It could deal with the repetitive questions, which would free my team to handle the complex cases.",
+          "level": "B2"
+        },
+        {
+          "en": "Many people don't mind, provided they can reach a human being whenever they want to.",
+          "level": "B2"
+        },
+        {
+          "en": "We should also run a pilot before the full launch, so that any problems are identified early.",
+          "level": "B2"
+        },
+        {
+          "en": "Three months would be reasonable. By then we'd have enough data to compare satisfaction levels.",
+          "level": "B2"
+        },
+        {
+          "en": "That's why communication is crucial. If we explain the plan openly, there'll be less resistance.",
+          "level": "B2"
+        },
+        {
+          "en": "Excellent. I'd also suggest that no one be made redundant because of the pilot.",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "Retraining and new skills",
+      "context": "A career adviser meets a worker whose job is being automated.",
+      "speakerA": [
+        {
+          "en": "Thanks for coming in. You mentioned that your role as a data-entry clerk is being automated?",
+          "level": "B2"
+        },
+        {
+          "en": "That must be unsettling. Have you thought about what you'd like to do next?",
+          "level": "B2"
+        },
+        {
+          "en": "Your attention to detail and your experience with databases are valuable. Many firms need people who can check and manage AI-generated data.",
+          "level": "B2"
+        },
+        {
+          "en": "A short course in data analysis would help. Some are funded by the government for people in your situation.",
+          "level": "B2"
+        },
+        {
+          "en": "Around six months if you study part-time. By the time you finish, you'll have built a portfolio of real projects.",
+          "level": "B2"
+        },
+        {
+          "en": "Most learners feel that way at first. Having someone to study with can make a big difference.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Yes, the company announced that most of the work will be done by software by the end of the year.",
+          "level": "B2"
+        },
+        {
+          "en": "Not really. I've only ever done office work, so I'm not sure where my skills would be useful.",
+          "level": "B2"
+        },
+        {
+          "en": "I hadn't considered that. Would I need any further qualifications?",
+          "level": "B2"
+        },
+        {
+          "en": "That sounds promising. How long would it take to complete?",
+          "level": "B2"
+        },
+        {
+          "en": "I'd be nervous about going back to study after so many years, but I suppose it's worth the effort.",
+          "level": "B2"
+        },
+        {
+          "en": "Then I'd like to sign up for the information session. Can you tell me when the next one is?",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "Bias in hiring algorithms",
+      "context": "Two university students prepare a presentation about AI and fairness.",
+      "speakerA": [
+        {
+          "en": "Did you read the article about the company whose hiring software rejected women more often than men?",
+          "level": "B2"
+        },
+        {
+          "en": "So the system simply copied the existing bias, which is exactly what worries me about using AI for important decisions.",
+          "level": "B2"
+        },
+        {
+          "en": "Only if the people running it are willing to look for the problem. Many companies treat their software as a black box.",
+          "level": "B2"
+        },
+        {
+          "en": "I'd go further and say that no candidate should be rejected without a human having reviewed the case.",
+          "level": "B2"
+        },
+        {
+          "en": "Perhaps, but fairness is worth the cost. Were the system to make an error, the consequences for someone's career could be serious.",
+          "level": "B2"
+        },
+        {
+          "en": "Exactly. Whoever designs these tools should be held responsible for what they do.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Yes, apparently it had been trained on ten years of data from a workforce that was mostly male.",
+          "level": "B2"
+        },
+        {
+          "en": "But isn't human recruitment biased as well? At least an algorithm can be tested and corrected.",
+          "level": "B2"
+        },
+        {
+          "en": "True. Regulation might be the answer, requiring firms to explain how their systems reach decisions.",
+          "level": "B2"
+        },
+        {
+          "en": "That seems reasonable, although it would make the process slower and more expensive.",
+          "level": "B2"
+        },
+        {
+          "en": "I can't argue with that. It's not just about efficiency; it's about accountability.",
+          "level": "B2"
+        },
+        {
+          "en": "Then we agree more than I expected. Shall we use this case in our presentation?",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "Human skills in an automated workplace",
+      "context": "A radio host interviews an expert on the future of employment.",
+      "speakerA": [
+        {
+          "en": "Welcome to the programme. Many people fear that machines will make human skills worthless. Do you share that fear?",
+          "level": "B2"
+        },
+        {
+          "en": "Could you give an example of a job where those qualities are essential?",
+          "level": "B2"
+        },
+        {
+          "en": "So the future might be a partnership between people and technology.",
+          "level": "B2"
+        },
+        {
+          "en": "What advice would you give to young people choosing a career today?",
+          "level": "B2"
+        },
+        {
+          "en": "Some argue that we'll all be working shorter weeks as a result of automation. Do you think that's realistic?",
+          "level": "B2"
+        },
+        {
+          "en": "That's a big condition. Finally, are you optimistic about the next twenty years?",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Not at all. What machines can't easily replicate is empathy, creativity and the ability to handle unexpected situations.",
+          "level": "B2"
+        },
+        {
+          "en": "Nursing is a good one. A system can monitor a patient's heart rate, but it can't comfort a frightened family.",
+          "level": "B2"
+        },
+        {
+          "en": "Precisely. The most successful organisations will be those that combine technical efficiency with human judgement.",
+          "level": "B2"
+        },
+        {
+          "en": "Focus on skills that transfer between roles, such as communication, problem-solving and learning how to learn.",
+          "level": "B2"
+        },
+        {
+          "en": "It's possible, provided the benefits are shared fairly rather than going only to company owners.",
+          "level": "B2"
+        },
+        {
+          "en": "Cautiously, yes. If we invest in education now, we'll be in a much stronger position when the changes arrive.",
+          "level": "B2"
+        }
+      ]
+    }
+  ]
+}

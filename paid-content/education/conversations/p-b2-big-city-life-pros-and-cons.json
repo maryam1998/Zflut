@@ -1,0 +1,285 @@
+{
+  "topic": "Big-City Life: Pros and Cons",
+  "scenarios": [
+    {
+      "scenario": "Moving to the city for a job",
+      "context": "Two friends talk about a job offer in the capital.",
+      "speakerA": [
+        {
+          "en": "I've been offered a position in the capital, but I'm torn. I've lived in a small town all my life.",
+          "level": "B2"
+        },
+        {
+          "en": "The salary is considerably higher, and there are far more opportunities to progress in my field.",
+          "level": "B2"
+        },
+        {
+          "en": "Mostly my family and the sense that everybody knows everybody. I'm afraid I'll feel like a stranger.",
+          "level": "B2"
+        },
+        {
+          "en": "Is that how you eventually made friends?",
+          "level": "B2"
+        },
+        {
+          "en": "That's encouraging. I suppose I could go home at weekends if things got difficult.",
+          "level": "B2"
+        },
+        {
+          "en": "You're right. I think I'll accept the offer and review the situation after a year.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "That's a big step. What attracts you most about the job?",
+          "level": "B2"
+        },
+        {
+          "en": "Those are strong reasons. Have you thought about what you might miss?",
+          "level": "B2"
+        },
+        {
+          "en": "It can feel that way at first. When I moved here, I wish I'd joined a club or a class earlier.",
+          "level": "B2"
+        },
+        {
+          "en": "Yes. A weekly football group introduced me to people from all kinds of backgrounds.",
+          "level": "B2"
+        },
+        {
+          "en": "You could, and many people do. If it doesn't work out, you'll at least have gained valuable experience.",
+          "level": "B2"
+        },
+        {
+          "en": "A sensible plan. And you'll always have a spare bed at my place while you look for a flat.",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "Housing costs and the daily commute",
+      "context": "Two colleagues complain about rents and travel in a big city.",
+      "speakerA": [
+        {
+          "en": "How was your journey in this morning? You look exhausted.",
+          "level": "B2"
+        },
+        {
+          "en": "That's awful. Couldn't you move somewhere closer to the centre?",
+          "level": "B2"
+        },
+        {
+          "en": "It's the same story everywhere. Wages haven't kept pace with housing costs.",
+          "level": "B2"
+        },
+        {
+          "en": "Some companies are letting employees work from home a few days a week. Could you do that?",
+          "level": "B2"
+        },
+        {
+          "en": "Perhaps the city should be investing more in affordable housing and reliable public transport.",
+          "level": "B2"
+        },
+        {
+          "en": "Well, at least you've found a partial solution. Do you want to grab a coffee before the meeting?",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Terrible. The train was cancelled, so I had to take two buses, and the whole trip took almost two hours.",
+          "level": "B2"
+        },
+        {
+          "en": "I'd love to, but rents are so high that I can barely afford my current place, let alone a flat in the middle of town.",
+          "level": "B2"
+        },
+        {
+          "en": "Exactly. A lot of my colleagues share flats well into their thirties simply because there's no alternative.",
+          "level": "B2"
+        },
+        {
+          "en": "Two days a week, yes. It has made a real difference, though I miss the contact with colleagues.",
+          "level": "B2"
+        },
+        {
+          "en": "It certainly should. Were the trains more dependable, I wouldn't mind living further out.",
+          "level": "B2"
+        },
+        {
+          "en": "Gladly. I need it after that journey.",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "Noise, pollution and green space",
+      "context": "Two neighbours discuss problems in their area and what to do about them.",
+      "speakerA": [
+        {
+          "en": "Did you manage to sleep last night? The roadworks outside went on until after midnight.",
+          "level": "B2"
+        },
+        {
+          "en": "What worries me more is the air quality. My daughter's asthma has got worse since we moved here.",
+          "level": "B2"
+        },
+        {
+          "en": "They've promised a low-emission zone, but nothing has been done so far.",
+          "level": "B2"
+        },
+        {
+          "en": "I'd be happy to organise one. We could also ask for more trees and a small park on the empty plot nearby.",
+          "level": "B2"
+        },
+        {
+          "en": "I read something similar. Even a few trees can lower the temperature in summer.",
+          "level": "B2"
+        },
+        {
+          "en": "Yes, let's. The sooner we start, the sooner the council will have to respond.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Hardly at all. It's one of the disadvantages of living in a busy area, I'm afraid.",
+          "level": "B2"
+        },
+        {
+          "en": "I'm sorry to hear that. The council has been criticised for not doing enough to reduce traffic in residential streets.",
+          "level": "B2"
+        },
+        {
+          "en": "Campaigning might be the only way to get action. A petition signed by the whole street would carry weight.",
+          "level": "B2"
+        },
+        {
+          "en": "Green spaces make a huge difference. Studies have shown that they reduce stress and bring neighbours together.",
+          "level": "B2"
+        },
+        {
+          "en": "Then it's worth fighting for. Shall we knock on a few doors this weekend?",
+          "level": "B2"
+        },
+        {
+          "en": "I'll prepare a draft of the petition tonight and send it to you for comments.",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "Community and loneliness",
+      "context": "Two colleagues talk about how hard it is to know people in a big city.",
+      "speakerA": [
+        {
+          "en": "I've lived in this building for three years and I still don't know my neighbours' names. Isn't that strange?",
+          "level": "B2"
+        },
+        {
+          "en": "Sometimes I feel that I'm surrounded by thousands of people and yet completely alone.",
+          "level": "B2"
+        },
+        {
+          "en": "What do you think could change that?",
+          "level": "B2"
+        },
+        {
+          "en": "That sounds wonderful. Does it attract many people?",
+          "level": "B2"
+        },
+        {
+          "en": "I'd like to come, if that's all right. I could bring a dessert.",
+          "level": "B2"
+        },
+        {
+          "en": "Thank you. I should have taken the initiative years ago instead of waiting for someone else to invite me.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Not really. In big cities people tend to keep to themselves, partly because everyone is so busy.",
+          "level": "B2"
+        },
+        {
+          "en": "Many city dwellers say the same. It's possible to be lonely even when you're never physically by yourself.",
+          "level": "B2"
+        },
+        {
+          "en": "Small things, perhaps. Our neighbourhood has started a monthly dinner where residents bring a dish from their own culture.",
+          "level": "B2"
+        },
+        {
+          "en": "More than the organisers expected. Some residents who had never spoken before are now close friends.",
+          "level": "B2"
+        },
+        {
+          "en": "Of course you can. The more diverse the table, the better the evening.",
+          "level": "B2"
+        },
+        {
+          "en": "It's never too late. Many people feel the same way and are only waiting for someone to make the first move.",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "Small town or big city for a family?",
+      "context": "A couple decides where to settle before their first baby is born.",
+      "speakerA": [
+        {
+          "en": "We need to decide where to settle before the baby arrives. Part of me wants to stay in the city, and part of me doesn't.",
+          "level": "B2"
+        },
+        {
+          "en": "True, but the flat is small, and we can't afford a larger one without moving to the outskirts.",
+          "level": "B2"
+        },
+        {
+          "en": "On the other hand, there would be fewer cultural activities, and I'd have a long commute.",
+          "level": "B2"
+        },
+        {
+          "en": "Possibly. I'd need to discuss it with my manager before we make any commitments.",
+          "level": "B2"
+        },
+        {
+          "en": "And what if we move and regret it? It isn't easy to reverse a decision like this.",
+          "level": "B2"
+        },
+        {
+          "en": "That's a sensible compromise. It would give us time to see how we adapt.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I know. The schools here are excellent, and we're close to your work and my parents.",
+          "level": "B2"
+        },
+        {
+          "en": "A house with a garden in a smaller town would give the child more space to play outdoors.",
+          "level": "B2"
+        },
+        {
+          "en": "Would you be able to work remotely a couple of days a week? That would make it much more manageable.",
+          "level": "B2"
+        },
+        {
+          "en": "It would be wise to find that out first. Everything else depends on it.",
+          "level": "B2"
+        },
+        {
+          "en": "That's the risk with any big choice. We could rent for a year before buying anything.",
+          "level": "B2"
+        },
+        {
+          "en": "Exactly. Whichever we choose, we'll be doing it together, and that's what matters.",
+          "level": "B2"
+        }
+      ]
+    }
+  ]
+}
