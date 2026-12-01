@@ -16,6 +16,14 @@
     {
      "en": "I don't sleep well.",
      "level": "A1"
+    },
+    {
+     "en": "Do you want water?",
+     "level": "A1"
+    },
+    {
+     "en": "Do you want to sit down?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "Go home and rest.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, please.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, thank you. I feel better.",
      "level": "A1"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "Let's eat lunch.",
      "level": "A1"
+    },
+    {
+     "en": "What do you want to eat?",
+     "level": "A1"
+    },
+    {
+     "en": "I want rice.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "OK, let's go!",
+     "level": "A1"
+    },
+    {
+     "en": "I want pizza.",
+     "level": "A1"
+    },
+    {
+     "en": "Let's eat together.",
      "level": "A1"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "Here you are. Sit down.",
      "level": "A1"
+    },
+    {
+     "en": "Do you want to go home?",
+     "level": "A1"
+    },
+    {
+     "en": "I'll call your mom.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "Thank you.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, I want to go home.",
+     "level": "A1"
+    },
+    {
+     "en": "Thank you. I feel very tired.",
      "level": "A1"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "Yes, of course.",
      "level": "A1"
+    },
+    {
+     "en": "Do you want a sweater?",
+     "level": "A1"
+    },
+    {
+     "en": "Here you are.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "Thanks.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, please. It's in my bag.",
+     "level": "A1"
+    },
+    {
+     "en": "Now I'm warm.",
      "level": "A1"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "That's great!",
      "level": "A1"
+    },
+    {
+     "en": "Can I ride it, too?",
+     "level": "A1"
+    },
+    {
+     "en": "What color is it?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "Thank you!",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, but wear a helmet.",
+     "level": "A1"
+    },
+    {
+     "en": "It's green. It's so fast!",
      "level": "A1"
     }
    ]

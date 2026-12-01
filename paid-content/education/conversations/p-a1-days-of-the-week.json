@@ -16,6 +16,14 @@
     {
      "en": "Good. What day is tomorrow?",
      "level": "A1"
+    },
+    {
+     "en": "Do we have school tomorrow?",
+     "level": "A1"
+    },
+    {
+     "en": "What do we do on Tuesday?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "Tomorrow is Tuesday.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, we do.",
+     "level": "A1"
+    },
+    {
+     "en": "We have music and math.",
      "level": "A1"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "I love the weekend!",
      "level": "A1"
+    },
+    {
+     "en": "What do you eat on Sunday?",
+     "level": "A1"
+    },
+    {
+     "en": "Do you play with your cousins?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "Me too. I play all day.",
+     "level": "A1"
+    },
+    {
+     "en": "We eat lunch with my family.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, we play in the garden.",
      "level": "A1"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "I like Saturday. I play football.",
      "level": "A1"
+    },
+    {
+     "en": "What do you do in art class?",
+     "level": "A1"
+    },
+    {
+     "en": "I want to come to your class.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "That's fun.",
+     "level": "A1"
+    },
+    {
+     "en": "We draw and paint.",
+     "level": "A1"
+    },
+    {
+     "en": "You can draw with me on Friday.",
      "level": "A1"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "Good. What's next?",
      "level": "A1"
+    },
+    {
+     "en": "Which days are school days?",
+     "level": "A1"
+    },
+    {
+     "en": "Which days are the weekend?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "Thursday, Friday, Saturday and Sunday.",
+     "level": "A1"
+    },
+    {
+     "en": "Monday, Tuesday, Wednesday, Thursday and Friday.",
+     "level": "A1"
+    },
+    {
+     "en": "Saturday and Sunday.",
      "level": "A1"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "And yesterday?",
      "level": "A1"
+    },
+    {
+     "en": "What day is after Thursday?",
+     "level": "A1"
+    },
+    {
+     "en": "Very good! Is Friday a school day?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "It was Tuesday.",
+     "level": "A1"
+    },
+    {
+     "en": "It's Friday.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, it is. I like Friday!",
      "level": "A1"
     }
    ]

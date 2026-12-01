@@ -16,6 +16,14 @@
     {
      "en": "Thank you.",
      "level": "A1"
+    },
+    {
+     "en": "Where is the toilet?",
+     "level": "A1"
+    },
+    {
+     "en": "Thank you. I'll be quick.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "You're welcome. Come back soon.",
+     "level": "A1"
+    },
+    {
+     "en": "It's next to the classroom.",
+     "level": "A1"
+    },
+    {
+     "en": "OK. Wash your hands.",
      "level": "A1"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "OK. Can I play with the blue ball?",
      "level": "A1"
+    },
+    {
+     "en": "Thank you! Let's throw it.",
+     "level": "A1"
+    },
+    {
+     "en": "I got it!",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "Yes! Here you are.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes! Catch it!",
+     "level": "A1"
+    },
+    {
+     "en": "Great! You can play with us.",
      "level": "A1"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "Only ten minutes?",
      "level": "A1"
+    },
+    {
+     "en": "Can I watch a cartoon?",
+     "level": "A1"
+    },
+    {
+     "en": "Can I have a snack?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "Yes. Then we eat dinner.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, you can.",
+     "level": "A1"
+    },
+    {
+     "en": "After dinner, OK?",
      "level": "A1"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "Nice to meet you, Ben.",
      "level": "A1"
+    },
+    {
+     "en": "Can I sit with you at lunch?",
+     "level": "A1"
+    },
+    {
+     "en": "Do you like pizza?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "Nice to meet you too.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, I'd like that.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, I love pizza.",
      "level": "A1"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "Thank you, teacher.",
      "level": "A1"
+    },
+    {
+     "en": "May I sit here?",
+     "level": "A1"
+    },
+    {
+     "en": "May I open my book?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "You're welcome.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, that's your seat.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, open to page five.",
      "level": "A1"
     }
    ]

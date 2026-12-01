@@ -16,6 +16,14 @@
     {
      "en": "Yes, it is. Look at the picture.",
      "level": "A1"
+    },
+    {
+     "en": "Now read the first line.",
+     "level": "A1"
+    },
+    {
+     "en": "Very good. Read the next line.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "I see a cat.",
+     "level": "A1"
+    },
+    {
+     "en": "The cat is on the mat.",
+     "level": "A1"
+    },
+    {
+     "en": "The cat is happy.",
      "level": "A1"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "Yes, very good. Now write it.",
      "level": "A1"
+    },
+    {
+     "en": "Now say banana.",
+     "level": "A1"
+    },
+    {
+     "en": "Good. Spell it, please.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "OK. I'm writing.",
+     "level": "A1"
+    },
+    {
+     "en": "Banana. Banana!",
+     "level": "A1"
+    },
+    {
+     "en": "B-A-N-A-N-A.",
      "level": "A1"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "Yes, Omar. Stand up and tell us.",
      "level": "A1"
+    },
+    {
+     "en": "Who can answer question two?",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, Lina.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "The answer is five.",
+     "level": "A1"
+    },
+    {
+     "en": "Me, teacher!",
+     "level": "A1"
+    },
+    {
+     "en": "The answer is eight.",
      "level": "A1"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "Yes, very good. Now draw a house.",
      "level": "A1"
+    },
+    {
+     "en": "What color is your house?",
+     "level": "A1"
+    },
+    {
+     "en": "Draw a tree next to it.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "I like drawing!",
+     "level": "A1"
+    },
+    {
+     "en": "It's yellow.",
+     "level": "A1"
+    },
+    {
+     "en": "OK. Look at my tree!",
      "level": "A1"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "Yes. Read page ten at home.",
      "level": "A1"
+    },
+    {
+     "en": "Don't forget your lunch box.",
+     "level": "A1"
+    },
+    {
+     "en": "Have a good afternoon.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "OK. Goodbye, teacher!",
+     "level": "A1"
+    },
+    {
+     "en": "Oh, thank you!",
+     "level": "A1"
+    },
+    {
+     "en": "You too. See you tomorrow!",
      "level": "A1"
     }
    ]
