@@ -16,6 +16,14 @@
     {
      "en": "Goal!",
      "level": "A1"
+    },
+    {
+     "en": "Now it's your turn to kick.",
+     "level": "A1"
+    },
+    {
+     "en": "Wow! That was far!",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "Great job!",
+     "level": "A1"
+    },
+    {
+     "en": "OK. I'll kick it far.",
+     "level": "A1"
+    },
+    {
+     "en": "Let's play again.",
      "level": "A1"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "I can help you.",
      "level": "A1"
+    },
+    {
+     "en": "Kick your legs like this.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes! You are swimming faster.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "Thank you!",
+     "level": "A1"
+    },
+    {
+     "en": "Like this? Splash!",
+     "level": "A1"
+    },
+    {
+     "en": "This is fun!",
      "level": "A1"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "One, two, three, jump!",
      "level": "A1"
+    },
+    {
+     "en": "Me too! Let's jump again.",
+     "level": "A1"
+    },
+    {
+     "en": "I'm tired now.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "I can jump high!",
+     "level": "A1"
+    },
+    {
+     "en": "OK. One, two, three, jump!",
+     "level": "A1"
+    },
+    {
+     "en": "Let's sit and drink some water.",
      "level": "A1"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "I like tennis.",
      "level": "A1"
+    },
+    {
+     "en": "OK. What time?",
+     "level": "A1"
+    },
+    {
+     "en": "Good. I'll bring my racket.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "Let's play tomorrow.",
+     "level": "A1"
+    },
+    {
+     "en": "Let's play at four o'clock.",
+     "level": "A1"
+    },
+    {
+     "en": "I'll bring the balls.",
      "level": "A1"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "Yes, please.",
      "level": "A1"
+    },
+    {
+     "en": "Line up at the door, please.",
+     "level": "A1"
+    },
+    {
+     "en": "Good. Let's walk to the field.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "OK, let's go!",
+     "level": "A1"
+    },
+    {
+     "en": "We are in line, teacher.",
+     "level": "A1"
+    },
+    {
+     "en": "I want to play football!",
      "level": "A1"
     }
    ]

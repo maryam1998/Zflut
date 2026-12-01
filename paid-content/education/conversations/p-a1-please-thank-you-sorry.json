@@ -16,6 +16,14 @@
     {
      "en": "Thank you, Mom.",
      "level": "A1"
+    },
+    {
+     "en": "Can I have a cookie, too?",
+     "level": "A1"
+    },
+    {
+     "en": "Thank you, Mom. You are kind.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "You're welcome.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, you can have one cookie.",
+     "level": "A1"
+    },
+    {
+     "en": "You're welcome. Now sit down, please.",
      "level": "A1"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "I'm happy.",
      "level": "A1"
+    },
+    {
+     "en": "Do you want to read it now?",
+     "level": "A1"
+    },
+    {
+     "en": "Of course. Sit here, Ben.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "Thank you, Aunt Sara.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, please. Can you read it with me?",
+     "level": "A1"
+    },
+    {
+     "en": "Thank you. I like the pictures!",
      "level": "A1"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "Let's play together.",
      "level": "A1"
+    },
+    {
+     "en": "What do you want to play?",
+     "level": "A1"
+    },
+    {
+     "en": "OK. I have a ball.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "Good idea!",
+     "level": "A1"
+    },
+    {
+     "en": "Let's play with the ball.",
+     "level": "A1"
+    },
+    {
+     "en": "Great! Thank you for saying sorry.",
      "level": "A1"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "Excuse me, can I use your pencil?",
      "level": "A1"
+    },
+    {
+     "en": "Thank you. I'll give it back soon.",
+     "level": "A1"
+    },
+    {
+     "en": "Here is your pencil. Thank you!",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "Of course. Here you are.",
+     "level": "A1"
+    },
+    {
+     "en": "Take your time.",
+     "level": "A1"
+    },
+    {
+     "en": "You're welcome. No problem!",
      "level": "A1"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "Good manners! Well done.",
      "level": "A1"
+    },
+    {
+     "en": "What do you say when you are late?",
+     "level": "A1"
+    },
+    {
+     "en": "Good. Good manners make friends.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "Thanks, Mr. Brown!",
+     "level": "A1"
+    },
+    {
+     "en": "I say sorry, Mr. Brown.",
+     "level": "A1"
+    },
+    {
+     "en": "I want to be a kind friend.",
      "level": "A1"
     }
    ]

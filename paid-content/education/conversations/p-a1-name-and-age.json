@@ -20,6 +20,10 @@
     {
      "en": "My name is Ben.",
      "level": "A1"
+    },
+    {
+     "en": "Nice to meet you, too, Sara.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -33,6 +37,14 @@
     },
     {
      "en": "You're welcome. What's your name?",
+     "level": "A1"
+    },
+    {
+     "en": "Nice to meet you, Ben.",
+     "level": "A1"
+    },
+    {
+     "en": "Let's be friends!",
      "level": "A1"
     }
    ]
@@ -52,6 +64,14 @@
     {
      "en": "Welcome to our class, Mia.",
      "level": "A1"
+    },
+    {
+     "en": "Do you have a brother or a sister?",
+     "level": "A1"
+    },
+    {
+     "en": "How old is he?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -65,6 +85,14 @@
     },
     {
      "en": "Thank you.",
+     "level": "A1"
+    },
+    {
+     "en": "I have a little brother.",
+     "level": "A1"
+    },
+    {
+     "en": "He is three years old.",
      "level": "A1"
     }
    ]
@@ -84,6 +112,14 @@
     {
      "en": "How old are you?",
      "level": "A1"
+    },
+    {
+     "en": "What are their names?",
+     "level": "A1"
+    },
+    {
+     "en": "Nice names! I am twenty-six.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -97,6 +133,14 @@
     },
     {
      "en": "I am twenty-five.",
+     "level": "A1"
+    },
+    {
+     "en": "My brother is Adam and my sister is Lina.",
+     "level": "A1"
+    },
+    {
+     "en": "We are almost the same age!",
      "level": "A1"
     }
    ]
@@ -116,6 +160,14 @@
     {
      "en": "Mine is in June.",
      "level": "A1"
+    },
+    {
+     "en": "Thank you! Do you have a birthday party?",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, please! What day is it?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -129,6 +181,14 @@
     },
     {
      "en": "Happy early birthday!",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, I do. Do you want to come?",
+     "level": "A1"
+    },
+    {
+     "en": "It's on Saturday.",
      "level": "A1"
     }
    ]
@@ -148,6 +208,14 @@
     {
      "en": "Here is your cup, Tom.",
      "level": "A1"
+    },
+    {
+     "en": "Whose cup is this?",
+     "level": "A1"
+    },
+    {
+     "en": "How do you spell Mia?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -161,6 +229,14 @@
     },
     {
      "en": "Thank you!",
+     "level": "A1"
+    },
+    {
+     "en": "It's Mia's cup.",
+     "level": "A1"
+    },
+    {
+     "en": "M-I-A.",
      "level": "A1"
     }
    ]

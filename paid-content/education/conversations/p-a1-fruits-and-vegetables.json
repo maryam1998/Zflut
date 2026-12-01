@@ -16,6 +16,14 @@
     {
      "en": "I like red apples.",
      "level": "A1"
+    },
+    {
+     "en": "Can I carry the bag?",
+     "level": "A1"
+    },
+    {
+     "en": "It's heavy! How many are there?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "Me too. Let's buy three.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes. Put the apples in it.",
+     "level": "A1"
+    },
+    {
+     "en": "There are three apples and two oranges.",
      "level": "A1"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "What is green?",
      "level": "A1"
+    },
+    {
+     "en": "And what is red?",
+     "level": "A1"
+    },
+    {
+     "en": "I like strawberries.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "A pear is green.",
+     "level": "A1"
+    },
+    {
+     "en": "An apple and a strawberry are red.",
+     "level": "A1"
+    },
+    {
+     "en": "Me too. They are sweet.",
      "level": "A1"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "OK. Just one carrot.",
      "level": "A1"
+    },
+    {
+     "en": "It's not bad. It's crunchy.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, one more, please.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "Good job!",
+     "level": "A1"
+    },
+    {
+     "en": "Do you want another one?",
+     "level": "A1"
+    },
+    {
+     "en": "Wonderful! You are strong now.",
      "level": "A1"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "Can I eat it now?",
      "level": "A1"
+    },
+    {
+     "en": "OK. Where is the water?",
+     "level": "A1"
+    },
+    {
+     "en": "It's clean now. Can I eat it?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "Wash it first, please.",
+     "level": "A1"
+    },
+    {
+     "en": "Come to the kitchen.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes. Enjoy your tomato!",
      "level": "A1"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "It's so yummy!",
      "level": "A1"
+    },
+    {
+     "en": "Yes, there is more in the bowl.",
+     "level": "A1"
+    },
+    {
+     "en": "Good idea. I'll cut it.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "Yes! Can I have more?",
+     "level": "A1"
+    },
+    {
+     "en": "Let's add a banana, too.",
+     "level": "A1"
+    },
+    {
+     "en": "Mmm. This is the best fruit salad!",
      "level": "A1"
     }
    ]

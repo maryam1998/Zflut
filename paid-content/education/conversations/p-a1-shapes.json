@@ -16,6 +16,14 @@
     {
      "en": "Very good!",
      "level": "A1"
+    },
+    {
+     "en": "Now look. What shape is this?",
+     "level": "A1"
+    },
+    {
+     "en": "Great! How many sides does it have?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "Thank you, teacher.",
+     "level": "A1"
+    },
+    {
+     "en": "It's a triangle.",
+     "level": "A1"
+    },
+    {
+     "en": "It has three sides.",
      "level": "A1"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "The door is a rectangle.",
      "level": "A1"
+    },
+    {
+     "en": "What shape is the table?",
+     "level": "A1"
+    },
+    {
+     "en": "And the rug?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "Yes, you are right.",
+     "level": "A1"
+    },
+    {
+     "en": "It's a rectangle, too.",
+     "level": "A1"
+    },
+    {
+     "en": "It's round. It's a circle.",
      "level": "A1"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "Nice! Can I color it?",
      "level": "A1"
+    },
+    {
+     "en": "OK. Now draw a moon.",
+     "level": "A1"
+    },
+    {
+     "en": "Wow! A star and a moon!",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "Yes, use yellow.",
+     "level": "A1"
+    },
+    {
+     "en": "OK. I can draw a moon, too.",
+     "level": "A1"
+    },
+    {
+     "en": "I want to draw a house next.",
      "level": "A1"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "Good! Now it's your turn.",
      "level": "A1"
+    },
+    {
+     "en": "Where is it?",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, I see it! It's round.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "I see a circle.",
+     "level": "A1"
+    },
+    {
+     "en": "It's on the table. It's a plate.",
+     "level": "A1"
+    },
+    {
+     "en": "Now it's your turn again.",
      "level": "A1"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "Great! A house!",
      "level": "A1"
+    },
+    {
+     "en": "It needs a door. Do you have a rectangle?",
+     "level": "A1"
+    },
+    {
+     "en": "Put it here. It's the door!",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "Yes, look at our house!",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, I have a green rectangle.",
+     "level": "A1"
+    },
+    {
+     "en": "Perfect! Our house is finished.",
      "level": "A1"
     }
    ]

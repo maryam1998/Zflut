@@ -16,6 +16,14 @@
     {
      "en": "Here you are.",
      "level": "A1"
+    },
+    {
+     "en": "Do you want some bread, then?",
+     "level": "A1"
+    },
+    {
+     "en": "OK. Do you want a big piece or a small piece?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "Thank you, Mom.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, please. I want bread with jam.",
+     "level": "A1"
+    },
+    {
+     "en": "A small piece, please.",
      "level": "A1"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "Thank you!",
      "level": "A1"
+    },
+    {
+     "en": "Can I help you?",
+     "level": "A1"
+    },
+    {
+     "en": "OK. I want to put the forks, too.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "You're welcome.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes. Do you want to put the plates on the table?",
+     "level": "A1"
+    },
+    {
+     "en": "Good. You're a great helper!",
      "level": "A1"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "OK, let's buy it.",
      "level": "A1"
+    },
+    {
+     "en": "Do you want a bag for it?",
+     "level": "A1"
+    },
+    {
+     "en": "OK. Do you want to play with it at home?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "Thank you, Dad!",
+     "level": "A1"
+    },
+    {
+     "en": "No, thank you. I want to hold it.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes! I want to play now!",
      "level": "A1"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "See you at ten.",
      "level": "A1"
+    },
+    {
+     "en": "Do you want to bring a snack?",
+     "level": "A1"
+    },
+    {
+     "en": "Great. I'll bring water.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "See you!",
+     "level": "A1"
+    },
+    {
+     "en": "Yes. I want to bring some apples.",
+     "level": "A1"
+    },
+    {
+     "en": "Good! See you on Saturday.",
      "level": "A1"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "OK. One tea.",
      "level": "A1"
+    },
+    {
+     "en": "Do you want sugar in your tea?",
+     "level": "A1"
+    },
+    {
+     "en": "Do you want milk?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "Thank you.",
+     "level": "A1"
+    },
+    {
+     "en": "No, thank you. I don't want sugar.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, a little milk, please.",
      "level": "A1"
     }
    ]

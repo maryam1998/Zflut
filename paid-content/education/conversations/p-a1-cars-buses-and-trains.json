@@ -16,6 +16,14 @@
     {
      "en": "I like big buses.",
      "level": "A1"
+    },
+    {
+     "en": "Look! Another bus. It's green.",
+     "level": "A1"
+    },
+    {
+     "en": "It has six wheels.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "Me too. It's yellow.",
+     "level": "A1"
+    },
+    {
+     "en": "How many wheels does it have?",
+     "level": "A1"
+    },
+    {
+     "en": "Wow! Buses have many wheels.",
      "level": "A1"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "Can we go on a train?",
      "level": "A1"
+    },
+    {
+     "en": "Yay! Where do we go?",
+     "level": "A1"
+    },
+    {
+     "en": "I love Grandma. I want to sit by the window.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "Yes, next week.",
+     "level": "A1"
+    },
+    {
+     "en": "We go to see Grandma.",
+     "level": "A1"
+    },
+    {
+     "en": "OK. You can sit by the window.",
      "level": "A1"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "I want to fly.",
      "level": "A1"
+    },
+    {
+     "en": "The plane is very small.",
+     "level": "A1"
+    },
+    {
+     "en": "Is it faster than a bus?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "Me too!",
+     "level": "A1"
+    },
+    {
+     "en": "It's far away, so it looks small.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, it's much faster.",
      "level": "A1"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "Can I ride it?",
      "level": "A1"
+    },
+    {
+     "en": "OK. Is this my helmet?",
+     "level": "A1"
+    },
+    {
+     "en": "Here it is. Now I'm ready.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "Yes, but wear a helmet.",
+     "level": "A1"
+    },
+    {
+     "en": "No, that's mine. Yours is red.",
+     "level": "A1"
+    },
+    {
+     "en": "Ride slowly, please.",
      "level": "A1"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "Can we go in the boat?",
      "level": "A1"
+    },
+    {
+     "en": "Put on your life jacket first.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes. Now you are safe.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "Yes, let's go!",
+     "level": "A1"
+    },
+    {
+     "en": "OK. Is it tight?",
+     "level": "A1"
+    },
+    {
+     "en": "Let's go! I love boats.",
      "level": "A1"
     }
    ]

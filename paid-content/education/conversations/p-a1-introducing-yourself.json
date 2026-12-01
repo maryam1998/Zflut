@@ -16,6 +16,14 @@
     {
      "en": "Do you want to play?",
      "level": "A1"
+    },
+    {
+     "en": "What do you like to play?",
+     "level": "A1"
+    },
+    {
+     "en": "I like cars. We can play both.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "Yes, I do!",
+     "level": "A1"
+    },
+    {
+     "en": "I like to play with dolls. What about you?",
+     "level": "A1"
+    },
+    {
+     "en": "OK! Let me ask my mom.",
      "level": "A1"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "Do you want to sit with me?",
      "level": "A1"
+    },
+    {
+     "en": "How old are you, Lily?",
+     "level": "A1"
+    },
+    {
+     "en": "I'm five, too!",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "Yes, please!",
+     "level": "A1"
+    },
+    {
+     "en": "I'm five. How old are you?",
+     "level": "A1"
+    },
+    {
+     "en": "Great! We are the same age.",
      "level": "A1"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "Let's be friends.",
      "level": "A1"
+    },
+    {
+     "en": "Where do you live, Omar?",
+     "level": "A1"
+    },
+    {
+     "en": "I live near the park.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "OK!",
+     "level": "A1"
+    },
+    {
+     "en": "I live near the school. Where do you live?",
+     "level": "A1"
+    },
+    {
+     "en": "That's close! Let's walk together.",
      "level": "A1"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "Me too. Let's play.",
      "level": "A1"
+    },
+    {
+     "en": "What game do you want to play?",
+     "level": "A1"
+    },
+    {
+     "en": "Good idea! I'll count.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "OK!",
+     "level": "A1"
+    },
+    {
+     "en": "Let's play hide and seek.",
+     "level": "A1"
+    },
+    {
+     "en": "OK. I'll hide!",
      "level": "A1"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "Nice to meet you, too.",
      "level": "A1"
+    },
+    {
+     "en": "Thank you. Where can I sit?",
+     "level": "A1"
+    },
+    {
+     "en": "Hello, Mia. I'm Leo.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "Sit down, please.",
+     "level": "A1"
+    },
+    {
+     "en": "You can sit here, next to Mia.",
+     "level": "A1"
+    },
+    {
+     "en": "Hi, Leo. Welcome to our class!",
      "level": "A1"
     }
    ]

@@ -16,6 +16,14 @@
     {
      "en": "Can I stay home today?",
      "level": "A1"
+    },
+    {
+     "en": "OK. Can I have some water?",
+     "level": "A1"
+    },
+    {
+     "en": "Will you stay with me, Mom?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "Yes, go to bed and rest.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes. Drink a lot of water.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, I'm here. Close your eyes and sleep.",
      "level": "A1"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "OK. Thank you.",
      "level": "A1"
+    },
+    {
+     "en": "I feel a little better now.",
+     "level": "A1"
+    },
+    {
+     "en": "OK. I want an apple.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "Tell me if you feel worse.",
+     "level": "A1"
+    },
+    {
+     "en": "Good. No more cake today.",
+     "level": "A1"
+    },
+    {
+     "en": "Good idea. Apples are good for you.",
      "level": "A1"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "It's a little red. Drink warm water.",
      "level": "A1"
+    },
+    {
+     "en": "Do you have a cough?",
+     "level": "A1"
+    },
+    {
+     "en": "Good. Rest at home for two days.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "Thank you, doctor.",
+     "level": "A1"
+    },
+    {
+     "en": "No, I don't. Just a sore throat.",
+     "level": "A1"
+    },
+    {
+     "en": "OK. Thank you for your help.",
      "level": "A1"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "Thank you. It's better now.",
      "level": "A1"
+    },
+    {
+     "en": "I will. Can I play again?",
+     "level": "A1"
+    },
+    {
+     "en": "OK. I'm walking slowly.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "Good. Be careful next time.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, but walk slowly first.",
+     "level": "A1"
+    },
+    {
+     "en": "Good. Tell me if it hurts again.",
      "level": "A1"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "Should I go to school?",
      "level": "A1"
+    },
+    {
+     "en": "How long should I take the medicine?",
+     "level": "A1"
+    },
+    {
+     "en": "OK. Can I drink juice?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "No. Stay home and sleep.",
+     "level": "A1"
+    },
+    {
+     "en": "Take it for three days.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes. Drink water and juice, and rest.",
      "level": "A1"
     }
    ]

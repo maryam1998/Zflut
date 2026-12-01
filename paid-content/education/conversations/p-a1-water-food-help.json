@@ -16,6 +16,14 @@
     {
      "en": "Thank you very much.",
      "level": "A1"
+    },
+    {
+     "en": "Can I have some ice, please?",
+     "level": "A1"
+    },
+    {
+     "en": "Just a little, please.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "You're welcome.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes. How much ice?",
+     "level": "A1"
+    },
+    {
+     "en": "OK. Here you go.",
      "level": "A1"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "And some milk, please?",
      "level": "A1"
+    },
+    {
+     "en": "Thank you, Dad. This sandwich is good.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, please. I love apples.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "Of course. Here you are.",
+     "level": "A1"
+    },
+    {
+     "en": "I'm happy. Do you want an apple, too?",
+     "level": "A1"
+    },
+    {
+     "en": "Here you are. Eat slowly.",
      "level": "A1"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "Thank you for your help.",
      "level": "A1"
+    },
+    {
+     "en": "Which bus goes to the park?",
+     "level": "A1"
+    },
+    {
+     "en": "Number five. Thank you.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "No problem.",
+     "level": "A1"
+    },
+    {
+     "en": "Take bus number five.",
+     "level": "A1"
+    },
+    {
+     "en": "You're welcome. Have a nice day!",
      "level": "A1"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "Thank you, Peter. Now I understand.",
      "level": "A1"
+    },
+    {
+     "en": "Can you spell your name, please?",
+     "level": "A1"
+    },
+    {
+     "en": "P-E-T-E-R. Is that right?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "Good!",
+     "level": "A1"
+    },
+    {
+     "en": "Yes. P-E-T-E-R.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, that's right. Well done!",
      "level": "A1"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "On the table, please.",
      "level": "A1"
+    },
+    {
+     "en": "Thank you. You are very kind.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, I have many books in it.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "Here you go.",
+     "level": "A1"
+    },
+    {
+     "en": "You're welcome. It's a very heavy bag!",
+     "level": "A1"
+    },
+    {
+     "en": "Call me if you need more help.",
      "level": "A1"
     }
    ]

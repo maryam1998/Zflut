@@ -16,6 +16,14 @@
     {
      "en": "Yes, it's big and green.",
      "level": "A1"
+    },
+    {
+     "en": "OK. Put on your shoes first.",
+     "level": "A1"
+    },
+    {
+     "en": "Wait. Take your water, too.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "I want to run!",
+     "level": "A1"
+    },
+    {
+     "en": "I have my shoes. Let's go!",
+     "level": "A1"
+    },
+    {
+     "en": "Thank you, Mom. I'm ready now!",
      "level": "A1"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "Now it's my turn.",
      "level": "A1"
+    },
+    {
+     "en": "Wow! This is fun.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes! Let's go together.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "OK. Here you go.",
+     "level": "A1"
+    },
+    {
+     "en": "Do you want to go on the slide?",
+     "level": "A1"
+    },
+    {
+     "en": "I'll go first. Then you.",
      "level": "A1"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "What does the monkey eat?",
      "level": "A1"
+    },
+    {
+     "en": "That's right. Do you want to see the lion?",
+     "level": "A1"
+    },
+    {
+     "en": "It's over there, behind the tree.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "It eats bananas.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes! Where is the lion?",
+     "level": "A1"
+    },
+    {
+     "en": "I see it! It's sleeping.",
      "level": "A1"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "It's tall. Its neck is long.",
      "level": "A1"
+    },
+    {
+     "en": "Do you like the penguin?",
+     "level": "A1"
+    },
+    {
+     "en": "It swims in the water.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "Yes, it's nice.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, I do. It's black and white.",
+     "level": "A1"
+    },
+    {
+     "en": "Let's go and see the penguins.",
      "level": "A1"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "Do you like the zoo?",
      "level": "A1"
+    },
+    {
+     "en": "Good. We can come again next week.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, we can. Now hold my hand.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "Yes! I love the zoo.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes! Can we see the elephant again?",
+     "level": "A1"
+    },
+    {
+     "en": "OK, Mom. I'm a little tired now.",
      "level": "A1"
     }
    ]

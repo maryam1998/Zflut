@@ -16,6 +16,14 @@
     {
      "en": "Is this your pencil?",
      "level": "A1"
+    },
+    {
+     "en": "What is in the lunch box?",
+     "level": "A1"
+    },
+    {
+     "en": "Yum! Can I see the apple?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "Yes, it is.",
+     "level": "A1"
+    },
+    {
+     "en": "It's a sandwich and an apple.",
+     "level": "A1"
+    },
+    {
+     "en": "Sure. Here you are.",
      "level": "A1"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "Let's ask the teacher.",
      "level": "A1"
+    },
+    {
+     "en": "Excuse me, teacher. Whose bag is this?",
+     "level": "A1"
+    },
+    {
+     "en": "Thank you, teacher. Let's take it to Sam.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "Good idea.",
+     "level": "A1"
+    },
+    {
+     "en": "Let me look. It's Sam's bag.",
+     "level": "A1"
+    },
+    {
+     "en": "OK. Sam will be happy!",
      "level": "A1"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "Can I play with it?",
      "level": "A1"
+    },
+    {
+     "en": "Thank you. What is this?",
+     "level": "A1"
+    },
+    {
+     "en": "It's soft. Can I hold it?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "Yes, you can.",
+     "level": "A1"
+    },
+    {
+     "en": "It's a teddy bear.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes. He's my favorite toy.",
      "level": "A1"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "Here, take my pen.",
      "level": "A1"
+    },
+    {
+     "en": "Now look at the picture. What is this?",
+     "level": "A1"
+    },
+    {
+     "en": "Very good. What color is it?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "Thank you.",
+     "level": "A1"
+    },
+    {
+     "en": "It's a cat.",
+     "level": "A1"
+    },
+    {
+     "en": "It's black and white.",
      "level": "A1"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "Thank you. I like English.",
      "level": "A1"
+    },
+    {
+     "en": "How do you say this in English?",
+     "level": "A1"
+    },
+    {
+     "en": "A spoon, a fork and a knife. I can say them!",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "Me too.",
+     "level": "A1"
+    },
+    {
+     "en": "It's a knife. Be careful.",
+     "level": "A1"
+    },
+    {
+     "en": "Very good! You learn fast.",
      "level": "A1"
     }
    ]

@@ -16,6 +16,14 @@
     {
      "en": "Now we can go.",
      "level": "A1"
+    },
+    {
+     "en": "Walk, don't run.",
+     "level": "A1"
+    },
+    {
+     "en": "Good. We are on the other side now.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "Yes. Hold my hand.",
+     "level": "A1"
+    },
+    {
+     "en": "OK, I'm walking.",
+     "level": "A1"
+    },
+    {
+     "en": "That was safe!",
      "level": "A1"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "Look first!",
      "level": "A1"
+    },
+    {
+     "en": "Are the cars stopping?",
+     "level": "A1"
+    },
+    {
+     "en": "OK, now we can walk.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "OK, I look.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, all the cars are stopping.",
+     "level": "A1"
+    },
+    {
+     "en": "Let's walk across.",
      "level": "A1"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "Good girl.",
      "level": "A1"
+    },
+    {
+     "en": "Yes. Look at the cars first.",
+     "level": "A1"
+    },
+    {
+     "en": "Let's wait for it to stop.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "Can we go now?",
+     "level": "A1"
+    },
+    {
+     "en": "I see a car. It's moving.",
+     "level": "A1"
+    },
+    {
+     "en": "OK. Now it's safe.",
      "level": "A1"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "Good. Let's go.",
      "level": "A1"
+    },
+    {
+     "en": "Don't open the door while we drive.",
+     "level": "A1"
+    },
+    {
+     "en": "Good. Safe children wear seat belts.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "I'm ready!",
+     "level": "A1"
+    },
+    {
+     "en": "OK. I never open the door.",
+     "level": "A1"
+    },
+    {
+     "en": "I always wear my seat belt.",
      "level": "A1"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "Why?",
      "level": "A1"
+    },
+    {
+     "en": "Do we look at the cars?",
+     "level": "A1"
+    },
+    {
+     "en": "What color is the light now?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "It's safe.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes. We look left and right.",
+     "level": "A1"
+    },
+    {
+     "en": "It's green. We can cross.",
      "level": "A1"
     }
    ]

@@ -1,1 +1,245 @@
-{"topic":"On the Farm","scenarios":[{"scenario":"Farm animals","context":"A child visits a farm.","speakerA":[{"en":"Look at the farm!","level":"A1"},{"en":"What do cows give us?","level":"A1"},{"en":"I see sheep too.","level":"A1"}],"speakerB":[{"en":"I see a cow and a horse.","level":"A1"},{"en":"They give us milk.","level":"A1"},{"en":"Yes. Sheep give us wool.","level":"A1"}]},{"scenario":"Baby animals","context":"Children see baby animals.","speakerA":[{"en":"Look! A baby chick.","level":"A1"},{"en":"I see a lamb.","level":"A1"},{"en":"And a calf!","level":"A1"}],"speakerB":[{"en":"It's yellow and small.","level":"A1"},{"en":"It's soft and white.","level":"A1"},{"en":"A calf is a baby cow.","level":"A1"}]},{"scenario":"The chicken","context":"A farmer shows eggs.","speakerA":[{"en":"Hello, farmer.","level":"A1"},{"en":"Yes, please.","level":"A1"},{"en":"Can I touch them?","level":"A1"}],"speakerB":[{"en":"Hello! Do you want to see the chickens?","level":"A1"},{"en":"Here are some eggs.","level":"A1"},{"en":"Yes, be careful.","level":"A1"}]},{"scenario":"Feed the animals","context":"A child helps the farmer.","speakerA":[{"en":"Can I feed the horse?","level":"A1"},{"en":"The horse is eating.","level":"A1"},{"en":"He likes me!","level":"A1"}],"speakerB":[{"en":"Yes. Here is some grass.","level":"A1"},{"en":"He is hungry.","level":"A1"},{"en":"Good job.","level":"A1"}]},{"scenario":"Time to go","context":"The farm visit ends.","speakerA":[{"en":"Time to go home.","level":"A1"},{"en":"Yes, come back soon.","level":"A1"},{"en":"They say goodbye too.","level":"A1"}],"speakerB":[{"en":"Can I come again?","level":"A1"},{"en":"Goodbye, cow! Goodbye, horse!","level":"A1"},{"en":"Thank you, farmer.","level":"A1"}]}]}
+{
+ "topic": "On the Farm",
+ "scenarios": [
+  {
+   "scenario": "Farm animals",
+   "context": "A child visits a farm.",
+   "speakerA": [
+    {
+     "en": "Look at the farm!",
+     "level": "A1"
+    },
+    {
+     "en": "What do cows give us?",
+     "level": "A1"
+    },
+    {
+     "en": "I see sheep too.",
+     "level": "A1"
+    },
+    {
+     "en": "What do chickens give us?",
+     "level": "A1"
+    },
+    {
+     "en": "I see a pig. It's pink.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I see a cow and a horse.",
+     "level": "A1"
+    },
+    {
+     "en": "They give us milk.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes. Sheep give us wool.",
+     "level": "A1"
+    },
+    {
+     "en": "They give us eggs.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, and it's very dirty!",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Baby animals",
+   "context": "Children see baby animals.",
+   "speakerA": [
+    {
+     "en": "Look! A baby chick.",
+     "level": "A1"
+    },
+    {
+     "en": "I see a lamb.",
+     "level": "A1"
+    },
+    {
+     "en": "And a calf!",
+     "level": "A1"
+    },
+    {
+     "en": "Where is the mother cow?",
+     "level": "A1"
+    },
+    {
+     "en": "Baby animals are so cute.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "It's yellow and small.",
+     "level": "A1"
+    },
+    {
+     "en": "It's soft and white.",
+     "level": "A1"
+    },
+    {
+     "en": "A calf is a baby cow.",
+     "level": "A1"
+    },
+    {
+     "en": "She is over there, with the farmer.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes. I love them!",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "The chicken",
+   "context": "A farmer shows eggs.",
+   "speakerA": [
+    {
+     "en": "Hello, farmer.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, please.",
+     "level": "A1"
+    },
+    {
+     "en": "Can I touch them?",
+     "level": "A1"
+    },
+    {
+     "en": "They are warm! How many eggs are there?",
+     "level": "A1"
+    },
+    {
+     "en": "Can I take one home?",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Hello! Do you want to see the chickens?",
+     "level": "A1"
+    },
+    {
+     "en": "Here are some eggs.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, be careful.",
+     "level": "A1"
+    },
+    {
+     "en": "There are six eggs.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, you can take one.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Feed the animals",
+   "context": "A child helps the farmer.",
+   "speakerA": [
+    {
+     "en": "Can I feed the horse?",
+     "level": "A1"
+    },
+    {
+     "en": "The horse is eating.",
+     "level": "A1"
+    },
+    {
+     "en": "He likes me!",
+     "level": "A1"
+    },
+    {
+     "en": "Can I feed the pig, too?",
+     "level": "A1"
+    },
+    {
+     "en": "Here you are, piggy.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes. Here is some grass.",
+     "level": "A1"
+    },
+    {
+     "en": "He is hungry.",
+     "level": "A1"
+    },
+    {
+     "en": "Good job.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes. Give him this corn.",
+     "level": "A1"
+    },
+    {
+     "en": "He says thank you! Oink!",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Time to go",
+   "context": "The farm visit ends.",
+   "speakerA": [
+    {
+     "en": "Time to go home.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, come back soon.",
+     "level": "A1"
+    },
+    {
+     "en": "They say goodbye too.",
+     "level": "A1"
+    },
+    {
+     "en": "You're welcome. Take some eggs home.",
+     "level": "A1"
+    },
+    {
+     "en": "Tell your mom to cook them.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Can I come again?",
+     "level": "A1"
+    },
+    {
+     "en": "Goodbye, cow! Goodbye, horse!",
+     "level": "A1"
+    },
+    {
+     "en": "Thank you, farmer.",
+     "level": "A1"
+    },
+    {
+     "en": "Really? Thank you very much!",
+     "level": "A1"
+    },
+    {
+     "en": "OK! I love eggs. Goodbye!",
+     "level": "A1"
+    }
+   ]
+  }
+ ]
+}
