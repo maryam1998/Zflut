@@ -1,0 +1,165 @@
+{
+ "topic": "Holidays and Parties",
+ "scenarios": [
+  {
+   "scenario": "A holiday at home",
+   "context": "Two children talk on a day off.",
+   "speakerA": [
+    {
+     "en": "No school today!",
+     "level": "A1"
+    },
+    {
+     "en": "What do we do?",
+     "level": "A1"
+    },
+    {
+     "en": "Can we eat cake?",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "It's a holiday.",
+     "level": "A1"
+    },
+    {
+     "en": "We can play at home.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, we can.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Presents",
+   "context": "A family opens presents.",
+   "speakerA": [
+    {
+     "en": "Look at all the presents!",
+     "level": "A1"
+    },
+    {
+     "en": "This one is for you.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, open it now.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Who are they for?",
+     "level": "A1"
+    },
+    {
+     "en": "Thank you! Can I open it?",
+     "level": "A1"
+    },
+    {
+     "en": "I love it!",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Happy New Year",
+   "context": "Two friends talk at a party.",
+   "speakerA": [
+    {
+     "en": "Happy New Year!",
+     "level": "A1"
+    },
+    {
+     "en": "What do you want this year?",
+     "level": "A1"
+    },
+    {
+     "en": "That's a good idea.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Happy New Year to you!",
+     "level": "A1"
+    },
+    {
+     "en": "I want to read more books.",
+     "level": "A1"
+    },
+    {
+     "en": "Me too.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Lights and decorations",
+   "context": "Two children look at the lights.",
+   "speakerA": [
+    {
+     "en": "Look at the lights!",
+     "level": "A1"
+    },
+    {
+     "en": "What color do you like?",
+     "level": "A1"
+    },
+    {
+     "en": "Let's put up more.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "They are so pretty.",
+     "level": "A1"
+    },
+    {
+     "en": "I like the red ones.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, it's fun!",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "A big family dinner",
+   "context": "A mother and a child get ready for a party.",
+   "speakerA": [
+    {
+     "en": "Who is coming for dinner?",
+     "level": "A1"
+    },
+    {
+     "en": "Is Aunt Sara coming?",
+     "level": "A1"
+    },
+    {
+     "en": "I'm so happy!",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Grandma and Grandpa.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, with my cousins.",
+     "level": "A1"
+    },
+    {
+     "en": "Me too. Let's help in the kitchen.",
+     "level": "A1"
+    }
+   ]
+  }
+ ]
+}

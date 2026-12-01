@@ -1,0 +1,165 @@
+{
+ "topic": "Alphabet and Sounds",
+ "scenarios": [
+  {
+   "scenario": "A, B, C",
+   "context": "A teacher says the alphabet with the class.",
+   "speakerA": [
+    {
+     "en": "Let's say the alphabet.",
+     "level": "A1"
+    },
+    {
+     "en": "Very good! Keep going.",
+     "level": "A1"
+    },
+    {
+     "en": "Well done, class.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "A, B, C, D, E.",
+     "level": "A1"
+    },
+    {
+     "en": "F, G, H, I, J.",
+     "level": "A1"
+    },
+    {
+     "en": "Thank you, teacher.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "What letter is this?",
+   "context": "A teacher and a child look at a card.",
+   "speakerA": [
+    {
+     "en": "What letter is this?",
+     "level": "A1"
+    },
+    {
+     "en": "Yes! What sound does it make?",
+     "level": "A1"
+    },
+    {
+     "en": "Great! B is for ball.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "It's B.",
+     "level": "A1"
+    },
+    {
+     "en": "B, B, ball.",
+     "level": "A1"
+    },
+    {
+     "en": "B is for banana, too.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "My name starts with...",
+   "context": "Two children talk about their names.",
+   "speakerA": [
+    {
+     "en": "What letter does your name start with?",
+     "level": "A1"
+    },
+    {
+     "en": "Is it M for Mia?",
+     "level": "A1"
+    },
+    {
+     "en": "My name starts with T.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "It starts with M.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, that's right!",
+     "level": "A1"
+    },
+    {
+     "en": "T is for Tom!",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Find the letter",
+   "context": "Two children look at a poster.",
+   "speakerA": [
+    {
+     "en": "Can you find the letter A?",
+     "level": "A1"
+    },
+    {
+     "en": "Now find the letter C.",
+     "level": "A1"
+    },
+    {
+     "en": "You are very good.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Here it is!",
+     "level": "A1"
+    },
+    {
+     "en": "I see it on the wall.",
+     "level": "A1"
+    },
+    {
+     "en": "Thank you!",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Letter sounds",
+   "context": "A mother and a child play a sound game.",
+   "speakerA": [
+    {
+     "en": "What does the cat say?",
+     "level": "A1"
+    },
+    {
+     "en": "What sound is at the start of cat?",
+     "level": "A1"
+    },
+    {
+     "en": "Can you say it again?",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Meow.",
+     "level": "A1"
+    },
+    {
+     "en": "C, C, cat.",
+     "level": "A1"
+    },
+    {
+     "en": "C, C, cat!",
+     "level": "A1"
+    }
+   ]
+  }
+ ]
+}

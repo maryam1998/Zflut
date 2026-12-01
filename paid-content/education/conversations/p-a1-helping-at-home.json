@@ -1,0 +1,165 @@
+{
+ "topic": "Helping at Home",
+ "scenarios": [
+  {
+   "scenario": "Set the table",
+   "context": "A mother and a child get ready for dinner.",
+   "speakerA": [
+    {
+     "en": "Can you help me, please?",
+     "level": "A1"
+    },
+    {
+     "en": "Put the plates on the table.",
+     "level": "A1"
+    },
+    {
+     "en": "Four plates, please.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, Mom. What can I do?",
+     "level": "A1"
+    },
+    {
+     "en": "How many plates?",
+     "level": "A1"
+    },
+    {
+     "en": "OK. Here they are.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Feed the cat",
+   "context": "A mother and a child talk about the cat.",
+   "speakerA": [
+    {
+     "en": "Please feed the cat.",
+     "level": "A1"
+    },
+    {
+     "en": "Give her some food.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, a little water.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "OK, Mom.",
+     "level": "A1"
+    },
+    {
+     "en": "And some water?",
+     "level": "A1"
+    },
+    {
+     "en": "Done! She is happy.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Water the plants",
+   "context": "A father and a child are in the garden.",
+   "speakerA": [
+    {
+     "en": "Let's water the plants.",
+     "level": "A1"
+    },
+    {
+     "en": "No, just a little.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, that's good.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Do they need a lot of water?",
+     "level": "A1"
+    },
+    {
+     "en": "Is this enough?",
+     "level": "A1"
+    },
+    {
+     "en": "The flowers look happy.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Make your bed",
+   "context": "A mother and a child in the bedroom.",
+   "speakerA": [
+    {
+     "en": "Please make your bed.",
+     "level": "A1"
+    },
+    {
+     "en": "It's easy. I'll help you.",
+     "level": "A1"
+    },
+    {
+     "en": "Good! Now the pillow.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I don't want to.",
+     "level": "A1"
+    },
+    {
+     "en": "OK. Pull the blanket.",
+     "level": "A1"
+    },
+    {
+     "en": "Done! It looks nice.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Dry the dishes",
+   "context": "A child helps in the kitchen.",
+   "speakerA": [
+    {
+     "en": "Can I help with the dishes?",
+     "level": "A1"
+    },
+    {
+     "en": "Is this cup dry?",
+     "level": "A1"
+    },
+    {
+     "en": "Be careful with the plate.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, you can dry them.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes. Put it here.",
+     "level": "A1"
+    },
+    {
+     "en": "I am careful!",
+     "level": "A1"
+    }
+   ]
+  }
+ ]
+}

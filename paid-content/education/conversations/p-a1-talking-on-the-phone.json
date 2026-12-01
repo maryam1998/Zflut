@@ -1,0 +1,165 @@
+{
+ "topic": "Talking on the Phone",
+ "scenarios": [
+  {
+   "scenario": "Hello, Grandma",
+   "context": "A child calls Grandma.",
+   "speakerA": [
+    {
+     "en": "Hello, Grandma!",
+     "level": "A1"
+    },
+    {
+     "en": "I'm fine. How are you?",
+     "level": "A1"
+    },
+    {
+     "en": "I love you, Grandma.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Hello, dear! How are you?",
+     "level": "A1"
+    },
+    {
+     "en": "I'm good, thank you.",
+     "level": "A1"
+    },
+    {
+     "en": "I love you, too.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Who is calling?",
+   "context": "A child answers the phone.",
+   "speakerA": [
+    {
+     "en": "Hello? Who is this?",
+     "level": "A1"
+    },
+    {
+     "en": "Hi, Tom! Do you want to play?",
+     "level": "A1"
+    },
+    {
+     "en": "Come to my house.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "It's me, Tom.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, please!",
+     "level": "A1"
+    },
+    {
+     "en": "OK. See you soon!",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Call Dad",
+   "context": "A child asks Mom about calling Dad.",
+   "speakerA": [
+    {
+     "en": "Can I call Dad?",
+     "level": "A1"
+    },
+    {
+     "en": "Does he have his phone?",
+     "level": "A1"
+    },
+    {
+     "en": "Is he at work?",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, you can.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, he does.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes. Let's call him.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "I can't hear you",
+   "context": "Two friends talk on the phone.",
+   "speakerA": [
+    {
+     "en": "I can't hear you.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, now I can hear you.",
+     "level": "A1"
+    },
+    {
+     "en": "I'm great!",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Is it better now?",
+     "level": "A1"
+    },
+    {
+     "en": "Good. How are you?",
+     "level": "A1"
+    },
+    {
+     "en": "Me too.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Goodbye on the phone",
+   "context": "A child says goodbye to Grandpa.",
+   "speakerA": [
+    {
+     "en": "It's late, Grandpa.",
+     "level": "A1"
+    },
+    {
+     "en": "Goodbye, Grandpa!",
+     "level": "A1"
+    },
+    {
+     "en": "Talk to you tomorrow.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "OK, time for bed.",
+     "level": "A1"
+    },
+    {
+     "en": "Goodbye, dear.",
+     "level": "A1"
+    },
+    {
+     "en": "Good night!",
+     "level": "A1"
+    }
+   ]
+  }
+ ]
+}
