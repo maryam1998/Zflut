@@ -16,6 +16,14 @@
     {
      "en": "Lucky you! Did you stay the night?",
      "level": "A2"
+    },
+    {
+     "en": "What about Sunday? Did you work all day?",
+     "level": "A2"
+    },
+    {
+     "en": "Then you had a nice afternoon.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "No, I came home early because I had work on Sunday.",
+     "level": "A2"
+    },
+    {
+     "en": "No, only in the morning. I went home at two.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, I slept for two hours!",
      "level": "A2"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "What did you eat for lunch?",
      "level": "A2"
+    },
+    {
+     "en": "Did you buy anything?",
+     "level": "A2"
+    },
+    {
+     "en": "That's nice. What was it?",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "We found a small cafe and had fish and rice.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, I bought a small gift for my sister.",
+     "level": "A2"
+    },
+    {
+     "en": "A scarf. She loved it.",
      "level": "A2"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "I'm sorry. Did you have a good evening at least?",
      "level": "A2"
+    },
+    {
+     "en": "Did you eat breakfast before you left?",
+     "level": "A2"
+    },
+    {
+     "en": "Let's have lunch together today.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "Yes, I watched a movie and slept early.",
+     "level": "A2"
+    },
+    {
+     "en": "No, I had no time. I was hungry all morning.",
+     "level": "A2"
+    },
+    {
+     "en": "Good idea. Thank you!",
      "level": "A2"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "Yes, and they found it this morning.",
      "level": "A2"
+    },
+    {
+     "en": "I'm going to pick it up after work.",
+     "level": "A2"
+    },
+    {
+     "en": "No, they were very kind.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "That's wonderful news!",
+     "level": "A2"
+    },
+    {
+     "en": "Did they ask for money?",
+     "level": "A2"
+    },
+    {
+     "en": "You were lucky. Next time, check your bag.",
      "level": "A2"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "Did you swim a lot?",
      "level": "A2"
+    },
+    {
+     "en": "That sounds perfect. Did you take photos?",
+     "level": "A2"
+    },
+    {
+     "en": "I want to go there next summer.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "Every morning, and we ate fresh fish in the evening.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, hundreds! The sea was beautiful.",
+     "level": "A2"
+    },
+    {
+     "en": "You should. I can give you the hotel name.",
      "level": "A2"
     }
    ]

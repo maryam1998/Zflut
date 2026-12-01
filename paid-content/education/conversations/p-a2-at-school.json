@@ -16,6 +16,14 @@
     {
      "en": "Do I need a notebook and a pen?",
      "level": "A2"
+    },
+    {
+     "en": "Yes, I'll bring it. Is there homework for tomorrow?",
+     "level": "A2"
+    },
+    {
+     "en": "OK. Can I ask you if I have a problem?",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "Yes, and please bring a dictionary tomorrow.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, please read page ten and answer the questions.",
+     "level": "A2"
+    },
+    {
+     "en": "Of course. You can ask me any time.",
      "level": "A2"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "I'm sorry. I'll talk to him tonight.",
      "level": "A2"
+    },
+    {
+     "en": "Does he have friends in class?",
+     "level": "A2"
+    },
+    {
+     "en": "That makes me happy. Thank you very much.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "Thank you. It's a small problem, and he's a very kind student.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, he has many friends. He helps other students.",
+     "level": "A2"
+    },
+    {
+     "en": "You're welcome. Please come again next month.",
      "level": "A2"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "Which one is your favorite?",
      "level": "A2"
+    },
+    {
+     "en": "What time does school finish?",
+     "level": "A2"
+    },
+    {
+     "en": "Football! Is it a school team?",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "English, because the teacher is very funny.",
+     "level": "A2"
+    },
+    {
+     "en": "At four fifteen. Then I have football practice.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, we play every Wednesday.",
      "level": "A2"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "Can I borrow your pen, then?",
      "level": "A2"
+    },
+    {
+     "en": "Thank you. Can you give me an example with \"borrow\"?",
+     "level": "A2"
+    },
+    {
+     "en": "I understand now. Thank you, teacher.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "Of course. Here you are.",
+     "level": "A2"
+    },
+    {
+     "en": "Sure. I borrow books from the library.",
+     "level": "A2"
+    },
+    {
+     "en": "You're welcome. Ask me if you have more questions.",
      "level": "A2"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "At nine o'clock in room twelve.",
      "level": "A2"
+    },
+    {
+     "en": "Do you want to study together tonight?",
+     "level": "A2"
+    },
+    {
+     "en": "Yes. I'll bring my notes.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "Then I'll go to bed early tonight.",
+     "level": "A2"
+    },
+    {
+     "en": "That's a good idea. Can you come at six?",
+     "level": "A2"
+    },
+    {
+     "en": "Great! I'll make some tea.",
      "level": "A2"
     }
    ]
@@ -176,6 +256,14 @@
     {
      "en": "Yes, I am. And you?",
      "level": "A2"
+    },
+    {
+     "en": "Do you live near the school?",
+     "level": "A2"
+    },
+    {
+     "en": "I live far away. I take the bus.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -189,6 +277,14 @@
     },
     {
      "en": "Yes, I am. I like English.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, I live ten minutes from here.",
+     "level": "A2"
+    },
+    {
+     "en": "Maybe we can study together after class.",
      "level": "A2"
     }
    ]

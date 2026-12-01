@@ -16,6 +16,14 @@
     {
      "en": "The doctor can see you at four o'clock today.",
      "level": "A2"
+    },
+    {
+     "en": "Can I have your name and phone number, please?",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you, Mr. Cole. Please come ten minutes early.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "That's fine. Thank you.",
+     "level": "A2"
+    },
+    {
+     "en": "My name is Peter Cole. My number is 555-0166.",
+     "level": "A2"
+    },
+    {
+     "en": "OK. I'll be there at quarter to four.",
      "level": "A2"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "Let me check your temperature. Open your mouth, please.",
      "level": "A2"
+    },
+    {
+     "en": "Your temperature is high. You have a fever.",
+     "level": "A2"
+    },
+    {
+     "en": "Stay in bed and drink a lot of water.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "Is it serious, doctor?",
+     "level": "A2"
+    },
+    {
+     "en": "What should I do, doctor?",
+     "level": "A2"
+    },
+    {
+     "en": "OK. Thank you, doctor. I'll rest.",
      "level": "A2"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "Yes, take these pills and drink a lot of water.",
      "level": "A2"
+    },
+    {
+     "en": "Come back in a week if you don't feel better.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, but eat light food like soup.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "Thank you, doctor.",
+     "level": "A2"
+    },
+    {
+     "en": "OK. Can I eat normally?",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you very much. I'll follow your advice.",
      "level": "A2"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "No, I can fix it today. It won't hurt much.",
      "level": "A2"
+    },
+    {
+     "en": "Now I'll clean the tooth. Tell me if it hurts.",
+     "level": "A2"
+    },
+    {
+     "en": "All done. Don't eat for an hour.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "That's a relief. Thank you.",
+     "level": "A2"
+    },
+    {
+     "en": "OK. Please be careful.",
+     "level": "A2"
+    },
+    {
+     "en": "I understand. Thank you, doctor.",
      "level": "A2"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "You should not play sports for two weeks.",
      "level": "A2"
+    },
+    {
+     "en": "Yes, ice for twenty minutes, three times a day.",
+     "level": "A2"
+    },
+    {
+     "en": "No, but come back if it gets worse.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "OK. Should I put ice on it?",
+     "level": "A2"
+    },
+    {
+     "en": "Do I need an X-ray?",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you. I'll rest and stay home.",
      "level": "A2"
     }
    ]

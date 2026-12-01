@@ -16,6 +16,14 @@
     {
      "en": "Sure. Call me when you're ready.",
      "level": "A2"
+    },
+    {
+     "en": "Wait, one more thing. Do you like pizza?",
+     "level": "A2"
+    },
+    {
+     "en": "Let's have pizza tonight.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "OK, talk to you later.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, I love it. Why?",
+     "level": "A2"
+    },
+    {
+     "en": "Great idea. Talk to you at seven!",
      "level": "A2"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "Oh, I'm sorry about that.",
      "level": "A2"
+    },
+    {
+     "en": "Do you know Mr. Brown's number?",
+     "level": "A2"
+    },
+    {
+     "en": "I'll try again. Sorry for the trouble.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "That's OK. Goodbye.",
+     "level": "A2"
+    },
+    {
+     "en": "No, I don't. Try the phone book.",
+     "level": "A2"
+    },
+    {
+     "en": "No problem. Have a nice day.",
      "level": "A2"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "I think so, but it's 555-0187 just in case.",
      "level": "A2"
+    },
+    {
+     "en": "Could you ask her to call me before noon?",
+     "level": "A2"
+    },
+    {
+     "en": "It's about the meeting on Friday.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "Got it. I'll give her the message.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, I'll tell her. What is it about?",
+     "level": "A2"
+    },
+    {
+     "en": "OK. I'll give her the message today.",
      "level": "A2"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "Yes, much better. Thanks.",
      "level": "A2"
+    },
+    {
+     "en": "What time is the meeting tomorrow?",
+     "level": "A2"
+    },
+    {
+     "en": "OK. Do I need to bring anything?",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "Good. I'm calling about tomorrow's meeting.",
+     "level": "A2"
+    },
+    {
+     "en": "It's at ten in the conference room.",
+     "level": "A2"
+    },
+    {
+     "en": "Please bring your laptop and the report.",
      "level": "A2"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "OK. I'll send you a message when I arrive.",
      "level": "A2"
+    },
+    {
+     "en": "Do you want to eat something before the movie?",
+     "level": "A2"
+    },
+    {
+     "en": "Good idea. I'll be at the cinema at seven.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "Perfect. See you there!",
+     "level": "A2"
+    },
+    {
+     "en": "Yes. Let's meet at seven and have a quick pizza.",
+     "level": "A2"
+    },
+    {
+     "en": "OK. I'll text you if I'm late.",
      "level": "A2"
     }
    ]
@@ -176,6 +256,14 @@
     {
      "en": "Nice to meet you too.",
      "level": "A2"
+    },
+    {
+     "en": "Great. Can you see my screen?",
+     "level": "A2"
+    },
+    {
+     "en": "Good. Please turn off your microphone when you aren't speaking.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -189,6 +277,14 @@
     },
     {
      "en": "Okay, let's start.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, I can see it clearly.",
+     "level": "A2"
+    },
+    {
+     "en": "OK. I'll turn it on when I have a question.",
      "level": "A2"
     }
    ]

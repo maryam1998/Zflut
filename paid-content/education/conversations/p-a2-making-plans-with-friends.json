@@ -16,6 +16,14 @@
     {
      "en": "At the cinema at eight thirty.",
      "level": "A2"
+    },
+    {
+     "en": "Do you want to eat before the movie?",
+     "level": "A2"
+    },
+    {
+     "en": "OK. We can eat after the movie.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "Great. I'll buy the tickets.",
+     "level": "A2"
+    },
+    {
+     "en": "I can't. I finish work at eight.",
+     "level": "A2"
+    },
+    {
+     "en": "Good idea. I'll find a restaurant nearby.",
      "level": "A2"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "No problem. Can you bring some juice?",
      "level": "A2"
+    },
+    {
+     "en": "Do you like pasta?",
+     "level": "A2"
+    },
+    {
+     "en": "Good. I'll make pasta with vegetables.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "Sure. See you on Saturday.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, I love it.",
+     "level": "A2"
+    },
+    {
+     "en": "That sounds delicious. I'll bring fruit juice, too.",
      "level": "A2"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "OK. Have a nice lunch!",
      "level": "A2"
+    },
+    {
+     "en": "What are you going to do at the family lunch?",
+     "level": "A2"
+    },
+    {
+     "en": "How nice! Tell her happy birthday.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "Thanks. Have fun at the beach!",
+     "level": "A2"
+    },
+    {
+     "en": "We'll eat and talk. It's my grandmother's birthday.",
+     "level": "A2"
+    },
+    {
+     "en": "I will. Thank you.",
      "level": "A2"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "No, it's cheap and the portions are big.",
      "level": "A2"
+    },
+    {
+     "en": "Great. What time do you want to go?",
+     "level": "A2"
+    },
+    {
+     "en": "OK. I'll book a table for two.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "Perfect. Let's go there.",
+     "level": "A2"
+    },
+    {
+     "en": "Let's go at seven. It's quiet then.",
+     "level": "A2"
+    },
+    {
+     "en": "Thanks. I'm really hungry!",
      "level": "A2"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "Thank you for understanding.",
      "level": "A2"
+    },
+    {
+     "en": "Yes, next week is fine. I'll call you on Monday.",
+     "level": "A2"
+    },
+    {
+     "en": "I will. Thanks for being so kind.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "Of course. Get well soon!",
+     "level": "A2"
+    },
+    {
+     "en": "OK. Drink hot tea and rest.",
+     "level": "A2"
+    },
+    {
+     "en": "No problem. See you soon!",
      "level": "A2"
     }
    ]
@@ -176,6 +256,14 @@
     {
      "en": "Great! Let's cook.",
      "level": "A2"
+    },
+    {
+     "en": "Do we have any rice?",
+     "level": "A2"
+    },
+    {
+     "en": "I'll go to the shop. It's near.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -189,6 +277,14 @@
     },
     {
      "en": "Good idea.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, but we need some lemons.",
+     "level": "A2"
+    },
+    {
+     "en": "Thanks. I'll start cooking.",
      "level": "A2"
     }
    ]
@@ -208,6 +304,14 @@
     {
      "en": "OK, let's go tomorrow.",
      "level": "A2"
+    },
+    {
+     "en": "What about a movie at home?",
+     "level": "A2"
+    },
+    {
+     "en": "I'll make some popcorn.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -221,6 +325,14 @@
     },
     {
      "en": "Good, thank you.",
+     "level": "A2"
+    },
+    {
+     "en": "That's a good idea. I like movies.",
+     "level": "A2"
+    },
+    {
+     "en": "Great! Let's watch a comedy.",
      "level": "A2"
     }
    ]

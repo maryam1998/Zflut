@@ -16,6 +16,14 @@
     {
      "en": "Do you want to have dinner together?",
      "level": "A2"
+    },
+    {
+     "en": "Why are you going to the dentist?",
+     "level": "A2"
+    },
+    {
+     "en": "I hope it's not serious.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "Yes, that sounds good. I'll call you at six.",
+     "level": "A2"
+    },
+    {
+     "en": "I have a small problem with a tooth.",
+     "level": "A2"
+    },
+    {
+     "en": "Me too. I'll tell you tomorrow evening.",
      "level": "A2"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "How long is the trip?",
      "level": "A2"
+    },
+    {
+     "en": "What will you do there?",
+     "level": "A2"
+    },
+    {
+     "en": "That sounds lovely. Have a good trip!",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "About two hours.",
+     "level": "A2"
+    },
+    {
+     "en": "We'll cook with my aunt and walk in the park.",
+     "level": "A2"
+    },
+    {
+     "en": "Thanks. I'll send you a photo.",
      "level": "A2"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "Maybe. The new office is far from my home.",
      "level": "A2"
+    },
+    {
+     "en": "Thanks. I'm a little nervous about it.",
+     "level": "A2"
+    },
+    {
+     "en": "I hope I'll make new friends there.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "Well, I'm sure everything will be fine.",
+     "level": "A2"
+    },
+    {
+     "en": "That's normal. Everyone feels nervous at first.",
+     "level": "A2"
+    },
+    {
+     "en": "You will. You are friendly and kind.",
      "level": "A2"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "I'll make rice and chicken. Can you bring a cake?",
      "level": "A2"
+    },
+    {
+     "en": "Can you come at five to help me?",
+     "level": "A2"
+    },
+    {
+     "en": "Great. I'll buy the drinks tomorrow.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "Sure, I'll buy one from the bakery.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, I'll come at five with the cake.",
+     "level": "A2"
+    },
+    {
+     "en": "Perfect. It's going to be a fun party.",
      "level": "A2"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "I think you'll do very well.",
      "level": "A2"
+    },
+    {
+     "en": "What are you going to study?",
+     "level": "A2"
+    },
+    {
+     "en": "That's a good choice. You'll find a good job.",
+     "level": "A2"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "Thank you. I hope you're right.",
+     "level": "A2"
+    },
+    {
+     "en": "I'm going to study business.",
+     "level": "A2"
+    },
+    {
+     "en": "I hope so. I'll work hard.",
      "level": "A2"
     }
    ]
