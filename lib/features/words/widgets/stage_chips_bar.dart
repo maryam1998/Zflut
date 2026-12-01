@@ -51,9 +51,9 @@ class StageChips extends StatelessWidget {
   static const List<(String, String)> stages = [
     ('A1', kPreschoolChipLabel),
     ('A2', kPrimaryChipLabel),
-    ('B1', 'Lower Secondary'),
-    ('B2', 'Upper Secondary'),
-    ('C1', "Undergraduate / Master's"),
+    ('B1', kLowerSecondaryChipLabel),
+    ('B2', kUpperSecondaryChipLabel),
+    ('C1', kUniversityChipLabel),
     ('C2', 'Postgraduate / Doctorate'),
   ];
 
@@ -90,9 +90,9 @@ class StageChips extends StatelessWidget {
             for (final st in const <(String, String, IconData)>[
               ('A1', kPreschoolChipLabel, Icons.child_care_rounded),
               ('A2', kPrimaryChipLabel, Icons.school_rounded),
-              ('B1', 'Secondary School', Icons.workspace_premium_rounded),
-              ('B2', 'Sixth Form / College', Icons.workspace_premium_rounded),
-              ('C1', 'Undergraduate', Icons.workspace_premium_rounded),
+              ('B1', kLowerSecondaryChipLabel, Icons.workspace_premium_rounded),
+              ('B2', kUpperSecondaryChipLabel, Icons.workspace_premium_rounded),
+              ('C1', kUniversityChipLabel, Icons.workspace_premium_rounded),
             ]) ...[
               if (showAll || st.$1 != 'A1') const SizedBox(width: 7),
               Center(

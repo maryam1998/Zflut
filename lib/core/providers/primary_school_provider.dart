@@ -20,8 +20,8 @@ const String kStageUniversity = 'university'; // University & Adults
 const String kPrimaryChipLabel = 'Primary School'; // A2
 const String kPreschoolChipLabel = 'Preschool'; // A1
 const String kLowerSecondaryChipLabel = 'Lower Secondary'; // B1
-const String kUpperSecondaryChipLabel = 'Upper Secondary / Pre-University';
-const String kUniversityChipLabel = 'University & Adults';
+const String kUpperSecondaryChipLabel = 'Upper Secondary'; // B2
+const String kUniversityChipLabel = 'University'; // C1
 
 final wordsStageProvider = StateProvider<String?>((ref) => null);
 

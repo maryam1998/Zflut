@@ -192,6 +192,12 @@ const Map<String, String> _kSecondaryFa = {
   "Academic Writing Tutorial": "کارگاه نگارش آکادمیک",
   "Giving and Receiving Feedback": "دادن و دریافت بازخورد",
   "Discussing Research Ethics": "بحث درباره اخلاق پژوهش",
+  "Debating a Controversial Issue": "مناظره درباره‌ی یک موضوع بحث‌برانگیز",
+  "Group Project at University": "پروژه‌ی گروهی در دانشگاه",
+  "Leading a Meeting": "اداره‌ی یک جلسه",
+  "Discussing Statistics and Data": "بحث درباره‌ی آمار و داده‌ها",
+  "Applying for a Scholarship": "درخواست بورسیه",
+  "Formal and Informal Situations": "موقعیت‌های رسمی و غیررسمی",
 };
 
 // 🌍 نامِ موضوع‌ها به زبان‌های رابط — ترتیبِ فهرست: [ar, de, es, fr]
@@ -263,6 +269,12 @@ const Map<String, List<String>> _kTopicTr = {
   "Academic Writing Tutorial": ["ورشة الكتابة الأكاديمية", "Tutorium zum wissenschaftlichen Schreiben", "Tutoría de escritura académica", "Tutorat de rédaction académique"],
   "Giving and Receiving Feedback": ["تقديم الملاحظات وتلقيها", "Feedback geben und annehmen", "Dar y recibir retroalimentación", "Donner et recevoir des retours"],
   "Discussing Research Ethics": ["مناقشة أخلاقيات البحث", "Über Forschungsethik diskutieren", "Debatir la ética de la investigación", "Discuter de l'éthique de la recherche"],
+  "Debating a Controversial Issue": ["مناظرة حول قضية مثيرة للجدل", "Über ein kontroverses Thema debattieren", "Debatir un tema controvertido", "Débattre d'un sujet controversé"],
+  "Group Project at University": ["مشروع جماعي في الجامعة", "Gruppenprojekt an der Universität", "Proyecto en grupo en la universidad", "Projet de groupe à l'université"],
+  "Leading a Meeting": ["إدارة اجتماع", "Eine Besprechung leiten", "Dirigir una reunión", "Animer une réunion"],
+  "Discussing Statistics and Data": ["مناقشة الإحصاءات والبيانات", "Über Statistik und Daten sprechen", "Hablar de estadística y datos", "Discuter de statistiques et de données"],
+  "Applying for a Scholarship": ["التقدّم للحصول على منحة دراسية", "Sich um ein Stipendium bewerben", "Solicitar una beca", "Postuler à une bourse"],
+  "Formal and Informal Situations": ["المواقف الرسمية وغير الرسمية", "Formelle und informelle Situationen", "Situaciones formales e informales", "Situations formelles et informelles"],
 };
 
 /// نامِ نمایشیِ موضوع. [uiLang] کدِ زبانِ رابط (مثلاً 'fa' یا 'en').
