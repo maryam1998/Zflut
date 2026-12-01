@@ -182,6 +182,9 @@ const Map<String, String> _kSecondaryFa = {
   "Specialist Interview": "مصاحبه تخصصی",
   "Professional Negotiation": "مذاکره حرفه‌ای",
   "Attending a Conference": "شرکت در کنفرانس",
+  "Presenting a Research Proposal": "ارائه پیشنهاد پژوهشی",
+  "Explaining a Complex Theory": "توضیح یک نظریه پیچیده",
+  "Discussing Abstract Concepts": "بحث درباره موضوعات انتزاعی",
 };
 
 // 🌍 نامِ موضوع‌ها به زبان‌های رابط — ترتیبِ فهرست: [ar, de, es, fr]
@@ -243,6 +246,9 @@ const Map<String, List<String>> _kTopicTr = {
   "Specialist Interview": ["المقابلة التخصصية", "Fachinterview", "Entrevista especializada", "Entretien spécialisé"],
   "Professional Negotiation": ["التفاوض المهني", "Professionelle Verhandlung", "Negociación profesional", "Négociation professionnelle"],
   "Attending a Conference": ["حضور مؤتمر", "Teilnahme an einer Konferenz", "Asistir a una conferencia", "Participer à une conférence"],
+  "Presenting a Research Proposal": ["عرض مقترح بحثي", "Ein Forschungsvorhaben vorstellen", "Presentar una propuesta de investigación", "Présenter un projet de recherche"],
+  "Explaining a Complex Theory": ["شرح نظرية معقدة", "Eine komplexe Theorie erklären", "Explicar una teoría compleja", "Expliquer une théorie complexe"],
+  "Discussing Abstract Concepts": ["مناقشة المفاهيم المجردة", "Über abstrakte Konzepte diskutieren", "Debatir conceptos abstractos", "Discuter de concepts abstraits"],
 };
 
 /// نامِ نمایشیِ موضوع. [uiLang] کدِ زبانِ رابط (مثلاً 'fa' یا 'en').
