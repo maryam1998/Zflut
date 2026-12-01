@@ -78,6 +78,10 @@ class SlangTab extends ConsumerWidget {
                 src: src.valueOrNull ?? const <DailyWord>[],
                 index: proIndex,
                 filter: filter,
+                readWordIds: {
+                  ...ref.watch(readIdsProvider('slang')),
+                  ...ref.watch(readIdsProvider('slang-seen')),
+                },
               ),
               readKeys: ref.watch(readIdsProvider('slang-topics')),
               onToggleRead: (k) =>
@@ -125,13 +129,18 @@ List<CategoryItem> _slangItems({
   required List<DailyWord> src,
   required WordsIndex? index,
   required WordsFilterState filter,
+  Set<String> readWordIds = const <String>{},
 }) {
   final ui = Localizations.localeOf(context).languageCode;
   final levels = filter.levels;
   final per = <String, int>{};
+  final readPer = <String, int>{};
   for (final w in src) {
     if (!filter.matchesLevel(w.level)) continue;
     per[w.category] = (per[w.category] ?? 0) + 1;
+    if (readWordIds.contains(w.sid)) {
+      readPer[w.category] = (readPer[w.category] ?? 0) + 1;
+    }
   }
   int totalOf(String k) => index != null
       ? index.total('slang', groups: {k}, levels: levels)
@@ -158,6 +167,7 @@ List<CategoryItem> _slangItems({
           label: t.label(ui),
           total: totalOf(t.key),
           free: freeOf(t.key),
+          read: readPer[t.key],
         ),
   ];
 }

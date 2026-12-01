@@ -776,6 +776,9 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
     // «خوانده‌شده‌ها» روی دستگاه ذخیره می‌شوند (مثل Hope)
     final topicRead = ref.watch(readIdsProvider('conv-topics'));
     final topicReadN = ref.read(readIdsProvider('conv-topics').notifier);
+    // 📊 سناریوهای دیده‌شده/خوانده‌شده — فقط برای درصدِ پیشرفتِ هر کارت
+    final scenRead = ref.watch(readIdsProvider('conv-scenarios'));
+    final scenSeen = ref.watch(readIdsProvider('conv-seen'));
     final readInRange = visible.where((t) => topicRead.contains(t.topic)).length;
     final readTotal = topics.where((t) => topicRead.contains(t.topic)).length;
     final isPro = ProStatus.isPro;
@@ -834,7 +837,7 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
             crossAxisCount: 3,
             crossAxisSpacing: 10,
             mainAxisSpacing: 10,
-            childAspectRatio: 0.62,
+            childAspectRatio: 0.58,
           ),
           itemCount: visible.length,
           itemBuilder: (_, i) {
@@ -855,6 +858,22 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
                   : (isPro ? _countLines(topic) : null),
               freeCount: e?.free(_levels) ?? 0,
               levels: e != null ? e.levels : conversationLevels(topic),
+              scenariosRead: locked
+                  ? 0
+                  : () {
+                      var n = 0;
+                      final tot = (e?.scenarios ?? 0) > 0
+                          ? e!.scenarios
+                          : topic.scenarios.length;
+                      for (var k = 0; k < tot; k++) {
+                        final id = '${topic.topic}::$k';
+                        if (scenRead.contains(id) || scenSeen.contains(id)) n++;
+                      }
+                      return n;
+                    }(),
+              scenariosTotal: (e?.scenarios ?? 0) > 0
+                  ? e!.scenarios
+                  : topic.scenarios.length,
               onTap: () => _openTopic(topic.topic),
               onToggleRead: () => topicReadN.toggle(topic.topic),
             );
@@ -1113,6 +1132,10 @@ class _TopicCard extends StatelessWidget {
   final List<String> levels;
   final VoidCallback onTap, onToggleRead;
 
+  /// 📊 سناریوهای خوانده‌شده / کل (برای نوارِ درصدِ پیشرفت)
+  final int scenariosRead;
+  final int scenariosTotal;
+
   const _TopicCard({
     required this.topic,
     required this.visual,
@@ -1124,6 +1147,8 @@ class _TopicCard extends StatelessWidget {
     required this.levels,
     required this.onTap,
     required this.onToggleRead,
+    this.scenariosRead = 0,
+    this.scenariosTotal = 0,
   });
 
   static Widget _pill(
@@ -1173,6 +1198,18 @@ class _TopicCard extends StatelessWidget {
                 color: c.inkSoft, fontSize: 11, fontWeight: FontWeight.w600));
       }
     }
+
+    // 📊 درصدِ پیشرفت (فقط وقتی حداقل یک سناریو خوانده شده؛ کارتِ بی‌پیشرفت خلوت می‌ماند)
+    double? progFrac;
+    var progPct = 0;
+    if (!locked && scenariosTotal > 0 && scenariosRead > 0) {
+      progFrac = (scenariosRead / scenariosTotal).clamp(0.0, 1.0).toDouble();
+      progPct = (progFrac * 100).round();
+      if (progPct < 1) progPct = 1;
+      if (progPct > 99 && progFrac < 1.0) progPct = 99;
+    }
+    final Color progColor =
+        (progFrac != null && progFrac >= 1.0) ? const Color(0xFF3F9B72) : c.teal;
 
     final BoxDecoration deco = locked
         ? BoxDecoration(
@@ -1266,6 +1303,41 @@ class _TopicCard extends StatelessWidget {
                   if (footer != null) ...[
                     const SizedBox(height: 4),
                     SizedBox(height: 20, child: Center(child: footer)),
+                  ],
+                  if (progFrac != null) ...[
+                    const SizedBox(height: 3),
+                    SizedBox(
+                      height: 11,
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(2),
+                              child: Container(
+                                height: 3.5,
+                                color: c.inkSoft.withOpacity(0.16),
+                                alignment: AlignmentDirectional.centerStart,
+                                child: FractionallySizedBox(
+                                  widthFactor: progFrac,
+                                  child: Container(color: progColor),
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 5),
+                          Text(
+                            '$progPct%',
+                            maxLines: 1,
+                            style: TextStyle(
+                              color: progColor,
+                              fontSize: 9.5,
+                              fontWeight: FontWeight.w800,
+                              height: 1.0,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   ],
                 ],
               ),

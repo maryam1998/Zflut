@@ -114,6 +114,10 @@ class WordsTab extends ConsumerWidget {
                 index: index,
                 free: free,
                 levels: filter.levels,
+                readWordIds: {
+                  ...ref.watch(readIdsProvider('words')),
+                  ...ref.watch(readIdsProvider('words-seen')),
+                },
               ),
               readKeys: ref.watch(readIdsProvider('words-topics')),
               onToggleRead: (k) =>
@@ -183,15 +187,18 @@ List<CategoryItem> _dictItems({
   required WordsIndex? index,
   required List<DailyWord> free,
   required Set<String> levels,
+  Set<String> readWordIds = const <String>{},
 }) {
   final ui = Localizations.localeOf(context).languageCode;
   final isFree = index != null; // فقط برای کاربرِ رایگان ایندکس داریم
   final perTopic = <String, int>{};
+  final readPer = <String, int>{};
   final personalPer = <String, int>{};
   var personalAll = 0;
   for (final w in base) {
     final t = topics[w.sid] ?? kTopicOther;
     perTopic[t] = (perTopic[t] ?? 0) + 1;
+    if (readWordIds.contains(w.sid)) readPer[t] = (readPer[t] ?? 0) + 1;
     if (w.isPersonal) {
       personalPer[t] = (personalPer[t] ?? 0) + 1;
       personalAll++;
@@ -221,6 +228,7 @@ List<CategoryItem> _dictItems({
           label: t.label(ui),
           total: totalOf(t.key),
           free: freeOf(t.key),
+          read: readPer[t.key],
         ),
   ];
 }

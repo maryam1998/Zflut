@@ -21,11 +21,15 @@ class CategoryItem {
 
   /// تعدادِ لغاتِ بازِ کاربرِ رایگان (برای Pro = null)
   final int? free;
+
+  /// تعدادِ لغاتِ خوانده‌شده‌ی این دسته (برای نمایشِ درصدِ پیشرفت). null = نمایش داده نشود.
+  final int? read;
   const CategoryItem({
     required this.key,
     required this.label,
     required this.total,
     this.free,
+    this.read,
   });
 }
 
@@ -101,7 +105,7 @@ class CategoryGrid extends StatelessWidget {
           crossAxisCount: 3,
           crossAxisSpacing: 10,
           mainAxisSpacing: 10,
-          childAspectRatio: 0.72,
+          childAspectRatio: readKeys != null ? 0.68 : 0.72,
         ),
         itemCount: items.length,
         itemBuilder: (_, i) {
@@ -163,6 +167,20 @@ class _CategoryCard extends StatelessWidget {
         style: TextStyle(
             color: c.inkSoft, fontSize: 11, fontWeight: FontWeight.w600),
       );
+    }
+
+    // 📊 درصدِ خوانده‌شده (فقط وقتی حداقل یک لغت خوانده شده؛ کارتِ بی‌پیشرفت خلوت می‌ماند)
+    (double, int)? progress;
+    final rd = item.read;
+    if (!fullyLocked && rd != null && rd > 0) {
+      final denom = (free != null && free > 0) ? free : item.total;
+      if (denom > 0) {
+        final frac = (rd / denom).clamp(0.0, 1.0).toDouble();
+        var pct = (frac * 100).round();
+        if (pct < 1) pct = 1;
+        if (pct > 99 && frac < 1.0) pct = 99;
+        progress = (frac, pct);
+      }
     }
 
     final BoxDecoration deco = fullyLocked
@@ -229,6 +247,17 @@ class _CategoryCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   SizedBox(height: 20, child: Center(child: footer)),
+                  if (progress != null) ...[
+                    const SizedBox(height: 3),
+                    _ProgressRow(
+                      fraction: progress.$1,
+                      percent: progress.$2,
+                      track: c.inkSoft.withOpacity(0.16),
+                      fill: progress.$1 >= 1.0
+                          ? const Color(0xFF3F9B72)
+                          : c.teal,
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -298,6 +327,56 @@ class _CategoryCard extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                   color: color, fontSize: 10.5, fontWeight: FontWeight.w800),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// نوارِ باریکِ پیشرفت + درصد (زیرِ تعدادِ لغاتِ کارت)
+class _ProgressRow extends StatelessWidget {
+  final double fraction;
+  final int percent;
+  final Color track;
+  final Color fill;
+  const _ProgressRow({
+    required this.fraction,
+    required this.percent,
+    required this.track,
+    required this.fill,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 11,
+      child: Row(
+        children: [
+          Expanded(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(2),
+              child: Container(
+                height: 3.5,
+                color: track,
+                alignment: AlignmentDirectional.centerStart,
+                child: FractionallySizedBox(
+                  widthFactor: fraction.clamp(0.0, 1.0),
+                  child: Container(color: fill),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 5),
+          Text(
+            '$percent%',
+            maxLines: 1,
+            style: TextStyle(
+              color: fill,
+              fontSize: 9.5,
+              fontWeight: FontWeight.w800,
+              height: 1.0,
             ),
           ),
         ],

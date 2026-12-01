@@ -463,8 +463,17 @@ final listeningStatsProvider =
           final topic = pt.extra['topic'];
           if (topic is String && topic.isNotEmpty) {
             ref.read(readIdsProvider('conv-topics').notifier).markRead([topic]);
+            // 📊 فقط برای درصدِ پیشرفتِ کارت (علامتِ سناریوها را عوض نمی‌کند)
+            final sc = pt.extra['scenario'];
+            if (sc is int) {
+              ref
+                  .read(readIdsProvider('conv-seen').notifier)
+                  .markRead(['$topic::$sc']);
+            }
           }
         } else if (c.route == '/words') {
+          // 📊 فقط برای درصدِ پیشرفتِ کارت (تیکِ لغت‌ها را عوض نمی‌کند)
+          ref.read(readIdsProvider('words-seen').notifier).markRead([pt.id!]);
           final topic = ref.read(wordsTabTopicsProvider)[pt.id!];
           if (topic != null && topic.isNotEmpty) {
             ref.read(readIdsProvider('words-topics').notifier).markRead([topic]);
@@ -478,6 +487,11 @@ final listeningStatsProvider =
           if (list != null) {
             for (final w in list) {
               if (w.sid != pt.id) continue;
+              // 📊 فقط برای درصدِ پیشرفتِ کارت (تیکِ لغت‌ها را عوض نمی‌کند)
+              ref
+                  .read(readIdsProvider(isSlang ? 'slang-seen' : 'vocab-seen')
+                      .notifier)
+                  .markRead([w.sid]);
               final tg = topicReadTarget(isSlang ? 'slang' : 'vocab-in-use', w);
               if (tg != null) {
                 ref.read(readIdsProvider(tg.listId).notifier).markRead([tg.topic]);
