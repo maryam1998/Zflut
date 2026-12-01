@@ -186,6 +186,12 @@ const Map<String, String> _kSecondaryFa = {
   "Explaining a Complex Theory": "توضیح یک نظریه پیچیده",
   "Discussing Abstract Concepts": "بحث درباره موضوعات انتزاعی",
   "Managing Workplace Disagreements": "مدیریت اختلاف نظر در محیط کاری",
+  "Meeting with a Supervisor": "جلسه با استاد راهنما",
+  "Leading a Seminar Discussion": "هدایت بحث در سمینار",
+  "Master's Admission Interview": "مصاحبه پذیرش کارشناسی ارشد",
+  "Academic Writing Tutorial": "کارگاه نگارش آکادمیک",
+  "Giving and Receiving Feedback": "دادن و دریافت بازخورد",
+  "Discussing Research Ethics": "بحث درباره اخلاق پژوهش",
 };
 
 // 🌍 نامِ موضوع‌ها به زبان‌های رابط — ترتیبِ فهرست: [ar, de, es, fr]
@@ -251,6 +257,12 @@ const Map<String, List<String>> _kTopicTr = {
   "Explaining a Complex Theory": ["شرح نظرية معقدة", "Eine komplexe Theorie erklären", "Explicar una teoría compleja", "Expliquer une théorie complexe"],
   "Discussing Abstract Concepts": ["مناقشة المفاهيم المجردة", "Über abstrakte Konzepte diskutieren", "Debatir conceptos abstractos", "Discuter de concepts abstraits"],
   "Managing Workplace Disagreements": ["إدارة الخلافات في بيئة العمل", "Meinungsverschiedenheiten am Arbeitsplatz bewältigen", "Gestionar los desacuerdos en el trabajo", "Gérer les désaccords au travail"],
+  "Meeting with a Supervisor": ["الاجتماع مع المشرف", "Gespräch mit dem Betreuer", "Reunión con el director de tesis", "Rendez-vous avec le directeur de thèse"],
+  "Leading a Seminar Discussion": ["قيادة نقاش في ندوة", "Eine Seminardiskussion leiten", "Dirigir un debate en un seminario", "Animer une discussion en séminaire"],
+  "Master's Admission Interview": ["مقابلة القبول في الماجستير", "Aufnahmegespräch für den Master", "Entrevista de admisión al máster", "Entretien d'admission en master"],
+  "Academic Writing Tutorial": ["ورشة الكتابة الأكاديمية", "Tutorium zum wissenschaftlichen Schreiben", "Tutoría de escritura académica", "Tutorat de rédaction académique"],
+  "Giving and Receiving Feedback": ["تقديم الملاحظات وتلقيها", "Feedback geben und annehmen", "Dar y recibir retroalimentación", "Donner et recevoir des retours"],
+  "Discussing Research Ethics": ["مناقشة أخلاقيات البحث", "Über Forschungsethik diskutieren", "Debatir la ética de la investigación", "Discuter de l'éthique de la recherche"],
 };
 
 /// نامِ نمایشیِ موضوع. [uiLang] کدِ زبانِ رابط (مثلاً 'fa' یا 'en').
