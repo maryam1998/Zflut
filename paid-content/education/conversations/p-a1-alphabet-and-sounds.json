@@ -16,6 +16,14 @@
     {
      "en": "Well done, class.",
      "level": "A1"
+    },
+    {
+     "en": "Let's say the next letters.",
+     "level": "A1"
+    },
+    {
+     "en": "Great! Now the last letters.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "Thank you, teacher.",
+     "level": "A1"
+    },
+    {
+     "en": "K, L, M, N, O, P, Q, R, S, T.",
+     "level": "A1"
+    },
+    {
+     "en": "U, V, W, X, Y, Z!",
      "level": "A1"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "Great! B is for ball.",
      "level": "A1"
+    },
+    {
+     "en": "Now look at this card. What letter is it?",
+     "level": "A1"
+    },
+    {
+     "en": "Yes! What starts with D?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "B is for banana, too.",
+     "level": "A1"
+    },
+    {
+     "en": "It's D.",
+     "level": "A1"
+    },
+    {
+     "en": "Dog starts with D.",
      "level": "A1"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "My name starts with T.",
      "level": "A1"
+    },
+    {
+     "en": "Do you know a name with S?",
+     "level": "A1"
+    },
+    {
+     "en": "Nice! Now we know many letters.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "T is for Tom!",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, Sara starts with S.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes. I like letters.",
      "level": "A1"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "You are very good.",
      "level": "A1"
+    },
+    {
+     "en": "Now find the letter E.",
+     "level": "A1"
+    },
+    {
+     "en": "I see it! Can you find F?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "Thank you!",
+     "level": "A1"
+    },
+    {
+     "en": "It's next to the door.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes! It's under the picture.",
      "level": "A1"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "Can you say it again?",
      "level": "A1"
+    },
+    {
+     "en": "What sound is at the start of dog?",
+     "level": "A1"
+    },
+    {
+     "en": "Very good! Can you say another one?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "C, C, cat!",
+     "level": "A1"
+    },
+    {
+     "en": "D, D, dog.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes! S, S, sun.",
      "level": "A1"
     }
    ]

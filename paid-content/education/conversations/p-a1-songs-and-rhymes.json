@@ -16,6 +16,14 @@
     {
      "en": "Let's sing it together.",
      "level": "A1"
+    },
+    {
+     "en": "It's a happy song.",
+     "level": "A1"
+    },
+    {
+     "en": "Good idea! Clap and sing.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "OK, one, two, three!",
+     "level": "A1"
+    },
+    {
+     "en": "Yes. Let's clap, too.",
+     "level": "A1"
+    },
+    {
+     "en": "That was a nice song!",
      "level": "A1"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "Now slow, please.",
      "level": "A1"
+    },
+    {
+     "en": "Now stamp your feet.",
+     "level": "A1"
+    },
+    {
+     "en": "Very good! Now stop.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "Like this. Good job!",
+     "level": "A1"
+    },
+    {
+     "en": "Stamp, stamp, stamp!",
+     "level": "A1"
+    },
+    {
+     "en": "I'm quiet and still.",
      "level": "A1"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "Yes! That's nice.",
      "level": "A1"
+    },
+    {
+     "en": "Can you sing the song again?",
+     "level": "A1"
+    },
+    {
+     "en": "I like your song. It's happy.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "Thank you!",
+     "level": "A1"
+    },
+    {
+     "en": "Yes. I'll sing louder.",
+     "level": "A1"
+    },
+    {
+     "en": "Let's sing it together.",
      "level": "A1"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "Move your arms!",
      "level": "A1"
+    },
+    {
+     "en": "Jump up and down!",
+     "level": "A1"
+    },
+    {
+     "en": "I'm tired. Let's rest.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "Now spin around!",
+     "level": "A1"
+    },
+    {
+     "en": "I'm jumping! This is fun.",
+     "level": "A1"
+    },
+    {
+     "en": "OK. Let's drink some water.",
      "level": "A1"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "Listen first.",
      "level": "A1"
+    },
+    {
+     "en": "The song is about a star.",
+     "level": "A1"
+    },
+    {
+     "en": "Now sing with me.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "OK, I'm listening.",
+     "level": "A1"
+    },
+    {
+     "en": "I like stars.",
+     "level": "A1"
+    },
+    {
+     "en": "I know the words now!",
      "level": "A1"
     }
    ]

@@ -16,6 +16,14 @@
     {
      "en": "Can we eat cake?",
      "level": "A1"
+    },
+    {
+     "en": "Can we watch a movie, too?",
+     "level": "A1"
+    },
+    {
+     "en": "I love holidays!",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "Yes, we can.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, after lunch.",
+     "level": "A1"
+    },
+    {
+     "en": "Me too. No school is great!",
      "level": "A1"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "Yes, open it now.",
      "level": "A1"
+    },
+    {
+     "en": "It's a toy car!",
+     "level": "A1"
+    },
+    {
+     "en": "She will like it.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "I love it!",
+     "level": "A1"
+    },
+    {
+     "en": "Look! This one is for Mom.",
+     "level": "A1"
+    },
+    {
+     "en": "Let's say thank you to everyone.",
      "level": "A1"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "That's a good idea.",
      "level": "A1"
+    },
+    {
+     "en": "I want to learn to swim.",
+     "level": "A1"
+    },
+    {
+     "en": "Let's learn together.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "Me too.",
+     "level": "A1"
+    },
+    {
+     "en": "That's a nice plan.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes! Happy New Year again!",
      "level": "A1"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "Let's put up more.",
      "level": "A1"
+    },
+    {
+     "en": "Look, the yellow lights are pretty.",
+     "level": "A1"
+    },
+    {
+     "en": "Hold this. I'll put it up.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "Yes, it's fun!",
+     "level": "A1"
+    },
+    {
+     "en": "Let's put them on the tree.",
+     "level": "A1"
+    },
+    {
+     "en": "Wow! It looks beautiful.",
      "level": "A1"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "I'm so happy!",
      "level": "A1"
+    },
+    {
+     "en": "What food do we have?",
+     "level": "A1"
+    },
+    {
+     "en": "Yum! Can I make the salad?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "Me too. Let's help in the kitchen.",
+     "level": "A1"
+    },
+    {
+     "en": "We have rice, chicken and salad.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes. Wash the tomatoes first.",
      "level": "A1"
     }
    ]

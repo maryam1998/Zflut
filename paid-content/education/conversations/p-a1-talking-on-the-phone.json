@@ -16,6 +16,14 @@
     {
      "en": "I love you, Grandma.",
      "level": "A1"
+    },
+    {
+     "en": "What did you do today?",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, please! Can I come tomorrow?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "I love you, too.",
+     "level": "A1"
+    },
+    {
+     "en": "I made bread. Do you want some?",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, come tomorrow, dear.",
      "level": "A1"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "Come to my house.",
      "level": "A1"
+    },
+    {
+     "en": "What time can you come?",
+     "level": "A1"
+    },
+    {
+     "en": "OK. I have a ball and a kite.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "OK. See you soon!",
+     "level": "A1"
+    },
+    {
+     "en": "I can come at four.",
+     "level": "A1"
+    },
+    {
+     "en": "Great! I'll bring my kite, too.",
      "level": "A1"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "Is he at work?",
      "level": "A1"
+    },
+    {
+     "en": "Mom, can you press the number?",
+     "level": "A1"
+    },
+    {
+     "en": "It's ringing!",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "Yes. Let's call him.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes. Here is Dad's number.",
+     "level": "A1"
+    },
+    {
+     "en": "Say hello to Dad.",
      "level": "A1"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "I'm great!",
      "level": "A1"
+    },
+    {
+     "en": "What did you do today?",
+     "level": "A1"
+    },
+    {
+     "en": "I have a dog, too.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "Me too.",
+     "level": "A1"
+    },
+    {
+     "en": "I played with my dog.",
+     "level": "A1"
+    },
+    {
+     "en": "Let's play together soon.",
      "level": "A1"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "Talk to you tomorrow.",
      "level": "A1"
+    },
+    {
+     "en": "I love you, Grandpa.",
+     "level": "A1"
+    },
+    {
+     "en": "Sleep well.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "Good night!",
+     "level": "A1"
+    },
+    {
+     "en": "I love you, too.",
+     "level": "A1"
+    },
+    {
+     "en": "Sweet dreams, dear.",
      "level": "A1"
     }
    ]

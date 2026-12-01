@@ -16,6 +16,14 @@
     {
      "en": "Thank you!",
      "level": "A1"
+    },
+    {
+     "en": "Can I take two books?",
+     "level": "A1"
+    },
+    {
+     "en": "I want this one, too.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "You're welcome.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, you can take two.",
+     "level": "A1"
+    },
+    {
+     "en": "Good choice. Bring them here, please.",
      "level": "A1"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "Listen carefully.",
      "level": "A1"
+    },
+    {
+     "en": "The bear is lost in the forest.",
+     "level": "A1"
+    },
+    {
+     "en": "She is looking for him.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "OK, I'm ready.",
+     "level": "A1"
+    },
+    {
+     "en": "Oh no! Where is his mom?",
+     "level": "A1"
+    },
+    {
+     "en": "I hope she finds him!",
      "level": "A1"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "Can I see it?",
      "level": "A1"
+    },
+    {
+     "en": "What is the story about?",
+     "level": "A1"
+    },
+    {
+     "en": "I like dogs. Can I read it?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "Sure. Here you are.",
+     "level": "A1"
+    },
+    {
+     "en": "It's about a dog and a boy.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes. Read it with me first.",
      "level": "A1"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "Is it a happy story?",
      "level": "A1"
+    },
+    {
+     "en": "Can you do the cat's voice?",
+     "level": "A1"
+    },
+    {
+     "en": "Yes! That's funny.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "Yes, it is.",
+     "level": "A1"
+    },
+    {
+     "en": "Meow! Like this?",
+     "level": "A1"
+    },
+    {
+     "en": "Now close your eyes. It's time to sleep.",
      "level": "A1"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "OK, I'll wait.",
      "level": "A1"
+    },
+    {
+     "en": "What is on the next page?",
+     "level": "A1"
+    },
+    {
+     "en": "The cat wants the bird!",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "Now we can turn it.",
+     "level": "A1"
+    },
+    {
+     "en": "I see a cat and a bird.",
+     "level": "A1"
+    },
+    {
+     "en": "Don't worry. The bird can fly.",
      "level": "A1"
     }
    ]

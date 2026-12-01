@@ -16,6 +16,14 @@
     {
      "en": "Four plates, please.",
      "level": "A1"
+    },
+    {
+     "en": "Now put the forks next to the plates.",
+     "level": "A1"
+    },
+    {
+     "en": "Put them on the table, too.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "OK. Here they are.",
+     "level": "A1"
+    },
+    {
+     "en": "Where do the glasses go?",
+     "level": "A1"
+    },
+    {
+     "en": "All done! Is dinner ready?",
      "level": "A1"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "Yes, a little water.",
      "level": "A1"
+    },
+    {
+     "en": "Good job! Is she eating?",
+     "level": "A1"
+    },
+    {
+     "en": "Now wash your hands, please.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "Done! She is happy.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes. She likes her food.",
+     "level": "A1"
+    },
+    {
+     "en": "OK, Mom. I'm going now.",
      "level": "A1"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "Yes, that's good.",
      "level": "A1"
+    },
+    {
+     "en": "Look at the little tree.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes. Give it some water.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "The flowers look happy.",
+     "level": "A1"
+    },
+    {
+     "en": "Does it need water, too?",
+     "level": "A1"
+    },
+    {
+     "en": "There you go, little tree.",
      "level": "A1"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "Good! Now the pillow.",
      "level": "A1"
+    },
+    {
+     "en": "Now put the teddy bear on the bed.",
+     "level": "A1"
+    },
+    {
+     "en": "Your room is tidy now.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "Done! It looks nice.",
+     "level": "A1"
+    },
+    {
+     "en": "He sits here, on the pillow.",
+     "level": "A1"
+    },
+    {
+     "en": "Thank you for helping, Mom.",
      "level": "A1"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "Be careful with the plate.",
      "level": "A1"
+    },
+    {
+     "en": "Where does this cup go?",
+     "level": "A1"
+    },
+    {
+     "en": "Done! Can I help again tomorrow?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "I am careful!",
+     "level": "A1"
+    },
+    {
+     "en": "On the shelf, please.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes. You are a good helper.",
      "level": "A1"
     }
    ]
