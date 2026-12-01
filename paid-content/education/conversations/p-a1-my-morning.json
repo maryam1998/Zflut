@@ -16,6 +16,14 @@
     {
      "en": "OK, five minutes. Then breakfast.",
      "level": "A1"
+    },
+    {
+     "en": "Time is up. Get out of bed.",
+     "level": "A1"
+    },
+    {
+     "en": "Wash your face, please.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "Thank you, Mom.",
+     "level": "A1"
+    },
+    {
+     "en": "OK. I'm getting up.",
+     "level": "A1"
+    },
+    {
+     "en": "I'm going now.",
      "level": "A1"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "Good boy. Open the window, please.",
      "level": "A1"
+    },
+    {
+     "en": "Do you see the birds?",
+     "level": "A1"
+    },
+    {
+     "en": "They sing in the morning.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "OK, Dad. It's bright!",
+     "level": "A1"
+    },
+    {
+     "en": "Yes! Two birds are in the tree.",
+     "level": "A1"
+    },
+    {
+     "en": "I like it. Good morning, birds!",
      "level": "A1"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "Eat your egg, too.",
      "level": "A1"
+    },
+    {
+     "en": "Do you want some bread?",
+     "level": "A1"
+    },
+    {
+     "en": "Here you are.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "It's good. Thank you.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, with butter, please.",
+     "level": "A1"
+    },
+    {
+     "en": "Mmm. This is a good breakfast.",
      "level": "A1"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "No, I drink juice.",
      "level": "A1"
+    },
+    {
+     "en": "Do you eat fruit?",
+     "level": "A1"
+    },
+    {
+     "en": "I like apples.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "Me too. I like juice.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, I eat a banana.",
+     "level": "A1"
+    },
+    {
+     "en": "Apples are good, too.",
      "level": "A1"
     }
    ]
@@ -142,6 +206,14 @@
      "level": "A1"
     },
     {
+     "en": "Do you have your lunch box?",
+     "level": "A1"
+    },
+    {
+     "en": "And your water bottle?",
+     "level": "A1"
+    },
+    {
      "en": "Hurry up. The bus is here.",
      "level": "A1"
     }
@@ -153,6 +225,14 @@
     },
     {
      "en": "Got it. Now my shoes.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, it's in my bag.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, I have it too.",
      "level": "A1"
     },
     {

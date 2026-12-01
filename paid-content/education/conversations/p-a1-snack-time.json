@@ -14,6 +14,14 @@
      "level": "A1"
     },
     {
+     "en": "Use soap, please.",
+     "level": "A1"
+    },
+    {
+     "en": "Dry your hands well.",
+     "level": "A1"
+    },
+    {
      "en": "Now sit down, please.",
      "level": "A1"
     }
@@ -25,6 +33,14 @@
     },
     {
      "en": "OK, Miss Kim.",
+     "level": "A1"
+    },
+    {
+     "en": "I like the soap. It smells good.",
+     "level": "A1"
+    },
+    {
+     "en": "Done, Miss Kim!",
      "level": "A1"
     },
     {
@@ -48,6 +64,14 @@
     {
      "en": "Yes, I do. I love cheese.",
      "level": "A1"
+    },
+    {
+     "en": "Let's share, then.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, please. Do you want half of my sandwich?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "Me too!",
+     "level": "A1"
+    },
+    {
+     "en": "OK. Do you want my banana?",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, thank you!",
      "level": "A1"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "Yes, please. I like grapes.",
      "level": "A1"
+    },
+    {
+     "en": "Can I have a drink, too?",
+     "level": "A1"
+    },
+    {
+     "en": "Thank you for sharing.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "Here you are.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes. The juice is here.",
+     "level": "A1"
+    },
+    {
+     "en": "You're welcome. We are friends.",
      "level": "A1"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "Don't spill it. Be careful.",
      "level": "A1"
+    },
+    {
+     "en": "Do you want some more?",
+     "level": "A1"
+    },
+    {
+     "en": "Here you are.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "I'm careful.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, a little water, please.",
+     "level": "A1"
+    },
+    {
+     "en": "Now I'm not thirsty.",
      "level": "A1"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "Yes, but wash your hands first.",
      "level": "A1"
+    },
+    {
+     "en": "Please wipe the table, too.",
+     "level": "A1"
+    },
+    {
+     "en": "It's by the sink.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "OK, Miss Kim.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes. Where is the cloth?",
+     "level": "A1"
+    },
+    {
+     "en": "Got it. The table is clean now.",
      "level": "A1"
     }
    ]

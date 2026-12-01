@@ -16,6 +16,14 @@
     {
      "en": "Look under the chair.",
      "level": "A1"
+    },
+    {
+     "en": "Now put on your socks and shoes.",
+     "level": "A1"
+    },
+    {
+     "en": "Sure. Sit here.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "Found them! Thank you.",
+     "level": "A1"
+    },
+    {
+     "en": "I can put on my socks. Can you help with my shoes?",
+     "level": "A1"
+    },
+    {
+     "en": "Thank you, Mom. I'm ready!",
      "level": "A1"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "Yes, the black ones. You look nice.",
      "level": "A1"
+    },
+    {
+     "en": "Do you want to wear a hat?",
+     "level": "A1"
+    },
+    {
+     "en": "OK. Take your bag.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "Thanks! I'm ready.",
+     "level": "A1"
+    },
+    {
+     "en": "No, thank you. It's not cold.",
+     "level": "A1"
+    },
+    {
+     "en": "I have it. Let's go!",
      "level": "A1"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "They're in your bag.",
      "level": "A1"
+    },
+    {
+     "en": "Let's put on your scarf.",
+     "level": "A1"
+    },
+    {
+     "en": "Good. Are you ready to go?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "Now I'm warm.",
+     "level": "A1"
+    },
+    {
+     "en": "OK. It's so soft.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, I'm ready.",
      "level": "A1"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "I did it! Thank you.",
      "level": "A1"
+    },
+    {
+     "en": "Can I wear my red shoes?",
+     "level": "A1"
+    },
+    {
+     "en": "I can't tie them.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "Well done! Now your shoes.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes. Sit down and put them on.",
+     "level": "A1"
+    },
+    {
+     "en": "I can help. Now stand up.",
      "level": "A1"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "Yes, it's clean.",
      "level": "A1"
+    },
+    {
+     "en": "Do you want to take a bath?",
+     "level": "A1"
+    },
+    {
+     "en": "Use the soap and water.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "Thanks, Mom.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, please. I'm very dirty.",
+     "level": "A1"
+    },
+    {
+     "en": "OK. I'll be clean soon.",
      "level": "A1"
     }
    ]
