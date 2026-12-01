@@ -16,6 +16,14 @@
     {
      "en": "Five! Wow!",
      "level": "A1"
+    },
+    {
+     "en": "Do you have a party today?",
+     "level": "A1"
+    },
+    {
+     "en": "What do you want to do?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -29,6 +37,14 @@
     },
     {
      "en": "Yes! Today is my birthday.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, after school.",
+     "level": "A1"
+    },
+    {
+     "en": "I want to play and eat cake.",
      "level": "A1"
     }
    ]
@@ -48,6 +64,14 @@
     {
      "en": "Now blow out the candles.",
      "level": "A1"
+    },
+    {
+     "en": "Great job! Do you want a big piece?",
+     "level": "A1"
+    },
+    {
+     "en": "Here you are.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -61,6 +85,14 @@
     },
     {
      "en": "One, two, three! Phew!",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, please. A big piece!",
+     "level": "A1"
+    },
+    {
+     "en": "Mmm. It's so sweet.",
      "level": "A1"
     }
    ]
@@ -80,6 +112,14 @@
     {
      "en": "Can I come too?",
      "level": "A1"
+    },
+    {
+     "en": "What time is the party?",
+     "level": "A1"
+    },
+    {
+     "en": "Can I bring a present?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -93,6 +133,14 @@
     },
     {
      "en": "Yes, please come!",
+     "level": "A1"
+    },
+    {
+     "en": "It starts at three o'clock.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes! I love presents.",
      "level": "A1"
     }
    ]
@@ -112,6 +160,14 @@
     {
      "en": "Do you like it?",
      "level": "A1"
+    },
+    {
+     "en": "What color is the car?",
+     "level": "A1"
+    },
+    {
+     "en": "Let's play with it.",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -125,6 +181,14 @@
     },
     {
      "en": "Yes, very much.",
+     "level": "A1"
+    },
+    {
+     "en": "It's red. It's my favorite color.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes! Thank you for the present.",
      "level": "A1"
     }
    ]
@@ -144,6 +208,14 @@
     {
      "en": "I'm six.",
      "level": "A1"
+    },
+    {
+     "en": "Do you want a party?",
+     "level": "A1"
+    },
+    {
+     "en": "Can I come?",
+     "level": "A1"
     }
    ],
    "speakerB": [
@@ -157,6 +229,14 @@
     },
     {
      "en": "Me too!",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, I want a big party.",
+     "level": "A1"
+    },
+    {
+     "en": "Of course. You are my friend.",
      "level": "A1"
     }
    ]
