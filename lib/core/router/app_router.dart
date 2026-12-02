@@ -17,7 +17,6 @@ import '../../features/tabs/story_tab.dart';
 import '../../features/tabs/words_tab.dart';
 import '../../features/tabs/vocab_in_use_tab.dart';
 import '../../features/tabs/slang_tab.dart';
-import '../../features/alphabet/alphabet_tab.dart';
 
 /// کلیدِ ذخیره‌ی آخرین تبِ بازشده (AppShell می‌نویسد، روتر می‌خواند).
 const String kLastTabPrefKey = 'last-tab-route';
@@ -25,7 +24,7 @@ const String kLastTabPrefKey = 'last-tab-route';
 /// تب‌های معتبر برای بازگردانی (مسیرِ ذخیره‌شده‌ی نامعتبر نادیده گرفته می‌شود).
 const Set<String> kRestorableTabs = {
   '/conversations', '/story', '/grammar', '/speaking',
-  '/words', '/vocab-in-use', '/slang', '/favorites', '/review', '/alphabet',
+  '/words', '/vocab-in-use', '/slang', '/favorites', '/review',
 };
 
 /// برنامه «تبِ پیش‌فرضِ ثابت» ندارد: همان تبی که کاربر آخر بود باز می‌شود.
@@ -108,7 +107,6 @@ final List<RouteBase> _routes = [
       _tab('/slang', () => const SlangTab()),
       _tab('/favorites', () => const FavoritesTab()),
       _tab('/review', () => const ReviewTab()),
-      _tab('/alphabet', () => const AlphabetTab()),
     ],
   ),
 ];

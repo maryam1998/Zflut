@@ -7,6 +7,7 @@ class AlphaI18n {
       'fa': 'اول خطِ زبان را یاد بگیر: هر حرف را ببین، بشنو، تکرار کن و با آزمون محکمش کن.',
       'en': 'Learn the script first: see each letter, hear it, repeat it, then lock it in with quizzes.',
     },
+    'scriptsCount': {'fa': '{n} خط', 'en': '{n} scripts'},
     'yours': {'fa': 'زبانِ شما', 'en': 'Your language'},
     'learned': {'fa': 'یاد گرفته‌شده', 'en': 'learned'},
     'roman': {'fa': 'رومنایز', 'en': 'Romanization'},

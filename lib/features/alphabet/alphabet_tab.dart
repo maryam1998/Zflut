@@ -4,14 +4,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/constants/supported_languages.dart';
 import '../../core/providers/language_selection_provider.dart';
 import '../../core/theme/app_theme_colors.dart';
-import '../tabs/_hope_panel.dart';
+import '../tabs/_hope_panel.dart' show HopeCard, uiContentDirection;
 import 'alphabet_data.dart';
 import 'alphabet_i18n.dart';
 import 'alphabet_progress.dart';
 import 'alphabet_script_page.dart';
 import 'alphabet_widgets.dart';
 
-/// تبِ «الفبا و خط» (زیرتبِ Practice).
+/// صفحه‌ی «الفبا و خط» — از دسته‌ی «الفبا و خط» در Preschool (تبِ دیکشنری من) باز می‌شود.
 class AlphabetTab extends ConsumerWidget {
   const AlphabetTab({super.key});
 
@@ -30,33 +30,52 @@ class AlphabetTab extends ConsumerWidget {
       return ia.compareTo(ib);
     });
 
-    return Directionality(
-      textDirection: uiContentDirection(context),
-      child: HopePanel(
-        title: AlphaI18n.t(ui, 'title'),
-        intro: AlphaI18n.t(ui, 'intro'),
-        children: [
-          HopeCard(
-            child: RomanModeBar(
-              mode: mode,
-              ui: ui,
-              onChanged: (v) => ref.read(alphaRomanModeProvider.notifier).set(v),
-            ),
+    final c = context.appColors;
+    final children = <Widget>[
+      HopeCard(
+        child: RomanModeBar(
+          mode: mode,
+          ui: ui,
+          onChanged: (v) => ref.read(alphaRomanModeProvider.notifier).set(v),
+        ),
+      ),
+      for (final s in scripts)
+        _ScriptCard(
+          script: s,
+          ui: ui,
+          mine: targets.contains(s.lang),
+          learned: s.all
+              .where((ch) => (prog['${s.id}|${ch.g}'] ?? 0) >= kAlphaLearned)
+              .length,
+          onTap: () => Navigator.of(context, rootNavigator: true).push(
+            MaterialPageRoute<void>(
+                builder: (_) => AlphabetScriptPage(script: s)),
           ),
-          for (final s in scripts)
-            _ScriptCard(
-              script: s,
-              ui: ui,
-              mine: targets.contains(s.lang),
-              learned: s.all
-                  .where((ch) => (prog['${s.id}|${ch.g}'] ?? 0) >= kAlphaLearned)
-                  .length,
-              onTap: () => Navigator.of(context, rootNavigator: true).push(
-                MaterialPageRoute<void>(
-                    builder: (_) => AlphabetScriptPage(script: s)),
-              ),
+        ),
+    ];
+
+    return Scaffold(
+      backgroundColor: c.paper,
+      appBar: AppBar(
+        backgroundColor: c.headerFrom,
+        foregroundColor: c.headerText,
+        title: Text(AlphaI18n.t(ui, 'title')),
+      ),
+      body: Directionality(
+        textDirection: uiContentDirection(context),
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+          children: [
+            Text(
+              AlphaI18n.t(ui, 'intro'),
+              style: TextStyle(color: c.inkSoft, fontSize: 13, height: 1.7),
             ),
-        ],
+            for (final w in children) ...[
+              const SizedBox(height: 16),
+              w,
+            ],
+          ],
+        ),
       ),
     );
   }

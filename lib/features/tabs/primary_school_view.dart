@@ -9,6 +9,9 @@ import '../../core/usage/pro_status.dart';
 import '../../core/providers/primary_school_provider.dart';
 import '../../core/providers/words_filter_provider.dart';
 import '../../core/widgets/category_grid.dart';
+import '../alphabet/alphabet_data.dart' show kAlphabetScripts;
+import '../alphabet/alphabet_i18n.dart';
+import '../alphabet/alphabet_tab.dart';
 import '../words/widgets/stage_chips_bar.dart';
 import '../words/widgets/word_list_view.dart';
 import 'listening_practice_page.dart';
@@ -146,7 +149,16 @@ class PrimarySchoolView extends ConsumerWidget {
               allLabel: allLabel,
               ui: ui,
               locked: !isPro,
+              showScripts: levels.contains('A1'),
               onTap: (k) {
+                // 🔤 دسته‌ی «الفبا و خط»: محتوای داخلِ اپ است و قفلِ Pro ندارد
+                if (k == _kScriptsKey) {
+                  Navigator.of(context, rootNavigator: true).push(
+                    MaterialPageRoute<void>(
+                        builder: (_) => const AlphabetTab()),
+                  );
+                  return;
+                }
                 if (!isPro) {
                   FreeLimit.reportLocked();
                   return;
@@ -179,6 +191,9 @@ class PrimarySchoolView extends ConsumerWidget {
     );
   }
 }
+
+/// کلیدِ دسته‌ی «الفبا و خط» در شبکه‌ی Preschool (آیکونش در category_icons.dart)
+const String _kScriptsKey = 'world_scripts';
 
 /// کارتِ ورود به یک تمرین (بالای شبکه‌ی موضوع‌های A2)
 class _PracticeCard extends StatelessWidget {
@@ -237,6 +252,7 @@ List<Widget> _gridSections({
   required String allLabel,
   required String ui,
   required bool locked,
+  required bool showScripts,
   required ValueChanged<String?> onTap,
 }) {
   // free = 0 → کارتِ قفل‌شده‌ی طلایی با تعدادِ لغات؛ null = کارتِ عادی (Pro)
@@ -251,7 +267,18 @@ List<Widget> _gridSections({
   return [
     CategoryGrid(
       list: 'daily',
-      items: [allItem, for (final t in topics) item(t)],
+      items: [
+        allItem,
+        if (showScripts)
+          CategoryItem(
+            key: _kScriptsKey,
+            label: AlphaI18n.t(ui, 'tab'),
+            total: kAlphabetScripts.length,
+            footerText: AlphaI18n.t(ui, 'scriptsCount')
+                .replaceAll('{n}', '${kAlphabetScripts.length}'),
+          ),
+        for (final t in topics) item(t)
+      ],
       onTap: onTap,
     ),
   ];

@@ -91,6 +91,8 @@ const Map<String, TopicVisual> _dict = {
   'opposites': TopicVisual(Icons.swap_vert_rounded, _teal),
   'position': TopicVisual(Icons.pin_drop_rounded, _blue),
   'pronouns': TopicVisual(Icons.text_fields_rounded, _purple),
+  // 🔤 دسته‌ی «الفبا و خط» (شش خطِ زبان‌ها) در Preschool
+  'world_scripts': TopicVisual(Icons.g_translate_rounded, _orange),
   // 📚 موضوع‌های گرامریِ Lower Secondary (B1)
   'prep_place': TopicVisual(Icons.explore_rounded, _blue),
   'prep_time': TopicVisual(Icons.schedule_rounded, _blue),

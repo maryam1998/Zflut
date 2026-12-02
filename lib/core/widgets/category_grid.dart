@@ -24,12 +24,16 @@ class CategoryItem {
 
   /// تعدادِ لغاتِ خوانده‌شده‌ی این دسته (برای نمایشِ درصدِ پیشرفت). null = نمایش داده نشود.
   final int? read;
+
+  /// اختیاری: اگر داده شود به‌جای «N لغت» در پایینِ کارت نشان داده می‌شود (مثلاً «۶ خط»)
+  final String? footerText;
   const CategoryItem({
     required this.key,
     required this.label,
     required this.total,
     this.free,
     this.read,
+    this.footerText,
   });
 }
 
@@ -154,7 +158,15 @@ class _CategoryCard extends StatelessWidget {
     final partial = free != null && free > 0 && free < item.total;
 
     Widget footer;
-    if (fullyLocked) {
+    if (item.footerText != null) {
+      footer = Text(
+        item.footerText!,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(
+            color: c.inkSoft, fontSize: 11, fontWeight: FontWeight.w600),
+      );
+    } else if (fullyLocked) {
       footer = _pill(c, c.gold, Icons.lock, _fmtNum(item.total));
     } else if (partial) {
       footer = _pill(c, c.teal, Icons.lock_open,
