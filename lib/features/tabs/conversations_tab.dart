@@ -792,6 +792,9 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
         : index.summary(visible.map((t) => t.topic), _levels,
             isLocked: _lockedFor);
 
+    final showScripts =
+        _primary && _primaryLevels.contains('A1') && _query.trim().isEmpty;
+
     return ListView(
       controller: _gridScroll,
       padding: const EdgeInsets.only(bottom: 90),
@@ -822,8 +825,6 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
               topicReadN.setMany(visible.map((t) => t.topic), false),
         ),
         const SizedBox(height: 14),
-        // 🔤 Preschool: ورود به «الفبا و خط»
-        if (_primary && _primaryLevels.contains('A1')) const AlphabetEntryCard(),
         if (lockSum != null && lockSum.locked > 0) ...[
           LockedConversationsBanner(
             lockedTopics: lockSum.lockedTopics,
@@ -842,8 +843,11 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
             mainAxisSpacing: 10,
             childAspectRatio: 0.58,
           ),
-          itemCount: visible.length,
-          itemBuilder: (_, i) {
+          itemCount: visible.length + (showScripts ? 1 : 0),
+          itemBuilder: (_, gi) {
+            // 🔤 اولین کارتِ شبکه‌ی Preschool: دسته‌ی «الفبا و خط»
+            if (showScripts && gi == 0) return const AlphabetEntryCard();
+            final i = showScripts ? gi - 1 : gi;
             final topic = visible[i];
             final visual = visualForTopic(topic.topic);
             final e = index?.of(topic.topic);
