@@ -12,6 +12,8 @@ import '../../core/widgets/category_grid.dart';
 import '../alphabet/alphabet_data.dart' show kAlphabetScripts;
 import '../alphabet/alphabet_i18n.dart';
 import '../alphabet/alphabet_tab.dart';
+import '../alphabet/pronunciation_data.dart' show kPronLangs;
+import '../alphabet/pronunciation_page.dart';
 import '../words/widgets/stage_chips_bar.dart';
 import '../words/widgets/word_list_view.dart';
 import 'listening_practice_page.dart';
@@ -159,6 +161,13 @@ class PrimarySchoolView extends ConsumerWidget {
                   );
                   return;
                 }
+                if (k == _kPronKey) {
+                  Navigator.of(context, rootNavigator: true).push(
+                    MaterialPageRoute<void>(
+                        builder: (_) => const PronunciationHomePage()),
+                  );
+                  return;
+                }
                 if (!isPro) {
                   FreeLimit.reportLocked();
                   return;
@@ -194,6 +203,9 @@ class PrimarySchoolView extends ConsumerWidget {
 
 /// کلیدِ دسته‌ی «الفبا و خط» در شبکه‌ی Preschool (آیکونش در category_icons.dart)
 const String _kScriptsKey = 'world_scripts';
+
+/// کلیدِ دسته‌ی «تلفظ و قاعده‌ها» (آیکونش در category_icons.dart)
+const String _kPronKey = 'pronunciation';
 
 /// کارتِ ورود به یک تمرین (بالای شبکه‌ی موضوع‌های A2)
 class _PracticeCard extends StatelessWidget {
@@ -276,6 +288,14 @@ List<Widget> _gridSections({
             total: kAlphabetScripts.length,
             footerText: AlphaI18n.t(ui, 'scriptsCount')
                 .replaceAll('{n}', '${kAlphabetScripts.length}'),
+          ),
+        if (showScripts)
+          CategoryItem(
+            key: _kPronKey,
+            label: AlphaI18n.t(ui, 'pronTab'),
+            total: kPronLangs.length,
+            footerText: AlphaI18n.t(ui, 'langsCount')
+                .replaceAll('{n}', '${kPronLangs.length}'),
           ),
         for (final t in topics) item(t)
       ],

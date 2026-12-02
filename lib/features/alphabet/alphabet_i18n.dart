@@ -8,6 +8,18 @@ class AlphaI18n {
       'en': 'Learn the script first: see each letter, hear it, repeat it, then lock it in with quizzes.',
     },
     'scriptsCount': {'fa': '{n} خط', 'en': '{n} scripts'},
+    'pronTitle': {'fa': 'تلفظ و قاعده‌ها', 'en': 'Pronunciation rules'},
+    'pronTab': {'fa': 'تلفظ و قاعده‌ها', 'en': 'Pronunciation'},
+    'pronIntro': {
+      'fa': 'یک حرف همیشه یک صدا نمی‌دهد؛ مثلاً c در انگلیسی گاهی «س» است و گاهی «ک». قاعده‌ی هر زبان را ببین و بشنو.',
+      'en': 'A letter does not always make the same sound — English C is sometimes S and sometimes K. See each language\'s rules and hear them.',
+    },
+    'pronHint': {
+      'fa': 'روی هر کلمه بزن تا صدایش را بشنوی.',
+      'en': 'Tap a word to hear it.',
+    },
+    'langsCount': {'fa': '{n} زبان', 'en': '{n} languages'},
+    'rulesCount': {'fa': '{n} قاعده', 'en': '{n} rules'},
     'yours': {'fa': 'زبانِ شما', 'en': 'Your language'},
     'learned': {'fa': 'یاد گرفته‌شده', 'en': 'learned'},
     'roman': {'fa': 'رومنایز', 'en': 'Romanization'},

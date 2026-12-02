@@ -843,11 +843,14 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
             mainAxisSpacing: 10,
             childAspectRatio: 0.58,
           ),
-          itemCount: visible.length + (showScripts ? 1 : 0),
+          itemCount: visible.length + (showScripts ? 2 : 0),
           itemBuilder: (_, gi) {
             // 🔤 اولین کارتِ شبکه‌ی Preschool: دسته‌ی «الفبا و خط»
             if (showScripts && gi == 0) return const AlphabetEntryCard();
-            final i = showScripts ? gi - 1 : gi;
+            if (showScripts && gi == 1) {
+              return const AlphabetEntryCard(pronunciation: true);
+            }
+            final i = showScripts ? gi - 2 : gi;
             final topic = visible[i];
             final visual = visualForTopic(topic.topic);
             final e = index?.of(topic.topic);

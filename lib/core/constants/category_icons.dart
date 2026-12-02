@@ -93,6 +93,8 @@ const Map<String, TopicVisual> _dict = {
   'pronouns': TopicVisual(Icons.text_fields_rounded, _purple),
   // 🔤 دسته‌ی «الفبا و خط» (شش خطِ زبان‌ها) در Preschool
   'world_scripts': TopicVisual(Icons.g_translate_rounded, _orange),
+  // 🔊 دسته‌ی «تلفظ و قاعده‌ها» در Preschool
+  'pronunciation': TopicVisual(Icons.record_voice_over_rounded, _rose),
   // 📚 موضوع‌های گرامریِ Lower Secondary (B1)
   'prep_place': TopicVisual(Icons.explore_rounded, _blue),
   'prep_time': TopicVisual(Icons.schedule_rounded, _blue),
