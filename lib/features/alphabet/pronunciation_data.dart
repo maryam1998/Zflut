@@ -104,6 +104,8 @@ final List<PLang> kPronLangs = [
         'zapato|/saˈpato/|shoe ; cruz|/krus/|cross ; azul|/aˈsul/|blue'),
     _r('stress', 'No accent mark: words ending in a vowel, n or s are stressed on the second-to-last syllable; others on the last. An accent mark overrides this.',
         'casa|/ˈkasa/|house ; hablan|/ˈablan/|they speak ; ciudad|/sjuˈdað/|city ; café|/kaˈfe/|coffee ; canción|/kanˈsjon/|song'),
+    _r('á é í ó ú', 'An accent mark shows which syllable is stressed; it does not change the vowel. It can also separate two words that look the same.',
+        'teléfono|/teˈlefono/|phone ; canción|/kanˈsjon/|song ; sí|/si/|yes (si = if) ; él|/el/|he (el = the)'),
   ]),
 
   // ───────────────────────── آلمانی ─────────────────────────
@@ -166,6 +168,10 @@ final List<PLang> kPronLangs = [
         'fille|/fij/|girl ; famille|/famij/|family ; ville|/vil/|city (exception)'),
     _r('liaison', 'A silent final consonant is pronounced before a vowel.',
         'les amis|/le.z‿ami/|the friends ; vous avez|/vu.z‿ave/|you have ; un ami|/œ̃.n‿ami/|a friend'),
+    _r('é  è  ê  ë', 'É says /e/ (closed). È and Ê say /ɛ/ (open, like \'e\' in bed). Ë and Ï mean the vowel is said on its own.',
+        'été|/ete/|summer ; père|/pɛʁ/|father ; fête|/fɛt/|party ; Noël|/nɔɛl/|Christmas'),
+    _r('à  ù  â  î  ô  û', 'These accents usually do not change the sound. They separate words that sound the same or show a lost letter.',
+        'où|/u/|where (ou = or) ; à|/a/|to, at (a = has) ; château|/ʃɑto/|castle ; île|/il/|island'),
   ]),
 
   // ───────────────────────── ایتالیایی ─────────────────────────
@@ -192,6 +198,8 @@ final List<PLang> kPronLangs = [
         'casa|/ˈkaza/|house ; rosa|/ˈrɔza/|rose ; sole|/ˈsole/|sun'),
     _r('stress', 'Stress is usually on the second-to-last syllable. A written accent marks a final stress.',
         'amico|/aˈmiko/|friend ; città|/tʃitˈta/|city ; caffè|/kafˈfɛ/|coffee'),
+    _r('à  è  é  ì  ò  ù', 'A written accent marks a stressed final vowel. È is open /ɛ/ and é is closed /e/.',
+        'città|/tʃitˈta/|city ; caffè|/kafˈfɛ/|coffee ; perché|/perˈke/|why ; è|/ɛ/|is'),
   ]),
 
   // ───────────────────────── ترکی ─────────────────────────
@@ -258,6 +266,14 @@ final List<PLang> kPronLangs = [
         'خانه|/xɒːne/|house ; بچه|/bætʃtʃe/|child ; نامه|/nɒːme/|letter'),
     _r('ezafe', 'The link sound -e joins a noun to what follows (not written).',
         'کتابِ من|/ketɒːb-e mæn/|my book ; خانه‌ی بزرگ|/xɒːne-je bozoɾg/|big house ; دوستِ خوب|/dust-e xub/|good friend'),
+    _r('ـَ  ـِ  ـُ', 'Three short-vowel marks sit above or below a letter: zabar ـَ = /æ/, zir ـِ = /e/, pish ـُ = /o/. They are usually left out in print, but they appear in dictionaries and children\'s books.',
+        'سَر|/sær/|head ; دِل|/del/|heart ; گُل|/ɡol/|flower ; دَر|/dæɾ/|door'),
+    _r('ـّ', 'Tashdid doubles the consonant: hold the sound a little longer.',
+        'مُدَرِّس|/modæɾːes/|teacher ; مَکّه|/mækːe/|Mecca ; اَلّا|/ælːɒː/|except'),
+    _r('ـْ', 'Sokun means no vowel after the letter, so two consonants meet.',
+        'دَرْس|/dæɾs/|lesson ; هَفْت|/hæft/|seven ; مَکْتَب|/mæktæb/|school'),
+    _r('ـً', 'Tanvin adds a final -an (written over alef). It marks adverbs borrowed from Arabic.',
+        'مَثَلاً|/mæsælæn/|for example ; لُطْفاً|/lotfæn/|please ; اِحْتِمالاً|/ehtemɒːlæn/|probably'),
   ]),
 
   // ───────────────────────── عربی ─────────────────────────
@@ -276,6 +292,12 @@ final List<PLang> kPronLangs = [
         'مدرّس|/mudarris/|teacher ; كبّر|/kabbar/|he enlarged ; شدّة|/ʃidda/|intensity'),
     _r('ق', 'ق is /q/ (deep in the throat). In many dialects it says /ʔ/ or /g/ instead.',
         'قلم|/qalam/|pen ; قمر|/qamar/|moon ; قهوة|/qahwa/|coffee'),
+    _r('ـَ  ـِ  ـُ', 'Fatha ـَ = /a/, kasra ـِ = /i/, damma ـُ = /u/. They are written above or below the letter, but usually left out except in the Quran and learner texts.',
+        'كَتَبَ|/kataba/|he wrote ; بِنْت|/bint/|girl ; كُتُب|/kutub/|books'),
+    _r('ـْ', 'Sukun means no vowel: the consonant closes the syllable.',
+        'مَكْتَب|/maktab/|office ; دَرْس|/dars/|lesson ; بَحْر|/baħr/|sea'),
+    _r('ـً  ـٍ  ـٌ', 'Tanwin adds a final -an, -in or -un to a noun. The -an is written over an alef.',
+        'شُكْرًا|/ʃukran/|thank you ; كِتَابٍ|/kitaːbin/|a book (of) ; كِتَابٌ|/kitaːbun/|a book'),
   ]),
 
   // ───────────────────────── هندی ─────────────────────────
@@ -292,6 +314,12 @@ final List<PLang> kPronLangs = [
         'ज़ू|/zuː/|zoo ; फ़ोन|/foːn/|phone ; जल|/dʒəl/|water'),
     _r('क्ष  ज्ञ  त्र', 'Conjunct letters have their own sounds.',
         'क्षमा|/kʃəmaː/|forgiveness ; ज्ञान|/ɡjaːn/|knowledge ; पत्र|/pət̪ɾ/|letter'),
+    _r('ा  ि  ी  ु  ू', 'Vowel signs (matras) replace the inherent \'a\'. ा = aa, ि = i, ी = ee, ु = u, ू = oo. ि is written before the letter but read after it.',
+        'काम|/kaːm/|work ; किताब|/kɪtaːb/|book ; कीमत|/kiːmət/|price ; कुत्ता|/kʊtːaː/|dog ; कूदना|/kuːd̪naː/|to jump'),
+    _r('े  ै  ो  ौ', 'These signs make e, ai, o, au. They sit above the letter (े ै) or after it (ो ौ).',
+        'केला|/keːlaː/|banana ; कैसा|/kɛːsaː/|how ; कोट|/koːʈ/|coat ; कौआ|/kɔːaː/|crow'),
+    _r('्', 'Halant removes the inherent vowel and joins two consonants.',
+        'पक्का|/pəkːaː/|sure ; सच्चा|/sətʃːaː/|true ; विद्या|/ʋɪdjaː/|knowledge'),
   ]),
 
   // ───────────────────────── چینی ─────────────────────────
@@ -312,6 +340,10 @@ final List<PLang> kPronLangs = [
         '去|qù|to go ; 鱼|yú|fish ; 绿|lǜ|green ; 学|xué|to study'),
     _r('-n  -ng', '-n ends with the tongue up (an, en); -ng ends in the throat (ang, eng).',
         '山|shān|mountain ; 汤|tāng|soup ; 门|mén|door ; 风|fēng|wind'),
+    _r('ā á ǎ à', 'The tone mark goes on the main vowel: a first, then e or o. In iu and ui it goes on the last vowel.',
+        '好|hǎo|good ; 来|lái|to come ; 学|xué|to study ; 六|liù|six ; 对|duì|correct'),
+    _r('no mark', 'A syllable with no mark is neutral: short, light and soft.',
+        '妈妈|māma|mom ; 谢谢|xièxie|thanks ; 你好吗|nǐ hǎo ma|how are you? ; 朋友|péngyou|friend'),
   ]),
 
   // ───────────────────────── ژاپنی ─────────────────────────
@@ -332,6 +364,8 @@ final List<PLang> kPronLangs = [
         'です|/desɯ/ → /des/|is ; ます|/masɯ/ → /mas/|(polite verb ending) ; たべます|/tabemasɯ/|eat'),
     _r('きゃ  しゅ  ちょ', 'Small ゃ ゅ ょ blend into one syllable.',
         'きゃく|/kʲakɯ/|guest ; しゅみ|/ɕɯmi/|hobby ; ちょうど|/tɕoːdo/|exactly'),
+    _r('ー', 'In katakana the long mark ー stretches the vowel before it, about two beats.',
+        'コーヒー|/koːçiː/|coffee ; ケーキ|/keːki/|cake ; タクシー|/takɯɕiː/|taxi ; ラーメン|/ɾaːmeɴ/|ramen'),
   ]),
 
   // ───────────────────────── کره‌ای ─────────────────────────

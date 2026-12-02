@@ -1,4 +1,4 @@
-// 🔤 داده‌ی درس‌های الفبا/خط: هیراگانا، کاتاکانا، هانگول، سیریلیک، دیواناگری، عربی، فارسی، پین‌یین (چینی).
+// 🔤 داده‌ی درس‌های الفبا/خط: هیراگانا، کاتاکانا، هانگول، سیریلیک، دیواناگری، عربی، فارسی، هانزی (چینی).
 // فقط حرف + رومنایز + (کلمه‌ی نمونه با رومنایز و معنیِ انگلیسی). معنیِ فارسی عمداً نوشته نشده؛
 // ترجمه‌ی معنی را سیستمِ ترجمه‌ی خودِ اپ برای زبانِ کاربر می‌آورد.
 
@@ -443,6 +443,24 @@ AScript _devanagari() {
         c('स', 'sa', 'सूरज', 'sooraj', 'sun'),
         c('ह', 'ha', 'हाथ', 'haath', 'hand'),
       ]),
+      AGroup('Vowel signs (matras)', 'نشانه‌های مصوت (ماترا)', [
+        AChar('का', 'kaa', say: 'का', w: 'काम', wr: 'kaam', we: 'work'),
+        AChar('कि', 'ki', say: 'कि', w: 'किताब', wr: 'kitaab', we: 'book'),
+        AChar('की', 'kee', say: 'की', w: 'कीमत', wr: 'keemat', we: 'price'),
+        AChar('कु', 'ku', say: 'कु', w: 'कुत्ता', wr: 'kutta', we: 'dog'),
+        AChar('कू', 'koo', say: 'कू', w: 'कूदना', wr: 'koodna', we: 'to jump'),
+        AChar('के', 'ke', say: 'के', w: 'केला', wr: 'kela', we: 'banana'),
+        AChar('कै', 'kai', say: 'कै', w: 'कैसा', wr: 'kaisa', we: 'how'),
+        AChar('को', 'ko', say: 'को', w: 'कोट', wr: 'kot', we: 'coat'),
+        AChar('कौ', 'kau', say: 'कौ', w: 'कौआ', wr: 'kauaa', we: 'crow'),
+      ]),
+      AGroup('Nasal, halant & nukta', 'نشانه‌های دیگر', [
+        AChar('कं', 'kan (anusvara)', say: 'कं', w: 'कंघी', wr: 'kanghi', we: 'comb'),
+        AChar('कँ', 'kã (chandrabindu)', say: 'कँ', w: 'आँख', wr: 'aankh', we: 'eye'),
+        AChar('क्', 'k (halant)', say: 'क्', w: 'पक्का', wr: 'pakka', we: 'sure'),
+        AChar('क़', 'qa (nukta)', say: 'क़', w: 'क़लम', wr: 'qalam', we: 'pen'),
+        AChar('ज़', 'za (nukta)', say: 'ज़', w: 'ज़ू', wr: 'zoo', we: 'zoo'),
+      ]),
     ],
     sets: const [
       ASet(['क', 'ख'], 'क is plain "k"; ख adds a puff of air (like "kh" in "inkhorn").'),
@@ -454,6 +472,10 @@ AScript _devanagari() {
       ASet(['प', 'फ'], 'प is plain "p"; फ is "p" with a puff of air (not "f").'),
       ASet(['ब', 'भ'], 'ब is plain "b"; भ is "b" with a breathy release.'),
       ASet(['श', 'ष', 'स'], 'श and ष are both "sh"-like; स is a plain "s".'),
+      ASet(['कि', 'की'], 'ि is short "i" and ी is long "ee". The short ि is written before the letter but read after it.'),
+      ASet(['कु', 'कू'], 'ु is short "u" and ू is long "oo"; both hang below the letter.'),
+      ASet(['के', 'कै'], 'े is "e" and ै is "ai"; ै has two strokes above.'),
+      ASet(['को', 'कौ'], 'ो is "o" and ौ is "au"; ौ has two strokes above.'),
     ],
   );
 }
@@ -509,6 +531,23 @@ AScript _arabic() {
         c('و', 'w', 'ولد', 'walad', 'boy'),
         c('ي', 'y', 'يد', 'yad', 'hand'),
       ]),
+      AGroup('Short vowel marks', 'حرکات (علامت‌های مصوت کوتاه)', [
+        AChar('بَ', 'a (fatha)', say: 'بَ', w: 'كَتَبَ', wr: 'kataba', we: 'he wrote'),
+        AChar('بِ', 'i (kasra)', say: 'بِ', w: 'بِنْت', wr: 'bint', we: 'girl'),
+        AChar('بُ', 'u (damma)', say: 'بُ', w: 'كُتُب', wr: 'kutub', we: 'books'),
+        AChar('بّ', 'doubled (shadda)', say: 'بّ', w: 'مُدَرِّس', wr: 'mudarris', we: 'teacher'),
+        AChar('بْ', 'no vowel (sukun)', say: 'بْ', w: 'مَكْتَب', wr: 'maktab', we: 'office'),
+      ]),
+      AGroup('Tanwin (noun endings)', 'تنوین', [
+        AChar('بً', 'an (tanwin fatha)', say: 'بً', w: 'شُكْرًا', wr: 'shukran', we: 'thank you'),
+        AChar('بٍ', 'in (tanwin kasra)', say: 'بٍ', w: 'كِتَابٍ', wr: 'kitābin', we: 'a book (of)'),
+        AChar('بٌ', 'un (tanwin damma)', say: 'بٌ', w: 'كِتَابٌ', wr: 'kitābun', we: 'a book'),
+      ]),
+      AGroup('Long vowels', 'مصوت‌های بلند', [
+        AChar('بَا', 'aa (long a)', say: 'بَا', w: 'بَاب', wr: 'bāb', we: 'door'),
+        AChar('بِي', 'ii (long i)', say: 'بِي', w: 'كَبِير', wr: 'kabīr', we: 'big'),
+        AChar('بُو', 'uu (long u)', say: 'بُو', w: 'نُور', wr: 'nūr', we: 'light'),
+      ]),
     ],
     sets: const [
       ASet(['س', 'ص'], 'س is a light "s"; ص is a heavy, deeper "s" (tongue pulled back).'),
@@ -518,6 +557,8 @@ AScript _arabic() {
       ASet(['ح', 'ه', 'خ'], 'ح is a deep breathy h; ه is a light "h"; خ is a rough "kh".'),
       ASet(['ق', 'ك'], 'ق is "k" from the back of the throat; ك is a normal "k".'),
       ASet(['غ', 'ع'], 'غ is a gargled "gh"; ع is a deep throat sound.'),
+      ASet(['بَ', 'بِ', 'بُ'], 'Fatha ـَ is "a", kasra ـِ is "i", damma ـُ is "u". The mark sits above or below the letter.'),
+      ASet(['بَا', 'بِي', 'بُو'], 'Short vowel + ا / ي / و becomes a long vowel: hold it about twice as long.'),
     ],
   );
 }
@@ -577,6 +618,19 @@ AScript _persian() {
         c('ه', 'h', 'هوا', 'havā', 'air'),
         c('ی', 'y / i', 'یخ', 'yakh', 'ice'),
       ]),
+      AGroup('Vowel marks', 'حرکات (علامت‌های مصوت)', [
+        AChar('بَ', 'a (zabar)', say: 'بَ', w: 'سَر', wr: 'sar', we: 'head'),
+        AChar('بِ', 'e (zir)', say: 'بِ', w: 'دِل', wr: 'del', we: 'heart'),
+        AChar('بُ', 'o (pish)', say: 'بُ', w: 'گُل', wr: 'gol', we: 'flower'),
+        AChar('بّ', 'doubled (tashdid)', say: 'بّ', w: 'مُدَرِّس', wr: 'modarres', we: 'teacher'),
+        AChar('بْ', 'no vowel (sokun)', say: 'بْ', w: 'دَرْس', wr: 'dars', we: 'lesson'),
+        AChar('بً', 'an (tanvin)', say: 'بً', w: 'مَثَلاً', wr: 'masalan', we: 'for example'),
+      ]),
+      AGroup('Vowels at the start', 'مصوت‌های ابتدای کلمه', [
+        AChar('اَ', 'a (alef + zabar)', say: 'اَ', w: 'اَرزان', wr: 'arzān', we: 'cheap'),
+        AChar('اِ', 'e (alef + zir)', say: 'اِ', w: 'اِمروز', wr: 'emruz', we: 'today'),
+        AChar('اُ', 'o (alef + pish)', say: 'اُ', w: 'اُردک', wr: 'ordak', we: 'duck'),
+      ]),
     ],
     sets: const [
       ASet(['ز', 'ذ', 'ض', 'ظ'], 'All four sound like "z" in Persian; only the spelling of each word tells them apart.'),
@@ -586,103 +640,126 @@ AScript _persian() {
       ASet(['غ', 'ق'], 'Both are a throaty "gh" in Persian (like a soft gargle).'),
       ASet(['ک', 'گ'], 'ک is "k"; گ is "g" — the extra stroke on top makes the difference.'),
       ASet(['ج', 'چ'], 'ج is "j" (as in "jam"); چ has three dots and is "ch" (as in "chin").'),
+      ASet(['بَ', 'بِ', 'بُ'], 'Same letter, three vowels: zabar ـَ is "a", zir ـِ is "e", pish ـُ is "o". The mark sits above or below the letter.'),
+      ASet(['بْ', 'بّ'], 'Sokun ـْ means no vowel at all; tashdid ـّ doubles the consonant.'),
     ],
   );
 }
 
 final AScript kPersian = _persian();
 
-// ───────────────────────────── چینی (پین‌یین) ─────────────────────────────
+// ───────────────────────────── چینی (هانزی) ─────────────────────────────
+// خطِ چینی الفبا ندارد؛ مثل ژاپنی/کره‌ای اینجا هم «خودِ نویسه» روی کارت است و
+// پین‌یین (با آهنگ) زیرش نوشته می‌شود. نویسه‌های پایه و پرکاربرد را از ساده‌ها شروع می‌کنیم.
+// نکته: r (پین‌یین) برای هر نویسه یکتاست تا در آزمون دو گزینه‌ی یکسان نیایند.
 
-AScript _pinyin() {
-  // g = پین‌یین، say = یک هانزیِ نمونه با همان صدا تا TTS چینی درست بخواند
-  AChar c(String g, String r, String say, String w, String wr, String we) =>
-      AChar(g, r, say: say, w: w, wr: wr, we: we);
+AScript _hanzi() {
+  AChar c(String g, String r, String w, String wr, String we) =>
+      AChar(g, r, w: w, wr: wr, we: we);
   return AScript(
-    id: 'pinyin',
+    id: 'hanzi',
     lang: 'zh',
-    emblem: '拼',
-    nameEn: 'Pinyin (Chinese)',
-    nameFa: 'پین‌یین (چینی)',
+    emblem: '汉',
+    nameEn: 'Hanzi (Chinese)',
+    nameFa: 'هانزی (چینی)',
     groups: [
-      AGroup('Initials: b p m f', 'همخوان‌ها: b p m f', [
-        c('b', 'p in "spin"', '波', '爸爸', 'bàba', 'dad'),
-        c('p', 'p in "pot" (puff)', '坡', '苹果', 'píngguǒ', 'apple'),
-        c('m', 'm', '摸', '妈妈', 'māma', 'mom'),
-        c('f', 'f', '佛', '飞机', 'fēijī', 'plane'),
+      AGroup('Numbers', 'اعداد', [
+        c('一', 'yī', '第一', 'dì yī', 'first'),
+        c('二', 'èr', '二月', 'èr yuè', 'February'),
+        c('三', 'sān', '三月', 'sān yuè', 'March'),
+        c('四', 'sì', '四月', 'sì yuè', 'April'),
+        c('五', 'wǔ', '五月', 'wǔ yuè', 'May'),
+        c('六', 'liù', '六月', 'liù yuè', 'June'),
+        c('七', 'qī', '七月', 'qī yuè', 'July'),
+        c('八', 'bā', '八月', 'bā yuè', 'August'),
+        c('九', 'jiǔ', '九月', 'jiǔ yuè', 'September'),
+        c('十', 'shí', '十月', 'shí yuè', 'October'),
       ]),
-      AGroup('Initials: d t n l', 'همخوان‌ها: d t n l', [
-        c('d', 't in "stop"', '得', '弟弟', 'dìdi', 'younger brother'),
-        c('t', 't in "top" (puff)', '特', '兔子', 'tùzi', 'rabbit'),
-        c('n', 'n', '讷', '牛奶', 'niúnǎi', 'milk'),
-        c('l', 'l', '勒', '老师', 'lǎoshī', 'teacher'),
+      AGroup('Nature', 'طبیعت', [
+        c('日', 'rì', '日本', 'Rìběn', 'Japan'),
+        c('月', 'yuè', '月亮', 'yuèliang', 'moon'),
+        c('山', 'shān', '火山', 'huǒshān', 'volcano'),
+        c('水', 'shuǐ', '水果', 'shuǐguǒ', 'fruit'),
+        c('火', 'huǒ', '火车', 'huǒchē', 'train'),
+        c('木', 'mù', '木头', 'mùtou', 'wood'),
+        c('土', 'tǔ', '土豆', 'tǔdòu', 'potato'),
+        c('雨', 'yǔ', '雨伞', 'yǔsǎn', 'umbrella'),
+        c('天', 'tiān', '今天', 'jīntiān', 'today'),
       ]),
-      AGroup('Initials: g k h', 'همخوان‌ها: g k h', [
-        c('g', 'k in "sky"', '哥', '狗', 'gǒu', 'dog'),
-        c('k', 'k in "kite" (puff)', '科', '咖啡', 'kāfēi', 'coffee'),
-        c('h', 'h (raspy)', '喝', '花', 'huā', 'flower'),
+      AGroup('People', 'آدم‌ها', [
+        c('人', 'rén', '好人', 'hǎorén', 'good person'),
+        c('女', 'nǚ', '女儿', 'nǚ\'ér', 'daughter'),
+        c('男', 'nán', '男人', 'nánrén', 'man'),
+        c('子', 'zǐ', '儿子', 'érzi', 'son'),
+        c('爸', 'bà', '爸爸', 'bàba', 'dad'),
+        c('姐', 'jiě', '姐姐', 'jiějie', 'older sister'),
+        c('友', 'yǒu', '朋友', 'péngyou', 'friend'),
+        c('老', 'lǎo', '老师', 'lǎoshī', 'teacher'),
       ]),
-      AGroup('Initials: j q x', 'همخوان‌ها: j q x', [
-        c('j', 'j (tongue flat)', '基', '鸡', 'jī', 'chicken'),
-        c('q', 'ch (puff)', '七', '汽车', 'qìchē', 'car'),
-        c('x', 'sh (tongue flat)', '希', '西瓜', 'xīguā', 'watermelon'),
+      AGroup('Body', 'بدن', [
+        c('口', 'kǒu', '门口', 'ménkǒu', 'doorway'),
+        c('手', 'shǒu', '手机', 'shǒujī', 'phone'),
+        c('心', 'xīn', '开心', 'kāixīn', 'happy'),
+        c('耳', 'ěr', '耳朵', 'ěrduo', 'ear'),
+        c('头', 'tóu', '头发', 'tóufa', 'hair'),
+        c('眼', 'yǎn', '眼睛', 'yǎnjing', 'eye'),
       ]),
-      AGroup('Initials: zh ch sh r', 'همخوان‌ها: zh ch sh r', [
-        c('zh', 'j (tongue curled)', '知', '猪', 'zhū', 'pig'),
-        c('ch', 'ch (tongue curled)', '吃', '茶', 'chá', 'tea'),
-        c('sh', 'sh (tongue curled)', '诗', '书', 'shū', 'book'),
-        c('r', 'r / zh', '日', '人', 'rén', 'person'),
+      AGroup('Size & direction', 'اندازه و جهت', [
+        c('大', 'dà', '大学', 'dàxué', 'university'),
+        c('小', 'xiǎo', '小猫', 'xiǎomāo', 'kitten'),
+        c('上', 'shàng', '上午', 'shàngwǔ', 'morning'),
+        c('下', 'xià', '下午', 'xiàwǔ', 'afternoon'),
+        c('中', 'zhōng', '中国', 'Zhōngguó', 'China'),
+        c('左', 'zuǒ', '左手', 'zuǒshǒu', 'left hand'),
+        c('右', 'yòu', '右手', 'yòushǒu', 'right hand'),
+        c('多', 'duō', '很多', 'hěn duō', 'many'),
+        c('少', 'shǎo', '多少', 'duōshao', 'how many'),
       ]),
-      AGroup('Initials: z c s', 'همخوان‌ها: z c s', [
-        c('z', 'dz', '资', '早饭', 'zǎofàn', 'breakfast'),
-        c('c', 'ts (puff)', '雌', '草', 'cǎo', 'grass'),
-        c('s', 's', '思', '四', 'sì', 'four'),
+      AGroup('Basics', 'پایه‌ای‌ها', [
+        c('我', 'wǒ', '我们', 'wǒmen', 'we'),
+        c('你', 'nǐ', '你好', 'nǐ hǎo', 'hello'),
+        c('他', 'tā', '他们', 'tāmen', 'they'),
+        c('好', 'hǎo', '很好', 'hěn hǎo', 'very good'),
+        c('不', 'bù', '不好', 'bù hǎo', 'not good'),
+        c('是', 'shì', '不是', 'bú shì', 'is not'),
+        c('有', 'yǒu\u200b', '没有', 'méiyǒu', 'do not have'),
+        c('爱', 'ài', '我爱你', 'wǒ ài nǐ', 'I love you'),
       ]),
-      AGroup('Finals: a o e i u ü', 'مصوت‌ها: a o e i u ü', [
-        c('a', 'ah', '啊', '阿姨', 'āyí', 'aunt'),
-        c('o', 'aw', '哦', '婆婆', 'pópo', 'grandma'),
-        c('e', 'uh', '鹅', '鹅', 'é', 'goose'),
-        c('i', 'ee', '衣', '一', 'yī', 'one'),
-        c('u', 'oo', '乌', '五', 'wǔ', 'five'),
-        c('ü', 'ew (rounded lips)', '迂', '鱼', 'yú', 'fish'),
-      ]),
-      AGroup('Finals: ai ei ao ou', 'مصوت‌های ترکیبی: ai ei ao ou', [
-        c('ai', 'eye', '哀', '爱', 'ài', 'love'),
-        c('ei', 'ay', '诶', '黑', 'hēi', 'black'),
-        c('ao', 'ow', '熬', '好', 'hǎo', 'good'),
-        c('ou', 'oh', '欧', '手', 'shǒu', 'hand'),
-      ]),
-      AGroup('Finals: an en ang eng ong', 'مصوت‌های بینی: an en ang eng ong', [
-        c('an', 'ahn', '安', '山', 'shān', 'mountain'),
-        c('en', 'un', '恩', '门', 'mén', 'door'),
-        c('ang', 'ahng', '昂', '汤', 'tāng', 'soup'),
-        c('eng', 'ung', '风', '风', 'fēng', 'wind'),
-        c('ong', 'oong', '东', '红', 'hóng', 'red'),
+      AGroup('Actions', 'کارها', [
+        c('吃', 'chī', '吃饭', 'chī fàn', 'eat a meal'),
+        c('喝', 'hē', '喝水', 'hē shuǐ', 'drink water'),
+        c('看', 'kàn', '看书', 'kàn shū', 'read a book'),
+        c('去', 'qù', '回去', 'huíqù', 'go back'),
+        c('来', 'lái', '出来', 'chūlái', 'come out'),
+        c('说', 'shuō', '说话', 'shuōhuà', 'talk'),
+        c('学', 'xué', '学校', 'xuéxiào', 'school'),
       ]),
       AGroup('Tones (ma)', 'آهنگ‌ها (ma)', [
-        c('mā', '1st tone: high, flat', '妈', '妈妈', 'māma', 'mom'),
-        c('má', '2nd tone: rising', '麻', '麻', 'má', 'hemp'),
-        c('mǎ', '3rd tone: dip, then up', '马', '马', 'mǎ', 'horse'),
-        c('mà', '4th tone: sharp falling', '骂', '骂', 'mà', 'to scold'),
+        c('妈', 'mā', '妈妈', 'māma', 'mom'),
+        c('麻', 'má', '麻烦', 'máfan', 'trouble'),
+        c('马', 'mǎ', '马上', 'mǎshàng', 'right away'),
+        c('骂', 'mà', '骂人', 'mà rén', 'to swear at someone'),
+        c('吗', 'ma', '你好吗', 'nǐ hǎo ma', 'how are you?'),
       ]),
     ],
     sets: const [
-      ASet(['b', 'p'], 'b is unaspirated (like "p" in spin); p has a strong puff of air.'),
-      ASet(['d', 't'], 'd is unaspirated (like "t" in stop); t has a strong puff of air.'),
-      ASet(['g', 'k'], 'g is unaspirated (like "k" in sky); k has a strong puff of air.'),
-      ASet(['j', 'q', 'x'], 'j, q, x are made with a flat tongue near the teeth; q has a puff of air.'),
-      ASet(['zh', 'ch', 'sh'], 'zh, ch, sh curl the tongue back; ch has a puff of air.'),
-      ASet(['z', 'c', 's'], 'z, c, s keep the tongue flat; c has a puff of air.'),
-      ASet(['zh', 'z'], 'zh curls the tongue back; z keeps it flat behind the teeth.'),
-      ASet(['u', 'ü'], 'u is "oo"; ü is "ee" said with rounded lips.'),
-      ASet(['an', 'ang'], 'an ends with "n" (tongue up); ang ends with "ng" (mouth open).'),
-      ASet(['en', 'eng'], 'en ends with "n" (tongue up); eng ends with "ng" (back of tongue).'),
-      ASet(['mā', 'má', 'mǎ', 'mà'], 'Same syllable, different pitch: flat, rising, dipping, falling.'),
+      ASet(['日', '月'], '日 (rì) is the sun/day and is almost square; 月 (yuè) is the moon and is taller and narrower.'),
+      ASet(['大', '小'], '大 (dà) is big: arms stretched wide; 小 (xiǎo) is small: the strokes tuck in.'),
+      ASet(['上', '下'], '上 (shàng) has the short line above; 下 (xià) has it below.'),
+      ASet(['左', '右'], '左 (zuǒ) ends with 工 (work); 右 (yòu) ends with 口 (mouth).'),
+      ASet(['木', '水', '火'], '木 (mù), 水 (shuǐ) and 火 (huǒ) look like a tree, flowing water and flames.'),
+      ASet(['十', '是', '四'], 'shí (十), shì (是) and sì (四) are close: listen for "sh" vs "s" and the tone.'),
+      ASet(['二', '三'], '二 has two lines and 三 has three: èr vs sān.'),
+      ASet(['他', '你', '我'], '他 (tā), 你 (nǐ) and 我 (wǒ): the left part 亻 means a person.'),
+      ASet(['女', '子', '好'], '女 (woman) + 子 (child) together make 好 (hǎo): good.'),
+      ASet(['口', '耳', '眼'], '口 (kǒu) mouth, 耳 (ěr) ear, 眼 (yǎn) eye: body parts that are easy to mix up.'),
+      ASet(['妈', '麻', '马', '骂'], 'Same syllable "ma", four tones: 妈 mā high and flat, 麻 má rising, 马 mǎ dipping, 骂 mà sharp falling.'),
+      ASet(['马', '吗'], '马 (mǎ) has a 3rd-tone mark and means horse; 吗 (ma) has no mark: a light question particle.'),
     ],
   );
 }
 
-final AScript kPinyin = _pinyin();
+final AScript kHanzi = _hanzi();
 
 final List<AScript> kAlphabetScripts = [
   kHiragana,
@@ -692,5 +769,5 @@ final List<AScript> kAlphabetScripts = [
   kDevanagari,
   kArabic,
   kPersian,
-  kPinyin,
+  kHanzi,
 ];
