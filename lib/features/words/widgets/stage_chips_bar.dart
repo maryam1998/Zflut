@@ -269,7 +269,8 @@ class StageChipsBar extends ConsumerWidget {
     // ── گروهِ ۲: مقطعِ تحصیلی (رنگِ هر چیپ = رنگِ سطحِ معادلش) ──
     // زیرِ تب‌های Preschool / Primary / Lower Secondary چیپِ Practice همان تب قرار دارد.
     Widget stageColumn((String, String, IconData) st) {
-      final hasPractice = st.$1 == 'A1' || st.$1 == 'A2' || st.$1 == 'B1';
+      // 🔕 چیپِ «Practice» زیرِ مقطع‌ها حذف شد (تمرین‌های درک شنیداری/ساخت سؤال/نوشتن فقط انگلیسی↔فارسی بودند)
+      const hasPractice = false;
       return Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
