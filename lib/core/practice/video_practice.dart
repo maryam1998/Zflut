@@ -158,8 +158,10 @@ class VideoPractice {
     return AiPersona(
       id: personaId,
       name: 'Maya',
-      emoji: r.isText ? '💬' : '🎬',
-      color: 0xFF0F766E,
+      // 👩 + عکسِ Maya: همان کاراکترِ ترجمه‌ی زنده/یوتیوب (عکسِ سخنگو + صدای زنانه)
+      emoji: '👩',
+      asset: 'assets/personas/maya.jpg',
+      color: 0xFFB45309,
       role: 'a friendly conversation partner',
       roleFa: r.isText ? 'گفتگو درباره‌ی متن' : 'گفتگو درباره‌ی ویدیو',
       personality: 'warm, patient, speaks naturally, asks one clear question at a time',
@@ -178,8 +180,9 @@ extension VideoLessonPersona on VideoPractice {
     return AiPersona(
       id: VideoPractice.personaId,
       name: 'Maya',
-      emoji: '🎬',
-      color: 0xFF0F766E,
+      emoji: '👩',
+      asset: 'assets/personas/maya.jpg',
+      color: 0xFFB45309,
       role: 'a friendly conversation partner',
       roleFa: 'تمرین درس ویدیو',
       personality: 'warm, patient, speaks naturally, asks one clear question at a time',
