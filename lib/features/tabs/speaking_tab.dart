@@ -36,6 +36,7 @@ import 'ai_demo_sheet.dart';
 import '../../core/practice/practice_follow.dart' show KeepAliveCall;
 import '../../core/practice/video_practice.dart' show VideoPractice;
 import '../../core/widgets/roman_line.dart' show RomanLine;
+import '../../core/widgets/sync_item_card.dart' show SyncItemCard;
 import 'speaking_call.dart';
 
 // ═══════════════════════════════════════════════════════════════════
@@ -3136,6 +3137,71 @@ Now respond to: "$sentence"
     return _practiceLang == null ? u : (_practiceTr[u] ?? u);
   }
 
+  /// 📜 متنِ کاملِ مکالمه‌ی ذخیره‌شده زیرِ ویدیو کالِ تمرین: «می‌شنوی» = حرفِ AI، «می‌گی» = جمله‌ی کاربر.
+  /// هر خط = همان کارتِ مشترکِ برنامه (متنِ اصلی + ترجمه‌ی همه‌ی زبان‌های انتخاب‌شده).
+  Widget _practiceTextBox(AppThemeColorsExt c) {
+    final groups = _practiceGroups();
+    if (groups.isEmpty) return const SizedBox.shrink();
+    final L = context.l10n;
+    final sel = ref.watch(languageSelectionProvider);
+    final src = _chatLang;
+    // زبان‌های ترجمه: مادری + زبان‌های هدف + زبانِ تمرین (بدونِ زبانِ خودِ متن، بدونِ تکرار)
+    final langs = <String>[
+      if (sel.native != src) sel.native,
+      ...sel.targets.where((t) => t != src),
+      if (_practiceLang != null && _practiceLang != src) _practiceLang!,
+    ].toSet().toList();
+
+    Widget tagged(String title, Color color, Widget row, {double indent = 0}) {
+      return Padding(
+        padding: EdgeInsetsDirectional.only(start: indent, bottom: 4),
+        child: Container(
+          padding: const EdgeInsetsDirectional.only(start: 8),
+          decoration: BoxDecoration(
+            border:
+                BorderDirectional(start: BorderSide(color: color, width: 3)),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(title,
+                  style: TextStyle(
+                      color: color,
+                      fontSize: 11.5,
+                      fontWeight: FontWeight.w800)),
+              const SizedBox(height: 2),
+              row,
+            ],
+          ),
+        ),
+      );
+    }
+
+    final kids = <Widget>[];
+    for (var i = 0; i < groups.length; i++) {
+      final g = groups[i];
+      final isAi = g.key != 'user';
+      kids.add(tagged(
+        isAi ? L.dialogs_you_hear : L.dialogs_you_say,
+        isAi ? c.teal : c.gold,
+        SyncItemCard(
+          key: ValueKey('ptb-$_sessionId-$_practiceNonce-$i-${g.value.hashCode}'),
+          id: 'ptb-$_sessionId-$i',
+          en: g.value,
+          level: '',
+          lang: src,
+          langsToShow: langs,
+          compact: true,
+        ),
+        indent: isAi ? 0 : 16,
+      ));
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: kids,
+    );
+  }
+
   Widget _practiceButton(AppThemeColorsExt c) {
     final fa = Localizations.localeOf(context).languageCode == 'fa';
     return FilledButton.icon(
@@ -3578,6 +3644,8 @@ Now respond to: "$sentence"
             onAiContinue: _practiceListen ? _listenNext : null,
           ),
         ),
+      // 📜 متنِ اصلیِ مکالمه (You Hear / You Say) زیرِ ویدیو کال — مثلِ تب مکالمه‌ها
+      if (_embedded && _practiceMode) _practiceTextBox(c),
 
       // ── نوارِ انتخابِ پیام‌ها ──
       if (_selectMode) _selectBar(c),
