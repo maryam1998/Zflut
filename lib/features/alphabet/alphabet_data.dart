@@ -660,8 +660,8 @@ AScript _hanzi() {
     id: 'hanzi',
     lang: 'zh',
     emblem: '汉',
-    nameEn: 'Hanzi (Chinese)',
-    nameFa: 'هانزی (چینی)',
+    nameEn: 'Hanzi (Mandarin Chinese)',
+    nameFa: 'هانزی (چینی ماندارین)',
     groups: [
       AGroup('Numbers', 'اعداد', [
         c('一', 'yī', '第一', 'dì yī', 'first'),

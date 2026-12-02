@@ -8,6 +8,7 @@ import '../tabs/_hope_panel.dart' show HopeCard, uiContentDirection;
 import 'alphabet_i18n.dart';
 import 'alphabet_widgets.dart';
 import 'pronunciation_data.dart';
+import 'word_breakdown.dart';
 
 /// «تلفظ و قاعده‌ها»: فهرستِ زبان‌ها؛ زبان‌های انتخاب‌شده‌ی کاربر بالاتر می‌آیند.
 class PronunciationHomePage extends ConsumerWidget {
@@ -32,7 +33,8 @@ class PronunciationHomePage extends ConsumerWidget {
       body: Directionality(
         textDirection: uiContentDirection(context),
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+          padding: EdgeInsets.fromLTRB(
+              16, 16, 16, 32 + MediaQuery.of(context).padding.bottom),
           children: [
             Text(AlphaI18n.t(ui, 'pronIntro'),
                 style: TextStyle(color: c.inkSoft, fontSize: 13, height: 1.7)),
@@ -127,6 +129,17 @@ class PronunciationLangPage extends ConsumerWidget {
                                       fontSize: 17,
                                       fontWeight: FontWeight.w700)),
                             ),
+                            for (final b in [wordBreakdown(lang.lang, e.w, e.ipa)]
+                                .whereType<String>())
+                              Directionality(
+                                textDirection: textDir,
+                                child: Padding(
+                                  padding: const EdgeInsets.only(top: 2, bottom: 2),
+                                  child: Text(b,
+                                      style: TextStyle(
+                                          color: c.teal, fontSize: 14, height: 1.5)),
+                                ),
+                              ),
                             Text(e.ipa,
                                 textDirection: TextDirection.ltr,
                                 style: TextStyle(color: c.inkSoft, fontSize: 13)),
@@ -154,7 +167,8 @@ class PronunciationLangPage extends ConsumerWidget {
       body: Directionality(
         textDirection: uiContentDirection(context),
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+          padding: EdgeInsets.fromLTRB(
+              16, 16, 16, 32 + MediaQuery.of(context).padding.bottom),
           children: [
             Text(AlphaI18n.t(ui, 'pronHint'),
                 style: TextStyle(color: c.inkSoft, fontSize: 13, height: 1.7)),

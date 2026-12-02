@@ -324,6 +324,8 @@ final List<PLang> kPronLangs = [
 
   // ───────────────────────── چینی ─────────────────────────
   PLang('zh', [
+    _r('Mandarin', 'Mandarin Chinese (Putonghua) is the most spoken native language in the world and the standard language of China. Other varieties, like Cantonese, sound very different. Pinyin writes Mandarin sounds with Latin letters.',
+        '普通话|pǔtōnghuà|Mandarin (common speech) ; 汉语|Hànyǔ|Chinese language ; 中文|zhōngwén|Chinese ; 你好|nǐ hǎo|hello'),
     _r('tones', 'Chinese has 4 tones (+ neutral). The same syllable with a different tone is a different word.',
         '妈|mā (1st tone)|mom ; 麻|má (2nd tone)|hemp ; 马|mǎ (3rd tone)|horse ; 骂|mà (4th tone)|to scold'),
     _r('3rd + 3rd', 'Two third tones in a row: the first becomes second tone.',
