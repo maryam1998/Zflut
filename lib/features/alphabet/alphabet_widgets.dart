@@ -203,7 +203,7 @@ class _CharSheet extends ConsumerWidget {
 }
 
 TextDirection dirOf(String lang) =>
-    lang == 'ar' ? TextDirection.rtl : TextDirection.ltr;
+    (lang == 'ar' || lang == 'fa') ? TextDirection.rtl : TextDirection.ltr;
 
 /// سوئیچِ حالتِ رومنایز (همیشه / محوشونده / پنهان)
 class RomanModeBar extends StatelessWidget {
