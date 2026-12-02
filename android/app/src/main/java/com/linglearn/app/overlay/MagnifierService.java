@@ -772,9 +772,13 @@ public class MagnifierService extends Service {
         main.removeCallbacks(dockRun);
         setLensMode(true);
         clearSelection();                         // هایلایت و کادرِ قبلی از فریم محو شود
-        if (lens != null) lens.setBusy(true);
+        // 🎯 هایلایتِ زرد و حلقه‌ی ذره‌بین خودشان داخلِ عکسِ صفحه می‌افتادند و OCR لغت را غلط می‌خواند
+        // («I'm bullsh!» → «I'ADIsh»). تا گرفتنِ فریم هر دو پنهان می‌شوند و بعد ذره‌بین برمی‌گردد.
+        hideHilite();
+        if (lens != null) { lens.setBusy(true); lens.setVisibility(View.INVISIBLE); }
         main.postDelayed(() -> {
             Bitmap bmp = frameBitmap();
+            if (lens != null) lens.setVisibility(View.VISIBLE);
             if (bmp == null) {
                 finish(msg("هنوز تصویری از صفحه نیست؛ دوباره رها کنید", "No screen image yet, try again"));
                 return;
