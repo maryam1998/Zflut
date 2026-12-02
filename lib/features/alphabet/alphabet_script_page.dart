@@ -59,6 +59,28 @@ class AlphabetScriptPage extends ConsumerWidget {
           padding: EdgeInsets.fromLTRB(
               16, 16, 16, 32 + MediaQuery.of(context).padding.bottom),
           children: [
+            if (script.intro(ui) != null) ...[
+              HopeCard(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (final (i, sec) in script.intro(ui)!.indexed) ...[
+                      if (i > 0) const SizedBox(height: 14),
+                      Text(sec.$1,
+                          style: TextStyle(
+                              color: c.ink,
+                              fontSize: 15,
+                              fontWeight: FontWeight.w800)),
+                      const SizedBox(height: 4),
+                      Text(sec.$2,
+                          style: TextStyle(
+                              color: c.inkSoft, fontSize: 13, height: 1.7)),
+                    ],
+                  ],
+                ),
+              ),
+              const SizedBox(height: 16),
+            ],
             HopeCard(
               child: RomanModeBar(
                 mode: mode,

@@ -57,6 +57,10 @@ class AScript {
   final List<AGroup> groups;
   final List<ASet> sets;
 
+  /// راهنمای شروع برای مبتدی (اختیاری): لیستی از (عنوان، متن). بالای صفحه‌ی خط نمایش داده می‌شود.
+  final List<(String, String)>? introFa;
+  final List<(String, String)>? introEn;
+
   const AScript({
     required this.id,
     required this.lang,
@@ -65,7 +69,11 @@ class AScript {
     required this.nameFa,
     required this.groups,
     required this.sets,
+    this.introFa,
+    this.introEn,
   });
+
+  List<(String, String)>? intro(String ui) => ui == 'fa' ? introFa : introEn;
 
   String name(String ui) => ui == 'fa' ? nameFa : nameEn;
 
@@ -662,6 +670,26 @@ AScript _hanzi() {
     emblem: '汉',
     nameEn: 'Hanzi (Mandarin Chinese)',
     nameFa: 'هانزی (چینی ماندارین)',
+    introFa: const [
+      ('از کجا شروع کنم؟',
+          'چینی «الفبا» نداره. یعنی حرفی مثل A، B، C نداره که کنار هم بچینی و کلمه بسازی.\nبه‌جاش، هر نویسه (هانزی) خودش یه معنی داره. مثلاً 人 یعنی «آدم» و 水 یعنی «آب».\nپس یه نویسه = یه کلمه (یا بخشی از یه کلمه). دنبال صامت و مصوت جدا نگرد؛ وجود نداره.'),
+      ('تلفظ رو از کجا بخونم؟',
+          'زیر هر نویسه، پین‌یین نوشته شده: تلفظ همون نویسه با حروف انگلیسی، به‌علاوه‌ی علامت آهنگ (ā á ǎ à). این علامت‌ها نشون می‌دن صدا رو چطور بالا/پایین ببری.\nهر نویسه رو همراه با پین‌یینش حفظ کن، نه تنها.'),
+      ('با چی شروع کنم؟',
+          'از ساده‌ترین‌ها: اعداد و کلمه‌های طبیعت.\nنویسه‌ها اینجا بر اساس موضوع دسته‌بندی شدن (مثلاً همه‌ی اعداد با هم)، نه به ترتیب الفبا.'),
+      ('صدای درست چینی رو چطور یاد بگیرم؟',
+          'برای صداها (مثل تفاوت b و p، یا j/q/x) و آهنگ‌ها، برو به بخش Pronunciation. اونجا با گوش دادن و تکرار، صداها رو یاد می‌گیری.'),
+    ],
+    introEn: const [
+      ('Where do I start?',
+          'Chinese has no alphabet — no letters like A, B, C that you combine to make words.\nInstead, each character (hanzi) has its own meaning. For example, 人 means "person" and 水 means "water."\nSo one character = one word (or part of a word). Don\'t look for separate consonants and vowels; they don\'t exist.'),
+      ('How do I read the pronunciation?',
+          'Under each character you\'ll see pinyin: its pronunciation in Latin letters, plus a tone mark (ā á ǎ à). These marks show how your voice should rise or fall.\nLearn each character together with its pinyin, not on its own.'),
+      ('What should I start with?',
+          'Start with the simplest ones: numbers and nature words.\nCharacters here are grouped by topic (e.g. all numbers together), not in alphabetical order.'),
+      ('How do I learn the actual Chinese sounds?',
+          'For sounds (like the difference between b and p, or j/q/x) and tones, go to the Pronunciation page. There you\'ll learn by listening and repeating.'),
+    ],
     groups: [
       AGroup('Numbers', 'اعداد', [
         c('一', 'yī', '第一', 'dì yī', 'first'),
