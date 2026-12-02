@@ -2775,6 +2775,13 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
   String _practiceHeard = ''; // آنچه تشخیصِ گفتار شنید
   int _practiceState = 0; // 0 = منتظرِ خواندن، 1 = درست خواند، 2 = اشتباه خواند
   int _practiceTries = 0; // چندبار همین جمله را اشتباه خوانده (بعد از ۲ بار می‌رویم جلو)
+  // 📨 «ارسالِ دوم»: اگر کاربر «ارسال» را بزند و تلفظی تشخیص داده نشود، بارِ اول فقط پیام می‌آید؛
+  // با دومین «ارسال» روی همان جمله، جمله‌ی راهنما بدونِ تلفظ هم فرستاده می‌شود.
+  String? _noVoiceFor;
+  bool get _sendArmed =>
+      _phase == _Phase.ready &&
+      _practiceTarget != null &&
+      _noVoiceFor == _practiceTarget;
   int _userRep = 0; // 🔁 چندبار کاربر همین لغت/جمله را (طبقِ دکمه‌ی تکرارِ پلیر) خوانده است
   // ◀ قبلی / بعدی ▶ در حالتِ تمرین: تاریخچه‌ی جمله‌های تمرین‌شده (بدونِ دست‌زدن به state‌ی صفحه‌های بیرونی)
   final List<_PItem> _pHist = [];
@@ -3292,6 +3299,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     if (_pHist.length > 40) _pHist.removeAt(0);
     _pIdx = _pHist.length - 1;
     setState(() {
+      _noVoiceFor = null;
       _practiceTarget = t;
       _practiceFuture = pre;
       _practiceHeard = '';
@@ -3322,6 +3330,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     _turn++;
     setState(() {
       _pIdx = i;
+      _noVoiceFor = null;
       _practiceTarget = it.target;
       _practiceFuture = it.pre;
       _practiceHeard = '';
@@ -4377,7 +4386,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
         await _startRec();
         break;
       case _Phase.recording:
-        await _stopRec(send: true);
+        await _stopRec(send: true, byUser: true);
         break;
       case _Phase.speaking:
         _turn++; // قطعِ حرفِ AI
@@ -4392,7 +4401,17 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
 
   /// دکمه‌ی «ارسال»: بدونِ انتظار برای سکوت، همین حالا ضبط تمام و فرستاده می‌شود.
   Future<void> _sendNow() async {
-    if (_phase == _Phase.recording) await _stopRec(send: true);
+    if (_phase == _Phase.recording) {
+      await _stopRec(send: true, byUser: true);
+      return;
+    }
+    // ارسالِ دوم: بارِ قبل تلفظی تشخیص داده نشد؛ این بار همان جمله بدونِ تلفظ فرستاده می‌شود
+    final t = _practiceTarget;
+    if (t != null && _sendArmed && !_closed) {
+      _noVoiceFor = null;
+      _stopSpeaking();
+      await _submit(t, pre: _practiceFuture);
+    }
   }
 
   Future<void> _startRec() async {
@@ -4577,7 +4596,8 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     if (_recFrames >= 600) unawaited(_stopRec(send: true)); // سقفِ ۶۰ ثانیه
   }
 
-  Future<void> _stopRec({required bool send, bool noSpeech = false}) async {
+  Future<void> _stopRec(
+      {required bool send, bool noSpeech = false, bool byUser = false}) async {
     if (_phase != _Phase.recording || _stopping) return;
     _stopping = true;
     _ampSub?.cancel();
@@ -4595,17 +4615,32 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     }
     if (!send || !heard || path == null) {
       _deleteFile(path);
+      // 📨 تمرینِ راهنما: بارِ اول فقط پیام؛ «ارسال»ِ دوم همان جمله را بدونِ تلفظ می‌فرستد
+      final pt0 = _practiceTarget;
+      final armNow = send && byUser && pt0 != null;
+      if (armNow && _noVoiceFor == pt0) {
+        _noVoiceFor = null;
+        await _submit(pt0, pre: _practiceFuture);
+        return;
+      }
+      if (armNow) _noVoiceFor = pt0;
       setState(() {
         _phase = _Phase.ready;
-        _info = _tr(
-          context,
-          noSpeech
-              ? 'چیزی نشنیدم. هر وقت آماده بودی میکروفون رو بزن.'
-              : 'صدایی نشنیدم؛ دوباره امتحان کن.',
-          noSpeech
-              ? "I didn't hear anything. Tap the mic when you're ready."
-              : "I couldn't hear you — try again.",
-        );
+        _info = armNow
+            ? _tr(
+                context,
+                'صدایی نشنیدم؛ دوباره بگو، یا یک بار دیگر «ارسال» را بزن تا همین‌طوری فرستاده شود.',
+                "I couldn't hear you — try again, or tap Send once more to send it anyway.",
+              )
+            : _tr(
+                context,
+                noSpeech
+                    ? 'چیزی نشنیدم. هر وقت آماده بودی میکروفون رو بزن.'
+                    : 'صدایی نشنیدم؛ دوباره امتحان کن.',
+                noSpeech
+                    ? "I didn't hear anything. Tap the mic when you're ready."
+                    : "I couldn't hear you — try again.",
+              );
       });
       return;
     }
@@ -4644,10 +4679,24 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     if (swapGen != _swapGen) return; // وسطِ تشخیصِ گفتار نقش‌ها عوض شد؛ نتیجه‌ی قدیمی بی‌اثر است
     final clean = _cleanTranscript(text ?? '');
     if (clean.isEmpty) {
+      final pt1 = _practiceTarget;
+      final arm1 = byUser && pt1 != null;
+      if (arm1 && _noVoiceFor == pt1) {
+        _noVoiceFor = null;
+        await _submit(pt1, pre: _practiceFuture);
+        return;
+      }
+      if (arm1) _noVoiceFor = pt1;
       setState(() {
         _phase = _Phase.ready;
-        _info = _tr(context, 'متوجه نشدم چی گفتی؛ یه بار دیگه بگو.',
-            "I didn't catch that — say it once more.");
+        _info = arm1
+            ? _tr(
+                context,
+                'متوجه نشدم چی گفتی؛ دوباره بگو، یا یک بار دیگر «ارسال» را بزن تا همین‌طوری فرستاده شود.',
+                "I didn't catch that — say it again, or tap Send once more to send it anyway.",
+              )
+            : _tr(context, 'متوجه نشدم چی گفتی؛ یه بار دیگه بگو.',
+                "I didn't catch that — say it once more.");
       });
       return;
     }
@@ -4667,6 +4716,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
       {bool retry = false, Future<CallTurn?>? pre}) async {
     final t = text.trim();
     if (t.isEmpty || _closed) return;
+    _noVoiceFor = null;
     final token = ++_turn;
     // اگر تمرینِ راهنما بوده و کاربر چیزِ دیگری فرستاد، پاسخِ قبلیِ نگه‌داشته‌شده منتظر می‌ماند
     final stale = pre == null ? _practiceFuture : null;
@@ -5387,6 +5437,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     final p = widget.persona;
     final base = p.colorValue;
     final rec = _phase == _Phase.recording;
+    final canSend = rec || _sendArmed; // 📨 بعد از «ارسال»ِ بی‌صدا، دکمه می‌ماند تا ارسالِ دوم ممکن شود
     final canMic = _phase == _Phase.ready ||
         _phase == _Phase.error ||
         _phase == _Phase.recording ||
@@ -5652,12 +5703,12 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
 
         // ── حالتِ تمرین: ◀ قبلی | ارسال | بعدی ▶ ──
         if (widget.autoHint)
-          _practiceNavRow(c, rec)
+          _practiceNavRow(c, canSend)
         else
         // ── ارسالِ فوری (فقط وقتی میکروفون باز است) ──
         AnimatedSize(
           duration: const Duration(milliseconds: 180),
-          child: rec
+          child: canSend
               ? Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: TourTarget(
