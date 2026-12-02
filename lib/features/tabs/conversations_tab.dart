@@ -29,6 +29,7 @@ import '../../core/theme/app_theme_colors.dart';
 import '../../core/widgets/level_chips.dart';
 import '../../core/widgets/range_card.dart';
 import '../../core/widgets/sync_item_card.dart';
+import '../alphabet/alphabet_entry_card.dart';
 import '../shell/widgets/shell_header.dart';
 import '../words/widgets/stage_chips_bar.dart' show StageChips;
 import '../shell/widgets/spotlight_tour.dart' show TourTarget, SpotlightTour;
@@ -821,6 +822,8 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
               topicReadN.setMany(visible.map((t) => t.topic), false),
         ),
         const SizedBox(height: 14),
+        // 🔤 Preschool: ورود به «الفبا و خط»
+        if (_primary && _primaryLevels.contains('A1')) const AlphabetEntryCard(),
         if (lockSum != null && lockSum.locked > 0) ...[
           LockedConversationsBanner(
             lockedTopics: lockSum.lockedTopics,

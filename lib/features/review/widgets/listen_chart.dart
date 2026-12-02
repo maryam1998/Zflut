@@ -278,6 +278,10 @@ const Map<String, Map<String, String>> _kRoute = {
     '/favorites': 'علاقه‌مندی‌ها',
     '/conversations': 'مکالمه',
     '/story': 'داستان',
+    '/review': 'مرور',
+    '/speaking': 'تمرین مکالمه',
+    '/grammar': 'گرامر',
+    '/words-edu': 'مقطع تحصیلی',
   },
   'en': {
     '/words': 'My dictionary',
@@ -286,6 +290,10 @@ const Map<String, Map<String, String>> _kRoute = {
     '/favorites': 'Favorites',
     '/conversations': 'Conversation',
     '/story': 'Story',
+    '/review': 'Review',
+    '/speaking': 'Speaking practice',
+    '/grammar': 'Grammar',
+    '/words-edu': 'Education stage',
   },
   'ar': {
     '/words': 'قاموسي',
@@ -294,6 +302,10 @@ const Map<String, Map<String, String>> _kRoute = {
     '/favorites': 'المفضلة',
     '/conversations': 'المحادثة',
     '/story': 'القصة',
+    '/review': 'المراجعة',
+    '/speaking': 'التدرّب على التحدّث',
+    '/grammar': 'القواعد',
+    '/words-edu': 'المرحلة الدراسية',
   },
   'de': {
     '/words': 'Mein Wörterbuch',
@@ -302,6 +314,10 @@ const Map<String, Map<String, String>> _kRoute = {
     '/favorites': 'Favoriten',
     '/conversations': 'Gespräch',
     '/story': 'Geschichte',
+    '/review': 'Wiederholen',
+    '/speaking': 'Sprechübung',
+    '/grammar': 'Grammatik',
+    '/words-edu': 'Bildungsstufe',
   },
   'es': {
     '/words': 'Mi diccionario',
@@ -310,6 +326,10 @@ const Map<String, Map<String, String>> _kRoute = {
     '/favorites': 'Favoritos',
     '/conversations': 'Conversación',
     '/story': 'Historia',
+    '/review': 'Repaso',
+    '/speaking': 'Práctica oral',
+    '/grammar': 'Gramática',
+    '/words-edu': 'Etapa educativa',
   },
   'fr': {
     '/words': 'Mon dictionnaire',
@@ -318,6 +338,10 @@ const Map<String, Map<String, String>> _kRoute = {
     '/favorites': 'Favoris',
     '/conversations': 'Conversation',
     '/story': 'Histoire',
+    '/review': 'Révision',
+    '/speaking': 'Entraînement à l\'oral',
+    '/grammar': 'Grammaire',
+    '/words-edu': 'Niveau scolaire',
   },
 };
 
@@ -378,6 +402,10 @@ const List<String> _kRouteOrder = [
   '/favorites',
   '/conversations',
   '/story',
+  '/words-edu',
+  '/speaking',
+  '/grammar',
+  '/review',
 ];
 
 /// قطعه‌های رنگیِ یک روز: [(شناسه، ثانیه)]؛ شناسه = 'yt' | 'audio' | مسیرِ تب | 'tts'
@@ -424,6 +452,14 @@ extension _ListenI18n on BuildContext {
         return const Color(0xFF3F9B72);
       case '/story':
         return const Color(0xFF6B5B95);
+      case '/words-edu':
+        return const Color(0xFFC2527A);
+      case '/speaking':
+        return const Color(0xFF2F9BB0);
+      case '/grammar':
+        return const Color(0xFFB5883A);
+      case '/review':
+        return const Color(0xFF5E7FA0);
       case 'tts':
         return const Color(0xFF8A8A8A);
       default:
@@ -881,7 +917,7 @@ class _ListenWeeklyViewState extends State<ListenWeeklyView>
           } catch (_) {}
         });
       }
-      router.go(route);
+      router.go(route == '/words-edu' ? '/words' : route);   // «مقطع تحصیلی» همان تبِ لغات است
     } catch (_) {}
   }
 

@@ -17,6 +17,7 @@ import '../player_sync/playback_origin.dart';
 import '../player_sync/player_sync_provider.dart';
 import '../router/app_router.dart' show appRouterProvider, kRestorableTabs;
 import '../providers/my_dictionary_provider.dart' show wordsTabTopicsProvider;
+import '../providers/primary_school_provider.dart' show wordsStageProvider;
 import '../providers/read_ids_provider.dart';
 import '../providers/speech_provider.dart';
 import '../providers/word_sources_provider.dart'
@@ -26,6 +27,9 @@ import '../tts/speech_controller.dart' show SpeechController;
 import '../tts/speech_state.dart';
 
 enum ListenSource { yt, audio, tts }
+
+/// شناسه‌ی نموداریِ «مقطع تحصیلی» (تبِ لغات با چیپِ Education stage)؛ مسیرِ واقعی '/words' است.
+const String kEduRoute = '/words-edu';
 
 const String _kListenKey = 'zflut-listen-stats-v1';
 const String _kYtPkg = 'com.google.android.youtube';
@@ -435,9 +439,22 @@ final listeningStatsProvider =
     return (route: o.route, point: id == null ? null : ListenPoint(id, extra));
   }
 
+  // 🎒 زمانِ گوش‌دادن در «مقطع تحصیلی» (چیپ‌های Education stage در تبِ لغات) جدا از «دیکشنری من» حساب می‌شود.
+  // فقط برای نمودار؛ ctxNow (خواندن/پیشرفت) دست‌نخورده می‌ماند.
+  ({String route, ListenPoint? point})? chartCtx() {
+    final c = ctxNow();
+    if (c == null) return null;
+    try {
+      if (c.route == '/words' && ref.read(wordsStageProvider) != null) {
+        return (route: kEduRoute, point: null);
+      }
+    } catch (_) {}
+    return c;
+  }
+
   final t = ListeningTracker(
     ref.read(localStorageProvider),
-    ttsContext: ctxNow,
+    ttsContext: chartCtx,
   );
   // پلیرِ خودِ برنامه (TTS)
   ref.listen<SpeechStatus>(
