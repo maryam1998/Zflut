@@ -103,7 +103,6 @@ class _ScriptCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(16),
       onTap: onTap,
       child: HopeCard(
-        borderColor: mine ? c.gold : null,
         child: Row(
           children: [
             Container(
@@ -131,21 +130,6 @@ class _ScriptCard extends StatelessWidget {
                               fontSize: 16,
                               fontWeight: FontWeight.w800)),
                     ),
-                    if (mine) ...[
-                      const SizedBox(width: 8),
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                        decoration: BoxDecoration(
-                          color: c.gold,
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Text(AlphaI18n.t(ui, 'yours'),
-                            style: TextStyle(
-                                color: c.headerTo,
-                                fontSize: 10,
-                                fontWeight: FontWeight.w800)),
-                      ),
-                    ],
                   ]),
                   const SizedBox(height: 2),
                   Text(langDisplayName(context, script.lang),

@@ -44,7 +44,6 @@ class PronunciationHomePage extends ConsumerWidget {
                   MaterialPageRoute<void>(builder: (_) => PronunciationLangPage(lang: l)),
                 ),
                 child: HopeCard(
-                  borderColor: targets.contains(l.lang) ? c.gold : null,
                   child: Row(children: [
                     Expanded(
                       child: Column(
@@ -61,18 +60,6 @@ class PronunciationHomePage extends ConsumerWidget {
                         ],
                       ),
                     ),
-                    if (targets.contains(l.lang))
-                      Container(
-                        margin: const EdgeInsetsDirectional.only(end: 8),
-                        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                        decoration: BoxDecoration(
-                            color: c.gold, borderRadius: BorderRadius.circular(8)),
-                        child: Text(AlphaI18n.t(ui, 'yours'),
-                            style: TextStyle(
-                                color: c.headerTo,
-                                fontSize: 10,
-                                fontWeight: FontWeight.w800)),
-                      ),
                     Icon(Icons.chevron_right_rounded, color: c.inkSoft),
                   ]),
                 ),
