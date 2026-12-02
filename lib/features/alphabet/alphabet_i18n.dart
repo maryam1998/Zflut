@@ -1,0 +1,51 @@
+/// متن‌های رابطِ تبِ الفبا (فارسی/انگلیسی؛ بقیه‌ی زبان‌ها انگلیسی).
+class AlphaI18n {
+  static const Map<String, Map<String, String>> _m = {
+    'tab': {'fa': 'الفبا و خط', 'en': 'Scripts'},
+    'title': {'fa': 'الفبا و خط', 'en': 'Alphabets & scripts'},
+    'intro': {
+      'fa': 'اول خطِ زبان را یاد بگیر: هر حرف را ببین، بشنو، تکرار کن و با آزمون محکمش کن.',
+      'en': 'Learn the script first: see each letter, hear it, repeat it, then lock it in with quizzes.',
+    },
+    'yours': {'fa': 'زبانِ شما', 'en': 'Your language'},
+    'learned': {'fa': 'یاد گرفته‌شده', 'en': 'learned'},
+    'roman': {'fa': 'رومنایز', 'en': 'Romanization'},
+    'always': {'fa': 'همیشه', 'en': 'Always'},
+    'fade': {'fa': 'محوشونده', 'en': 'Fading'},
+    'hide': {'fa': 'پنهان', 'en': 'Hidden'},
+    'fadeHint': {
+      'fa': 'حرف‌هایی که یاد گرفتی کم‌کم رومنایز را از دست می‌دهند تا به خودِ خط عادت کنی.',
+      'en': 'Letters you have learned slowly lose their romanization so you get used to the script itself.',
+    },
+    'practice': {'fa': 'تمرین', 'en': 'Practice'},
+    'm1': {'fa': 'بشنو و حرف را پیدا کن', 'en': 'Listen & pick the letter'},
+    'm2': {'fa': 'حرف را ببین، صدا را پیدا کن', 'en': 'See the letter, pick the sound'},
+    'm3': {'fa': 'صداهای شبیه به هم', 'en': 'Similar sounds'},
+    'lessons': {'fa': 'درس‌ها', 'en': 'Lessons'},
+    'listen': {'fa': 'بشنو', 'en': 'Listen'},
+    'again': {'fa': 'دوباره بشنو', 'en': 'Play again'},
+    'example': {'fa': 'کلمه‌ی نمونه', 'en': 'Example word'},
+    'repeat': {'fa': 'تکرار کن و مقایسه کن', 'en': 'Repeat and compare'},
+    'repeatHint': {
+      'fa': 'ضبط کن، بعد صدای خودت را با صدای اصلی مقایسه کن.',
+      'en': 'Record yourself, then compare with the original voice.',
+    },
+    'next': {'fa': 'بعدی', 'en': 'Next'},
+    'finish': {'fa': 'پایان', 'en': 'Finish'},
+    'ok': {'fa': 'درست!', 'en': 'Correct!'},
+    'no': {'fa': 'نه؛ جواب درست:', 'en': 'Not quite — answer:'},
+    'result': {'fa': 'نتیجه', 'en': 'Result'},
+    'retry': {'fa': 'دوباره', 'en': 'Again'},
+    'close': {'fa': 'بستن', 'en': 'Close'},
+    'noSets': {'fa': 'برای این خط هنوز جفتِ شبیه ثبت نشده.', 'en': 'No similar sets for this script yet.'},
+    'qListen': {'fa': 'کدام حرف را شنیدی؟', 'en': 'Which letter did you hear?'},
+    'qSound': {'fa': 'این حرف چه صدایی دارد؟', 'en': 'What sound is this letter?'},
+    'tip': {'fa': 'نکته', 'en': 'Tip'},
+  };
+
+  static String t(String ui, String key) {
+    final e = _m[key];
+    if (e == null) return key;
+    return e[ui] ?? e['en'] ?? key;
+  }
+}

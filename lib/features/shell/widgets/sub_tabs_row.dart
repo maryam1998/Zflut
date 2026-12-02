@@ -5,6 +5,7 @@ import '../../../core/models/tab_group.dart';
 import '../../../core/models/tab_meta.dart';
 import '../../../core/theme/app_theme_colors.dart';
 import '../../../core/theme/screen_scale.dart';
+import '../../alphabet/alphabet_i18n.dart';
 
 class SubTabsRow extends StatelessWidget {
   final TabGroup group;
@@ -118,6 +119,7 @@ class SubTabsRow extends StatelessWidget {
       case 'tab_slang':         return L.tab_slang;
       case 'tab_favorites':     return L.tab_favorites;
       case 'tab_review':        return L.tab_review;
+      case 'tab_alphabet':      return AlphaI18n.t(L.localeName, 'tab');
       default:                  return key;
     }
   }

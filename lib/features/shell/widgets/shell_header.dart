@@ -37,6 +37,7 @@ class ShellHeader extends StatelessWidget {
       case 'slang':         return '/slang';
       case 'favorites':     return '/favorites';
       case 'review':        return '/review';
+      case 'alphabet':      return '/alphabet';
       default:              return '/story';
     }
   }

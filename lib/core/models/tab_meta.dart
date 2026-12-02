@@ -81,6 +81,12 @@ const List<TabMeta> kTabMetaList = [
     icon: Icons.task_alt_rounded,
     route: '/review',
   ),
+  TabMeta(
+    key: 'alphabet',
+    labelKey: 'tab_alphabet',
+    icon: Icons.translate,
+    route: '/alphabet',
+  ),
 ];
 
 final Map<String, TabMeta> kTabMeta = {
