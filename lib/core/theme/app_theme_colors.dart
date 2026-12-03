@@ -41,7 +41,7 @@ class AppThemeColorsExt extends ThemeExtension<AppThemeColorsExt> {
 
   /// زمینه‌ی کارتِ «خوانده‌شده»
   Color get surfaceRead =>
-      isDark ? const Color(0xFF232838) : const Color(0xFFF8F2DE);
+      isDark ? const Color(0xFF232838) : const Color(0xFFFCF8EC);
 
   /// رنگِ متنِ ترجمه (سبزِ تیره روی زمینه‌ی روشن، سبزِ روشن روی زمینه‌ی تیره)
   Color get translationText =>
