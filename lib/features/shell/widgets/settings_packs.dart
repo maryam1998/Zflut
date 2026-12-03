@@ -22,6 +22,7 @@ import '../../../core/storage/local_storage.dart';
 import '../../../core/theme/app_theme_colors.dart';
 import '../../../core/providers/speech_provider.dart';
 import '../../../core/tts/native_tts_bridge.dart';
+import '../../../core/tts/voice_slots.dart';
 import '../../../core/translate/translation_service.dart'
     show looksLikelyMistranslated;
 
@@ -478,6 +479,9 @@ class _TtsPackRowState extends State<TtsPackRow> {
       }
     }
     if (_dlVoice.isEmpty && _queue.isEmpty) _batch = 0;
+    if (_testing.isEmpty && _dlVoice.isEmpty && _queue.isEmpty) {
+      _recordGenderPref();
+    }
     if (mounted && (_dlVoice.isNotEmpty || _queue.isNotEmpty)) {
       // تا وقتی دانلود/صف در جریان است پیشرفت و وضعیت هر ثانیه به‌روز شود
       _voiceTimer = Timer(const Duration(seconds: 1), () {
@@ -485,6 +489,31 @@ class _TtsPackRowState extends State<TtsPackRow> {
         _refresh();
       });
     }
+  }
+
+  /// 🎭 صدای فعالِ فعلی (انتخابِ کاربر) برای جنسیتِ خودش ثبت می‌شود تا تب مکالمات و تمرینِ
+  /// ویدیو کال همان صدای مرد/زن را بخوانند؛ صدای جنسیتِ دیگر دست‌نخورده می‌ماند.
+  /// (موقعِ تست/دانلود که صدای فعال موقتاً عوض می‌شود ثبت نمی‌شود.)
+  void _recordGenderPref() {
+    try {
+      for (final v in _voices) {
+        if (v['active'] != true || v['downloaded'] != true) continue;
+        final l = '${v['label']}';
+        final g = RegExp(r'·\s*F(\s*·|\s*$)').hasMatch(l)
+            ? 'female'
+            : RegExp(r'·\s*M(\s*·|\s*$)').hasMatch(l)
+                ? 'male'
+                : null;
+        if (g == null) return;
+        VoiceSlots.record(
+            ProviderScope.containerOf(context, listen: false)
+                .read(localStorageProvider),
+            widget.code,
+            g,
+            '${v['id']}');
+        return;
+      }
+    } catch (_) {}
   }
 
   void _toggleOpen() {

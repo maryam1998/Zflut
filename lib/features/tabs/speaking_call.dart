@@ -34,6 +34,7 @@ import '../../core/theme/app_theme_colors.dart';
 import '../../core/tts/speech_controller.dart';
 import '../../core/tts/speech_state.dart';
 import '../../core/tts/tts_config.dart';
+import '../../core/tts/voice_slots.dart';
 import '../shell/widgets/spotlight_tour.dart' show SpotlightTour, TourTarget;
 import 'persona_face_detect.dart';
 import 'photo_talking_face.dart';
@@ -272,6 +273,15 @@ class PersonaVoice {
       final r = await NativeBridge.instance.getTtsVoices(lang: lang);
       final raw = r['voices'];
       if (raw is! List) return null;
+      // 🎭 صدایی که کاربر در تنظیمات برای همین جنسیت انتخاب کرده مقدم است
+      final prefId = await VoiceSlots.prefAsync(lang, gender);
+      if (prefId != null) {
+        for (final e in raw) {
+          if (e is Map && e['downloaded'] == true && '${e['id']}' == prefId) {
+            return prefId;
+          }
+        }
+      }
       final want = gender == 'male' ? 'M' : 'F';
       // برچسب مثلِ «Chloe · US · F · low» است؛ نشانِ F/M بینِ بخش‌ها می‌آید
       final re = RegExp(r'·\s*' + want + r'(\s*·|\s*$)');
@@ -517,7 +527,16 @@ class PersonaVoice {
         return (g != null && avatarG != null && g != avatarG) ? 0 : 1;
       }
 
+      // 🎭 صدای دلخواهِ جنسیتِ اواتارِ دوم (از تنظیمات) اول؛ اگر همان صدای اواتارِ بالا باشد کنار رفته است
+      final prefSecond = secondGender == null
+          ? null
+          : await VoiceSlots.prefAsync(lang, secondGender);
       others.sort((a, b) {
+        if (prefSecond != null) {
+          final p1 = ('${a['id']}' == prefSecond ? 0 : 1)
+              .compareTo('${b['id']}' == prefSecond ? 0 : 1);
+          if (p1 != 0) return p1;
+        }
         final c1 = opp(a).compareTo(opp(b));
         if (c1 != 0) return c1;
         final c2 = rank(a).compareTo(rank(b));

@@ -124,25 +124,21 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
                 if (v['active'] != true) '${v['id']}',
             ];
             _autoFetchMissingGender(lang, raw, def, ok);
-            // 🎭 مدلِ انتخاب‌شده در تنظیمات به‌نوبت: اول برای A، بعدی برای B، بعدی A …
-            String? activeId;
-            for (final v in ok) {
-              if (v['active'] == true) activeId = '${v['id']}';
+            // 🎭 صدای مرد (A) و زن (B) که کاربر در تنظیمات انتخاب کرده؛ نبود → پیش‌فرضِ قبلی
+            final store = ref.read(localStorageProvider);
+            String? prefOf(String g) {
+              final id = VoiceSlots.pref(store, lang, g);
+              if (id == null) return null;
+              for (final v in ok) {
+                if ('${v['id']}' == id) return id;
+              }
+              return null;
             }
-            final pend = _autoVoicePending[lang];
-            if (pend != null && activeId == pend.want) {
-              activeId = null; // تغییرِ موقتِ دانلودِ خودکار، انتخابِ کاربر نیست
-            }
-            final sl = VoiceSlots.observe(
-              ref.read(localStorageProvider),
-              lang: lang,
-              installed: [for (final v in ok) '${v['id']}'],
-              activeId: activeId,
-              defA: def.male,
-              defB: def.female,
-              fallbackIds: nextIds[lang]!,
+
+            next[lang] = (
+              male: prefOf('male') ?? def.male,
+              female: prefOf('female') ?? def.female,
             );
-            next[lang] = (male: sl.a, female: sl.b);
           } catch (_) {}
         }
         if (!mounted) return;
