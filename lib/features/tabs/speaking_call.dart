@@ -5835,10 +5835,10 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
             bottom: 8,
             child: Column(
               mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(line,
-                    textAlign: TextAlign.center,
+                    textAlign: TextAlign.left,
                     maxLines: 4,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
@@ -5856,7 +5856,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                     child: Directionality(
                       textDirection: dir,
                       child: Text(tr,
-                          textAlign: TextAlign.center,
+                          textAlign: TextAlign.left,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
