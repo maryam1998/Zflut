@@ -1,0 +1,285 @@
+{
+  "topic": "Travel Planning and Problems",
+  "scenarios": [
+    {
+      "scenario": "Planning a trip at a travel agency",
+      "context": "A couple compares holiday options with an agent.",
+      "speakerA": [
+        {
+          "en": "Good morning. What kind of holiday are you thinking of?",
+          "level": "B2"
+        },
+        {
+          "en": "In that case, I'd suggest southern Portugal or Sicily. Both are quieter in October, and the weather is still lovely. What's your budget?",
+          "level": "B2"
+        },
+        {
+          "en": "Sicily could work well, then. I can put together a package with a week in Palermo and three nights in Taormina, with a hire car in between.",
+          "level": "B2"
+        },
+        {
+          "en": "You could take the train between the cities, but the buses are more convenient for the smaller towns. It's up to you.",
+          "level": "B2"
+        },
+        {
+          "en": "Transfers are included. The booking can be changed up to thirty days before departure, but after that you'd lose the deposit unless you have cancellation insurance.",
+          "level": "B2"
+        },
+        {
+          "en": "Of course. I'll send it this afternoon, and I'll hold the price until Friday.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "We'd like ten days somewhere warm in October, preferably with good food and plenty to see. We don't want to spend the whole time on a beach.",
+          "level": "B2"
+        },
+        {
+          "en": "About two thousand pounds each, including flights. We'd rather stay in a small hotel than a big resort, if possible.",
+          "level": "B2"
+        },
+        {
+          "en": "That sounds interesting. Is the car really necessary? I'd rather not drive on unfamiliar roads, especially with the local traffic.",
+          "level": "B2"
+        },
+        {
+          "en": "Let's do without the car, then. Are flights and transfers included in the price, and what happens if we have to cancel?",
+          "level": "B2"
+        },
+        {
+          "en": "I think we'd better take the insurance. Could you also email us a full itinerary, so that we can compare it with the other offers?",
+          "level": "B2"
+        },
+        {
+          "en": "Thank you. We'll talk it over and get back to you before then.",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "A cancelled flight",
+      "context": "A passenger asks an airline desk for help after a cancellation.",
+      "speakerA": [
+        {
+          "en": "Next, please. How can I help you?",
+          "level": "B2"
+        },
+        {
+          "en": "I'm very sorry about the inconvenience. The cancellation was caused by a technical fault with the aircraft. Let me see what else I can offer you.",
+          "level": "B2"
+        },
+        {
+          "en": "There's a later flight at ten past nine, but it's fully booked. I can put you on the waiting list, or rebook you on the first flight tomorrow at six forty.",
+          "level": "B2"
+        },
+        {
+          "en": "We can't transfer you to another carrier for this kind of delay, but I can give you a hotel voucher, meals and a transfer.",
+          "level": "B2"
+        },
+        {
+          "en": "You're entitled to a full refund of the ticket, and possibly to compensation, depending on how much notice we gave you. You can claim it on our website.",
+          "level": "B2"
+        },
+        {
+          "en": "About four weeks. You'll need your booking reference, boarding pass and any receipts for extra expenses, such as a train ticket.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "My flight to Madrid has been cancelled, and I've just seen the message on my phone. I have an important meeting tomorrow morning.",
+          "level": "B2"
+        },
+        {
+          "en": "Is there another flight this evening? I'd be willing to fly from a different airport if that's the only way to get there on time.",
+          "level": "B2"
+        },
+        {
+          "en": "Tomorrow would be too late for my meeting. Could you book me on another airline? Surely that's an option, given that it's your fault.",
+          "level": "B2"
+        },
+        {
+          "en": "I'd rather have a refund, then, and make my own arrangements. What are my rights under the circumstances?",
+          "level": "B2"
+        },
+        {
+          "en": "How long does that normally take, and what documents will I need to provide?",
+          "level": "B2"
+        },
+        {
+          "en": "All right. Please process the refund now, and I'll look for an alternative route myself.",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "Reporting lost luggage",
+      "context": "A traveller fills in a report at the baggage desk.",
+      "speakerA": [
+        {
+          "en": "Baggage services. Can I see your boarding pass and baggage tag?",
+          "level": "B2"
+        },
+        {
+          "en": "I'm sorry about that. It looks as if it was left behind at your connecting airport. Can you describe the suitcase?",
+          "level": "B2"
+        },
+        {
+          "en": "Thank you. Where will you be staying while you're here? We'll deliver the bag as soon as it's located.",
+          "level": "B2"
+        },
+        {
+          "en": "Most delayed bags arrive within forty-eight hours. We'll send you a text message with a tracking reference as soon as it's confirmed.",
+          "level": "B2"
+        },
+        {
+          "en": "You can buy essential items and keep the receipts. The airline will reimburse reasonable costs up to a limit, usually around a hundred pounds a day.",
+          "level": "B2"
+        },
+        {
+          "en": "You should submit it within twenty-one days. This report is the first step, so please keep your copy safe.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Here they are. My suitcase didn't arrive on the carousel, and I've been waiting for nearly an hour.",
+          "level": "B2"
+        },
+        {
+          "en": "It's a medium-sized blue hard-shell suitcase with a yellow strap round the middle. There's a name tag with my address in Tehran on the handle.",
+          "level": "B2"
+        },
+        {
+          "en": "At the Park Hotel, on Elm Street, for the next five days. Do you have any idea how long it'll take to find it?",
+          "level": "B2"
+        },
+        {
+          "en": "I'm a bit worried, because all my clothes and my medication are in there. What am I supposed to do in the meantime?",
+          "level": "B2"
+        },
+        {
+          "en": "Is there a time limit for making that claim? And do I have to fill in any other forms?",
+          "level": "B2"
+        },
+        {
+          "en": "I will. Thank you for your help. I'll check my phone regularly.",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "A problem with the hotel room",
+      "context": "A guest complains to the hotel receptionist.",
+      "speakerA": [
+        {
+          "en": "Reception. How can I help you, Mr Rahimi?",
+          "level": "B2"
+        },
+        {
+          "en": "I'm very sorry to hear that. Let me check your reservation. You're right, the booking does say sea view. I can only apologise for the mistake.",
+          "level": "B2"
+        },
+        {
+          "en": "That's unacceptable, and I'll look into it. We do have a sea-view room on the fourth floor, which will be available in about an hour.",
+          "level": "B2"
+        },
+        {
+          "en": "I can offer you a free breakfast for the rest of your stay, and I'll take ten per cent off your bill. Would that be acceptable?",
+          "level": "B2"
+        },
+        {
+          "en": "I understand. I'll have to ask the manager about that, as it's beyond my authority. Could you wait a moment, please?",
+          "level": "B2"
+        },
+        {
+          "en": "Of course. A porter will do that, and we'll send a technician to check the air conditioning in your old room as well.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I'm afraid there are a couple of problems with my room. First, it overlooks the car park, although I booked a sea view and paid extra for it.",
+          "level": "B2"
+        },
+        {
+          "en": "That's not all. The air conditioning isn't working, and it's far too hot to sleep. I rang the front desk last night, but nobody came.",
+          "level": "B2"
+        },
+        {
+          "en": "I'd appreciate that. However, I'd also like some kind of compensation, since I've already lost a night's sleep because of this.",
+          "level": "B2"
+        },
+        {
+          "en": "That's a start, but I was hoping for a little more. Could you make it one night free? If not, I'd like to speak to the manager.",
+          "level": "B2"
+        },
+        {
+          "en": "Certainly. In the meantime, could someone carry my luggage to the new room once it's ready?",
+          "level": "B2"
+        },
+        {
+          "en": "Thank you. I'd like to resolve this today, so that it doesn't spoil the rest of the trip.",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "Renting a car abroad",
+      "context": "A customer discusses insurance and conditions at a car rental desk.",
+      "speakerA": [
+        {
+          "en": "Welcome to Sunway Car Rental. Do you have a reservation?",
+          "level": "B2"
+        },
+        {
+          "en": "I have it here. Could I see your driving licence and a credit card? We'll need to put a deposit of three hundred pounds on the card.",
+          "level": "B2"
+        },
+        {
+          "en": "The basic insurance is included, but there's an excess of six hundred pounds if there's any damage. You can reduce the excess to zero for twelve pounds a day.",
+          "level": "B2"
+        },
+        {
+          "en": "Not the tyres, I'm afraid, but the windscreen is covered. Please check the car carefully, and note every mark on this form before you leave.",
+          "level": "B2"
+        },
+        {
+          "en": "Certainly. I'll take photos as well, so that there are no disputes when you return it. The tank is full, and it needs to be returned full.",
+          "level": "B2"
+        },
+        {
+          "en": "There's a grace period of one hour, after which we charge for a full extra day. For breakdowns, call the number on the key ring, and we'll send assistance.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Yes, under the name Ahmadi. I booked a small automatic car for a week through your website.",
+          "level": "B2"
+        },
+        {
+          "en": "Here they are. Is full insurance included in the price, or will I have to pay extra for that?",
+          "level": "B2"
+        },
+        {
+          "en": "I think I'll take that. I'd rather not worry about scratches in narrow streets. Does the cover include the tyres and the windscreen?",
+          "level": "B2"
+        },
+        {
+          "en": "I've found a scratch on the rear bumper and a small dent on the driver's door. Could you add both to the form, please?",
+          "level": "B2"
+        },
+        {
+          "en": "What happens if I return it late or have a breakdown on the way?",
+          "level": "B2"
+        },
+        {
+          "en": "That's clear. Thank you. Could you show me how the sat-nav works before I set off?",
+          "level": "B2"
+        }
+      ]
+    }
+  ]
+}

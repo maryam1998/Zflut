@@ -1,0 +1,285 @@
+{
+  "topic": "Eating Out and Dietary Needs",
+  "scenarios": [
+    {
+      "scenario": "Booking a table for a group",
+      "context": "A customer phones a restaurant to reserve a table for a birthday dinner.",
+      "speakerA": [
+        {
+          "en": "Good evening, Harbour Grill. How can I help you?",
+          "level": "B2"
+        },
+        {
+          "en": "Let me check. We're fairly busy on Saturdays, but I can offer you a table at seven or at nine. Would either of those suit you?",
+          "level": "B2"
+        },
+        {
+          "en": "I can't promise the window, but I'll note the request. Is there anything else I should know, such as allergies or special requirements?",
+          "level": "B2"
+        },
+        {
+          "en": "Absolutely. Our chef will make sure the nut-free dishes are prepared separately. May I take a name and a contact number?",
+          "level": "B2"
+        },
+        {
+          "en": "That's fine, although we charge a small cutting fee of two pounds per person. We'd be happy to bring it out at the right moment.",
+          "level": "B2"
+        },
+        {
+          "en": "Up to twenty-four hours before is fine. After that, we may have to charge a deposit for any empty seats.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Hello. I'd like to reserve a table for eight on Saturday at around half past seven, if that's possible.",
+          "level": "B2"
+        },
+        {
+          "en": "Seven would be better for us. Could we have a table by the window? It's a birthday, so we'd like somewhere a bit quieter.",
+          "level": "B2"
+        },
+        {
+          "en": "Yes, two of our guests are vegetarian and one is allergic to nuts. Would the kitchen be able to take that into account?",
+          "level": "B2"
+        },
+        {
+          "en": "It's Karimi, and my number is 07700 900 142. By the way, would it be possible to bring a cake with us?",
+          "level": "B2"
+        },
+        {
+          "en": "That sounds reasonable. And if we have to change the number of guests, how late can we let you know?",
+          "level": "B2"
+        },
+        {
+          "en": "Understood. Thank you very much for your help. We'll see you on Saturday.",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "Explaining an allergy to the waiter",
+      "context": "A customer explains a food allergy before ordering.",
+      "speakerA": [
+        {
+          "en": "Good evening. Are you ready to order, or would you like a few more minutes?",
+          "level": "B2"
+        },
+        {
+          "en": "Of course, and thank you for telling me. The seafood linguine and the paella both contain prawns, and the fish soup is made with a shellfish stock.",
+          "level": "B2"
+        },
+        {
+          "en": "That's a very sensible question. I'll check with the kitchen to be sure. One moment, please. ... The chef says the sea bass is cooked in a separate pan, and he can prepare yours first.",
+          "level": "B2"
+        },
+        {
+          "en": "The sauce is just butter, lemon and herbs. I'll put a note on your order to make sure it's marked as an allergy.",
+          "level": "B2"
+        },
+        {
+          "en": "Excellent choice. Would you like anything to drink while you wait?",
+          "level": "B2"
+        },
+        {
+          "en": "No problem at all. I'll bring that out with your main course.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I'm ready, but first I need to check something. I have a severe allergy to shellfish. Could you tell me which dishes might contain it?",
+          "level": "B2"
+        },
+        {
+          "en": "What about the sea bass? I'd like to avoid any risk of cross-contamination, so I'm wondering whether it's cooked on the same grill as the prawns.",
+          "level": "B2"
+        },
+        {
+          "en": "That's reassuring. Could you also confirm that the sauce doesn't contain any shellfish extract? Some sauces do, even if it isn't obvious from the menu.",
+          "level": "B2"
+        },
+        {
+          "en": "Thank you, that's very helpful. In that case I'll have the sea bass with the roast potatoes, and a green salad on the side.",
+          "level": "B2"
+        },
+        {
+          "en": "Just still water, please. And if possible, could the dressing for the salad come separately?",
+          "level": "B2"
+        },
+        {
+          "en": "Thanks. I really appreciate how seriously you've taken this.",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "Choosing dishes and asking for advice",
+      "context": "A diner asks the waiter about the menu and the specials.",
+      "speakerA": [
+        {
+          "en": "Here's the menu. Today's specials are on the board by the door. Can I get you something to drink first?",
+          "level": "B2"
+        },
+        {
+          "en": "The slow-cooked lamb is our most popular dish, and the mushroom risotto is excellent if you prefer something lighter.",
+          "level": "B2"
+        },
+        {
+          "en": "It's quite light, actually. It's made with vegetable stock and finished with a little olive oil rather than cream.",
+          "level": "B2"
+        },
+        {
+          "en": "It's served on its own, so I'd suggest the rocket salad. It goes well with the risotto, and it's big enough to share.",
+          "level": "B2"
+        },
+        {
+          "en": "If you like chocolate, the warm brownie is hard to beat. Otherwise, the lemon tart is lighter and less sweet.",
+          "level": "B2"
+        },
+        {
+          "en": "A glass of the Italian white would be ideal. It's dry and fresh, and it's one of our best sellers.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "A glass of sparkling water, please. I haven't been here before, so could you tell me what you'd recommend?",
+          "level": "B2"
+        },
+        {
+          "en": "The lamb sounds tempting, but I'm trying to cut down on red meat. Is the risotto very rich? I'm not keen on anything too creamy.",
+          "level": "B2"
+        },
+        {
+          "en": "In that case I'll go for it. Does it come with a side, or should I order something separately?",
+          "level": "B2"
+        },
+        {
+          "en": "Good idea. And what would you suggest for dessert? I have a sweet tooth, I'm afraid.",
+          "level": "B2"
+        },
+        {
+          "en": "I'll decide later, once I've seen how much I've eaten. Is there a wine that would go with the risotto?",
+          "level": "B2"
+        },
+        {
+          "en": "Lovely. I'll have a small glass of that, then.",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "Sending a dish back politely",
+      "context": "A customer complains that their meal is not as ordered.",
+      "speakerA": [
+        {
+          "en": "Is everything all right with your meal?",
+          "level": "B2"
+        },
+        {
+          "en": "I'm terribly sorry about that. I must have missed it when I wrote down the order. I'll take it back to the kitchen straight away.",
+          "level": "B2"
+        },
+        {
+          "en": "I completely understand. I'll ask the chef to prepare it as a priority, and it should be ready in ten minutes at the most.",
+          "level": "B2"
+        },
+        {
+          "en": "Certainly. I'll bring a basket right away, and the bread is on the house, as an apology for the mistake.",
+          "level": "B2"
+        },
+        {
+          "en": "Oh dear. Would she like us to cook a new one, or would she prefer to keep it and have a drink on us?",
+          "level": "B2"
+        },
+        {
+          "en": "We'll do both dishes together so that you can eat at the same time. Again, please accept our apologies.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Actually, there seems to be a problem. I ordered the chicken without sauce, but this one is covered in cream. I did mention it when I ordered.",
+          "level": "B2"
+        },
+        {
+          "en": "Thank you. To be honest, I'd also rather not wait too long, because we have tickets for the theatre at half past eight.",
+          "level": "B2"
+        },
+        {
+          "en": "That would be fine. In the meantime, could we have some bread? We're both starving.",
+          "level": "B2"
+        },
+        {
+          "en": "That's very kind of you. Oh, and my friend's steak is a bit overdone. She asked for it medium, but it's well done.",
+          "level": "B2"
+        },
+        {
+          "en": "I think she'd prefer a new one, as long as it doesn't take much longer. Would that be possible?",
+          "level": "B2"
+        },
+        {
+          "en": "Thank you for handling it so well. These things happen.",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "Paying the bill and splitting it",
+      "context": "Friends ask for the bill and discuss the service charge.",
+      "speakerA": [
+        {
+          "en": "Did you enjoy everything? Can I bring you anything else, perhaps coffee or dessert?",
+          "level": "B2"
+        },
+        {
+          "en": "Of course. Would you like to pay by card or in cash? I'll need to know before I print the separate bills.",
+          "level": "B2"
+        },
+        {
+          "en": "Yes, a discretionary twelve and a half per cent has been added to the total. If you'd rather not pay it, I can remove it.",
+          "level": "B2"
+        },
+        {
+          "en": "You're quite right, and I apologise. I'll correct that now. ... Here are the four bills. Your total comes to thirty-one pounds forty.",
+          "level": "B2"
+        },
+        {
+          "en": "Yes, just hold your card against the machine. ... That's gone through. Would you like a receipt?",
+          "level": "B2"
+        },
+        {
+          "en": "Certainly. Here you are. I hope we'll see you again soon.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "No, thank you. We'd just like the bill, please. And could you split it so that each of us pays separately?",
+          "level": "B2"
+        },
+        {
+          "en": "Three of us will pay by card, and the fourth will pay in cash. Is the service charge already included?",
+          "level": "B2"
+        },
+        {
+          "en": "No, that's fine. The service was excellent. Could you just check that we haven't been charged for the second bottle of water? We only had one.",
+          "level": "B2"
+        },
+        {
+          "en": "Thanks. Do you accept contactless? I'd rather not enter my PIN if I can avoid it.",
+          "level": "B2"
+        },
+        {
+          "en": "Yes, please. My company will reimburse me, so I need it for my expenses.",
+          "level": "B2"
+        },
+        {
+          "en": "You will. It's the best meal we've had in a long time. Have a good evening.",
+          "level": "B2"
+        }
+      ]
+    }
+  ]
+}

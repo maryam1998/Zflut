@@ -1,0 +1,285 @@
+{
+  "topic": "Everyday Banking and Money",
+  "scenarios": [
+    {
+      "scenario": "Setting up a direct debit",
+      "context": "A customer arranges to pay rent and bills automatically.",
+      "speakerA": [
+        {
+          "en": "Good morning. How can I help you today?",
+          "level": "B2"
+        },
+        {
+          "en": "Certainly. For the standing order, I'll need the landlord's name, sort code and account number. How much is the rent, and when is it due?",
+          "level": "B2"
+        },
+        {
+          "en": "Thank you. Shall I set the payment to leave your account two days early, so that it arrives on time even when the first falls on a weekend?",
+          "level": "B2"
+        },
+        {
+          "en": "The company decides the amount based on your usage, but you'll receive a notice beforehand. You can cancel at any time without a fee.",
+          "level": "B2"
+        },
+        {
+          "en": "If a payment fails, we may charge an unarranged overdraft fee of up to twenty pounds, so I'd suggest keeping a small buffer in the account.",
+          "level": "B2"
+        },
+        {
+          "en": "Yes. They're listed under 'Payments' in the app, and you can edit or cancel a standing order in a few taps.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I'd like to set up a standing order for my rent, and a direct debit for my electricity bill. I keep forgetting to pay them on time.",
+          "level": "B2"
+        },
+        {
+          "en": "It's eight hundred and fifty pounds, due on the first of every month. I've written the landlord's details down here.",
+          "level": "B2"
+        },
+        {
+          "en": "Yes, please. That's a good idea. And what about the direct debit? Can I control how much is taken each month?",
+          "level": "B2"
+        },
+        {
+          "en": "That's reassuring. What if there isn't enough money in my account on the day? Will I be charged for that?",
+          "level": "B2"
+        },
+        {
+          "en": "I'll make sure I do. Can I see all my scheduled payments online, in case I want to change something?",
+          "level": "B2"
+        },
+        {
+          "en": "That's very convenient. Thank you for explaining everything so clearly.",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "Reporting a suspicious transaction",
+      "context": "A customer phones the bank about a payment they did not make.",
+      "speakerA": [
+        {
+          "en": "Thank you for calling the fraud team. Before we begin, I need to ask a few security questions.",
+          "level": "B2"
+        },
+        {
+          "en": "I understand. Could you confirm your date of birth and the last four digits of your card, please?",
+          "level": "B2"
+        },
+        {
+          "en": "Thank you. I can see the transaction. It was made online, and it's still pending. I'll block your card straight away to prevent further payments.",
+          "level": "B2"
+        },
+        {
+          "en": "If it's confirmed as fraud, you'll be refunded in full, usually within five working days. We'll open an investigation, and someone will contact you.",
+          "level": "B2"
+        },
+        {
+          "en": "We'll send a replacement card by express post, which should arrive in two to three days. You can also use a virtual card in the app.",
+          "level": "B2"
+        },
+        {
+          "en": "I'd recommend changing your online banking password and never sharing your PIN or one-time codes, even with someone who claims to be from the bank.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Of course. I've noticed a payment of two hundred and forty pounds to a company I've never heard of, and I certainly didn't authorise it.",
+          "level": "B2"
+        },
+        {
+          "en": "The fourth of March, nineteen eighty-nine, and the last digits are seven one two six. The payment is dated yesterday.",
+          "level": "B2"
+        },
+        {
+          "en": "Please do. Will I be able to get the money back? I'm a little worried, because that's a big part of this month's budget.",
+          "level": "B2"
+        },
+        {
+          "en": "In the meantime, how will I pay for things? I'm travelling next week and rely on my card.",
+          "level": "B2"
+        },
+        {
+          "en": "I'll do that. Is there anything I should do to protect myself, since my card details have obviously been leaked?",
+          "level": "B2"
+        },
+        {
+          "en": "That's good advice. Thank you for acting so quickly.",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "Asking about a personal loan",
+      "context": "A customer discusses borrowing money with a bank adviser.",
+      "speakerA": [
+        {
+          "en": "Welcome. What can I do for you today?",
+          "level": "B2"
+        },
+        {
+          "en": "Certainly. The loan can be repaid over one to five years. The interest rate depends on your credit history and on how long you choose to borrow.",
+          "level": "B2"
+        },
+        {
+          "en": "At the current rate of seven per cent, you'd pay about one hundred and fifty-four pounds a month, and roughly five thousand five hundred and fifty in total.",
+          "level": "B2"
+        },
+        {
+          "en": "You may be charged up to two months' interest, depending on the terms. That's one of the things to compare carefully before signing.",
+          "level": "B2"
+        },
+        {
+          "en": "We'll need proof of income, three months of bank statements and a form of ID. The decision is usually made within a day, as long as everything is in order.",
+          "level": "B2"
+        },
+        {
+          "en": "A formal application leaves a mark on your file, so I'd suggest checking your eligibility first. That doesn't affect your score at all.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I'm thinking about taking out a personal loan of five thousand pounds to buy a second-hand car. Could you explain how it works?",
+          "level": "B2"
+        },
+        {
+          "en": "What would the monthly repayments be if I borrowed it over three years? I'd like to know the total cost as well, not only the monthly amount.",
+          "level": "B2"
+        },
+        {
+          "en": "That's a bit more than I expected. Are there any early repayment charges if I manage to pay it off sooner?",
+          "level": "B2"
+        },
+        {
+          "en": "I see. What do you need from me in order to apply, and how long does the decision take?",
+          "level": "B2"
+        },
+        {
+          "en": "And if my application is turned down, will that affect my credit score?",
+          "level": "B2"
+        },
+        {
+          "en": "I'll do that tonight, and then I'll come back with the documents. Thanks for your time.",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "Sharing bills with a flatmate",
+      "context": "Two flatmates discuss how to manage their household money.",
+      "speakerA": [
+        {
+          "en": "Have you got a minute? I'd like to talk about the bills. I feel we've been a bit disorganised lately.",
+          "level": "B2"
+        },
+        {
+          "en": "I think I forgot. I'm sorry about that. How much was it? I'll transfer it now so that we're even.",
+          "level": "B2"
+        },
+        {
+          "en": "That's not a bad idea, although I'd prefer not to put too much money in. Maybe we could each transfer a fixed amount every month.",
+          "level": "B2"
+        },
+        {
+          "en": "It sounds a bit high to me, since I'm out most days. Shouldn't I pay a little less for the electricity and heating?",
+          "level": "B2"
+        },
+        {
+          "en": "Let's keep the food separate and split only the basics, such as milk, bread and cleaning products. I'll keep the receipts in a shared folder.",
+          "level": "B2"
+        },
+        {
+          "en": "I'll download one tonight. If we also set a reminder for the first of each month, we won't forget again.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Sure. I agree. I paid the internet last month, but I'm not sure whether you ever paid me back your share.",
+          "level": "B2"
+        },
+        {
+          "en": "Twenty-two pounds fifty. But rather than keep track of everything ourselves, why don't we open a joint account for the household expenses?",
+          "level": "B2"
+        },
+        {
+          "en": "That's what I had in mind. What about a hundred and twenty pounds each? That should cover the rent, the bills and the cleaning supplies.",
+          "level": "B2"
+        },
+        {
+          "en": "Fair enough. But then we should agree on a rule for the shared food. Otherwise, one of us will end up spending far more than the other.",
+          "level": "B2"
+        },
+        {
+          "en": "Good. Why don't we use an app to record who owes what? It would save us from awkward conversations every month.",
+          "level": "B2"
+        },
+        {
+          "en": "Agreed. Thanks for being so reasonable about it. It's much better to sort this out now than let it become a problem.",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "Sending money abroad",
+      "context": "A customer asks about international transfer fees and exchange rates.",
+      "speakerA": [
+        {
+          "en": "Good afternoon. How can I help you?",
+          "level": "B2"
+        },
+        {
+          "en": "A bank transfer costs fifteen pounds, and it usually takes two to three working days. Is it a one-off payment, or will you be sending money regularly?",
+          "level": "B2"
+        },
+        {
+          "en": "Our rate includes a margin of around two per cent, so it's slightly worse than the market rate. Some online services are cheaper, but they might take longer to verify you.",
+          "level": "B2"
+        },
+        {
+          "en": "For a larger sum, it probably would. You should compare the total amount your brother will receive after all the fees, not only the advertised rate.",
+          "level": "B2"
+        },
+        {
+          "en": "His full name as it appears on his account, his IBAN and the bank's BIC code. If any detail is wrong, the transfer may be delayed or returned.",
+          "level": "B2"
+        },
+        {
+          "en": "The daily limit is ten thousand pounds. For larger amounts, we're obliged to ask what the money is for, as part of our anti-fraud checks.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I'd like to send some money to my brother in Germany, about a thousand pounds. Could you tell me how much it costs?",
+          "level": "B2"
+        },
+        {
+          "en": "It's a one-off, I think. But I want to make sure I get a good exchange rate. Is it better than the rate I'd see on the internet?",
+          "level": "B2"
+        },
+        {
+          "en": "Would it make sense to use one of those instead? I'm not in a hurry, so a day or two doesn't matter to me.",
+          "level": "B2"
+        },
+        {
+          "en": "Fair point. If I did decide to send it through you, what details would I need from my brother?",
+          "level": "B2"
+        },
+        {
+          "en": "Is there a limit on how much I can send in one day, or any rules about the reason for the transfer?",
+          "level": "B2"
+        },
+        {
+          "en": "That's fine. I think I'll compare a few online services first, and then I'll come back if it turns out to be cheaper here.",
+          "level": "B2"
+        }
+      ]
+    }
+  ]
+}

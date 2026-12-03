@@ -205,6 +205,10 @@ const Map<String, String> _kSecondaryFa = {
   "Summarising and Paraphrasing": "خلاصه‌کردن و بازنویسی",
   "Persuading and Convincing": "ترغیب و قانع‌کردن",
   "Formal Complaints and Formal Emails": "شکایت رسمی و ایمیل رسمی",
+  "Eating Out and Dietary Needs": "غذا خوردن بیرون و نیازهای غذایی",
+  "Emergencies and Lost Property": "اتفاق اضطراری و اشیای گمشده",
+  "Travel Planning and Problems": "برنامه‌ریزی سفر و مشکلات آن",
+  "Everyday Banking and Money": "بانک و پول در زندگی روزمره",
   // 🎓 Undergraduate (C1)
   "Academic and University Presentations": "ارائه علمی و دانشگاهی",
   "Defending a Thesis": "دفاع از پایان‌نامه",
@@ -324,6 +328,10 @@ const Map<String, List<String>> _kTopicTr = {
   "Summarising and Paraphrasing": ["التلخيص وإعادة الصياغة", "Zusammenfassen und Umschreiben", "Resumir y parafrasear", "Résumer et reformuler"],
   "Persuading and Convincing": ["الإقناع والحث", "Überreden und Überzeugen", "Persuadir y convencer", "Persuader et convaincre"],
   "Formal Complaints and Formal Emails": ["الشكاوى الرسمية والرسائل الإلكترونية الرسمية", "Formelle Beschwerden und formelle E-Mails", "Quejas formales y correos formales", "Réclamations formelles et e-mails formels"],
+  "Eating Out and Dietary Needs": ["تناول الطعام في الخارج والاحتياجات الغذائية", "Auswärts essen und Ernährungsbedürfnisse", "Comer fuera y necesidades dietéticas", "Manger au restaurant et besoins alimentaires"],
+  "Emergencies and Lost Property": ["حالات الطوارئ والمفقودات", "Notfälle und Fundsachen", "Emergencias y objetos perdidos", "Urgences et objets perdus"],
+  "Travel Planning and Problems": ["التخطيط للسفر ومشاكله", "Reiseplanung und Probleme unterwegs", "Planificación de viajes y problemas", "Organisation de voyage et problèmes"],
+  "Everyday Banking and Money": ["الخدمات المصرفية والمال في الحياة اليومية", "Bankgeschäfte und Geld im Alltag", "Banca y dinero en el día a día", "Banque et argent au quotidien"],
   // 🎓 Undergraduate (C1)
   "Academic and University Presentations": ["العروض الأكاديمية والجامعية", "Wissenschaftliche und universitäre Präsentationen", "Presentaciones académicas y universitarias", "Présentations académiques et universitaires"],
   "Defending a Thesis": ["الدفاع عن الأطروحة", "Verteidigung einer Abschlussarbeit", "Defensa de una tesis", "Soutenance de thèse"],

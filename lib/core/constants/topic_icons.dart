@@ -22,6 +22,12 @@ TopicVisual visualForTopic(String topic) {
   // 🎤 موضوع‌های «(IELTS style)» (قبل از قاعده‌های عمومی)
   if (t.contains('ielts')) return const TopicVisual(Icons.record_voice_over_rounded, _purple);
 
+  // ═══ Primary School ▸ B2 (موضوع‌های زندگی روزمره) ═══
+  if (t.contains('eating out and dietary')) return const TopicVisual(Icons.restaurant_menu_rounded, _orange);
+  if (t.contains('emergencies and lost property')) return const TopicVisual(Icons.emergency_rounded, _rose);
+  if (t.contains('travel planning and problems')) return const TopicVisual(Icons.luggage_rounded, _blue);
+  if (t.contains('everyday banking and money')) return const TopicVisual(Icons.account_balance_wallet_rounded, _green);
+
   // ═══ Primary School ▸ A2 (قبل از قاعده‌های عمومیِ روزمره) ═══
   if (t.contains('my best friend at school')) return const TopicVisual(Icons.people_alt_rounded, _rose);
   if (t.contains('school subjects')) return const TopicVisual(Icons.calendar_view_week_rounded, _blue);
