@@ -28,6 +28,13 @@ TopicVisual visualForTopic(String topic) {
   if (t.contains('travel planning and problems')) return const TopicVisual(Icons.luggage_rounded, _blue);
   if (t.contains('everyday banking and money')) return const TopicVisual(Icons.account_balance_wallet_rounded, _green);
 
+  // ═══ Primary School ▸ C1 (موضوع‌های زندگی روزمره) ═══
+  if (t.contains('renting and landlord')) return const TopicVisual(Icons.apartment_rounded, _teal);
+  if (t.contains('emergencies and police')) return const TopicVisual(Icons.local_police_rounded, _rose);
+  if (t.contains('dealing with authorities')) return const TopicVisual(Icons.account_balance_rounded, _blue);
+  if (t.contains('hobbies, sport and fitness')) return const TopicVisual(Icons.fitness_center_rounded, _orange);
+  if (t.contains('environment and sustainability')) return const TopicVisual(Icons.eco_rounded, _green);
+
   // ═══ Primary School ▸ A2 (قبل از قاعده‌های عمومیِ روزمره) ═══
   if (t.contains('my best friend at school')) return const TopicVisual(Icons.people_alt_rounded, _rose);
   if (t.contains('school subjects')) return const TopicVisual(Icons.calendar_view_week_rounded, _blue);

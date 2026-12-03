@@ -1,0 +1,285 @@
+{
+  "topic": "Dealing with Authorities: Post, Council and Tax",
+  "scenarios": [
+    {
+      "scenario": "Collecting a parcel at the post office",
+      "context": "A customer has missed a delivery and has to prove their identity.",
+      "speakerA": [
+        {
+          "en": "Next, please. How can I help you?",
+          "level": "C1"
+        },
+        {
+          "en": "May I see the card, and some photo identification? I'll also need a document showing your current address, as the parcel is registered in your name.",
+          "level": "C1"
+        },
+        {
+          "en": "A bank statement is fine. I see that the parcel requires a signature, and there's a customs charge of twenty-three pounds to pay before I can release it.",
+          "level": "C1"
+        },
+        {
+          "en": "Shipping and import duty are separate. The duty is calculated on the value of the goods, plus the handling fee we charge for clearing the parcel.",
+          "level": "C1"
+        },
+        {
+          "en": "You can ask for a review, but you'd have to submit a form, together with the invoice, within thirty days. I'd recommend paying now, and then claiming a refund if the review goes in your favour.",
+          "level": "C1"
+        },
+        {
+          "en": "Certainly. Here you are. Please keep your receipt, because you'll need to attach it to the form, along with proof of the purchase price.",
+          "level": "C1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I'm here to collect a parcel. The courier left a card saying that they'd tried to deliver it yesterday and that I could pick it up from here within fourteen days.",
+          "level": "C1"
+        },
+        {
+          "en": "Here's my passport, and a bank statement from last month. Is that sufficient? I haven't received any post addressed to me for a few weeks, since I've only just moved in.",
+          "level": "C1"
+        },
+        {
+          "en": "A customs charge? Nobody mentioned that to me. It was sent from a seller in the United States, and I was under the impression that the shipping fee was already included.",
+          "level": "C1"
+        },
+        {
+          "en": "I see. Can I appeal against the charge, or at least have a breakdown of how it was calculated? I'd like to know whether it's been applied correctly.",
+          "level": "C1"
+        },
+        {
+          "en": "That seems reasonable. Can I pay by card? And would it be possible to have the form today so that I can fill it in at home?",
+          "level": "C1"
+        },
+        {
+          "en": "Thank you. If I'm out when you deliver in future, can I nominate a neighbour to receive parcels on my behalf?",
+          "level": "C1"
+        }
+      ]
+    },
+    {
+      "scenario": "Registering with the local council",
+      "context": "A new resident asks about council tax and the electoral register.",
+      "speakerA": [
+        {
+          "en": "Good morning. Welcome to the council offices. What can I help you with?",
+          "level": "C1"
+        },
+        {
+          "en": "Let's start with the council tax. What's the address, and when did you take possession of the property? Is it a house, or a flat?",
+          "level": "C1"
+        },
+        {
+          "en": "In that case, the bill will be sent to both of you jointly, and you'll each be liable for the whole amount. You may be entitled to a discount if one of you is a student or if the flat is occupied by one person.",
+          "level": "C1"
+        },
+        {
+          "en": "Students are exempt from the tax, so if she provides a certificate from her university, the flat would be treated as being occupied by one adult, and you'd get a twenty-five per cent discount.",
+          "level": "C1"
+        },
+        {
+          "en": "She can upload it online or bring it in person. It generally takes about three weeks, and any overpayment is credited to your account automatically.",
+          "level": "C1"
+        },
+        {
+          "en": "You can register online with your national insurance number and date of birth. You'll receive a confirmation letter, and then your name will appear on the register at the next update.",
+          "level": "C1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I've recently moved into the borough, and I'd like to register for council tax. I'd also like to know how I get on the electoral register, since I'm eligible to vote in the local elections.",
+          "level": "C1"
+        },
+        {
+          "en": "It's a flat, number six, Elm Court. I moved in on the first of the month, and I'm renting it, along with a flatmate. We share the bills equally.",
+          "level": "C1"
+        },
+        {
+          "en": "I'm in full-time employment, but my flatmate is a postgraduate student. Would that mean a reduction of twenty-five per cent?",
+          "level": "C1"
+        },
+        {
+          "en": "That's good news. How should the certificate be submitted, and how long does it take for the discount to be applied to my account?",
+          "level": "C1"
+        },
+        {
+          "en": "And what about the electoral register? Do I need to provide documents, or is it simply a matter of filling in a form?",
+          "level": "C1"
+        },
+        {
+          "en": "Perfect. I'll do that tonight. Thank you for being so helpful. It's a relief to find that it's less complicated than I'd expected.",
+          "level": "C1"
+        }
+      ]
+    },
+    {
+      "scenario": "Querying a tax assessment",
+      "context": "A self-employed person calls the tax office about an unexpected bill.",
+      "speakerA": [
+        {
+          "en": "Thank you for calling the tax helpline. Before we proceed, I must verify your identity. Could you confirm your unique taxpayer reference and your National Insurance number?",
+          "level": "C1"
+        },
+        {
+          "en": "Thank you. I have your file in front of me. Your declared income was thirty-nine thousand pounds, and the payment on account for next year has been calculated on that basis. Does that match your records?",
+          "level": "C1"
+        },
+        {
+          "en": "That would explain it. If the invoice was counted in both years, we can amend the return. Do you have documentation, such as the invoice and the bank statement showing when the money was received?",
+          "level": "C1"
+        },
+        {
+          "en": "Expenses should be included in the return, and they'd reduce your taxable profit. I suggest you submit an amended return online within twelve months of the original filing deadline.",
+          "level": "C1"
+        },
+        {
+          "en": "It won't cancel it automatically, but you can ask us to suspend collection while the amendment is processed. I'll make a note on your account to that effect.",
+          "level": "C1"
+        },
+        {
+          "en": "We can arrange a time-to-pay agreement, subject to certain conditions. I'd advise you to wait for the corrected figure before committing to a plan.",
+          "level": "C1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Certainly. My reference is 4372 91056, and the other number is QQ 12 34 56 C. I've received a notice saying that I owe three thousand two hundred pounds for last year, which is far higher than I expected.",
+          "level": "C1"
+        },
+        {
+          "en": "My income was actually around thirty-two thousand. I think the discrepancy arises from a payment that was made in April, but which relates to work I did the previous year. It was reported twice.",
+          "level": "C1"
+        },
+        {
+          "en": "Yes, I kept everything. I also claimed some expenses for my home office and my equipment, but those don't seem to have been taken into account.",
+          "level": "C1"
+        },
+        {
+          "en": "If I do that, will it automatically cancel the demand for payment? I'm concerned about interest and penalties accruing in the meantime.",
+          "level": "C1"
+        },
+        {
+          "en": "I'd be grateful for that. And would it be possible to pay in instalments, in case the final figure turns out to be higher than I'd hoped?",
+          "level": "C1"
+        },
+        {
+          "en": "That makes sense. I'll file the amendment tonight and call back once I've received a revised statement. Thank you for the clear explanation.",
+          "level": "C1"
+        }
+      ]
+    },
+    {
+      "scenario": "Applying for a residence document",
+      "context": "An applicant discusses requirements with a caseworker at a government office.",
+      "speakerA": [
+        {
+          "en": "Good afternoon. You have an appointment to submit an application for a long-term residence permit, I believe. May I see your documents?",
+          "level": "C1"
+        },
+        {
+          "en": "Let me have a look. The form is correct, but the contract has to be accompanied by a letter from your employer confirming your salary and your start date. Do you have that with you?",
+          "level": "C1"
+        },
+        {
+          "en": "An electronic copy is acceptable if it bears an official signature and the company's stamp. You'd have to submit it within ten working days, otherwise your file will be closed.",
+          "level": "C1"
+        },
+        {
+          "en": "For a work permit of this kind, it's two hundred and fifty euros, payable by card at the counter, and you'll also need to pay a separate fee for the biometric card.",
+          "level": "C1"
+        },
+        {
+          "en": "The decision usually takes eight weeks. You may travel, but we strongly advise against it, because your passport might be required for the appointment at the end.",
+          "level": "C1"
+        },
+        {
+          "en": "There's a priority service for an additional two hundred euros, which reduces the waiting time to three weeks. I can give you the leaflet.",
+          "level": "C1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Yes. I've brought my passport, the employment contract, my tenancy agreement and the application form that I filled in online. I hope that everything's in order.",
+          "level": "C1"
+        },
+        {
+          "en": "I'm afraid I don't. I assumed the contract would be enough. Could I send the letter by email, or do I have to bring a paper copy?",
+          "level": "C1"
+        },
+        {
+          "en": "That's quite tight, but I should be able to manage it. What about the fee? I read on the website that it depends on the type of permit, but I wasn't sure which category applies to me.",
+          "level": "C1"
+        },
+        {
+          "en": "Understood. How long does the whole process take, and can I leave the country while my application is being processed? I have a family wedding in March.",
+          "level": "C1"
+        },
+        {
+          "en": "In that case, I may have to rethink the trip. Is there any way of speeding up the procedure, for example by paying a supplement?",
+          "level": "C1"
+        },
+        {
+          "en": "Thank you. I'll discuss it with my employer and let you know. Could I also have your direct email, in case I have questions about the documents?",
+          "level": "C1"
+        }
+      ]
+    },
+    {
+      "scenario": "Complaining about a council service",
+      "context": "A resident complains about missed bin collections and bureaucratic delays.",
+      "speakerA": [
+        {
+          "en": "Council customer services. How can I help?",
+          "level": "C1"
+        },
+        {
+          "en": "I'm sorry to hear that. Let me find your records. I can see two reports, but both have been closed automatically. It seems that the crew claimed the bins weren't put out in time.",
+          "level": "C1"
+        },
+        {
+          "en": "I understand your frustration. There has been a shortage of drivers recently, which has affected several routes. I'll log a new request, and I'll mark it as a repeated failure, so that it's prioritised.",
+          "level": "C1"
+        },
+        {
+          "en": "I can't give you an exact date, but I'll ask the supervisor to ring you within forty-eight hours. Would you like to leave a mobile number?",
+          "level": "C1"
+        },
+        {
+          "en": "That's your right, and you can do it through our website. A formal complaint will be answered in writing within ten working days.",
+          "level": "C1"
+        },
+        {
+          "en": "I'm afraid not. Council tax isn't linked directly to individual services. However, if the problem isn't resolved, you can refer the matter to the local government ombudsman.",
+          "level": "C1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I'm ringing about the refuse collection in my street. They haven't emptied the recycling bins for three weeks, and the bins are overflowing. I've reported this online twice and I've been told that it would be resolved within five working days.",
+          "level": "C1"
+        },
+        {
+          "en": "That's simply not true. We always put them out the night before, and our neighbours have had the same problem. This looks like a systematic failure, rather than a case of individual mistakes.",
+          "level": "C1"
+        },
+        {
+          "en": "I'd appreciate that, but I'd also like to know when we can expect a collection. A vague promise isn't much use, as the bins are attracting rats and the smell is becoming a health hazard.",
+          "level": "C1"
+        },
+        {
+          "en": "Yes, it's 07700 900 551. If I don't hear from anyone, I'll submit a formal complaint, and I'd also consider asking my local councillor to take it up.",
+          "level": "C1"
+        },
+        {
+          "en": "Will there be any kind of compensation or rebate on the council tax, given that we're paying for a service that we aren't getting?",
+          "level": "C1"
+        },
+        {
+          "en": "I see. Please note down that I'm giving you a final opportunity to put it right before I take it further. Thank you for your time.",
+          "level": "C1"
+        }
+      ]
+    }
+  ]
+}

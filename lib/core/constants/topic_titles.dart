@@ -252,6 +252,11 @@ const Map<String, String> _kSecondaryFa = {
   "Formal Emails and Letters": "ایمیل و نامه‌ی رسمی",
   "Formal Speaking and Etiquette": "گفتار رسمی و آداب معاشرت",
   "Switching Between Formal and Informal": "جابه‌جایی بین لحن رسمی و غیررسمی",
+  "Renting and Landlord Problems": "اجاره‌ی خانه و مشکل با صاحب‌خانه",
+  "Emergencies and Police Reports": "موقعیت‌های اضطراری و گزارش به پلیس",
+  "Dealing with Authorities: Post, Council and Tax": "کار با ادارات: پست، شهرداری و مالیات",
+  "Hobbies, Sport and Fitness Clubs": "سرگرمی، ورزش و باشگاه",
+  "Environment and Sustainability": "محیط‌زیست و پایداری",
 };
 
 // 🌍 نامِ موضوع‌ها به زبان‌های رابط — ترتیبِ فهرست: [ar, de, es, fr]
@@ -375,6 +380,11 @@ const Map<String, List<String>> _kTopicTr = {
   "Formal Emails and Letters": ["الرسائل والبريد الإلكتروني الرسمي", "Formelle E-Mails und Briefe", "Correos y cartas formales", "E-mails et lettres formels"],
   "Formal Speaking and Etiquette": ["الحديث الرسمي وآداب اللياقة", "Formelles Sprechen und Etikette", "Hablar con formalidad y protocolo", "Expression formelle et savoir-vivre"],
   "Switching Between Formal and Informal": ["التبديل بين الأسلوب الرسمي وغير الرسمي", "Zwischen formell und informell wechseln", "Cambiar entre registro formal e informal", "Passer du registre formel à l'informel"],
+  "Renting and Landlord Problems": ["الإيجار ومشاكل المالك", "Mieten und Probleme mit dem Vermieter", "Alquiler y problemas con el propietario", "Location et problèmes avec le propriétaire"],
+  "Emergencies and Police Reports": ["حالات الطوارئ وبلاغات الشرطة", "Notfälle und Anzeigen bei der Polizei", "Emergencias y denuncias policiales", "Urgences et déclarations à la police"],
+  "Dealing with Authorities: Post, Council and Tax": ["التعامل مع الجهات الرسمية: البريد والبلدية والضرائب", "Umgang mit Behörden: Post, Gemeinde und Steuern", "Trámites con las autoridades: correos, ayuntamiento e impuestos", "Démarches administratives : poste, mairie et impôts"],
+  "Hobbies, Sport and Fitness Clubs": ["الهوايات والرياضة والنوادي الرياضية", "Hobbys, Sport und Fitnessstudios", "Aficiones, deporte y clubes de fitness", "Loisirs, sport et clubs de fitness"],
+  "Environment and Sustainability": ["البيئة والاستدامة", "Umwelt und Nachhaltigkeit", "Medio ambiente y sostenibilidad", "Environnement et durabilité"],
 };
 
 /// نامِ نمایشیِ موضوع. [uiLang] کدِ زبانِ رابط (مثلاً 'fa' یا 'en').

@@ -1,0 +1,285 @@
+{
+  "topic": "Environment and Sustainability",
+  "scenarios": [
+    {
+      "scenario": "Debating individual versus corporate responsibility",
+      "context": "Two colleagues discuss who should bear the burden of reducing emissions.",
+      "speakerA": [
+        {
+          "en": "I've been reading about carbon footprints, and I keep wondering whether it's worth all the effort. Surely a handful of companies are responsible for most of the emissions, whatever individuals do?",
+          "level": "C1"
+        },
+        {
+          "en": "That's a rather optimistic view. Most people can't afford to buy an electric car or install solar panels, and it feels unjust to expect them to carry the cost when the biggest polluters face almost no consequences.",
+          "level": "C1"
+        },
+        {
+          "en": "They do, but the effect is marginal compared with, say, a carbon tax or stricter regulation on heavy industry. Surely it would be more effective to put pressure on governments than to agonise over whether I take the train or the plane?",
+          "level": "C1"
+        },
+        {
+          "en": "That's a fair point. My worry is that an emphasis on personal responsibility lets governments and corporations off the hook. It was oil companies, after all, that popularised the notion of the personal carbon footprint.",
+          "level": "C1"
+        },
+        {
+          "en": "I can live with that. Still, I'd like to see targets that are binding, with real penalties. Voluntary pledges haven't achieved much so far.",
+          "level": "C1"
+        },
+        {
+          "en": "Why not? At least we'd be doing something practical, rather than simply arguing over coffee.",
+          "level": "C1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "It's true that a small number of corporations account for a disproportionate share, but I don't think that excuses us. Collective change is simply the sum of individual choices, and there's evidence that consumer behaviour can shift entire markets.",
+          "level": "C1"
+        },
+        {
+          "en": "I agree that the system is badly skewed. But you could say that cheap choices exist, too, such as eating less meat, flying less and wasting less food. They don't cost much, and they add up.",
+          "level": "C1"
+        },
+        {
+          "en": "Why not both? The two approaches reinforce each other. Policy changes tend to happen when enough people care, and individuals who change their habits are more likely to vote and campaign for change.",
+          "level": "C1"
+        },
+        {
+          "en": "Quite. So the real question is how to prevent individual action from becoming a distraction. I'd say that we should do what we can and hold institutions to account at the same time.",
+          "level": "C1"
+        },
+        {
+          "en": "I couldn't agree more. Otherwise, we'll keep making modest personal sacrifices while emissions continue to climb. Shall we look at the local campaign group on Saturday?",
+          "level": "C1"
+        },
+        {
+          "en": "Exactly. And in the meantime, I'll try to cut down on my flights. It's the least I can do.",
+          "level": "C1"
+        }
+      ]
+    },
+    {
+      "scenario": "Taking part in a community recycling project",
+      "context": "A volunteer coordinator briefs a new volunteer.",
+      "speakerA": [
+        {
+          "en": "Thanks for volunteering. We've set up this project to reduce the amount of waste going to landfill in the neighbourhood. Have you had any experience of working with a community scheme before?",
+          "level": "C1"
+        },
+        {
+          "en": "Mostly it's sorting donations, such as clothes, small appliances and books, and helping residents repair items at our monthly repair café. Most volunteers give about three hours a week, but we're flexible.",
+          "level": "C1"
+        },
+        {
+          "en": "We have a few electricians and a retired engineer who do the technical work. You'd be welcome to start by greeting visitors and recording what's brought in, and then gradually pick up basic skills.",
+          "level": "C1"
+        },
+        {
+          "en": "It's a mixture. The council provides some funding, and we raise the rest through the sale of donated goods and occasional workshops. Everything is reinvested in the project.",
+          "level": "C1"
+        },
+        {
+          "en": "We do. Last year, we kept about eleven tonnes of material out of landfill, and we repaired more than six hundred items. It's modest, but it adds up, and people appreciate being able to save money.",
+          "level": "C1"
+        },
+        {
+          "en": "Contamination, mostly. Residents put the wrong things in the recycling, and a whole batch can be rejected. We're trying to educate people, with leaflets and school visits.",
+          "level": "C1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Not really, but I've always been interested in recycling and reducing waste. I'd like to know what the day-to-day work involves, and how much time I'd be expected to commit.",
+          "level": "C1"
+        },
+        {
+          "en": "A repair café sounds fascinating. I'm hopeless with anything electrical, though. Do volunteers need specialist skills, or can people simply learn on the job?",
+          "level": "C1"
+        },
+        {
+          "en": "That would suit me. How does the project fund itself? I'm curious whether it relies on grants, or whether there's any income from the items that are resold.",
+          "level": "C1"
+        },
+        {
+          "en": "Do you measure the impact in any way, such as the weight of waste diverted? It would be good to have concrete figures, especially when we ask people for support.",
+          "level": "C1"
+        },
+        {
+          "en": "That's impressive for a volunteer-led scheme. What are the main obstacles you face, apart from funding?",
+          "level": "C1"
+        },
+        {
+          "en": "I'd be glad to help with the education side, if you need volunteers. When can I come for a trial session?",
+          "level": "C1"
+        }
+      ]
+    },
+    {
+      "scenario": "Discussing renewable energy at home",
+      "context": "A homeowner consults an energy adviser about solar panels and a heat pump.",
+      "speakerA": [
+        {
+          "en": "Thanks for coming. As I explained over the phone, we're considering ways of cutting our energy bills and reducing our environmental impact. Where would you suggest we start?",
+          "level": "C1"
+        },
+        {
+          "en": "We had the loft insulated a few years ago, but the windows are still single-glazed. Would it be worth replacing them, or would that be a drop in the ocean?",
+          "level": "C1"
+        },
+        {
+          "en": "I see. What about solar panels? The roof faces south, and there's no shading, so it seems like an obvious candidate. How much would a typical installation cost?",
+          "level": "C1"
+        },
+        {
+          "en": "That's a considerable outlay, but we'd be able to manage it. Would we be able to sell any surplus electricity back to the grid? I've heard that the rates aren't very generous.",
+          "level": "C1"
+        },
+        {
+          "en": "And the heat pump? We've got an old gas boiler that's coming to the end of its life, and I've read conflicting things about whether heat pumps work in older houses like ours.",
+          "level": "C1"
+        },
+        {
+          "en": "That's a significant incentive. Do you think we'd be better off doing everything at once, or phasing the work over a few years?",
+          "level": "C1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "The first thing I'd recommend is an energy audit, to find out where you're losing heat. It's often more cost-effective to improve insulation before you invest in new technology.",
+          "level": "C1"
+        },
+        {
+          "en": "Double glazing can reduce heat loss by up to a fifth, but the payback period is long, perhaps fifteen years. Draught-proofing and wall insulation usually deliver faster returns.",
+          "level": "C1"
+        },
+        {
+          "en": "For a three-bedroom house, you'd expect to pay between six and eight thousand pounds, and you'd probably recoup it within eight to ten years, depending on how much of the electricity you use yourselves.",
+          "level": "C1"
+        },
+        {
+          "en": "There's a smart export guarantee, which pays you for what you feed in. The rate varies, so it makes sense to store as much as possible in a battery, though that would add several thousand to the cost.",
+          "level": "C1"
+        },
+        {
+          "en": "They can, provided that the house is well insulated and has radiators of a suitable size. You may need to upgrade some of them, which adds to the cost, but there are government grants of up to seven and a half thousand pounds.",
+          "level": "C1"
+        },
+        {
+          "en": "I'd phase it. Start with insulation and the solar panels, and replace the boiler when it fails. That spreads the cost, and you can see what difference each step makes.",
+          "level": "C1"
+        }
+      ]
+    },
+    {
+      "scenario": "Questioning a company about greenwashing",
+      "context": "A customer questions a shop assistant about a product's environmental claims.",
+      "speakerA": [
+        {
+          "en": "Can I help you find anything? These are our new eco-range products, and they're on special offer this week.",
+          "level": "C1"
+        },
+        {
+          "en": "The brand is committed to sustainability, and the bottle is made from recycled plastic. As far as I know, the formula is plant-based, though I'd have to check the details.",
+          "level": "C1"
+        },
+        {
+          "en": "I'm afraid I don't know. I think the company publishes a sustainability report on its website. Customers don't often ask for that level of detail.",
+          "level": "C1"
+        },
+        {
+          "en": "I understand your scepticism. There's been a lot of criticism of that kind of marketing, and many shops are being asked to be more transparent about what they sell.",
+          "level": "C1"
+        },
+        {
+          "en": "We do carry a refill range, which uses much less packaging, and some of those products carry a European ecolabel. They're on the lower shelf by the entrance.",
+          "level": "C1"
+        },
+        {
+          "en": "Slightly cheaper per litre, in fact, once you've bought the first container. It does require a bit more effort, but regular customers are happy to do it.",
+          "level": "C1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Thank you. I'm curious about the labelling on this detergent. It says 'planet-friendly' and 'natural', but I can't see any specific information about the ingredients or about how it's been certified. What exactly does that mean?",
+          "level": "C1"
+        },
+        {
+          "en": "Recycled plastic is a start, but it doesn't say anything about what happens to the water once the detergent has gone down the drain. Is there any independent certification, such as an ecolabel, behind the claim?",
+          "level": "C1"
+        },
+        {
+          "en": "I'd be interested in seeing it. To be frank, a vague term like 'planet-friendly' makes me suspicious. It's the sort of language companies use when they want to appear green without making any verifiable commitments.",
+          "level": "C1"
+        },
+        {
+          "en": "Exactly. I'd rather pay more for something with a recognised certification than for a product with an attractive label. Do you stock anything that has been independently verified?",
+          "level": "C1"
+        },
+        {
+          "en": "Refills are a better idea, in my view. They cut waste at the source, instead of relying on recycling. Are they significantly more expensive?",
+          "level": "C1"
+        },
+        {
+          "en": "Then I'll try those. And I'd suggest to the manager that the eco-range labels be reviewed. Customers deserve clear, accurate information.",
+          "level": "C1"
+        }
+      ]
+    },
+    {
+      "scenario": "Planning a plastic-free workplace initiative",
+      "context": "Two colleagues propose a sustainability plan to their manager.",
+      "speakerA": [
+        {
+          "en": "Thanks for making time for us. We've drawn up a proposal to reduce single-use plastic in the office, and we'd like to get your approval before we present it to the whole team.",
+          "level": "C1"
+        },
+        {
+          "en": "The main measures are replacing plastic cups and cutlery in the kitchen with reusable ones, installing a water dispenser connected to the mains, and switching to a supplier that offers refillable cleaning products.",
+          "level": "C1"
+        },
+        {
+          "en": "We counted the bottles and cups that we throw away. It comes to about four hundred a week, which is roughly twenty thousand a year. The water dispenser would pay for itself within eighteen months through the savings on bottled water.",
+          "level": "C1"
+        },
+        {
+          "en": "We expect a little grumbling at first, so we'd propose a trial period of two months and a staff survey to see how it goes. We'd also like to appoint a few volunteers as ambassadors in each department.",
+          "level": "C1"
+        },
+        {
+          "en": "Absolutely. We'd regard this as a first step, and the data will help us to identify the next priorities. We could report back to you after the trial with a full set of figures.",
+          "level": "C1"
+        },
+        {
+          "en": "We will. Thank you. We're sure that it will boost morale as well, since several colleagues have already asked about it.",
+          "level": "C1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I'm all for sustainability, but I have to be realistic about costs and about the time that it takes. What exactly are you proposing, and what would it cost the company?",
+          "level": "C1"
+        },
+        {
+          "en": "That seems straightforward enough. Is there any evidence that this will make a difference, or is it largely symbolic? I'd prefer to concentrate on measures with a measurable effect.",
+          "level": "C1"
+        },
+        {
+          "en": "That's more persuasive than I expected. What about the staff? I imagine that some of them will resist, particularly if it means washing their own cups.",
+          "level": "C1"
+        },
+        {
+          "en": "A trial is sensible. I'd also want you to include a wider perspective. Could you look at our energy use and our paper consumption as well? Plastic is only a small part of the picture.",
+          "level": "C1"
+        },
+        {
+          "en": "All right. You have my support. Draw up a budget and a timeline, and send them to me by Friday. And make sure that you keep the tone positive, rather than preachy.",
+          "level": "C1"
+        },
+        {
+          "en": "Good. If it goes well, I'll mention it at the next board meeting. It might make a nice story for our annual report.",
+          "level": "C1"
+        }
+      ]
+    }
+  ]
+}

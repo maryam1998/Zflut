@@ -1,0 +1,285 @@
+{
+  "topic": "Hobbies, Sport and Fitness Clubs",
+  "scenarios": [
+    {
+      "scenario": "Joining a gym and choosing a membership",
+      "context": "A prospective member discusses options with a sales adviser.",
+      "speakerA": [
+        {
+          "en": "Welcome to FitLife. Are you interested in a membership, or would you like a tour of the facilities first?",
+          "level": "C1"
+        },
+        {
+          "en": "We offer three tiers. The basic one gives you access to the gym floor, the standard one includes group classes, and the premium one adds the pool and the sauna. The standard is the most popular.",
+          "level": "C1"
+        },
+        {
+          "en": "The minimum commitment is twelve months, but you can freeze it for up to two months if you're away or injured. After the initial period, it rolls over monthly, and you only need to give thirty days' notice.",
+          "level": "C1"
+        },
+        {
+          "en": "There's a joining fee of thirty pounds, which we waive if you sign up today. The induction is free, and it lasts about forty-five minutes. After that, personal training sessions are charged separately.",
+          "level": "C1"
+        },
+        {
+          "en": "We can give you a seven-day pass. Evenings between six and eight are the busiest, so you may have to wait for some of the equipment, but the early mornings and lunchtimes are much quieter.",
+          "level": "C1"
+        },
+        {
+          "en": "We run both, and they're included in the standard membership. I'd advise starting with a beginners' class, so that the instructor can adapt the exercises to your needs.",
+          "level": "C1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Both, ideally. I've been inactive for a couple of years, and I'd like to build up gradually. I'm particularly interested in strength training, although I might try a few classes as well.",
+          "level": "C1"
+        },
+        {
+          "en": "What's the contract length? I've been caught out before by memberships that are easy to join and almost impossible to cancel, so I'd like to know the terms in advance.",
+          "level": "C1"
+        },
+        {
+          "en": "That's more reasonable than I'd feared. Is there a joining fee? And does the price include an induction with a personal trainer, since I'd prefer to learn the correct technique before I start lifting?",
+          "level": "C1"
+        },
+        {
+          "en": "Today is a bit soon for me, but I wouldn't mind trying the facilities. Do you offer a trial week? I want to see whether the gym is overcrowded at the times when I'd actually be coming, which would be after work.",
+          "level": "C1"
+        },
+        {
+          "en": "I'll take the pass, and then decide. Do you have anything for people who prefer something less intensive, such as yoga or Pilates? My back has been giving me trouble.",
+          "level": "C1"
+        },
+        {
+          "en": "That sounds sensible. Could you tell me where I'd sign up for the trial, and whether I need to bring anything with me?",
+          "level": "C1"
+        }
+      ]
+    },
+    {
+      "scenario": "Starting a new hobby: joining a pottery class",
+      "context": "A beginner talks to the tutor about a ceramics course.",
+      "speakerA": [
+        {
+          "en": "Hello, and welcome. You must be the new student. Have you done any pottery before, or will this be your first time at the wheel?",
+          "level": "C1"
+        },
+        {
+          "en": "Everyone is at the beginning. The first few weeks are mostly about learning to centre the clay, which is harder than it looks. Most people end up with a lopsided bowl, and they love it all the same.",
+          "level": "C1"
+        },
+        {
+          "en": "It runs for ten weeks, with one two-hour session per week. Clay and glazes are included in the fee, but you'll need to bring an apron and perhaps a pair of old trousers, because it gets messy.",
+          "level": "C1"
+        },
+        {
+          "en": "We fire them twice in the kiln, once before and once after glazing. It takes about two weeks in total, so you'll normally collect your work the week after the next session.",
+          "level": "C1"
+        },
+        {
+          "en": "You can use the studio on Saturday mornings, as an open session, for a small fee. Some people buy a wheel eventually, but I'd advise you to wait until you're sure that it's a lasting interest.",
+          "level": "C1"
+        },
+        {
+          "en": "You won't be left behind. I'll show you what you've missed, and you can always catch up during the open sessions. It's a friendly group.",
+          "level": "C1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Entirely new. I've admired ceramics for years, but I've never had the nerve to try it myself. I'm afraid I may be terribly clumsy.",
+          "level": "C1"
+        },
+        {
+          "en": "That's reassuring. How many sessions does the course consist of, and do I have to buy any materials, or is everything provided?",
+          "level": "C1"
+        },
+        {
+          "en": "I can manage that. What happens to the pieces after they've been shaped? I assume that they have to be fired, and I'd be curious to see how the whole process works.",
+          "level": "C1"
+        },
+        {
+          "en": "That seems like a long wait, but I suppose patience is part of the craft. Is it possible to carry on practising at home, or is the equipment too specialised?",
+          "level": "C1"
+        },
+        {
+          "en": "That's good advice. I tend to get carried away with new enthusiasms and then lose interest. What if I fall behind, or if I can't attend for a week or two?",
+          "level": "C1"
+        },
+        {
+          "en": "Well, I feel more confident already. Shall we get started? I'd like to see how the wheel works before I lose my nerve.",
+          "level": "C1"
+        }
+      ]
+    },
+    {
+      "scenario": "Discussing a sports injury with a physiotherapist",
+      "context": "A runner describes persistent pain and asks about recovery.",
+      "speakerA": [
+        {
+          "en": "Come in and take a seat. I've read your referral note. You've been having pain in your right knee for about six weeks, I believe. When exactly does it hurt?",
+          "level": "C1"
+        },
+        {
+          "en": "Have you changed anything in your training recently? A sudden increase in mileage, new shoes or a different surface?",
+          "level": "C1"
+        },
+        {
+          "en": "That would certainly be a factor. Let me examine the knee. ... There's some tenderness at the outer edge, and your hip muscles seem weak. It looks like iliotibial band syndrome, which is common in runners who build up too quickly.",
+          "level": "C1"
+        },
+        {
+          "en": "It's not serious, but you'll need to reduce your running for a while, and you should replace it with swimming or cycling. If you continue as you are, you risk making it a chronic problem.",
+          "level": "C1"
+        },
+        {
+          "en": "I'll give you a series of strengthening exercises for the hips and glutes, together with stretching, to do daily. With consistency, you should be able to resume gentle running in three to four weeks.",
+          "level": "C1"
+        },
+        {
+          "en": "It depends on how you respond. We'll reassess in two weeks. If you're pain-free by then, a cautious build-up might still make it possible, but I wouldn't push for a personal best.",
+          "level": "C1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Mainly when I run downhill, and when I climb stairs. At first it was a dull ache after long runs, but lately it's been sharp, and it sometimes feels as though the joint's about to give way.",
+          "level": "C1"
+        },
+        {
+          "en": "I'm training for a half marathon, so I increased my weekly distance from twenty to forty kilometres in a month. I also switched to a more minimalist shoe, which, in hindsight, might not have been wise.",
+          "level": "C1"
+        },
+        {
+          "en": "Is it serious? I don't want to be told to stop running altogether, since the race is only eight weeks away and I've already paid the entry fee.",
+          "level": "C1"
+        },
+        {
+          "en": "I understand, though it's frustrating. What would the rehabilitation involve, and how soon can I realistically expect to run without pain?",
+          "level": "C1"
+        },
+        {
+          "en": "And what about the race? Is it sensible to aim for it, or should I accept that it's out of the question and enter a later one?",
+          "level": "C1"
+        },
+        {
+          "en": "That's fair. I'd rather miss the race than end up with a long-term injury. Could you write down the exercises and show me how to do them?",
+          "level": "C1"
+        }
+      ]
+    },
+    {
+      "scenario": "Organising a social team sport",
+      "context": "Friends plan a weekly five-a-side match and book a pitch.",
+      "speakerA": [
+        {
+          "en": "Right, so are we really going to do this? A weekly five-a-side game, every Thursday, whatever the weather?",
+          "level": "C1"
+        },
+        {
+          "en": "Seven, including you. It would be better to have at least ten, so that we can rotate and no one has to play for the full hour.",
+          "level": "C1"
+        },
+        {
+          "en": "The indoor pitch at the leisure centre costs fifty pounds per hour in the evenings, which works out at five pounds each if we have ten players. The outdoor one is cheaper, but it's useless when it rains.",
+          "level": "C1"
+        },
+        {
+          "en": "Good idea. What level are we aiming at, though? Some of us haven't played since school, while others play regularly. I wouldn't want anyone to feel out of their depth, or, conversely, to find it boring.",
+          "level": "C1"
+        },
+        {
+          "en": "Agreed. Perhaps we could start a group chat to arrange the details and a rota for bringing the bibs and the ball. I'll set one up tonight.",
+          "level": "C1"
+        },
+        {
+          "en": "A five-minute warm-up before every match is sensible, and anyone who's injured can referee. That way, everybody stays involved.",
+          "level": "C1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I'm in, but I'd like it to be sustainable. If we set the bar too high, people will drop out after a month. How many have actually confirmed so far?",
+          "level": "C1"
+        },
+        {
+          "en": "Then we should ask around at work and in the neighbourhood. Is there a fixed fee for the pitch, or does it depend on the time slot? I'd like to know how much each of us would pay.",
+          "level": "C1"
+        },
+        {
+          "en": "Let's go for the indoor one, then. We can also collect the money in advance each month, so that we don't have to chase people on the night.",
+          "level": "C1"
+        },
+        {
+          "en": "I suggest we keep it relaxed and mix the teams every week. Nobody should take it too seriously, and the point is to have fun and keep fit, not to win trophies.",
+          "level": "C1"
+        },
+        {
+          "en": "What about injuries? Someone is bound to pull a muscle in the first fortnight. Shouldn't we insist that everyone warms up properly?",
+          "level": "C1"
+        },
+        {
+          "en": "Brilliant. I'll book the pitch for the next four weeks and see how it goes. Let's start on the fourteenth.",
+          "level": "C1"
+        }
+      ]
+    },
+    {
+      "scenario": "Cancelling or changing a club membership",
+      "context": "A member asks the club manager to suspend a membership because of a move abroad.",
+      "speakerA": [
+        {
+          "en": "Hello, how can I help you? You wanted to discuss your membership, I understand.",
+          "level": "C1"
+        },
+        {
+          "en": "I'm sorry to hear that you're leaving, even temporarily. According to the terms, you're on a rolling twelve-month contract, which means that you'd normally have to give two months' notice for cancellation.",
+          "level": "C1"
+        },
+        {
+          "en": "We can freeze memberships for a maximum of three months, for a small administrative fee. For longer periods, we'd treat it as a cancellation, and you'd forfeit the remaining months of the contract.",
+          "level": "C1"
+        },
+        {
+          "en": "Transfers are permitted, as long as the new member pays the registration fee and completes the health questionnaire. It's an option some people find convenient.",
+          "level": "C1"
+        },
+        {
+          "en": "I can't promise a waiver, but I can speak to the director. If a replacement is found, he'd probably be willing to show some leniency.",
+          "level": "C1"
+        },
+        {
+          "en": "I'll make a note of that and send you an email within three days. In the meantime, please don't stop your direct debit, because it might create complications.",
+          "level": "C1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Yes, I'd like to cancel it, or at least suspend it. I'm relocating to Spain for six months for work, and I won't be able to use the club during that time.",
+          "level": "C1"
+        },
+        {
+          "en": "I see, but I joined only three months ago, and I wasn't told that the notice period was that long. Surely, there's some flexibility in exceptional circumstances such as relocation for work?",
+          "level": "C1"
+        },
+        {
+          "en": "That doesn't seem fair, given that I've hardly used the facilities. Would it be possible to transfer the membership to somebody else, perhaps a colleague who's interested in joining?",
+          "level": "C1"
+        },
+        {
+          "en": "That could work. I know someone who has been thinking about joining. If I find a person, would you waive the notice period and the penalty?",
+          "level": "C1"
+        },
+        {
+          "en": "I'd appreciate it. Failing that, I'd like to put it on record that I'm asking for an exception on compassionate grounds, and I'd like the decision in writing.",
+          "level": "C1"
+        },
+        {
+          "en": "Understood. I'll talk to my colleague tomorrow, and I'll come back to you once I've heard from her.",
+          "level": "C1"
+        }
+      ]
+    }
+  ]
+}
