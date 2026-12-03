@@ -38,6 +38,7 @@ import '../../core/tts/voice_slots.dart';
 import '../shell/widgets/spotlight_tour.dart' show SpotlightTour, TourTarget;
 import 'persona_face_detect.dart';
 import 'photo_talking_face.dart';
+import 'self_camera_view.dart';
 
 // ═══════════════════════════════════════════════════════════════════
 // تمرین مکالمه — «شخصیتِ هوش مصنوعی» + «ویدیو کال»
@@ -3014,6 +3015,11 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
 
   Future<void> _speak(String text, {String? lang, bool second = false}) async {
     final t = text.trim();
+    // 🎥 نوبتِ خودِ من (تصویرِ زنده): AI صدا نمی‌دهد؛ منتظرِ خواندنِ من می‌ماند
+    if (t.isNotEmpty && !_closed && _selfCam && second == _selfIsSecond) {
+      await _waitMyTurn(t);
+      return;
+    }
     if (t.isEmpty || _muted || _closed) return;
     // 🎧 دو اواتار: کدام‌یک الان حرف می‌زند (بالا = شخصیت، پایین = نفرِ دوم)
     if (mounted && _speakSecond != second) setState(() => _speakSecond = second);
@@ -3057,6 +3063,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
   }
 
   void _stopSpeaking() {
+    _myTurnDone();
     try {
       _ctl.stop();
     } catch (_) {}
@@ -3115,6 +3122,70 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
   AiPersona? _secondCache;
   bool _speakSecond = false; // true = الان اواتارِ پایین (نفرِ دوم) حرف می‌زند
 
+  // ───────────── 🎥 «من جای اواتار»: تصویرِ زنده‌ی خودم در یکی از دو کادر ─────────────
+  // فقط در «فقط گوش بده». نوبتِ من: AI حرف نمی‌زند؛ جمله روی کادرِ من می‌آید و خودم می‌خوانم.
+  // پیش‌نمایشِ دوربین هیچ‌جا ذخیره/ارسال نمی‌شود.
+  bool _selfCam = false;
+  bool _selfIsSecond = false; // false = کادرِ بالا (نفرِ A)، true = کادرِ پایین
+  Completer<void>? _selfTurn;
+
+  /// صبر تا خودم جمله را بخوانم: دکمه‌ی «تمام» یا مهلتِ تخمینی (از روی طولِ جمله).
+  Future<void> _waitMyTurn(String text) async {
+    if (mounted && _speakSecond != _selfIsSecond) {
+      setState(() => _speakSecond = _selfIsSecond);
+    }
+    _myTurnDone();
+    final done = Completer<void>();
+    _selfTurn = done;
+    final words =
+        text.split(RegExp(r'\s+')).where((w) => w.isNotEmpty).length;
+    // زبان‌هایی مثلِ چینی/ژاپنی فاصله ندارند: از تعدادِ نویسه استفاده شود
+    final secs = words <= 2
+        ? (text.runes.length * 0.45 + 3)
+        : (words * 0.6 + 3);
+    final timer = Timer(
+        Duration(milliseconds: (secs.clamp(4.0, 45.0) * 1000).round()), () {
+      if (!done.isCompleted) done.complete();
+    });
+    try {
+      await done.future;
+    } finally {
+      timer.cancel();
+      if (identical(_selfTurn, done)) _selfTurn = null;
+    }
+  }
+
+  void _myTurnDone() {
+    final d = _selfTurn;
+    if (d != null && !d.isCompleted) d.complete();
+  }
+
+  /// 🎥 روشن/خاموش کردنِ تصویرِ خودم؛ جمله‌ی جاری از اول با نقشِ جدید می‌آید.
+  void _toggleSelfCam() {
+    if (_closed || _ended || !mounted) return;
+    if (_phase == _Phase.ringing || _hintLoading) return;
+    setState(() {
+      _selfCam = !_selfCam;
+      _info = '';
+    });
+    if (_lHist.isNotEmpty) {
+      unawaited(_listenGoto(_lIdx < 0 ? 0 : _lIdx));
+    } else {
+      _myTurnDone();
+    }
+  }
+
+  /// ⇄ جای من بینِ کادرِ بالا و پایین عوض شود (نقشِ A ↔ B).
+  void _flipSelfSide() {
+    if (_closed || _ended || !mounted || !_selfCam) return;
+    setState(() => _selfIsSecond = !_selfIsSecond);
+    if (_lHist.isNotEmpty) {
+      unawaited(_listenGoto(_lIdx < 0 ? 0 : _lIdx));
+    } else {
+      _myTurnDone();
+    }
+  }
+
   /// اواتارِ دومِ گفتگو (پایینِ کادر). پیش‌فرض: یک شخصیتِ آماده با جنسیتِ مخالفِ اواتارِ بالا.
   AiPersona get _secondP {
     final top = widget.persona;
@@ -3171,6 +3242,10 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     final fn = widget.onToggleListen;
     if (fn == null || _closed || _ended || !mounted) return;
     if (_phase == _Phase.ringing || _hintLoading) return;
+    if (widget.listenMode && _selfCam) {
+      _selfCam = false; // کادرِ دوربین فقط در «فقط گوش بده» است
+      _myTurnDone();
+    }
     fn();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || _closed || _ended) return;
@@ -5436,6 +5511,26 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                   ),
                 ),
               ],
+              // 🎥 من جای اواتار (فقط در «فقط گوش بده»)
+              if (widget.listenMode) ...[
+                const SizedBox(width: 6),
+                Opacity(
+                  opacity: (_phase == _Phase.ringing || _hintLoading) ? 0.45 : 1,
+                  child: _circleBtn(
+                    icon: _selfCam
+                        ? Icons.videocam_rounded
+                        : Icons.videocam_outlined,
+                    tip: _selfCam
+                        ? _tr(context, 'برگشت به اواتار', 'Back to avatar')
+                        : _tr(context, 'من جای اواتار (دوربین)',
+                            'Me instead of an avatar (camera)'),
+                    size: 38,
+                    bg: _selfCam ? c.gold : c.gold.withOpacity(0.18),
+                    fg: _selfCam ? Colors.white : c.gold,
+                    onTap: _toggleSelfCam,
+                  ),
+                ),
+              ],
               // ⇄ جابجایی نقش‌ها (فقط در تمرین)
               if (widget.onSwapRoles != null) ...[
                 const SizedBox(width: 6),
@@ -5557,9 +5652,220 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
   Widget _listenStage(bool showTr, bool nativeRtl) {
     return Column(
       children: [
-        Expanded(child: _listenPane(widget.persona, false, showTr, nativeRtl)),
+        Expanded(
+            child: _selfCam && !_selfIsSecond
+                ? _selfPane(false, showTr, nativeRtl)
+                : _listenPane(widget.persona, false, showTr, nativeRtl)),
         Container(height: 2, color: Colors.black),
-        Expanded(child: _listenPane(_secondP, true, showTr, nativeRtl)),
+        Expanded(
+            child: _selfCam && _selfIsSecond
+                ? _selfPane(true, showTr, nativeRtl)
+                : _listenPane(_secondP, true, showTr, nativeRtl)),
+      ],
+    );
+  }
+
+  /// 🎥 کادرِ «من»: تصویرِ زنده‌ی خودم + جمله‌ای که الان نوبتِ من است (و ترجمه‌اش) + «تمام ✓».
+  Widget _selfPane(bool second, bool showTr, bool nativeRtl) {
+    final myTurn = _phase == _Phase.speaking && _speakSecond == second;
+    final line = _aiLine.trim();
+    final tr = (myTurn && showTr) ? (_trCache[line] ?? '') : '';
+    final dir = nativeRtl ? TextDirection.rtl : TextDirection.ltr;
+    Widget chipBtn(IconData ic, String tip, VoidCallback onTap) => Tooltip(
+          message: tip,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onTap,
+            child: Container(
+              width: 32,
+              height: 32,
+              decoration: const BoxDecoration(
+                  color: Colors.black38, shape: BoxShape.circle),
+              child: Icon(ic, size: 17, color: Colors.white),
+            ),
+          ),
+        );
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        const Positioned.fill(child: ColoredBox(color: Color(0xFF111111))),
+        Positioned.fill(
+          child: SelfCameraView(
+            loadingText: _tr(context, 'در حال باز کردن دوربین…',
+                'Opening camera…'),
+            errorText: _tr(
+                context,
+                'دوربین باز نشد. اجازه‌ی دوربین را در تنظیماتِ گوشی بده.',
+                'Camera unavailable. Allow camera access in settings.'),
+            onUnavailable: () {
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                if (!mounted || !_selfCam) return;
+                setState(() {
+                  _selfCam = false;
+                  _info = _tr(
+                      context,
+                      'دوربین در دسترس نیست؛ به اواتار برگشتیم.',
+                      'Camera unavailable; back to the avatar.');
+                });
+                _myTurnDone();
+              });
+            },
+          ),
+        ),
+        // سایه تا متن‌ها روی تصویر خوانا بمانند
+        Positioned(
+          left: 0,
+          right: 0,
+          top: 0,
+          height: 62,
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Colors.black.withOpacity(0.55), Colors.transparent],
+                ),
+              ),
+            ),
+          ),
+        ),
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: myTurn ? 130 : 60,
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Colors.transparent, Colors.black.withOpacity(0.7)],
+                ),
+              ),
+            ),
+          ),
+        ),
+        // بالا-چپ: «من» + وضعیت
+        Positioned(
+          left: 14,
+          top: 12,
+          right: second ? 90 : 120,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(_tr(context, 'من', 'You'),
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800)),
+              if (myTurn)
+                Text(_tr(context, 'نوبتِ توئه', 'Your turn'),
+                    style: TextStyle(
+                        color: Colors.white.withOpacity(0.9),
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w700)),
+            ],
+          ),
+        ),
+        // دکمه‌ها: جابجایی بالا/پایین + برگشت به اواتار
+        Positioned(
+          right: second ? 12 : 84,
+          top: 10,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              chipBtn(Icons.swap_vert_rounded,
+                  _tr(context, 'جابجایی نقش (A ↔ B)', 'Swap my role (A ↔ B)'),
+                  _flipSelfSide),
+              const SizedBox(width: 6),
+              chipBtn(Icons.videocam_off_rounded,
+                  _tr(context, 'برگشت به اواتار', 'Back to avatar'),
+                  _toggleSelfCam),
+            ],
+          ),
+        ),
+        // زمانِ تماس (فقط اگر کادرِ بالا هستم)
+        if (!second)
+          Positioned(
+            right: 12,
+            top: 10,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: Colors.black38,
+                borderRadius: BorderRadius.circular(999),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 7,
+                    height: 7,
+                    decoration: const BoxDecoration(
+                        color: Color(0xFFEF4444), shape: BoxShape.circle),
+                  ),
+                  const SizedBox(width: 5),
+                  Text(_clock2(),
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700)),
+                ],
+              ),
+            ),
+          ),
+        // پایین: جمله‌ی نوبتِ من + تمام
+        if (myTurn && line.isNotEmpty)
+          Positioned(
+            left: 14,
+            right: 14,
+            bottom: 8,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(line,
+                    textAlign: TextAlign.center,
+                    maxLines: 4,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 17,
+                        height: 1.3,
+                        fontWeight: FontWeight.w800)),
+                if (tr.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 3),
+                    child: Directionality(
+                      textDirection: dir,
+                      child: Text(tr,
+                          textAlign: TextAlign.center,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                              color: Colors.white.withOpacity(0.85),
+                              fontSize: 12.5)),
+                    ),
+                  ),
+                const SizedBox(height: 6),
+                Align(
+                  alignment: Alignment.center,
+                  child: FilledButton.icon(
+                    style: FilledButton.styleFrom(
+                      visualDensity: VisualDensity.compact,
+                      backgroundColor: Colors.white.withOpacity(0.92),
+                      foregroundColor: Colors.black87,
+                    ),
+                    onPressed: _myTurnDone,
+                    icon: const Icon(Icons.check_rounded, size: 18),
+                    label: Text(_tr(context, 'تمام', 'Done')),
+                  ),
+                ),
+              ],
+            ),
+          ),
       ],
     );
   }
