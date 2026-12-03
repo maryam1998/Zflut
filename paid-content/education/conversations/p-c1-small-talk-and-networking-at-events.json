@@ -1,0 +1,285 @@
+{
+ "topic": "Small Talk and Networking at Events",
+ "scenarios": [
+  {
+   "scenario": "Introducing yourself at a networking event",
+   "context": "Two students meet at a careers networking evening.",
+   "speakerA": [
+    {
+     "en": "Hello, I don't think we've met. I'm Elena, and I'm studying public policy. Is this your first time at one of these events?",
+     "level": "C1"
+    },
+    {
+     "en": "It's less intimidating than it looks. Most people are just as unsure. What brings you here tonight?",
+     "level": "C1"
+    },
+    {
+     "en": "Then you've come to the right place. There's a panel after this with several speakers from that sector.",
+     "level": "C1"
+    },
+    {
+     "en": "Twice. Last time I met someone who later passed my CV to her manager, so it paid off.",
+     "level": "C1"
+    },
+    {
+     "en": "I usually ask something open, such as what they're working on at the moment. People generally like talking about their projects.",
+     "level": "C1"
+    },
+    {
+     "en": "Good idea. Safety in numbers, and I'll introduce you to a couple of people I know.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "It is, actually. I'm Daniel, and I'm doing a master's in engineering. I'm still working out how these evenings function.",
+     "level": "C1"
+    },
+    {
+     "en": "I'm hoping to meet people working in renewable energy. I'm trying to work out where to apply for graduate roles.",
+     "level": "C1"
+    },
+    {
+     "en": "That's useful to know. Have you been to the series before? Is it worth coming back?",
+     "level": "C1"
+    },
+    {
+     "en": "That's encouraging. How do you start a conversation with someone you've never met, without it feeling forced?",
+     "level": "C1"
+    },
+    {
+     "en": "I'll try that. Shall we go and find some of the speakers together, before the panel begins?",
+     "level": "C1"
+    },
+    {
+     "en": "Lovely. Lead the way.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Joining a conversation",
+   "context": "A student joins a group of professionals who are discussing a topic they know about.",
+   "speakerA": [
+    {
+     "en": "Excuse me, do you mind if I join you? I couldn't help overhearing that you were discussing the new transport plans.",
+     "level": "C1"
+    },
+    {
+     "en": "That's a hot topic. I'm writing my dissertation on urban mobility, so I'm very curious about the funding model.",
+     "level": "C1"
+    },
+    {
+     "en": "That's fascinating. Is it true that most of the money is coming from central government?",
+     "level": "C1"
+    },
+    {
+     "en": "I'd be interested to hear more, if you wouldn't mind. Perhaps I could ask you a few questions for my research.",
+     "level": "C1"
+    },
+    {
+     "en": "That would be very kind. Thank you; I really appreciate your openness.",
+     "level": "C1"
+    },
+    {
+     "en": "I'm always happy to learn from people who see the practical side of things.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Not at all, please do. We were just debating whether the city can really afford the tram extension.",
+     "level": "C1"
+    },
+    {
+     "en": "Then you'll have views! I work for the council, and the budget is far tighter than the headlines suggest.",
+     "level": "C1"
+    },
+    {
+     "en": "Partly. The rest depends on private investment and a levy on large employers, which is still being negotiated.",
+     "level": "C1"
+    },
+    {
+     "en": "I'd be glad to, within reason. I can't comment on anything confidential, but I can point you towards published figures.",
+     "level": "C1"
+    },
+    {
+     "en": "Don't mention it. It's refreshing to hear a student take an interest in how these decisions are made.",
+     "level": "C1"
+    },
+    {
+     "en": "Here's my card. Drop me a line next week, and we'll arrange a time to talk properly.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Small talk at a reception",
+   "context": "Two guests chat informally at a drinks reception.",
+   "speakerA": [
+    {
+     "en": "Quite a turnout tonight, isn't it? I didn't expect so many people on a rainy Tuesday.",
+     "level": "C1"
+    },
+    {
+     "en": "Same here. Have you tried the canapés? The little cheese ones are surprisingly good.",
+     "level": "C1"
+    },
+    {
+     "en": "About forty minutes by train, though the signal kept dropping, so I couldn't even read in peace.",
+     "level": "C1"
+    },
+    {
+     "en": "Smart move. Are you from around here originally, or did you move for work?",
+     "level": "C1"
+    },
+    {
+     "en": "I can't say I've noticed. I'm from the south coast, so I still find the winters rather bleak.",
+     "level": "C1"
+    },
+    {
+     "en": "I'm a data analyst, mainly working on health projects, and I play the cello badly in my spare time.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Nor did I. I nearly stayed at home, but the promise of free food won me over.",
+     "level": "C1"
+    },
+    {
+     "en": "I'll have to look out for those. Did you have far to travel to get here?",
+     "level": "C1"
+    },
+    {
+     "en": "That's the trouble with that line. I moved closer to the station last year, and it's made all the difference.",
+     "level": "C1"
+    },
+    {
+     "en": "I grew up in the north, but I came for university and ended up staying. The weather here is somewhat milder.",
+     "level": "C1"
+    },
+    {
+     "en": "You'll get used to them. Anyway, what do you do when you're not braving the elements?",
+     "level": "C1"
+    },
+    {
+     "en": "Now that's a combination I haven't heard before. You'll have to tell me more.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Exchanging contact details",
+   "context": "Two people agree to keep in touch after an event.",
+   "speakerA": [
+    {
+     "en": "It's been a pleasure talking to you. Would you mind if we exchanged contact details? I'd like to stay in touch.",
+     "level": "C1"
+    },
+    {
+     "en": "I haven't printed any cards yet, so LinkedIn is easier. What's your surname? I'll search for you now.",
+     "level": "C1"
+    },
+    {
+     "en": "Found you. I'll add a short note, so you remember where we met.",
+     "level": "C1"
+    },
+    {
+     "en": "Shall I email you the article I mentioned, as well? It might be useful for your project.",
+     "level": "C1"
+    },
+    {
+     "en": "Lovely. Perhaps we could meet for a coffee in a fortnight, once the exams are over?",
+     "level": "C1"
+    },
+    {
+     "en": "Perfect. I'll write to you tomorrow, so that this doesn't just fizzle out.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Not at all. Do you have a card, or shall we connect on LinkedIn right now?",
+     "level": "C1"
+    },
+    {
+     "en": "It's Okafor, spelled O-K-A-F-O-R. I'll send you a request in return, just in case.",
+     "level": "C1"
+    },
+    {
+     "en": "Good idea. I meet so many people at these events that names blur together.",
+     "level": "C1"
+    },
+    {
+     "en": "Please do, and I'll send you the report I referred to. It's a long read, but the summary is excellent.",
+     "level": "C1"
+    },
+    {
+     "en": "I'd like that. Let's say the second week of next month, and I'll suggest a time by email.",
+     "level": "C1"
+    },
+    {
+     "en": "Agreed. Too many promising conversations end at the door of the event.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Politely leaving a conversation",
+   "context": "A guest ends a conversation graciously and moves on.",
+   "speakerA": [
+    {
+     "en": "It's been really interesting talking to you. I'm afraid I need to say hello to a couple of other people before the end of the evening.",
+     "level": "C1"
+    },
+    {
+     "en": "My pleasure. I hope you enjoy it, and let me know what you think.",
+     "level": "C1"
+    },
+    {
+     "en": "It's the Sustainable Cities Summit in March. Registration is open until the end of the month.",
+     "level": "C1"
+    },
+    {
+     "en": "I'd like that. Now, if you'll excuse me, I'd better go and catch the organiser before she disappears.",
+     "level": "C1"
+    },
+    {
+     "en": "Likewise. And do enjoy the rest of the buffet, because the desserts are excellent.",
+     "level": "C1"
+    },
+    {
+     "en": "Thanks, you too. I'll message you once I've listened to the first episode.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Of course, don't let me keep you. Thank you for the recommendation about the podcast.",
+     "level": "C1"
+    },
+    {
+     "en": "I will. Actually, before you go, could you remind me of the name of the conference you mentioned?",
+     "level": "C1"
+    },
+    {
+     "en": "Great, I'll look into it. Perhaps we'll bump into each other there.",
+     "level": "C1"
+    },
+    {
+     "en": "Go on, then. It was lovely meeting you, and good luck with the rest of the evening.",
+     "level": "C1"
+    },
+    {
+     "en": "I'll head over there next. Take care, and safe journey home.",
+     "level": "C1"
+    },
+    {
+     "en": "Lovely. Goodbye for now, and see you at the summit, perhaps.",
+     "level": "C1"
+    }
+   ]
+  }
+ ]
+}

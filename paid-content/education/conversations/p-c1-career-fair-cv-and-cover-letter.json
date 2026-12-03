@@ -1,0 +1,285 @@
+{
+ "topic": "Career Fair, CV and Cover Letter",
+ "scenarios": [
+  {
+   "scenario": "Approaching an employer at the career fair",
+   "context": "A final-year student talks to a recruiter at a company stall.",
+   "speakerA": [
+    {
+     "en": "Hello, I hope I'm not interrupting. I'm a final-year student in economics, and I'm very interested in your graduate scheme.",
+     "level": "C1"
+    },
+    {
+     "en": "Mainly the rotation between departments. I'd like to experience different areas before specialising.",
+     "level": "C1"
+    },
+    {
+     "en": "And what kind of candidate are you looking for? Is a particular degree classification required?",
+     "level": "C1"
+    },
+    {
+     "en": "I've done a summer internship in a bank, and I'm treasurer of a student society. Would those be relevant?",
+     "level": "C1"
+    },
+    {
+     "en": "When does the application window open, and what does the process involve?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you, that's really informative. May I take one of your leaflets, and do you have a card?",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Not at all, please come over. We're always keen to meet students. What aspects of the scheme appeal to you?",
+     "level": "C1"
+    },
+    {
+     "en": "That's one of its strengths. You'd spend six months in each of four teams, including finance and strategy.",
+     "level": "C1"
+    },
+    {
+     "en": "We usually ask for a 2:1, but we look at the whole application, including work experience and the skills you've developed outside your degree.",
+     "level": "C1"
+    },
+    {
+     "en": "Very much so. They show initiative and responsibility, which is exactly what we want to see.",
+     "level": "C1"
+    },
+    {
+     "en": "It opens in October. There's an online form, a numerical test, a video interview, and then an assessment centre for shortlisted candidates.",
+     "level": "C1"
+    },
+    {
+     "en": "Of course. Here's my card, and do email me if you have any questions before you apply.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Getting feedback on a CV",
+   "context": "A student shows their CV to a careers adviser.",
+   "speakerA": [
+    {
+     "en": "Thanks for seeing me. I've brought my CV, and I'd really appreciate your honest opinion on it.",
+     "level": "C1"
+    },
+    {
+     "en": "I wasn't sure what to leave out. I wanted to show everything I've done.",
+     "level": "C1"
+    },
+    {
+     "en": "What about my part-time job in a café? It has nothing to do with my field.",
+     "level": "C1"
+    },
+    {
+     "en": "Should I use bullet points or full sentences for describing my responsibilities?",
+     "level": "C1"
+    },
+    {
+     "en": "I see. For instance, 'organised a fundraising event' could become 'organised an event that raised five thousand pounds'?",
+     "level": "C1"
+    },
+    {
+     "en": "Oh dear, I'll fix that. Thank you, this has been immensely useful.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Let's have a look. First impressions: it's clearly laid out, but it runs to three pages, which is too long for a graduate.",
+     "level": "C1"
+    },
+    {
+     "en": "It's better to be selective. Keep the experience that's relevant to the job, and trim anything that doesn't demonstrate useful skills.",
+     "level": "C1"
+    },
+    {
+     "en": "Keep it, but reword it. Employers value customer service, teamwork under pressure and reliability, so highlight those transferable skills.",
+     "level": "C1"
+    },
+    {
+     "en": "Short bullet points starting with strong verbs such as 'organised', 'led' or 'improved', and include figures wherever possible.",
+     "level": "C1"
+    },
+    {
+     "en": "Exactly. Numbers make your achievements concrete. And don't forget to proofread; there's a small typo in your second paragraph.",
+     "level": "C1"
+    },
+    {
+     "en": "You're welcome. Send me the revised version next week, and I'll take another look before you apply.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Improving a cover letter",
+   "context": "A student and a careers adviser work on a cover letter for a marketing role.",
+   "speakerA": [
+    {
+     "en": "I've drafted a cover letter for a marketing role, but I'm not convinced it stands out. Would you mind having a look?",
+     "level": "C1"
+    },
+    {
+     "en": "What would you suggest instead? I find openings the hardest part.",
+     "level": "C1"
+    },
+    {
+     "en": "I could mention the campaign I ran for the student union, which increased attendance at events by forty per cent.",
+     "level": "C1"
+    },
+    {
+     "en": "Should I use the same letter for every application, with just the company name changed?",
+     "level": "C1"
+    },
+    {
+     "en": "That's going to take a lot of time, but I see why it matters. How long should the letter be?",
+     "level": "C1"
+    },
+    {
+     "en": "Right, I'll rewrite it tonight. Would you be willing to read it again afterwards?",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Happy to. It's well written, but the opening is rather generic. 'I am writing to apply for the position' tells the reader nothing new.",
+     "level": "C1"
+    },
+    {
+     "en": "Start with something specific, such as why this company interests you, or an achievement that links directly to the role.",
+     "level": "C1"
+    },
+    {
+     "en": "That's ideal. It's relevant, measurable, and it shows you can deliver results.",
+     "level": "C1"
+    },
+    {
+     "en": "Definitely not. Recruiters can spot a template instantly. Tailor each letter to the organisation and the specific job description.",
+     "level": "C1"
+    },
+    {
+     "en": "One page at most. Three or four short paragraphs: why you, why them, and what you'd bring.",
+     "level": "C1"
+    },
+    {
+     "en": "Of course. Book a short follow-up appointment, and bring the job advert along, so that we can check them against each other.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Asking about visa sponsorship and selection",
+   "context": "An international student asks a recruiter at an information evening about sponsorship and the selection process.",
+   "speakerA": [
+    {
+     "en": "Thank you for the presentation. I'd like to ask something that wasn't covered: do you sponsor visas for international graduates?",
+     "level": "C1"
+    },
+    {
+     "en": "Is there a list of roles that qualify, or is it decided case by case?",
+     "level": "C1"
+    },
+    {
+     "en": "I see. And would stating that I'd need sponsorship affect my chances at the shortlisting stage?",
+     "level": "C1"
+    },
+    {
+     "en": "That's reassuring. Regarding the selection process, how important is the assessment centre?",
+     "level": "C1"
+    },
+    {
+     "en": "Any advice for preparing for it? I get nervous in group tasks.",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you, that's really helpful. May I contact you if I have further questions?",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Good question. We do for some roles, but it depends on the department and the type of permission needed.",
+     "level": "C1"
+    },
+    {
+     "en": "It's mostly case by case, but the application form asks you to state your right to work, so we can plan from the outset.",
+     "level": "C1"
+    },
+    {
+     "en": "It shouldn't. Applications are assessed on merit first, and the visa question is handled by a separate team.",
+     "level": "C1"
+    },
+    {
+     "en": "Very. It includes group exercises and a presentation, because we want to see how candidates work with others.",
+     "level": "C1"
+    },
+    {
+     "en": "Listen as much as you speak, build on other people's ideas, and don't try to dominate. Collaboration scores higher than showmanship.",
+     "level": "C1"
+    },
+    {
+     "en": "Please do. My details are on the last slide, and I'm happy to answer questions by email.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Following up with a recruiter",
+   "context": "A student phones a recruiter they met at the fair to check on their application.",
+   "speakerA": [
+    {
+     "en": "Good afternoon. My name is Karim, and we met at last week's career fair. I wanted to follow up on our conversation about your graduate scheme.",
+     "level": "C1"
+    },
+    {
+     "en": "I applied online on Monday, and I just wanted to confirm that my application has been received.",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. Is there anything else I could send to strengthen it, such as a reference or a sample of my work?",
+     "level": "C1"
+    },
+    {
+     "en": "I do have a research project I'm proud of. Would you like me to email it to you directly?",
+     "level": "C1"
+    },
+    {
+     "en": "Understood. I'll upload it this evening. And may I connect with you on LinkedIn?",
+     "level": "C1"
+    },
+    {
+     "en": "That's a fair point. Thank you for your time, and for the advice.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Of course, I remember. You were the economics student with the internship in banking. How can I help?",
+     "level": "C1"
+    },
+    {
+     "en": "Let me check. Yes, it's here, and it's currently under review. You should hear back within two weeks.",
+     "level": "C1"
+    },
+    {
+     "en": "A reference isn't needed at this stage, but you could add a short portfolio if you have one. It would certainly help.",
+     "level": "C1"
+    },
+    {
+     "en": "Please attach it to your application instead, so that it's seen by the whole panel. I'll make a note that it's coming.",
+     "level": "C1"
+    },
+    {
+     "en": "Certainly, though I'd suggest waiting until the process has finished, so that it doesn't look like an attempt to gain an advantage.",
+     "level": "C1"
+    },
+    {
+     "en": "My pleasure. Good luck with the application, and I hope to see you at the assessment centre.",
+     "level": "C1"
+    }
+   ]
+  }
+ ]
+}

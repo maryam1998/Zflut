@@ -234,6 +234,11 @@ const Map<String, String> _kSecondaryFa = {
   "Enrolment, Visa and Registration": "ثبت‌نام، ویزا و امور اداری دانشگاه",
   "Asking for an Extension": "درخواست تمدید مهلت",
   "Seeing a GP and Describing Symptoms": "رفتن پیش پزشک عمومی و توصیف علائم",
+  "University Counselling and Wellbeing Services": "مشاوره و خدمات سلامت روان دانشگاه",
+  "Campus Canteen, Coffee Shops and Societies": "غذاخوری، کافه و انجمن‌های دانشجویی",
+  "Career Fair, CV and Cover Letter": "نمایشگاه کار، رزومه و نامه‌ی انگیزشی",
+  "Internship and Placement Interview": "مصاحبه‌ی کارآموزی و دوره‌ی عملی",
+  "Small Talk and Networking at Events": "گپ کوتاه و شبکه‌سازی در رویدادها",
 };
 
 // 🌍 نامِ موضوع‌ها به زبان‌های رابط — ترتیبِ فهرست: [ar, de, es, fr]
@@ -339,6 +344,11 @@ const Map<String, List<String>> _kTopicTr = {
   "Enrolment, Visa and Registration": ["التسجيل والتأشيرة والشؤون الإدارية", "Einschreibung, Visum und Anmeldung", "Matrícula, visado y registro", "Inscription, visa et démarches administratives"],
   "Asking for an Extension": ["طلب تمديد الموعد النهائي", "Um eine Fristverlängerung bitten", "Pedir una prórroga", "Demander un délai supplémentaire"],
   "Seeing a GP and Describing Symptoms": ["زيارة الطبيب العام ووصف الأعراض", "Beim Hausarzt: Symptome beschreiben", "Ir al médico de cabecera y describir síntomas", "Consulter un médecin généraliste et décrire ses symptômes"],
+  "University Counselling and Wellbeing Services": ["الإرشاد النفسي وخدمات الرفاهية في الجامعة", "Psychologische Beratung und Wohlbefinden an der Uni", "Orientación y servicios de bienestar universitarios", "Accompagnement psychologique et bien-être à l'université"],
+  "Campus Canteen, Coffee Shops and Societies": ["المطعم والمقاهي والجمعيات الطلابية في الحرم الجامعي", "Mensa, Café und Hochschulgruppen", "Cantina, cafeterías y asociaciones estudiantiles", "Cantine, cafés et associations étudiantes"],
+  "Career Fair, CV and Cover Letter": ["معرض الوظائف والسيرة الذاتية وخطاب التقديم", "Karrieremesse, Lebenslauf und Anschreiben", "Feria de empleo, currículum y carta de presentación", "Forum des carrières, CV et lettre de motivation"],
+  "Internship and Placement Interview": ["مقابلة التدريب والتدريب الميداني", "Vorstellungsgespräch für Praktikum und Praxissemester", "Entrevista de prácticas", "Entretien de stage"],
+  "Small Talk and Networking at Events": ["الحديث العابر وبناء العلاقات في الفعاليات", "Smalltalk und Networking bei Veranstaltungen", "Conversación informal y networking en eventos", "Conversation informelle et réseautage lors d'événements"],
 };
 
 /// نامِ نمایشیِ موضوع. [uiLang] کدِ زبانِ رابط (مثلاً 'fa' یا 'en').

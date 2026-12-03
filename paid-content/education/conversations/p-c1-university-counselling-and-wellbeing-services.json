@@ -1,0 +1,285 @@
+{
+ "topic": "University Counselling and Wellbeing Services",
+ "scenarios": [
+  {
+   "scenario": "Booking a first appointment",
+   "context": "A student contacts the wellbeing service to arrange a first session.",
+   "speakerA": [
+    {
+     "en": "Hello, I was told I could book an appointment with a counsellor here. I'm not sure exactly how it works.",
+     "level": "C1"
+    },
+    {
+     "en": "It's my first time. I'd prefer a proper session, if that's possible, but I'm a little nervous about it.",
+     "level": "C1"
+    },
+    {
+     "en": "Thursday would suit me better. Will I need to fill in anything beforehand?",
+     "level": "C1"
+    },
+    {
+     "en": "And does everything I say stay confidential? I wouldn't want my tutors to find out.",
+     "level": "C1"
+    },
+    {
+     "en": "That's reassuring. How many sessions can I have, if it turns out to be helpful?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. I feel better already just for having asked.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Of course. Is this your first time using the service, and would you like a quick chat first or a full session?",
+     "level": "C1"
+    },
+    {
+     "en": "That's completely understandable. Many students feel like that. We have a slot on Thursday at two, or a drop-in session tomorrow morning.",
+     "level": "C1"
+    },
+    {
+     "en": "A short form, just to help the counsellor understand what you'd like to talk about. You only need to share what you feel comfortable sharing.",
+     "level": "C1"
+    },
+    {
+     "en": "Yes, the sessions are confidential, with very limited exceptions relating to serious safety concerns, which the counsellor will explain at the start.",
+     "level": "C1"
+    },
+    {
+     "en": "Typically six, though it can be extended if needed. There's a waiting list at busy times, but I'll mark your request as a priority.",
+     "level": "C1"
+    },
+    {
+     "en": "I'm glad. Reaching out is often the hardest part. I'll send you the link and the form by email within the hour.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Talking about feeling overwhelmed",
+   "context": "A student describes feeling overwhelmed by their workload to a counsellor.",
+   "speakerA": [
+    {
+     "en": "Thank you for coming in. Where would you like to begin? You can take your time.",
+     "level": "C1"
+    },
+    {
+     "en": "That sounds exhausting. When did you first notice it getting difficult to cope?",
+     "level": "C1"
+    },
+    {
+     "en": "And what happens when you sit down to work? Does anything in particular get in the way?",
+     "level": "C1"
+    },
+    {
+     "en": "That's a very common cycle, particularly under pressure. Do you have anyone you can talk to about it, such as friends or family?",
+     "level": "C1"
+    },
+    {
+     "en": "I see. It sounds as though you've been carrying this on your own for quite a while.",
+     "level": "C1"
+    },
+    {
+     "en": "It's absolutely worth talking about. Let's work out together what's within your control, starting with the next two weeks.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I suppose I'd say that I've been feeling completely overwhelmed lately. There's so much to do that I don't know where to start.",
+     "level": "C1"
+    },
+    {
+     "en": "About six weeks ago, when three deadlines landed in the same fortnight. Since then, I've been sleeping badly and putting everything off.",
+     "level": "C1"
+    },
+    {
+     "en": "I stare at the screen, panic about everything I haven't done, and then end up scrolling on my phone for hours.",
+     "level": "C1"
+    },
+    {
+     "en": "My family are abroad, and I don't want to worry them. My friends are in the same boat, so I don't like adding to their stress.",
+     "level": "C1"
+    },
+    {
+     "en": "I have. Honestly, I didn't think it was serious enough to bother anyone with.",
+     "level": "C1"
+    },
+    {
+     "en": "That would help. I'd love to feel as though I had some sort of plan again.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Discussing coping strategies",
+   "context": "A counsellor and a student agree on practical strategies for managing stress.",
+   "speakerA": [
+    {
+     "en": "Last time, we talked about the sleepless nights. How have things been since then?",
+     "level": "C1"
+    },
+    {
+     "en": "That's a real step forward. What do you think made it possible to stick to?",
+     "level": "C1"
+    },
+    {
+     "en": "Not silly at all; small changes to your environment often work best. What about your study routine?",
+     "level": "C1"
+    },
+    {
+     "en": "Would it help to try shorter blocks, say forty-five minutes of focused work followed by a proper break?",
+     "level": "C1"
+    },
+    {
+     "en": "Then plan something specific for them, like making tea, stepping outside or stretching. Anything that gets you away from the screen.",
+     "level": "C1"
+    },
+    {
+     "en": "Exactly. Write a short list each evening, choose three things for tomorrow, and be kind to yourself if you only manage two.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "A little better, to be honest. I've been trying to stop looking at my phone after eleven, and I've slept more soundly as a result.",
+     "level": "C1"
+    },
+    {
+     "en": "Putting the charger across the room. It sounds silly, but I can't just reach for it automatically any more.",
+     "level": "C1"
+    },
+    {
+     "en": "Still chaotic. I either work for seven hours straight or not at all, and I feel guilty during the breaks.",
+     "level": "C1"
+    },
+    {
+     "en": "I could try that. I just worry that I'll waste the breaks scrolling, and then lose momentum.",
+     "level": "C1"
+    },
+    {
+     "en": "That makes sense. Maybe I could also prioritise my tasks, so that I deal with the most urgent one first.",
+     "level": "C1"
+    },
+    {
+     "en": "I'll give it a go. It already feels more manageable than the mountain I've been imagining.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Supporting a friend",
+   "context": "A student asks a wellbeing adviser how to support a friend who is struggling.",
+   "speakerA": [
+    {
+     "en": "I wondered if I could ask your advice. I'm worried about a friend, and I don't know how to approach it.",
+     "level": "C1"
+    },
+    {
+     "en": "She's stopped coming to lectures, she cancels plans at the last minute, and she seems withdrawn whenever we do see her.",
+     "level": "C1"
+    },
+    {
+     "en": "I tried, but she said she was fine and changed the subject. I didn't want to push her.",
+     "level": "C1"
+    },
+    {
+     "en": "So I shouldn't ask too many questions, and should just let her know she can talk to me?",
+     "level": "C1"
+    },
+    {
+     "en": "Should I encourage her to come to the service, or would that seem as though I'm interfering?",
+     "level": "C1"
+    },
+    {
+     "en": "That's helpful. And what about looking after myself? I don't want to burn out supporting her.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Of course. What have you noticed that's made you concerned?",
+     "level": "C1"
+    },
+    {
+     "en": "Those are things worth taking seriously. Have you had the chance to speak to her about it directly?",
+     "level": "C1"
+    },
+    {
+     "en": "That's a sensible instinct. Sometimes it helps to say something like, 'I've noticed you seem quieter, and I'm here if you want to talk.'",
+     "level": "C1"
+    },
+    {
+     "en": "Precisely. Listen without judging, don't rush to offer solutions, and avoid saying things like 'cheer up' or 'it could be worse'.",
+     "level": "C1"
+    },
+    {
+     "en": "You can gently suggest it, and offer to come with her to the first appointment. You can also share our leaflet with her.",
+     "level": "C1"
+    },
+    {
+     "en": "A very good point. Set boundaries, make time for your own interests, and remember that you're a friend, not a counsellor.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Arranging study support",
+   "context": "A student discusses reasonable adjustments for exams with a study support adviser.",
+   "speakerA": [
+    {
+     "en": "Thank you for meeting me. I wanted to ask about support with exams, because I find timed conditions extremely difficult.",
+     "level": "C1"
+    },
+    {
+     "en": "At school, I was allowed extra time and a separate room, but I'm not sure whether the same arrangements apply at university.",
+     "level": "C1"
+    },
+    {
+     "en": "I have a letter from my previous school, though it's in another language. Would that be accepted?",
+     "level": "C1"
+    },
+    {
+     "en": "That's very kind. What kind of adjustments might be possible, apart from extra time?",
+     "level": "C1"
+    },
+    {
+     "en": "Will my lecturers know the reason for them? I'd rather keep the details private.",
+     "level": "C1"
+    },
+    {
+     "en": "That's a relief. What's the next step, then?",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Of course. Could you tell me a little about what makes them difficult, and whether you've had any support in the past?",
+     "level": "C1"
+    },
+    {
+     "en": "They can, provided there's supporting evidence. Do you have any documentation from your school or from a doctor?",
+     "level": "C1"
+    },
+    {
+     "en": "We'd need an official translation, but we can start the process while you obtain it, so that you aren't left without support.",
+     "level": "C1"
+    },
+    {
+     "en": "Possibilities include a smaller exam room, rest breaks, or a different format for assignments. We'll agree on them together and then inform your department.",
+     "level": "C1"
+    },
+    {
+     "en": "No. They're told only which adjustments to make, never why. Your information stays with our team.",
+     "level": "C1"
+    },
+    {
+     "en": "I'll send you a form to complete, and we'll book a review meeting in a month to see whether the arrangements are working.",
+     "level": "C1"
+    }
+   ]
+  }
+ ]
+}

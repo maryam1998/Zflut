@@ -1,0 +1,285 @@
+{
+ "topic": "Internship and Placement Interview",
+ "scenarios": [
+  {
+   "scenario": "Introducing yourself",
+   "context": "A candidate opens an internship interview by talking about their background.",
+   "speakerA": [
+    {
+     "en": "Good morning, and thank you for coming in. Let's begin with a simple question: could you tell us a little about yourself?",
+     "level": "C1"
+    },
+    {
+     "en": "What drew you to marketing in particular?",
+     "level": "C1"
+    },
+    {
+     "en": "Tell us about that internship. What were your main responsibilities?",
+     "level": "C1"
+    },
+    {
+     "en": "That's impressive. What did you find most challenging about it?",
+     "level": "C1"
+    },
+    {
+     "en": "And how did you overcome that?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. That gives us a good picture, and it leads nicely to our next question.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Certainly. I'm in the final year of a business degree, and over the past two years I've focused on marketing and data analysis.",
+     "level": "C1"
+    },
+    {
+     "en": "I've always been fascinated by why people choose one product over another, and my first internship confirmed that I enjoy turning data into practical decisions.",
+     "level": "C1"
+    },
+    {
+     "en": "I helped analyse customer surveys, prepared weekly reports, and suggested changes to the email campaign, which improved the click rate by twelve per cent.",
+     "level": "C1"
+    },
+    {
+     "en": "Learning to present findings clearly to people without a technical background. I had to simplify my reports without losing accuracy.",
+     "level": "C1"
+    },
+    {
+     "en": "By asking colleagues for feedback and practising. I started using visual summaries, and my manager noticed the difference within a month.",
+     "level": "C1"
+    },
+    {
+     "en": "Of course. I'm happy to elaborate on anything.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Answering a competency question",
+   "context": "An interviewer asks about teamwork and conflict, and the candidate gives an example.",
+   "speakerA": [
+    {
+     "en": "I'd like to ask about teamwork. Could you describe a time when you disagreed with a colleague, and how you resolved it?",
+     "level": "C1"
+    },
+    {
+     "en": "What was the disagreement about, precisely?",
+     "level": "C1"
+    },
+    {
+     "en": "How did you handle the situation?",
+     "level": "C1"
+    },
+    {
+     "en": "And what was the outcome?",
+     "level": "C1"
+    },
+    {
+     "en": "What did you learn from the experience?",
+     "level": "C1"
+    },
+    {
+     "en": "That's a mature answer. Would you do anything differently if it happened again?",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Certainly. During a group project last year, a teammate and I disagreed about the structure of our final report.",
+     "level": "C1"
+    },
+    {
+     "en": "He wanted to present the findings chronologically, whereas I thought a thematic approach would be clearer for the audience.",
+     "level": "C1"
+    },
+    {
+     "en": "Rather than arguing, I suggested we each draft one section in our preferred style, and then ask the rest of the group to decide which worked better.",
+     "level": "C1"
+    },
+    {
+     "en": "The group chose a hybrid, with a chronological outline and thematic headings. We ended up with a stronger report, and the lecturer praised its clarity.",
+     "level": "C1"
+    },
+    {
+     "en": "That disagreement isn't a problem in itself. It's useful if you focus on the goal and test ideas rather than defend your own.",
+     "level": "C1"
+    },
+    {
+     "en": "Perhaps raise the issue sooner. We lost a couple of days before we addressed it, and an earlier conversation would have saved time.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Asking questions about the role",
+   "context": "At the end of an interview, the candidate asks about the placement.",
+   "speakerA": [
+    {
+     "en": "That covers everything from our side. Do you have any questions for us?",
+     "level": "C1"
+    },
+    {
+     "en": "You'd split your time between supporting the campaign team, analysing results, and attending a weekly planning meeting.",
+     "level": "C1"
+    },
+    {
+     "en": "You'd report to the head of digital, and we'd assign a mentor who would meet you weekly to discuss progress.",
+     "level": "C1"
+    },
+    {
+     "en": "Yes, in the second half of the placement, interns usually run a small project and present it to the whole department.",
+     "level": "C1"
+    },
+    {
+     "en": "Many of our graduates started as interns. We can't promise anything, but strong performance is certainly noticed.",
+     "level": "C1"
+    },
+    {
+     "en": "We'll let you know within ten days. Thank you for your time and for such thoughtful questions.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, if I may. What would a typical week look like for someone in this role?",
+     "level": "C1"
+    },
+    {
+     "en": "That sounds varied. Who would I be reporting to, and would I have a mentor during the placement?",
+     "level": "C1"
+    },
+    {
+     "en": "That's very reassuring. Are there opportunities to work on a project of my own, rather than only supporting others?",
+     "level": "C1"
+    },
+    {
+     "en": "I'd love that. And is there a chance of a permanent position afterwards, if the placement goes well?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you; that's encouraging. One last question: when can I expect to hear the outcome of the interview?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you for the opportunity. I've really enjoyed learning more about the team.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Discussing hours, pay and start date",
+   "context": "An employer and a candidate go through the practical terms of a placement.",
+   "speakerA": [
+    {
+     "en": "We'd like to discuss the practical details of the placement. It's a twelve-month contract, starting on the first of July.",
+     "level": "C1"
+    },
+    {
+     "en": "Hours are nine to five-thirty, with an hour for lunch, and there's some flexibility for remote working on Fridays.",
+     "level": "C1"
+    },
+    {
+     "en": "The placement pays twenty-three thousand pounds a year, pro rata, plus a travel allowance and twenty-five days' holiday.",
+     "level": "C1"
+    },
+    {
+     "en": "There's a review after six months, based on performance, but we can't guarantee an increase at this stage.",
+     "level": "C1"
+    },
+    {
+     "en": "That's wise. We'd be happy to provide a letter confirming the offer, which you can show to your university's immigration adviser.",
+     "level": "C1"
+    },
+    {
+     "en": "We'd appreciate an answer by the end of next week, but do get in touch if you need more time.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "That works for me. I'd have to confirm the exact date with my university, but I don't foresee any problems.",
+     "level": "C1"
+    },
+    {
+     "en": "That sounds very reasonable. May I ask about the salary, and whether it includes any benefits?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. Is there any possibility of the salary being reviewed after the probation period?",
+     "level": "C1"
+    },
+    {
+     "en": "I understand. I should mention that I'm an international student, so I'll need to check how this fits with my visa conditions.",
+     "level": "C1"
+    },
+    {
+     "en": "That would be very helpful. When would you need my decision, because I'd like to consider everything carefully?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. I'll have a response for you well before then.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Receiving and responding to an offer",
+   "context": "A recruiter phones to offer a placement, and the candidate responds.",
+   "speakerA": [
+    {
+     "en": "Hello, it's Sarah from the graduate recruitment team. I'm delighted to say we'd like to offer you the placement.",
+     "level": "C1"
+    },
+    {
+     "en": "We were very impressed by your interview. A formal offer letter will follow by email, with the full terms.",
+     "level": "C1"
+    },
+    {
+     "en": "Let me check with the department. I think we could start you a week later, as long as you can complete the induction online beforehand.",
+     "level": "C1"
+    },
+    {
+     "en": "Excellent. We'll also need two references and proof of your right to work before you begin.",
+     "level": "C1"
+    },
+    {
+     "en": "Good. If you could sign and return the contract within a week, we'll confirm everything on our side.",
+     "level": "C1"
+    },
+    {
+     "en": "Please do. Welcome aboard, and congratulations once again.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "That's wonderful news! Thank you so much. I'm absolutely thrilled.",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. Before I accept, could I ask whether there's any flexibility on the start date? I have an exam on the second of July.",
+     "level": "C1"
+    },
+    {
+     "en": "That would be perfect. I'd be happy to do the online induction in the evenings, if that helps.",
+     "level": "C1"
+    },
+    {
+     "en": "Of course. I'll ask my tutor and my previous manager, and I'll send my documents as soon as possible.",
+     "level": "C1"
+    },
+    {
+     "en": "I'll read it carefully and return it by Friday. Is it all right to email you if I have questions about any of the clauses?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you so much. I'm looking forward to joining the team.",
+     "level": "C1"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,285 @@
+{
+ "topic": "Campus Canteen, Coffee Shops and Societies",
+ "scenarios": [
+  {
+   "scenario": "Ordering at the canteen",
+   "context": "A student asks a canteen worker about ingredients and options.",
+   "speakerA": [
+    {
+     "en": "Hi there. What's the dish of the day, and does it contain any nuts? I have a bit of an allergy.",
+     "level": "C1"
+    },
+    {
+     "en": "That's fine, thanks. Is it suitable for vegans, or does it contain dairy?",
+     "level": "C1"
+    },
+    {
+     "en": "Brilliant. Could I have a large portion, please, with a side salad and a bottle of water?",
+     "level": "C1"
+    },
+    {
+     "en": "That's tempting. What desserts are there today?",
+     "level": "C1"
+    },
+    {
+     "en": "I'll take the fruit salad, please. Can I pay with my student card?",
+     "level": "C1"
+    },
+    {
+     "en": "Will do. Thanks for your help, and the food smells wonderful.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Today it's a chickpea and spinach curry with rice. There are no nuts in it, but it's cooked in the same kitchen, so I can't guarantee anything.",
+     "level": "C1"
+    },
+    {
+     "en": "Completely vegan. The yoghurt is served separately, and the allergen list is on the card beside the tray.",
+     "level": "C1"
+    },
+    {
+     "en": "Of course. Do you want to make it a meal deal? You'd get a drink and a dessert for just a pound more.",
+     "level": "C1"
+    },
+    {
+     "en": "A fruit salad, a slice of carrot cake, or a chocolate brownie. The brownie's gluten-free, if that matters.",
+     "level": "C1"
+    },
+    {
+     "en": "Yes, just tap it on the reader. Mind the queue behind you, because it gets busy at one.",
+     "level": "C1"
+    },
+    {
+     "en": "Enjoy it. If there's too much, you can always take the rest away in one of the boxes by the till.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Meeting a coursemate at a café",
+   "context": "Two coursemates chat over coffee about their first weeks.",
+   "speakerA": [
+    {
+     "en": "Sorry I'm late. The queue at the counter was ridiculous. What are you having?",
+     "level": "C1"
+    },
+    {
+     "en": "Rough week? I've barely had time to breathe. Are you finding the workload manageable?",
+     "level": "C1"
+    },
+    {
+     "en": "Same here. I thought we could split it, if you fancy. I'll take the first three articles and summarise them.",
+     "level": "C1"
+    },
+    {
+     "en": "Perfect. By the way, have you joined any societies yet? I keep meaning to, but I'm not sure where to start.",
+     "level": "C1"
+    },
+    {
+     "en": "The hiking club sounds fun. Is it for beginners, or do you need proper boots and experience?",
+     "level": "C1"
+    },
+    {
+     "en": "I might come along, then. Let me get these drinks, and you can bag us a table by the window.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "A flat white, thanks. I'm running on four hours' sleep, so I need something strong.",
+     "level": "C1"
+    },
+    {
+     "en": "More or less. The reading list for Monday's seminar is enormous, though. I haven't even started.",
+     "level": "C1"
+    },
+    {
+     "en": "That's a great idea. I'll do the rest, and we can swap notes over lunch tomorrow.",
+     "level": "C1"
+    },
+    {
+     "en": "I've signed up for the hiking club, and I'm tempted by the debating society, but the meetings clash with my lab.",
+     "level": "C1"
+    },
+    {
+     "en": "All levels. They organise short walks at first, and the trips get more ambitious later in the term.",
+     "level": "C1"
+    },
+    {
+     "en": "Deal. Mind the step; it's slippery by the door.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Joining a society at the freshers' fair",
+   "context": "A student speaks to society representatives at the freshers' fair.",
+   "speakerA": [
+    {
+     "en": "Hello, I'm interested in the film society. Could you tell me a bit about what you do?",
+     "level": "C1"
+    },
+    {
+     "en": "That sounds great. Do you need any prior knowledge of film, or is it open to everybody?",
+     "level": "C1"
+    },
+    {
+     "en": "And how much is the membership fee? I'm on a fairly tight budget.",
+     "level": "C1"
+    },
+    {
+     "en": "That's very reasonable. How do I sign up, and when's the first meeting?",
+     "level": "C1"
+    },
+    {
+     "en": "Is there a mailing list, so I'll know what's showing in advance?",
+     "level": "C1"
+    },
+    {
+     "en": "Excellent. I'll fill in the form now. Thanks for being so welcoming.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Of course. We screen a film every Wednesday evening, and we also organise discussion nights and the occasional trip to the cinema.",
+     "level": "C1"
+    },
+    {
+     "en": "Everybody's welcome. Some members study film, but most just enjoy watching and arguing about what they've seen.",
+     "level": "C1"
+    },
+    {
+     "en": "It's ten pounds for the whole year, which covers every screening, and there are occasional free snacks.",
+     "level": "C1"
+    },
+    {
+     "en": "You can fill in this form right now and pay by card here. The first screening is next Wednesday at seven in the main lecture theatre.",
+     "level": "C1"
+    },
+    {
+     "en": "Yes, and a group chat. We vote on the films, so you'll get a say in what we watch.",
+     "level": "C1"
+    },
+    {
+     "en": "Pleasure. Bring a friend next week, too; we're always looking for new members.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "A first society social",
+   "context": "A new member introduces themselves at a society social and meets the committee.",
+   "speakerA": [
+    {
+     "en": "Hi, I don't think we've met. I'm new, and this is my first time at one of these evenings.",
+     "level": "C1"
+    },
+    {
+     "en": "I came across your stall at the fair, and a friend recommended the society, too.",
+     "level": "C1"
+    },
+    {
+     "en": "I'd love to, although I should warn you that my general knowledge is quite patchy.",
+     "level": "C1"
+    },
+    {
+     "en": "That sounds like my kind of competition. Are there any other events I should know about this term?",
+     "level": "C1"
+    },
+    {
+     "en": "I'd be interested in the panel. Is there anything members can do to help organise it?",
+     "level": "C1"
+    },
+    {
+     "en": "I'd be happy to. I've got a bit of design experience, so I could do the posters.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Welcome! I'm the treasurer. It's lovely to see a new face. How did you hear about us?",
+     "level": "C1"
+    },
+    {
+     "en": "Great. Make yourself at home. We usually split into teams for the quiz, so you can join ours if you like.",
+     "level": "C1"
+    },
+    {
+     "en": "Nobody takes it too seriously. The prize is usually a bag of sweets, and half the fun is arguing about the answers.",
+     "level": "C1"
+    },
+    {
+     "en": "A weekend trip to the coast, a charity film night, and a panel with a local director. The details will be on the mailing list.",
+     "level": "C1"
+    },
+    {
+     "en": "Definitely. We're short of volunteers, so if you'd like to help with publicity, I'll introduce you to the events officer.",
+     "level": "C1"
+    },
+    {
+     "en": "That would be fantastic. Come and find me after the quiz, and I'll introduce you to everyone.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Booking a room for a society event",
+   "context": "A society president asks the student union office to book a room and arrange equipment.",
+   "speakerA": [
+    {
+     "en": "Good morning. I'm the president of the debating society, and I'd like to book a room for a public debate next month.",
+     "level": "C1"
+    },
+    {
+     "en": "The twelfth, in the evening, and probably around eighty people, although it could be more if we advertise well.",
+     "level": "C1"
+    },
+    {
+     "en": "Perfect. Would it be possible to use the projector and two microphones? We'd like to livestream the event.",
+     "level": "C1"
+    },
+    {
+     "en": "How do I apply for that, and is there a charge?",
+     "level": "C1"
+    },
+    {
+     "en": "That's fine. Is there anything else we should arrange, such as risk assessments or insurance?",
+     "level": "C1"
+    },
+    {
+     "en": "Understood. I'll complete everything this week, and I'll email you the paperwork as soon as it's ready.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Certainly. Which date did you have in mind, and roughly how many people are you expecting?",
+     "level": "C1"
+    },
+    {
+     "en": "In that case, I'd suggest the large lecture theatre. It seats a hundred and twenty, and it's free that evening from six.",
+     "level": "C1"
+    },
+    {
+     "en": "Yes, but you'll need to book the technician in advance, and the livestream requires permission from the union.",
+     "level": "C1"
+    },
+    {
+     "en": "There's a short form online, and no fee for societies. You must submit it at least two weeks before the event.",
+     "level": "C1"
+    },
+    {
+     "en": "For an event of this size, yes. You'll need a simple risk assessment, and we'll put you in touch with the safety officer.",
+     "level": "C1"
+    },
+    {
+     "en": "Great. I'll pencil the room in for now, and it will be confirmed once the forms are approved.",
+     "level": "C1"
+    }
+   ]
+  }
+ ]
+}
