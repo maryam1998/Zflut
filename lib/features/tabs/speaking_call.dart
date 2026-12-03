@@ -5574,12 +5574,50 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
             ),
           ),
         ),
-        if (photoFace != null)
+        if (photoFace != null) ...[
+          // پس‌زمینه‌ی تارِ همان عکس در دو طرف (فقط عکسِ آماده‌ی داخلِ اپ)
+          if (!photoFace.asset.startsWith('file:'))
+            Positioned.fill(
+              child: RepaintBoundary(
+                child: ImageFiltered(
+                  imageFilter: ui.ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+                  child: Image.asset(photoFace.asset,
+                      fit: BoxFit.cover, gaplessPlayback: true),
+                ),
+              ),
+            ),
+          if (!photoFace.asset.startsWith('file:'))
+            Positioned.fill(
+              child: ColoredBox(color: Colors.black.withOpacity(0.35)),
+            ),
+          // خودِ عکس مربعی و کامل (از پیشانی تا چانه) وسطِ پنل؛ لبه‌ها نرم محو می‌شوند
           Positioned.fill(
-            child: RepaintBoundary(
-                child: _photoFace(photoFace, active: active)),
-          )
-        else ...[
+            child: LayoutBuilder(
+              builder: (ctx, cons) => Center(
+                child: SizedBox(
+                  width: cons.maxHeight,
+                  height: cons.maxHeight,
+                  child: ShaderMask(
+                    shaderCallback: (r) => const LinearGradient(
+                      begin: Alignment.centerLeft,
+                      end: Alignment.centerRight,
+                      colors: [
+                        Color(0x00FFFFFF),
+                        Colors.white,
+                        Colors.white,
+                        Color(0x00FFFFFF),
+                      ],
+                      stops: [0.0, 0.1, 0.9, 1.0],
+                    ).createShader(r),
+                    blendMode: BlendMode.dstIn,
+                    child: RepaintBoundary(
+                        child: _photoFace(photoFace, active: active)),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ] else ...[
           Positioned.fill(
             child: RepaintBoundary(
               child: CustomPaint(
