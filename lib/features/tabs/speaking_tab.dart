@@ -2966,6 +2966,7 @@ Now respond to: "$sentence"
     if (!mounted) return;
     _practiceSwap = !_practiceSwap;
     _practiceK = 0;
+    _lp = 0; // 🎧 در «فقط گوش بده» مکالمه از اول با نقش‌های جابجا‌شده پخش می‌شود
     _swapReset();
   }
 
@@ -3094,7 +3095,7 @@ Now respond to: "$sentence"
     final g = _practiceGroups();
     if (_lp >= g.length) return null;
     final x = g[_lp++];
-    return CallTurn(_ptr(x.value), <CallFix>[], asUser: x.key == 'user');
+    return CallTurn(_ptr(x.value), <CallFix>[], asUser: (x.key == 'user') != _practiceSwap);
   }
 
   Future<String?> _practiceGreeting() async {
@@ -3663,7 +3664,7 @@ Now respond to: "$sentence"
             onRedial: _redialPractice,
             onContinue: _continuePractice,
             resume: _practiceResumeNonce == _practiceNonce,
-            onSwapRoles: _practiceListen ? null : _swapPracticeRoles,
+            onSwapRoles: _swapPracticeRoles,
             onChangeLang: _changePracticeLang,
             onPickPersona: _pickPracticePersona,
             nativeTr: _practiceNativeTr,

@@ -114,7 +114,7 @@ class _ScenarioPracticeSectionState
       onRedial: _redial,
       onContinue: _resumeCall,
       resume: _resumeNonce == _nonce,
-      onSwapRoles: _listen ? null : _swapRoles,
+      onSwapRoles: _swapRoles,
       onChangeLang: _changeLang,
       onPickPersona: _pickPersona, // ✎ روی اسمِ بالای ویدیو
       listenMode: _listen,
@@ -571,6 +571,7 @@ class _ScenarioPracticeSectionState
     _follow.clear();
     _swap = !_swap;
     _k = 0;
+    _lp = 0; // 🎧 در «فقط گوش بده» مکالمه از اول با نقش‌های جابجا‌شده پخش می‌شود
     _swapReset();
   }
 
@@ -681,7 +682,7 @@ class _ScenarioPracticeSectionState
     final x = g[_lp++];
     _hl(x.ids);
     if (_lp >= g.length) widget.onReached?.call(); // آخرین جمله‌ی مکالمه گفته شد
-    return CallTurn(_gText(x), <CallFix>[], asUser: x.role == 'user');
+    return CallTurn(_gText(x), <CallFix>[], asUser: (x.role == 'user') != _swap);
   }
 
   Future<String?> _greeting() async {
