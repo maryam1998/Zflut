@@ -243,7 +243,11 @@ const Map<String, String> _kSecondaryFa = {
   "Complaining Effectively": "شکایت مؤثر",
   "Appealing a Grade": "اعتراض به نمره",
   "Travelling Between Cities and Airport Problems": "سفر بین‌شهری و مشکلات فرودگاه",
-  "Phone Calls with Customer Service": "تماس تلفنی با خدمات مشتری",
+  "Phone Calls with Customer Service": "تماس تلفنی با خدمات مشتری",  "Informal Chat with Friends": "گفت‌وگوی غیررسمی با دوستان",
+  "Resignation, Contract Renewal and Appraisal": "استعفا، تمدید قرارداد و ارزیابی عملکرد",
+  "Formal Emails and Letters": "ایمیل و نامه‌ی رسمی",
+  "Formal Speaking and Etiquette": "گفتار رسمی و آداب معاشرت",
+  "Switching Between Formal and Informal": "جابه‌جایی بین لحن رسمی و غیررسمی",
 };
 
 // 🌍 نامِ موضوع‌ها به زبان‌های رابط — ترتیبِ فهرست: [ar, de, es, fr]
@@ -358,7 +362,11 @@ const Map<String, List<String>> _kTopicTr = {
   "Complaining Effectively": ["تقديم الشكاوى بفعالية", "Wirkungsvoll reklamieren", "Reclamar con eficacia", "Se plaindre efficacement"],
   "Appealing a Grade": ["الاعتراض على الدرجة", "Gegen eine Note Widerspruch einlegen", "Apelar una calificación", "Contester une note"],
   "Travelling Between Cities and Airport Problems": ["السفر بين المدن ومشكلات المطار", "Reisen zwischen Städten und Probleme am Flughafen", "Viajar entre ciudades y problemas en el aeropuerto", "Voyager entre villes et problèmes à l'aéroport"],
-  "Phone Calls with Customer Service": ["المكالمات الهاتفية مع خدمة العملاء", "Telefonate mit dem Kundenservice", "Llamadas con atención al cliente", "Appels avec le service client"],
+  "Phone Calls with Customer Service": ["المكالمات الهاتفية مع خدمة العملاء", "Telefonate mit dem Kundenservice", "Llamadas con atención al cliente", "Appels avec le service client"],  "Informal Chat with Friends": ["الدردشة غير الرسمية مع الأصدقاء", "Lockeres Gespräch mit Freunden", "Charla informal con amigos", "Discussion informelle entre amis"],
+  "Resignation, Contract Renewal and Appraisal": ["الاستقالة وتجديد العقد وتقييم الأداء", "Kündigung, Vertragsverlängerung und Mitarbeitergespräch", "Dimisión, renovación de contrato y evaluación", "Démission, renouvellement de contrat et évaluation"],
+  "Formal Emails and Letters": ["الرسائل والبريد الإلكتروني الرسمي", "Formelle E-Mails und Briefe", "Correos y cartas formales", "E-mails et lettres formels"],
+  "Formal Speaking and Etiquette": ["الحديث الرسمي وآداب اللياقة", "Formelles Sprechen und Etikette", "Hablar con formalidad y protocolo", "Expression formelle et savoir-vivre"],
+  "Switching Between Formal and Informal": ["التبديل بين الأسلوب الرسمي وغير الرسمي", "Zwischen formell und informell wechseln", "Cambiar entre registro formal e informal", "Passer du registre formel à l'informel"],
 };
 
 /// نامِ نمایشیِ موضوع. [uiLang] کدِ زبانِ رابط (مثلاً 'fa' یا 'en').
