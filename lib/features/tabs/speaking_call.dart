@@ -730,6 +730,33 @@ class PersonaStore {
     return null;
   }
 
+  /// 🎥 موضوعِ بحثِ هر مکالمه (ویدیو/ترجمه‌ی زنده/متنِ ذره‌بین)؛ با عوض شدنِ اواتار عوض نمی‌شود.
+  static String? topicFor(LocalStorage ls, String sessionId) {
+    final t = _read(ls)['topics'];
+    if (t is Map) {
+      final v = t[sessionId];
+      if (v is String && v.isNotEmpty) return v;
+    }
+    return null;
+  }
+
+  static void setTopic(LocalStorage ls, String sessionId, String topic) {
+    if (sessionId.isEmpty || topic.isEmpty || topicFor(ls, sessionId) == topic) {
+      return;
+    }
+    final m = _read(ls);
+    final t = m['topics'] is Map
+        ? Map<String, dynamic>.from(m['topics'] as Map)
+        : <String, dynamic>{};
+    t.remove(sessionId);
+    t[sessionId] = topic;
+    while (t.length > 8) {
+      t.remove(t.keys.first); // فقط چند بحثِ آخر نگه داشته می‌شود
+    }
+    m['topics'] = t;
+    _write(ls, m);
+  }
+
   static void setForSession(LocalStorage ls, String sessionId, String pid) {
     if (sessionId.isEmpty || forSession(ls, sessionId) == pid) return;
     final m = _read(ls);

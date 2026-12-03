@@ -1201,7 +1201,9 @@ class _ChatPaneState extends ConsumerState<_ChatPane> {
       _syncedAt = s?.updatedAt;
       _tag = s?.tag ?? '';
       _tagTitle = s?.title ?? '';
-      _persona = PersonaStore.byId(ls, PersonaStore.forSession(ls, _sessionId));
+      _persona = _withTopic(
+          PersonaStore.byId(ls, PersonaStore.forSession(ls, _sessionId)),
+          PersonaStore.topicFor(ls, _sessionId));
       return;
     }
     _autoReadOn = ls.readJson(_kAutoReadKey)['on'] == true;
@@ -1215,8 +1217,10 @@ class _ChatPaneState extends ConsumerState<_ChatPane> {
     final raw = ls.readJson(_kChatKey);
     _sessionId = (raw['sessionId'] ?? '').toString();
     if (_sessionId.isEmpty) _sessionId = _newId();
-    _persona = PersonaStore.byId(
-        ls, PersonaStore.forSession(ls, _sessionId) ?? PersonaStore.activeId(ls));
+    _persona = _withTopic(
+        PersonaStore.byId(ls,
+            PersonaStore.forSession(ls, _sessionId) ?? PersonaStore.activeId(ls)),
+        PersonaStore.topicFor(ls, _sessionId));
     _messages = _load();
     final hs = _HistoryStore.find(ls, _sessionId);
     _inHistory = hs != null;
@@ -1243,6 +1247,17 @@ class _ChatPaneState extends ConsumerState<_ChatPane> {
     WidgetsBinding.instance.addPostFrameCallback((_) => _onVideoLaunch());
   }
 
+  /// 🎥 موضوعِ بحث روی هر اواتاری که انتخاب شود می‌نشیند (شخصیتِ خودِ بحث همان است).
+  AiPersona _withTopic(AiPersona p, String? topic) =>
+      (topic == null || topic.isEmpty || p.id == VideoPractice.personaId)
+          ? p
+          : p.copyWith(scenario: topic);
+
+  /// مکالمه‌ی فعلی «بحث درباره‌ی ویدیو/ترجمه‌ی زنده/ذره‌بین» است؟
+  bool get _topicPersona =>
+      _persona.id == VideoPractice.personaId ||
+      PersonaStore.topicFor(ref.read(localStorageProvider), _sessionId) != null;
+
   /// 🎥 گفتگوی تازه با شخصیتِ موقتِ ویدیو + وصل‌کردنِ فوریِ ویدیو کال. گفتگوهای قبلی می‌مانند.
   void _onVideoLaunch() {
     if (!mounted || _embedded) return;
@@ -1261,6 +1276,12 @@ class _ChatPaneState extends ConsumerState<_ChatPane> {
       // 🎬 «بحث درباره‌ی این ویدیو»: با اولین پیام (حتی فقط شروعِ AI) خودکار در تاریخچه ذخیره می‌شود و برچسب «بحث» می‌خورد
       _tag = l.discuss ? 'discuss' : '';
       _tagTitle = l.discuss ? l.title : '';
+      // 🎥 موضوعِ بحث (ویدیو/ترجمه‌ی زنده/ذره‌بین) به همین مکالمه بسته می‌شود تا با عوضِ اواتار عوض نشود
+      if (l.topic.isNotEmpty) {
+        PersonaStore.setTopic(
+            ref.read(localStorageProvider), _sessionId, l.topic);
+        setState(() => _persona = _withTopic(p, l.topic));
+      }
       // _callMode تا پیش از اجرای _chatOpener (پس‌فریم) true می‌شود و آن را رد می‌کند
       setState(() => _callNonce++);
       _setCallMode(true);
@@ -1496,7 +1517,7 @@ class _ChatPaneState extends ConsumerState<_ChatPane> {
     // 🎥 گفتگوی «تمرین از ویدیو» خودکار در تاریخچه ذخیره می‌شود (بدون زدنِ دکمه‌ی ذخیره)
     if (!_embedded &&
         !_inHistory &&
-        _persona.id == VideoPractice.personaId &&
+        _topicPersona &&
         (_hasUserMsg ||
             (_tag == 'discuss' && _messages.any((m) => !m.isWelcome)))) {
       _inHistory = true;
@@ -2525,8 +2546,15 @@ Now respond to: "$sentence"
     final p = PersonaStore.byId(ls, picked ?? _persona.id);
     PersonaStore.setActive(ls, p.id);
     if (_inHistory) PersonaStore.setForSession(ls, _sessionId, p.id);
+    // 🎥 در بحثِ ویدیو/ترجمه‌ی زنده/ذره‌بین، با عوضِ اواتار موضوعِ بحث عوض نمی‌شود
+    final topic = _persona.id == VideoPractice.personaId
+        ? _persona.scenario
+        : PersonaStore.topicFor(ls, _sessionId);
+    if (topic != null && topic.isNotEmpty) {
+      PersonaStore.setTopic(ls, _sessionId, topic);
+    }
     setState(() {
-      _persona = p;
+      _persona = _withTopic(p, topic);
       if (_messages.every((m) => m.isWelcome)) {
         _messages = _freshMessages(_activeLang());
       }
@@ -3375,7 +3403,7 @@ Now respond to: "$sentence"
     // 🎲 شروعِ تازه: سلام و احوال‌پرسی از بانکِ ذخیره‌شده (بدونِ AI)؛ کاربر «جدید» را
     // انتخاب کرده پس همیشه می‌گوید. بدونِ پرسش: رندوم و غیرقابل‌پیش‌بینی (گاهی منتظر می‌ماند).
     // 🎥 شخصیتِ «تمرین از ویدیو»: سلامِ عمومیِ بانک نه؛ باید از همان موضوعِ ویدیو شروع شود
-    final bool videoPersona = _persona.id == VideoPractice.personaId;
+    final bool videoPersona = _topicPersona;
     if ((_introSeen || real.isNotEmpty) && !videoPersona) {
       if (!askedNew && math.Random().nextInt(100) >= 85) return null;
       final sid = _sessionId;

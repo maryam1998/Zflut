@@ -203,11 +203,15 @@ class VideoPracticeLaunch {
 
   /// عنوانِ ویدیو (برای نمایش در تاریخچه).
   final String title;
+
+  /// موضوعِ بحث (متنِ موقعیت): با هر اواتاری که کاربر انتخاب کند همین می‌ماند.
+  final String topic;
   const VideoPracticeLaunch({
     required this.personaId,
     required this.lang,
     this.discuss = false,
     this.title = '',
+    this.topic = '',
   });
 }
 
@@ -266,10 +270,19 @@ class _VideoPracticeHostState extends State<VideoPracticeHost> {
       final p = lesson != null
           ? VideoLessonPersona.build(lesson)
           : VideoPractice.buildPersona(req);
-      PersonaStore.upsert(ls, p);
-      PersonaStore.setActive(ls, p.id);
+      // 🎥 بحث: اگر کاربر اواتارِ دیگری انتخاب کرده همان اواتار با همین موضوع تماس می‌گیرد
+      // (اواتارِ ذخیره‌شده‌اش دست نمی‌خورد)؛ وگرنه Maya.
+      final own = lesson == null ? PersonaStore.active(ls) : null;
+      final useOwn = own != null &&
+          own.id != VideoPractice.personaId &&
+          own.id != AiPersona.jimmyId;
+      if (!useOwn) {
+        PersonaStore.upsert(ls, p);
+        PersonaStore.setActive(ls, p.id);
+      }
       VideoPractice.launch.value = VideoPracticeLaunch(
-        personaId: p.id,
+        personaId: useOwn ? own!.id : p.id,
+        topic: lesson == null ? p.scenario : '',
         lang: lesson != null ? lesson.lang : req.lang,
         discuss: lesson == null,
         title: lesson == null
