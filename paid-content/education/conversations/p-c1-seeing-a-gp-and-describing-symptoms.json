@@ -1,0 +1,285 @@
+{
+ "topic": "Seeing a GP and Describing Symptoms",
+ "scenarios": [
+  {
+   "scenario": "Registering with a GP surgery",
+   "context": "A new student registers with a local doctor's surgery at the front desk.",
+   "speakerA": [
+    {
+     "en": "Hello. I've recently moved to the area, and I'd like to register as a patient at this surgery, please.",
+     "level": "C1"
+    },
+    {
+     "en": "Yes, it's on the form. I'm living in university accommodation, just a ten-minute walk from here.",
+     "level": "C1"
+    },
+    {
+     "en": "I've brought my passport and a letter from the university. Will that be acceptable?",
+     "level": "C1"
+    },
+    {
+     "en": "I take nothing regularly, but I have an old prescription from my home country. Should I mention it?",
+     "level": "C1"
+    },
+    {
+     "en": "I'll do that. How soon will I be able to book an appointment once I'm registered?",
+     "level": "C1"
+    },
+    {
+     "en": "Wonderful. And do you offer any services specifically for students, such as vaccinations?",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Of course. Are you within our catchment area? Could you tell me your postcode, please?",
+     "level": "C1"
+    },
+    {
+     "en": "That's well within our area. Do you have any ID and proof of address with you, such as your student card or tenancy agreement?",
+     "level": "C1"
+    },
+    {
+     "en": "Yes, that's fine. We'll also ask you to complete a short registration form, including any medication you're currently taking.",
+     "level": "C1"
+    },
+    {
+     "en": "Please do, and bring any medical records you have, ideally with a translation. It helps the doctor understand your history.",
+     "level": "C1"
+    },
+    {
+     "en": "Your registration should be confirmed within a week, and you'll receive a text message. After that, you can book online or by phone.",
+     "level": "C1"
+    },
+    {
+     "en": "We do. There's a student health clinic on Tuesdays, and the nurse can advise you about vaccinations and general health checks.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Booking an urgent appointment",
+   "context": "A patient phones the surgery and explains the problem to the receptionist.",
+   "speakerA": [
+    {
+     "en": "Good morning. I'd like to book an appointment with a doctor as soon as possible, please. I've been feeling really unwell since the weekend.",
+     "level": "C1"
+    },
+    {
+     "en": "I've had a high temperature, a sore throat and a persistent cough, and I'm exhausted.",
+     "level": "C1"
+    },
+    {
+     "en": "No, nothing like that. It's just that I can't seem to shake it off, and the symptoms are getting worse each day.",
+     "level": "C1"
+    },
+    {
+     "en": "That would be perfect. Do I need to bring anything specific with me?",
+     "level": "C1"
+    },
+    {
+     "en": "Of course. What happens if I'm running late? My lecture finishes at four.",
+     "level": "C1"
+    },
+    {
+     "en": "Understood. I'll leave early, and thank you for fitting me in at such short notice.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm sorry to hear that. Could you briefly tell me what the problem is, so that I can assess how urgent it is?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. Are you having any difficulty breathing, or any chest pain?",
+     "level": "C1"
+    },
+    {
+     "en": "In that case, I can offer you an appointment this afternoon at ten past four. Would that suit you?",
+     "level": "C1"
+    },
+    {
+     "en": "Just your patient number and a list of any medication you're taking. And please wear a mask when you arrive.",
+     "level": "C1"
+    },
+    {
+     "en": "If you're more than ten minutes late, we may have to rebook you, so do ring ahead if there's a delay.",
+     "level": "C1"
+    },
+    {
+     "en": "You're welcome. If your symptoms worsen before then, call back or contact the emergency service straight away.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Describing symptoms to the doctor",
+   "context": "A patient explains their symptoms, and the doctor asks follow-up questions.",
+   "speakerA": [
+    {
+     "en": "Thank you for seeing me. For about five days I've had a sore throat and a dry cough that keeps me up at night.",
+     "level": "C1"
+    },
+    {
+     "en": "Yes, around thirty-eight degrees at the beginning, though it's come down a little. I've also been feeling dizzy when I stand up.",
+     "level": "C1"
+    },
+    {
+     "en": "Not really. My appetite has gone, and I've been struggling to swallow anything solid.",
+     "level": "C1"
+    },
+    {
+     "en": "Is that serious? I've got a presentation next week, and I can't afford to be ill for long.",
+     "level": "C1"
+    },
+    {
+     "en": "Will the results take long? I'm anxious to know whether I need antibiotics.",
+     "level": "C1"
+    },
+    {
+     "en": "Understood. Should I stay away from lectures until the results come back?",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I see. Have you had a temperature, and if so, did you measure it?",
+     "level": "C1"
+    },
+    {
+     "en": "And are you eating and drinking normally? Dizziness can be a sign that you're dehydrated.",
+     "level": "C1"
+    },
+    {
+     "en": "Let me examine your throat. Please open wide. It's quite inflamed, and the glands in your neck are swollen.",
+     "level": "C1"
+    },
+    {
+     "en": "It doesn't look serious. It seems to be an infection, but I'd like to find out whether it's viral or bacterial, so I'll take a swab.",
+     "level": "C1"
+    },
+    {
+     "en": "Usually two to three days. In the meantime, rest, drink plenty of fluids, and take paracetamol for the fever and the pain.",
+     "level": "C1"
+    },
+    {
+     "en": "I'd advise it, at least until the fever has gone, and I can give you a note for the university if you need one.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Understanding a prescription",
+   "context": "The doctor explains the treatment, the dosage and the possible side effects to a patient.",
+   "speakerA": [
+    {
+     "en": "The swab has come back, and it shows a bacterial infection, so I'm going to prescribe you a course of antibiotics.",
+     "level": "C1"
+    },
+    {
+     "en": "One tablet three times a day, with food, for seven days. It's important to finish the whole course, even if you feel better.",
+     "level": "C1"
+    },
+    {
+     "en": "Some people experience nausea or an upset stomach. If you develop a rash or any swelling of the face, stop taking them and contact us immediately.",
+     "level": "C1"
+    },
+    {
+     "en": "It's best to avoid alcohol, and you should space the tablets evenly through the day, so set an alarm on your phone as a reminder.",
+     "level": "C1"
+    },
+    {
+     "en": "That's fine, but take them a couple of hours apart. If your symptoms haven't improved within three days, please book a follow-up.",
+     "level": "C1"
+    },
+    {
+     "en": "No, it's been sent electronically to the pharmacy of your choice. Just give them your name and date of birth.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "That's a relief, in a way. How should I take them, and for how long?",
+     "level": "C1"
+    },
+    {
+     "en": "Understood. Are there any side effects I should watch out for?",
+     "level": "C1"
+    },
+    {
+     "en": "Should I avoid anything while I'm on them, such as alcohol or certain foods?",
+     "level": "C1"
+    },
+    {
+     "en": "Good idea. I'm also taking vitamin supplements. Is it safe to carry on with those?",
+     "level": "C1"
+    },
+    {
+     "en": "I will. Where do I collect the prescription from? Do I have to bring a paper form?",
+     "level": "C1"
+    },
+    {
+     "en": "Brilliant. Thank you for explaining everything so clearly. I really appreciate it.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Collecting medicine at the pharmacy",
+   "context": "A patient collects a prescription and asks the pharmacist for advice.",
+   "speakerA": [
+    {
+     "en": "Good afternoon. I'm here to collect my prescription from the surgery on the high street.",
+     "level": "C1"
+    },
+    {
+     "en": "Of course. It's the student accommodation on Mill Road, flat twelve.",
+     "level": "C1"
+    },
+    {
+     "en": "Please do. The doctor mentioned taking them with food, but I wasn't sure whether that meant during or after a meal.",
+     "level": "C1"
+    },
+    {
+     "en": "I have paracetamol at home, but would a throat spray help with the soreness?",
+     "level": "C1"
+    },
+    {
+     "en": "Good to know. Is it expensive? I'm on a student budget and wasn't sure about prescription charges.",
+     "level": "C1"
+    },
+    {
+     "en": "I'll check. Thank you for your help, and for being so patient with my questions.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Let me have a look. Could you confirm your full name and your address, please?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. Here are your antibiotics, and I'd like to go through the instructions with you, if that's all right.",
+     "level": "C1"
+    },
+    {
+     "en": "Just after eating, ideally. Otherwise they can upset your stomach. Do you need anything for the pain or the fever as well?",
+     "level": "C1"
+    },
+    {
+     "en": "It might offer some temporary relief. Just don't use it more often than the label says, and keep drinking warm fluids.",
+     "level": "C1"
+    },
+    {
+     "en": "Prescriptions are charged at a fixed rate, but you may be exempt depending on your age and circumstances, so it's worth checking online.",
+     "level": "C1"
+    },
+    {
+     "en": "Not at all. If you feel worse, or develop a rash, stop the course and call your doctor straight away.",
+     "level": "C1"
+    }
+   ]
+  }
+ ]
+}

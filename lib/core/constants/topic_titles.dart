@@ -231,6 +231,9 @@ const Map<String, String> _kSecondaryFa = {
   "Cooking in a Shared Kitchen": "آشپزی در آشپزخانه‌ی مشترک",
   "Living with Flatmates": "زندگی با هم‌خانه‌ها",
   "Opening a Bank Account and Managing Money": "افتتاح حساب بانکی و مدیریت پول",
+  "Enrolment, Visa and Registration": "ثبت‌نام، ویزا و امور اداری دانشگاه",
+  "Asking for an Extension": "درخواست تمدید مهلت",
+  "Seeing a GP and Describing Symptoms": "رفتن پیش پزشک عمومی و توصیف علائم",
 };
 
 // 🌍 نامِ موضوع‌ها به زبان‌های رابط — ترتیبِ فهرست: [ar, de, es, fr]
@@ -333,6 +336,9 @@ const Map<String, List<String>> _kTopicTr = {
   "Cooking in a Shared Kitchen": ["الطبخ في مطبخ مشترك", "Kochen in einer Gemeinschaftsküche", "Cocinar en una cocina compartida", "Cuisiner dans une cuisine partagée"],
   "Living with Flatmates": ["العيش مع زملاء السكن", "Zusammenleben in einer WG", "Vivir con compañeros de piso", "Vivre en colocation"],
   "Opening a Bank Account and Managing Money": ["فتح حساب مصرفي وإدارة الأموال", "Ein Bankkonto eröffnen und Geld verwalten", "Abrir una cuenta bancaria y gestionar el dinero", "Ouvrir un compte bancaire et gérer son argent"],
+  "Enrolment, Visa and Registration": ["التسجيل والتأشيرة والشؤون الإدارية", "Einschreibung, Visum und Anmeldung", "Matrícula, visado y registro", "Inscription, visa et démarches administratives"],
+  "Asking for an Extension": ["طلب تمديد الموعد النهائي", "Um eine Fristverlängerung bitten", "Pedir una prórroga", "Demander un délai supplémentaire"],
+  "Seeing a GP and Describing Symptoms": ["زيارة الطبيب العام ووصف الأعراض", "Beim Hausarzt: Symptome beschreiben", "Ir al médico de cabecera y describir síntomas", "Consulter un médecin généraliste et décrire ses symptômes"],
 };
 
 /// نامِ نمایشیِ موضوع. [uiLang] کدِ زبانِ رابط (مثلاً 'fa' یا 'en').

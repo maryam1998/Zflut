@@ -1,0 +1,285 @@
+{
+ "topic": "Enrolment, Visa and Registration",
+ "scenarios": [
+  {
+   "scenario": "Enrolling at the registration office",
+   "context": "A new student completes enrolment at the registration desk and collects a student card.",
+   "speakerA": [
+    {
+     "en": "Good morning. I received an email saying I need to complete my enrolment in person before the end of the week.",
+     "level": "C1"
+    },
+    {
+     "en": "Of course. I've brought my passport and the offer letter, in case you need it.",
+     "level": "C1"
+    },
+    {
+     "en": "Oh, I thought my scholarship covered that. Do I need to submit anything else to clear the hold?",
+     "level": "C1"
+    },
+    {
+     "en": "I'll ask them to send it straight away. In the meantime, can I still get my student card and access to the library?",
+     "level": "C1"
+    },
+    {
+     "en": "Certainly. And when will I be able to see my timetable and choose my modules?",
+     "level": "C1"
+    },
+    {
+     "en": "That's very helpful. I'll sort the letter out this afternoon and come back if there's any problem.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "That's right. Could you give me your student number, please, along with your passport or another form of photo ID?",
+     "level": "C1"
+    },
+    {
+     "en": "The passport is enough, thank you. I can see your record here, but there's a hold on it because your tuition fee hasn't been confirmed yet.",
+     "level": "C1"
+    },
+    {
+     "en": "Only a letter from the scholarship body confirming the amount. If you email it to us today, we can lift the hold within twenty-four hours.",
+     "level": "C1"
+    },
+    {
+     "en": "We can issue a temporary card now, and it will be upgraded as soon as your enrolment is complete. Please look at the camera for the photograph.",
+     "level": "C1"
+    },
+    {
+     "en": "You'll find them in the student portal once you're fully enrolled, and module selection closes at the end of the second week.",
+     "level": "C1"
+    },
+    {
+     "en": "Please do. And do keep your registration confirmation safe, as you'll need it for your bank and for any visa queries.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Asking an adviser about visa conditions",
+   "context": "An international student asks the immigration adviser about work hours and extending a visa.",
+   "speakerA": [
+    {
+     "en": "Thank you for seeing me at such short notice. I wanted to check what my visa allows in terms of part-time work.",
+     "level": "C1"
+    },
+    {
+     "en": "That's what I assumed, but a friend told me the limit is different for postgraduate students. Is there any distinction?",
+     "level": "C1"
+    },
+    {
+     "en": "Understood. Another question: my course may be extended by a term if I need extra time for my dissertation. Would my visa still be valid?",
+     "level": "C1"
+    },
+    {
+     "en": "How early should I start that process? I don't want to risk any gap in my status.",
+     "level": "C1"
+    },
+    {
+     "en": "That's worrying. Could you tell me which documents I'd need, so that I can gather them in good time?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. I'll book a follow-up appointment once my supervisor has confirmed the dates.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Of course. Let me have a look at your conditions. During term time the usual limit is twenty hours a week, but the exact figure is printed on your permit.",
+     "level": "C1"
+    },
+    {
+     "en": "It can vary with your course type, so I'd always rely on the wording of the document itself rather than on what other students say.",
+     "level": "C1"
+    },
+    {
+     "en": "Not automatically. You'd need to apply for an extension before your current permission expires, and the application has to be supported by the university.",
+     "level": "C1"
+    },
+    {
+     "en": "Ideally at least two months in advance. If you leave it too late, you could find yourself without permission to stay, which is a serious problem.",
+     "level": "C1"
+    },
+    {
+     "en": "Your passport, your current permit, a letter from your supervisor confirming the new end date, and evidence that you can support yourself financially.",
+     "level": "C1"
+    },
+    {
+     "en": "Good plan. Do bear in mind that I can explain the rules, but I can't submit the application on your behalf, so please read every form carefully.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Changing a module after the deadline",
+   "context": "A student asks the academic office to swap one module for another after the deadline has passed.",
+   "speakerA": [
+    {
+     "en": "I'd like to change one of my modules, if possible. I realise the deadline was last Friday, but I've only just discovered a clash.",
+     "level": "C1"
+    },
+    {
+     "en": "I've enrolled on Advanced Statistics, which overlaps with my compulsory seminar every Wednesday afternoon.",
+     "level": "C1"
+    },
+    {
+     "en": "Yes, Research Methods, which runs on Thursday mornings. I've already checked that there are places left.",
+     "level": "C1"
+    },
+    {
+     "en": "I've emailed both of them, but I haven't heard back yet. Is there anything I can do to speed it up?",
+     "level": "C1"
+    },
+    {
+     "en": "That's sensible. Will there be any consequence for the credits I need this semester?",
+     "level": "C1"
+    },
+    {
+     "en": "That's a relief. I'll fill in the form now and send you the confirmation emails by this evening.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Let me see. Which modules are involved, and what exactly is the problem with your timetable?",
+     "level": "C1"
+    },
+    {
+     "en": "That's a genuine clash, so I can understand why you'd want to switch. Do you have another module in mind?",
+     "level": "C1"
+    },
+    {
+     "en": "I can see that there are. However, a change after the deadline requires approval from the module leader and your course director.",
+     "level": "C1"
+    },
+    {
+     "en": "If you complete this change form and attach their emails, I can submit it as a priority. In the meantime, attend both classes.",
+     "level": "C1"
+    },
+    {
+     "en": "As long as the new module carries the same number of credits, your total stays the same. Both are worth fifteen.",
+     "level": "C1"
+    },
+    {
+     "en": "Perfect. You'll receive a notification as soon as it's approved, and your timetable will update automatically.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Requesting an official letter",
+   "context": "A student asks the office for a letter proving their enrolment, for a bank and a landlord.",
+   "speakerA": [
+    {
+     "en": "Hello. I need an official letter confirming that I'm a registered student. My bank has asked for one.",
+     "level": "C1"
+    },
+    {
+     "en": "My landlord wants one as well, and I may need it for a council tax exemption.",
+     "level": "C1"
+    },
+    {
+     "en": "Could it also mention that I'm on a one-year programme? The bank is rather particular about that.",
+     "level": "C1"
+    },
+    {
+     "en": "General would be better, as I'll use it more than once. How long will it take to produce?",
+     "level": "C1"
+    },
+    {
+     "en": "A PDF would be ideal. Do institutions generally accept an electronic copy, though?",
+     "level": "C1"
+    },
+    {
+     "en": "Excellent. Please send it to my university email, and thank you for being so efficient.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "That's easy enough to arrange. Is it for the bank only, or will the letter be needed for other purposes as well?",
+     "level": "C1"
+    },
+    {
+     "en": "Then I'd recommend a standard enrolment verification letter. It states your course, your start and end dates and your full-time status.",
+     "level": "C1"
+    },
+    {
+     "en": "Yes, we can include the duration. Would you like it addressed to a specific organisation, or as a general 'to whom it may concern'?",
+     "level": "C1"
+    },
+    {
+     "en": "We usually issue it within two working days. You can collect it here, or we can send you a signed PDF.",
+     "level": "C1"
+    },
+    {
+     "en": "Most do, provided it carries the university stamp and a verification link. If anyone refuses, come back and we'll print a hard copy.",
+     "level": "C1"
+    },
+    {
+     "en": "You're welcome. It should reach you by Thursday, but let me know if there's any delay.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Resolving a registration problem",
+   "context": "A student discovers a block on their account and works out which documents are missing.",
+   "speakerA": [
+    {
+     "en": "Excuse me, I've just tried to log in to the student portal, and it says my registration is incomplete. Can you tell me what's wrong?",
+     "level": "C1"
+    },
+    {
+     "en": "I submitted my degree certificate in September. I even have the confirmation email, if that helps.",
+     "level": "C1"
+    },
+    {
+     "en": "Nobody told me a certified translation was required. How can I put that right quickly?",
+     "level": "C1"
+    },
+    {
+     "en": "In the meantime, will I be barred from my lectures, or can I carry on attending?",
+     "level": "C1"
+    },
+    {
+     "en": "I have an assignment due in ten days, so that's a worry. Could I be given temporary access?",
+     "level": "C1"
+    },
+    {
+     "en": "I'll aim for the end of next week. Thank you for being so understanding; I was starting to panic.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Let me check your file. It looks as though your proof of qualifications hasn't been verified, and that automatically blocks the account.",
+     "level": "C1"
+    },
+    {
+     "en": "It does, thank you. The certificate was uploaded, but the translation wasn't certified, so the admissions team couldn't approve it.",
+     "level": "C1"
+    },
+    {
+     "en": "You'll need an official translator to stamp the document. Then you can upload it to the portal, or bring it in person.",
+     "level": "C1"
+    },
+    {
+     "en": "You can attend, but you won't be able to access the online materials or submit coursework until the block is lifted.",
+     "level": "C1"
+    },
+    {
+     "en": "I can request a short-term exception for you, provided you give me a date by which the translation will be ready.",
+     "level": "C1"
+    },
+    {
+     "en": "Not at all. It's a common problem, and we'll sort it out together. I'll make a note on your file straight away.",
+     "level": "C1"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,285 @@
+{
+ "topic": "Asking for an Extension",
+ "scenarios": [
+  {
+   "scenario": "Asking a tutor for an extension",
+   "context": "A student speaks to a module tutor shortly before a deadline.",
+   "speakerA": [
+    {
+     "en": "Do you have a moment? I wanted to ask whether there's any possibility of an extension on the essay due on Friday.",
+     "level": "C1"
+    },
+    {
+     "en": "That's what makes it so frustrating. I've been dealing with a family emergency abroad, and I lost almost two weeks of working time.",
+     "level": "C1"
+    },
+    {
+     "en": "I've finished the research and a rough outline, but the writing itself is barely begun. I'd rather submit something good late than something rushed on time.",
+     "level": "C1"
+    },
+    {
+     "en": "What would the formal process involve? I'm not familiar with the regulations.",
+     "level": "C1"
+    },
+    {
+     "en": "I can provide a flight confirmation and a message from my relatives. Would that suffice?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you so much. I'll submit the form this afternoon, and I'll keep working on the essay in the meantime.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Come in and sit down. May I ask what's happened? You've handed in everything on time until now.",
+     "level": "C1"
+    },
+    {
+     "en": "I'm sorry to hear that. Have you managed to make any progress on the essay at all?",
+     "level": "C1"
+    },
+    {
+     "en": "That's a mature attitude. Normally, I can't grant extensions myself, but I can support an application through the formal process.",
+     "level": "C1"
+    },
+    {
+     "en": "You'd complete a form explaining the circumstances and attach some evidence, for example a letter or a travel document.",
+     "level": "C1"
+    },
+    {
+     "en": "That should be fine. I'll write a brief note supporting your request, so the panel knows that your work has been consistent.",
+     "level": "C1"
+    },
+    {
+     "en": "Good. Don't stop writing, because a decision isn't guaranteed, and I'd hate you to be left with nothing on Friday.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Explaining extenuating circumstances",
+   "context": "A student describes their circumstances and the supporting evidence to a student services adviser.",
+   "speakerA": [
+    {
+     "en": "I've been advised to come and see you about extenuating circumstances. I'm not sure how much detail I'm expected to give.",
+     "level": "C1"
+    },
+    {
+     "en": "I see. In short, I was unwell for three weeks, and during that time I missed two seminars and a tight deadline.",
+     "level": "C1"
+    },
+    {
+     "en": "Yes, I have a certificate dated on the first day of my illness, and a follow-up note as well.",
+     "level": "C1"
+    },
+    {
+     "en": "Is there a time limit for submitting a claim? I didn't realise I'd need to act so quickly.",
+     "level": "C1"
+    },
+    {
+     "en": "I was too unwell to think about paperwork, so I'll say exactly that. Will the panel treat the information confidentially?",
+     "level": "C1"
+    },
+    {
+     "en": "That's reassuring. I'll complete the form tonight and attach both certificates.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "You only need to share what you're comfortable with. The panel mostly needs to understand how the situation affected your studies.",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. Did you see a doctor during that period? A medical note usually carries the most weight.",
+     "level": "C1"
+    },
+    {
+     "en": "That's ideal. The dates matter, because the panel must see that the problem overlapped with the assessment period.",
+     "level": "C1"
+    },
+    {
+     "en": "Normally, within seven days of the deadline, but late claims can be considered if you explain why you couldn't apply sooner.",
+     "level": "C1"
+    },
+    {
+     "en": "Yes. Only the committee members see the evidence, and your tutors are told simply whether the claim was accepted.",
+     "level": "C1"
+    },
+    {
+     "en": "Do keep copies of everything, and email me if you have any questions while you're filling it in.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Negotiating a new deadline",
+   "context": "A student and a tutor agree on a revised deadline and on what should be submitted before it.",
+   "speakerA": [
+    {
+     "en": "Thank you for approving my request. I wanted to confirm exactly what the new deadline is and how it works.",
+     "level": "C1"
+    },
+    {
+     "en": "Will there be any penalty on the mark, or has the lateness been excused entirely?",
+     "level": "C1"
+    },
+    {
+     "en": "That's a weight off my mind. Might it be possible to hand in a draft earlier, to get your feedback before the final version?",
+     "level": "C1"
+    },
+    {
+     "en": "I can manage that. Would you prefer a complete draft, or are you happy with a detailed outline and the main argument?",
+     "level": "C1"
+    },
+    {
+     "en": "Understood. If I run into trouble again, should I contact you or go through the office?",
+     "level": "C1"
+    },
+    {
+     "en": "I'll remember that. Thank you for being so flexible; it's made a real difference.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "You've been granted a seven-day extension, so the revised deadline is the following Friday at noon.",
+     "level": "C1"
+    },
+    {
+     "en": "Since the panel accepted your circumstances, no penalty will be applied. The submission is treated as being on time.",
+     "level": "C1"
+    },
+    {
+     "en": "I'm happy to look at a draft, provided it reaches me at least three days before the deadline, so I have time to read it carefully.",
+     "level": "C1"
+    },
+    {
+     "en": "A complete introduction and one full section would be ideal. That would show me your style and the direction of the argument.",
+     "level": "C1"
+    },
+    {
+     "en": "Both, ideally. Tell me early, because it's far easier to arrange something a week before a deadline than on the day itself.",
+     "level": "C1"
+    },
+    {
+     "en": "You're welcome. Just make sure the extra time is used wisely, and don't be tempted to exceed the word count.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Chasing a pending request by phone",
+   "context": "A student phones the faculty office to check on an extension request that is still pending.",
+   "speakerA": [
+    {
+     "en": "Good afternoon. I submitted an extension request three days ago, and I haven't received any confirmation. Could you check its status?",
+     "level": "C1"
+    },
+    {
+     "en": "It's 2045871, and the module is Contemporary Economics. The assessment deadline is on Monday, so time is rather tight.",
+     "level": "C1"
+    },
+    {
+     "en": "That's odd. I uploaded it as a PDF. Could the file have been corrupted?",
+     "level": "C1"
+    },
+    {
+     "en": "I'll do that right away. Would it help if I also emailed a scanned copy directly to you?",
+     "level": "C1"
+    },
+    {
+     "en": "Done. When can I expect a decision, given that the deadline is so close?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you so much. I'd have missed this entirely if I hadn't called.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Certainly. May I have your student number, please, and the title of the module concerned?",
+     "level": "C1"
+    },
+    {
+     "en": "I can see your request. It's marked as incomplete, because the evidence you attached couldn't be opened.",
+     "level": "C1"
+    },
+    {
+     "en": "Possibly. If you resend it, preferably in a different format, I'll make sure it's reviewed today.",
+     "level": "C1"
+    },
+    {
+     "en": "Yes, please, and put the reference number in the subject line, so that it can be attached to your application.",
+     "level": "C1"
+    },
+    {
+     "en": "The panel meets tomorrow morning, so you should hear by the end of the day. We'll notify you by email.",
+     "level": "C1"
+    },
+    {
+     "en": "That's what we're here for. I'd advise you to keep working on the assignment in case the request is refused.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Responding to a refused request",
+   "context": "A student discusses their options with a tutor after an extension request is declined.",
+   "speakerA": [
+    {
+     "en": "I've just been told that my extension request was refused, and I'm not sure what to do. Could you advise me?",
+     "level": "C1"
+    },
+    {
+     "en": "It says the evidence didn't cover the dates of the deadline, so they couldn't see a direct link to the missed work.",
+     "level": "C1"
+    },
+    {
+     "en": "Can I appeal the decision, or is it final? The deadline is the day after tomorrow.",
+     "level": "C1"
+    },
+    {
+     "en": "So, realistically, I should submit whatever I've got on Friday?",
+     "level": "C1"
+    },
+    {
+     "en": "Is it worth explaining the situation in a short note on the cover page?",
+     "level": "C1"
+    },
+    {
+     "en": "That makes sense. Thank you; I feel a little less stranded now.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm sorry to hear that. Did the decision explain why the panel rejected it?",
+     "level": "C1"
+    },
+    {
+     "en": "That's quite common. It doesn't mean they doubt you; they simply need clearer documentation of the period concerned.",
+     "level": "C1"
+    },
+    {
+     "en": "You can ask for a review if you submit new evidence, but that would take several days, which won't help with this particular deadline.",
+     "level": "C1"
+    },
+    {
+     "en": "I'd say so. Submit your best work, and in parallel request a review. If it's upheld, the mark can be adjusted retrospectively.",
+     "level": "C1"
+    },
+    {
+     "en": "I wouldn't. The markers don't see circumstances, and it could look like making excuses. Keep it within the formal process.",
+     "level": "C1"
+    },
+    {
+     "en": "Good. Focus on the strongest sections, proofread carefully, and come and see me on Thursday for a final run-through if you'd like.",
+     "level": "C1"
+    }
+   ]
+  }
+ ]
+}
