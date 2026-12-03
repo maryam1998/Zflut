@@ -35,6 +35,7 @@ import '../../tabs/speaking_call.dart';
 // ═══════════════════════════════════════════════════════════════════
 
 const String _kLangsKey = 'zflut-word-voice-langs-v1';
+const String _kSkipSameKey = 'zflut-word-voice-skip-same-v1';
 
 class _P {
   final String lead; // آنچه AI قبل از این نوبت می‌گوید (می‌تواند خالی باشد)
@@ -128,6 +129,8 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
   // 🎧 «فقط گوش بده»: AI لغت ← معنی‌ها ← مثال‌ها را خودش می‌خواند؛ کاربر فقط می‌بیند و گوش می‌دهد
   bool _listen = false;
   bool _listenDone = false; // پیامِ پایان یک‌بار گفته شده
+  // 🎧 اگر ترجمه (یا زبانِ مقصد) با خودِ لغت یکی بود، اواتارِ دوم آن را نخواند (انتخابِ کاربر)
+  bool _skipSameTr = false;
   int _wi = 0;
   int _pi = 0;
   CallTurn? _lastTurn;
@@ -195,6 +198,10 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
   void initState() {
     super.initState();
     _persona = PersonaStore.builtIns.first;
+    try {
+      _skipSameTr =
+          ref.read(localStorageProvider).readString(_kSkipSameKey) == '1';
+    } catch (_) {}
     _pc = ProviderScope.containerOf(context, listen: false);
     _follow = PracticeFollow(_pc);
     widget.controller?.startTick.addListener(_onStartTick);
@@ -311,6 +318,7 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
     };
     var example = _withExample;
     var listen = _listen;
+    var skipSame = _skipSameTr;
     return showModalBottomSheet<({List<String> langs, bool example, bool listen})>(
       context: context,
       backgroundColor: c.paper,
@@ -439,6 +447,39 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
                           ],
                         ),
                       ),
+                      // 🎧 ترجمه‌ی هم‌شکلِ لغت را نخوان (شلوغ نشود)
+                      if (change ? _listen : listen)
+                        Container(
+                          margin: const EdgeInsets.only(bottom: 10),
+                          padding:
+                              const EdgeInsetsDirectional.fromSTEB(14, 4, 6, 4),
+                          decoration: BoxDecoration(
+                            color: skipSame ? c.goldSoft : c.surface,
+                            borderRadius: BorderRadius.circular(14),
+                            border: Border.all(
+                                color: skipSame ? c.gold : c.cardBorder),
+                          ),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  fa
+                                      ? 'اگر ترجمه با خودِ لغت یکی بود، نخوان'
+                                      : 'Skip the translation if it is the same as the word',
+                                  style: TextStyle(
+                                      color: c.ink,
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w700),
+                                ),
+                              ),
+                              Switch(
+                                value: skipSame,
+                                activeColor: c.gold,
+                                onChanged: (v) => setS(() => skipSame = v),
+                              ),
+                            ],
+                          ),
+                        ),
                       for (final code in codes)
                         Padding(
                           padding: const EdgeInsets.only(bottom: 8),
@@ -505,7 +546,15 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
                       ),
                       onPressed: chosen.isEmpty
                           ? null
-                          : () => Navigator.of(ctx).pop((
+                          : () {
+                              _skipSameTr = skipSame;
+                              try {
+                                unawaited(ref
+                                    .read(localStorageProvider)
+                                    .writeString(
+                                        _kSkipSameKey, skipSame ? '1' : '0'));
+                              } catch (_) {}
+                              Navigator.of(ctx).pop((
                                 // ترتیبِ انتخاب = ترتیبِ فهرست
                                 langs: [
                                   for (final x in codes)
@@ -513,7 +562,8 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
                                 ],
                                 example: example,
                                 listen: change ? _listen : listen,
-                              )),
+                              ));
+                            },
                       icon: Icon(
                           change ? Icons.check_rounded : Icons.videocam_rounded,
                           size: 20),
@@ -612,7 +662,11 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
     if (_listen) {
       final out = <_P>[_P(word, w.lang, '', w.lang, listenOnly: true)];
       // اواتارِ اول لغت را می‌گوید، اواتارِ دوم ترجمه را (حتی اگر زبان یا ترجمه با لغت یکی باشد)
-      final ls = [for (final l in _langs) l];
+      final ls = [
+        for (final l in _langs)
+          if (!(_skipSameTr && _sameLang(l, w.lang))) l
+      ];
+      final wk = _same(word);
       final trs = await Future.wait([
         for (final l in ls)
           _sameLang(l, w.lang)
@@ -622,6 +676,7 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
       for (var k = 0; k < ls.length; k++) {
         final t = trs[k].trim();
         if (t.isEmpty) continue;
+        if (_skipSameTr && wk.isNotEmpty && _same(t) == wk) continue;
         out.add(_P(t, ls[k], '', ls[k], listenOnly: true, second: true));
       }
       if (_withExample) {
@@ -763,9 +818,11 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
   /// همان لغت با زبان‌های جدید از اول تمرین می‌شود. true = تغییر کرد.
   Future<bool> _changeLangs() async {
     if (!mounted || !_mode) return false;
+    final skipBefore = _skipSameTr;
     final pick = await _pickLangs(change: true);
     if (pick == null || !mounted || !_mode) return false;
     final same = pick.example == _withExample &&
+        skipBefore == _skipSameTr &&
         pick.langs.length == _langs.length &&
         [for (var i = 0; i < pick.langs.length; i++)
           pick.langs[i] == _langs[i]].every((e) => e);
