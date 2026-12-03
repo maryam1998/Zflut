@@ -2881,6 +2881,12 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _neutralizeRepeat();
+    if (widget.listenMode && _carrySelfCam) {
+      _selfCam = true;
+      _selfIsSecond = _carrySelfSecond;
+    }
+    _carrySelfCam = false;
+    _carrySelfSecond = false;
     _showTyping = !_sttSupported;
     // CC پیش‌فرض روشن است؛ میزبان (مثلاً تمرینِ لغات) هم باید خبردار شود
     if (_cc && widget.onCcChanged != null) {
@@ -3125,6 +3131,9 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
   // ───────────── 🎥 «من جای اواتار»: تصویرِ زنده‌ی خودم در یکی از دو کادر ─────────────
   // فقط در «فقط گوش بده». نوبتِ من: AI حرف نمی‌زند؛ جمله روی کادرِ من می‌آید و خودم می‌خوانم.
   // پیش‌نمایشِ دوربین هیچ‌جا ذخیره/ارسال نمی‌شود.
+  // 🔁 وقتی مکالمه تمام می‌شود و پنل دوباره ساخته می‌شود (redial)، «من جای اواتار» حفظ می‌شود
+  static bool _carrySelfCam = false;
+  static bool _carrySelfSecond = false;
   bool _selfCam = false;
   bool _selfIsSecond = false; // false = کادرِ بالا (نفرِ A)، true = کادرِ پایین
   Completer<void>? _selfTurn;
@@ -3398,6 +3407,8 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
       if (!mounted || _closed || token != _turn) return;
       final redial = widget.onRedial;
       if (_lHist.isNotEmpty && redial != null) {
+        _carrySelfCam = _selfCam;
+        _carrySelfSecond = _selfIsSecond;
         redial();
         return;
       }
