@@ -24,7 +24,9 @@ import '../../core/providers/conversation_provider.dart';
 import '../../core/providers/language_selection_provider.dart';
 import '../../core/providers/read_ids_provider.dart';
 import '../../core/router/back_handlers.dart';
-import '../../core/storage/local_storage.dart' show sharedPrefsProvider;
+import '../../core/storage/local_storage.dart'
+    show sharedPrefsProvider, localStorageProvider;
+import '../../core/tts/voice_slots.dart';
 import '../../core/theme/app_theme_colors.dart';
 import '../../core/widgets/level_chips.dart';
 import '../../core/widgets/range_card.dart';
@@ -55,6 +57,7 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
   final Map<String, List<String>> _langIds = {}; // شناسه‌ی صداهای نصب‌شده (فعال اول)
   bool _voicesBusy = false;
   bool _voicesDirty = false;
+  DateTime _lastVoiceLoad = DateTime.fromMillisecondsSinceEpoch(0);
 
   // 🎭 اگر برای یک زبان فقط صدای یک جنسیت نصب باشد (مثلاً فارسی: فقط «پویا»/«سارا»)، A و B با یک صدا
   // خوانده می‌شدند. صدای جنسیتِ ناموجود یک‌بار خودکار دانلود می‌شود و صدای فعالِ قبلیِ کاربر سرِ جایش می‌ماند.
@@ -113,14 +116,33 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
               return first == null ? null : '${first['id']}';
             }
 
-            next[lang] = (male: pick(_isMale), female: pick(_isFemale));
+            final def = (male: pick(_isMale), female: pick(_isFemale));
             nextIds[lang] = [
               for (final v in ok)
                 if (v['active'] == true) '${v['id']}',
               for (final v in ok)
                 if (v['active'] != true) '${v['id']}',
             ];
-            _autoFetchMissingGender(lang, raw, next[lang]!, ok);
+            _autoFetchMissingGender(lang, raw, def, ok);
+            // 🎭 مدلِ انتخاب‌شده در تنظیمات به‌نوبت: اول برای A، بعدی برای B، بعدی A …
+            String? activeId;
+            for (final v in ok) {
+              if (v['active'] == true) activeId = '${v['id']}';
+            }
+            final pend = _autoVoicePending[lang];
+            if (pend != null && activeId == pend.want) {
+              activeId = null; // تغییرِ موقتِ دانلودِ خودکار، انتخابِ کاربر نیست
+            }
+            final sl = VoiceSlots.observe(
+              ref.read(localStorageProvider),
+              lang: lang,
+              installed: [for (final v in ok) '${v['id']}'],
+              activeId: activeId,
+              defA: def.male,
+              defB: def.female,
+              fallbackIds: nextIds[lang]!,
+            );
+            next[lang] = (male: sl.a, female: sl.b);
           } catch (_) {}
         }
         if (!mounted) return;
@@ -130,6 +152,7 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
         _langIds
           ..clear()
           ..addAll(nextIds);
+        _lastVoiceLoad = DateTime.now();
       } while (_voicesDirty);
     } catch (_) {
     } finally {
@@ -210,8 +233,13 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
     if (!RegExp(r'^[ab]\d+$').hasMatch(itemId)) return null;
     final male = itemId.startsWith('a');
     final p = _langVoices[lang.trim().toLowerCase()];
-    if (p == null && mounted) {
-      unawaited(_loadVoices()); // زبانِ تازه (مثلاً هدر تازه عوض شده) → صدایش را پیدا کن
+    if (mounted &&
+        (p == null ||
+            (!_voicesBusy &&
+                DateTime.now().difference(_lastVoiceLoad) >
+                    const Duration(seconds: 2)))) {
+      // زبانِ تازه (مثلاً هدر تازه عوض شده) یا صدای فعالِ تنظیمات عوض شده → دوباره بخوان
+      unawaited(_loadVoices());
     }
     final own = p == null ? null : (male ? p.male : p.female);
     final other = p == null ? null : (male ? p.female : p.male);
