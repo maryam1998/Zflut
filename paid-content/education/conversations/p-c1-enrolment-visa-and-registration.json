@@ -280,6 +280,62 @@
      "level": "C1"
     }
    ]
+  },
+  {
+   "scenario": "Changing modules and renewing a student visa",
+   "context": "A postgraduate student meets an administrator to change her module choices and ask about extending her visa.",
+   "speakerA": [
+    {
+     "en": "Good morning. You mentioned in your email that you wanted to change your modules and ask about your visa. Shall we start with the modules?",
+     "level": "C1"
+    },
+    {
+     "en": "The deadline for withdrawing without penalty is the end of this week, so you're in good time. Do you have an alternative in mind, or would you rather reduce your workload?",
+     "level": "C1"
+    },
+    {
+     "en": "You do, I'm afraid. If you email her the form today, I can process the change tomorrow. Places on that seminar are limited, so I wouldn't leave it much longer.",
+     "level": "C1"
+    },
+    {
+     "en": "You can apply up to three months before expiry, so you're within the window. You'll need a letter from us confirming your enrolment, and I can issue that once your modules are settled.",
+     "level": "C1"
+    },
+    {
+     "en": "It's free, and it normally takes three working days. However, processing times at the visa office vary, so I'd advise submitting your application as early as possible to avoid any gap.",
+     "level": "C1"
+    },
+    {
+     "en": "Our international office can liaise with them if necessary. Just let us know, and we'll sort it out together, so you needn't worry about it.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, please. I signed up for the advanced statistics module in September, but it clashes with my fieldwork, so I'd like to withdraw from it before the deadline.",
+     "level": "C1"
+    },
+    {
+     "en": "I'd like to sign up for the research ethics seminar instead. I gather it's still open, but I'm not sure whether I need my supervisor's approval to join.",
+     "level": "C1"
+    },
+    {
+     "en": "Understood, I'll get it signed this afternoon. Now, my student visa expires in March. Should I apply for an extension now, or is it too early to renew it?",
+     "level": "C1"
+    },
+    {
+     "en": "That makes sense. Will the university charge for the letter, and how long does it usually take to arrive once I've requested it?",
+     "level": "C1"
+    },
+    {
+     "en": "I'll do that. If there's a delay, can someone here follow up with the visa office on my behalf, or would I have to deal with them myself?",
+     "level": "C1"
+    },
+    {
+     "en": "That's a great weight off my mind. Thank you for explaining the whole process so clearly.",
+     "level": "C1"
+    }
+   ]
   }
  ]
 }

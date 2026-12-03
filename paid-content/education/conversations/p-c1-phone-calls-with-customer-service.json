@@ -280,6 +280,62 @@
      "level": "C1"
     }
    ]
+  },
+  {
+   "scenario": "Cancelling a subscription and getting a refund",
+   "context": "A customer rings a streaming company after being charged for a subscription she thought she had already ended.",
+   "speakerA": [
+    {
+     "en": "Thank you for calling Streamline Support, you're speaking with Daniel. What seems to be the problem?",
+     "level": "C1"
+    },
+    {
+     "en": "I'm sorry about that. If I could take your account number, I'll check the history and see whether the cancellation went through properly.",
+     "level": "C1"
+    },
+    {
+     "en": "I can see the cancellation request, but it was never completed because the final confirmation page timed out. Technically, the account renewed automatically on the first of the month.",
+     "level": "C1"
+    },
+    {
+     "en": "Given the circumstances, I can reimburse this month's charge. It will go back onto your card within five to seven working days. I'll also cancel the subscription on my side right now.",
+     "level": "C1"
+    },
+    {
+     "en": "Of course, you'll have an email within the hour. I'll also flag the website error to our technical team so they can look into it, as other customers may be affected too.",
+     "level": "C1"
+    },
+    {
+     "en": "Quote the case number in the email and ask for the billing team. We'll sort it out straight away. Thank you for your patience, and I apologise again for the inconvenience.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I cancelled my subscription in January, but I've just noticed another payment on my card. I'd like to know why it was taken and whether it can be reimbursed.",
+     "level": "C1"
+    },
+    {
+     "en": "Certainly. I received a confirmation email, so I'm fairly sure I did everything correctly, and I'd rather not have to sign up for anything again just to resolve this.",
+     "level": "C1"
+    },
+    {
+     "en": "That's hardly my fault, is it? The website said the request had been received. Could you refund the payment and make sure nothing more is taken?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. Could you send me written confirmation of both the cancellation and the refund? I'd like something I can refer to if the payment is somehow taken again.",
+     "level": "C1"
+    },
+    {
+     "en": "I'm glad you're taking that seriously. If the refund hasn't arrived after a week, who should I follow up with, and what reference should I quote?",
+     "level": "C1"
+    },
+    {
+     "en": "No problem. You've handled this very professionally, so I'll leave a positive review once it's all been resolved.",
+     "level": "C1"
+    }
+   ]
   }
  ]
 }

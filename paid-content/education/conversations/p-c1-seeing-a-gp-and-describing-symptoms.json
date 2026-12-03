@@ -280,6 +280,62 @@
      "level": "C1"
     }
    ]
+  },
+  {
+   "scenario": "Rescheduling an appointment and renewing a prescription",
+   "context": "A patient rings the surgery to move an appointment and to ask about a repeat prescription.",
+   "speakerA": [
+    {
+     "en": "Good morning, Riverside Surgery. I have you down for an appointment on Thursday. Is that what you're ringing about?",
+     "level": "C1"
+    },
+    {
+     "en": "Let me check the diary. I have Monday at 9.30 or Tuesday afternoon at 4.10. If neither suits, I can put you on the cancellation list in case someone else drops out.",
+     "level": "C1"
+    },
+    {
+     "en": "Done. You're booked in for Monday at 9.30 with Dr Hughes. Was there anything else you needed to arrange while I have your record open?",
+     "level": "C1"
+    },
+    {
+     "en": "Normally you can renew it online or through the pharmacy, but your last medication review is overdue, so the doctor may want to see you first. I'll ask her to look into it today.",
+     "level": "C1"
+    },
+    {
+     "en": "I'll make a note of that. I'll ask her to sign off a seven-day supply if necessary, and one of the receptionists will ring you tomorrow to follow up on it.",
+     "level": "C1"
+    },
+    {
+     "en": "We have the results on file, but do bring a list of any questions you'd like to raise. It's easy to forget them once you're in the room.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, it is. Unfortunately, something has come up at work, so I'm afraid I'll need to reschedule. Would there be any availability early next week instead?",
+     "level": "C1"
+    },
+    {
+     "en": "Monday at 9.30 would be ideal. Could you book me in for that and cancel Thursday's slot, so that somebody else can have it?",
+     "level": "C1"
+    },
+    {
+     "en": "Yes, actually. My repeat prescription runs out on Friday, and I'm not sure how to renew it. Do I need to see the doctor first, or can it be sorted out over the phone?",
+     "level": "C1"
+    },
+    {
+     "en": "That would be a great help. If she can't authorise it before Friday, might it be possible to arrange a short-term supply so that I don't go without?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. Should I bring anything to Monday's appointment, such as my previous test results, or will the surgery already have everything on file?",
+     "level": "C1"
+    },
+    {
+     "en": "Good advice, I'll write them down. Thank you for sorting everything out so quickly.",
+     "level": "C1"
+    }
+   ]
   }
  ]
 }

@@ -280,6 +280,62 @@
      "level": "C1"
     }
    ]
+  },
+  {
+   "scenario": "Disputing a charge and moving savings",
+   "context": "A customer visits her bank to query an unexpected fee and to move some money into a savings account.",
+   "speakerA": [
+    {
+     "en": "Good afternoon. I understand you wanted to query a charge on your current account, and perhaps arrange a transfer as well. Where would you like to start?",
+     "level": "C1"
+    },
+    {
+     "en": "Let me check the statement. It seems a direct debit was presented before your salary cleared, which briefly put you in the red. I can see why it caught you by surprise.",
+     "level": "C1"
+    },
+    {
+     "en": "Since this is the first time it has happened, I think that's reasonable. I'll refund it today, and it should appear within two working days. I'll also make a note on your file.",
+     "level": "C1"
+    },
+    {
+     "en": "There's no limit, but you'd lose the bonus interest if you withdrew money more than once a quarter. If you want flexibility, I'd suggest setting up a standing order for a smaller monthly sum.",
+     "level": "C1"
+    },
+    {
+     "en": "Absolutely. You can amend or cancel it in the app at any time. I'll set it up now, but it will only start next month, so today's transfer is a separate payment.",
+     "level": "C1"
+    },
+    {
+     "en": "Call the branch and quote the case number I'm about to write down for you. I'm confident it will be sorted out well before then, but it's wise to keep a record.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "The charge, please. I was billed a thirty-pound overdraft fee last month, even though my balance never actually dropped below zero. I'd like the bank to look into it.",
+     "level": "C1"
+    },
+    {
+     "en": "That's exactly what I suspected, but the payment was only taken a few hours early. Would it be possible for the bank to reimburse the fee as a gesture of goodwill?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. Now, about the savings: I'd like to transfer two thousand pounds into my savings account. Is there a limit on how much I can withdraw from it each month?",
+     "level": "C1"
+    },
+    {
+     "en": "A standing order sounds sensible. Could we set one up for two hundred pounds on the first of each month? And can I cancel or change it online later if my circumstances alter?",
+     "level": "C1"
+    },
+    {
+     "en": "That's fine. If the refund doesn't appear by Friday, who should I follow up with, and is there a reference number I can quote?",
+     "level": "C1"
+    },
+    {
+     "en": "I will. Thank you for being so helpful; it's a relief to have both matters dealt with in a single visit.",
+     "level": "C1"
+    }
+   ]
   }
  ]
 }

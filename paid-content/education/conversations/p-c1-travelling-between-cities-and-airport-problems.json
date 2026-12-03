@@ -280,6 +280,62 @@
      "level": "C1"
     }
    ]
+  },
+  {
+   "scenario": "Rebooking a cancelled flight and claiming expenses",
+   "context": "A passenger speaks to an airline agent after her flight has been cancelled because of a strike.",
+   "speakerA": [
+    {
+     "en": "I'm afraid your flight to Lisbon has been cancelled because of the air-traffic strike. I can either book you onto tomorrow morning's service or refund the ticket in full.",
+     "level": "C1"
+    },
+    {
+     "en": "The earliest seat is on the 7.45 flight tomorrow. If you'd prefer to reschedule for the weekend, I can look into availability, but you would have to pay the difference in fare.",
+     "level": "C1"
+    },
+    {
+     "en": "You'll need to submit a claim online within thirty days, with your receipts attached. I'll note on your file that the cancellation was beyond your control, which should speed things up.",
+     "level": "C1"
+    },
+    {
+     "en": "The car-hire company is independent of us, so I'd advise contacting them directly. Most firms are flexible about rescheduling once they see a cancellation notice, and I can print one for you.",
+     "level": "C1"
+    },
+    {
+     "en": "Of course. I'll email the new itinerary within a few minutes, along with a reference number you can quote if anyone needs to follow up on your claim.",
+     "level": "C1"
+    },
+    {
+     "en": "The customer-relations team, at the address on the email. Please quote the reference, and they'll look into it promptly. I'm sorry again for the disruption, and I hope tomorrow's journey goes smoothly.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'd rather not cancel the trip altogether, so could you book me onto the earliest departure? I have an important meeting on Friday that I can't afford to miss.",
+     "level": "C1"
+    },
+    {
+     "en": "Tomorrow morning is fine, as long as the airline will reimburse me for tonight's hotel. Is that something you can sort out here, or do I have to apply for it separately?",
+     "level": "C1"
+    },
+    {
+     "en": "That's reassuring. Could you also help with the car I booked at the other end? I'll be arriving about fourteen hours later than planned, so I'll have to cancel the original collection time.",
+     "level": "C1"
+    },
+    {
+     "en": "Please do. And might I ask for written confirmation of the rebooking? Last time I only had a verbal promise, and it took weeks to sort out the mix-up afterwards.",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you, that's very helpful. If the claim hasn't been processed in a fortnight, who should I get in touch with to chase it up?",
+     "level": "C1"
+    },
+    {
+     "en": "I appreciate your help. You've dealt with a very frustrating evening far more efficiently than I expected, so thank you.",
+     "level": "C1"
+    }
+   ]
   }
  ]
 }

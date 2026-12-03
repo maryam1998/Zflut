@@ -280,6 +280,118 @@
      "level": "C1"
     }
    ]
+  },
+  {
+   "scenario": "Defrosting and cooking a weeknight curry",
+   "context": "Two flatmates cook a quick curry after realising that the chicken is still frozen.",
+   "speakerA": [
+    {
+     "en": "I've just realised the chicken is still frozen solid. We should have taken it out of the freezer this morning. Is there any way to defrost it quickly?",
+     "level": "C1"
+    },
+    {
+     "en": "The microwave it is, then. While that's going, shall I chop the onions and peppers? And how finely do you want the garlic and ginger?",
+     "level": "C1"
+    },
+    {
+     "en": "Sure. Once everything's chopped, should I fry the onions first? I always worry about burning the spices if the pan gets too hot.",
+     "level": "C1"
+    },
+    {
+     "en": "Right, the chicken is defrosted now. Do I add it straight in, or should I brown it separately before it goes into the sauce?",
+     "level": "C1"
+    },
+    {
+     "en": "How will we know when it's ready? I've ruined curries before by letting them simmer for too long, and the sauce ended up like glue.",
+     "level": "C1"
+    },
+    {
+     "en": "Perfect. I'll cook the rice while it simmers, and we can eat in half an hour. Honestly, this is far better than ordering a takeaway.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "We could put it in a bowl of cold water, or use the microwave's defrost setting. Cold water takes about forty minutes, but the microwave is quicker if we keep an eye on it.",
+     "level": "C1"
+    },
+    {
+     "en": "Chop the onions roughly, but mince the garlic and ginger as finely as you can, because they need to melt into the sauce. Could you also dice the tomatoes while you're at it?",
+     "level": "C1"
+    },
+    {
+     "en": "Fry the onions on a medium heat until they're soft and golden, then add the spices for a minute. If the pan gets too dry, add a splash of water to stop them sticking.",
+     "level": "C1"
+    },
+    {
+     "en": "Brown it for a few minutes first, then pour in the tomatoes and coconut milk. After that, bring everything to the boil and let it simmer, with the lid slightly off, for about twenty-five minutes.",
+     "level": "C1"
+    },
+    {
+     "en": "The chicken should be cooked through and the sauce thick enough to coat a spoon. If it reduces too much, just loosen it with a little hot water and stir well.",
+     "level": "C1"
+    },
+    {
+     "en": "Agreed, and much cheaper too. Next time we'll defrost the chicken the night before, so we aren't rushing.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Grilling and roasting for a dinner party",
+   "context": "Two housemates plan the main course for a dinner party and agree how to cook it.",
+   "speakerA": [
+    {
+     "en": "For the main course, I'm torn between roasting the vegetables and grilling the fish. Which would you recommend for ten people, bearing in mind our oven is tiny?",
+     "level": "C1"
+    },
+    {
+     "en": "Good thinking. Shall I preheat the oven before the guests arrive, or only when we're ready to put the tray in? I don't want to waste energy.",
+     "level": "C1"
+    },
+    {
+     "en": "Understood. What about the marinade for the fish? I was thinking of lemon, garlic and herbs, but I don't want to overpower the flavour.",
+     "level": "C1"
+    },
+    {
+     "en": "Right. And how long should I grill each side? I've overcooked fish before, and it turned dry and rubbery, which would be embarrassing in front of guests.",
+     "level": "C1"
+    },
+    {
+     "en": "That's helpful. For the sauce, should I chop the herbs very finely and stir them into the yoghurt, or leave them coarse for a rustic look?",
+     "level": "C1"
+    },
+    {
+     "en": "Lovely. I'll prepare everything this afternoon, so all we need to do tonight is light the grill and enjoy ourselves.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'd grill the fish on the barbecue outside and keep the oven for the vegetables. That way neither dish has to wait for the other, and nothing goes cold.",
+     "level": "C1"
+    },
+    {
+     "en": "Preheat it to two hundred degrees about twenty minutes beforehand. Roast vegetables need a hot start to caramelise properly, otherwise they just go soft and soggy.",
+     "level": "C1"
+    },
+    {
+     "en": "Keep it simple. Marinate the fish for half an hour at most, because the acid in the lemon will start to cook it if you leave it any longer.",
+     "level": "C1"
+    },
+    {
+     "en": "Four or five minutes per side over a medium heat, depending on thickness. Don't keep turning it, and let it rest for a couple of minutes before you serve.",
+     "level": "C1"
+    },
+    {
+     "en": "Chop them finely, so the flavour spreads evenly, and add a squeeze of lemon at the last minute. It should stay bright and fresh rather than turn dull.",
+     "level": "C1"
+    },
+    {
+     "en": "Exactly. If we stay organised, we might even have time to sit down with our guests before the main course.",
+     "level": "C1"
+    }
+   ]
   }
  ]
 }
