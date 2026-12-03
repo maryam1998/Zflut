@@ -829,6 +829,13 @@ class _CcEntry {
   _CcEntry(this.user, this.text);
 }
 
+/// 🎧 آخرین جمله‌ی یک اواتار در زیرنویس + اینکه آخرینِ کلِ مکالمه هست یا نه.
+class _CcEntryRef {
+  final _CcEntry entry;
+  final bool isLatest;
+  const _CcEntryRef(this.entry, this.isLatest);
+}
+
 /// متنِ پاسخ بدون خط‌های «N. Instead of …» (برای خواندن با صدا).
 String callSpokenBody(String text) => text
     .split('\n')
@@ -2952,6 +2959,8 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
   Future<void> _speak(String text, {String? lang, bool second = false}) async {
     final t = text.trim();
     if (t.isEmpty || _muted || _closed) return;
+    // 🎧 دو اواتار: کدام‌یک الان حرف می‌زند (بالا = شخصیت، پایین = نفرِ دوم)
+    if (mounted && _speakSecond != second) setState(() => _speakSecond = second);
     final done = Completer<void>();
     var started = false;
     final remove = _ctl.addListener((SpeechState s) {
@@ -3042,6 +3051,61 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     final fn = widget.onSwapRoles;
     if (fn == null) return;
     _restartPractice(fn);
+  }
+
+  // ───────────── 🎧 دو اواتار در حالتِ «فقط گوش بده» ─────────────
+  static const String _kSecondKey = 'zflut-listen-second-persona-v1';
+  AiPersona? _secondCache;
+  bool _speakSecond = false; // true = الان اواتارِ پایین (نفرِ دوم) حرف می‌زند
+
+  /// اواتارِ دومِ گفتگو (پایینِ کادر). پیش‌فرض: یک شخصیتِ آماده با جنسیتِ مخالفِ اواتارِ بالا.
+  AiPersona get _secondP {
+    final top = widget.persona;
+    final c = _secondCache;
+    if (c != null && c.id != top.id) return c;
+    final ls = ref.read(localStorageProvider);
+    AiPersona? pick;
+    final saved = ls.readString(_kSecondKey);
+    if (saved != null && saved.isNotEmpty && saved != top.id) {
+      for (final p in PersonaStore.all(ls)) {
+        if (p.id == saved) pick = p;
+      }
+    }
+    if (pick == null) {
+      final g = top.voiceGender;
+      AiPersona? any;
+      for (final p in PersonaStore.builtIns) {
+        if (p.id == top.id) continue;
+        any ??= p;
+        if (g != null && p.voiceGender != null && p.voiceGender != g) {
+          pick = p;
+          break;
+        }
+      }
+      pick ??= any;
+    }
+    pick ??= PersonaStore.builtIns.first;
+    _secondCache = pick;
+    return pick;
+  }
+
+  /// ✎ تغییرِ اواتارِ دوم (پایین): همان شیتِ انتخابِ شخصیت؛ تماس قطع نمی‌شود.
+  Future<void> _pickSecond() async {
+    if (_closed || _ended || !mounted || _phase == _Phase.ringing) return;
+    final ls = ref.read(localStorageProvider);
+    final cur = _secondP;
+    final picked = await showPersonaSheet(context, ls, cur.id);
+    if (!mounted) return;
+    final p = PersonaStore.byId(ls, picked ?? cur.id);
+    if (p.id == widget.persona.id) {
+      setState(() => _info = _tr(
+          context,
+          'این اواتار همان اواتارِ بالاست؛ یکی دیگر انتخاب کن.',
+          'That is the same as the top avatar; pick a different one.'));
+      return;
+    }
+    unawaited(ls.writeString(_kSecondKey, p.id));
+    setState(() => _secondCache = p);
   }
 
   /// 🎧 رفتن به/برگشت از «فقط گوش بده» با یک کلیک: تماس قطع نمی‌شود.
@@ -4938,13 +5002,13 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     return '$m:$s';
   }
 
-  Widget _avatar() {
-    final p = widget.persona;
+  Widget _avatar({AiPersona? persona, bool active = true}) {
+    final p = persona ?? widget.persona;
     return AnimatedBuilder(
       animation: Listenable.merge([_pulse, _level]),
       builder: (_, __) {
         final listening = _phase == _Phase.recording;
-        final speaking = _phase == _Phase.speaking;
+        final speaking = _phase == _Phase.speaking && active;
         // 👄 لب فقط وقتی واقعاً صدا پخش می‌شود حرکت می‌کند (نه در مکثِ بینِ جمله‌ها/pause/قبل از شروعِ صدا)
         final talking = speaking && _ctl.isSounding;
         final ringing = _phase == _Phase.ringing;
@@ -5031,16 +5095,16 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
   }
 
   /// شخصیتِ عکس‌دار: عکسِ تمام‌قاب + حرکتِ لب/فک هنگامِ حرف‌زدن (هر فریم دوباره ساخته می‌شود)
-  Widget _photoFace(PhotoFaceSpec spec) {
+  Widget _photoFace(PhotoFaceSpec spec, {bool active = true}) {
     return AnimatedBuilder(
       animation: Listenable.merge([_pulse, _level]),
       builder: (_, __) {
-        final speaking = _phase == _Phase.speaking;
+        final speaking = _phase == _Phase.speaking && active;
         final talking = speaking && _ctl.isSounding; // 👄 لب فقط با صدای واقعی
         final talk = _talkShape(talking);
         return PhotoTalkingFace(
           spec: spec,
-          mouth: _photoMouth(talking),
+          mouth: active ? _photoMouth(talking) : null,
           speaking: talking,
           time: DateTime.now().millisecondsSinceEpoch / 1000.0,
         );
@@ -5431,6 +5495,287 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
         },
       );
 
+  // ───────────── 🎧 کادرِ دو اواتار (فقط گوش بده) ─────────────
+  /// بالا: شخصیت، پایین: نفرِ دوم. هر کدام زیرنویسِ مخصوصِ خودش را در محدوده‌ی خودش دارد.
+  Widget _listenStage(bool showTr, bool nativeRtl) {
+    return Column(
+      children: [
+        Expanded(child: _listenPane(widget.persona, false, showTr, nativeRtl)),
+        Container(height: 2, color: Colors.black),
+        Expanded(child: _listenPane(_secondP, true, showTr, nativeRtl)),
+      ],
+    );
+  }
+
+  String _paneStatus(AiPersona p, bool second) {
+    if (_phase == _Phase.speaking) {
+      return _speakSecond == second
+          ? _tr(context, '${p.name} داره حرف می‌زنه', '${p.name} is speaking')
+          : '';
+    }
+    return second ? '' : _status(context);
+  }
+
+  Widget _listenPane(AiPersona p, bool second, bool showTr, bool nativeRtl) {
+    final base = p.colorValue;
+    final photoFace = p.photoFace;
+    final speakingNow = _phase == _Phase.speaking;
+    final active = speakingNow && _speakSecond == second;
+    final VoidCallback? onEdit = second
+        ? () => unawaited(_pickSecond())
+        : (widget.onPickPersona == null
+            ? null
+            : () => unawaited(widget.onPickPersona!()));
+    final busy = _phase == _Phase.ringing || _closed || _ended;
+
+    Widget shade(bool topSide, double h) => Positioned(
+          left: 0,
+          right: 0,
+          top: topSide ? 0.0 : null,
+          bottom: topSide ? null : 0.0,
+          height: h,
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: topSide
+                      ? [Colors.black.withOpacity(0.55), Colors.transparent]
+                      : [Colors.transparent, Colors.black.withOpacity(0.55)],
+                ),
+              ),
+            ),
+          ),
+        );
+
+    final nameText = Text(p.name,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: const TextStyle(
+            color: Colors.white, fontSize: 16, fontWeight: FontWeight.w800));
+
+    final st = _paneStatus(p, second);
+
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        Positioned.fill(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Color.lerp(base, Colors.black, 0.2)!,
+                  Color.lerp(base, Colors.black, 0.72)!,
+                ],
+              ),
+            ),
+          ),
+        ),
+        if (photoFace != null)
+          Positioned.fill(
+            child: RepaintBoundary(
+                child: _photoFace(photoFace, active: active)),
+          )
+        else ...[
+          Positioned.fill(
+            child: RepaintBoundary(
+              child: CustomPaint(
+                painter: _CallBackdropPainter(p.id, base,
+                    hint:
+                        '${p.role} ${p.scenario} ${p.personality} ${p.name} ${p.emoji}'),
+              ),
+            ),
+          ),
+          Align(
+            alignment: const Alignment(0, -0.2),
+            child: Transform.scale(
+                scale: 0.6, child: _avatar(persona: p, active: active)),
+          ),
+        ],
+        shade(true, 62),
+        shade(false, 96),
+        // نفرِ ساکت کمی تیره می‌شود؛ نفرِ در حالِ حرف‌زدن قاب‌دار
+        Positioned.fill(
+          child: IgnorePointer(
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 200),
+              decoration: BoxDecoration(
+                color: Colors.black
+                    .withOpacity(speakingNow && !active ? 0.26 : 0.0),
+                border: active
+                    ? Border.all(
+                        color: const Color(0xFFFCD34D).withOpacity(0.9),
+                        width: 2)
+                    : null,
+              ),
+            ),
+          ),
+        ),
+        // اسم (+ مداد برای تغییرِ اواتار) + وضعیت
+        Positioned(
+          left: 14,
+          right: second ? 14 : 84,
+          top: 8,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (onEdit != null)
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: busy ? null : onEdit,
+                  child: Tooltip(
+                    message: _tr(context, 'تغییر اواتار', 'Change avatar'),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: 32),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Flexible(child: nameText),
+                          const SizedBox(width: 6),
+                          Container(
+                            padding: const EdgeInsets.all(4),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withOpacity(0.22),
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Icon(Icons.edit_rounded,
+                                size: 12, color: Colors.white),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                )
+              else
+                ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 32),
+                  child: Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: nameText),
+                ),
+              if (st.isNotEmpty)
+                Text(st,
+                    style: TextStyle(
+                        color: Colors.white.withOpacity(0.85),
+                        fontSize: 11.5)),
+            ],
+          ),
+        ),
+        // زمانِ تماس (فقط بالا)
+        if (!second)
+          Positioned(
+            right: 12,
+            top: 10,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: Colors.black38,
+                borderRadius: BorderRadius.circular(999),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 7,
+                    height: 7,
+                    decoration: const BoxDecoration(
+                        color: Color(0xFFEF4444), shape: BoxShape.circle),
+                  ),
+                  const SizedBox(width: 5),
+                  Text(_clock2(),
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700)),
+                ],
+              ),
+            ),
+          ),
+        // زیرنویسِ همین اواتار در محدوده‌ی خودش
+        if (_cc)
+          Positioned(
+            left: 14,
+            right: 14,
+            bottom: 8,
+            height: 78,
+            child: _listenPaneCc(second, showTr, nativeRtl),
+          ),
+      ],
+    );
+  }
+
+  /// زیرنویسِ یک اواتار: آخرین جمله‌ی خودش (+ خوانش و ترجمه)؛ اگر نوبتش نیست کم‌رنگ‌تر.
+  Widget _listenPaneCc(bool second, bool showTr, bool nativeRtl) {
+    _CcEntryRef? last;
+    for (final e in _hist) {
+      if (e.user == second) last = _CcEntryRef(e, identical(e, _hist.last));
+    }
+    if (last == null) return const SizedBox.shrink();
+    final e = last.entry;
+    final cur = last.isLatest;
+    final dir = nativeRtl ? TextDirection.rtl : TextDirection.ltr;
+    final tr = showTr ? (_trCache[e.text.trim()] ?? '') : '';
+    return ShaderMask(
+      shaderCallback: (r) => const LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [Color(0x00FFFFFF), Colors.white],
+        stops: [0.0, 0.14],
+      ).createShader(r),
+      blendMode: BlendMode.dstIn,
+      child: Align(
+        alignment: AlignmentDirectional.bottomStart,
+        child: SingleChildScrollView(
+          reverse: true,
+          physics: const BouncingScrollPhysics(),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                e.text,
+                style: TextStyle(
+                  color: Colors.white.withOpacity(cur ? 1.0 : 0.6),
+                  fontSize: 14 * _tp.scaleFactor,
+                  fontWeight: _ccBoldText ? FontWeight.w700 : FontWeight.w400,
+                  fontFamily: _ccFontFamily,
+                  fontFamilyFallback: _ccFontFallback,
+                  height: 1.35,
+                  shadows: _ccShadow,
+                ),
+              ),
+              _ccRoman(widget.langCode, e.text,
+                  size: 12, opacity: cur ? 0.8 : 0.5),
+              if (tr.isNotEmpty)
+                Padding(
+                  padding: EdgeInsets.only(top: _tp.langGap.toDouble()),
+                  child: Directionality(
+                    textDirection: dir,
+                    child: Text(
+                      tr,
+                      style: TextStyle(
+                        color: Colors.white.withOpacity(cur ? 0.72 : 0.45),
+                        fontSize: 12 * _tp.scaleFactor,
+                        fontWeight:
+                            _ccBoldTr ? FontWeight.w600 : FontWeight.w400,
+                        fontFamily: _ccFontFamily,
+                        fontFamilyFallback: _ccFontFallback,
+                        height: 1.35,
+                        shadows: _ccShadow,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = context.appColors;
@@ -5461,7 +5806,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
         // ── «ویدیو» ──
         Container(
           key: _videoKey,
-          height: _showTyping ? 320 : 440,
+          height: widget.listenMode ? 440 : (_showTyping ? 320 : 440),
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(18),
@@ -5474,7 +5819,9 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
               ],
             ),
           ),
-          child: Stack(
+          child: widget.listenMode
+              ? _listenStage(showTr, nativeRtl)
+              : Stack(
             children: [
               if (photoFace != null) ...[
                 // شخصیتِ عکس‌دار: عکس تمام‌قابِ ویدیو است و لب‌هایش حرکت می‌کند
