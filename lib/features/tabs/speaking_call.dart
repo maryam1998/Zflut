@@ -5830,11 +5830,15 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                     textAlign: TextAlign.center,
                     maxLines: 4,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                         color: Colors.white,
-                        fontSize: 17,
-                        height: 1.3,
-                        fontWeight: FontWeight.w800)),
+                        fontSize: 14 * _tp.scaleFactor,
+                        fontWeight:
+                            _ccBoldText ? FontWeight.w700 : FontWeight.w400,
+                        fontFamily: _ccFontFamily,
+                        fontFamilyFallback: _ccFontFallback,
+                        height: 1.35,
+                        shadows: _ccShadow)),
                 if (tr.isNotEmpty)
                   Padding(
                     padding: const EdgeInsets.only(top: 3),
@@ -5845,24 +5849,16 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                              color: Colors.white.withOpacity(0.85),
-                              fontSize: 12.5)),
+                              color: Colors.white.withOpacity(0.72),
+                              fontSize: 12 * _tp.scaleFactor,
+                              fontWeight:
+                                  _ccBoldTr ? FontWeight.w600 : FontWeight.w400,
+                              fontFamily: _ccFontFamily,
+                              fontFamilyFallback: _ccFontFallback,
+                              height: 1.35,
+                              shadows: _ccShadow)),
                     ),
                   ),
-                const SizedBox(height: 6),
-                Align(
-                  alignment: Alignment.center,
-                  child: FilledButton.icon(
-                    style: FilledButton.styleFrom(
-                      visualDensity: VisualDensity.compact,
-                      backgroundColor: Colors.white.withOpacity(0.92),
-                      foregroundColor: Colors.black87,
-                    ),
-                    onPressed: _myTurnDone,
-                    icon: const Icon(Icons.check_rounded, size: 18),
-                    label: Text(_tr(context, 'تمام', 'Done')),
-                  ),
-                ),
               ],
             ),
           ),
