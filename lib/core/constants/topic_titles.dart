@@ -239,6 +239,11 @@ const Map<String, String> _kSecondaryFa = {
   "Career Fair, CV and Cover Letter": "نمایشگاه کار، رزومه و نامه‌ی انگیزشی",
   "Internship and Placement Interview": "مصاحبه‌ی کارآموزی و دوره‌ی عملی",
   "Small Talk and Networking at Events": "گپ کوتاه و شبکه‌سازی در رویدادها",
+  "IT Help and Wi-Fi Problems": "کمک فنی و مشکلات وای‌فای",
+  "Complaining Effectively": "شکایت مؤثر",
+  "Appealing a Grade": "اعتراض به نمره",
+  "Travelling Between Cities and Airport Problems": "سفر بین‌شهری و مشکلات فرودگاه",
+  "Phone Calls with Customer Service": "تماس تلفنی با خدمات مشتری",
 };
 
 // 🌍 نامِ موضوع‌ها به زبان‌های رابط — ترتیبِ فهرست: [ar, de, es, fr]
@@ -349,6 +354,11 @@ const Map<String, List<String>> _kTopicTr = {
   "Career Fair, CV and Cover Letter": ["معرض الوظائف والسيرة الذاتية وخطاب التقديم", "Karrieremesse, Lebenslauf und Anschreiben", "Feria de empleo, currículum y carta de presentación", "Forum des carrières, CV et lettre de motivation"],
   "Internship and Placement Interview": ["مقابلة التدريب والتدريب الميداني", "Vorstellungsgespräch für Praktikum und Praxissemester", "Entrevista de prácticas", "Entretien de stage"],
   "Small Talk and Networking at Events": ["الحديث العابر وبناء العلاقات في الفعاليات", "Smalltalk und Networking bei Veranstaltungen", "Conversación informal y networking en eventos", "Conversation informelle et réseautage lors d'événements"],
+  "IT Help and Wi-Fi Problems": ["الدعم التقني ومشكلات الواي فاي", "IT-Hilfe und WLAN-Probleme", "Ayuda informática y problemas de wifi", "Aide informatique et problèmes de wifi"],
+  "Complaining Effectively": ["تقديم الشكاوى بفعالية", "Wirkungsvoll reklamieren", "Reclamar con eficacia", "Se plaindre efficacement"],
+  "Appealing a Grade": ["الاعتراض على الدرجة", "Gegen eine Note Widerspruch einlegen", "Apelar una calificación", "Contester une note"],
+  "Travelling Between Cities and Airport Problems": ["السفر بين المدن ومشكلات المطار", "Reisen zwischen Städten und Probleme am Flughafen", "Viajar entre ciudades y problemas en el aeropuerto", "Voyager entre villes et problèmes à l'aéroport"],
+  "Phone Calls with Customer Service": ["المكالمات الهاتفية مع خدمة العملاء", "Telefonate mit dem Kundenservice", "Llamadas con atención al cliente", "Appels avec le service client"],
 };
 
 /// نامِ نمایشیِ موضوع. [uiLang] کدِ زبانِ رابط (مثلاً 'fa' یا 'en').

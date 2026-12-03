@@ -1,0 +1,285 @@
+{
+ "topic": "Complaining Effectively",
+ "scenarios": [
+  {
+   "scenario": "Complaining about noise in halls",
+   "context": "A student makes a formal complaint to the accommodation office about a noisy neighbour.",
+   "speakerA": [
+    {
+     "en": "Good afternoon. I'd like to make a formal complaint about the noise in my block. It's been going on for nearly three weeks.",
+     "level": "C1"
+    },
+    {
+     "en": "I'm in room 214. The flat above hosts loud gatherings most nights, and they continue until three in the morning.",
+     "level": "C1"
+    },
+    {
+     "en": "I knocked on their door twice and was polite, but nothing changed. The warden said she'd 'have a word', but there's been no improvement.",
+     "level": "C1"
+    },
+    {
+     "en": "Yes, I've kept a log. There are eleven entries over the last three weeks, with approximate times.",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. What happens if the problem persists after the warning?",
+     "level": "C1"
+    },
+    {
+     "en": "I'd like to stay where I am, if possible. I'll wait to see whether the warning has any effect.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm sorry to hear that. Could you tell me exactly what the problem is, and which room you're in?",
+     "level": "C1"
+    },
+    {
+     "en": "That must be very disruptive. Have you spoken to them directly, or reported it to the hall warden?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you for explaining. It's helpful to know you've tried the informal route first. Do you have dates and times of the worst incidents?",
+     "level": "C1"
+    },
+    {
+     "en": "That's very helpful. I'll open a formal case and send a written warning to the residents concerned.",
+     "level": "C1"
+    },
+    {
+     "en": "It could lead to a disciplinary process, but we usually find that a warning resolves it. We'll also offer you a move to another room if you prefer.",
+     "level": "C1"
+    },
+    {
+     "en": "Of course. I'll email you within three working days with an update, and do contact me if there's any further disturbance.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Returning a faulty product",
+   "context": "A customer asks a shop for a refund on a charger that stopped working.",
+   "speakerA": [
+    {
+     "en": "Excuse me, I bought this laptop charger from you last week, and it has stopped working. I'd like to return it.",
+     "level": "C1"
+    },
+    {
+     "en": "Yes, here it is. I'd also like to point out that it was quite expensive, so I didn't expect it to fail so soon.",
+     "level": "C1"
+    },
+    {
+     "en": "I'd prefer a refund, if possible. I've since found a different brand that suits my laptop better.",
+     "level": "C1"
+    },
+    {
+     "en": "That doesn't seem right to me. Under consumer law, I believe I'm entitled to a refund if the product isn't of satisfactory quality.",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. I'd rather resolve this here than have to take it further.",
+     "level": "C1"
+    },
+    {
+     "en": "That's very fair. Thank you for your help, and for being so reasonable about it.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm sorry about that. Do you have the receipt with you?",
+     "level": "C1"
+    },
+    {
+     "en": "I understand. Let me check the warranty. It seems it's still covered for twelve months, so you're entitled to a replacement.",
+     "level": "C1"
+    },
+    {
+     "en": "I'm afraid, for faulty goods after seven days, we can only offer an exchange or store credit, unless the manager approves otherwise.",
+     "level": "C1"
+    },
+    {
+     "en": "You're quite right to raise it. Let me call the manager, and I'll explain the situation.",
+     "level": "C1"
+    },
+    {
+     "en": "The manager says that, given the circumstances, she's happy to issue a full refund to your card.",
+     "level": "C1"
+    },
+    {
+     "en": "Not at all. I'm sorry again for the inconvenience, and I hope your next charger works better.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Complaining politely in a restaurant",
+   "context": "A diner discovers meat stock in a vegetarian dish and speaks to the waiter.",
+   "speakerA": [
+    {
+     "en": "Excuse me, could I have a word? I ordered the vegetarian risotto, but there seems to be chicken stock in it.",
+     "level": "C1"
+    },
+    {
+     "en": "No allergies, but I don't eat meat for personal reasons, so it's rather important to me.",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you for being honest. I've already eaten a few mouthfuls, which is unfortunate.",
+     "level": "C1"
+    },
+    {
+     "en": "I'd appreciate that, although I'm not sure I'm in the mood for another full course after this.",
+     "level": "C1"
+    },
+    {
+     "en": "That seems fair. I'd also like you to update the menu, so other customers aren't caught out.",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. I appreciate the way you've handled this.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm so sorry. Let me check with the kitchen. May I ask whether you have any allergies?",
+     "level": "C1"
+    },
+    {
+     "en": "Understood. The chef has confirmed that the base stock contains chicken. That should have been on the menu, and I apologise.",
+     "level": "C1"
+    },
+    {
+     "en": "I completely understand. Would you like us to prepare something different, using vegetable stock, at no extra charge?",
+     "level": "C1"
+    },
+    {
+     "en": "Then perhaps we could remove the dish from your bill, and offer you a dessert on the house?",
+     "level": "C1"
+    },
+    {
+     "en": "Absolutely. I'll speak to the manager tonight, and we'll make sure the ingredients are listed properly.",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you for telling us. It's better to know than to lose a customer without understanding why.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Chasing a delayed delivery",
+   "context": "A customer contacts an online shop's chat service about a parcel that has not arrived.",
+   "speakerA": [
+    {
+     "en": "Hello, I'm contacting you about an order that was due last Monday. It still hasn't arrived, and the tracking page hasn't updated in five days.",
+     "level": "C1"
+    },
+    {
+     "en": "It's 48-221-907. I've also emailed twice, but I've only received an automated reply.",
+     "level": "C1"
+    },
+    {
+     "en": "So it might be lost? I ordered it for a friend's birthday, which is on Saturday.",
+     "level": "C1"
+    },
+    {
+     "en": "That would be great, but I want to be sure I won't be charged twice.",
+     "level": "C1"
+    },
+    {
+     "en": "Could you confirm that by email, with a tracking number I can follow?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. I'd also like to be compensated for the delay, if that's possible.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm sorry for the delay. Could you give me your order number, so I can investigate?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. I can see the parcel was scanned at our depot on the fourteenth, but there's no record of it leaving.",
+     "level": "C1"
+    },
+    {
+     "en": "It's possible. I'd suggest we send a replacement by express delivery, which should arrive by Friday afternoon.",
+     "level": "C1"
+    },
+    {
+     "en": "You won't. I'll mark the first parcel as lost, and the replacement will be sent at no additional cost.",
+     "level": "C1"
+    },
+    {
+     "en": "Of course. You'll receive it within the hour, and I'll add a note to your account, so that any further queries go straight to me.",
+     "level": "C1"
+    },
+    {
+     "en": "I can offer you a discount of twenty per cent on your next order, as a gesture of goodwill.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Escalating a complaint to a manager",
+   "context": "A customer who has not been helped by the support team asks to speak to a manager.",
+   "speakerA": [
+    {
+     "en": "Thank you for seeing me. I've been trying to resolve this issue with your customer service team for a month, without success.",
+     "level": "C1"
+    },
+    {
+     "en": "I was charged twice for the same annual subscription. I contacted support three times, and each time I was promised a refund within a week.",
+     "level": "C1"
+    },
+    {
+     "en": "No, and each representative seems to know nothing about the previous conversations. I've had to explain everything from scratch every time.",
+     "level": "C1"
+    },
+    {
+     "en": "I've got all of them here, along with screenshots of my bank statement showing both payments.",
+     "level": "C1"
+    },
+    {
+     "en": "I'd appreciate it if you could also confirm in writing that my subscription won't be charged again unless I renew it myself.",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. I'd simply like to feel that someone has taken responsibility.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm sorry you've had to escalate it. Could you summarise what's happened, so I have the full picture?",
+     "level": "C1"
+    },
+    {
+     "en": "And has any refund arrived?",
+     "level": "C1"
+    },
+    {
+     "en": "That's unacceptable, and I apologise. Could you give me the dates of your calls, and the reference numbers if you have them?",
+     "level": "C1"
+    },
+    {
+     "en": "That's extremely helpful. I'll process the refund personally today, and it should appear in your account within three working days.",
+     "level": "C1"
+    },
+    {
+     "en": "Certainly. I'll send a written confirmation this afternoon, and I'll add a note to your file, so that this doesn't recur.",
+     "level": "C1"
+    },
+    {
+     "en": "You're entirely right, and I'll follow up with you personally next week to make sure everything has been resolved.",
+     "level": "C1"
+    }
+   ]
+  }
+ ]
+}

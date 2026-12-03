@@ -1,0 +1,285 @@
+{
+ "topic": "IT Help and Wi-Fi Problems",
+ "scenarios": [
+  {
+   "scenario": "Reporting a Wi-Fi problem in halls",
+   "context": "A student phones the IT helpdesk about an unstable connection in their room.",
+   "speakerA": [
+    {
+     "en": "Hello, I'm calling about the Wi-Fi in my room. It keeps dropping every few minutes, and I can't even finish a video call.",
+     "level": "C1"
+    },
+    {
+     "en": "I'm in the east block of the halls, on the third floor. My laptop and my phone both disconnect, so I assume it's not just my equipment.",
+     "level": "C1"
+    },
+    {
+     "en": "Twice, and I restarted my laptop as well. It works for a minute, and then the signal vanishes again.",
+     "level": "C1"
+    },
+    {
+     "en": "Is there anything I can do in the meantime? I've got an online exam on Friday, and I can't risk it cutting out.",
+     "level": "C1"
+    },
+    {
+     "en": "I'll consider the library. When do you think the fault will be fixed?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you, that's reassuring. I'll check my inbox in an hour or so.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm sorry to hear that. Which building are you in, and does the problem affect all your devices?",
+     "level": "C1"
+    },
+    {
+     "en": "That's a useful observation. Have you tried forgetting the network and reconnecting with your university login?",
+     "level": "C1"
+    },
+    {
+     "en": "Understood. We've had a couple of reports from that floor, so it may be a fault with the access point rather than your settings.",
+     "level": "C1"
+    },
+    {
+     "en": "You could plug in an ethernet cable, if your laptop has a port. Otherwise, the library has wired desks you could book for the exam.",
+     "level": "C1"
+    },
+    {
+     "en": "I'll log it as urgent, and an engineer should visit within forty-eight hours. I'll email you a ticket number, so you can track the progress.",
+     "level": "C1"
+    },
+    {
+     "en": "Please do, and if it's still unstable by Thursday, reply to the ticket, and we'll arrange the library desk for you.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Locked out of an account",
+   "context": "A student asks the helpdesk to reset an account shortly before a deadline.",
+   "speakerA": [
+    {
+     "en": "Good morning. I've been locked out of my university account, and I have an essay to submit by noon.",
+     "level": "C1"
+    },
+    {
+     "en": "It's 2045871, and my university email address. I think I entered the wrong password too many times.",
+     "level": "C1"
+    },
+    {
+     "en": "Of course. Do you need my passport, or is the student card enough?",
+     "level": "C1"
+    },
+    {
+     "en": "My first school was Greenfield Primary. Is that what it asks?",
+     "level": "C1"
+    },
+    {
+     "en": "I've received it. Should I choose something complicated, or is there a recommended format?",
+     "level": "C1"
+    },
+    {
+     "en": "Done, and I'm back in. Thank you so much, you've saved my deadline.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Let's see what we can do. Could you confirm your student number and the email address you registered with?",
+     "level": "C1"
+    },
+    {
+     "en": "That would explain it. The account locks automatically after five failed attempts. I'll need to verify your identity before I reset it.",
+     "level": "C1"
+    },
+    {
+     "en": "The student card will do. And could you tell me the answer to one of your security questions?",
+     "level": "C1"
+    },
+    {
+     "en": "That's correct. I've sent a temporary password to your phone. You'll be asked to create a new one the moment you log in.",
+     "level": "C1"
+    },
+    {
+     "en": "At least twelve characters, ideally a phrase rather than a single word. And do enable two-step verification, which would prevent this happening again.",
+     "level": "C1"
+    },
+    {
+     "en": "Good luck with the essay. And do save your work often, in case the network drops.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Printing and software problems",
+   "context": "A student asks IT support about a printer error and installing university software.",
+   "speakerA": [
+    {
+     "en": "Excuse me, could you help me? The printer on this floor says my document has been sent, but nothing comes out.",
+     "level": "C1"
+    },
+    {
+     "en": "Thanks. I've also been meaning to ask: is there any way to get the statistics software on my own laptop?",
+     "level": "C1"
+    },
+    {
+     "en": "Is it free, and does it work on both Windows and Mac?",
+     "level": "C1"
+    },
+    {
+     "en": "I think I have enough, but my laptop is rather old. Will it run smoothly?",
+     "level": "C1"
+    },
+    {
+     "en": "That sounds ideal. How do I connect to the remote desktop?",
+     "level": "C1"
+    },
+    {
+     "en": "Please do. And thanks for sorting the printer out so quickly.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Let me look. It's showing a paper jam in tray two. Give me a second to clear it.",
+     "level": "C1"
+    },
+    {
+     "en": "Yes, the university has a site licence. You can download it from the software portal using your student login.",
+     "level": "C1"
+    },
+    {
+     "en": "Free for enrolled students, and yes, both. You'll need about four gigabytes of space, though, so check your storage first.",
+     "level": "C1"
+    },
+    {
+     "en": "It should, provided it has eight gigabytes of memory. If not, there's a remote desktop that lets you use the university computers from home.",
+     "level": "C1"
+    },
+    {
+     "en": "You'll need the university VPN first. The instructions are on the IT pages, and I can print them out for you now.",
+     "level": "C1"
+    },
+    {
+     "en": "Here you are. Your pages are coming out now, and don't hesitate to come back if the installation gives you any trouble.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Reporting a suspicious email",
+   "context": "A student reports a phishing email to the IT security team.",
+   "speakerA": [
+    {
+     "en": "I'd like to report an email I received this morning. It claims to be from the finance office and asks me to confirm my bank details.",
+     "level": "C1"
+    },
+    {
+     "en": "No, I got suspicious when I noticed the sender's address looked slightly odd. I haven't opened the attachment either.",
+     "level": "C1"
+    },
+    {
+     "en": "I'm not sure how to include the headers. Is there a simple way?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. Should I delete it afterwards, or keep it in case you need it?",
+     "level": "C1"
+    },
+    {
+     "en": "Is there anything I should check on my account, just to be safe?",
+     "level": "C1"
+    },
+    {
+     "en": "I'll do that today. It's alarming how convincing these messages can be.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "You were right to flag it. Have you clicked on any links or entered any information?",
+     "level": "C1"
+    },
+    {
+     "en": "Good. That's a classic phishing attempt. Could you forward the email to our security address, with the full headers if possible?",
+     "level": "C1"
+    },
+    {
+     "en": "Just attach it as a file instead of forwarding it. I'll send you a short guide on how to do that.",
+     "level": "C1"
+    },
+    {
+     "en": "Keep it until we confirm receipt, and then delete it. And be wary of any follow-up messages pretending to chase you.",
+     "level": "C1"
+    },
+    {
+     "en": "Change your password if you've reused it elsewhere, and look at your recent login history in the security settings.",
+     "level": "C1"
+    },
+    {
+     "en": "They are, which is why reporting them matters. Several students received the same one, and your report helps us block it.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Recovering lost work after a crash",
+   "context": "A student asks for urgent help after their laptop crashes while writing a dissertation.",
+   "speakerA": [
+    {
+     "en": "I need some urgent help. My laptop crashed while I was writing my dissertation, and I'm afraid I've lost two days of work.",
+     "level": "C1"
+    },
+    {
+     "en": "A word processor, and I think autosave was on, but I never saved a copy to the cloud.",
+     "level": "C1"
+    },
+    {
+     "en": "I can see something here. There's one dated yesterday evening, but nothing from this morning.",
+     "level": "C1"
+    },
+    {
+     "en": "Done. It's missing the last few pages, though. Is there any chance of retrieving those?",
+     "level": "C1"
+    },
+    {
+     "en": "I found a file that's slightly bigger. Let me open it. Brilliant, the missing pages are all there!",
+     "level": "C1"
+    },
+    {
+     "en": "I certainly will. I can't thank you enough; I nearly had a heart attack.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Don't panic yet. What program were you using, and do you remember whether autosave was switched on?",
+     "level": "C1"
+    },
+    {
+     "en": "Then there may be a recovery file. Reopen the program and look for a 'recovered documents' panel on the left.",
+     "level": "C1"
+    },
+    {
+     "en": "That's a start. Open it and save it under a new name straight away, so that you don't overwrite anything.",
+     "level": "C1"
+    },
+    {
+     "en": "Check the folder where temporary files are stored. I'll show you how to find it. Sometimes a later version is hiding there.",
+     "level": "C1"
+    },
+    {
+     "en": "Excellent. From now on, store everything in the university cloud, so it's backed up automatically, and keep a second copy on a memory stick.",
+     "level": "C1"
+    },
+    {
+     "en": "It happens to the best of us. Just remember: if it's not in two places, it doesn't exist.",
+     "level": "C1"
+    }
+   ]
+  }
+ ]
+}

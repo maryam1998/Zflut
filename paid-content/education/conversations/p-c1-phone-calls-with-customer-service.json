@@ -1,0 +1,285 @@
+{
+ "topic": "Phone Calls with Customer Service",
+ "scenarios": [
+  {
+   "scenario": "Explaining a problem after being on hold",
+   "context": "A customer finally reaches an agent about a poor broadband connection.",
+   "speakerA": [
+    {
+     "en": "Hello, I've been on hold for twenty minutes. I'm calling about a problem with my broadband connection.",
+     "level": "C1"
+    },
+    {
+     "en": "It's under my own name, and the account number is on the bill. I can read it out if you're ready.",
+     "level": "C1"
+    },
+    {
+     "en": "The connection has been extremely slow for about a week, and it drops completely in the evenings.",
+     "level": "C1"
+    },
+    {
+     "en": "Yes, I've restarted it several times, and every device is affected, so it isn't just my laptop.",
+     "level": "C1"
+    },
+    {
+     "en": "Of course. Could you tell me what the test involves, so I know what to expect?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. I'll stay on the line, and I'd appreciate it if you didn't transfer me to another department.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Thank you for your patience, and I'm sorry about the wait. Could I take your name and account number, please?",
+     "level": "C1"
+    },
+    {
+     "en": "Go ahead, please. Thank you. Now, what exactly is the problem you're experiencing?",
+     "level": "C1"
+    },
+    {
+     "en": "I'm sorry to hear that. Have you tried restarting the router, and is the problem the same on all devices?",
+     "level": "C1"
+    },
+    {
+     "en": "Understood. I'll run a line test from here. It will take a couple of minutes, if you don't mind holding.",
+     "level": "C1"
+    },
+    {
+     "en": "It checks the signal strength and looks for faults between the exchange and your home. I'll tell you the results as soon as they appear.",
+     "level": "C1"
+    },
+    {
+     "en": "I'll do my best to resolve it myself, and if I have to transfer you, I'll explain why first.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Asking an agent to repeat and clarify",
+   "context": "A customer on a bad line asks for repetition and a summary of their options.",
+   "speakerA": [
+    {
+     "en": "I'm sorry, the line is quite poor, and I didn't catch what you said. Could you repeat that, please?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. Could you spell the name of the plan you mentioned? I'd like to write it down.",
+     "level": "C1"
+    },
+    {
+     "en": "I see. I'm afraid I didn't understand the last part of your explanation. Could you say it more slowly?",
+     "level": "C1"
+    },
+    {
+     "en": "So, if I wish to avoid the increase, what do I have to do, and by when?",
+     "level": "C1"
+    },
+    {
+     "en": "Could you summarise the options, because I want to be sure I haven't misunderstood?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. That's much clearer, and I appreciate your patience.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Of course. I said that your contract renews on the fifteenth of next month, and the price will increase by eight pounds.",
+     "level": "C1"
+    },
+    {
+     "en": "Certainly. It's the 'Premium Plus' plan, P-R-E-M-I-U-M, and then 'Plus'.",
+     "level": "C1"
+    },
+    {
+     "en": "No problem. If you don't cancel before the fifteenth, you'll automatically be moved to the higher tariff.",
+     "level": "C1"
+    },
+    {
+     "en": "You'd need to ask for a new offer by the fourteenth. I can arrange that right now, if you like.",
+     "level": "C1"
+    },
+    {
+     "en": "Of course. Either stay on the current plan at the new price, switch to a cheaper plan with fewer channels, or leave without a penalty.",
+     "level": "C1"
+    },
+    {
+     "en": "Not at all. Would you like me to email you a written summary of everything we've discussed?",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Cancelling a subscription",
+   "context": "A customer cancels a subscription and politely declines the agent's retention offers.",
+   "speakerA": [
+    {
+     "en": "Hello, I'd like to cancel my subscription, please. I no longer use the service.",
+     "level": "C1"
+    },
+    {
+     "en": "I appreciate the offer, but my decision is final. I'm moving abroad next month.",
+     "level": "C1"
+    },
+    {
+     "en": "That's kind, but I'd prefer to cancel completely. Could you tell me how much notice I need to give?",
+     "level": "C1"
+    },
+    {
+     "en": "That seems reasonable. Could you confirm the exact date on which the service will end?",
+     "level": "C1"
+    },
+    {
+     "en": "Please do that. And could you send me a confirmation email, with the cancellation reference?",
+     "level": "C1"
+    },
+    {
+     "en": "No, that's everything. Thank you for handling it so efficiently.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm sorry to hear that. May I ask whether there's anything we could do to change your mind?",
+     "level": "C1"
+    },
+    {
+     "en": "I see. We do offer a free suspension, so you could pause the account instead of cancelling it entirely.",
+     "level": "C1"
+    },
+    {
+     "en": "There's a thirty-day notice period, so you'd be charged for one further month.",
+     "level": "C1"
+    },
+    {
+     "en": "If I process this today, it will end on the fourth of January, and your final bill will be issued the following week.",
+     "level": "C1"
+    },
+    {
+     "en": "Certainly. You'll receive it within the hour. Is there anything else I can assist you with?",
+     "level": "C1"
+    },
+    {
+     "en": "You're welcome. We're sorry to lose you, and you're always welcome back.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Challenging a charge on a bill",
+   "context": "A customer disputes an unexpected fee with the billing department.",
+   "speakerA": [
+    {
+     "en": "Good afternoon. I'm calling about my latest bill, which includes a charge of thirty pounds that I don't recognise.",
+     "level": "C1"
+    },
+    {
+     "en": "It's listed as 'activation fee', but I haven't activated anything, and I haven't changed my plan.",
+     "level": "C1"
+    },
+    {
+     "en": "I didn't request a new router. The old one has been working perfectly, and nobody told me about this.",
+     "level": "C1"
+    },
+    {
+     "en": "In that case, I'd like the charge removed, and I'd like to know whether I can return the new router.",
+     "level": "C1"
+    },
+    {
+     "en": "Could you confirm that I won't be charged for returning it, and that my service won't be interrupted?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. I'd also like a reference number for this call, in case the problem recurs.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm sorry for the confusion. May I have your account number, and can you tell me what the charge is labelled as?",
+     "level": "C1"
+    },
+    {
+     "en": "Let me look. It appears that a new router was sent to you in October, and the fee relates to that.",
+     "level": "C1"
+    },
+    {
+     "en": "I can see a note saying that it was an automatic upgrade. However, you should have been told in advance, and I apologise.",
+     "level": "C1"
+    },
+    {
+     "en": "I can credit the thirty pounds to your account. As for the router, you can return it free of charge using a prepaid label.",
+     "level": "C1"
+    },
+    {
+     "en": "Yes, the service continues as normal. I'll note both points on your account, and email you the details.",
+     "level": "C1"
+    },
+    {
+     "en": "Of course. It's seven-four-one-nine-three. Please quote it if you need to contact us again.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Dealing with a pushy sales call",
+   "context": "A person firmly but politely refuses an unwanted sales call.",
+   "speakerA": [
+    {
+     "en": "Hello, is that Mr Tran? I'm calling from Bright Energy, and I have a fantastic offer that could save you hundreds of pounds a year.",
+     "level": "C1"
+    },
+    {
+     "en": "It's from a list of customers in your area. But if you give me just two minutes, I can explain why this deal is unmissable.",
+     "level": "C1"
+    },
+    {
+     "en": "I understand, but the offer ends today. If you don't take it now, you'll lose the opportunity.",
+     "level": "C1"
+    },
+    {
+     "en": "Surely you'd like to check the price, though? It's completely free and without obligation.",
+     "level": "C1"
+    },
+    {
+     "en": "I can do that, but it may take a few days to update the system.",
+     "level": "C1"
+    },
+    {
+     "en": "Yes, I'll note it down. I'm sorry to have bothered you.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm sorry, but I'm not interested, and I don't recall giving permission for sales calls. Where did you get my number?",
+     "level": "C1"
+    },
+    {
+     "en": "I'd rather not. I'm perfectly happy with my current supplier, and I have no intention of switching.",
+     "level": "C1"
+    },
+    {
+     "en": "That kind of urgency makes me uncomfortable, to be honest. I don't make decisions under pressure.",
+     "level": "C1"
+    },
+    {
+     "en": "If I want a quote, I'll contact you myself. Please remove my number from your list, and don't call again.",
+     "level": "C1"
+    },
+    {
+     "en": "That's fine, but I'll report any further calls to the regulator. Could you confirm that my details will be deleted?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. Goodbye.",
+     "level": "C1"
+    }
+   ]
+  }
+ ]
+}

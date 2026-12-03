@@ -1,0 +1,285 @@
+{
+ "topic": "Appealing a Grade",
+ "scenarios": [
+  {
+   "scenario": "Asking a lecturer for feedback on a mark",
+   "context": "A student meets a lecturer to understand a lower-than-expected mark.",
+   "speakerA": [
+    {
+     "en": "Thank you for seeing me. I was surprised by the mark for my essay, and I was hoping to understand it better.",
+     "level": "C1"
+    },
+    {
+     "en": "That's what I find confusing. I thought I'd answered the question fully, and I'm not sure where I lost marks.",
+     "level": "C1"
+    },
+    {
+     "en": "I see. I assumed that a clear summary would be enough. Could you show me an example of what evaluation would look like?",
+     "level": "C1"
+    },
+    {
+     "en": "That makes sense. Were there any other areas where I fell short?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you; that's very clear. Would it be appropriate to ask for a second marker's opinion?",
+     "level": "C1"
+    },
+    {
+     "en": "I'd like to think about that. At least I now know what to work on for the next assignment.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Of course. Let me find your paper. You received fifty-four, which is a pass, but lower than your earlier results.",
+     "level": "C1"
+    },
+    {
+     "en": "The main weakness was the lack of critical analysis. You described the theories accurately, but you didn't evaluate them against each other.",
+     "level": "C1"
+    },
+    {
+     "en": "Certainly. Here, you could have asked whether the theory holds in different contexts, and what evidence supports or challenges it.",
+     "level": "C1"
+    },
+    {
+     "en": "Your referencing was inconsistent, and a couple of paragraphs drifted away from the question. Those cost you a few marks.",
+     "level": "C1"
+    },
+    {
+     "en": "Every borderline essay is double-marked, but yours wasn't borderline. If you believe there was an error, you can ask for a formal review.",
+     "level": "C1"
+    },
+    {
+     "en": "That's the best attitude. Send me an outline for the next essay, and I'll gladly give you feedback before you write it.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Learning about the appeals procedure",
+   "context": "A student asks an adviser which grounds are accepted for an academic appeal.",
+   "speakerA": [
+    {
+     "en": "I'd like to understand the appeals procedure. I received a mark that I believe doesn't reflect the quality of my dissertation.",
+     "level": "C1"
+    },
+    {
+     "en": "I understand that. What grounds are accepted, then?",
+     "level": "C1"
+    },
+    {
+     "en": "In my case, the feedback mentions sections that weren't in my submission, which suggests the wrong version was marked.",
+     "level": "C1"
+    },
+    {
+     "en": "Yes, I have the confirmation receipt from the portal, and the original file.",
+     "level": "C1"
+    },
+    {
+     "en": "Is there a fee, and how long does the process take?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. I'll fill in the form this week, and attach all the evidence.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I can explain it. First, an appeal can't be based simply on disagreement with the academic judgement of the markers.",
+     "level": "C1"
+    },
+    {
+     "en": "Typically, a procedural irregularity, such as errors in the marking process, or circumstances that you couldn't make known beforehand.",
+     "level": "C1"
+    },
+    {
+     "en": "That could well be a procedural irregularity. Do you have a copy of the version you submitted, with the date and time?",
+     "level": "C1"
+    },
+    {
+     "en": "Excellent. You'll need to submit a form within fifteen working days of receiving the result, together with that evidence.",
+     "level": "C1"
+    },
+    {
+     "en": "There's no fee, and the committee usually responds within four weeks. During that period, your original mark stands.",
+     "level": "C1"
+    },
+    {
+     "en": "Do so soon. I can read the draft before you submit, to make sure the argument is as clear as possible.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Meeting a module leader about a disputed mark",
+   "context": "A student and a module leader discuss an administrative error in the marking.",
+   "speakerA": [
+    {
+     "en": "Thank you for agreeing to meet. I've submitted an appeal, and I understand the module leader should respond first.",
+     "level": "C1"
+    },
+    {
+     "en": "Yes. The comments refer to a section on methodology that I rewrote entirely before submitting.",
+     "level": "C1"
+    },
+    {
+     "en": "I'm relieved to hear you say so. What happens now?",
+     "level": "C1"
+    },
+    {
+     "en": "Could the mark go down as well as up? I'd like to know the risk before I proceed.",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you for being so frank. How long will the review take?",
+     "level": "C1"
+    },
+    {
+     "en": "I really appreciate that. It's been a stressful month, and your honesty makes things easier.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "That's right. I've read your statement. You suggest that the wrong version of your dissertation was assessed.",
+     "level": "C1"
+    },
+    {
+     "en": "I've compared the two. The marker did indeed see an earlier draft. I'm afraid that was an administrative mistake on our side.",
+     "level": "C1"
+    },
+    {
+     "en": "I'll ask the second marker to read the correct version, and the mark will be reviewed accordingly.",
+     "level": "C1"
+    },
+    {
+     "en": "In principle, yes, but given the strength of the final version, I think that's very unlikely.",
+     "level": "C1"
+    },
+    {
+     "en": "Around two weeks. I'll email you as soon as the result is confirmed, and I'll copy in the exams office.",
+     "level": "C1"
+    },
+    {
+     "en": "I'm sorry for the stress this caused. We'll make sure it's corrected properly.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Presenting an appeal to a panel",
+   "context": "A student explains the grounds of their appeal to a review panel.",
+   "speakerA": [
+    {
+     "en": "Good morning, and thank you for hearing my appeal. I'd like to begin by summarising the grounds on which I'm basing it.",
+     "level": "C1"
+    },
+    {
+     "en": "In short, the original marker assessed an earlier draft of my dissertation, and the feedback does not match the final version.",
+     "level": "C1"
+    },
+    {
+     "en": "Because the revised mark was calculated using only the second marker's opinion, and the regulations require two independent assessments.",
+     "level": "C1"
+    },
+    {
+     "en": "Yes, there's an email from the exams office confirming that no new first marker's report was requested.",
+     "level": "C1"
+    },
+    {
+     "en": "Only that I'm not questioning anyone's professionalism. I simply want the regulations to be followed correctly.",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you for your time and consideration.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Please go ahead. We've read your written statement, but we'd like you to explain it in your own words.",
+     "level": "C1"
+    },
+    {
+     "en": "The department has acknowledged that error. Why, then, are you still asking for a full review, rather than accepting the revised mark?",
+     "level": "C1"
+    },
+    {
+     "en": "That's a legitimate point. Do you have evidence that the first marker hasn't reassessed the work?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. Is there anything you'd like to add before we conclude?",
+     "level": "C1"
+    },
+    {
+     "en": "That's noted, and it's appreciated. We'll deliberate and send you our decision in writing within seven days.",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you for presenting so clearly. You'll hear from us shortly.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Receiving the outcome and planning next steps",
+   "context": "A student discusses the result of a successful appeal with their tutor.",
+   "speakerA": [
+    {
+     "en": "Hello, I received an email this morning about the outcome of my appeal. I wanted to discuss it with you.",
+     "level": "C1"
+    },
+    {
+     "en": "That's a significant improvement, and I'm very grateful. Did the panel explain their reasoning?",
+     "level": "C1"
+    },
+    {
+     "en": "Does that change my overall classification? I'm close to the borderline for a merit.",
+     "level": "C1"
+    },
+    {
+     "en": "Understood. Is there anything I need to do, or will the record be updated automatically?",
+     "level": "C1"
+    },
+    {
+     "en": "I'll do that. I'd also like to thank everyone who helped, including my tutor, who supported me throughout.",
+     "level": "C1"
+    },
+    {
+     "en": "That's encouraging. I'll start thinking about it once my dissertation presentation is over.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Of course. The panel upheld your appeal in part. Your mark has been raised from fifty-four to sixty-three.",
+     "level": "C1"
+    },
+    {
+     "en": "They confirmed that the first assessment was based on the wrong version, and that the new mark reflects a full reassessment.",
+     "level": "C1"
+    },
+    {
+     "en": "It does help. Your average is now just above the threshold, but the final classification will be confirmed by the board in June.",
+     "level": "C1"
+    },
+    {
+     "en": "It will be updated within a week, but I'd advise you to check your transcript on the portal, and report any discrepancy.",
+     "level": "C1"
+    },
+    {
+     "en": "I'll pass that on. And, if you wish to continue to a doctorate, this result will certainly strengthen your application.",
+     "level": "C1"
+    },
+    {
+     "en": "Good plan. Congratulations on the outcome, and on handling the process so professionally.",
+     "level": "C1"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,285 @@
+{
+ "topic": "Travelling Between Cities and Airport Problems",
+ "scenarios": [
+  {
+   "scenario": "Buying a train ticket",
+   "context": "A student buys a ticket and compares fares at a station ticket office.",
+   "speakerA": [
+    {
+     "en": "Hello, I'd like to travel to Manchester on Friday morning. What's the cheapest way to do that?",
+     "level": "C1"
+    },
+    {
+     "en": "I need to be there by eleven for a meeting. Anything leaving around seven or eight would be fine.",
+     "level": "C1"
+    },
+    {
+     "en": "Does a return ticket have to be used on a specific train as well?",
+     "level": "C1"
+    },
+    {
+     "en": "I'm not sure what time the meeting will finish, so flexibility matters. How much is the off-peak return?",
+     "level": "C1"
+    },
+    {
+     "en": "I do have a student railcard. Would it be valid for this journey?",
+     "level": "C1"
+    },
+    {
+     "en": "Perfect, I'll take that one. Could I also reserve a seat, preferably by the window?",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "The cheapest tickets are advance fares, which are tied to a specific train. Is your arrival time flexible?",
+     "level": "C1"
+    },
+    {
+     "en": "There's a seven-fifteen service arriving at ten-twenty. An advance single is thirty-two pounds, or fifty-eight return.",
+     "level": "C1"
+    },
+    {
+     "en": "Yes, you'd pick the return train when booking. If you're unsure, an off-peak return gives you much more freedom, but it costs more.",
+     "level": "C1"
+    },
+    {
+     "en": "Seventy-four pounds. If you have a railcard, you'd save a third.",
+     "level": "C1"
+    },
+    {
+     "en": "Yes, as long as you show it with the ticket. That brings it down to around forty-nine pounds.",
+     "level": "C1"
+    },
+    {
+     "en": "Certainly. Coach C, seat twenty-one, by the window. Your ticket can be collected from the machine using this reference.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Dealing with a cancelled train",
+   "context": "A passenger asks a station employee for options after a cancellation.",
+   "speakerA": [
+    {
+     "en": "Excuse me, my train to Birmingham has just been cancelled. Could you tell me what my options are?",
+     "level": "C1"
+    },
+    {
+     "en": "Forty minutes is rather long, and I have a connection at the other end. Is there anything quicker?",
+     "level": "C1"
+    },
+    {
+     "en": "How much later would I arrive on that one?",
+     "level": "C1"
+    },
+    {
+     "en": "That's reassuring. Will I be able to claim compensation for the delay?",
+     "level": "C1"
+    },
+    {
+     "en": "Should I keep the cancelled ticket, or exchange it for a new one?",
+     "level": "C1"
+    },
+    {
+     "en": "Understood. I'll take the slow train, and thank you for explaining things so clearly.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm sorry about that. There's a replacement service in forty minutes, and your ticket is valid on it.",
+     "level": "C1"
+    },
+    {
+     "en": "You could take the slow train from platform four. It leaves in fifteen minutes, but it stops at every station.",
+     "level": "C1"
+    },
+    {
+     "en": "About thirty minutes later than the original. If you miss your connection because of the cancellation, the next service is covered by your ticket.",
+     "level": "C1"
+    },
+    {
+     "en": "If you arrive more than half an hour late, yes. You'd complete a form on our website, with your ticket number.",
+     "level": "C1"
+    },
+    {
+     "en": "Keep it, and don't throw it away. You'll need it to make the claim.",
+     "level": "C1"
+    },
+    {
+     "en": "You're welcome. Platform four, and do mind the gap when boarding.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Checking in at the airport",
+   "context": "A passenger checks in a suitcase that is slightly overweight.",
+   "speakerA": [
+    {
+     "en": "Good morning. I'm checking in for the flight to Lisbon. Here's my passport and booking reference.",
+     "level": "C1"
+    },
+    {
+     "en": "Just one suitcase, and a small rucksack that I'll carry on board.",
+     "level": "C1"
+    },
+    {
+     "en": "Oh dear. What are my options? I wasn't aware that the limit was so strict.",
+     "level": "C1"
+    },
+    {
+     "en": "I'll move some things. Let me take out these shoes and the heavy book.",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. Could I have an aisle seat, if there's one available?",
+     "level": "C1"
+    },
+    {
+     "en": "Brilliant. Which terminal is the gate in, and how long does security usually take?",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Thank you. How many bags are you checking in today?",
+     "level": "C1"
+    },
+    {
+     "en": "Could you place the suitcase on the scale, please? It's twenty-three point six kilos, which is slightly over the limit.",
+     "level": "C1"
+    },
+    {
+     "en": "You could remove a few items and put them in your hand luggage, or pay an excess baggage fee of forty pounds.",
+     "level": "C1"
+    },
+    {
+     "en": "That's better. It's now twenty-two point nine, so you're within the allowance.",
+     "level": "C1"
+    },
+    {
+     "en": "There's one in row twelve. Here's your boarding card; the gate opens at ten-fifteen, and boarding starts at ten-forty-five.",
+     "level": "C1"
+    },
+    {
+     "en": "Gate twenty-four, in the main terminal. At this time of day, allow about twenty minutes for security.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Missing a connecting flight",
+   "context": "A passenger who missed a connection because of a delay asks the airline desk to rebook them.",
+   "speakerA": [
+    {
+     "en": "Hello, I've just landed from Dublin, and I've missed my connecting flight to Prague, because my first flight was delayed.",
+     "level": "C1"
+    },
+    {
+     "en": "Here they are. Both flights were booked on the same ticket, so I assume you'll rebook me.",
+     "level": "C1"
+    },
+    {
+     "en": "How soon can I get another flight? I have an important meeting tomorrow morning.",
+     "level": "C1"
+    },
+    {
+     "en": "That's fine. Will my suitcase be transferred automatically, or do I have to collect it?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. I also have several hours to wait. Is there any compensation for the inconvenience?",
+     "level": "C1"
+    },
+    {
+     "en": "That's helpful. Where do I apply for the compensation, and how long does it take?",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm sorry to hear that. Could I see your boarding passes and your booking reference, please?",
+     "level": "C1"
+    },
+    {
+     "en": "That's right. Since the delay was ours, we're responsible for getting you there. Let me see what's available.",
+     "level": "C1"
+    },
+    {
+     "en": "There's a flight at eight tonight with seats available, arriving at eleven-thirty. Would that work?",
+     "level": "C1"
+    },
+    {
+     "en": "It should be transferred, but I'll double-check. I'll mark it as priority, and give you a receipt for the baggage.",
+     "level": "C1"
+    },
+    {
+     "en": "I'll give you vouchers for meals and a lounge pass, and you may also be entitled to financial compensation, depending on the length of the delay.",
+     "level": "C1"
+    },
+    {
+     "en": "I'll give you a leaflet and a reference. You can claim online, and a decision usually takes about four weeks.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Reporting lost luggage",
+   "context": "A passenger reports a missing suitcase at the baggage services desk.",
+   "speakerA": [
+    {
+     "en": "Good evening. I've waited at the carousel for forty minutes, and my suitcase hasn't appeared. I think it's been lost.",
+     "level": "C1"
+    },
+    {
+     "en": "Here's the tag. I flew from Madrid, with a short stop in Paris, so it might have been left there.",
+     "level": "C1"
+    },
+    {
+     "en": "It's a medium-sized, dark green suitcase with a red ribbon on the handle, and a name tag with my address.",
+     "level": "C1"
+    },
+    {
+     "en": "So it's still in Paris. When can I expect to have it delivered?",
+     "level": "C1"
+    },
+    {
+     "en": "I have a few essential items in there, such as medication and a laptop charger. Can I claim for emergency purchases in the meantime?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. Could I have a copy of the report, with the reference number?",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm sorry about that. Could I see your baggage tag, and could you tell me where you flew from?",
+     "level": "C1"
+    },
+    {
+     "en": "That's possible. I'll trace it in our system. Could you describe the suitcase for me?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. I can see that it was scanned in Paris, but there's no record of it boarding the flight to here.",
+     "level": "C1"
+    },
+    {
+     "en": "Hopefully by tomorrow evening, on the next flight. We'll deliver it to your address, free of charge.",
+     "level": "C1"
+    },
+    {
+     "en": "Yes, within reason. Keep the receipts, and submit them with this report. We can reimburse up to a hundred pounds.",
+     "level": "C1"
+    },
+    {
+     "en": "Certainly. Here it is, and you can track the suitcase on our website with this number.",
+     "level": "C1"
+    }
+   ]
+  }
+ ]
+}
