@@ -43,8 +43,10 @@ class _P {
   final String lang; // زبانِ target
   // true = فقط گوش می‌دهد (زبانِ مبدا و مقصد یکی است): ضبطِ میکروفون و انتظارِ تلفظ ندارد
   final bool listenOnly;
+  // 🎧 فقط گوش بده: true = این خط را اواتارِ دوم (پایین) می‌گوید (ترجمه)؛ false = اواتارِ اول (متنِ اصلی)
+  final bool second;
   const _P(this.lead, this.leadLang, this.target, this.lang,
-      {this.listenOnly = false});
+      {this.listenOnly = false, this.second = false});
 }
 
 /// پلِ بینِ دکمه‌ی ردیفِ «Mark range read / Clear range» و پنلِ تمرین.
@@ -544,14 +546,15 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
     return parts.isEmpty ? s.trim() : parts.first;
   }
 
-  Future<String> _translate(DailyWord w, String to) async {
+  Future<String> _translate(DailyWord w, String to,
+      {bool keepSame = false}) async {
     // 🔗 ترجمه‌ی ذخیره‌شده/اصلاح‌شده‌ی داخلِ کارتِ لغت (↻) اولویت دارد
     final saved = ref
         .read(translationServiceProvider)
         .peekCached(w.en, w.lang, to)
         ?.trim();
     if (saved != null && saved.isNotEmpty &&
-        saved.toLowerCase() != w.en.trim().toLowerCase()) {
+        (keepSame || saved.toLowerCase() != w.en.trim().toLowerCase())) {
       return _firstMeaning(decodeHtmlEntities(saved));
     }
     final known = (w.translations[to] ?? '').trim();
@@ -573,9 +576,10 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
       ))
           .trim();
     } catch (_) {}
-    if (r.toLowerCase() == w.en.trim().toLowerCase()) r = '';
+    final sameAsWord = r.toLowerCase() == w.en.trim().toLowerCase();
+    if (sameAsWord && !keepSame) r = '';
     r = r.isEmpty ? '' : _firstMeaning(r);
-    if (r.isNotEmpty) _trCache[key] = r;
+    if (r.isNotEmpty && !sameAsWord) _trCache[key] = r;
     return r;
   }
 
@@ -607,14 +611,18 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
     // 🎧 فقط گوش بده: لغت ← معنی‌ها (به زبان‌های انتخابی) ← مثال‌ها؛ همه را AI می‌گوید (بدونِ ضبط)
     if (_listen) {
       final out = <_P>[_P(word, w.lang, '', w.lang, listenOnly: true)];
-      final ls = [for (final l in _langs) if (!_sameLang(l, w.lang)) l];
-      final trs = await Future.wait([for (final l in ls) _translate(w, l)]);
-      final wk = _same(word);
+      // اواتارِ اول لغت را می‌گوید، اواتارِ دوم ترجمه را (حتی اگر زبان یا ترجمه با لغت یکی باشد)
+      final ls = [for (final l in _langs) l];
+      final trs = await Future.wait([
+        for (final l in ls)
+          _sameLang(l, w.lang)
+              ? Future<String>.value(word)
+              : _translate(w, l, keepSame: true)
+      ]);
       for (var k = 0; k < ls.length; k++) {
         final t = trs[k].trim();
         if (t.isEmpty) continue;
-        if (wk.isNotEmpty && _same(t) == wk) continue;
-        out.add(_P(t, ls[k], '', ls[k], listenOnly: true));
+        out.add(_P(t, ls[k], '', ls[k], listenOnly: true, second: true));
       }
       if (_withExample) {
         try {
@@ -925,7 +933,7 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
     _pi++;
     _prefetch();
     _hlWord();
-    return CallTurn(p.lead, <CallFix>[], lang: p.leadLang);
+    return CallTurn(p.lead, <CallFix>[], lang: p.leadLang, asUser: p.second);
   }
 
   Future<CallTurn?> _aiContinue() async {
