@@ -228,6 +228,9 @@ const Map<String, String> _kSecondaryFa = {
   "Discussing Statistics and Data": "بحث درباره‌ی آمار و داده‌ها",
   "Applying for a Scholarship": "درخواست بورسیه",
   "Formal and Informal Situations": "موقعیت‌های رسمی و غیررسمی",
+  "Cooking in a Shared Kitchen": "آشپزی در آشپزخانه‌ی مشترک",
+  "Living with Flatmates": "زندگی با هم‌خانه‌ها",
+  "Opening a Bank Account and Managing Money": "افتتاح حساب بانکی و مدیریت پول",
 };
 
 // 🌍 نامِ موضوع‌ها به زبان‌های رابط — ترتیبِ فهرست: [ar, de, es, fr]
@@ -327,6 +330,9 @@ const Map<String, List<String>> _kTopicTr = {
   "Discussing Statistics and Data": ["مناقشة الإحصاءات والبيانات", "Über Statistik und Daten sprechen", "Hablar de estadística y datos", "Discuter de statistiques et de données"],
   "Applying for a Scholarship": ["التقدّم للحصول على منحة دراسية", "Sich um ein Stipendium bewerben", "Solicitar una beca", "Postuler à une bourse"],
   "Formal and Informal Situations": ["المواقف الرسمية وغير الرسمية", "Formelle und informelle Situationen", "Situaciones formales e informales", "Situations formelles et informelles"],
+  "Cooking in a Shared Kitchen": ["الطبخ في مطبخ مشترك", "Kochen in einer Gemeinschaftsküche", "Cocinar en una cocina compartida", "Cuisiner dans une cuisine partagée"],
+  "Living with Flatmates": ["العيش مع زملاء السكن", "Zusammenleben in einer WG", "Vivir con compañeros de piso", "Vivre en colocation"],
+  "Opening a Bank Account and Managing Money": ["فتح حساب مصرفي وإدارة الأموال", "Ein Bankkonto eröffnen und Geld verwalten", "Abrir una cuenta bancaria y gestionar el dinero", "Ouvrir un compte bancaire et gérer son argent"],
 };
 
 /// نامِ نمایشیِ موضوع. [uiLang] کدِ زبانِ رابط (مثلاً 'fa' یا 'en').

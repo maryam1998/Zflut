@@ -1,0 +1,285 @@
+{
+ "topic": "Living with Flatmates",
+ "scenarios": [
+  {
+   "scenario": "Settling in and agreeing house rules",
+   "context": "Four new flatmates meet on their first evening to agree rules on guests, keys and quiet hours.",
+   "speakerA": [
+    {
+     "en": "Since we're all going to be living together for a year, I thought it might be worth agreeing a few ground rules this evening.",
+     "level": "C1"
+    },
+    {
+     "en": "To start with, guests. Are you comfortable with people staying over, as long as we give each other some notice?",
+     "level": "C1"
+    },
+    {
+     "en": "That seems fair. What about quiet hours? I tend to study late, so I'd appreciate it if we kept the noise down after eleven on weeknights.",
+     "level": "C1"
+    },
+    {
+     "en": "Agreed. And regarding keys, would it be sensible to leave a spare with the landlord, in case someone gets locked out?",
+     "level": "C1"
+    },
+    {
+     "en": "Good point. Shall we also make a shared document with the landlord's number, the Wi-Fi password and the bin collection days?",
+     "level": "C1"
+    },
+    {
+     "en": "Absolutely. I'd much rather have an awkward five-minute chat than weeks of silent resentment.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Good idea. I'd rather clear the air now than let resentment build up over small things.",
+     "level": "C1"
+    },
+    {
+     "en": "Occasionally, yes, but not for several nights in a row, otherwise it feels like having an extra flatmate who isn't paying rent.",
+     "level": "C1"
+    },
+    {
+     "en": "Eleven is fine by me, though weekends should be more relaxed, within reason, and with a warning if we're having people round.",
+     "level": "C1"
+    },
+    {
+     "en": "Yes, but let's also keep a spare somewhere sensible in the flat. Calling a locksmith at midnight is eye-wateringly expensive.",
+     "level": "C1"
+    },
+    {
+     "en": "Excellent. And if a problem comes up, can we promise to raise it face to face before it turns into a passive-aggressive note?",
+     "level": "C1"
+    },
+    {
+     "en": "Then we're off to a promising start. Shall we shake on it and order a pizza to celebrate?",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Dividing the bills and the deposit",
+   "context": "Flatmates work out how to split the rent, the utilities and the tenancy deposit fairly.",
+   "speakerA": [
+    {
+     "en": "I've been looking at the bills, and I think we should split the gas, electricity and internet equally between the four of us.",
+     "level": "C1"
+    },
+    {
+     "en": "That's a fair concern. We could keep it simple and review it after a couple of months, once we see the actual usage.",
+     "level": "C1"
+    },
+    {
+     "en": "It's usually easiest if one person manages the account, and the rest of us pay them by standing order on the first of the month.",
+     "level": "C1"
+    },
+    {
+     "en": "Understood. Everyone will set up a standing order, so there'll be no need for reminders. What about the deposit, though?",
+     "level": "C1"
+    },
+    {
+     "en": "Good to know. At the end of the tenancy we'll get it back, as long as we leave the place clean and report any damage early.",
+     "level": "C1"
+    },
+    {
+     "en": "Smart move. I'll create a shared folder, so we all have evidence in case of a dispute later.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Equally sounds reasonable, although I'm out most of the day. Won't I end up subsidising everyone who works from home?",
+     "level": "C1"
+    },
+    {
+     "en": "All right, as long as everyone is honest about it. Who's going to be named on the account with the energy supplier?",
+     "level": "C1"
+    },
+    {
+     "en": "I don't mind being that person, provided nobody is late with their share. I'm not prepared to chase anyone.",
+     "level": "C1"
+    },
+    {
+     "en": "The landlord has to protect it in an approved tenancy deposit scheme, and we should receive written confirmation within thirty days.",
+     "level": "C1"
+    },
+    {
+     "en": "Then let's take photos of everything on the day we move in, including the scratches on the floor and the stain on the sofa.",
+     "level": "C1"
+    },
+    {
+     "en": "Perfect. It might feel excessive, but it could save us hundreds of pounds when we leave.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Raising a noise problem politely",
+   "context": "A student asks a flatmate to turn down the music late at night without starting a row.",
+   "speakerA": [
+    {
+     "en": "Have you got a minute? There's something I'd like to mention, and I'd hate it to come across as a complaint.",
+     "level": "C1"
+    },
+    {
+     "en": "Everything's fine. It's just that the music from your room has been quite loud after midnight, and I've got an exam on Thursday.",
+     "level": "C1"
+    },
+    {
+     "en": "I'd really appreciate that. I don't mind a bit of music in the evening, but sleep is a priority at the moment.",
+     "level": "C1"
+    },
+    {
+     "en": "Thanks, I will. I wasn't sure how you'd take it, so I let it go on for a few days, which wasn't ideal.",
+     "level": "C1"
+    },
+    {
+     "en": "Now that you mention it, yes, occasionally. It's no big deal, but the vibration is surprisingly loud against the wall.",
+     "level": "C1"
+    },
+    {
+     "en": "That's very kind of you. I'm really glad we could sort this out without any tension.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Of course. That sounds serious. Is everything all right?",
+     "level": "C1"
+    },
+    {
+     "en": "Oh, I'm so sorry. I had no idea it carried that far. I'll wear my headphones from now on.",
+     "level": "C1"
+    },
+    {
+     "en": "Understood. And please knock on my door next time, rather than quietly fuming about it. I'd rather know straight away.",
+     "level": "C1"
+    },
+    {
+     "en": "No, honestly, I'm glad you said something. While we're at it, does my phone alarm in the mornings wake you up as well?",
+     "level": "C1"
+    },
+    {
+     "en": "Right, I'll move it away from the wall and put it on silent. That's easily solved.",
+     "level": "C1"
+    },
+    {
+     "en": "Likewise. If anything else bothers you, just say so. Life's far too short for flat-share resentment.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Arguing gently about laundry and cleaning",
+   "context": "Flatmates discuss an overdue cleaning rota, the washing machine and the bins.",
+   "speakerA": [
+    {
+     "en": "I noticed the bins haven't been taken out for over a week. Whose turn was it on the rota?",
+     "level": "C1"
+    },
+    {
+     "en": "I understand, but it's starting to smell, and the bin men come tomorrow morning. Could you sort it tonight?",
+     "level": "C1"
+    },
+    {
+     "en": "Of course. What's the problem? I thought we'd agreed that everyone gets two slots a week.",
+     "level": "C1"
+    },
+    {
+     "en": "That might be me, I'm afraid. I'll make sure I empty it as soon as the cycle finishes and hang everything on the drying rack.",
+     "level": "C1"
+    },
+    {
+     "en": "That's fair. And what about the bathroom? The rota says it's due a proper scrub, and I'm happy to take it on this week.",
+     "level": "C1"
+    },
+    {
+     "en": "Agreed. I'll buy some cleaning products at the weekend, and we can split the cost.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Mine, to be honest. I'm sorry; I had a week of back-to-back deadlines and it completely slipped my mind.",
+     "level": "C1"
+    },
+    {
+     "en": "Absolutely, I'll do it right away. While we're on the subject, is there any chance we could rearrange the washing machine schedule?",
+     "level": "C1"
+    },
+    {
+     "en": "We did, but someone keeps leaving wet clothes in the drum for days, so I can never put a load on when I need to.",
+     "level": "C1"
+    },
+    {
+     "en": "Thanks. Maybe we could agree that anything left in the machine for more than a few hours gets taken out and put on the side.",
+     "level": "C1"
+    },
+    {
+     "en": "Great, I'll do the kitchen floor and the hob in return. Let's tick the jobs off on the chart so nobody feels they're doing more than their share.",
+     "level": "C1"
+    },
+    {
+     "en": "Perfect. Honestly, a bit of structure makes living together so much less stressful.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "A flatmate moving out",
+   "context": "A flatmate gives notice, and the others discuss the notice period, a replacement and the deposit.",
+   "speakerA": [
+    {
+     "en": "I've got some news. I've accepted a placement in another city, so I'll be moving out at the end of next month.",
+     "level": "C1"
+    },
+    {
+     "en": "Not yet. I wanted to speak to you both first. I think I have to give a month's written notice under the tenancy agreement.",
+     "level": "C1"
+    },
+    {
+     "en": "Good point. I'd like to help find a replacement so you aren't left with an empty room, and I'll cover my share until someone moves in.",
+     "level": "C1"
+    },
+    {
+     "en": "Yes, and I'd suggest we all meet any candidates, so that we choose someone who fits in with the household.",
+     "level": "C1"
+    },
+    {
+     "en": "Exactly. What about my share of the deposit? I'm hoping to get it back once the new tenant has paid theirs.",
+     "level": "C1"
+    },
+    {
+     "en": "I'll ask him to confirm it by email. I'd hate to leave without having everything in writing.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Congratulations, that's wonderful, though we'll certainly miss you. Have you let the landlord know yet?",
+     "level": "C1"
+    },
+    {
+     "en": "Let's check the contract together. Some agreements bind all tenants jointly, which could mean we're all liable for your share of the rent.",
+     "level": "C1"
+    },
+    {
+     "en": "That's very decent of you. Shall we put an advert up online and arrange viewings in the evenings?",
+     "level": "C1"
+    },
+    {
+     "en": "Agreed. We should be upfront about the house rules, too, so there are no unpleasant surprises for the new person.",
+     "level": "C1"
+    },
+    {
+     "en": "Usually it's settled between you and the incoming tenant, but the landlord has to approve the change in writing.",
+     "level": "C1"
+    },
+    {
+     "en": "Wise. Let's make the most of your last few weeks, too. Dinner out on us before you go?",
+     "level": "C1"
+    }
+   ]
+  }
+ ]
+}

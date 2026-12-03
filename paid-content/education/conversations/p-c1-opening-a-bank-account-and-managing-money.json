@@ -1,0 +1,285 @@
+{
+ "topic": "Opening a Bank Account and Managing Money",
+ "scenarios": [
+  {
+   "scenario": "Opening a student account at a branch",
+   "context": "A new international student opens a current account with a bank adviser.",
+   "speakerA": [
+    {
+     "en": "Good morning. I'd like to open a student current account, please. I've just started a master's programme at the university.",
+     "level": "C1"
+    },
+    {
+     "en": "Of course, here they are. I'm afraid I don't have a utility bill yet, as I've only just moved into university accommodation.",
+     "level": "C1"
+    },
+    {
+     "en": "I have the tenancy agreement on my phone. Will an electronic copy be acceptable?",
+     "level": "C1"
+    },
+    {
+     "en": "I'm not sure I'd need one. What does it involve, and are there any charges I should know about?",
+     "level": "C1"
+    },
+    {
+     "en": "I see. In that case, I'd like to take it, but I'll try not to touch it unless it's an emergency.",
+     "level": "C1"
+    },
+    {
+     "en": "Wonderful. Could you also tell me my sort code and account number, so that I can give them to the university for my funding?",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Certainly. Could I see some identification, please, such as your passport, and a letter confirming your enrolment?",
+     "level": "C1"
+    },
+    {
+     "en": "That's not a problem. A copy of your tenancy agreement or a letter from your halls of residence will do as proof of address.",
+     "level": "C1"
+    },
+    {
+     "en": "Yes, as long as it's legible. Now, would you like an arranged overdraft to go with the account?",
+     "level": "C1"
+    },
+    {
+     "en": "Student accounts normally include an interest-free overdraft up to a certain limit, but you'll pay a fee if you exceed it without permission.",
+     "level": "C1"
+    },
+    {
+     "en": "Very sensible. Your account will be active within a few days, and your card and PIN will arrive separately in the post.",
+     "level": "C1"
+    },
+    {
+     "en": "Certainly. They're printed here on your welcome letter, and you'll find them in the app once you've registered.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Setting up online banking and a card",
+   "context": "A customer sets up the banking app, activates a new card and asks about the contactless limit.",
+   "speakerA": [
+    {
+     "en": "I've just received my debit card, but I can't get the app to recognise it. Could you help me register?",
+     "level": "C1"
+    },
+    {
+     "en": "Right, I've done that. It's asking for a security code now, but nothing has arrived on my phone.",
+     "level": "C1"
+    },
+    {
+     "en": "Ah, that explains it. I changed my number when I arrived in the country. Can you update it now?",
+     "level": "C1"
+    },
+    {
+     "en": "Certainly. Once it's updated, can I set up fingerprint login, so I don't have to type a password every time?",
+     "level": "C1"
+    },
+    {
+     "en": "Understood. And what is the contactless limit? I'd like to know before I use the card on the bus.",
+     "level": "C1"
+    },
+    {
+     "en": "I think I'll do that. Thank you, you've saved me a lot of frustration.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Of course. You'll need to download the app first, then choose 'register' and enter the sixteen digits on the front of your card.",
+     "level": "C1"
+    },
+    {
+     "en": "That could be because it was sent to your previous number. Let me check which mobile number we hold on file for you.",
+     "level": "C1"
+    },
+    {
+     "en": "Yes, though I'll need to verify your identity first. Could you confirm your date of birth and the first line of your address?",
+     "level": "C1"
+    },
+    {
+     "en": "Absolutely. You'll find that option under 'settings'. Do be careful, though, never to share your PIN or full password with anyone.",
+     "level": "C1"
+    },
+    {
+     "en": "At the moment it's one hundred pounds per transaction, but you can lower the limit in the app if you'd feel safer.",
+     "level": "C1"
+    },
+    {
+     "en": "My pleasure. If anything else goes wrong, you can always message us through the app, even outside opening hours.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Reporting a suspicious payment",
+   "context": "A customer phones the bank after spotting a payment on their statement that they did not make.",
+   "speakerA": [
+    {
+     "en": "Hello, I'm calling because I've noticed a payment on my statement that I definitely didn't make, and I'm quite worried.",
+     "level": "C1"
+    },
+    {
+     "en": "Of course. Please go ahead. My date of birth is the fourth of March, and my postcode is the one on my tenancy agreement.",
+     "level": "C1"
+    },
+    {
+     "en": "It's a charge of eighty-five pounds from an online retailer I've never heard of, dated yesterday evening.",
+     "level": "C1"
+    },
+    {
+     "en": "Yes, it's in my wallet. I haven't lent it to anyone, so I suspect someone got hold of the details online.",
+     "level": "C1"
+    },
+    {
+     "en": "That's a relief. In the meantime, how will I pay for groceries and my bus fare?",
+     "level": "C1"
+    },
+    {
+     "en": "Brilliant. Is there anything I should do to protect myself in the future?",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm sorry to hear that. Before I can discuss your account, I'll need to ask you a few security questions. Is that all right?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you, that's fine. Now, which payment are you referring to, and roughly when did it appear?",
+     "level": "C1"
+    },
+    {
+     "en": "I can see it. It's still pending, so I'll freeze your card straight away to prevent any further transactions. Do you still have the card with you?",
+     "level": "C1"
+    },
+    {
+     "en": "That's a common scenario. I'll open a fraud investigation, and you should be refunded within a few working days if the claim is upheld.",
+     "level": "C1"
+    },
+    {
+     "en": "We'll send a replacement card by express post, and you can add your account to a digital wallet on your phone in the meantime.",
+     "level": "C1"
+    },
+    {
+     "en": "Change your passwords, switch on notifications for every transaction, and be wary of emails asking you to confirm your details.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Querying an overdraft charge",
+   "context": "A student discusses an unexpected overdraft fee with a bank adviser.",
+   "speakerA": [
+    {
+     "en": "I'd like to talk about a fee on my statement. I was charged ten pounds, and I don't understand why.",
+     "level": "C1"
+    },
+    {
+     "en": "I wasn't aware I'd gone over the limit. I thought I still had about fifty pounds left to spend.",
+     "level": "C1"
+    },
+    {
+     "en": "That makes sense, but it's rather difficult to budget when the numbers keep changing. Is there a way to be warned beforehand?",
+     "level": "C1"
+    },
+    {
+     "en": "I'll do that straight away. Is there any chance the fee could be waived this once, since it was an honest mistake?",
+     "level": "C1"
+    },
+    {
+     "en": "I'd be very grateful. Out of curiosity, what rate of interest would I pay if I kept using the overdraft beyond my limit?",
+     "level": "C1"
+    },
+    {
+     "en": "I'll think about that, though I'd rather cut down on my spending. Could you email me the details of the charges for future reference?",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Let me take a look. It seems you went over your arranged overdraft limit last Tuesday, which triggers a charge.",
+     "level": "C1"
+    },
+    {
+     "en": "Pending card payments sometimes take a few days to appear, so your available balance can look healthier than it really is.",
+     "level": "C1"
+    },
+    {
+     "en": "Yes, you can switch on low balance alerts in the app, and you'll receive a message when you're within a set amount of your limit.",
+     "level": "C1"
+    },
+    {
+     "en": "I can't promise anything, but I'll pass the request to my manager. Customers who explain their situation are often given some leeway.",
+     "level": "C1"
+    },
+    {
+     "en": "It's considerably higher than within the arranged limit, so I'd advise against it. A better option might be to raise your arranged limit temporarily.",
+     "level": "C1"
+    },
+    {
+     "en": "Certainly. You'll receive a summary within the hour, and we'll tell you the outcome of the fee review within five working days.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Setting up regular payments and a budget",
+   "context": "A customer arranges a standing order for rent and asks how to keep track of monthly spending.",
+   "speakerA": [
+    {
+     "en": "I'd like to arrange for my rent to be paid automatically each month. Should I set up a direct debit or a standing order?",
+     "level": "C1"
+    },
+    {
+     "en": "Right. The rent is five hundred and fifty pounds, due on the first. Can I schedule it from the app?",
+     "level": "C1"
+    },
+    {
+     "en": "Excellent. What happens if my balance is too low on the day? Will it simply fail, or will I be charged a penalty?",
+     "level": "C1"
+    },
+    {
+     "en": "That's good advice. I'm trying to be more disciplined this year. Does the bank offer any tools for tracking my spending?",
+     "level": "C1"
+    },
+    {
+     "en": "That sounds ideal. Can I also put some money aside every month, so that I'm not tempted to spend it?",
+     "level": "C1"
+    },
+    {
+     "en": "I'll do that today. It's about time I stopped living from one pay cheque to the next.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "For rent, a standing order is usually better, because you control the amount and the date. With a direct debit, the company decides.",
+     "level": "C1"
+    },
+    {
+     "en": "Yes. Go to 'payments', add the landlord's sort code and account number, and choose the first of each month as the payment date.",
+     "level": "C1"
+    },
+    {
+     "en": "The payment may be declined, and your landlord could charge a late fee. It's wise to keep a small buffer in your account.",
+     "level": "C1"
+    },
+    {
+     "en": "Our app categorises your transactions automatically, and you can set a monthly budget for groceries, eating out and so on.",
+     "level": "C1"
+    },
+    {
+     "en": "You can create a savings pot and move a fixed amount into it on payday, so you won't even notice it has gone.",
+     "level": "C1"
+    },
+    {
+     "en": "A very sensible decision. Even small amounts add up, and you'll be glad of a cushion when unexpected costs arise.",
+     "level": "C1"
+    }
+   ]
+  }
+ ]
+}
