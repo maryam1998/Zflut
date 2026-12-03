@@ -5597,23 +5597,6 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
         ],
         shade(true, 62),
         shade(false, 96),
-        // نفرِ ساکت کمی تیره می‌شود؛ نفرِ در حالِ حرف‌زدن قاب‌دار
-        Positioned.fill(
-          child: IgnorePointer(
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              decoration: BoxDecoration(
-                color: Colors.black
-                    .withOpacity(speakingNow && !active ? 0.26 : 0.0),
-                border: active
-                    ? Border.all(
-                        color: const Color(0xFFFCD34D).withOpacity(0.9),
-                        width: 2)
-                    : null,
-              ),
-            ),
-          ),
-        ),
         // اسم (+ مداد برای تغییرِ اواتار) + وضعیت
         Positioned(
           left: 14,
@@ -5715,7 +5698,6 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     }
     if (last == null) return const SizedBox.shrink();
     final e = last.entry;
-    final cur = last.isLatest;
     final dir = nativeRtl ? TextDirection.rtl : TextDirection.ltr;
     final tr = showTr ? (_trCache[e.text.trim()] ?? '') : '';
     return ShaderMask(
@@ -5738,7 +5720,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
               Text(
                 e.text,
                 style: TextStyle(
-                  color: Colors.white.withOpacity(cur ? 1.0 : 0.6),
+                  color: Colors.white,
                   fontSize: 14 * _tp.scaleFactor,
                   fontWeight: _ccBoldText ? FontWeight.w700 : FontWeight.w400,
                   fontFamily: _ccFontFamily,
@@ -5748,7 +5730,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                 ),
               ),
               _ccRoman(widget.langCode, e.text,
-                  size: 12, opacity: cur ? 0.8 : 0.5),
+                  size: 12, opacity: 0.8),
               if (tr.isNotEmpty)
                 Padding(
                   padding: EdgeInsets.only(top: _tp.langGap.toDouble()),
@@ -5757,7 +5739,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                     child: Text(
                       tr,
                       style: TextStyle(
-                        color: Colors.white.withOpacity(cur ? 0.72 : 0.45),
+                        color: Colors.white.withOpacity(0.72),
                         fontSize: 12 * _tp.scaleFactor,
                         fontWeight:
                             _ccBoldTr ? FontWeight.w600 : FontWeight.w400,
