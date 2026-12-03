@@ -35,6 +35,14 @@ TopicVisual visualForTopic(String topic) {
   if (t.contains('hobbies, sport and fitness')) return const TopicVisual(Icons.fitness_center_rounded, _orange);
   if (t.contains('environment and sustainability')) return const TopicVisual(Icons.eco_rounded, _green);
 
+  // ═══ Primary School ▸ A2 / B1 (پول، پست، اضطراری، فناوری) ═══
+  if (t.contains('money and prices')) return const TopicVisual(Icons.payments_rounded, _green);
+  if (t.contains('at the post office')) return const TopicVisual(Icons.local_post_office_rounded, _blue);
+  if (t.contains('getting lost and emergencies')) return const TopicVisual(Icons.emergency_rounded, _rose);
+  if (t.contains('using a computer and the internet')) return const TopicVisual(Icons.laptop_mac_rounded, _purple);
+  if (t.contains('banking and everyday money')) return const TopicVisual(Icons.account_balance_rounded, _teal);
+  if (t.contains('emergencies and lost items')) return const TopicVisual(Icons.emergency_rounded, _rose);
+
   // ═══ Primary School ▸ A2 (قبل از قاعده‌های عمومیِ روزمره) ═══
   if (t.contains('my best friend at school')) return const TopicVisual(Icons.people_alt_rounded, _rose);
   if (t.contains('school subjects')) return const TopicVisual(Icons.calendar_view_week_rounded, _blue);

@@ -1,0 +1,245 @@
+{
+  "topic": "Using a Computer and the Internet",
+  "scenarios": [
+    {
+      "scenario": "Buying something online",
+      "context": "Two people look at a website.",
+      "speakerA": [
+        {
+          "en": "I want to buy a pair of headphones. Can you help me look online?",
+          "level": "A2"
+        },
+        {
+          "en": "There are many kinds. Which one is good?",
+          "level": "A2"
+        },
+        {
+          "en": "They are fifty pounds. Is the delivery free?",
+          "level": "A2"
+        },
+        {
+          "en": "What do I do next? I click 'Add to basket'?",
+          "level": "A2"
+        },
+        {
+          "en": "Do I pay now?",
+          "level": "A2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Sure. Open the website and type 'headphones' in the search box.",
+          "level": "A2"
+        },
+        {
+          "en": "Look at the stars. These ones have four and a half stars, so people like them.",
+          "level": "A2"
+        },
+        {
+          "en": "It says free delivery for orders over forty pounds. That is good.",
+          "level": "A2"
+        },
+        {
+          "en": "Yes, then click 'Checkout' and write your address.",
+          "level": "A2"
+        },
+        {
+          "en": "Yes, enter your card number. Be careful and check the address again.",
+          "level": "A2"
+        }
+      ]
+    },
+    {
+      "scenario": "A problem with the Wi-Fi",
+      "context": "A person asks a friend about the internet at home.",
+      "speakerA": [
+        {
+          "en": "My internet is very slow today. Can you help?",
+          "level": "A2"
+        },
+        {
+          "en": "No, it is red. What does that mean?",
+          "level": "A2"
+        },
+        {
+          "en": "OK, I turned it off. How long do I wait?",
+          "level": "A2"
+        },
+        {
+          "en": "It is on now. The light is green. Thank you!",
+          "level": "A2"
+        },
+        {
+          "en": "It works! It is fast again.",
+          "level": "A2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Sure. Is the Wi-Fi light on the box green?",
+          "level": "A2"
+        },
+        {
+          "en": "It means there is a problem. Let us turn it off and on again.",
+          "level": "A2"
+        },
+        {
+          "en": "Wait for one minute. Then turn it on again.",
+          "level": "A2"
+        },
+        {
+          "en": "Great. Now try opening a website.",
+          "level": "A2"
+        },
+        {
+          "en": "Good. If it happens again, call the internet company.",
+          "level": "A2"
+        }
+      ]
+    },
+    {
+      "scenario": "Writing an email",
+      "context": "A student asks for help with an email to a teacher.",
+      "speakerA": [
+        {
+          "en": "I need to write an email to my teacher. I do not know how to begin.",
+          "level": "A2"
+        },
+        {
+          "en": "What do I say in the first line?",
+          "level": "A2"
+        },
+        {
+          "en": "Okay. Can I write 'Hi' like with my friends?",
+          "level": "A2"
+        },
+        {
+          "en": "What should I write at the end?",
+          "level": "A2"
+        },
+        {
+          "en": "I wrote it. Can you check it, please?",
+          "level": "A2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "You can write 'Dear Mr Brown' at the top.",
+          "level": "A2"
+        },
+        {
+          "en": "Say why you are writing: 'I am writing to ask about the homework.'",
+          "level": "A2"
+        },
+        {
+          "en": "No, it is better to be polite. Use 'Dear' and 'Best wishes'.",
+          "level": "A2"
+        },
+        {
+          "en": "Write 'Thank you for your help' and then your name.",
+          "level": "A2"
+        },
+        {
+          "en": "It is very good. You can send it now.",
+          "level": "A2"
+        }
+      ]
+    },
+    {
+      "scenario": "Saving and sharing photos",
+      "context": "A user shows photos from a trip.",
+      "speakerA": [
+        {
+          "en": "I have a lot of photos from my holiday. Can I send them to you?",
+          "level": "A2"
+        },
+        {
+          "en": "They are too big. The email says the files are too large.",
+          "level": "A2"
+        },
+        {
+          "en": "How do I upload them? I have never done that.",
+          "level": "A2"
+        },
+        {
+          "en": "I did it. Where is the link?",
+          "level": "A2"
+        },
+        {
+          "en": "Done. Did you get it?",
+          "level": "A2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Yes, please. Can you send them by email?",
+          "level": "A2"
+        },
+        {
+          "en": "Then use a cloud link. Upload them and send me the link.",
+          "level": "A2"
+        },
+        {
+          "en": "Open the app and press the plus button. Then choose your photos.",
+          "level": "A2"
+        },
+        {
+          "en": "Tap 'Share', then 'Copy link'. Send it to me in a message.",
+          "level": "A2"
+        },
+        {
+          "en": "Yes! Wow, these photos are beautiful. Thank you.",
+          "level": "A2"
+        }
+      ]
+    },
+    {
+      "scenario": "Forgetting a password",
+      "context": "A person has trouble logging in to an account.",
+      "speakerA": [
+        {
+          "en": "I cannot log in to my email. I forgot my password.",
+          "level": "A2"
+        },
+        {
+          "en": "Okay. It asks for my phone number. Should I write it?",
+          "level": "A2"
+        },
+        {
+          "en": "I got the code. It is 4 8 2 9 1 6.",
+          "level": "A2"
+        },
+        {
+          "en": "What is a good password? My name?",
+          "level": "A2"
+        },
+        {
+          "en": "OK. I made a long password. How can I remember it?",
+          "level": "A2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Do not worry. Click 'Forgot password' under the box.",
+          "level": "A2"
+        },
+        {
+          "en": "Yes. They will send a code to your phone.",
+          "level": "A2"
+        },
+        {
+          "en": "Type it in the box. Then choose a new password.",
+          "level": "A2"
+        },
+        {
+          "en": "No, that is easy to guess. Use letters, numbers and a symbol.",
+          "level": "A2"
+        },
+        {
+          "en": "Write it in a safe place. Do not tell anyone.",
+          "level": "A2"
+        }
+      ]
+    }
+  ]
+}

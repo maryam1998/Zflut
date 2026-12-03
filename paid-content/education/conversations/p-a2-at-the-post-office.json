@@ -1,0 +1,245 @@
+{
+  "topic": "At the Post Office",
+  "scenarios": [
+    {
+      "scenario": "Sending a letter",
+      "context": "A customer buys stamps and sends a letter abroad.",
+      "speakerA": [
+        {
+          "en": "Next, please. How can I help you?",
+          "level": "A2"
+        },
+        {
+          "en": "Let me weigh it. That is one pound sixty for a normal letter.",
+          "level": "A2"
+        },
+        {
+          "en": "About five days. Express mail takes two days, but it costs more.",
+          "level": "A2"
+        },
+        {
+          "en": "No, I will put the stamp on for you. Is the address correct?",
+          "level": "A2"
+        },
+        {
+          "en": "Good. That is one pound sixty, please.",
+          "level": "A2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I want to send this letter to Canada, please.",
+          "level": "A2"
+        },
+        {
+          "en": "How long does it take to get there?",
+          "level": "A2"
+        },
+        {
+          "en": "Normal mail is fine. Do I need any special stamps?",
+          "level": "A2"
+        },
+        {
+          "en": "Yes, and my own address is on the back.",
+          "level": "A2"
+        },
+        {
+          "en": "Here you are. Thank you for your help.",
+          "level": "A2"
+        }
+      ]
+    },
+    {
+      "scenario": "Posting a parcel",
+      "context": "A customer sends a gift to a friend.",
+      "speakerA": [
+        {
+          "en": "Hello. What do you want to send?",
+          "level": "A2"
+        },
+        {
+          "en": "Please put it on the scale. It is two kilos. Is there anything dangerous inside?",
+          "level": "A2"
+        },
+        {
+          "en": "OK. Do you want a tracking number? You can see where the parcel is.",
+          "level": "A2"
+        },
+        {
+          "en": "It is twelve pounds. It arrives in four or five days.",
+          "level": "A2"
+        },
+        {
+          "en": "Yes, it should arrive before the weekend. Please write her address here.",
+          "level": "A2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "A parcel for my friend in Germany. It is a birthday present.",
+          "level": "A2"
+        },
+        {
+          "en": "No, it is a book and some chocolate.",
+          "level": "A2"
+        },
+        {
+          "en": "Yes, please. How much is it with tracking?",
+          "level": "A2"
+        },
+        {
+          "en": "Her birthday is next Saturday. Is that enough time?",
+          "level": "A2"
+        },
+        {
+          "en": "Done. Thank you. Can I have a receipt?",
+          "level": "A2"
+        }
+      ]
+    },
+    {
+      "scenario": "Collecting a parcel",
+      "context": "A customer picks up a parcel they missed at home.",
+      "speakerA": [
+        {
+          "en": "Hello. I have a card from the postman. I was not at home yesterday.",
+          "level": "A2"
+        },
+        {
+          "en": "Here you are. Is my parcel here?",
+          "level": "A2"
+        },
+        {
+          "en": "Where do I sign? Here?",
+          "level": "A2"
+        },
+        {
+          "en": "It is very big. Can I open it here?",
+          "level": "A2"
+        },
+        {
+          "en": "Yes, it is my new keyboard. It looks fine.",
+          "level": "A2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "May I see the card and your passport, please?",
+          "level": "A2"
+        },
+        {
+          "en": "Let me look. Yes, it is here. Please sign this paper.",
+          "level": "A2"
+        },
+        {
+          "en": "Yes, at the bottom. Thank you. Here is your parcel.",
+          "level": "A2"
+        },
+        {
+          "en": "Of course. Is everything OK?",
+          "level": "A2"
+        },
+        {
+          "en": "Great. Have a nice day.",
+          "level": "A2"
+        }
+      ]
+    },
+    {
+      "scenario": "Asking about opening hours and services",
+      "context": "A customer asks what the post office can do.",
+      "speakerA": [
+        {
+          "en": "Good morning. Can I ask some questions?",
+          "level": "A2"
+        },
+        {
+          "en": "What time do you close today?",
+          "level": "A2"
+        },
+        {
+          "en": "Can I send money from here?",
+          "level": "A2"
+        },
+        {
+          "en": "Do you sell phone cards or envelopes?",
+          "level": "A2"
+        },
+        {
+          "en": "Thank you. I will come back tomorrow with my passport.",
+          "level": "A2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Of course. What would you like to know?",
+          "level": "A2"
+        },
+        {
+          "en": "We close at five thirty on weekdays and at twelve on Saturdays.",
+          "level": "A2"
+        },
+        {
+          "en": "Yes, you can send money to another country. You need a form and your passport.",
+          "level": "A2"
+        },
+        {
+          "en": "We sell envelopes, boxes and stamps. For phone cards, try the shop next door.",
+          "level": "A2"
+        },
+        {
+          "en": "You are welcome. See you tomorrow.",
+          "level": "A2"
+        }
+      ]
+    },
+    {
+      "scenario": "A letter did not arrive",
+      "context": "A customer reports a missing package.",
+      "speakerA": [
+        {
+          "en": "Hello. I need some help with a parcel.",
+          "level": "A2"
+        },
+        {
+          "en": "I sent a parcel to my sister two weeks ago. She has not got it yet.",
+          "level": "A2"
+        },
+        {
+          "en": "Yes, it is on this receipt. Please look at it.",
+          "level": "A2"
+        },
+        {
+          "en": "Why is it still there? It is very late.",
+          "level": "A2"
+        },
+        {
+          "en": "Will someone call me?",
+          "level": "A2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Of course. What is the problem?",
+          "level": "A2"
+        },
+        {
+          "en": "Do you have the tracking number?",
+          "level": "A2"
+        },
+        {
+          "en": "One moment. The system says it is in the sorting centre in London.",
+          "level": "A2"
+        },
+        {
+          "en": "Sometimes there are delays. I will write a note, and they will check it.",
+          "level": "A2"
+        },
+        {
+          "en": "Yes, they will call you in two days. Please give me your phone number.",
+          "level": "A2"
+        }
+      ]
+    }
+  ]
+}

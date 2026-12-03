@@ -43,6 +43,10 @@ const Map<String, String> _kDailyFa = {
   'Sports Day': 'روز ورزش',
   'My Best Friend at School': 'بهترین دوست من در مدرسه',
   'What Happened Today?': 'امروز چه اتفاقی افتاد؟',
+  'Money and Prices': 'پول و قیمت',
+  'At the Post Office': 'در اداره‌ی پست',
+  'Getting Lost and Emergencies': 'گم‌شدن و اتفاق اضطراری',
+  'Using a Computer and the Internet': 'کار با کامپیوتر و اینترنت',
   // 🎒 Primary School ▸ A1
   'Introducing Yourself': 'معرفی خود',
   'Hello and Goodbye': 'سلام و خداحافظی',
@@ -257,6 +261,8 @@ const Map<String, String> _kSecondaryFa = {
   "Dealing with Authorities: Post, Council and Tax": "کار با ادارات: پست، شهرداری و مالیات",
   "Hobbies, Sport and Fitness Clubs": "سرگرمی، ورزش و باشگاه",
   "Environment and Sustainability": "محیط‌زیست و پایداری",
+  "Banking and Everyday Money": "بانک و پول روزمره",
+  "Emergencies and Lost Items": "اتفاق اضطراری و وسایل گمشده",
 };
 
 // 🌍 نامِ موضوع‌ها به زبان‌های رابط — ترتیبِ فهرست: [ar, de, es, fr]
@@ -385,6 +391,8 @@ const Map<String, List<String>> _kTopicTr = {
   "Dealing with Authorities: Post, Council and Tax": ["التعامل مع الجهات الرسمية: البريد والبلدية والضرائب", "Umgang mit Behörden: Post, Gemeinde und Steuern", "Trámites con las autoridades: correos, ayuntamiento e impuestos", "Démarches administratives : poste, mairie et impôts"],
   "Hobbies, Sport and Fitness Clubs": ["الهوايات والرياضة والنوادي الرياضية", "Hobbys, Sport und Fitnessstudios", "Aficiones, deporte y clubes de fitness", "Loisirs, sport et clubs de fitness"],
   "Environment and Sustainability": ["البيئة والاستدامة", "Umwelt und Nachhaltigkeit", "Medio ambiente y sostenibilidad", "Environnement et durabilité"],
+  "Banking and Everyday Money": ["الخدمات المصرفية والمال اليومي", "Bank und Alltagsgeld", "Banco y dinero cotidiano", "Banque et argent au quotidien"],
+  "Emergencies and Lost Items": ["حالات الطوارئ والأغراض المفقودة", "Notfälle und verlorene Gegenstände", "Emergencias y objetos perdidos", "Urgences et objets perdus"],
 };
 
 /// نامِ نمایشیِ موضوع. [uiLang] کدِ زبانِ رابط (مثلاً 'fa' یا 'en').

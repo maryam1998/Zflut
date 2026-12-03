@@ -162,6 +162,26 @@
    "id": "p-a2-what-happened-today",
    "kind": "primary",
    "topic": "What Happened Today?"
+  },
+  {
+   "id": "p-a2-money-and-prices",
+   "kind": "primary",
+   "topic": "Money and Prices"
+  },
+  {
+   "id": "p-a2-at-the-post-office",
+   "kind": "primary",
+   "topic": "At the Post Office"
+  },
+  {
+   "id": "p-a2-getting-lost-and-emergencies",
+   "kind": "primary",
+   "topic": "Getting Lost and Emergencies"
+  },
+  {
+   "id": "p-a2-using-a-computer-and-the-internet",
+   "kind": "primary",
+   "topic": "Using a Computer and the Internet"
   }
  ],
  "topics": {
@@ -755,6 +775,82 @@
    ]
   },
   "What Happened Today?": {
+   "s": 5,
+   "t": [
+    0,
+    50,
+    0,
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    50,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "Money and Prices": {
+   "s": 5,
+   "t": [
+    0,
+    50,
+    0,
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    50,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "At the Post Office": {
+   "s": 5,
+   "t": [
+    0,
+    50,
+    0,
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    50,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "Getting Lost and Emergencies": {
+   "s": 5,
+   "t": [
+    0,
+    50,
+    0,
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    50,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "Using a Computer and the Internet": {
    "s": 5,
    "t": [
     0,

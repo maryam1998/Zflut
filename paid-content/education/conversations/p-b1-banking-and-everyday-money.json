@@ -1,0 +1,245 @@
+{
+  "topic": "Banking and Everyday Money",
+  "scenarios": [
+    {
+      "scenario": "Opening a bank account",
+      "context": "A customer opens a new current account.",
+      "speakerA": [
+        {
+          "en": "Good morning. How can I help you today?",
+          "level": "B1"
+        },
+        {
+          "en": "Of course. Have you got your passport and proof of address with you?",
+          "level": "B1"
+        },
+        {
+          "en": "That will be fine. Do you want a debit card and online banking as well?",
+          "level": "B1"
+        },
+        {
+          "en": "No, there is no fee, but you must pay in at least five hundred pounds a month.",
+          "level": "B1"
+        },
+        {
+          "en": "It should arrive in about a week, and your PIN will come in a separate letter.",
+          "level": "B1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I would like to open a current account, please. I have just started a new job.",
+          "level": "B1"
+        },
+        {
+          "en": "I have my passport, and I brought a letter from my landlord. Is that enough?",
+          "level": "B1"
+        },
+        {
+          "en": "Yes, both, please. Is there a monthly fee for this account?",
+          "level": "B1"
+        },
+        {
+          "en": "That should not be a problem. When will I receive my card?",
+          "level": "B1"
+        },
+        {
+          "en": "Great. Thank you. Could you also explain how to use the mobile app?",
+          "level": "B1"
+        }
+      ]
+    },
+    {
+      "scenario": "Reporting a lost card",
+      "context": "A customer phones the bank after losing a debit card.",
+      "speakerA": [
+        {
+          "en": "Customer service. How can I help you?",
+          "level": "B1"
+        },
+        {
+          "en": "I am sorry to hear that. First, I need to check your identity. Can you tell me your date of birth?",
+          "level": "B1"
+        },
+        {
+          "en": "I have blocked it now. I can also see two small payments after six o'clock. Do you recognise them?",
+          "level": "B1"
+        },
+        {
+          "en": "Then I will report them as suspicious. You should get the money back within a few days.",
+          "level": "B1"
+        },
+        {
+          "en": "We can send a new card by express post, and you can use a virtual card in the app today.",
+          "level": "B1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I think I have lost my debit card. I last used it yesterday evening at a restaurant.",
+          "level": "B1"
+        },
+        {
+          "en": "Yes, it is the twelfth of May, nineteen ninety-four. Please block the card as soon as possible.",
+          "level": "B1"
+        },
+        {
+          "en": "No, I only made one payment at the restaurant. The others were not made by me.",
+          "level": "B1"
+        },
+        {
+          "en": "How can I pay for things in the meantime? I am going away this weekend.",
+          "level": "B1"
+        },
+        {
+          "en": "That is a relief. Thank you for acting so quickly.",
+          "level": "B1"
+        }
+      ]
+    },
+    {
+      "scenario": "Making a budget with a partner",
+      "context": "Two people plan their monthly spending.",
+      "speakerA": [
+        {
+          "en": "We need to talk about our money. We seem to spend more than we earn.",
+          "level": "B1"
+        },
+        {
+          "en": "That is far too much. If we cooked at home more often, we could save at least two hundred.",
+          "level": "B1"
+        },
+        {
+          "en": "I think we pay too much for the gym. I have only gone twice this month.",
+          "level": "B1"
+        },
+        {
+          "en": "How much do we want to save every month? I was thinking of three hundred pounds.",
+          "level": "B1"
+        },
+        {
+          "en": "I will make a list on my laptop tonight, and we can look at it together at the weekend.",
+          "level": "B1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I agree. I counted everything last month, and we spent four hundred pounds on eating out.",
+          "level": "B1"
+        },
+        {
+          "en": "Good idea. What about the other things, like the phone and the gym?",
+          "level": "B1"
+        },
+        {
+          "en": "Then let us cancel it. We could use that money for our holiday fund instead.",
+          "level": "B1"
+        },
+        {
+          "en": "That is possible if we are careful. We should also check our bills for anything we do not need.",
+          "level": "B1"
+        },
+        {
+          "en": "Perfect. It will be easier once we can see everything in one place.",
+          "level": "B1"
+        }
+      ]
+    },
+    {
+      "scenario": "Asking about a savings account",
+      "context": "A customer talks to a bank adviser about saving money.",
+      "speakerA": [
+        {
+          "en": "Hello. I would like some advice about saving money. I have about three thousand pounds.",
+          "level": "B1"
+        },
+        {
+          "en": "I would like to buy a car in two years, but I might need the money earlier in an emergency.",
+          "level": "B1"
+        },
+        {
+          "en": "What is the interest rate? And how often do you pay the interest?",
+          "level": "B1"
+        },
+        {
+          "en": "What if I put in more money every month? Does the rate change?",
+          "level": "B1"
+        },
+        {
+          "en": "That sounds good. What documents do I need to open the account?",
+          "level": "B1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Certainly. Are you saving for something special, or would you like the money to be available at any time?",
+          "level": "B1"
+        },
+        {
+          "en": "In that case, an easy-access account would suit you. The interest rate is lower, but you can take your money out whenever you want.",
+          "level": "B1"
+        },
+        {
+          "en": "It is three per cent a year, and it is paid once a month, directly into the account.",
+          "level": "B1"
+        },
+        {
+          "en": "No, but you can add up to five hundred pounds a month without any fee.",
+          "level": "B1"
+        },
+        {
+          "en": "Just your ID and your current account details. We can set it up in ten minutes.",
+          "level": "B1"
+        }
+      ]
+    },
+    {
+      "scenario": "Sending money abroad",
+      "context": "A customer asks how to send money to a relative.",
+      "speakerA": [
+        {
+          "en": "Hi. I need to send some money to my sister in Italy. What is the best way?",
+          "level": "B1"
+        },
+        {
+          "en": "That is a bit expensive. Is there a cheaper way?",
+          "level": "B1"
+        },
+        {
+          "en": "Are they safe? I have never used one before.",
+          "level": "B1"
+        },
+        {
+          "en": "What details do I need from my sister?",
+          "level": "B1"
+        },
+        {
+          "en": "I see. Is there a limit on how much I can send?",
+          "level": "B1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "You can do a bank transfer, but there is a fee of ten pounds, and it takes two or three days.",
+          "level": "B1"
+        },
+        {
+          "en": "You could use an online money transfer service. They are usually faster and cost less.",
+          "level": "B1"
+        },
+        {
+          "en": "Yes, if you choose a well-known company that is registered with the authorities. Check the reviews first.",
+          "level": "B1"
+        },
+        {
+          "en": "Her full name, her IBAN and the bank's BIC code. If one detail is wrong, the money may be returned.",
+          "level": "B1"
+        },
+        {
+          "en": "For most services it is several thousand pounds a day, so it should not be a problem.",
+          "level": "B1"
+        }
+      ]
+    }
+  ]
+}
