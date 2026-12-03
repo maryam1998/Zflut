@@ -346,12 +346,15 @@ class PersonaVoice {
   /// آواتار فرق دارد (اول جنسیتِ مخالف، بعد هر صدای دیگر؛ همیشه همان یکی برای هر زبان).
   /// false = برای این زبان فقط یک صدا دانلود شده و ناچار با همان صدای آواتار خوانده شد.
   static Future<bool> speakSecond(
-      SpeechController ctl, AiPersona p, String text, String lang) async {
-    final id = await _secondIdFor(lang, p.voiceGender);
+      SpeechController ctl, AiPersona p, String text, String lang,
+      {String? secondGender}) async {
+    final id =
+        await _secondIdFor(lang, p.voiceGender, secondGender: secondGender);
     if (id == null) {
       // فقط یک صدا نصب است: صدای جنسیتِ مخالف خودکار دانلود می‌شود (مثلِ تبِ «مکالمه») تا دفعه‌ی بعد
       // دو صدا داشته باشیم؛ تا آن موقع برای صدای گوشی/آنلاین راهنمای جنسیتِ مخالف داده می‌شود.
-      final og = await _fetchOppositeVoice(lang, p.voiceGender);
+      final og = await _fetchOppositeVoice(lang, p.voiceGender,
+          wantGender: secondGender);
       if (og == null) {
         await speak(ctl, p, text, lang);
         return false;
@@ -396,7 +399,8 @@ class PersonaVoice {
   /// جنسیتِ مخالفِ آواتار ('male'/'female') را برمی‌گرداند و اگر صدای آن جنسیت نصب نیست،
   /// یک‌بار (سبک/متوسط اول) بی‌صدا دانلودش می‌کند و صدای فعالِ قبلیِ کاربر را پس از دانلود برمی‌گرداند.
   static Future<String?> _fetchOppositeVoice(
-      String lang, String? avatarGender) async {
+      String lang, String? avatarGender,
+      {String? wantGender}) async {
     if (!NativeBridge.instance.isSupported) return null;
     try {
       final r = await NativeBridge.instance.getTtsVoices(lang: lang);
@@ -417,7 +421,8 @@ class PersonaVoice {
           avatarG ??= gOf(e);
         }
       }
-      final want = avatarG == 'male' ? 'female' : 'male';
+      // 🎧 اگر اواتارِ دوم جنسیتِ خودش را دارد همان جنسیت؛ وگرنه مخالفِ اواتارِ بالا
+      final want = wantGender ?? (avatarG == 'male' ? 'female' : 'male');
       final key = '$lang:$want';
       if (_oppAsked.contains(key)) return want;
       for (final allowHigh in const [false, true]) {
@@ -453,7 +458,8 @@ class PersonaVoice {
     }
   }
 
-  static Future<String?> _secondIdFor(String lang, String? avatarGender) async {
+  static Future<String?> _secondIdFor(String lang, String? avatarGender,
+      {String? secondGender}) async {
     if (!NativeBridge.instance.isSupported) return null;
     try {
       final r = await NativeBridge.instance.getTtsVoices(lang: lang);
@@ -506,6 +512,8 @@ class PersonaVoice {
       if (others.isEmpty) return null;
       int opp(Map e) {
         final g = gOf(e);
+        // 🎧 جنسیتِ اواتارِ دوم معلوم است (مثلاً دو اواتارِ زن) → صدای هم‌جنسِ خودش، نه «مخالفِ بالا»
+        if (secondGender != null) return g == secondGender ? 0 : 1;
         return (g != null && avatarG != null && g != avatarG) ? 0 : 1;
       }
 
@@ -516,6 +524,8 @@ class PersonaVoice {
         if (c2 != 0) return c2;
         return '${a['id']}'.compareTo('${b['id']}');
       });
+      // صدای هم‌جنسِ دیگری نصب نیست → null تا صدای هم‌جنس خودکار دانلود شود
+      if (secondGender != null && gOf(others.first) != secondGender) return null;
       return '${others.first['id']}';
     } catch (_) {
       return null;
@@ -2977,7 +2987,8 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
       if (second) {
         // 🎧 صدای دومِ «تو»: صدای دانلودشده‌ی متفاوت با آواتار
         final distinct = await PersonaVoice.speakSecond(
-            _ctl, widget.persona, t, lang ?? widget.langCode);
+            _ctl, widget.persona, t, lang ?? widget.langCode,
+            secondGender: _secondP.voiceGender);
         if (!distinct && !_warnOneVoice && mounted) {
           _warnOneVoice = true;
           setState(() => _info = _tr(
