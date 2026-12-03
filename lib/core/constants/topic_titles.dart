@@ -263,6 +263,13 @@ const Map<String, String> _kSecondaryFa = {
   "Environment and Sustainability": "محیط‌زیست و پایداری",
   "Banking and Everyday Money": "بانک و پول روزمره",
   "Emergencies and Lost Items": "اتفاق اضطراری و وسایل گمشده",
+
+  // 🎓 Postgraduate / Doctorate (C2)
+  "Doctoral Supervision and Research Funding": "راهنمایی دکتری و تأمین مالی پژوهش",
+  "Peer Review and Academic Publishing": "داوری همتا و انتشار آکادمیک",
+  "Debating Ethics and Public Policy": "بحث درباره‌ی اخلاق و سیاست‌گذاری عمومی",
+  "Negotiating Contracts and Professional Disputes": "مذاکره‌ی قرارداد و اختلاف‌های حرفه‌ای",
+  "Nuance, Irony and Cultural Subtleties": "ظرافت، کنایه و نکته‌های فرهنگی",
 };
 
 // 🌍 نامِ موضوع‌ها به زبان‌های رابط — ترتیبِ فهرست: [ar, de, es, fr]
@@ -393,6 +400,12 @@ const Map<String, List<String>> _kTopicTr = {
   "Environment and Sustainability": ["البيئة والاستدامة", "Umwelt und Nachhaltigkeit", "Medio ambiente y sostenibilidad", "Environnement et durabilité"],
   "Banking and Everyday Money": ["الخدمات المصرفية والمال اليومي", "Bank und Alltagsgeld", "Banco y dinero cotidiano", "Banque et argent au quotidien"],
   "Emergencies and Lost Items": ["حالات الطوارئ والأغراض المفقودة", "Notfälle und verlorene Gegenstände", "Emergencias y objetos perdidos", "Urgences et objets perdus"],
+  // 🎓 Postgraduate / Doctorate (C2)
+  "Doctoral Supervision and Research Funding": ["الإشراف على الدكتوراه وتمويل البحث", "Promotionsbetreuung und Forschungsförderung", "Dirección de tesis doctorales y financiación de la investigación", "Direction de thèse et financement de la recherche"],
+  "Peer Review and Academic Publishing": ["مراجعة الأقران والنشر الأكاديمي", "Peer-Review und wissenschaftliches Publizieren", "Revisión por pares y publicación académica", "Évaluation par les pairs et publication académique"],
+  "Debating Ethics and Public Policy": ["مناقشة الأخلاق والسياسة العامة", "Debatte über Ethik und öffentliche Politik", "Debate sobre ética y políticas públicas", "Débat sur l'éthique et les politiques publiques"],
+  "Negotiating Contracts and Professional Disputes": ["التفاوض على العقود والنزاعات المهنية", "Vertragsverhandlungen und berufliche Streitigkeiten", "Negociación de contratos y disputas profesionales", "Négociation de contrats et litiges professionnels"],
+  "Nuance, Irony and Cultural Subtleties": ["الفروق الدقيقة والسخرية والتفاصيل الثقافية", "Nuancen, Ironie und kulturelle Feinheiten", "Matices, ironía y sutilezas culturales", "Nuances, ironie et subtilités culturelles"],
 };
 
 /// نامِ نمایشیِ موضوع. [uiLang] کدِ زبانِ رابط (مثلاً 'fa' یا 'en').

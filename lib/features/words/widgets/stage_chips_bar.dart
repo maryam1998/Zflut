@@ -93,6 +93,7 @@ class StageChips extends StatelessWidget {
               ('B1', kLowerSecondaryChipLabel, Icons.workspace_premium_rounded),
               ('B2', kUpperSecondaryChipLabel, Icons.workspace_premium_rounded),
               ('C1', kUniversityChipLabel, Icons.workspace_premium_rounded),
+              ('C2', 'Postgraduate', Icons.workspace_premium_rounded),
             ]) ...[
               if (showAll || st.$1 != 'A1') const SizedBox(width: 7),
               Center(

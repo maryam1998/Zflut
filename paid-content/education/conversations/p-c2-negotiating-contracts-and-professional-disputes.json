@@ -1,0 +1,285 @@
+{
+  "topic": "Negotiating Contracts and Professional Disputes",
+  "scenarios": [
+    {
+      "scenario": "Renegotiating a service contract",
+      "context": "A client and a supplier discuss changes to an existing agreement.",
+      "speakerA": [
+        {
+          "en": "Thank you for coming in. I'll be direct: when we signed the agreement, the volumes were forecast on assumptions that no longer hold, and we find ourselves committed to a level of service we simply do not need.",
+          "level": "C2"
+        },
+        {
+          "en": "I'm not proposing a unilateral change. I'm asking whether we can find an arrangement that reflects present circumstances, perhaps with a lower fixed fee and a variable element tied to actual usage.",
+          "level": "C2"
+        },
+        {
+          "en": "Something in the region of twenty per cent, with a corresponding extension of the term, so that you retain the overall value of the relationship over a longer horizon.",
+          "level": "C2"
+        },
+        {
+          "en": "A minimum commitment in the final year is acceptable in principle, though I'd want a break clause in case the market shifts again. Without it, we'd be exposed to the same problem in a different guise.",
+          "level": "C2"
+        },
+        {
+          "en": "That's workable, as long as the fee is proportionate and declines over time. I don't want it to become a penalty clause that a court might regard as unenforceable.",
+          "level": "C2"
+        },
+        {
+          "en": "Subject to contract, and subject to sight of the final wording by my director. I'd rather not commit to anything before it's reviewed.",
+          "level": "C2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I appreciate your candour. In fairness, though, we invested in capacity on the strength of that forecast, and a unilateral reduction would leave us with significant unrecovered costs.",
+          "level": "C2"
+        },
+        {
+          "en": "That might be negotiable, provided that the fixed element covers our baseline costs. What reduction did you have in mind?",
+          "level": "C2"
+        },
+        {
+          "en": "Twenty per cent is steeper than I'd anticipated. I could consider fifteen if the term were extended by two years and there was a minimum commitment in the final year.",
+          "level": "C2"
+        },
+        {
+          "en": "A break clause weakens the very certainty that justifies the discount. Perhaps we could make it conditional on a six-month notice period and a modest termination fee.",
+          "level": "C2"
+        },
+        {
+          "en": "A reasonable concern. I'll ask our legal team to draft a sliding scale. Shall we say we've reached agreement in principle, subject to contract?",
+          "level": "C2"
+        },
+        {
+          "en": "Naturally. I'll circulate a term sheet by Friday, and we can meet again to resolve any outstanding points.",
+          "level": "C2"
+        }
+      ]
+    },
+    {
+      "scenario": "Handling a wrongful dismissal claim",
+      "context": "An employee and an HR representative meet to discuss the end of a contract.",
+      "speakerA": [
+        {
+          "en": "I want to say at the outset that I don't wish this meeting to become adversarial, but I do believe that my dismissal was procedurally unfair, and I'd like to understand how the decision was reached.",
+          "level": "C2"
+        },
+        {
+          "en": "I was invited to attend two meetings, but at no point was I shown the selection criteria, nor was I told how my score compared with those of colleagues in similar positions.",
+          "level": "C2"
+        },
+        {
+          "en": "I did, in writing, and I've the email to prove it. I received a reply thanking me for my enquiry, and nothing more. Frankly, that suggests the process was a formality.",
+          "level": "C2"
+        },
+        {
+          "en": "I'd appreciate that. I'd also like to know whether any suitable vacancies existed at the time, because the law, as I understand it, requires employers to consider redeployment before dismissal.",
+          "level": "C2"
+        },
+        {
+          "en": "That's all I ask. If the review shows that the process was flawed, would the company be prepared to discuss a settlement rather than go through a tribunal?",
+          "level": "C2"
+        },
+        {
+          "en": "I share that preference. A tribunal is costly and stressful, and I'd rather reach a fair arrangement. I'll await your written response.",
+          "level": "C2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I understand, and I'll answer as openly as I can. The decision followed a restructuring in which your role was deemed redundant, after a consultation period in which you were invited to propose alternatives.",
+          "level": "C2"
+        },
+        {
+          "en": "Selection criteria are generally disclosed on request. Did you make one?",
+          "level": "C2"
+        },
+        {
+          "en": "I can't comment on the intentions of those involved, but I can look into whether the request was handled properly. If it wasn't, that's a procedural failing the company would need to address.",
+          "level": "C2"
+        },
+        {
+          "en": "That's correct, and I'll check the records. I can't promise the outcome you hope for, but I can promise a proper review and a written response within fourteen days.",
+          "level": "C2"
+        },
+        {
+          "en": "I'd have to consult senior management and our legal advisers, but I'd say the company would prefer to avoid protracted litigation, on both sides.",
+          "level": "C2"
+        },
+        {
+          "en": "You'll have it within the fortnight. Thank you for approaching this constructively.",
+          "level": "C2"
+        }
+      ]
+    },
+    {
+      "scenario": "A dispute over intellectual property",
+      "context": "Two founders argue about who owns a piece of software.",
+      "speakerA": [
+        {
+          "en": "I'll be blunt. When you left the company, you took with you the codebase for the scheduling tool, and you're now offering it to a competitor. As far as I'm concerned, that code belongs to the company.",
+          "level": "C2"
+        },
+        {
+          "en": "Your contract has an invention-assignment clause, and the product was developed for the business, regardless of when it was started. We have the repository history to show what was committed after incorporation.",
+          "level": "C2"
+        },
+        {
+          "en": "That's a dangerously convenient distinction. A court would look at the substance of the contribution and at whether the company relied on it in raising investment, which, as you know, we did.",
+          "level": "C2"
+        },
+        {
+          "en": "I agree that a trial would be ruinous. What would you propose, then, as an alternative?",
+          "level": "C2"
+        },
+        {
+          "en": "A perpetual licence is acceptable, but it must be irrevocable, and I'd want a covenant that you won't license it to any direct competitor in our market for at least three years.",
+          "level": "C2"
+        },
+        {
+          "en": "That seems fair. I'll ask our solicitor to prepare heads of terms. Neither of us should sign anything without independent advice.",
+          "level": "C2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I'd argue the reverse. I wrote the core of it over a weekend, before we incorporated, on my own laptop. The company has never paid for a single line of it, and nothing in my contract assigns it.",
+          "level": "C2"
+        },
+        {
+          "en": "The history also shows that ninety per cent of the original logic predates the company. What was added afterwards were interface changes, which I'm perfectly willing to leave behind.",
+          "level": "C2"
+        },
+        {
+          "en": "Reliance is a fair point, and I won't pretend it isn't. But litigation would take years, and neither of us has the money for it. We'd end up enriching the lawyers and sinking the very thing we both built.",
+          "level": "C2"
+        },
+        {
+          "en": "A licence. The company keeps using the tool under a perpetual, non-exclusive licence, and I retain ownership of the underlying code, so I can build something new with it elsewhere.",
+          "level": "C2"
+        },
+        {
+          "en": "Three years is rather long, but I'd consider two, if the restriction is limited to this particular product and doesn't prevent me from working in the sector.",
+          "level": "C2"
+        },
+        {
+          "en": "Agreed. And let's both refrain from discussing this with the investors until we've settled it.",
+          "level": "C2"
+        }
+      ]
+    },
+    {
+      "scenario": "Mediation between business partners",
+      "context": "A mediator helps two partners resolve a falling-out.",
+      "speakerA": [
+        {
+          "en": "Thank you both for agreeing to be here. Before we begin, I'd remind you that anything said in this room is confidential, and that my role is not to judge, but to help you find a solution you can both live with.",
+          "level": "C2"
+        },
+        {
+          "en": "That's untrue, and rather unfair. I've reacted to decisions you made without consulting me, including the hiring of two people who, as I understand it, were old friends of yours.",
+          "level": "C2"
+        },
+        {
+          "en": "The real source is trust. I felt that the business was ours jointly, and I discovered that major decisions were being taken in my absence. I felt sidelined in a company I helped to found.",
+          "level": "C2"
+        },
+        {
+          "en": "So it seems there's a communication problem, not a difference of principle. Would you agree that what's lacking is a clear protocol for who decides what, and when?",
+          "level": "C2"
+        },
+        {
+          "en": "I'd welcome that, too. Perhaps a rule that any commitment above a certain amount, or any hire above a certain level, requires both our signatures.",
+          "level": "C2"
+        },
+        {
+          "en": "I'm willing to try. I'd also like it acknowledged that some of what was said in the heat of the moment was hurtful, and that I regret my part in it.",
+          "level": "C2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I'm grateful for that. I'll say candidly that I came with little hope. We haven't spoken civilly in three months, and every email I send seems to be treated as an accusation.",
+          "level": "C2"
+        },
+        {
+          "en": "May I interrupt? I'd like each of you to describe, without interrupting the other, what you think is the real source of the conflict. Let's begin with you.",
+          "level": "C2"
+        },
+        {
+          "en": "I can see why you'd feel that way, though I'd put it differently. I made those decisions because you were travelling and unreachable, and the business couldn't afford to wait.",
+          "level": "C2"
+        },
+        {
+          "en": "I would. If we'd defined that at the start, we might have avoided most of this resentment.",
+          "level": "C2"
+        },
+        {
+          "en": "That's constructive. Let me suggest that you draft a short governance agreement, and that you meet weekly for the next two months, with a standing agenda.",
+          "level": "C2"
+        },
+        {
+          "en": "As do I. I think we both got carried away. Let's start afresh, and see whether we can rebuild some of the trust we've lost.",
+          "level": "C2"
+        }
+      ]
+    },
+    {
+      "scenario": "Negotiating a settlement after a delayed delivery",
+      "context": "A buyer and a seller discuss compensation for a late shipment.",
+      "speakerA": [
+        {
+          "en": "We've received your proposal, and I should tell you plainly that it falls short of what we consider acceptable. The shipment arrived five weeks late, and that delay cost us a contract with our largest customer.",
+          "level": "C2"
+        },
+        {
+          "en": "Force majeure applies only if you took reasonable steps to mitigate the effects, and I see nothing to suggest that you did. You could have rerouted the cargo or notified us when the strike was announced.",
+          "level": "C2"
+        },
+        {
+          "en": "I'll need to see that email, but, even assuming it was sent, a notification isn't the same as a solution. At the very least, we expected a discount on the price.",
+          "level": "C2"
+        },
+        {
+          "en": "Ten per cent doesn't come close to covering our losses. We lost a contract worth several hundred thousand, and we're prepared to document it.",
+          "level": "C2"
+        },
+        {
+          "en": "That may be the legal position, but I'd rather not resort to a court, and I doubt that you'd welcome the publicity either. Could we meet halfway, at twenty per cent?",
+          "level": "C2"
+        },
+        {
+          "en": "Fifteen with free delivery on three orders, and I'll agree. I'd want it recorded in a signed settlement letter.",
+          "level": "C2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I regret the delay, and I'm not trying to minimise it. But it resulted from a port strike, which is a force majeure event under clause fourteen, so I'm not sure we're strictly liable.",
+          "level": "C2"
+        },
+        {
+          "en": "We did notify you, in writing, on the second of March. I can show you the email. Rerouting was considered, but it would have cost more than the goods were worth.",
+          "level": "C2"
+        },
+        {
+          "en": "I'm prepared to offer a discount of ten per cent on this shipment and priority treatment for your next order. I'd consider that a generous gesture, given the circumstances.",
+          "level": "C2"
+        },
+        {
+          "en": "I understand, but proving causation will not be easy, and consequential losses are excluded under clause nineteen. A court may not award you anything beyond the price of the goods.",
+          "level": "C2"
+        },
+        {
+          "en": "Twenty is too high. I could stretch to fifteen, together with free delivery on the next two orders, if you'd agree to a full and final settlement.",
+          "level": "C2"
+        },
+        {
+          "en": "Done. I'll have our legal department draw it up and send it to you tomorrow.",
+          "level": "C2"
+        }
+      ]
+    }
+  ]
+}

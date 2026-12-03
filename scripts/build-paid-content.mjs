@@ -54,6 +54,8 @@ const KEEP_FA = true;
 const read = (n) => JSON.parse(fs.readFileSync(path.join(SRC, n + ".json"), "utf8"));
 const hash = (s) => crypto.createHash("sha1").update(s).digest("hex").slice(0, 12);
 const q = (s) => "'" + String(s).replace(/'/g, "''") + "'";
+// سقفِ هر دستورِ D1 صد هزار بایت است؛ طولِ «خودِ دستورِ SQL» (با نقل‌قول‌ها) سنجیده می‌شود، نه JSON خام
+const MAX_STMT = 98000;
 
 // ─────────── شناسه‌ی هر موضوع (نامِ فایل / ردیفِ D1) ───────────
 // daily: «Greetings and Small Talk» → d-greetings-and-small-talk
@@ -435,15 +437,17 @@ if (si >= 0) {
   // مکالمه‌ها (لود تنبل): یک ردیف برای هر موضوعِ کامل، با نسخه‌ی خودش. اپ فقط موضوعِ بازشده را می‌گیرد.
   for (const t of allTopics()) {
     const s = JSON.stringify(t.full);
-    if (Buffer.byteLength(s, "utf8") > 90000) throw new Error(`topic too large for one D1 statement: ${t.topic}`);
-    stmts.push(`INSERT INTO paid_conv_topics (id, kind, idx, topic, version, data) VALUES (${q(t.id)}, ${q(t.kind)}, ${t.idx}, ${q(t.topic)}, ${q(t.ver)}, ${q(s)})`);
+    const stmt = `INSERT INTO paid_conv_topics (id, kind, idx, topic, version, data) VALUES (${q(t.id)}, ${q(t.kind)}, ${t.idx}, ${q(t.topic)}, ${q(t.ver)}, ${q(s)})`;
+    if (Buffer.byteLength(stmt, "utf8") > MAX_STMT) throw new Error(`topic too large for one D1 statement: ${t.topic}`);
+    stmts.push(stmt);
   }
 
   // 🎒 مرحله‌های تحصیلی: مکالمه‌ها (kind='primary'؛ در conv-bundle?kind=primary و /conversation?id= می‌آیند)
   const eduT = eduTopics();
   for (const t of eduT) {
-    if (Buffer.byteLength(t.text, "utf8") > 90000) throw new Error(`topic too large for one D1 statement: ${t.id}`);
-    stmts.push(`INSERT INTO paid_conv_topics (id, kind, idx, topic, version, data) VALUES (${q(t.id)}, 'primary', ${t.idx}, ${q(t.topic)}, ${q(t.ver)}, ${q(t.text)})`);
+    const stmt = `INSERT INTO paid_conv_topics (id, kind, idx, topic, version, data) VALUES (${q(t.id)}, 'primary', ${t.idx}, ${q(t.topic)}, ${q(t.ver)}, ${q(t.text)})`;
+    if (Buffer.byteLength(stmt, "utf8") > MAX_STMT) throw new Error(`topic too large for one D1 statement: ${t.id}`);
+    stmts.push(stmt);
   }
   // 🎒 لغات و تمرین‌ها: کلِ فایل (فشرده) → تکه‌های ≤ ۵۵KB (سقفِ هر دستورِ D1 صد کیلوبایت است)
   for (const [key, file] of eduBlobs()) {
@@ -456,7 +460,7 @@ if (si >= 0) {
   // 🧪 هر موضوعِ فهرستِ primary باید فایل داشته باشد (و برعکس) — وگرنه همین‌جا هشدار می‌دهد
   {
     const have = new Set(eduT.map((t) => t.id));
-    for (const f of ["primary_conversations_index", "primary_a2_conversations_index", "primary_b1_conversations_index", "primary_b2_conversations_index", "primary_c1_conversations_index"]) {
+    for (const f of ["primary_conversations_index", "primary_a2_conversations_index", "primary_b1_conversations_index", "primary_b2_conversations_index", "primary_c1_conversations_index", "primary_c2_conversations_index"]) {
       const fp = path.join("assets", "data", f + ".json");
       if (!fs.existsSync(fp)) continue;
       for (const e of JSON.parse(fs.readFileSync(fp, "utf8")).list || []) {
@@ -470,8 +474,9 @@ if (si >= 0) {
     const topics = read(f);
     topics.forEach((t, i) => {
       const s = JSON.stringify(t);
-      if (Buffer.byteLength(s, "utf8") > 90000) throw new Error(`topic too large for one D1 statement: ${t.topic}`);
-      stmts.push(`INSERT INTO paid_conversations (kind, idx, topic, data) VALUES (${q(kind)}, ${i}, ${q(t.topic)}, ${q(s)})`);
+      const stmt = `INSERT INTO paid_conversations (kind, idx, topic, data) VALUES (${q(kind)}, ${i}, ${q(t.topic)}, ${q(s)})`;
+      if (Buffer.byteLength(stmt, "utf8") > MAX_STMT) throw new Error(`topic too large for one D1 statement: ${t.topic}`);
+      stmts.push(stmt);
     });
     stmts.push(`INSERT INTO content_meta (key, version, count) VALUES (${q("conv:" + kind)}, ${q(hash(JSON.stringify(topics)))}, ${topics.length})`);
   }

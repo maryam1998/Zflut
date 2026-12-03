@@ -1,0 +1,285 @@
+{
+  "topic": "Doctoral Supervision and Research Funding",
+  "scenarios": [
+    {
+      "scenario": "Reframing a stalled thesis chapter",
+      "context": "A doctoral student and supervisor discuss why a chapter is not working.",
+      "speakerA": [
+        {
+          "en": "I've read the third chapter twice, and I have to be candid: the individual sections are competent, but I can't tell what the chapter as a whole is arguing. Where do you think the argument lives?",
+          "level": "C2"
+        },
+        {
+          "en": "Then say it in a single sentence, without hedging, and without the apparatus of citations. If you can't, we've found the problem.",
+          "level": "C2"
+        },
+        {
+          "en": "That's considerably sharper than anything on the page. Now, a sceptical examiner will ask whether the coding issue is truly causal or merely correlated with the omission. How would you pre-empt that objection?",
+          "level": "C2"
+        },
+        {
+          "en": "It would, though only if the change wasn't accompanied by other changes. Be prepared to demonstrate that the discontinuity is clean, and don't oversell what a single natural experiment can show.",
+          "level": "C2"
+        },
+        {
+          "en": "I'd go further and distil it into half a dozen pages inside the chapter. Examiners expect to see that you know the field, but they have no appetite for a catalogue.",
+          "level": "C2"
+        },
+        {
+          "en": "It always does. But nothing you read is wasted: it shapes your judgement even where it never reaches the page. Send me a restructured outline by Friday, and we'll go from there.",
+          "level": "C2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "That's a fair criticism, and I suspect it's the root of my difficulty. I've been treating the chapter as a literature survey with a thesis appended to it, when what I actually want to claim is far more specific.",
+          "level": "C2"
+        },
+        {
+          "en": "Very well. I'm contending that the existing models systematically underestimate the role of informal institutions, and that this isn't an oversight but a consequence of the way the data are coded.",
+          "level": "C2"
+        },
+        {
+          "en": "I could reanalyse the subset of cases where the coding scheme changed midway through the period. If the estimates shift at the point of change, that would be fairly persuasive evidence.",
+          "level": "C2"
+        },
+        {
+          "en": "I take the point. Would it be wiser to relegate the broader literature review to an appendix, so that the chapter opens directly with the claim?",
+          "level": "C2"
+        },
+        {
+          "en": "That will mean cutting material that took me months to read. I'd be lying if I said it didn't pain me.",
+          "level": "C2"
+        },
+        {
+          "en": "Understood. I'll aim to have something that argues rather than merely reports. Thank you for not letting me off lightly.",
+          "level": "C2"
+        }
+      ]
+    },
+    {
+      "scenario": "Preparing a funding application",
+      "context": "A researcher and a grants officer refine a proposal's rationale.",
+      "speakerA": [
+        {
+          "en": "Thanks for sending the draft. Frankly, the science is persuasive, but the narrative buries its own significance. A panel reading forty of these in a weekend will not dig for it.",
+          "level": "C2"
+        },
+        {
+          "en": "There's a difference between hype and clarity. State the problem, state what changes if you solve it, and state why you in particular are placed to do it. At the moment, that third element is almost absent.",
+          "level": "C2"
+        },
+        {
+          "en": "You do, and tie it to the project. It isn't enough to say you've published eleven papers; you need to show that the previous work generated the preliminary data on which this proposal depends.",
+          "level": "C2"
+        },
+        {
+          "en": "Then justify every major item against a specific work package. Anything you can't tie to a deliverable should go, or at least be argued for explicitly. Panels are alert to padding.",
+          "level": "C2"
+        },
+        {
+          "en": "It sounds evasive. Every ambitious project has risks, and credible applicants identify them and describe their mitigation. Acknowledging uncertainty signals expertise, not weakness.",
+          "level": "C2"
+        },
+        {
+          "en": "Good. And keep the summary to a page: someone is going to read only that. Make it self-contained and free of jargon.",
+          "level": "C2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I was worried about that. I've tried to be modest, because the field is wary of grand claims, and reviewers tend to punish anything that looks like hype.",
+          "level": "C2"
+        },
+        {
+          "en": "I'd assumed my publication record spoke for itself. Do I need to spell out the track record in the text?",
+          "level": "C2"
+        },
+        {
+          "en": "That's a helpful way to frame it. What about the budget? Two reviewers on the last round commented that my request for equipment seemed disproportionate to the scope.",
+          "level": "C2"
+        },
+        {
+          "en": "Understood. The risk section is another weakness. I wrote that there are no significant risks, which I now realise sounds either naive or evasive.",
+          "level": "C2"
+        },
+        {
+          "en": "I'll rework it so that the main risk, namely sample attrition in the longitudinal cohort, is addressed head-on, together with a fallback design.",
+          "level": "C2"
+        },
+        {
+          "en": "Agreed. I'll send a revised version within the week, and I'd welcome one more round of your comments before it goes in.",
+          "level": "C2"
+        }
+      ]
+    },
+    {
+      "scenario": "Handling a disagreement with a co-author",
+      "context": "Two collaborators disagree about authorship order and interpretation.",
+      "speakerA": [
+        {
+          "en": "I wanted to raise something before the draft goes any further. I'm uneasy about the ordering of authors, and I'd prefer to discuss it openly rather than let resentment build.",
+          "level": "C2"
+        },
+        {
+          "en": "The bulk of the manuscript, yes, but the central idea and the experimental design were mine, and the analysis that rescued the paper after the first reviews was my work as well.",
+          "level": "C2"
+        },
+        {
+          "en": "Precisely. The guidelines of most journals recognise all three, but they don't tell you how to weigh them. That's why it's contentious.",
+          "level": "C2"
+        },
+        {
+          "en": "It would be a reasonable compromise in principle, but I'd want it agreed in writing now, rather than negotiated again at the revision stage when tempers are shorter.",
+          "level": "C2"
+        },
+        {
+          "en": "I'd rather you said that than silently sat on it. Which sentences trouble you the most? I'm prepared to qualify them if the data justify it.",
+          "level": "C2"
+        },
+        {
+          "en": "All right. Let's rewrite it together and see if we can find a formulation we can both defend. I'd rather the paper be more cautious than lose a collaborator.",
+          "level": "C2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I appreciate your saying so. For what it's worth, I'd assumed we'd settled it informally, since I wrote the bulk of the manuscript. But I'm willing to hear your reasoning.",
+          "level": "C2"
+        },
+        {
+          "en": "I don't dispute any of that. Perhaps the difficulty is that we've never defined what counts as the deciding contribution: conception, execution or the writing itself.",
+          "level": "C2"
+        },
+        {
+          "en": "What if we use the contributions statement to be explicit, and share first authorship with a note that the two of us contributed equally? Some journals allow that.",
+          "level": "C2"
+        },
+        {
+          "en": "Fair. There's also the matter of interpretation. I think you're overstating the effect size in the discussion, and I'm not comfortable signing my name to a claim I regard as unsupported.",
+          "level": "C2"
+        },
+        {
+          "en": "The ones in the final paragraph, where we imply causation. We have, at best, an association, and a reviewer will say so before the editor has finished the abstract.",
+          "level": "C2"
+        },
+        {
+          "en": "Thank you. That's all I was hoping for. Shall we go through the wording this afternoon?",
+          "level": "C2"
+        }
+      ]
+    },
+    {
+      "scenario": "Defending a methodology at a progress review",
+      "context": "A student faces a panel questioning the choice of method.",
+      "speakerA": [
+        {
+          "en": "Thank you for the presentation. I'd like to press you on the sampling. You've drawn all your participants from a single urban region. On what basis do you claim any generalisability?",
+          "level": "C2"
+        },
+        {
+          "en": "That's a subtle distinction, but a convenient one. How would you know if the mechanism did not operate elsewhere? In other words, what would count as disconfirmation?",
+          "level": "C2"
+        },
+        {
+          "en": "And what of researcher bias? You conducted all the interviews yourself and, if I understand correctly, coded them alone as well. That's a considerable concentration of subjectivity.",
+          "level": "C2"
+        },
+        {
+          "en": "How high is 'reasonably'? A bare assertion won't do. Which statistic did you use?",
+          "level": "C2"
+        },
+        {
+          "en": "That's a candid admission, and in fairness an uncomfortable one. What do you propose to do about it?",
+          "level": "C2"
+        },
+        {
+          "en": "Good. I'd also like to see an explicit discussion of the limits of your claims in the thesis itself. A study that knows its limits is considerably more credible than one that conceals them.",
+          "level": "C2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I'd resist the word 'generalisability' as such. What I claim is theoretical transferability: the mechanism I describe should operate wherever the same institutional conditions hold, though I accept that this remains to be tested elsewhere.",
+          "level": "C2"
+        },
+        {
+          "en": "A comparable region with equivalent conditions but no corresponding pattern would count against it. I've begun identifying candidate sites, though the access negotiations are slow.",
+          "level": "C2"
+        },
+        {
+          "en": "It is, and I've tried to mitigate it in two ways: by keeping a reflexive journal throughout, and by having a second coder blind-code twenty per cent of the transcripts. The agreement was reasonably high.",
+          "level": "C2"
+        },
+        {
+          "en": "Cohen's kappa. It came to 0.78, which is conventionally regarded as substantial, although I'd concede that the disagreements clustered around exactly the categories that matter most to my argument.",
+          "level": "C2"
+        },
+        {
+          "en": "Refine the codebook, double the proportion that is independently coded, and report the problematic categories transparently, instead of burying them in an appendix.",
+          "level": "C2"
+        },
+        {
+          "en": "I'll include a dedicated section. Thank you; the questions have been genuinely useful, if not entirely comfortable.",
+          "level": "C2"
+        }
+      ]
+    },
+    {
+      "scenario": "Planning life after the doctorate",
+      "context": "A student and mentor talk candidly about career options.",
+      "speakerA": [
+        {
+          "en": "I'd like to ask you something I find difficult to say aloud. I'm no longer sure that I want an academic career, yet I feel I'd be betraying the years I've invested if I walked away.",
+          "level": "C2"
+        },
+        {
+          "en": "Intellectually, I understand that. Emotionally, it's harder, particularly when everyone around me regards the tenure track as the only legitimate outcome.",
+          "level": "C2"
+        },
+        {
+          "en": "What would you advise, then? I've considered policy research, and a friend has suggested a move into data science, but I have no idea how credible I'd appear.",
+          "level": "C2"
+        },
+        {
+          "en": "That's useful. Would it be sensible to keep one foot in academia, for instance through a postdoc, while exploring alternatives?",
+          "level": "C2"
+        },
+        {
+          "en": "Fair point. What about networking? I've always found it somewhat artificial, even a little distasteful.",
+          "level": "C2"
+        },
+        {
+          "en": "I think I can do that. I'll arrange a few conversations before the end of term.",
+          "level": "C2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "That's a common feeling, and it rests on a fallacy. The years aren't wasted by the decision; you've acquired skills that are valued well beyond the university. The sunk cost shouldn't dictate the next step.",
+          "level": "C2"
+        },
+        {
+          "en": "It's an unfortunate culture, and many of us contributed to it. The reality is that only a small fraction of doctoral graduates obtain permanent academic posts, and the market is only getting tighter.",
+          "level": "C2"
+        },
+        {
+          "en": "More than you think, provided you can translate what you do. Don't describe your thesis; describe the problems you've solved, the datasets you've handled and the judgements you've made under uncertainty.",
+          "level": "C2"
+        },
+        {
+          "en": "It's one route, but I'd caution against drifting into a postdoc merely because you've no other plan. Do it if the project excites you, not out of inertia.",
+          "level": "C2"
+        },
+        {
+          "en": "Reframe it as seeking information. Ask people about their work and what they'd do differently. Most are flattered, and you'll learn a great deal more than a job advertisement ever reveals.",
+          "level": "C2"
+        },
+        {
+          "en": "Good. And whichever path you choose, let me know. I'll write you a reference that does justice to what you've actually done.",
+          "level": "C2"
+        }
+      ]
+    }
+  ]
+}

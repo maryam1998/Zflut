@@ -1,0 +1,285 @@
+{
+  "topic": "Debating Ethics and Public Policy",
+  "scenarios": [
+    {
+      "scenario": "The ethics of artificial intelligence in hiring",
+      "context": "Two panellists argue about algorithmic recruitment.",
+      "speakerA": [
+        {
+          "en": "The case for automated screening seems to me fairly straightforward: human recruiters are demonstrably biased, and an algorithm, properly designed, applies the same criteria to everyone.",
+          "level": "C2"
+        },
+        {
+          "en": "That's true of naive systems, but it isn't inevitable. One can audit the outputs, adjust the weighting and test for disparate impact before a tool is ever deployed.",
+          "level": "C2"
+        },
+        {
+          "en": "That's a legitimate objection, and it argues for transparency requirements rather than a ban. We don't prohibit human interviews merely because interviewers are fallible.",
+          "level": "C2"
+        },
+        {
+          "en": "Then regulation must scale accordingly. I'd advocate mandatory impact assessments, a right to human review and substantial penalties for non-compliance.",
+          "level": "C2"
+        },
+        {
+          "en": "Where would you draw that line? Hiring, lending, sentencing, medical triage? The boundary is far from obvious.",
+          "level": "C2"
+        },
+        {
+          "en": "That's a principled criterion, even if applying it will involve endless dispute. Perhaps that's the nature of the problem: not to settle it once, but to keep arguing about it honestly.",
+          "level": "C2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I'd challenge the premise that an algorithm is neutral. It learns from historical data, and historical hiring patterns encode precisely the prejudices we're trying to escape. Bias isn't removed; it's laundered.",
+          "level": "C2"
+        },
+        {
+          "en": "In principle, yes. In practice, the companies that build these tools treat their models as trade secrets, so independent audits are rare, and the candidates affected have no way of contesting a rejection.",
+          "level": "C2"
+        },
+        {
+          "en": "But there's an asymmetry. A prejudiced interviewer harms the candidates they meet; a flawed model harms thousands at once, silently, and at a scale that's hard to detect.",
+          "level": "C2"
+        },
+        {
+          "en": "I'd support all three, though I remain unconvinced that they go far enough. Some decisions, I'd argue, are of such consequence that they shouldn't be delegated to a machine at all.",
+          "level": "C2"
+        },
+        {
+          "en": "I'd draw it wherever the decision materially shapes a person's life chances and the reasoning can't be explained in terms they could understand and contest.",
+          "level": "C2"
+        },
+        {
+          "en": "On that, at least, we agree. A technology which can't withstand public scrutiny doesn't deserve public trust.",
+          "level": "C2"
+        }
+      ]
+    },
+    {
+      "scenario": "Immigration policy and social cohesion",
+      "context": "Two commentators discuss how a country should manage migration.",
+      "speakerA": [
+        {
+          "en": "What strikes me about the public debate is how quickly it polarises. One side talks as though borders were an affront; the other, as though newcomers were a threat. Neither description captures the complexity.",
+          "level": "C2"
+        },
+        {
+          "en": "Quite. Yet even a favourable economic balance sheet doesn't settle the matter, because societies care about more than output. Trust and a sense of shared belonging matter too.",
+          "level": "C2"
+        },
+        {
+          "en": "That's the crux. Integration isn't something that merely happens; it requires language provision, access to work and housing policies that avoid creating isolated enclaves.",
+          "level": "C2"
+        },
+        {
+          "en": "A fair point, and one that politicians have been slow to acknowledge. Funding ought to follow the pressure on services instead of being distributed according to political convenience.",
+          "level": "C2"
+        },
+        {
+          "en": "I'd defend a cap on the grounds of democratic legitimacy: citizens should have a say in the pace of change, even if the figure is flexible and reviewed regularly.",
+          "level": "C2"
+        },
+        {
+          "en": "Which is exactly the conversation we ought to be having, rather than trading slogans.",
+          "level": "C2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I agree, and I'd add that the empirical questions are often drowned out by the moral ones. The fiscal effects of migration, for instance, vary enormously with the skills and age of the migrants.",
+          "level": "C2"
+        },
+        {
+          "en": "Certainly, though I'd caution against assuming that diversity inevitably erodes trust. The evidence suggests that the effect depends heavily on how integration is managed and on whether people have meaningful contact across groups.",
+          "level": "C2"
+        },
+        {
+          "en": "All of which costs money, and the burden tends to fall on the poorer communities that receive the most arrivals, while the benefits are enjoyed elsewhere. That asymmetry fuels much of the resentment.",
+          "level": "C2"
+        },
+        {
+          "en": "Where I'd differ is on the question of numbers. Some argue for a fixed cap; I'm sceptical that a single figure can capture needs that fluctuate with the economy and with humanitarian crises.",
+          "level": "C2"
+        },
+        {
+          "en": "That reframes it usefully. The disagreement is then less about whether to control migration than about who decides, and on what evidence.",
+          "level": "C2"
+        },
+        {
+          "en": "Agreed. I only wish that the public discussion rewarded nuance as generously as it rewards outrage.",
+          "level": "C2"
+        }
+      ]
+    },
+    {
+      "scenario": "Free speech and the limits of tolerance",
+      "context": "Students debate whether controversial speakers should be allowed on campus.",
+      "speakerA": [
+        {
+          "en": "My starting point is that a university exists to test ideas, including repugnant ones. Once we begin to ban speakers because their views offend, we hand the power of censorship to whoever happens to be in charge.",
+          "level": "C2"
+        },
+        {
+          "en": "The distinction between banning and declining to host seems to me thinner than you suggest. In practice, withdrawing an invitation under pressure functions as a veto, exercised by the loudest.",
+          "level": "C2"
+        },
+        {
+          "en": "That's an argument that proves too much. Almost any provocative view could be said to make someone uncomfortable, and discomfort isn't harm. Education is, at times, supposed to be uncomfortable.",
+          "level": "C2"
+        },
+        {
+          "en": "Roughly there. The law already prohibits incitement to violence and harassment, and I'd suggest that standard is sufficient. Anything beyond it requires the censor to decide what counts as acceptable, and that's a dangerous power.",
+          "level": "C2"
+        },
+        {
+          "en": "A fair rejoinder. I'd concede that an invitation is not an entitlement, but I'd insist that, once issued, it ought not to be withdrawn merely because of the volume of the protest.",
+          "level": "C2"
+        },
+        {
+          "en": "On that, we can agree. Though I'd add that those who protest peacefully are also exercising free speech, and shouldn't be dismissed as the enemies of debate.",
+          "level": "C2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I'd contest the framing. Nobody's talking about banning ideas; we're talking about whether an institution is obliged to give a platform and its resources to someone whose rhetoric targets vulnerable students.",
+          "level": "C2"
+        },
+        {
+          "en": "But isn't the same true in reverse? When a speaker's presence makes certain students afraid to attend lectures, their freedom of expression and even their access to education are curtailed.",
+          "level": "C2"
+        },
+        {
+          "en": "I accept that discomfort is not harm. But there's a difference between challenging someone's beliefs and denying their dignity. Where would you draw the line, if not at incitement?",
+          "level": "C2"
+        },
+        {
+          "en": "Yet universities regularly make judgements about what to teach and whom to invite. Curation is inescapable; the real question is whether it's done transparently and consistently.",
+          "level": "C2"
+        },
+        {
+          "en": "That seems a workable principle. The remedy for objectionable speech should usually be more speech: questions, rebuttals, counter-events.",
+          "level": "C2"
+        },
+        {
+          "en": "Well said. Perhaps the real test of an institution isn't who it invites, but how it responds when the argument becomes uncomfortable.",
+          "level": "C2"
+        }
+      ]
+    },
+    {
+      "scenario": "Taxation, inequality and fairness",
+      "context": "Two economists argue over a proposed wealth tax.",
+      "speakerA": [
+        {
+          "en": "The case for a wealth tax rests on a simple observation: the very wealthy often pay a lower effective rate than ordinary wage earners, because their income is mostly unrealised capital gains. That strikes many people as indefensible.",
+          "level": "C2"
+        },
+        {
+          "en": "Those failures reflect poor design rather than a flaw in the principle. The earlier schemes were riddled with exemptions, valuations were left to the taxpayer, and there was no international coordination.",
+          "level": "C2"
+        },
+        {
+          "en": "It would be imperfect, but not impossible. Many countries already value property for local taxes, and tax authorities routinely appraise estates at death. It's a question of resources and will.",
+          "level": "C2"
+        },
+        {
+          "en": "The evidence for that is weaker than critics suggest. And if the alternative is a society in which inherited fortunes compound without limit, the consequences for social mobility and democratic equality are not trivial either.",
+          "level": "C2"
+        },
+        {
+          "en": "That's a more modest agenda, and I'd support it. My fear is that, without an annual levy, those loopholes will be defended as fiercely as ever.",
+          "level": "C2"
+        },
+        {
+          "en": "True. I'd only add that what is politically feasible is not fixed; it shifts when public opinion shifts, and that is, in part, our job to influence.",
+          "level": "C2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I share the concern about fairness, but I doubt that a wealth tax is the right instrument. Experience in several European countries suggests that it raises little revenue, costs a fortune to administer and encourages capital flight.",
+          "level": "C2"
+        },
+        {
+          "en": "Perhaps, but valuation remains the Achilles heel. How would you assess a privately held company, an art collection or a share of a family trust, year after year, without endless litigation?",
+          "level": "C2"
+        },
+        {
+          "en": "There's also the matter of incentives. Taxing wealth, and not income, may discourage the very investment on which growth depends, and the less mobile middle class could end up bearing the burden.",
+          "level": "C2"
+        },
+        {
+          "en": "I'd prefer to close the loopholes in existing taxes: tax capital gains at death, limit the use of trusts and reform inheritance rules. They address the same unfairness with less administrative complexity.",
+          "level": "C2"
+        },
+        {
+          "en": "Which is exactly why political feasibility ought to count in the analysis. A theoretically elegant tax that cannot survive the legislative process is not a solution.",
+          "level": "C2"
+        },
+        {
+          "en": "Then we're agreed on more than I'd expected. The disagreement is chiefly about tactics, not about whether the present arrangement is fair.",
+          "level": "C2"
+        }
+      ]
+    },
+    {
+      "scenario": "Ethics of gene editing",
+      "context": "A bioethicist and a clinician discuss heritable genome editing.",
+      "speakerA": [
+        {
+          "en": "I'd like to start with the distinction I consider fundamental: editing somatic cells affects only the patient, who can consent; editing the germline alters people who don't yet exist and can never be asked.",
+          "level": "C2"
+        },
+        {
+          "en": "There's a difference between shaping a life and rewriting its biological foundations, and one that is passed to every descendant. The scale and irreversibility are of a different order.",
+          "level": "C2"
+        },
+        {
+          "en": "Even then, the boundary is slippery. Today it's a fatal disease; tomorrow it's a predisposition; the day after, a trait. The history of medical technology suggests that therapeutic uses expand into enhancement.",
+          "level": "C2"
+        },
+        {
+          "en": "We also have a record of regulators being outpaced by the research they supervise. And not every jurisdiction will be equally scrupulous, which creates the risk of ethical tourism.",
+          "level": "C2"
+        },
+        {
+          "en": "There's also the question of justice. If enhancement became available, it would be available first to the wealthy, entrenching existing inequalities in the most literal sense.",
+          "level": "C2"
+        },
+        {
+          "en": "On that point, I fully agree. These aren't merely technical questions, and the public has a legitimate stake in the answers.",
+          "level": "C2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I accept the distinction, but I'm not persuaded that it settles the issue. Parents make decisions that shape their children's lives all the time, from education to medical treatment, without anyone's consent.",
+          "level": "C2"
+        },
+        {
+          "en": "That is why I'd restrict the technology, at least initially, to serious monogenic diseases, where the benefit is overwhelming and the risk of the disease itself is severe.",
+          "level": "C2"
+        },
+        {
+          "en": "A slippery-slope argument is only as strong as the lack of institutional brakes. We have regulatory systems that can set and enforce limits, as we do with other powerful technologies.",
+          "level": "C2"
+        },
+        {
+          "en": "I can't deny that. International coordination is lacking, and a single reckless clinic could damage public trust in the whole field.",
+          "level": "C2"
+        },
+        {
+          "en": "Then the answer isn't necessarily prohibition, but equitable access to therapeutic uses and strict limits on the rest. I'd like to see public deliberation, not decisions made by scientists alone.",
+          "level": "C2"
+        },
+        {
+          "en": "Then perhaps the most useful thing we can do is to help make that deliberation well informed.",
+          "level": "C2"
+        }
+      ]
+    }
+  ]
+}

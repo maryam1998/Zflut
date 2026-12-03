@@ -93,6 +93,7 @@ class ConversationRepository {
         'assets/data/primary_b1_conversations_index.json',
         'assets/data/primary_b2_conversations_index.json',
         'assets/data/primary_c1_conversations_index.json',
+        'assets/data/primary_c2_conversations_index.json',
       ]) {
         try {
           final pr = await rootBundle.loadString(pf);

@@ -1,0 +1,285 @@
+{
+  "topic": "Peer Review and Academic Publishing",
+  "scenarios": [
+    {
+      "scenario": "Responding to harsh reviewer comments",
+      "context": "Two co-authors plan their response to a rejection with revisions.",
+      "speakerA": [
+        {
+          "en": "Have you read the reviews? Reviewer two is, to put it kindly, unsparing. Almost every paragraph of the report is a complaint.",
+          "level": "C2"
+        },
+        {
+          "en": "I agree. The criticism of our identification strategy is warranted. We were rather glib about the exclusion restriction, and anyone in the field would have noticed.",
+          "level": "C2"
+        },
+        {
+          "en": "That would strengthen the paper considerably. But what about the remark that our contribution is 'incremental'? That seems to me a matter of taste, and it's quite impossible to rebut.",
+          "level": "C2"
+        },
+        {
+          "en": "A reasonable stance. Shall we answer each point in a table, so that the editor can see at a glance how we've responded?",
+          "level": "C2"
+        },
+        {
+          "en": "There's one request I'm inclined to decline: the demand that we add a whole new dataset. It would effectively amount to writing a different paper.",
+          "level": "C2"
+        },
+        {
+          "en": "Agreed. I'll draft the response letter tonight, and you can take a pass at the revised introduction tomorrow.",
+          "level": "C2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I have, and my first instinct was to draft a furious reply. Having slept on it, I think there's a legitimate point or two buried beneath the sarcasm.",
+          "level": "C2"
+        },
+        {
+          "en": "Then we ought to confront it. Rather than defend the assumption, we could present two alternative specifications and show that the results survive under both.",
+          "level": "C2"
+        },
+        {
+          "en": "I'd not try to rebut it. Instead, we can sharpen the introduction so that the novelty is unmistakable. If the reviewer missed it, others will too.",
+          "level": "C2"
+        },
+        {
+          "en": "Yes, with a polite tone throughout, even where the comment was less than polite. Editors take note of authors who respond graciously.",
+          "level": "C2"
+        },
+        {
+          "en": "Then we should say so respectfully, explaining that it falls outside the scope, and perhaps offering to discuss it as an avenue for future work.",
+          "level": "C2"
+        },
+        {
+          "en": "Splendid. With any luck, the second round will be less bruising than the first.",
+          "level": "C2"
+        }
+      ]
+    },
+    {
+      "scenario": "Writing a peer review report",
+      "context": "A senior academic coaches a junior colleague in reviewing a manuscript.",
+      "speakerA": [
+        {
+          "en": "This is my first time reviewing a paper, and I'm unsure about the tone. The manuscript has serious flaws, but I don't want to be needlessly harsh towards the authors.",
+          "level": "C2"
+        },
+        {
+          "en": "Understood. Should I begin with a summary of the paper, or go straight to the weaknesses?",
+          "level": "C2"
+        },
+        {
+          "en": "What about the major concerns? There are three: the sample is too small, the controls are inadequate, and the conclusions overreach the evidence.",
+          "level": "C2"
+        },
+        {
+          "en": "And the minor points? There are many typographical errors and a few inconsistencies in the figures.",
+          "level": "C2"
+        },
+        {
+          "en": "I'm also uncertain about my recommendation. I lean towards rejection, but I feel the topic is important and the authors are clearly diligent.",
+          "level": "C2"
+        },
+        {
+          "en": "I think a major revision is fair. Should I disclose any conflicts of interest? I did cite one of the authors in my own work.",
+          "level": "C2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "A sound instinct. The test I'd suggest is whether each comment would be useful to someone who wanted to improve the paper. If it merely demonstrates your own cleverness, leave it out.",
+          "level": "C2"
+        },
+        {
+          "en": "Start with a brief, neutral summary. It shows the authors that you understood the argument, and it helps the editor, who may not be a specialist.",
+          "level": "C2"
+        },
+        {
+          "en": "Put them first and explain each with specifics. Don't just say that the sample is small; show why that undermines the particular inference they draw.",
+          "level": "C2"
+        },
+        {
+          "en": "List them separately, concisely, so that they don't dilute the substantive criticisms. Reviewers who bury major problems among trivia are doing the authors no favours.",
+          "level": "C2"
+        },
+        {
+          "en": "Importance alone isn't sufficient grounds for acceptance. If you believe the flaws can't be fixed without a new study, say so. But if revisions could rescue it, a major revision is more constructive.",
+          "level": "C2"
+        },
+        {
+          "en": "A citation isn't a conflict in itself, but mention it to the editor, and let them decide. Transparency costs nothing.",
+          "level": "C2"
+        }
+      ]
+    },
+    {
+      "scenario": "Negotiating with a journal editor",
+      "context": "An author disputes a desk rejection and asks for reconsideration.",
+      "speakerA": [
+        {
+          "en": "Thank you for taking my call. I'm writing about the decision on my submission. I appreciate that you have to make difficult judgements, but I believe the rejection rested on a misreading of the paper.",
+          "level": "C2"
+        },
+        {
+          "en": "The reason is this: the letter states that the study lacked a control group. In fact, the control condition is described on page eleven, and the results appear in the second table.",
+          "level": "C2"
+        },
+        {
+          "en": "I'd be grateful. I don't wish to cause any embarrassment; I merely think the paper deserves to be assessed on what it actually contains.",
+          "level": "C2"
+        },
+        {
+          "en": "I'd accept that without complaint. What I'm asking for is a fair hearing rather than a favourable outcome.",
+          "level": "C2"
+        },
+        {
+          "en": "Certainly. I'll attach the relevant extracts and keep the tone factual. I've no wish to sound aggrieved.",
+          "level": "C2"
+        },
+        {
+          "en": "Thank you. I appreciate your openness, particularly since many editors would not even have taken the call.",
+          "level": "C2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I'm happy to listen. As you know, we reject a majority of submissions without external review, and I'd hesitate to reopen the decision without a compelling reason.",
+          "level": "C2"
+        },
+        {
+          "en": "I see. That is indeed a significant point, if you're right. I'll need to check the file myself, since the decision was made by an associate editor.",
+          "level": "C2"
+        },
+        {
+          "en": "Understandably. Even if I reopen it, I can't promise acceptance. The paper might still be rejected, albeit for different reasons.",
+          "level": "C2"
+        },
+        {
+          "en": "That's a reasonable position. In the meantime, could you send a short letter, no more than a page, setting out precisely where the control group is described?",
+          "level": "C2"
+        },
+        {
+          "en": "Good. I'll consult the associate editor and let you have an answer within ten days.",
+          "level": "C2"
+        },
+        {
+          "en": "Not at all. The process works best when authors and editors can have an honest conversation.",
+          "level": "C2"
+        }
+      ]
+    },
+    {
+      "scenario": "Questioning research integrity",
+      "context": "A researcher raises concerns about suspicious figures in a published paper.",
+      "speakerA": [
+        {
+          "en": "I'd like to discuss something delicate, and I'd ask that it remain between us for now. I've been going through a recent paper from another group, and some of the figures appear to be duplicated.",
+          "level": "C2"
+        },
+        {
+          "en": "I've overlaid them, and the noise pattern is identical, including a small artefact in the bottom corner. Two independent experiments wouldn't share that.",
+          "level": "C2"
+        },
+        {
+          "en": "I've hesitated, because the lead author sits on one of the panels that will assess my grant. I'm worried about retaliation.",
+          "level": "C2"
+        },
+        {
+          "en": "Would it be better to go directly to the journal? Some have dedicated procedures for post-publication concerns.",
+          "level": "C2"
+        },
+        {
+          "en": "And if it turns out to be an innocent mistake? I'd hate to damage anyone's reputation unjustly.",
+          "level": "C2"
+        },
+        {
+          "en": "That's a helpful way to look at it. I'll write to the integrity officer this week, attaching the overlays.",
+          "level": "C2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "That's a serious allegation. Before we go any further, are you certain that it isn't just a case of two panels looking similar?",
+          "level": "C2"
+        },
+        {
+          "en": "Then it deserves to be taken seriously. Have you contacted the authors? It's customary to give them a chance to explain, since an honest error is entirely possible.",
+          "level": "C2"
+        },
+        {
+          "en": "That is a legitimate concern, and it's precisely why institutions have formal channels. The research integrity officer can handle the matter confidentially.",
+          "level": "C2"
+        },
+        {
+          "en": "Either route is defensible, though the integrity office can investigate the raw data, which the journal usually can't. I'd start there and keep a dated record of everything.",
+          "level": "C2"
+        },
+        {
+          "en": "A fair investigation protects the innocent as well as exposing the guilty. Present the evidence, not your conclusions, and let the process determine what happened.",
+          "level": "C2"
+        },
+        {
+          "en": "Good. And do consult the guidelines of the relevant professional body. They set out how to raise concerns responsibly.",
+          "level": "C2"
+        }
+      ]
+    },
+    {
+      "scenario": "Choosing between open access and a prestigious journal",
+      "context": "Colleagues weigh up where to publish an important article.",
+      "speakerA": [
+        {
+          "en": "We have the result we've been working towards for three years, and I can't decide where to send it. The top-tier journal would be a coup, but it sits behind a paywall.",
+          "level": "C2"
+        },
+        {
+          "en": "Perhaps, but a paper in that journal would transform both our careers. Surely it's worth the gamble?",
+          "level": "C2"
+        },
+        {
+          "en": "I'd forgotten that clause. How steep is the fee at the top journal?",
+          "level": "C2"
+        },
+        {
+          "en": "There's the question of readership, too. Our findings matter to practitioners in low-income countries, and they'd never get past a paywall.",
+          "level": "C2"
+        },
+        {
+          "en": "Fair. Yet I can't help feeling that evaluation committees still count the journal's name more than the number of readers.",
+          "level": "C2"
+        },
+        {
+          "en": "That seems a sensible compromise. We'd secure the priority of the findings and reach a wide audience without breaking the grant conditions.",
+          "level": "C2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I understand the pull, but I'd advise caution. The odds of acceptance there are slim, and a rejection would cost us at least six months.",
+          "level": "C2"
+        },
+        {
+          "en": "It might, but think about what we owe the people who funded this. The grant requires that publications be freely accessible, so we'd have to pay an expensive open-access fee in any case.",
+          "level": "C2"
+        },
+        {
+          "en": "Around eight thousand pounds, which our budget simply doesn't cover. A good open-access journal would charge far less, and some would waive it entirely.",
+          "level": "C2"
+        },
+        {
+          "en": "Precisely. If our aim is for the work to be used, accessibility is arguably a weightier consideration than prestige.",
+          "level": "C2"
+        },
+        {
+          "en": "They do, regrettably, though the culture is slowly changing. We could post a preprint immediately and submit to a respected open-access journal as well.",
+          "level": "C2"
+        },
+        {
+          "en": "Then let's do that. I'll prepare the preprint this week, and we can decide on the journal once we've seen the response.",
+          "level": "C2"
+        }
+      ]
+    }
+  ]
+}

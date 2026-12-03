@@ -43,6 +43,13 @@ TopicVisual visualForTopic(String topic) {
   if (t.contains('banking and everyday money')) return const TopicVisual(Icons.account_balance_rounded, _teal);
   if (t.contains('emergencies and lost items')) return const TopicVisual(Icons.emergency_rounded, _rose);
 
+  // ═══ Postgraduate / Doctorate ▸ C2 ═══
+  if (t.contains('doctoral supervision')) return const TopicVisual(Icons.school_rounded, _purple);
+  if (t.contains('peer review and academic')) return const TopicVisual(Icons.rate_review_rounded, _blue);
+  if (t.contains('debating ethics')) return const TopicVisual(Icons.balance_rounded, _brown);
+  if (t.contains('negotiating contracts')) return const TopicVisual(Icons.gavel_rounded, _gold);
+  if (t.contains('nuance, irony')) return const TopicVisual(Icons.psychology_alt_rounded, _rose);
+
   // ═══ Primary School ▸ A2 (قبل از قاعده‌های عمومیِ روزمره) ═══
   if (t.contains('my best friend at school')) return const TopicVisual(Icons.people_alt_rounded, _rose);
   if (t.contains('school subjects')) return const TopicVisual(Icons.calendar_view_week_rounded, _blue);
