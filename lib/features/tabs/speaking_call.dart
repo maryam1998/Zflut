@@ -3264,8 +3264,8 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     final fn = widget.onToggleListen;
     if (fn == null || _closed || _ended || !mounted) return;
     if (_phase == _Phase.ringing || _hintLoading) return;
+    if (_pFull) _closePFull();
     if (_pCam) {
-      _closePFull();
       _pCam = false;
       _pSelfBig = false;
     }
@@ -5560,6 +5560,24 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                   ),
                 ),
               ],
+              // ⛶ تمام‌صفحه (فقط در «فقط گوش بده»)
+              if (widget.listenMode) ...[
+                const SizedBox(width: 6),
+                Opacity(
+                  opacity: (_phase == _Phase.ringing || _hintLoading) ? 0.45 : 1,
+                  child: _circleBtn(
+                    icon: Icons.fullscreen_rounded,
+                    tip: _tr(context, 'تمام‌صفحه', 'Full screen'),
+                    size: 38,
+                    bg: c.gold.withOpacity(0.18),
+                    fg: c.gold,
+                    onTap: () {
+                      if (_phase == _Phase.ringing || _hintLoading) return;
+                      _openPFull(listen: true);
+                    },
+                  ),
+                ),
+              ],
               // 🎥 دوربینِ خودم (ویدیوکالِ واقعی) در تمرینِ معمولی
               if (!widget.listenMode) ...[
                 const SizedBox(width: 6),
@@ -6474,14 +6492,15 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     });
   }
 
-  void _openPFull() {
-    if (!_pCam || _pFull || _closed || _ended || !mounted) return;
+  void _openPFull({bool listen = false}) {
+    if ((!listen && !_pCam) || _pFull || _closed || _ended || !mounted) return;
     final nav = Navigator.of(context);
     final route = PageRouteBuilder<void>(
       opaque: true,
       transitionDuration: const Duration(milliseconds: 180),
       reverseTransitionDuration: const Duration(milliseconds: 120),
-      pageBuilder: (_, __, ___) => _practiceFullPage(),
+      pageBuilder: (_, __, ___) =>
+          listen ? _listenFullPage() : _practiceFullPage(),
       transitionsBuilder: (_, a, __, child) =>
           FadeTransition(opacity: a, child: child),
     );
@@ -6862,6 +6881,112 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     });
   }
 
+  /// ⛶ «فقط گوش بده» در تمام‌صفحه: دو کادر + زیرنویس + کنترل‌های پخش
+  Widget _listenFullPage() {
+    return ValueListenableBuilder<int>(
+      valueListenable: _pTick,
+      builder: (ctx, _, __) {
+        if (!mounted || _ended || _closed || !widget.listenMode) {
+          return const ColoredBox(color: Colors.black);
+        }
+        final base = widget.persona.colorValue;
+        final native = _nativeCode;
+        final nativeRtl = const ['fa', 'ar', 'he', 'ur'].contains(native);
+        final showTr = native.isNotEmpty &&
+            (native != widget.langCode || widget.isExample != null);
+        final canPlay = _phase == _Phase.speaking ||
+            (_phase == _Phase.ready && _lHist.isNotEmpty);
+        Widget cb(IconData ic, VoidCallback? onTap,
+                {Color bg = const Color(0x33FFFFFF),
+                Color fg = Colors.white,
+                double size = 40}) =>
+            Opacity(
+              opacity: onTap == null ? 0.4 : 1,
+              child: GestureDetector(
+                onTap: onTap,
+                child: Container(
+                  width: size,
+                  height: size,
+                  decoration: BoxDecoration(color: bg, shape: BoxShape.circle),
+                  child: Icon(ic, color: fg, size: size * 0.5),
+                ),
+              ),
+            );
+        return Scaffold(
+          backgroundColor: Colors.black,
+          body: SafeArea(
+            child: Directionality(
+              textDirection: TextDirection.ltr,
+              child: Column(
+                children: [
+                  Expanded(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            Color.lerp(base, Colors.black, 0.2)!,
+                            Color.lerp(base, Colors.black, 0.72)!,
+                          ],
+                        ),
+                      ),
+                      child: _listenStage(showTr, nativeRtl),
+                    ),
+                  ),
+                  Container(
+                    color: Colors.black,
+                    padding: const EdgeInsets.fromLTRB(10, 10, 10, 14),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        cb(Icons.skip_previous_rounded,
+                            _canBack ? _practiceBack : null),
+                        cb(_muted ? Icons.volume_off : Icons.volume_up, () {
+                          setState(() => _muted = !_muted);
+                          if (_muted) _stopSpeaking();
+                        }),
+                        cb(
+                          _cc
+                              ? Icons.closed_caption_rounded
+                              : Icons.closed_caption_outlined,
+                          () {
+                            setState(() => _cc = !_cc);
+                            widget.onCcChanged?.call(_cc);
+                            if (_cc) _ccToBottom();
+                          },
+                          bg: _cc
+                              ? const Color(0xFFDCFCE7)
+                              : const Color(0x33FFFFFF),
+                          fg: _cc ? const Color(0xFF16A34A) : Colors.white,
+                        ),
+                        cb(
+                          (_phase == _Phase.speaking && !_lPaused)
+                              ? Icons.pause_rounded
+                              : Icons.play_arrow_rounded,
+                          canPlay ? _listenToggle : null,
+                          bg: const Color(0xFF1B4D45),
+                          size: 64,
+                        ),
+                        cb(Icons.skip_next_rounded,
+                            _canNext ? _practiceNext : null),
+                        cb(Icons.call_end, () {
+                          _closePFull();
+                          _endCallHere();
+                        }, bg: const Color(0xFFDC2626)),
+                        cb(Icons.fullscreen_exit_rounded, _closePFull),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   /// ⛶ صفحه‌ی تمام‌صفحه (مثلِ واتساپ): تصویر + زیرنویس + کنترل‌های اصلی
   Widget _practiceFullPage() {
     return ValueListenableBuilder<int>(
@@ -7075,7 +7200,9 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
             ),
           ),
           child: widget.listenMode
-              ? _listenStage(showTr, nativeRtl)
+              ? (_pFull
+                  ? const ColoredBox(color: Color(0xFF111111))
+                  : _listenStage(showTr, nativeRtl))
               : (_pCam
                   ? (_pFull
                       ? const ColoredBox(color: Color(0xFF111111))
