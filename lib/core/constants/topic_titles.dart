@@ -268,6 +268,10 @@ const Map<String, String> _kSecondaryFa = {
   "Tea, Coffee and Meals with Family": "چای، قهوه و غذا با خانواده",
   "Family News and Hard Times": "خبرهای خانوادگی و روزهای سخت",
   "Pets and Animal Rules": "حیوانات خانگی و قوانین",
+  "Motivation and Self-Discipline": "انگیزه و انضباط شخصی",
+  "Daily News and Everyday Worries": "اخبار روز و دغدغه‌های روزمره",
+  "Animal Welfare and Compassion": "رفاه حیوانات و مهربانی",
+  "Corruption and Public Trust": "فساد و اعتماد عمومی",
 
   // 🎓 Postgraduate / Doctorate (C2)
   "Doctoral Supervision and Research Funding": "راهنمایی دکتری و تأمین مالی پژوهش",
@@ -410,6 +414,10 @@ const Map<String, List<String>> _kTopicTr = {
   "Tea, Coffee and Meals with Family": ["الشاي والقهوة والوجبات مع العائلة", "Tee, Kaffee und Mahlzeiten mit der Familie", "Té, café y comidas en familia", "Thé, café et repas en famille"],
   "Family News and Hard Times": ["أخبار العائلة والأوقات الصعبة", "Familiennachrichten und schwere Zeiten", "Noticias familiares y tiempos difíciles", "Nouvelles de la famille et moments difficiles"],
   "Pets and Animal Rules": ["الحيوانات الأليفة والقوانين", "Haustiere und Regeln", "Mascotas y normas", "Animaux de compagnie et règles"],
+  "Motivation and Self-Discipline": ["الدافع والانضباط الذاتي", "Motivation und Selbstdisziplin", "Motivación y autodisciplina", "Motivation et autodiscipline"],
+  "Daily News and Everyday Worries": ["أخبار اليوم وهموم الحياة اليومية", "Tagesnachrichten und Alltagssorgen", "Noticias del día y preocupaciones cotidianas", "Actualités du jour et soucis du quotidien"],
+  "Animal Welfare and Compassion": ["رفاهية الحيوان والرحمة", "Tierschutz und Mitgefühl", "Bienestar animal y compasión", "Bien-être animal et compassion"],
+  "Corruption and Public Trust": ["الفساد والثقة العامة", "Korruption und öffentliches Vertrauen", "Corrupción y confianza pública", "Corruption et confiance du public"],
   // 🎓 Postgraduate / Doctorate (C2)
   "Doctoral Supervision and Research Funding": ["الإشراف على الدكتوراه وتمويل البحث", "Promotionsbetreuung und Forschungsförderung", "Dirección de tesis doctorales y financiación de la investigación", "Direction de thèse et financement de la recherche"],
   "Peer Review and Academic Publishing": ["مراجعة الأقران والنشر الأكاديمي", "Peer-Review und wissenschaftliches Publizieren", "Revisión por pares y publicación académica", "Évaluation par les pairs et publication académique"],

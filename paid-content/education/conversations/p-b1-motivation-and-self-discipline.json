@@ -1,0 +1,245 @@
+{
+  "topic": "Motivation and Self-Discipline",
+  "scenarios": [
+    {
+      "scenario": "Stop putting it off",
+      "context": "Two flatmates talk about an exam next week.",
+      "speakerA": [
+        {
+          "en": "You've been on your phone since breakfast. Don't you have an exam next week?",
+          "level": "B1"
+        },
+        {
+          "en": "That's because you're waiting to feel motivated. Motivation usually comes after you start, not before.",
+          "level": "B1"
+        },
+        {
+          "en": "Yes. Promise yourself twenty-five minutes with your phone in another room.",
+          "level": "B1"
+        },
+        {
+          "en": "Then take a five-minute break. After a few rounds, you'll probably want to carry on.",
+          "level": "B1"
+        },
+        {
+          "en": "She's right, but being kind to yourself works better than guilt. Guilt usually makes people lazier, not more productive.",
+          "level": "B1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I do, but I just can't get started. Every time I open the book, I feel tired.",
+          "level": "B1"
+        },
+        {
+          "en": "So I should just begin, even if I don't feel like it?",
+          "level": "B1"
+        },
+        {
+          "en": "Twenty-five minutes sounds possible. And then?",
+          "level": "B1"
+        },
+        {
+          "en": "All right. My mother always says, \"Don't be lazy.\"",
+          "level": "B1"
+        },
+        {
+          "en": "OK, I'll try it tonight and tell you how it went.",
+          "level": "B1"
+        }
+      ]
+    },
+    {
+      "scenario": "Training your willpower",
+      "context": "A runner asks a friend why she keeps giving up.",
+      "speakerA": [
+        {
+          "en": "I told myself I'd go running every morning, and I've lasted three days.",
+          "level": "B1"
+        },
+        {
+          "en": "So what should I do instead?",
+          "level": "B1"
+        },
+        {
+          "en": "That sounds too easy to make a difference.",
+          "level": "B1"
+        },
+        {
+          "en": "What if I miss a day?",
+          "level": "B1"
+        },
+        {
+          "en": "I like that rule. It feels less like a punishment.",
+          "level": "B1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Willpower works like a muscle. If you start with too much, it gives up quickly.",
+          "level": "B1"
+        },
+        {
+          "en": "Start small. Run for ten minutes, three days a week, and mark it on a calendar.",
+          "level": "B1"
+        },
+        {
+          "en": "That's the point. Easy habits become automatic, and then you can increase the time.",
+          "level": "B1"
+        },
+        {
+          "en": "Don't treat it as a failure. Just make sure you don't miss two days in a row.",
+          "level": "B1"
+        },
+        {
+          "en": "Exactly. Strong willpower is mostly about coming back after you've fallen, not about never falling.",
+          "level": "B1"
+        }
+      ]
+    },
+    {
+      "scenario": "Nobody knows what's waiting for them",
+      "context": "A granddaughter talks to her grandfather after a disappointing result.",
+      "speakerA": [
+        {
+          "en": "Grandpa, I didn't get into the university I wanted. I feel like my life is ruined.",
+          "level": "B1"
+        },
+        {
+          "en": "Really? What did you want to be?",
+          "level": "B1"
+        },
+        {
+          "en": "And were you happy?",
+          "level": "B1"
+        },
+        {
+          "en": "So you're saying failure can be a good thing?",
+          "level": "B1"
+        },
+        {
+          "en": "I'll try again next year, but maybe I'll also look at other courses.",
+          "level": "B1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I understand why you're upset, but nobody knows what is waiting for them. I never planned to become a teacher.",
+          "level": "B1"
+        },
+        {
+          "en": "A sailor. A broken ankle ended that dream when I was nineteen, and I started teaching almost by accident.",
+          "level": "B1"
+        },
+        {
+          "en": "Very. I met your grandmother at that school. If my plan had worked, none of us would be here.",
+          "level": "B1"
+        },
+        {
+          "en": "Not always, but it often points you somewhere you couldn't have imagined.",
+          "level": "B1"
+        },
+        {
+          "en": "That's wise. Make a plan, but keep the door open for surprises.",
+          "level": "B1"
+        }
+      ]
+    },
+    {
+      "scenario": "Big world, small arguments",
+      "context": "Two colleagues talk about office arguments.",
+      "speakerA": [
+        {
+          "en": "Look at this. Scientists have just launched a new space telescope, and we're arguing about parking spaces.",
+          "level": "B1"
+        },
+        {
+          "en": "Why do you think that is?",
+          "level": "B1"
+        },
+        {
+          "en": "That's true, but ignoring them doesn't help either.",
+          "level": "B1"
+        },
+        {
+          "en": "And let the small stuff go?",
+          "level": "B1"
+        },
+        {
+          "en": "That's a useful question. I'll ask it before my next argument about parking.",
+          "level": "B1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "It does feel absurd. The world is moving forward so fast, yet we waste our energy on trivial things.",
+          "level": "B1"
+        },
+        {
+          "en": "Small problems are easy to see and easy to complain about. Big problems feel too large to touch.",
+          "level": "B1"
+        },
+        {
+          "en": "Maybe the answer is to choose one bigger thing to care about, like learning a new skill or helping a local project.",
+          "level": "B1"
+        },
+        {
+          "en": "Most of it, yes. Ask yourself whether it will matter in a year.",
+          "level": "B1"
+        },
+        {
+          "en": "Good. And tell me if the answer is ever yes.",
+          "level": "B1"
+        }
+      ]
+    },
+    {
+      "scenario": "Check before you share",
+      "context": "Two friends discuss a message about a bank.",
+      "speakerA": [
+        {
+          "en": "Did you hear that the bank is closing all its branches next month?",
+          "level": "B1"
+        },
+        {
+          "en": "A friend sent me a message. Lots of people have forwarded it.",
+          "level": "B1"
+        },
+        {
+          "en": "But what if it's true and people lose money?",
+          "level": "B1"
+        },
+        {
+          "en": "You're right. I'll look at the website now.",
+          "level": "B1"
+        },
+        {
+          "en": "The website says nothing about closures. It's only a rumour.",
+          "level": "B1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Where did you read that? It sounds strange.",
+          "level": "B1"
+        },
+        {
+          "en": "That doesn't prove it's true. Please don't pass on information unless you've checked it.",
+          "level": "B1"
+        },
+        {
+          "en": "Then the bank's official website or the news will say so. Wrong information spreads faster than the truth.",
+          "level": "B1"
+        },
+        {
+          "en": "Also try to stay up to date with reliable sources, not just social media.",
+          "level": "B1"
+        },
+        {
+          "en": "Good thing you checked before you told everyone.",
+          "level": "B1"
+        }
+      ]
+    }
+  ]
+}

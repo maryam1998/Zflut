@@ -1,0 +1,285 @@
+{
+  "topic": "Animal Welfare and Compassion",
+  "scenarios": [
+    {
+      "scenario": "Worth beyond usefulness",
+      "context": "Two friends discuss why people value animals.",
+      "speakerA": [
+        {
+          "en": "I've been wondering why we value animals. Most people only seem to care when an animal is useful, like a guard dog or a farm animal.",
+          "level": "B2"
+        },
+        {
+          "en": "But isn't that a natural attitude? People look after what benefits them.",
+          "level": "B2"
+        },
+        {
+          "en": "That's a fair comparison, although many would say humans and animals are different.",
+          "level": "B2"
+        },
+        {
+          "en": "So the question shouldn't be, \"What good is this animal to me?\"",
+          "level": "B2"
+        },
+        {
+          "en": "That reframes things. A stray cat in the yard is no longer a nuisance but a life with its own interests.",
+          "level": "B2"
+        },
+        {
+          "en": "I can see the logic, even if I'd need time to apply it consistently.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "That's exactly the problem. If worth depends on usefulness, anything that isn't useful becomes disposable.",
+          "level": "B2"
+        },
+        {
+          "en": "Perhaps, but we don't measure human worth that way. We'd be horrified if someone said an elderly person has no value because they can't work.",
+          "level": "B2"
+        },
+        {
+          "en": "They are different, but the capacity to feel fear and pain is shared. That alone is a reason to take their lives seriously.",
+          "level": "B2"
+        },
+        {
+          "en": "Right. It should be, \"Does this creature have the right to live, to feel safe and to avoid unnecessary suffering?\"",
+          "level": "B2"
+        },
+        {
+          "en": "And the same goes for a sparrow searching for food in winter, or a dog with nowhere to shelter.",
+          "level": "B2"
+        },
+        {
+          "en": "Most people do. Moral change usually starts with asking a different question.",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "Suffering we cause",
+      "context": "A student and a volunteer talk about different kinds of harm.",
+      "speakerA": [
+        {
+          "en": "When people talk about animal suffering, I think of cruelty, but it seems to be broader than that.",
+          "level": "B2"
+        },
+        {
+          "en": "And cold is similar, I suppose. A cat with no shelter in winter is suffering because of how we've built our cities.",
+          "level": "B2"
+        },
+        {
+          "en": "Then there's deliberate harm, like hurting an animal for entertainment.",
+          "level": "B2"
+        },
+        {
+          "en": "Abandonment is common, isn't it? People adopt a puppy and leave it on the street when it grows up.",
+          "level": "B2"
+        },
+        {
+          "en": "And what about hunting? Surely some of it is necessary.",
+          "level": "B2"
+        },
+        {
+          "en": "So the line you draw is necessity.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "It is. Hunger is a good example: humans destroy a habitat, and then the animals living there can't find food.",
+          "level": "B2"
+        },
+        {
+          "en": "Yes, and thirst. Birds in summer heatwaves often can't find a drop of water.",
+          "level": "B2"
+        },
+        {
+          "en": "Torture and abuse are the most obvious cases, and abandonment is cruelty, too.",
+          "level": "B2"
+        },
+        {
+          "en": "Sadly, yes. It's a choice that creates years of suffering for a creature that trusted them.",
+          "level": "B2"
+        },
+        {
+          "en": "Where hunting is needed for conservation or survival, that's a different matter. Killing for fun, without necessity, is what I object to.",
+          "level": "B2"
+        },
+        {
+          "en": "Exactly. Not every harm can be avoided, but unnecessary harm can.",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "Natural and avoidable suffering",
+      "context": "Two friends debate how far our responsibility goes.",
+      "speakerA": [
+        {
+          "en": "Nature itself is full of suffering. Animals get sick, hunted and killed. Should we try to stop all of it?",
+          "level": "B2"
+        },
+        {
+          "en": "Then where does our responsibility begin?",
+          "level": "B2"
+        },
+        {
+          "en": "I see. One is part of an ecosystem, the other is a failure of human care.",
+          "level": "B2"
+        },
+        {
+          "en": "That's a low-cost action with a clear benefit.",
+          "level": "B2"
+        },
+        {
+          "en": "That sets a more demanding standard than simply \"don't be cruel\".",
+          "level": "B2"
+        },
+        {
+          "en": "Like putting out water, or supporting a local shelter.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "No, that's neither possible nor sensible. Predators need to eat, and illness is part of life in the wild.",
+          "level": "B2"
+        },
+        {
+          "en": "With suffering that we cause or could easily prevent. There's a big difference between a fox hunting a rabbit and a dog tied up outside all winter.",
+          "level": "B2"
+        },
+        {
+          "en": "Exactly. Take a cat that needs shelter in winter. If we're able to build a small wooden house for it, why would we let it freeze?",
+          "level": "B2"
+        },
+        {
+          "en": "And that's my point. Kindness isn't only about not harming animals; it's about reducing the suffering we're able to prevent.",
+          "level": "B2"
+        },
+        {
+          "en": "It does, but it's realistic. Nobody can fix everything, yet everyone can do something within reach.",
+          "level": "B2"
+        },
+        {
+          "en": "Precisely. Small, consistent actions matter more than perfect intentions.",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "Practical kindness in a city",
+      "context": "A new volunteer asks an experienced one how to help.",
+      "speakerA": [
+        {
+          "en": "I'd like to help animals in my neighbourhood, but I don't know where to begin.",
+          "level": "B2"
+        },
+        {
+          "en": "Yes, a few cats live in the car park, and there's a dog that wanders around the market.",
+          "level": "B2"
+        },
+        {
+          "en": "And for the dog?",
+          "level": "B2"
+        },
+        {
+          "en": "What if I see someone hurting an animal?",
+          "level": "B2"
+        },
+        {
+          "en": "Won't some neighbours think I'm making a fuss?",
+          "level": "B2"
+        },
+        {
+          "en": "Perhaps I could set up a small group chat for the building.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Start with what's close to home. Are there stray cats or dogs near your building?",
+          "level": "B2"
+        },
+        {
+          "en": "For the cats, you could build a simple winter shelter from a plastic box and straw, and leave out fresh water every day.",
+          "level": "B2"
+        },
+        {
+          "en": "Contact a local rescue group. They can check whether he's vaccinated and look for a home.",
+          "level": "B2"
+        },
+        {
+          "en": "Document it safely with photos or video, and report it to the police or an animal welfare organisation.",
+          "level": "B2"
+        },
+        {
+          "en": "Some might, but you'll probably find more supporters than you expect. People often care but don't know how to act.",
+          "level": "B2"
+        },
+        {
+          "en": "That's a great idea. Sharing the work makes it easier to keep going in the long run.",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "A measure of civilisation",
+      "context": "Two colleagues discuss progress and responsibility.",
+      "speakerA": [
+        {
+          "en": "I read an interesting claim: a civilisation's progress isn't measured by how much it controls nature, but by whether it can live alongside other creatures without harming them.",
+          "level": "B2"
+        },
+        {
+          "en": "Of course, and nobody is suggesting we stop eating or building. The question is how much harm we accept as normal.",
+          "level": "B2"
+        },
+        {
+          "en": "Right. Better housing for animals, shorter transport times and stricter inspections are all practical steps.",
+          "level": "B2"
+        },
+        {
+          "en": "That's a real tension. Perhaps governments should support farmers during the transition rather than leave them to bear the cost.",
+          "level": "B2"
+        },
+        {
+          "en": "And what about pests? Some animals do cause real damage.",
+          "level": "B2"
+        },
+        {
+          "en": "So the goal is not perfection, but a steady reduction in suffering.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "It's appealing, but isn't it a bit idealistic? Humans need food, land and medicine.",
+          "level": "B2"
+        },
+        {
+          "en": "That's fair. For example, we could improve conditions on farms without ending agriculture.",
+          "level": "B2"
+        },
+        {
+          "en": "But those changes cost money, and many families are already struggling with prices.",
+          "level": "B2"
+        },
+        {
+          "en": "That would be fairer. Otherwise the poorest people pay for a moral shift that everyone benefits from.",
+          "level": "B2"
+        },
+        {
+          "en": "Then humane methods should be the first choice, with harm only when there's no reasonable alternative.",
+          "level": "B2"
+        },
+        {
+          "en": "Yes. I think that's what a mature society looks like: always asking whether harm is truly necessary.",
+          "level": "B2"
+        }
+      ]
+    }
+  ]
+}

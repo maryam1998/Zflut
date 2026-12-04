@@ -1,0 +1,285 @@
+{
+  "topic": "Corruption and Public Trust",
+  "scenarios": [
+    {
+      "scenario": "What counts as corruption?",
+      "context": "A student asks her economics tutor to explain key terms.",
+      "speakerA": [
+        {
+          "en": "People use the word \"corruption\" for everything. What does it actually cover?",
+          "level": "B2"
+        },
+        {
+          "en": "What about nepotism? My cousin got a government job without even having an interview.",
+          "level": "B2"
+        },
+        {
+          "en": "And embezzlement is when officials simply take money from the budget?",
+          "level": "B2"
+        },
+        {
+          "en": "How does that work in practice?",
+          "level": "B2"
+        },
+        {
+          "en": "So these crimes often support each other.",
+          "level": "B2"
+        },
+        {
+          "en": "And that's why it's so hard to prove.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "At its core, it's the abuse of a public or private position for personal gain. Bribery is the classic example.",
+          "level": "B2"
+        },
+        {
+          "en": "That counts. Favouring relatives or friends over better-qualified candidates is a form of corruption, even if no money changes hands.",
+          "level": "B2"
+        },
+        {
+          "en": "Yes, diverting public funds for personal use. Money laundering is slightly different: it disguises illegal income as legitimate.",
+          "level": "B2"
+        },
+        {
+          "en": "Someone might run a cash-heavy business and report fake sales, so stolen money appears to come from a legal source.",
+          "level": "B2"
+        },
+        {
+          "en": "Exactly. Bribes and embezzled funds are frequently laundered through property or fake companies.",
+          "level": "B2"
+        },
+        {
+          "en": "It is, which is why investigators follow the money and rely on financial records.",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "Connections versus merit",
+      "context": "Two friends talk about an unfair hiring decision.",
+      "speakerA": [
+        {
+          "en": "I applied for a job at the ministry, and they hired someone with no experience. I heard he's the director's nephew.",
+          "level": "B2"
+        },
+        {
+          "en": "Nobody dares to. People say it's just how things work here.",
+          "level": "B2"
+        },
+        {
+          "en": "And talented people leave the country because merit doesn't matter.",
+          "level": "B2"
+        },
+        {
+          "en": "What could change that?",
+          "level": "B2"
+        },
+        {
+          "en": "But would the people who benefit from the system ever allow it?",
+          "level": "B2"
+        },
+        {
+          "en": "It feels like a slow battle.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "That's frustrating. Did anyone challenge the decision?",
+          "level": "B2"
+        },
+        {
+          "en": "That's the danger of normalising favouritism. When people stop expecting fairness, they stop trying.",
+          "level": "B2"
+        },
+        {
+          "en": "Yes, which weakens the whole economy. You lose skills and public trust at the same time.",
+          "level": "B2"
+        },
+        {
+          "en": "Transparent recruitment, with published criteria, anonymous testing and independent panels.",
+          "level": "B2"
+        },
+        {
+          "en": "Not voluntarily, but public pressure and media attention can force reform.",
+          "level": "B2"
+        },
+        {
+          "en": "It is, but countries that have succeeded did it through steady, boring rules, not dramatic gestures.",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "The cost to ordinary people",
+      "context": "Two colleagues discuss a building disaster.",
+      "speakerA": [
+        {
+          "en": "Whenever a building collapses, someone says it was built cheaply. Is corruption really involved?",
+          "level": "B2"
+        },
+        {
+          "en": "So the money saved goes to the builder and the inspector, and the risk goes to the residents.",
+          "level": "B2"
+        },
+        {
+          "en": "Beyond buildings, where else does this appear?",
+          "level": "B2"
+        },
+        {
+          "en": "And honest people end up paying more for everything.",
+          "level": "B2"
+        },
+        {
+          "en": "Is there evidence that it's lower in some countries?",
+          "level": "B2"
+        },
+        {
+          "en": "So institutions matter more than individual morals.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Often it is. If an inspector accepts a bribe, a builder can use weak materials and ignore safety rules.",
+          "level": "B2"
+        },
+        {
+          "en": "Exactly. That's the hidden cost: corruption isn't only about money, it affects lives.",
+          "level": "B2"
+        },
+        {
+          "en": "Hospitals buying overpriced equipment, schools without textbooks, roads that crumble after a year.",
+          "level": "B2"
+        },
+        {
+          "en": "Yes, because the cost of bribes is built into prices or taxes.",
+          "level": "B2"
+        },
+        {
+          "en": "Yes. Countries with a free press and independent courts generally have lower levels, though none are perfect.",
+          "level": "B2"
+        },
+        {
+          "en": "Both matter, but good rules make honesty easier and dishonesty riskier.",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "Trust in institutions",
+      "context": "Two friends discuss why people distrust the government.",
+      "speakerA": [
+        {
+          "en": "Why do so many people distrust the government, even when it does good things?",
+          "level": "B2"
+        },
+        {
+          "en": "But isn't it unfair to judge everyone by the worst cases?",
+          "level": "B2"
+        },
+        {
+          "en": "So distrust creates its own problems.",
+          "level": "B2"
+        },
+        {
+          "en": "How do you break that cycle?",
+          "level": "B2"
+        },
+        {
+          "en": "That last part is important. People notice when powerful figures escape punishment.",
+          "level": "B2"
+        },
+        {
+          "en": "Do you think it's realistic to expect that?",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Because trust is easy to lose and slow to rebuild. A few scandals can outweigh years of reliable work.",
+          "level": "B2"
+        },
+        {
+          "en": "It may be unfair, but the effect is predictable: if people believe the system is rigged, they avoid paying taxes and ignore the rules.",
+          "level": "B2"
+        },
+        {
+          "en": "Yes, and it's a vicious circle. Less tax means weaker services, which leads to even more distrust.",
+          "level": "B2"
+        },
+        {
+          "en": "By making honest behaviour visible: publishing budgets, punishing offenders regardless of rank, and showing results.",
+          "level": "B2"
+        },
+        {
+          "en": "Exactly. Equality before the law is the foundation; without it, anti-corruption campaigns are just slogans.",
+          "level": "B2"
+        },
+        {
+          "en": "In the long term, yes, if citizens keep demanding it.",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "Fighting corruption",
+      "context": "Two analysts imagine a reform plan.",
+      "speakerA": [
+        {
+          "en": "Suppose you were put in charge of reducing corruption. Where would you start?",
+          "level": "B2"
+        },
+        {
+          "en": "That makes sense. What else?",
+          "level": "B2"
+        },
+        {
+          "en": "And protect whistleblowers?",
+          "level": "B2"
+        },
+        {
+          "en": "What about punishing people who have already stolen?",
+          "level": "B2"
+        },
+        {
+          "en": "Some people argue it's naive to expect a complete cure.",
+          "level": "B2"
+        },
+        {
+          "en": "Is public awareness enough, or do we need laws?",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I'd digitise public services. If you can apply for a permit online, there's no clerk to bribe.",
+          "level": "B2"
+        },
+        {
+          "en": "Publish government contracts and spending in open databases so journalists and citizens can check them.",
+          "level": "B2"
+        },
+        {
+          "en": "Absolutely. Employees who report wrongdoing often lose their jobs, so they need legal protection and anonymity.",
+          "level": "B2"
+        },
+        {
+          "en": "Independent courts and prosecutors are essential, but they have to be safe from political pressure.",
+          "level": "B2"
+        },
+        {
+          "en": "They're partly right. Corruption can't be eliminated entirely, but it can be reduced to a level where it no longer defines daily life.",
+          "level": "B2"
+        },
+        {
+          "en": "We need both. Laws set the rules, but only an informed public makes sure they're actually applied.",
+          "level": "B2"
+        }
+      ]
+    }
+  ]
+}
