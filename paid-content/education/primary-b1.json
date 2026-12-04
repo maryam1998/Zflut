@@ -2161,6 +2161,48 @@
      "pos": "noun",
      "en": "blood",
      "fa": "خون"
+    },
+    {
+     "id": 960393,
+     "level": "B1",
+     "pos": "verb",
+     "en": "yawn",
+     "fa": "خمیازه کشیدن"
+    },
+    {
+     "id": 960394,
+     "level": "B1",
+     "pos": "verb",
+     "en": "hiccup",
+     "fa": "سکسکه کردن"
+    },
+    {
+     "id": 960395,
+     "level": "B1",
+     "pos": "verb",
+     "en": "burp",
+     "fa": "آروغ زدن"
+    },
+    {
+     "id": 960396,
+     "level": "B1",
+     "pos": "verb",
+     "en": "blush",
+     "fa": "سرخ شدن (از خجالت)"
+    },
+    {
+     "id": 960397,
+     "level": "B1",
+     "pos": "verb",
+     "en": "faint",
+     "fa": "غش کردن"
+    },
+    {
+     "id": 960398,
+     "level": "B1",
+     "pos": "verb",
+     "en": "snore",
+     "fa": "خروپف کردن"
     }
    ]
   },
@@ -4303,6 +4345,636 @@
      "pos": "verb",
      "en": "lend",
      "fa": ""
+    },
+    {
+     "id": 960299,
+     "level": "B1",
+     "pos": "verb",
+     "en": "glance",
+     "fa": "نگاهی انداختن"
+    },
+    {
+     "id": 960300,
+     "level": "B1",
+     "pos": "verb",
+     "en": "stare",
+     "fa": "خیره شدن"
+    },
+    {
+     "id": 960301,
+     "level": "B1",
+     "pos": "verb",
+     "en": "gaze",
+     "fa": "خیره نگاه کردن"
+    },
+    {
+     "id": 960302,
+     "level": "B1",
+     "pos": "verb",
+     "en": "glimpse",
+     "fa": "دیدن (برای لحظه‌ای)"
+    },
+    {
+     "id": 960303,
+     "level": "B1",
+     "pos": "verb",
+     "en": "peek",
+     "fa": "دزدکی نگاه کردن"
+    },
+    {
+     "id": 960304,
+     "level": "B1",
+     "pos": "verb",
+     "en": "peep",
+     "fa": "دزدکی نگاه کردن"
+    },
+    {
+     "id": 960305,
+     "level": "B1",
+     "pos": "verb",
+     "en": "squint",
+     "fa": "چشم‌ها را تنگ کردن"
+    },
+    {
+     "id": 960306,
+     "level": "B1",
+     "pos": "verb",
+     "en": "blink",
+     "fa": "پلک زدن"
+    },
+    {
+     "id": 960307,
+     "level": "B1",
+     "pos": "verb",
+     "en": "wink",
+     "fa": "چشمک زدن"
+    },
+    {
+     "id": 960308,
+     "level": "B1",
+     "pos": "verb",
+     "en": "spot",
+     "fa": "دیدن، شناسایی کردن"
+    },
+    {
+     "id": 960309,
+     "level": "B1",
+     "pos": "verb",
+     "en": "overhear",
+     "fa": "ناخواسته شنیدن"
+    },
+    {
+     "id": 960310,
+     "level": "B1",
+     "pos": "verb",
+     "en": "murmur",
+     "fa": "زمزمه کردن"
+    },
+    {
+     "id": 960311,
+     "level": "B1",
+     "pos": "verb",
+     "en": "mumble",
+     "fa": "زیر لب غر زدن، نامفهوم گفتن"
+    },
+    {
+     "id": 960312,
+     "level": "B1",
+     "pos": "verb",
+     "en": "yell",
+     "fa": "داد زدن"
+    },
+    {
+     "id": 960313,
+     "level": "B1",
+     "pos": "verb",
+     "en": "groan",
+     "fa": "ناله کردن"
+    },
+    {
+     "id": 960314,
+     "level": "B1",
+     "pos": "verb",
+     "en": "moan",
+     "fa": "ناله کردن (از درد)"
+    },
+    {
+     "id": 960315,
+     "level": "B1",
+     "pos": "verb",
+     "en": "sigh",
+     "fa": "آه کشیدن"
+    },
+    {
+     "id": 960316,
+     "level": "B1",
+     "pos": "verb",
+     "en": "hum",
+     "fa": "زمزمه کردن (آهنگ)"
+    },
+    {
+     "id": 960317,
+     "level": "B1",
+     "pos": "verb",
+     "en": "whistle",
+     "fa": "سوت زدن"
+    },
+    {
+     "id": 960318,
+     "level": "B1",
+     "pos": "verb",
+     "en": "sniff",
+     "fa": "بو کشیدن"
+    },
+    {
+     "id": 960319,
+     "level": "B1",
+     "pos": "verb",
+     "en": "inhale",
+     "fa": "نفس کشیدن (دم)"
+    },
+    {
+     "id": 960320,
+     "level": "B1",
+     "pos": "verb",
+     "en": "exhale",
+     "fa": "بازدم کردن"
+    },
+    {
+     "id": 960321,
+     "level": "B1",
+     "pos": "verb",
+     "en": "sip",
+     "fa": "جرعه‌جرعه نوشیدن"
+    },
+    {
+     "id": 960322,
+     "level": "B1",
+     "pos": "verb",
+     "en": "gulp",
+     "fa": "قورت دادن"
+    },
+    {
+     "id": 960323,
+     "level": "B1",
+     "pos": "verb",
+     "en": "swallow",
+     "fa": "بلعیدن"
+    },
+    {
+     "id": 960324,
+     "level": "B1",
+     "pos": "verb",
+     "en": "chew",
+     "fa": "جویدن"
+    },
+    {
+     "id": 960325,
+     "level": "B1",
+     "pos": "verb",
+     "en": "bite",
+     "fa": "گاز گرفتن"
+    },
+    {
+     "id": 960326,
+     "level": "B1",
+     "pos": "verb",
+     "en": "lick",
+     "fa": "لیسیدن"
+    },
+    {
+     "id": 960327,
+     "level": "B1",
+     "pos": "verb",
+     "en": "nibble",
+     "fa": "ریز ریز خوردن"
+    },
+    {
+     "id": 960328,
+     "level": "B1",
+     "pos": "verb",
+     "en": "munch",
+     "fa": "با ولع جویدن"
+    },
+    {
+     "id": 960329,
+     "level": "B1",
+     "pos": "verb",
+     "en": "savor",
+     "fa": "مزه‌مزه کردن، لذت بردن"
+    },
+    {
+     "id": 960330,
+     "level": "B1",
+     "pos": "verb",
+     "en": "spit",
+     "fa": "تف کردن"
+    },
+    {
+     "id": 960331,
+     "level": "B1",
+     "pos": "verb",
+     "en": "stroke",
+     "fa": "نوازش کردن"
+    },
+    {
+     "id": 960332,
+     "level": "B1",
+     "pos": "verb",
+     "en": "pat",
+     "fa": "دست زدن نرم، نوازش کردن"
+    },
+    {
+     "id": 960333,
+     "level": "B1",
+     "pos": "verb",
+     "en": "rub",
+     "fa": "مالیدن، مالش دادن"
+    },
+    {
+     "id": 960334,
+     "level": "B1",
+     "pos": "verb",
+     "en": "tickle",
+     "fa": "قلقلک دادن"
+    },
+    {
+     "id": 960335,
+     "level": "B1",
+     "pos": "verb",
+     "en": "scratch",
+     "fa": "خاراندن، خراشیدن"
+    },
+    {
+     "id": 960336,
+     "level": "B1",
+     "pos": "verb",
+     "en": "squeeze",
+     "fa": "فشردن"
+    },
+    {
+     "id": 960337,
+     "level": "B1",
+     "pos": "verb",
+     "en": "press",
+     "fa": "فشار دادن"
+    },
+    {
+     "id": 960338,
+     "level": "B1",
+     "pos": "verb",
+     "en": "poke",
+     "fa": "سوراخ کردن، سَک زدن"
+    },
+    {
+     "id": 960339,
+     "level": "B1",
+     "pos": "verb",
+     "en": "grab",
+     "fa": "چنگ زدن، قاپیدن"
+    },
+    {
+     "id": 960340,
+     "level": "B1",
+     "pos": "verb",
+     "en": "grasp",
+     "fa": "گرفتن (محکم)"
+    },
+    {
+     "id": 960341,
+     "level": "B1",
+     "pos": "verb",
+     "en": "grip",
+     "fa": "چسبیدن، محکم گرفتن"
+    },
+    {
+     "id": 960342,
+     "level": "B1",
+     "pos": "verb",
+     "en": "clutch",
+     "fa": "محکم چنگ زدن"
+    },
+    {
+     "id": 960347,
+     "level": "B1",
+     "pos": "verb",
+     "en": "creep",
+     "fa": "خزیدن، آهسته رفتن"
+    },
+    {
+     "id": 960348,
+     "level": "B1",
+     "pos": "verb",
+     "en": "tiptoe",
+     "fa": "پنجه‌پنجه راه رفتن"
+    },
+    {
+     "id": 960349,
+     "level": "B1",
+     "pos": "verb",
+     "en": "stride",
+     "fa": "با گام‌های بلند رفتن"
+    },
+    {
+     "id": 960350,
+     "level": "B1",
+     "pos": "verb",
+     "en": "stroll",
+     "fa": "قدم زدن"
+    },
+    {
+     "id": 960351,
+     "level": "B1",
+     "pos": "verb",
+     "en": "wander",
+     "fa": "پرسه زدن"
+    },
+    {
+     "id": 960352,
+     "level": "B1",
+     "pos": "verb",
+     "en": "march",
+     "fa": "رژه رفتن، قدم‌رو رفتن"
+    },
+    {
+     "id": 960353,
+     "level": "B1",
+     "pos": "verb",
+     "en": "pace",
+     "fa": "قدم زدن (تند)"
+    },
+    {
+     "id": 960354,
+     "level": "B1",
+     "pos": "verb",
+     "en": "stagger",
+     "fa": "تلوتلو خوردن"
+    },
+    {
+     "id": 960355,
+     "level": "B1",
+     "pos": "verb",
+     "en": "stumble",
+     "fa": "لغزیدن، پایه خوردن"
+    },
+    {
+     "id": 960356,
+     "level": "B1",
+     "pos": "verb",
+     "en": "limp",
+     "fa": "لنگیدن"
+    },
+    {
+     "id": 960357,
+     "level": "B1",
+     "pos": "verb",
+     "en": "leap",
+     "fa": "جهیدن"
+    },
+    {
+     "id": 960358,
+     "level": "B1",
+     "pos": "verb",
+     "en": "bounce",
+     "fa": "بالا و پایین پریدن"
+    },
+    {
+     "id": 960359,
+     "level": "B1",
+     "pos": "verb",
+     "en": "dash",
+     "fa": "به‌سرعت دویدن"
+    },
+    {
+     "id": 960360,
+     "level": "B1",
+     "pos": "verb",
+     "en": "rush",
+     "fa": "عجله کردن، هجوم بردن"
+    },
+    {
+     "id": 960361,
+     "level": "B1",
+     "pos": "verb",
+     "en": "sprint",
+     "fa": "دوی سرعت رفتن"
+    },
+    {
+     "id": 960362,
+     "level": "B1",
+     "pos": "verb",
+     "en": "chase",
+     "fa": "دنبال کردن"
+    },
+    {
+     "id": 960363,
+     "level": "B1",
+     "pos": "verb",
+     "en": "flee",
+     "fa": "فرار کردن"
+    },
+    {
+     "id": 960364,
+     "level": "B1",
+     "pos": "verb",
+     "en": "dodge",
+     "fa": "جاخالی دادن"
+    },
+    {
+     "id": 960365,
+     "level": "B1",
+     "pos": "verb",
+     "en": "glide",
+     "fa": "سُر خوردن، آرام لغزیدن"
+    },
+    {
+     "id": 960366,
+     "level": "B1",
+     "pos": "verb",
+     "en": "swing",
+     "fa": "تاب خوردن، تاب دادن"
+    },
+    {
+     "id": 960367,
+     "level": "B1",
+     "pos": "verb",
+     "en": "twirl",
+     "fa": "چرخاندن، چرخیدن"
+    },
+    {
+     "id": 960368,
+     "level": "B1",
+     "pos": "verb",
+     "en": "tumble",
+     "fa": "پشتک زدن، افتادن"
+    },
+    {
+     "id": 960369,
+     "level": "B1",
+     "pos": "verb",
+     "en": "lean",
+     "fa": "تکیه دادن، خم شدن"
+    },
+    {
+     "id": 960370,
+     "level": "B1",
+     "pos": "verb",
+     "en": "kneel",
+     "fa": "زانو زدن"
+    },
+    {
+     "id": 960371,
+     "level": "B1",
+     "pos": "verb",
+     "en": "squat",
+     "fa": "چمباتمه زدن"
+    },
+    {
+     "id": 960372,
+     "level": "B1",
+     "pos": "verb",
+     "en": "crouch",
+     "fa": "خم شدن (پایین)"
+    },
+    {
+     "id": 960373,
+     "level": "B1",
+     "pos": "verb",
+     "en": "bow",
+     "fa": "تعظیم کردن"
+    },
+    {
+     "id": 960374,
+     "level": "B1",
+     "pos": "verb",
+     "en": "shrug",
+     "fa": "شانه بالا انداختن"
+    },
+    {
+     "id": 960375,
+     "level": "B1",
+     "pos": "verb",
+     "en": "snap",
+     "fa": "بشکن زدن"
+    },
+    {
+     "id": 960376,
+     "level": "B1",
+     "pos": "verb",
+     "en": "punch",
+     "fa": "مشت زدن"
+    },
+    {
+     "id": 960377,
+     "level": "B1",
+     "pos": "verb",
+     "en": "drag",
+     "fa": "کشیدن (روی زمین)"
+    },
+    {
+     "id": 960378,
+     "level": "B1",
+     "pos": "verb",
+     "en": "lower",
+     "fa": "پایین آوردن"
+    },
+    {
+     "id": 960379,
+     "level": "B1",
+     "pos": "verb",
+     "en": "hurl",
+     "fa": "پرتاب کردن (با شدت)"
+    },
+    {
+     "id": 960380,
+     "level": "B1",
+     "pos": "verb",
+     "en": "wiggle",
+     "fa": "وول خوردن، تکان دادن"
+    },
+    {
+     "id": 960381,
+     "level": "B1",
+     "pos": "verb",
+     "en": "tremble",
+     "fa": "لرزیدن"
+    },
+    {
+     "id": 960382,
+     "level": "B1",
+     "pos": "verb",
+     "en": "shiver",
+     "fa": "لرزیدن (از سرما)"
+    },
+    {
+     "id": 960383,
+     "level": "B1",
+     "pos": "verb",
+     "en": "flap",
+     "fa": "بال زدن، تکان خوردن"
+    },
+    {
+     "id": 960384,
+     "level": "B1",
+     "pos": "verb",
+     "en": "wobble",
+     "fa": "لق زدن، تلوتلو خوردن"
+    },
+    {
+     "id": 960385,
+     "level": "B1",
+     "pos": "verb",
+     "en": "dive",
+     "fa": "شیرجه زدن"
+    },
+    {
+     "id": 960386,
+     "level": "B1",
+     "pos": "verb",
+     "en": "paddle",
+     "fa": "پارو زدن (قایق)"
+    },
+    {
+     "id": 960387,
+     "level": "B1",
+     "pos": "verb",
+     "en": "row",
+     "fa": "پارو زدن (با پارو)"
+    },
+    {
+     "id": 960388,
+     "level": "B1",
+     "pos": "verb",
+     "en": "steer",
+     "fa": "فرمان دادن (هدایت کردن)"
+    },
+    {
+     "id": 960389,
+     "level": "B1",
+     "pos": "verb",
+     "en": "hike",
+     "fa": "پیاده‌روی طولانی کردن"
+    },
+    {
+     "id": 960390,
+     "level": "B1",
+     "pos": "verb",
+     "en": "trek",
+     "fa": "کوه‌پیمایی کردن"
+    },
+    {
+     "id": 960391,
+     "level": "B1",
+     "pos": "verb",
+     "en": "wade",
+     "fa": "با پای خیس رد شدن"
+    },
+    {
+     "id": 960392,
+     "level": "B1",
+     "pos": "verb",
+     "en": "sneak",
+     "fa": "دزدکی رفتن"
     }
    ]
   },
@@ -6122,6 +6794,48 @@
      "pos": "noun",
      "en": "tip",
      "fa": ""
+    },
+    {
+     "id": 960203,
+     "level": "B1",
+     "pos": "verb",
+     "en": "sauté",
+     "fa": "تفت دادن"
+    },
+    {
+     "id": 960204,
+     "level": "B1",
+     "pos": "verb",
+     "en": "braise",
+     "fa": "دم کردن آرام (گوشت)"
+    },
+    {
+     "id": 960205,
+     "level": "B1",
+     "pos": "verb",
+     "en": "garnish",
+     "fa": "تزیین کردن (غذا)"
+    },
+    {
+     "id": 960206,
+     "level": "B1",
+     "pos": "verb",
+     "en": "skewer",
+     "fa": "به سیخ کشیدن"
+    },
+    {
+     "id": 960207,
+     "level": "B1",
+     "pos": "verb",
+     "en": "sizzle",
+     "fa": "جزجز کردن"
+    },
+    {
+     "id": 960208,
+     "level": "B1",
+     "pos": "verb",
+     "en": "zest",
+     "fa": "رنده‌ی پوست مرکبات"
     }
    ]
   },

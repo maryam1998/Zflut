@@ -3115,6 +3115,76 @@
      "pos": "noun",
      "en": "fan",
      "fa": "پنکه"
+    },
+    {
+     "id": 960135,
+     "level": "A1",
+     "pos": "noun",
+     "en": "bowl",
+     "fa": "کاسه"
+    },
+    {
+     "id": 960136,
+     "level": "A1",
+     "pos": "noun",
+     "en": "mug",
+     "fa": "لیوان دسته‌دار، ماگ"
+    },
+    {
+     "id": 960137,
+     "level": "A1",
+     "pos": "noun",
+     "en": "pot",
+     "fa": "قابلمه"
+    },
+    {
+     "id": 960138,
+     "level": "A1",
+     "pos": "noun",
+     "en": "pan",
+     "fa": "تابه، ماهیتابه"
+    },
+    {
+     "id": 960139,
+     "level": "A1",
+     "pos": "noun",
+     "en": "kettle",
+     "fa": "کتری"
+    },
+    {
+     "id": 960140,
+     "level": "A1",
+     "pos": "noun",
+     "en": "tap",
+     "fa": "شیر آب"
+    },
+    {
+     "id": 960221,
+     "level": "A1",
+     "pos": "noun",
+     "en": "armchair",
+     "fa": "مبل تک‌نفره"
+    },
+    {
+     "id": 960222,
+     "level": "A1",
+     "pos": "noun",
+     "en": "wardrobe",
+     "fa": "کمد لباس"
+    },
+    {
+     "id": 960223,
+     "level": "A1",
+     "pos": "noun",
+     "en": "mattress",
+     "fa": "تشک"
+    },
+    {
+     "id": 960224,
+     "level": "A1",
+     "pos": "noun",
+     "en": "shampoo",
+     "fa": "شامپو"
     }
    ]
   },
@@ -6622,6 +6692,34 @@
      "pos": "preposition",
      "en": "along",
      "fa": "در امتدادِ"
+    },
+    {
+     "id": 960343,
+     "level": "A1",
+     "pos": "verb",
+     "en": "jog",
+     "fa": "دویدن آهسته"
+    },
+    {
+     "id": 960344,
+     "level": "A1",
+     "pos": "verb",
+     "en": "lift",
+     "fa": "بلند کردن"
+    },
+    {
+     "id": 960345,
+     "level": "A1",
+     "pos": "verb",
+     "en": "drop",
+     "fa": "انداختن، افتادن"
+    },
+    {
+     "id": 960346,
+     "level": "A1",
+     "pos": "verb",
+     "en": "float",
+     "fa": "روی آب ماندن"
     }
    ]
   },

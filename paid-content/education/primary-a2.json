@@ -5745,6 +5745,524 @@
      "pos": "other",
      "en": "Preheat the oven.",
      "fa": ""
+    },
+    {
+     "id": 960141,
+     "level": "A2",
+     "pos": "noun",
+     "en": "teapot",
+     "fa": "قوری"
+    },
+    {
+     "id": 960142,
+     "level": "A2",
+     "pos": "noun",
+     "en": "lid",
+     "fa": "درپوش، سرپوش"
+    },
+    {
+     "id": 960143,
+     "level": "A2",
+     "pos": "noun",
+     "en": "tablespoon",
+     "fa": "قاشق غذاخوری"
+    },
+    {
+     "id": 960144,
+     "level": "A2",
+     "pos": "noun",
+     "en": "teaspoon",
+     "fa": "قاشق چای‌خوری"
+    },
+    {
+     "id": 960145,
+     "level": "A2",
+     "pos": "noun",
+     "en": "chopsticks",
+     "fa": "چاپستیک"
+    },
+    {
+     "id": 960146,
+     "level": "A2",
+     "pos": "noun",
+     "en": "tablecloth",
+     "fa": "رومیزی"
+    },
+    {
+     "id": 960147,
+     "level": "A2",
+     "pos": "noun",
+     "en": "freezer",
+     "fa": "فریزر"
+    },
+    {
+     "id": 960148,
+     "level": "A2",
+     "pos": "noun",
+     "en": "microwave",
+     "fa": "مایکروویو"
+    },
+    {
+     "id": 960149,
+     "level": "A2",
+     "pos": "noun",
+     "en": "toaster",
+     "fa": "توستر"
+    },
+    {
+     "id": 960150,
+     "level": "A2",
+     "pos": "noun",
+     "en": "mixer",
+     "fa": "همزن برقی"
+    },
+    {
+     "id": 960151,
+     "level": "A2",
+     "pos": "noun",
+     "en": "dishwasher",
+     "fa": "ماشین ظرفشویی"
+    },
+    {
+     "id": 960152,
+     "level": "A2",
+     "pos": "noun",
+     "en": "cupboard",
+     "fa": "کابینت، قفسه‌ی آشپزخانه"
+    },
+    {
+     "id": 960153,
+     "level": "A2",
+     "pos": "noun",
+     "en": "drawer",
+     "fa": "کشو"
+    },
+    {
+     "id": 960154,
+     "level": "A2",
+     "pos": "noun",
+     "en": "oven glove",
+     "fa": "دستکش فر"
+    },
+    {
+     "id": 960155,
+     "level": "A2",
+     "pos": "noun",
+     "en": "tongs",
+     "fa": "انبر"
+    },
+    {
+     "id": 960156,
+     "level": "A2",
+     "pos": "noun",
+     "en": "ladle",
+     "fa": "ملاقه"
+    },
+    {
+     "id": 960157,
+     "level": "A2",
+     "pos": "noun",
+     "en": "spatula",
+     "fa": "کفگیر، اسپاتول"
+    },
+    {
+     "id": 960158,
+     "level": "A2",
+     "pos": "noun",
+     "en": "whisk",
+     "fa": "همزن دستی"
+    },
+    {
+     "id": 960159,
+     "level": "A2",
+     "pos": "noun",
+     "en": "peeler",
+     "fa": "پوست‌کن"
+    },
+    {
+     "id": 960160,
+     "level": "A2",
+     "pos": "noun",
+     "en": "cutting board",
+     "fa": "تخته‌ی برش"
+    },
+    {
+     "id": 960161,
+     "level": "A2",
+     "pos": "noun",
+     "en": "colander",
+     "fa": "آبکش"
+    },
+    {
+     "id": 960162,
+     "level": "A2",
+     "pos": "noun",
+     "en": "strainer",
+     "fa": "صافی"
+    },
+    {
+     "id": 960163,
+     "level": "A2",
+     "pos": "noun",
+     "en": "rolling pin",
+     "fa": "وردنه"
+    },
+    {
+     "id": 960164,
+     "level": "A2",
+     "pos": "noun",
+     "en": "can opener",
+     "fa": "قوطی‌بازکن"
+    },
+    {
+     "id": 960165,
+     "level": "A2",
+     "pos": "noun",
+     "en": "bottle opener",
+     "fa": "درب‌بازکن"
+    },
+    {
+     "id": 960166,
+     "level": "A2",
+     "pos": "noun",
+     "en": "corkscrew",
+     "fa": "چوب‌پنبه‌کش"
+    },
+    {
+     "id": 960167,
+     "level": "A2",
+     "pos": "noun",
+     "en": "measuring cup",
+     "fa": "پیمانه"
+    },
+    {
+     "id": 960168,
+     "level": "A2",
+     "pos": "noun",
+     "en": "kitchen scale",
+     "fa": "ترازوی آشپزخانه"
+    },
+    {
+     "id": 960169,
+     "level": "A2",
+     "pos": "noun",
+     "en": "saucepan",
+     "fa": "قابلمه‌ی دسته‌دار"
+    },
+    {
+     "id": 960170,
+     "level": "A2",
+     "pos": "noun",
+     "en": "wok",
+     "fa": "ووک"
+    },
+    {
+     "id": 960171,
+     "level": "A2",
+     "pos": "noun",
+     "en": "pressure cooker",
+     "fa": "زودپز"
+    },
+    {
+     "id": 960172,
+     "level": "A2",
+     "pos": "noun",
+     "en": "rice cooker",
+     "fa": "پلوپز"
+    },
+    {
+     "id": 960173,
+     "level": "A2",
+     "pos": "noun",
+     "en": "coffee maker",
+     "fa": "قهوه‌ساز"
+    },
+    {
+     "id": 960174,
+     "level": "A2",
+     "pos": "noun",
+     "en": "food processor",
+     "fa": "غذاساز"
+    },
+    {
+     "id": 960175,
+     "level": "A2",
+     "pos": "noun",
+     "en": "juicer",
+     "fa": "آبمیوه‌گیری"
+    },
+    {
+     "id": 960176,
+     "level": "A2",
+     "pos": "noun",
+     "en": "thermos",
+     "fa": "فلاسک، ترموس"
+    },
+    {
+     "id": 960177,
+     "level": "A2",
+     "pos": "noun",
+     "en": "lunch box",
+     "fa": "ظرف ناهار"
+    },
+    {
+     "id": 960178,
+     "level": "A2",
+     "pos": "noun",
+     "en": "aluminium foil",
+     "fa": "فویل آلومینیوم"
+    },
+    {
+     "id": 960179,
+     "level": "A2",
+     "pos": "noun",
+     "en": "paper towel",
+     "fa": "دستمال کاغذی آشپزخانه"
+    },
+    {
+     "id": 960180,
+     "level": "A2",
+     "pos": "noun",
+     "en": "sponge",
+     "fa": "اسفنج، ابر ظرفشویی"
+    },
+    {
+     "id": 960181,
+     "level": "A2",
+     "pos": "noun",
+     "en": "dish soap",
+     "fa": "مایع ظرفشویی"
+    },
+    {
+     "id": 960182,
+     "level": "A2",
+     "pos": "noun",
+     "en": "dishcloth",
+     "fa": "دستمال ظرفشویی"
+    },
+    {
+     "id": 960183,
+     "level": "A2",
+     "pos": "noun",
+     "en": "tea towel",
+     "fa": "دستمال ظرف خشک‌کن"
+    },
+    {
+     "id": 960184,
+     "level": "A2",
+     "pos": "verb",
+     "en": "dice",
+     "fa": "خرد کردن (مکعبی)"
+    },
+    {
+     "id": 960185,
+     "level": "A2",
+     "pos": "verb",
+     "en": "grate",
+     "fa": "رنده کردن"
+    },
+    {
+     "id": 960186,
+     "level": "A2",
+     "pos": "verb",
+     "en": "knead",
+     "fa": "ورز دادن"
+    },
+    {
+     "id": 960187,
+     "level": "A2",
+     "pos": "verb",
+     "en": "simmer",
+     "fa": "آرام جوشیدن"
+    },
+    {
+     "id": 960188,
+     "level": "A2",
+     "pos": "verb",
+     "en": "steam",
+     "fa": "بخارپز کردن"
+    },
+    {
+     "id": 960189,
+     "level": "A2",
+     "pos": "verb",
+     "en": "marinate",
+     "fa": "خواباندن (در ادویه یا سس)"
+    },
+    {
+     "id": 960190,
+     "level": "A2",
+     "pos": "verb",
+     "en": "sprinkle",
+     "fa": "پاشیدن"
+    },
+    {
+     "id": 960191,
+     "level": "A2",
+     "pos": "verb",
+     "en": "spread",
+     "fa": "مالیدن، پهن کردن"
+    },
+    {
+     "id": 960192,
+     "level": "A2",
+     "pos": "verb",
+     "en": "blend",
+     "fa": "مخلوط کردن (با مخلوط‌کن)"
+    },
+    {
+     "id": 960193,
+     "level": "A2",
+     "pos": "verb",
+     "en": "mash",
+     "fa": "له کردن"
+    },
+    {
+     "id": 960194,
+     "level": "A2",
+     "pos": "verb",
+     "en": "defrost",
+     "fa": "یخ‌زدایی کردن"
+    },
+    {
+     "id": 960195,
+     "level": "A2",
+     "pos": "verb",
+     "en": "preheat",
+     "fa": "از پیش گرم کردن"
+    },
+    {
+     "id": 960196,
+     "level": "A2",
+     "pos": "verb",
+     "en": "drain",
+     "fa": "آبکش کردن، خالی کردن آب"
+    },
+    {
+     "id": 960197,
+     "level": "A2",
+     "pos": "verb",
+     "en": "rinse",
+     "fa": "آبکشی کردن، شستن"
+    },
+    {
+     "id": 960198,
+     "level": "A2",
+     "pos": "verb",
+     "en": "crack",
+     "fa": "شکستن (تخم‌مرغ)"
+    },
+    {
+     "id": 960199,
+     "level": "A2",
+     "pos": "verb",
+     "en": "beat",
+     "fa": "زدن (تخم‌مرغ)"
+    },
+    {
+     "id": 960200,
+     "level": "A2",
+     "pos": "verb",
+     "en": "toss",
+     "fa": "پرت کردن، هم زدن (سالاد)"
+    },
+    {
+     "id": 960201,
+     "level": "A2",
+     "pos": "verb",
+     "en": "stuff",
+     "fa": "پر کردن (مرغ، فلفل)"
+    },
+    {
+     "id": 960202,
+     "level": "A2",
+     "pos": "verb",
+     "en": "carve",
+     "fa": "برش دادن (گوشت)"
+    },
+    {
+     "id": 960209,
+     "level": "A2",
+     "pos": "noun",
+     "en": "dough",
+     "fa": "خمیر"
+    },
+    {
+     "id": 960210,
+     "level": "A2",
+     "pos": "noun",
+     "en": "batter",
+     "fa": "خمیر شل (کیک، کرپ)"
+    },
+    {
+     "id": 960211,
+     "level": "A2",
+     "pos": "noun",
+     "en": "seasoning",
+     "fa": "چاشنی"
+    },
+    {
+     "id": 960212,
+     "level": "A2",
+     "pos": "noun",
+     "en": "pinch",
+     "fa": "یک ذره، یک خرده"
+    },
+    {
+     "id": 960213,
+     "level": "A2",
+     "pos": "noun",
+     "en": "portion",
+     "fa": "سهم، پرس"
+    },
+    {
+     "id": 960214,
+     "level": "A2",
+     "pos": "noun",
+     "en": "leftovers",
+     "fa": "باقی‌مانده‌ی غذا"
+    },
+    {
+     "id": 960215,
+     "level": "A2",
+     "pos": "noun",
+     "en": "crumb",
+     "fa": "خرده‌نان"
+    },
+    {
+     "id": 960216,
+     "level": "A2",
+     "pos": "noun",
+     "en": "crust",
+     "fa": "پوسته (نان، پای)"
+    },
+    {
+     "id": 960217,
+     "level": "A2",
+     "pos": "noun",
+     "en": "stone",
+     "fa": "هسته (میوه)"
+    },
+    {
+     "id": 960218,
+     "level": "A2",
+     "pos": "noun",
+     "en": "broth",
+     "fa": "آب‌گوشت، مایه‌ی سوپ"
+    },
+    {
+     "id": 960219,
+     "level": "A2",
+     "pos": "noun",
+     "en": "stew",
+     "fa": "خورشت، خوراک آب‌پز"
+    },
+    {
+     "id": 960220,
+     "level": "A2",
+     "pos": "noun",
+     "en": "gravy",
+     "fa": "سس گوشت"
     }
    ]
   },
@@ -9157,6 +9675,111 @@
      "pos": "other",
      "en": "before bed",
      "fa": ""
+    },
+    {
+     "id": 960284,
+     "level": "A2",
+     "pos": "verb",
+     "en": "shave",
+     "fa": "اصلاح کردن، ریش تراشیدن"
+    },
+    {
+     "id": 960285,
+     "level": "A2",
+     "pos": "verb",
+     "en": "iron",
+     "fa": "اتو کردن"
+    },
+    {
+     "id": 960286,
+     "level": "A2",
+     "pos": "verb",
+     "en": "hang",
+     "fa": "آویزان کردن"
+    },
+    {
+     "id": 960287,
+     "level": "A2",
+     "pos": "verb",
+     "en": "sweep",
+     "fa": "جارو کردن"
+    },
+    {
+     "id": 960288,
+     "level": "A2",
+     "pos": "verb",
+     "en": "scrub",
+     "fa": "ساییدن، سابیدن"
+    },
+    {
+     "id": 960289,
+     "level": "A2",
+     "pos": "verb",
+     "en": "wipe",
+     "fa": "پاک کردن، تمیز کردن"
+    },
+    {
+     "id": 960290,
+     "level": "A2",
+     "pos": "verb",
+     "en": "dust",
+     "fa": "گردگیری کردن"
+    },
+    {
+     "id": 960291,
+     "level": "A2",
+     "pos": "verb",
+     "en": "polish",
+     "fa": "برق انداختن"
+    },
+    {
+     "id": 960292,
+     "level": "A2",
+     "pos": "verb",
+     "en": "pack",
+     "fa": "بسته‌بندی کردن، چمدان بستن"
+    },
+    {
+     "id": 960293,
+     "level": "A2",
+     "pos": "verb",
+     "en": "unpack",
+     "fa": "باز کردن (چمدان)"
+    },
+    {
+     "id": 960294,
+     "level": "A2",
+     "pos": "verb",
+     "en": "unlock",
+     "fa": "قفل را باز کردن"
+    },
+    {
+     "id": 960295,
+     "level": "A2",
+     "pos": "verb",
+     "en": "zip",
+     "fa": "زیپ کشیدن"
+    },
+    {
+     "id": 960296,
+     "level": "A2",
+     "pos": "verb",
+     "en": "untie",
+     "fa": "باز کردن (گره)"
+    },
+    {
+     "id": 960297,
+     "level": "A2",
+     "pos": "verb",
+     "en": "undress",
+     "fa": "لباس درآوردن"
+    },
+    {
+     "id": 960298,
+     "level": "A2",
+     "pos": "verb",
+     "en": "rinse off",
+     "fa": "آب کشیدن، شستن"
     }
    ]
   },
@@ -12001,6 +12624,419 @@
      "pos": "noun",
      "en": "mirror",
      "fa": "آینه"
+    },
+    {
+     "id": 960225,
+     "level": "A2",
+     "pos": "noun",
+     "en": "bookshelf",
+     "fa": "کتابخانه (قفسه‌ی کتاب)"
+    },
+    {
+     "id": 960226,
+     "level": "A2",
+     "pos": "noun",
+     "en": "coffee table",
+     "fa": "میز جلوی مبل"
+    },
+    {
+     "id": 960227,
+     "level": "A2",
+     "pos": "noun",
+     "en": "bedside table",
+     "fa": "پاتختی"
+    },
+    {
+     "id": 960228,
+     "level": "A2",
+     "pos": "noun",
+     "en": "dresser",
+     "fa": "کمد کشویی"
+    },
+    {
+     "id": 960229,
+     "level": "A2",
+     "pos": "noun",
+     "en": "duvet",
+     "fa": "لحاف"
+    },
+    {
+     "id": 960230,
+     "level": "A2",
+     "pos": "noun",
+     "en": "bed sheet",
+     "fa": "ملحفه"
+    },
+    {
+     "id": 960231,
+     "level": "A2",
+     "pos": "noun",
+     "en": "rug",
+     "fa": "قالیچه"
+    },
+    {
+     "id": 960232,
+     "level": "A2",
+     "pos": "noun",
+     "en": "light bulb",
+     "fa": "لامپ"
+    },
+    {
+     "id": 960233,
+     "level": "A2",
+     "pos": "noun",
+     "en": "switch",
+     "fa": "کلید برق"
+    },
+    {
+     "id": 960234,
+     "level": "A2",
+     "pos": "noun",
+     "en": "socket",
+     "fa": "پریز"
+    },
+    {
+     "id": 960235,
+     "level": "A2",
+     "pos": "noun",
+     "en": "plug",
+     "fa": "دوشاخه"
+    },
+    {
+     "id": 960236,
+     "level": "A2",
+     "pos": "noun",
+     "en": "extension cord",
+     "fa": "سیم رابط، چند راهی"
+    },
+    {
+     "id": 960237,
+     "level": "A2",
+     "pos": "noun",
+     "en": "remote control",
+     "fa": "کنترل (از راه دور)"
+    },
+    {
+     "id": 960238,
+     "level": "A2",
+     "pos": "noun",
+     "en": "picture frame",
+     "fa": "قاب عکس"
+    },
+    {
+     "id": 960239,
+     "level": "A2",
+     "pos": "noun",
+     "en": "vase",
+     "fa": "گلدان (گل)"
+    },
+    {
+     "id": 960240,
+     "level": "A2",
+     "pos": "noun",
+     "en": "coat hanger",
+     "fa": "رخت‌آویز"
+    },
+    {
+     "id": 960241,
+     "level": "A2",
+     "pos": "noun",
+     "en": "laundry basket",
+     "fa": "سبد رخت‌چرک"
+    },
+    {
+     "id": 960242,
+     "level": "A2",
+     "pos": "noun",
+     "en": "vacuum cleaner",
+     "fa": "جاروبرقی"
+    },
+    {
+     "id": 960243,
+     "level": "A2",
+     "pos": "noun",
+     "en": "broom",
+     "fa": "جارو"
+    },
+    {
+     "id": 960244,
+     "level": "A2",
+     "pos": "noun",
+     "en": "dustpan",
+     "fa": "خاک‌انداز"
+    },
+    {
+     "id": 960245,
+     "level": "A2",
+     "pos": "noun",
+     "en": "mop",
+     "fa": "زمین‌شور، گردگیر"
+    },
+    {
+     "id": 960246,
+     "level": "A2",
+     "pos": "noun",
+     "en": "bucket",
+     "fa": "سطل"
+    },
+    {
+     "id": 960247,
+     "level": "A2",
+     "pos": "noun",
+     "en": "detergent",
+     "fa": "مواد شوینده، پودر لباسشویی"
+    },
+    {
+     "id": 960248,
+     "level": "A2",
+     "pos": "noun",
+     "en": "doormat",
+     "fa": "پادری"
+    },
+    {
+     "id": 960249,
+     "level": "A2",
+     "pos": "noun",
+     "en": "doorbell",
+     "fa": "زنگ در"
+    },
+    {
+     "id": 960250,
+     "level": "A2",
+     "pos": "noun",
+     "en": "door handle",
+     "fa": "دستگیره‌ی در"
+    },
+    {
+     "id": 960251,
+     "level": "A2",
+     "pos": "noun",
+     "en": "lock",
+     "fa": "قفل"
+    },
+    {
+     "id": 960252,
+     "level": "A2",
+     "pos": "noun",
+     "en": "ceiling",
+     "fa": "سقف"
+    },
+    {
+     "id": 960253,
+     "level": "A2",
+     "pos": "noun",
+     "en": "hallway",
+     "fa": "راهرو"
+    },
+    {
+     "id": 960254,
+     "level": "A2",
+     "pos": "noun",
+     "en": "attic",
+     "fa": "زیرشیروانی"
+    },
+    {
+     "id": 960255,
+     "level": "A2",
+     "pos": "noun",
+     "en": "basement",
+     "fa": "زیرزمین"
+    },
+    {
+     "id": 960256,
+     "level": "A2",
+     "pos": "noun",
+     "en": "garage",
+     "fa": "گاراژ"
+    },
+    {
+     "id": 960257,
+     "level": "A2",
+     "pos": "noun",
+     "en": "toilet paper",
+     "fa": "دستمال توالت"
+    },
+    {
+     "id": 960258,
+     "level": "A2",
+     "pos": "noun",
+     "en": "razor",
+     "fa": "ریش‌تراش"
+    },
+    {
+     "id": 960259,
+     "level": "A2",
+     "pos": "noun",
+     "en": "hairdryer",
+     "fa": "سشوار"
+    },
+    {
+     "id": 960260,
+     "level": "A2",
+     "pos": "noun",
+     "en": "deodorant",
+     "fa": "دئودورانت"
+    },
+    {
+     "id": 960261,
+     "level": "A2",
+     "pos": "noun",
+     "en": "lotion",
+     "fa": "لوسیون، کرم"
+    },
+    {
+     "id": 960262,
+     "level": "A2",
+     "pos": "noun",
+     "en": "cotton wool",
+     "fa": "پنبه"
+    },
+    {
+     "id": 960263,
+     "level": "A2",
+     "pos": "noun",
+     "en": "bath mat",
+     "fa": "کفپوش حمام"
+    },
+    {
+     "id": 960264,
+     "level": "A2",
+     "pos": "noun",
+     "en": "hammer",
+     "fa": "چکش"
+    },
+    {
+     "id": 960265,
+     "level": "A2",
+     "pos": "noun",
+     "en": "screwdriver",
+     "fa": "پیچ‌گوشتی"
+    },
+    {
+     "id": 960266,
+     "level": "A2",
+     "pos": "noun",
+     "en": "wrench",
+     "fa": "آچار"
+    },
+    {
+     "id": 960267,
+     "level": "A2",
+     "pos": "noun",
+     "en": "pliers",
+     "fa": "انبردست"
+    },
+    {
+     "id": 960268,
+     "level": "A2",
+     "pos": "noun",
+     "en": "drill",
+     "fa": "دریل"
+    },
+    {
+     "id": 960269,
+     "level": "A2",
+     "pos": "noun",
+     "en": "screw",
+     "fa": "پیچ"
+    },
+    {
+     "id": 960270,
+     "level": "A2",
+     "pos": "noun",
+     "en": "bolt",
+     "fa": "پیچ و مهره، پیچ بلند"
+    },
+    {
+     "id": 960271,
+     "level": "A2",
+     "pos": "noun",
+     "en": "ladder",
+     "fa": "نردبان"
+    },
+    {
+     "id": 960272,
+     "level": "A2",
+     "pos": "noun",
+     "en": "tape measure",
+     "fa": "متر (نواری)"
+    },
+    {
+     "id": 960273,
+     "level": "A2",
+     "pos": "noun",
+     "en": "toolbox",
+     "fa": "جعبه‌ابزار"
+    },
+    {
+     "id": 960274,
+     "level": "A2",
+     "pos": "noun",
+     "en": "rope",
+     "fa": "طناب"
+    },
+    {
+     "id": 960275,
+     "level": "A2",
+     "pos": "noun",
+     "en": "scissors",
+     "fa": "قیچی"
+    },
+    {
+     "id": 960276,
+     "level": "A2",
+     "pos": "noun",
+     "en": "tape",
+     "fa": "نوار چسب"
+    },
+    {
+     "id": 960277,
+     "level": "A2",
+     "pos": "noun",
+     "en": "flashlight",
+     "fa": "چراغ قوه"
+    },
+    {
+     "id": 960278,
+     "level": "A2",
+     "pos": "noun",
+     "en": "matches",
+     "fa": "کبریت"
+    },
+    {
+     "id": 960279,
+     "level": "A2",
+     "pos": "noun",
+     "en": "lighter",
+     "fa": "فندک"
+    },
+    {
+     "id": 960280,
+     "level": "A2",
+     "pos": "noun",
+     "en": "wallet",
+     "fa": "کیف پول"
+    },
+    {
+     "id": 960281,
+     "level": "A2",
+     "pos": "noun",
+     "en": "purse",
+     "fa": "کیف پول زنانه، کیف دستی"
+    },
+    {
+     "id": 960282,
+     "level": "A2",
+     "pos": "noun",
+     "en": "backpack",
+     "fa": "کوله‌پشتی"
+    },
+    {
+     "id": 960283,
+     "level": "A2",
+     "pos": "noun",
+     "en": "key ring",
+     "fa": "جاکلیدی"
     }
    ]
   },
