@@ -4977,6 +4977,27 @@
      "pos": "noun",
      "en": "winter",
      "fa": "زمستان"
+    },
+    {
+     "id": 706277,
+     "level": "A1",
+     "pos": "noun",
+     "en": "sunshine",
+     "fa": ""
+    },
+    {
+     "id": 703645,
+     "level": "A1",
+     "pos": "noun",
+     "en": "star",
+     "fa": "ستاره"
+    },
+    {
+     "id": 703466,
+     "level": "A1",
+     "pos": "noun",
+     "en": "shower",
+     "fa": "دوش"
     }
    ]
   },
@@ -5096,6 +5117,69 @@
      "pos": "preposition",
      "en": "like",
      "fa": "مثل"
+    },
+    {
+     "id": 702175,
+     "level": "A1",
+     "pos": "noun",
+     "en": "laugh",
+     "fa": "خنده"
+    },
+    {
+     "id": 702541,
+     "level": "A1",
+     "pos": "adjective",
+     "en": "nice",
+     "fa": "خوب"
+    },
+    {
+     "id": 701545,
+     "level": "A1",
+     "pos": "adjective",
+     "en": "fine",
+     "fa": "خوب"
+    },
+    {
+     "id": 100112,
+     "level": "A1",
+     "pos": "adjective",
+     "en": "afraid",
+     "fa": "ترسیده"
+    },
+    {
+     "id": 101753,
+     "level": "A1",
+     "pos": "noun",
+     "en": "feeling",
+     "fa": "احساس"
+    },
+    {
+     "id": 102153,
+     "level": "A1",
+     "pos": "verb",
+     "en": "hope",
+     "fa": "امیدوار بودن"
+    },
+    {
+     "id": 702434,
+     "level": "A1",
+     "pos": "verb",
+     "en": "miss",
+     "fa": "از دست دادن"
+    },
+    {
+     "id": 102074,
+     "level": "A1",
+     "pos": "verb",
+     "en": "hate",
+     "fa": "نفرت داشتن"
+    },
+    {
+     "id": 701328,
+     "level": "A1",
+     "pos": "verb",
+     "en": "enjoy",
+     "fa": "لذت بردن"
     }
    ]
   },
@@ -5473,6 +5557,97 @@
      "level": "A1",
      "pos": "other",
      "en": "see you later",
+     "fa": ""
+    },
+    {
+     "id": 706650,
+     "level": "A1",
+     "pos": "exclamation",
+     "en": "thank you",
+     "fa": ""
+    },
+    {
+     "id": 706651,
+     "level": "A1",
+     "pos": "exclamation",
+     "en": "excuse me",
+     "fa": ""
+    },
+    {
+     "id": 706652,
+     "level": "A1",
+     "pos": "idiom",
+     "en": "no problem",
+     "fa": ""
+    },
+    {
+     "id": 706653,
+     "level": "A1",
+     "pos": "idiom",
+     "en": "not at all",
+     "fa": ""
+    },
+    {
+     "id": 706654,
+     "level": "A1",
+     "pos": "idiom",
+     "en": "you're welcome",
+     "fa": ""
+    },
+    {
+     "id": 706655,
+     "level": "A1",
+     "pos": "exclamation",
+     "en": "congratulations",
+     "fa": ""
+    },
+    {
+     "id": 706656,
+     "level": "A1",
+     "pos": "exclamation",
+     "en": "happy birthday",
+     "fa": ""
+    },
+    {
+     "id": 706657,
+     "level": "A1",
+     "pos": "exclamation",
+     "en": "good night",
+     "fa": ""
+    },
+    {
+     "id": 706658,
+     "level": "A1",
+     "pos": "exclamation",
+     "en": "good morning",
+     "fa": ""
+    },
+    {
+     "id": 706659,
+     "level": "A1",
+     "pos": "idiom",
+     "en": "nice to meet you",
+     "fa": ""
+    },
+    {
+     "id": 706660,
+     "level": "A1",
+     "pos": "idiom",
+     "en": "see you later",
+     "fa": ""
+    },
+    {
+     "id": 706661,
+     "level": "A1",
+     "pos": "idiom",
+     "en": "me too",
+     "fa": ""
+    },
+    {
+     "id": 706662,
+     "level": "A1",
+     "pos": "idiom",
+     "en": "here you are",
      "fa": ""
     }
    ]

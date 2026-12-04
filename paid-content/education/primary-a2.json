@@ -8267,6 +8267,160 @@
      "pos": "other",
      "en": "Thank you for helping me.",
      "fa": ""
+    },
+    {
+     "id": 703535,
+     "level": "A2",
+     "pos": "noun",
+     "en": "smile",
+     "fa": "لبخند"
+    },
+    {
+     "id": 700938,
+     "level": "A2",
+     "pos": "verb",
+     "en": "cry",
+     "fa": "گریه کردن"
+    },
+    {
+     "id": 702846,
+     "level": "A2",
+     "pos": "adjective",
+     "en": "pleased",
+     "fa": "خوشحال"
+    },
+    {
+     "id": 706122,
+     "level": "A2",
+     "pos": "adjective",
+     "en": "terrified",
+     "fa": ""
+    },
+    {
+     "id": 706123,
+     "level": "A2",
+     "pos": "adjective",
+     "en": "stressed",
+     "fa": ""
+    },
+    {
+     "id": 704063,
+     "level": "A2",
+     "pos": "adjective",
+     "en": "unhappy",
+     "fa": "ناراضی"
+    },
+    {
+     "id": 700690,
+     "level": "A2",
+     "pos": "adjective",
+     "en": "comfortable",
+     "fa": "راحت"
+    },
+    {
+     "id": 701510,
+     "level": "A2",
+     "pos": "noun",
+     "en": "fear",
+     "fa": "ترس"
+    },
+    {
+     "id": 706124,
+     "level": "A2",
+     "pos": "noun",
+     "en": "sadness",
+     "fa": ""
+    },
+    {
+     "id": 702176,
+     "level": "A2",
+     "pos": "noun",
+     "en": "laughter",
+     "fa": "خنده"
+    },
+    {
+     "id": 703769,
+     "level": "A2",
+     "pos": "noun",
+     "en": "surprise",
+     "fa": "سورپرایز"
+    },
+    {
+     "id": 706125,
+     "level": "A2",
+     "pos": "verb",
+     "en": "cheer up",
+     "fa": ""
+    },
+    {
+     "id": 706126,
+     "level": "A2",
+     "pos": "verb",
+     "en": "calm down",
+     "fa": ""
+    },
+    {
+     "id": 706127,
+     "level": "A2",
+     "pos": "verb",
+     "en": "care about",
+     "fa": ""
+    },
+    {
+     "id": 706128,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "feel better",
+     "fa": ""
+    },
+    {
+     "id": 706129,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "feel sorry for",
+     "fa": ""
+    },
+    {
+     "id": 706130,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "be in a good mood",
+     "fa": ""
+    },
+    {
+     "id": 706131,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "be in a bad mood",
+     "fa": ""
+    },
+    {
+     "id": 701889,
+     "level": "A2",
+     "pos": "adjective",
+     "en": "hurt",
+     "fa": "آسیب دیده"
+    },
+    {
+     "id": 705726,
+     "level": "A2",
+     "pos": "verb",
+     "en": "tremble",
+     "fa": "لرزیدن"
+    },
+    {
+     "id": 705740,
+     "level": "A2",
+     "pos": "verb",
+     "en": "blush",
+     "fa": "سرخ شدن (از خجالت)"
+    },
+    {
+     "id": 300033,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "get over",
+     "fa": "بر چیزی غلبه کردن"
     }
    ]
   },
@@ -8906,6 +9060,328 @@
      "pos": "noun",
      "en": "fitting room",
      "fa": ""
+    },
+    {
+     "id": 705667,
+     "level": "A2",
+     "pos": "noun",
+     "en": "wallet",
+     "fa": "کیف پول"
+    },
+    {
+     "id": 705668,
+     "level": "A2",
+     "pos": "noun",
+     "en": "purse",
+     "fa": "کیف پول زنانه، کیف دستی"
+    },
+    {
+     "id": 706378,
+     "level": "A2",
+     "pos": "noun",
+     "en": "banknote",
+     "fa": ""
+    },
+    {
+     "id": 706379,
+     "level": "A2",
+     "pos": "noun",
+     "en": "pocket money",
+     "fa": ""
+    },
+    {
+     "id": 706380,
+     "level": "A2",
+     "pos": "noun",
+     "en": "price tag",
+     "fa": ""
+    },
+    {
+     "id": 706381,
+     "level": "A2",
+     "pos": "noun",
+     "en": "bank account",
+     "fa": ""
+    },
+    {
+     "id": 706382,
+     "level": "A2",
+     "pos": "noun",
+     "en": "cash machine",
+     "fa": ""
+    },
+    {
+     "id": 706383,
+     "level": "A2",
+     "pos": "verb",
+     "en": "save up",
+     "fa": ""
+    },
+    {
+     "id": 102552,
+     "level": "A2",
+     "pos": "verb",
+     "en": "lend",
+     "fa": "قرض دادن"
+    },
+    {
+     "id": 100514,
+     "level": "A2",
+     "pos": "verb",
+     "en": "borrow",
+     "fa": "قرض گرفتن"
+    },
+    {
+     "id": 701229,
+     "level": "A2",
+     "pos": "verb",
+     "en": "earn",
+     "fa": "به دست آوردن"
+    },
+    {
+     "id": 103833,
+     "level": "A2",
+     "pos": "noun",
+     "en": "salary",
+     "fa": "حقوق"
+    },
+    {
+     "id": 703925,
+     "level": "A2",
+     "pos": "noun",
+     "en": "tip",
+     "fa": "نوک"
+    },
+    {
+     "id": 706384,
+     "level": "A2",
+     "pos": "verb",
+     "en": "pay back",
+     "fa": ""
+    },
+    {
+     "id": 706385,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "pay in cash",
+     "fa": ""
+    },
+    {
+     "id": 706386,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "pay by card",
+     "fa": ""
+    },
+    {
+     "id": 706387,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "keep the change",
+     "fa": ""
+    },
+    {
+     "id": 700917,
+     "level": "A2",
+     "pos": "noun",
+     "en": "credit",
+     "fa": "اعتبار"
+    },
+    {
+     "id": 706454,
+     "level": "A2",
+     "pos": "noun",
+     "en": "shopping centre",
+     "fa": ""
+    },
+    {
+     "id": 705972,
+     "level": "A2",
+     "pos": "noun",
+     "en": "shopping mall",
+     "fa": "مرکز خرید"
+    },
+    {
+     "id": 706455,
+     "level": "A2",
+     "pos": "noun",
+     "en": "department store",
+     "fa": ""
+    },
+    {
+     "id": 706456,
+     "level": "A2",
+     "pos": "noun",
+     "en": "grocery store",
+     "fa": ""
+    },
+    {
+     "id": 706457,
+     "level": "A2",
+     "pos": "noun",
+     "en": "butcher's",
+     "fa": ""
+    },
+    {
+     "id": 706458,
+     "level": "A2",
+     "pos": "noun",
+     "en": "newsagent",
+     "fa": ""
+    },
+    {
+     "id": 706459,
+     "level": "A2",
+     "pos": "noun",
+     "en": "checkout",
+     "fa": ""
+    },
+    {
+     "id": 706460,
+     "level": "A2",
+     "pos": "noun",
+     "en": "aisle",
+     "fa": ""
+    },
+    {
+     "id": 706461,
+     "level": "A2",
+     "pos": "noun",
+     "en": "plastic bag",
+     "fa": ""
+    },
+    {
+     "id": 706462,
+     "level": "A2",
+     "pos": "noun",
+     "en": "carrier bag",
+     "fa": ""
+    },
+    {
+     "id": 706463,
+     "level": "A2",
+     "pos": "noun",
+     "en": "special offer",
+     "fa": ""
+    },
+    {
+     "id": 706464,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "on sale",
+     "fa": ""
+    },
+    {
+     "id": 706465,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "in stock",
+     "fa": ""
+    },
+    {
+     "id": 706466,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "out of stock",
+     "fa": ""
+    },
+    {
+     "id": 706467,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "sold out",
+     "fa": ""
+    },
+    {
+     "id": 706468,
+     "level": "A2",
+     "pos": "adjective",
+     "en": "second-hand",
+     "fa": ""
+    },
+    {
+     "id": 706469,
+     "level": "A2",
+     "pos": "noun",
+     "en": "window shopping",
+     "fa": ""
+    },
+    {
+     "id": 706470,
+     "level": "A2",
+     "pos": "noun",
+     "en": "shop assistant",
+     "fa": ""
+    },
+    {
+     "id": 706471,
+     "level": "A2",
+     "pos": "noun",
+     "en": "shop window",
+     "fa": ""
+    },
+    {
+     "id": 706472,
+     "level": "A2",
+     "pos": "noun",
+     "en": "changing room",
+     "fa": ""
+    },
+    {
+     "id": 706473,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "too big",
+     "fa": ""
+    },
+    {
+     "id": 706474,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "too small",
+     "fa": ""
+    },
+    {
+     "id": 706475,
+     "level": "A2",
+     "pos": "noun",
+     "en": "voucher",
+     "fa": ""
+    },
+    {
+     "id": 706476,
+     "level": "A2",
+     "pos": "noun",
+     "en": "coupon",
+     "fa": ""
+    },
+    {
+     "id": 706477,
+     "level": "A2",
+     "pos": "noun",
+     "en": "loyalty card",
+     "fa": ""
+    },
+    {
+     "id": 706478,
+     "level": "A2",
+     "pos": "noun",
+     "en": "cash desk",
+     "fa": ""
+    },
+    {
+     "id": 706479,
+     "level": "A2",
+     "pos": "noun",
+     "en": "bestseller",
+     "fa": ""
+    },
+    {
+     "id": 701058,
+     "level": "A2",
+     "pos": "noun",
+     "en": "designer",
+     "fa": "طراح"
     }
    ]
   },
@@ -11818,6 +12294,132 @@
      "pos": "other",
      "en": "It's cold today.",
      "fa": ""
+    },
+    {
+     "id": 702461,
+     "level": "A2",
+     "pos": "noun",
+     "en": "moon",
+     "fa": "ماه"
+    },
+    {
+     "id": 706278,
+     "level": "A2",
+     "pos": "noun",
+     "en": "puddle",
+     "fa": ""
+    },
+    {
+     "id": 706279,
+     "level": "A2",
+     "pos": "noun",
+     "en": "drizzle",
+     "fa": ""
+    },
+    {
+     "id": 706280,
+     "level": "A2",
+     "pos": "noun",
+     "en": "thunderstorm",
+     "fa": ""
+    },
+    {
+     "id": 706281,
+     "level": "A2",
+     "pos": "noun",
+     "en": "frost",
+     "fa": ""
+    },
+    {
+     "id": 706282,
+     "level": "A2",
+     "pos": "noun",
+     "en": "breeze",
+     "fa": ""
+    },
+    {
+     "id": 706283,
+     "level": "A2",
+     "pos": "noun",
+     "en": "mist",
+     "fa": ""
+    },
+    {
+     "id": 706284,
+     "level": "A2",
+     "pos": "noun",
+     "en": "snowman",
+     "fa": ""
+    },
+    {
+     "id": 706285,
+     "level": "A2",
+     "pos": "noun",
+     "en": "snowflake",
+     "fa": ""
+    },
+    {
+     "id": 706286,
+     "level": "A2",
+     "pos": "noun",
+     "en": "raindrop",
+     "fa": ""
+    },
+    {
+     "id": 706287,
+     "level": "A2",
+     "pos": "noun",
+     "en": "daylight",
+     "fa": ""
+    },
+    {
+     "id": 706288,
+     "level": "A2",
+     "pos": "noun",
+     "en": "heat wave",
+     "fa": ""
+    },
+    {
+     "id": 706289,
+     "level": "A2",
+     "pos": "noun",
+     "en": "weather forecast",
+     "fa": ""
+    },
+    {
+     "id": 706290,
+     "level": "A2",
+     "pos": "adjective",
+     "en": "freezing cold",
+     "fa": ""
+    },
+    {
+     "id": 700424,
+     "level": "A2",
+     "pos": "verb",
+     "en": "blow",
+     "fa": "دمیدن"
+    },
+    {
+     "id": 706291,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "below zero",
+     "fa": ""
+    },
+    {
+     "id": 706292,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "pouring with rain",
+     "fa": ""
+    },
+    {
+     "id": 705727,
+     "level": "A2",
+     "pos": "verb",
+     "en": "shiver",
+     "fa": "لرزیدن (از سرما)"
     }
    ]
   },
@@ -13228,6 +13830,412 @@
      "level": "A2",
      "pos": "other",
      "en": "See you tomorrow.",
+     "fa": ""
+    },
+    {
+     "id": 300000,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "of course",
+     "fa": "البته"
+    },
+    {
+     "id": 300014,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "good luck",
+     "fa": "موفق باشی"
+    },
+    {
+     "id": 706663,
+     "level": "A2",
+     "pos": "exclamation",
+     "en": "well done",
+     "fa": ""
+    },
+    {
+     "id": 300013,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "take care",
+     "fa": "مراقب خودت باش"
+    },
+    {
+     "id": 706664,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "see you soon",
+     "fa": ""
+    },
+    {
+     "id": 706665,
+     "level": "A2",
+     "pos": "exclamation",
+     "en": "cheers",
+     "fa": ""
+    },
+    {
+     "id": 300015,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "never mind",
+     "fa": "بی‌خیال، مهم نیست"
+    },
+    {
+     "id": 706666,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "that's all right",
+     "fa": ""
+    },
+    {
+     "id": 706667,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "after you",
+     "fa": ""
+    },
+    {
+     "id": 300025,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "go ahead",
+     "fa": "شروع کن، ادامه بده"
+    },
+    {
+     "id": 706668,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "hold on",
+     "fa": ""
+    },
+    {
+     "id": 706669,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "just a moment",
+     "fa": ""
+    },
+    {
+     "id": 706670,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "hurry up",
+     "fa": ""
+    },
+    {
+     "id": 706671,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "look out",
+     "fa": ""
+    },
+    {
+     "id": 706672,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "be careful",
+     "fa": ""
+    },
+    {
+     "id": 706673,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "take your time",
+     "fa": ""
+    },
+    {
+     "id": 706674,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "make yourself at home",
+     "fa": ""
+    },
+    {
+     "id": 706675,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "help yourself",
+     "fa": ""
+    },
+    {
+     "id": 300016,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "what's up",
+     "fa": "چه خبر"
+    },
+    {
+     "id": 706676,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "how's it going",
+     "fa": ""
+    },
+    {
+     "id": 706677,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "long time no see",
+     "fa": ""
+    },
+    {
+     "id": 706678,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "me neither",
+     "fa": ""
+    },
+    {
+     "id": 706679,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "so do I",
+     "fa": ""
+    },
+    {
+     "id": 706680,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "neither do I",
+     "fa": ""
+    },
+    {
+     "id": 706681,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "I don't mind",
+     "fa": ""
+    },
+    {
+     "id": 706682,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "it doesn't matter",
+     "fa": ""
+    },
+    {
+     "id": 706683,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "that's right",
+     "fa": ""
+    },
+    {
+     "id": 706684,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "that's true",
+     "fa": ""
+    },
+    {
+     "id": 706685,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "I'm not sure",
+     "fa": ""
+    },
+    {
+     "id": 706686,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "I guess so",
+     "fa": ""
+    },
+    {
+     "id": 706687,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "I hope so",
+     "fa": ""
+    },
+    {
+     "id": 706688,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "I'm afraid not",
+     "fa": ""
+    },
+    {
+     "id": 706689,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "I'm afraid so",
+     "fa": ""
+    },
+    {
+     "id": 706690,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "as usual",
+     "fa": ""
+    },
+    {
+     "id": 300005,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "for example",
+     "fa": "برای مثال"
+    },
+    {
+     "id": 300006,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "in fact",
+     "fa": "در واقع"
+    },
+    {
+     "id": 706691,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "at first",
+     "fa": ""
+    },
+    {
+     "id": 706692,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "at last",
+     "fa": ""
+    },
+    {
+     "id": 706693,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "at once",
+     "fa": ""
+    },
+    {
+     "id": 706694,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "at the moment",
+     "fa": ""
+    },
+    {
+     "id": 706695,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "just in case",
+     "fa": ""
+    },
+    {
+     "id": 706696,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "not yet",
+     "fa": ""
+    },
+    {
+     "id": 300007,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "so far",
+     "fa": "تا الان"
+    },
+    {
+     "id": 706697,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "and so on",
+     "fa": ""
+    },
+    {
+     "id": 706698,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "you know",
+     "fa": ""
+    },
+    {
+     "id": 706699,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "I mean",
+     "fa": ""
+    },
+    {
+     "id": 704280,
+     "level": "A2",
+     "pos": "exclamation",
+     "en": "wow",
+     "fa": "وای"
+    },
+    {
+     "id": 706700,
+     "level": "A2",
+     "pos": "exclamation",
+     "en": "ouch",
+     "fa": ""
+    },
+    {
+     "id": 706701,
+     "level": "A2",
+     "pos": "exclamation",
+     "en": "oops",
+     "fa": ""
+    },
+    {
+     "id": 706702,
+     "level": "A2",
+     "pos": "exclamation",
+     "en": "hooray",
+     "fa": ""
+    },
+    {
+     "id": 706703,
+     "level": "A2",
+     "pos": "exclamation",
+     "en": "yuck",
+     "fa": ""
+    },
+    {
+     "id": 706704,
+     "level": "A2",
+     "pos": "exclamation",
+     "en": "oh dear",
+     "fa": ""
+    },
+    {
+     "id": 706705,
+     "level": "A2",
+     "pos": "exclamation",
+     "en": "oh no",
+     "fa": ""
+    },
+    {
+     "id": 706706,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "what a pity",
+     "fa": ""
+    },
+    {
+     "id": 706707,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "what a surprise",
+     "fa": ""
+    },
+    {
+     "id": 706708,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "good for you",
+     "fa": ""
+    },
+    {
+     "id": 706709,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "get well soon",
+     "fa": ""
+    },
+    {
+     "id": 706710,
+     "level": "A2",
+     "pos": "idiom",
+     "en": "bless you",
      "fa": ""
     }
    ]

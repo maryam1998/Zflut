@@ -1299,6 +1299,370 @@
      "pos": "verb",
      "en": "calm down",
      "fa": ""
+    },
+    {
+     "id": 701709,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "glad",
+     "fa": "خوشحال"
+    },
+    {
+     "id": 103994,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "shy",
+     "fa": "خجالتی"
+    },
+    {
+     "id": 500253,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "curious",
+     "fa": "کنجکاو"
+    },
+    {
+     "id": 704044,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "uncomfortable",
+     "fa": "ناراحت"
+    },
+    {
+     "id": 700158,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "amazed",
+     "fa": "مبهوت"
+    },
+    {
+     "id": 701787,
+     "level": "B1",
+     "pos": "noun",
+     "en": "happiness",
+     "fa": "خوشبختی"
+    },
+    {
+     "id": 706132,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "homesick",
+     "fa": ""
+    },
+    {
+     "id": 706133,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "overwhelmed",
+     "fa": ""
+    },
+    {
+     "id": 706134,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "heartbroken",
+     "fa": ""
+    },
+    {
+     "id": 706135,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "hopeless",
+     "fa": ""
+    },
+    {
+     "id": 706136,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "insecure",
+     "fa": ""
+    },
+    {
+     "id": 706137,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "irritated",
+     "fa": ""
+    },
+    {
+     "id": 706138,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "offended",
+     "fa": ""
+    },
+    {
+     "id": 706139,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "resentful",
+     "fa": ""
+    },
+    {
+     "id": 700821,
+     "level": "B1",
+     "pos": "noun",
+     "en": "content",
+     "fa": "محتوا"
+    },
+    {
+     "id": 706140,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "pessimistic",
+     "fa": ""
+    },
+    {
+     "id": 706141,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "disgusted",
+     "fa": ""
+    },
+    {
+     "id": 706142,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "horrified",
+     "fa": ""
+    },
+    {
+     "id": 706143,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "startled",
+     "fa": ""
+    },
+    {
+     "id": 706144,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "amused",
+     "fa": ""
+    },
+    {
+     "id": 706145,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "puzzled",
+     "fa": ""
+    },
+    {
+     "id": 706146,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "tense",
+     "fa": ""
+    },
+    {
+     "id": 706147,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "restless",
+     "fa": ""
+    },
+    {
+     "id": 706148,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "moody",
+     "fa": ""
+    },
+    {
+     "id": 706149,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "tearful",
+     "fa": ""
+    },
+    {
+     "id": 706150,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "overjoyed",
+     "fa": ""
+    },
+    {
+     "id": 706151,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "ecstatic",
+     "fa": ""
+    },
+    {
+     "id": 706152,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "devastated",
+     "fa": ""
+    },
+    {
+     "id": 706153,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "thankful",
+     "fa": ""
+    },
+    {
+     "id": 702130,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "keen",
+     "fa": "مشتاق"
+    },
+    {
+     "id": 706154,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "envious",
+     "fa": ""
+    },
+    {
+     "id": 706155,
+     "level": "B1",
+     "pos": "verb",
+     "en": "sulk",
+     "fa": ""
+    },
+    {
+     "id": 706156,
+     "level": "B1",
+     "pos": "verb",
+     "en": "grumble",
+     "fa": ""
+    },
+    {
+     "id": 706157,
+     "level": "B1",
+     "pos": "verb",
+     "en": "frown",
+     "fa": ""
+    },
+    {
+     "id": 706158,
+     "level": "B1",
+     "pos": "verb",
+     "en": "giggle",
+     "fa": ""
+    },
+    {
+     "id": 706159,
+     "level": "B1",
+     "pos": "verb",
+     "en": "sob",
+     "fa": ""
+    },
+    {
+     "id": 706160,
+     "level": "B1",
+     "pos": "verb",
+     "en": "weep",
+     "fa": ""
+    },
+    {
+     "id": 706161,
+     "level": "B1",
+     "pos": "verb",
+     "en": "dread",
+     "fa": ""
+    },
+    {
+     "id": 706162,
+     "level": "B1",
+     "pos": "verb",
+     "en": "adore",
+     "fa": ""
+    },
+    {
+     "id": 706163,
+     "level": "B1",
+     "pos": "verb",
+     "en": "detest",
+     "fa": ""
+    },
+    {
+     "id": 706164,
+     "level": "B1",
+     "pos": "noun",
+     "en": "envy",
+     "fa": ""
+    },
+    {
+     "id": 706165,
+     "level": "B1",
+     "pos": "noun",
+     "en": "loneliness",
+     "fa": ""
+    },
+    {
+     "id": 706166,
+     "level": "B1",
+     "pos": "noun",
+     "en": "despair",
+     "fa": ""
+    },
+    {
+     "id": 702847,
+     "level": "B1",
+     "pos": "noun",
+     "en": "pleasure",
+     "fa": "لذت"
+    },
+    {
+     "id": 706167,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "nostalgic",
+     "fa": ""
+    },
+    {
+     "id": 706168,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "burst into tears",
+     "fa": ""
+    },
+    {
+     "id": 706169,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "lose one's temper",
+     "fa": ""
+    },
+    {
+     "id": 706170,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "feel left out",
+     "fa": ""
+    },
+    {
+     "id": 706171,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "get on someone's nerves",
+     "fa": ""
+    },
+    {
+     "id": 706172,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "cheer someone up",
+     "fa": ""
+    },
+    {
+     "id": 706173,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "keep calm",
+     "fa": ""
+    },
+    {
+     "id": 705415,
+     "level": "B1",
+     "pos": "noun",
+     "en": "spleen",
+     "fa": "طحال"
     }
    ]
   },
@@ -5115,6 +5479,209 @@
      "pos": "verb",
      "en": "sneak",
      "fa": "دزدکی رفتن"
+    },
+    {
+     "id": 704256,
+     "level": "B1",
+     "pos": "noun",
+     "en": "wonder",
+     "fa": "تعجب"
+    },
+    {
+     "id": 500218,
+     "level": "B1",
+     "pos": "verb",
+     "en": "assume",
+     "fa": "فرض کردن"
+    },
+    {
+     "id": 706595,
+     "level": "B1",
+     "pos": "verb",
+     "en": "work out",
+     "fa": ""
+    },
+    {
+     "id": 706596,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "make up one's mind",
+     "fa": ""
+    },
+    {
+     "id": 706597,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "change one's mind",
+     "fa": ""
+    },
+    {
+     "id": 706598,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "bear in mind",
+     "fa": ""
+    },
+    {
+     "id": 706599,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "keep in mind",
+     "fa": ""
+    },
+    {
+     "id": 706600,
+     "level": "B1",
+     "pos": "verb",
+     "en": "think over",
+     "fa": ""
+    },
+    {
+     "id": 706601,
+     "level": "B1",
+     "pos": "verb",
+     "en": "think through",
+     "fa": ""
+    },
+    {
+     "id": 706602,
+     "level": "B1",
+     "pos": "verb",
+     "en": "look into",
+     "fa": ""
+    },
+    {
+     "id": 706603,
+     "level": "B1",
+     "pos": "verb",
+     "en": "look back on",
+     "fa": ""
+    },
+    {
+     "id": 706604,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "give some thought",
+     "fa": ""
+    },
+    {
+     "id": 706605,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "take into account",
+     "fa": ""
+    },
+    {
+     "id": 700833,
+     "level": "B1",
+     "pos": "noun",
+     "en": "contrast",
+     "fa": "تضاد"
+    },
+    {
+     "id": 500328,
+     "level": "B1",
+     "pos": "verb",
+     "en": "judge",
+     "fa": "قضاوت کردن"
+    },
+    {
+     "id": 500284,
+     "level": "B1",
+     "pos": "verb",
+     "en": "estimate",
+     "fa": "تخمین زدن"
+    },
+    {
+     "id": 500400,
+     "level": "B1",
+     "pos": "verb",
+     "en": "suspect",
+     "fa": "مظنون بودن، گمان بردن"
+    },
+    {
+     "id": 500367,
+     "level": "B1",
+     "pos": "verb",
+     "en": "rely on",
+     "fa": "تکیه کردن بر"
+    },
+    {
+     "id": 706606,
+     "level": "B1",
+     "pos": "verb",
+     "en": "memorize",
+     "fa": ""
+    },
+    {
+     "id": 500309,
+     "level": "B1",
+     "pos": "verb",
+     "en": "ignore",
+     "fa": "نادیده گرفتن"
+    },
+    {
+     "id": 500241,
+     "level": "B1",
+     "pos": "verb",
+     "en": "concentrate",
+     "fa": "تمرکز کردن"
+    },
+    {
+     "id": 706607,
+     "level": "B1",
+     "pos": "verb",
+     "en": "brainstorm",
+     "fa": ""
+    },
+    {
+     "id": 500363,
+     "level": "B1",
+     "pos": "verb",
+     "en": "reflect",
+     "fa": "بازتاب دادن، تأمل کردن"
+    },
+    {
+     "id": 706608,
+     "level": "B1",
+     "pos": "verb",
+     "en": "deduce",
+     "fa": ""
+    },
+    {
+     "id": 500242,
+     "level": "B1",
+     "pos": "verb",
+     "en": "conclude",
+     "fa": "نتیجه گرفتن، به پایان رساندن"
+    },
+    {
+     "id": 500344,
+     "level": "B1",
+     "pos": "noun",
+     "en": "opinion",
+     "fa": "نظر، عقیده"
+    },
+    {
+     "id": 700375,
+     "level": "B1",
+     "pos": "noun",
+     "en": "belief",
+     "fa": "باور"
+    },
+    {
+     "id": 703398,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "sensible",
+     "fa": "معقول"
+    },
+    {
+     "id": 700169,
+     "level": "B1",
+     "pos": "verb",
+     "en": "analyse",
+     "fa": "تجزیه و تحلیل کردن"
     }
    ]
   },
@@ -6042,6 +6609,258 @@
      "pos": "adjective",
      "en": "wealthy",
      "fa": ""
+    },
+    {
+     "id": 700667,
+     "level": "B1",
+     "pos": "noun",
+     "en": "coin",
+     "fa": "سکه"
+    },
+    {
+     "id": 703211,
+     "level": "B1",
+     "pos": "noun",
+     "en": "rent",
+     "fa": "اجاره"
+    },
+    {
+     "id": 703948,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "total",
+     "fa": "کل"
+    },
+    {
+     "id": 500313,
+     "level": "B1",
+     "pos": "noun",
+     "en": "income",
+     "fa": "درآمد"
+    },
+    {
+     "id": 706388,
+     "level": "B1",
+     "pos": "noun",
+     "en": "expenses",
+     "fa": ""
+    },
+    {
+     "id": 706389,
+     "level": "B1",
+     "pos": "noun",
+     "en": "savings",
+     "fa": ""
+    },
+    {
+     "id": 706390,
+     "level": "B1",
+     "pos": "noun",
+     "en": "interest rate",
+     "fa": ""
+    },
+    {
+     "id": 706391,
+     "level": "B1",
+     "pos": "noun",
+     "en": "overdraft",
+     "fa": ""
+    },
+    {
+     "id": 706392,
+     "level": "B1",
+     "pos": "noun",
+     "en": "debit card",
+     "fa": ""
+    },
+    {
+     "id": 706393,
+     "level": "B1",
+     "pos": "noun",
+     "en": "cheque",
+     "fa": ""
+    },
+    {
+     "id": 700322,
+     "level": "B1",
+     "pos": "noun",
+     "en": "balance",
+     "fa": "تعادل"
+    },
+    {
+     "id": 700949,
+     "level": "B1",
+     "pos": "noun",
+     "en": "currency",
+     "fa": "واحد پول"
+    },
+    {
+     "id": 704545,
+     "level": "B1",
+     "pos": "noun",
+     "en": "exchange rate",
+     "fa": "نرخ ارز"
+    },
+    {
+     "id": 706394,
+     "level": "B1",
+     "pos": "noun",
+     "en": "shares",
+     "fa": ""
+    },
+    {
+     "id": 706395,
+     "level": "B1",
+     "pos": "noun",
+     "en": "stock market",
+     "fa": ""
+    },
+    {
+     "id": 500320,
+     "level": "B1",
+     "pos": "noun",
+     "en": "insurance",
+     "fa": "بیمه"
+    },
+    {
+     "id": 101951,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "generous",
+     "fa": "سخاوتمند"
+    },
+    {
+     "id": 706396,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "stingy",
+     "fa": ""
+    },
+    {
+     "id": 706397,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "thrifty",
+     "fa": ""
+    },
+    {
+     "id": 706398,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "wasteful",
+     "fa": ""
+    },
+    {
+     "id": 706399,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "extravagant",
+     "fa": ""
+    },
+    {
+     "id": 706400,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "bankrupt",
+     "fa": ""
+    },
+    {
+     "id": 706401,
+     "level": "B1",
+     "pos": "noun",
+     "en": "cost of living",
+     "fa": ""
+    },
+    {
+     "id": 706402,
+     "level": "B1",
+     "pos": "noun",
+     "en": "living expenses",
+     "fa": ""
+    },
+    {
+     "id": 706403,
+     "level": "B1",
+     "pos": "noun",
+     "en": "utility bills",
+     "fa": ""
+    },
+    {
+     "id": 706404,
+     "level": "B1",
+     "pos": "noun",
+     "en": "direct debit",
+     "fa": ""
+    },
+    {
+     "id": 706405,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "make a profit",
+     "fa": ""
+    },
+    {
+     "id": 706406,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "make a loss",
+     "fa": ""
+    },
+    {
+     "id": 706407,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "break even",
+     "fa": ""
+    },
+    {
+     "id": 706408,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "in the red",
+     "fa": ""
+    },
+    {
+     "id": 706409,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "in the black",
+     "fa": ""
+    },
+    {
+     "id": 706410,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "live on a budget",
+     "fa": ""
+    },
+    {
+     "id": 706411,
+     "level": "B1",
+     "pos": "verb",
+     "en": "pay off",
+     "fa": ""
+    },
+    {
+     "id": 702530,
+     "level": "B1",
+     "pos": "noun",
+     "en": "net",
+     "fa": "نت"
+    },
+    {
+     "id": 300040,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "cost an arm and a leg",
+     "fa": "خیلی گران بودن"
+    },
+    {
+     "id": 100245,
+     "level": "B1",
+     "pos": "verb",
+     "en": "appreciate",
+     "fa": "قدردانی کردن"
     }
    ]
   },
@@ -6428,6 +7247,237 @@
      "pos": "verb",
      "en": "alter",
      "fa": "تغییر دادن (اندازه‌ی لباس)"
+    },
+    {
+     "id": 703919,
+     "level": "B1",
+     "pos": "conjunction",
+     "en": "till",
+     "fa": "تا"
+    },
+    {
+     "id": 703444,
+     "level": "B1",
+     "pos": "noun",
+     "en": "shelf",
+     "fa": "قفسه"
+    },
+    {
+     "id": 706480,
+     "level": "B1",
+     "pos": "noun",
+     "en": "warranty",
+     "fa": ""
+    },
+    {
+     "id": 500303,
+     "level": "B1",
+     "pos": "noun",
+     "en": "guarantee",
+     "fa": "ضمانت"
+    },
+    {
+     "id": 706481,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "faulty",
+     "fa": ""
+    },
+    {
+     "id": 706482,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "damaged",
+     "fa": ""
+    },
+    {
+     "id": 706483,
+     "level": "B1",
+     "pos": "noun",
+     "en": "free delivery",
+     "fa": ""
+    },
+    {
+     "id": 706484,
+     "level": "B1",
+     "pos": "noun",
+     "en": "postage",
+     "fa": ""
+    },
+    {
+     "id": 706485,
+     "level": "B1",
+     "pos": "noun",
+     "en": "packaging",
+     "fa": ""
+    },
+    {
+     "id": 706486,
+     "level": "B1",
+     "pos": "noun",
+     "en": "online shopping",
+     "fa": ""
+    },
+    {
+     "id": 706487,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "add to basket",
+     "fa": ""
+    },
+    {
+     "id": 706488,
+     "level": "B1",
+     "pos": "noun",
+     "en": "payment method",
+     "fa": ""
+    },
+    {
+     "id": 706489,
+     "level": "B1",
+     "pos": "verb",
+     "en": "haggle",
+     "fa": ""
+    },
+    {
+     "id": 706490,
+     "level": "B1",
+     "pos": "noun",
+     "en": "rip-off",
+     "fa": ""
+    },
+    {
+     "id": 706491,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "overpriced",
+     "fa": ""
+    },
+    {
+     "id": 706492,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "good value",
+     "fa": ""
+    },
+    {
+     "id": 706493,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "value for money",
+     "fa": ""
+    },
+    {
+     "id": 706494,
+     "level": "B1",
+     "pos": "noun",
+     "en": "impulse buy",
+     "fa": ""
+    },
+    {
+     "id": 706495,
+     "level": "B1",
+     "pos": "noun",
+     "en": "shopaholic",
+     "fa": ""
+    },
+    {
+     "id": 706496,
+     "level": "B1",
+     "pos": "verb",
+     "en": "browse",
+     "fa": ""
+    },
+    {
+     "id": 706497,
+     "level": "B1",
+     "pos": "noun",
+     "en": "retailer",
+     "fa": ""
+    },
+    {
+     "id": 700812,
+     "level": "B1",
+     "pos": "noun",
+     "en": "consumer",
+     "fa": "مصرف کننده"
+    },
+    {
+     "id": 706498,
+     "level": "B1",
+     "pos": "noun",
+     "en": "shopper",
+     "fa": ""
+    },
+    {
+     "id": 706499,
+     "level": "B1",
+     "pos": "noun",
+     "en": "price comparison",
+     "fa": ""
+    },
+    {
+     "id": 702296,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "luxury",
+     "fa": "لوکس"
+    },
+    {
+     "id": 706500,
+     "level": "B1",
+     "pos": "noun",
+     "en": "charity shop",
+     "fa": ""
+    },
+    {
+     "id": 706501,
+     "level": "B1",
+     "pos": "noun",
+     "en": "flea market",
+     "fa": ""
+    },
+    {
+     "id": 706502,
+     "level": "B1",
+     "pos": "noun",
+     "en": "vendor",
+     "fa": ""
+    },
+    {
+     "id": 706503,
+     "level": "B1",
+     "pos": "noun",
+     "en": "boutique",
+     "fa": ""
+    },
+    {
+     "id": 706504,
+     "level": "B1",
+     "pos": "noun",
+     "en": "chain store",
+     "fa": ""
+    },
+    {
+     "id": 706505,
+     "level": "B1",
+     "pos": "noun",
+     "en": "high street",
+     "fa": ""
+    },
+    {
+     "id": 706506,
+     "level": "B1",
+     "pos": "noun",
+     "en": "mail order",
+     "fa": ""
+    },
+    {
+     "id": 706507,
+     "level": "B1",
+     "pos": "verb",
+     "en": "unsubscribe",
+     "fa": ""
     }
    ]
   },
@@ -7362,6 +8412,293 @@
      "pos": "noun",
      "en": "waterfall",
      "fa": ""
+    },
+    {
+     "id": 703448,
+     "level": "B1",
+     "pos": "verb",
+     "en": "shine",
+     "fa": "درخشیدن"
+    },
+    {
+     "id": 701634,
+     "level": "B1",
+     "pos": "verb",
+     "en": "freeze",
+     "fa": "یخ زدن"
+    },
+    {
+     "id": 702899,
+     "level": "B1",
+     "pos": "verb",
+     "en": "pour",
+     "fa": "ریختن"
+    },
+    {
+     "id": 706293,
+     "level": "B1",
+     "pos": "noun",
+     "en": "downpour",
+     "fa": ""
+    },
+    {
+     "id": 706294,
+     "level": "B1",
+     "pos": "noun",
+     "en": "gale",
+     "fa": ""
+    },
+    {
+     "id": 706295,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "overcast",
+     "fa": ""
+    },
+    {
+     "id": 706296,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "scorching",
+     "fa": ""
+    },
+    {
+     "id": 706297,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "chilly",
+     "fa": ""
+    },
+    {
+     "id": 706298,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "muggy",
+     "fa": ""
+    },
+    {
+     "id": 706299,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "breezy",
+     "fa": ""
+    },
+    {
+     "id": 706300,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "icy",
+     "fa": ""
+    },
+    {
+     "id": 706301,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "slippery",
+     "fa": ""
+    },
+    {
+     "id": 706302,
+     "level": "B1",
+     "pos": "verb",
+     "en": "thaw",
+     "fa": ""
+    },
+    {
+     "id": 705461,
+     "level": "B1",
+     "pos": "noun",
+     "en": "sweat",
+     "fa": "عرق"
+    },
+    {
+     "id": 706303,
+     "level": "B1",
+     "pos": "noun",
+     "en": "rainstorm",
+     "fa": ""
+    },
+    {
+     "id": 706304,
+     "level": "B1",
+     "pos": "noun",
+     "en": "snowstorm",
+     "fa": ""
+    },
+    {
+     "id": 706305,
+     "level": "B1",
+     "pos": "noun",
+     "en": "cold snap",
+     "fa": ""
+    },
+    {
+     "id": 706306,
+     "level": "B1",
+     "pos": "noun",
+     "en": "weather warning",
+     "fa": ""
+    },
+    {
+     "id": 706307,
+     "level": "B1",
+     "pos": "noun",
+     "en": "sandstorm",
+     "fa": ""
+    },
+    {
+     "id": 706308,
+     "level": "B1",
+     "pos": "noun",
+     "en": "whirlwind",
+     "fa": ""
+    },
+    {
+     "id": 706309,
+     "level": "B1",
+     "pos": "noun",
+     "en": "typhoon",
+     "fa": ""
+    },
+    {
+     "id": 706310,
+     "level": "B1",
+     "pos": "noun",
+     "en": "monsoon",
+     "fa": ""
+    },
+    {
+     "id": 706311,
+     "level": "B1",
+     "pos": "noun",
+     "en": "rainy season",
+     "fa": ""
+    },
+    {
+     "id": 706312,
+     "level": "B1",
+     "pos": "noun",
+     "en": "dry season",
+     "fa": ""
+    },
+    {
+     "id": 706313,
+     "level": "B1",
+     "pos": "noun",
+     "en": "natural disaster",
+     "fa": ""
+    },
+    {
+     "id": 706314,
+     "level": "B1",
+     "pos": "noun",
+     "en": "aftershock",
+     "fa": ""
+    },
+    {
+     "id": 706315,
+     "level": "B1",
+     "pos": "noun",
+     "en": "lava",
+     "fa": ""
+    },
+    {
+     "id": 706316,
+     "level": "B1",
+     "pos": "noun",
+     "en": "tremor",
+     "fa": ""
+    },
+    {
+     "id": 500254,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "current",
+     "fa": "کنونی، جاری"
+    },
+    {
+     "id": 706317,
+     "level": "B1",
+     "pos": "noun",
+     "en": "erosion",
+     "fa": ""
+    },
+    {
+     "id": 706318,
+     "level": "B1",
+     "pos": "noun",
+     "en": "iceberg",
+     "fa": ""
+    },
+    {
+     "id": 706319,
+     "level": "B1",
+     "pos": "noun",
+     "en": "meteor",
+     "fa": ""
+    },
+    {
+     "id": 706320,
+     "level": "B1",
+     "pos": "noun",
+     "en": "eclipse",
+     "fa": ""
+    },
+    {
+     "id": 706321,
+     "level": "B1",
+     "pos": "noun",
+     "en": "northern lights",
+     "fa": ""
+    },
+    {
+     "id": 706322,
+     "level": "B1",
+     "pos": "noun",
+     "en": "full moon",
+     "fa": ""
+    },
+    {
+     "id": 706323,
+     "level": "B1",
+     "pos": "noun",
+     "en": "dusk",
+     "fa": ""
+    },
+    {
+     "id": 706324,
+     "level": "B1",
+     "pos": "noun",
+     "en": "twilight",
+     "fa": ""
+    },
+    {
+     "id": 706325,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "starry",
+     "fa": ""
+    },
+    {
+     "id": 706326,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "rain cats and dogs",
+     "fa": ""
+    },
+    {
+     "id": 706327,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "a bolt from the blue",
+     "fa": ""
+    },
+    {
+     "id": 300038,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "under the weather",
+     "fa": "کسل و بی‌حال"
     }
    ]
   },
@@ -11999,6 +13336,524 @@
      "pos": "noun",
      "en": "speech",
      "fa": ""
+    },
+    {
+     "id": 500336,
+     "level": "B1",
+     "pos": "verb",
+     "en": "mention",
+     "fa": "اشاره کردن"
+    },
+    {
+     "id": 500271,
+     "level": "B1",
+     "pos": "verb",
+     "en": "discuss",
+     "fa": "بحث کردن"
+    },
+    {
+     "id": 500323,
+     "level": "B1",
+     "pos": "verb",
+     "en": "introduce",
+     "fa": "معرفی کردن"
+    },
+    {
+     "id": 500265,
+     "level": "B1",
+     "pos": "verb",
+     "en": "describe",
+     "fa": "توصیف کردن"
+    },
+    {
+     "id": 103676,
+     "level": "B1",
+     "pos": "verb",
+     "en": "remind",
+     "fa": "یادآوری کردن"
+    },
+    {
+     "id": 104806,
+     "level": "B1",
+     "pos": "verb",
+     "en": "warn",
+     "fa": "هشدار دادن"
+    },
+    {
+     "id": 500209,
+     "level": "B1",
+     "pos": "verb",
+     "en": "admit",
+     "fa": "اعتراف کردن، پذیرفتن"
+    },
+    {
+     "id": 500364,
+     "level": "B1",
+     "pos": "verb",
+     "en": "refuse",
+     "fa": "امتناع کردن"
+    },
+    {
+     "id": 103219,
+     "level": "B1",
+     "pos": "verb",
+     "en": "persuade",
+     "fa": "متقاعد کردن"
+    },
+    {
+     "id": 100984,
+     "level": "B1",
+     "pos": "verb",
+     "en": "convince",
+     "fa": "متقاعد کردن"
+    },
+    {
+     "id": 101515,
+     "level": "B1",
+     "pos": "verb",
+     "en": "encourage",
+     "fa": "تشویق کردن"
+    },
+    {
+     "id": 706531,
+     "level": "B1",
+     "pos": "verb",
+     "en": "compliment",
+     "fa": ""
+    },
+    {
+     "id": 706532,
+     "level": "B1",
+     "pos": "verb",
+     "en": "gossip",
+     "fa": ""
+    },
+    {
+     "id": 706533,
+     "level": "B1",
+     "pos": "verb",
+     "en": "stammer",
+     "fa": ""
+    },
+    {
+     "id": 706534,
+     "level": "B1",
+     "pos": "verb",
+     "en": "whine",
+     "fa": ""
+    },
+    {
+     "id": 706535,
+     "level": "B1",
+     "pos": "verb",
+     "en": "brag",
+     "fa": ""
+    },
+    {
+     "id": 703032,
+     "level": "B1",
+     "pos": "noun",
+     "en": "protest",
+     "fa": "اعتراض"
+    },
+    {
+     "id": 500236,
+     "level": "B1",
+     "pos": "verb",
+     "en": "claim",
+     "fa": "ادعا کردن"
+    },
+    {
+     "id": 500379,
+     "level": "B1",
+     "pos": "verb",
+     "en": "reveal",
+     "fa": "فاش کردن"
+    },
+    {
+     "id": 706536,
+     "level": "B1",
+     "pos": "verb",
+     "en": "misunderstand",
+     "fa": ""
+    },
+    {
+     "id": 706537,
+     "level": "B1",
+     "pos": "noun",
+     "en": "misunderstanding",
+     "fa": ""
+    },
+    {
+     "id": 706538,
+     "level": "B1",
+     "pos": "verb",
+     "en": "tell off",
+     "fa": ""
+    },
+    {
+     "id": 706539,
+     "level": "B1",
+     "pos": "verb",
+     "en": "talk over",
+     "fa": ""
+    },
+    {
+     "id": 706540,
+     "level": "B1",
+     "pos": "verb",
+     "en": "speak up",
+     "fa": ""
+    },
+    {
+     "id": 706541,
+     "level": "B1",
+     "pos": "verb",
+     "en": "speak out",
+     "fa": ""
+    },
+    {
+     "id": 706542,
+     "level": "B1",
+     "pos": "verb",
+     "en": "bring up",
+     "fa": ""
+    },
+    {
+     "id": 706543,
+     "level": "B1",
+     "pos": "verb",
+     "en": "point out",
+     "fa": ""
+    },
+    {
+     "id": 706544,
+     "level": "B1",
+     "pos": "verb",
+     "en": "get across",
+     "fa": ""
+    },
+    {
+     "id": 706545,
+     "level": "B1",
+     "pos": "verb",
+     "en": "back up",
+     "fa": ""
+    },
+    {
+     "id": 706546,
+     "level": "B1",
+     "pos": "verb",
+     "en": "sum up",
+     "fa": ""
+    },
+    {
+     "id": 706547,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "break the news",
+     "fa": ""
+    },
+    {
+     "id": 706548,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "get in touch",
+     "fa": ""
+    },
+    {
+     "id": 706549,
+     "level": "B1",
+     "pos": "verb",
+     "en": "pass on",
+     "fa": ""
+    },
+    {
+     "id": 706550,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "let someone know",
+     "fa": ""
+    },
+    {
+     "id": 706551,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "face-to-face",
+     "fa": ""
+    },
+    {
+     "id": 500395,
+     "level": "B1",
+     "pos": "noun",
+     "en": "stress",
+     "fa": "استرس"
+    },
+    {
+     "id": 703743,
+     "level": "B1",
+     "pos": "verb",
+     "en": "summarize",
+     "fa": "خلاصه کردن"
+    },
+    {
+     "id": 500339,
+     "level": "B1",
+     "pos": "verb",
+     "en": "negotiate",
+     "fa": "مذاکره کردن"
+    },
+    {
+     "id": 500316,
+     "level": "B1",
+     "pos": "verb",
+     "en": "inform",
+     "fa": "مطلع کردن"
+    },
+    {
+     "id": 300043,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "see eye to eye",
+     "fa": "هم‌نظر بودن"
+    },
+    {
+     "id": 300066,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "word of mouth",
+     "fa": "شهرت دهان‌به‌دهان"
+    },
+    {
+     "id": 706711,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "to be honest",
+     "fa": ""
+    },
+    {
+     "id": 706712,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "to tell the truth",
+     "fa": ""
+    },
+    {
+     "id": 706713,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "believe it or not",
+     "fa": ""
+    },
+    {
+     "id": 706714,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "as far as I know",
+     "fa": ""
+    },
+    {
+     "id": 706715,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "as far as I'm concerned",
+     "fa": ""
+    },
+    {
+     "id": 706716,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "in my opinion",
+     "fa": ""
+    },
+    {
+     "id": 706717,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "if you ask me",
+     "fa": ""
+    },
+    {
+     "id": 706718,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "generally speaking",
+     "fa": ""
+    },
+    {
+     "id": 706719,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "needless to say",
+     "fa": ""
+    },
+    {
+     "id": 706720,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "it goes without saying",
+     "fa": ""
+    },
+    {
+     "id": 706721,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "on the other hand",
+     "fa": ""
+    },
+    {
+     "id": 706722,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "in other words",
+     "fa": ""
+    },
+    {
+     "id": 706723,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "after all",
+     "fa": ""
+    },
+    {
+     "id": 706724,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "sort of",
+     "fa": ""
+    },
+    {
+     "id": 706725,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "kind of",
+     "fa": ""
+    },
+    {
+     "id": 706726,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "mind your own business",
+     "fa": ""
+    },
+    {
+     "id": 706727,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "none of your business",
+     "fa": ""
+    },
+    {
+     "id": 706728,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "cross your fingers",
+     "fa": ""
+    },
+    {
+     "id": 706729,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "what a relief",
+     "fa": ""
+    },
+    {
+     "id": 706730,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "you must be joking",
+     "fa": ""
+    },
+    {
+     "id": 706731,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "you're kidding",
+     "fa": ""
+    },
+    {
+     "id": 706732,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "no kidding",
+     "fa": ""
+    },
+    {
+     "id": 706733,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "I can't believe it",
+     "fa": ""
+    },
+    {
+     "id": 706734,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "that's a shame",
+     "fa": ""
+    },
+    {
+     "id": 706735,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "to make a long story short",
+     "fa": ""
+    },
+    {
+     "id": 706736,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "come to think of it",
+     "fa": ""
+    },
+    {
+     "id": 706737,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "as a matter of fact",
+     "fa": ""
+    },
+    {
+     "id": 706738,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "now that you mention it",
+     "fa": ""
+    },
+    {
+     "id": 706739,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "I couldn't agree more",
+     "fa": ""
+    },
+    {
+     "id": 706740,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "I see what you mean",
+     "fa": ""
+    },
+    {
+     "id": 706741,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "you've got a point",
+     "fa": ""
+    },
+    {
+     "id": 706742,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "that's the last straw",
+     "fa": ""
+    },
+    {
+     "id": 300042,
+     "level": "B1",
+     "pos": "idiom",
+     "en": "speak of the devil",
+     "fa": "حلال‌زاده"
     }
    ]
   },
