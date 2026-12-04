@@ -6880,6 +6880,10 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
             _phase == _Phase.error ||
             _phase == _Phase.recording ||
             _phase == _Phase.speaking;
+        final hintBusy = _hintLoading ||
+            _phase == _Phase.ringing ||
+            _phase == _Phase.thinking ||
+            _phase == _Phase.transcribing;
         Widget cb(IconData ic, VoidCallback? onTap,
                 {Color bg = const Color(0x33FFFFFF),
                 Color fg = Colors.white,
@@ -6909,6 +6913,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
+                        if (_showTyping) _typingBox(ctx.appColors),
                         if (canSend)
                           Padding(
                             padding: const EdgeInsets.only(bottom: 10),
@@ -6929,13 +6934,14 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                                       fontWeight: FontWeight.w700)),
                             ),
                           ),
+                        // ردیفِ کوچک: صدا، زیرنویس، کیبورد، راهنما، خروج از تمام‌صفحه
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: [
                             cb(_muted ? Icons.volume_off : Icons.volume_up, () {
                               setState(() => _muted = !_muted);
                               if (_muted) _stopSpeaking();
-                            }),
+                            }, size: 44),
                             cb(
                               _cc
                                   ? Icons.closed_caption_rounded
@@ -6954,6 +6960,38 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                               size: 44,
                             ),
                             cb(
+                              Icons.keyboard_alt_outlined,
+                              () => setState(() => _showTyping = !_showTyping),
+                              bg: _showTyping
+                                  ? const Color(0xFFC9A227)
+                                  : const Color(0x33FFFFFF),
+                              size: 44,
+                            ),
+                            if (widget.onHint != null)
+                              Opacity(
+                                opacity: hintBusy ? 0.45 : 1,
+                                child: cb(
+                                  _hintLoading
+                                      ? Icons.more_horiz_rounded
+                                      : Icons.lightbulb_outline_rounded,
+                                  () {
+                                    if (hintBusy) return;
+                                    _askHint();
+                                  },
+                                  fg: const Color(0xFFF5C84C),
+                                  size: 44,
+                                ),
+                              ),
+                            cb(Icons.fullscreen_exit_rounded, _closePFull,
+                                size: 44),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                        // ردیفِ اصلی: میکروفون + پایان تماس
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            cb(
                               rec ? Icons.stop_rounded : Icons.mic,
                               canMic ? _onMicTap : null,
                               bg: !canMic
@@ -6963,13 +7001,11 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                                       : const Color(0xFF1B4D45),
                               size: 68,
                             ),
+                            const SizedBox(width: 40),
                             cb(Icons.call_end, () {
                               _closePFull();
                               _endCallHere();
-                            },
-                                bg: const Color(0xFFDC2626), size: 52),
-                            cb(Icons.fullscreen_exit_rounded, _closePFull,
-                                size: 44),
+                            }, bg: const Color(0xFFDC2626), size: 56),
                           ],
                         ),
                       ],
@@ -7087,7 +7123,8 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
           // گوشی‌های باریک: اگر دکمه‌ها جا نشدند، کلِ ردیف کمی کوچک می‌شود (سرریز نمی‌دهد)
           child: LayoutBuilder(builder: (ctx, cons) {
           final need = 258.0 +
-              (widget.onHint != null ? 38 : 0);
+              (widget.onHint != null ? 38 : 0) +
+              ((!widget.listenMode && !widget.autoHint) ? 44 : 0);
           return FittedBox(
           fit: BoxFit.scaleDown,
           child: SizedBox(
@@ -7197,6 +7234,23 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                 if (_showTyping) _keepAvatarVisible();
               },
             )),
+            // 🎥 دوربینِ خودم (ویدیوکالِ زنده و بقیه‌ی پنل‌هایی که ردیفِ «قبلی/بعدی» ندارند)
+            if (!widget.listenMode && !widget.autoHint)
+              Opacity(
+                opacity: (_phase == _Phase.ringing || _hintLoading) ? 0.45 : 1,
+                child: _circleBtn(
+                  icon: _pCam
+                      ? Icons.videocam_rounded
+                      : Icons.videocam_outlined,
+                  tip: _pCam
+                      ? _tr(context, 'خاموش‌کردنِ دوربین', 'Camera off')
+                      : _tr(context, 'روشن‌کردنِ دوربین', 'Turn camera on'),
+                  size: 38,
+                  bg: _pCam ? c.gold : c.gold.withOpacity(0.18),
+                  fg: _pCam ? Colors.white : c.gold,
+                  onTap: _togglePracticeCam,
+                ),
+              ),
             // راهنما (چی بگم؟) — آیکونِ لامپِ کوچک؛ منو در پایین باز می‌شود نه روی ویدیو
             if (widget.onHint != null && !widget.listenMode)
               Opacity(
