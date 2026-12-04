@@ -336,6 +336,102 @@
      "level": "B1"
     }
    ]
+  },
+  {
+   "scenario": "What's happened?",
+   "context": "A colleague notices that someone is upset.",
+   "speakerA": [
+    {
+     "en": "You look very upset. What's happened?",
+     "level": "B1"
+    },
+    {
+     "en": "Oh no, I'm so sorry for your loss. Please accept my condolences.",
+     "level": "B1"
+    },
+    {
+     "en": "If you don't mind me asking, what happened? Was he ill?",
+     "level": "B1"
+    },
+    {
+     "en": "I'm so sorry. May he rest in peace.",
+     "level": "B1"
+    },
+    {
+     "en": "Is there anything I can do for you or your family?",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "My uncle passed away last night. We got the call this morning.",
+     "level": "B1"
+    },
+    {
+     "en": "Thank you. It's still hard to believe.",
+     "level": "B1"
+    },
+    {
+     "en": "He had heart problems for a few years, and then he suddenly got worse.",
+     "level": "B1"
+    },
+    {
+     "en": "Thank you. He was a kind man, and everyone will miss him.",
+     "level": "B1"
+    },
+    {
+     "en": "Just being here helps. Maybe you could cover my shift tomorrow.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Don't be alone tonight",
+   "context": "A friend invites someone to stay after a loss.",
+   "speakerA": [
+    {
+     "en": "I hear you've been staying at your uncle's house alone since the funeral.",
+     "level": "B1"
+    },
+    {
+     "en": "Do you sleep alone every night? Aren't you afraid, or at least lonely?",
+     "level": "B1"
+    },
+    {
+     "en": "Then please come and stay at our house for a few days. Nobody is using the guest room.",
+     "level": "B1"
+    },
+    {
+     "en": "You won't be. We'd like to have you, and it's better than being alone with sad thoughts.",
+     "level": "B1"
+    },
+    {
+     "en": "Stay as long as you like. I'll cook dinner, and we don't have to talk if you don't feel like it.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes. The family went home, and now it's very quiet.",
+     "level": "B1"
+    },
+    {
+     "en": "A little of both. Every sound in the house makes me jump.",
+     "level": "B1"
+    },
+    {
+     "en": "I don't want to be a burden.",
+     "level": "B1"
+    },
+    {
+     "en": "That's very kind. Maybe just for a couple of nights.",
+     "level": "B1"
+    },
+    {
+     "en": "Thank you. I'll pack a bag and come over this evening.",
+     "level": "B1"
+    }
+   ]
   }
  ]
 }

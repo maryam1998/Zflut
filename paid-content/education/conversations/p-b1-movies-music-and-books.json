@@ -240,6 +240,150 @@
      "level": "B1"
     }
    ]
+  },
+  {
+   "scenario": "Recommending films without spoilers",
+   "context": "A friend asks for film recommendations.",
+   "speakerA": [
+    {
+     "en": "I've finished everything on my watchlist. Can you recommend a few films that are really worth watching?",
+     "level": "B1"
+    },
+    {
+     "en": "A bit of everything, as long as the story is clever and the acting is good.",
+     "level": "B1"
+    },
+    {
+     "en": "What happens in the courtroom one?",
+     "level": "B1"
+    },
+    {
+     "en": "Fair enough. I hate it when people give away the twist before I've seen it.",
+     "level": "B1"
+    },
+    {
+     "en": "Deal. Is it long?",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Sure. What kind of films do you usually like?",
+     "level": "B1"
+    },
+    {
+     "en": "Then I'd suggest a couple of recent dramas that got great reviews. One is about a family in a small town, the other is a courtroom story.",
+     "level": "B1"
+    },
+    {
+     "en": "I can't tell you. I don't want to spoil it. Let me just say the ending completely surprised me.",
+     "level": "B1"
+    },
+    {
+     "en": "Me too. Watch it without reading any reviews, and then tell me what you think.",
+     "level": "B1"
+    },
+    {
+     "en": "About two hours, so don't start it too late tonight.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Scary and exciting films",
+   "context": "Two friends plan a film night.",
+   "speakerA": [
+    {
+     "en": "I'm in the mood for something scary and exciting this weekend. Any suggestions?",
+     "level": "B1"
+    },
+    {
+     "en": "What's the difference?",
+     "level": "B1"
+    },
+    {
+     "en": "I think I'd enjoy a thriller more. Horror gives me nightmares.",
+     "level": "B1"
+    },
+    {
+     "en": "That sounds perfect. Is there anything too violent in it?",
+     "level": "B1"
+    },
+    {
+     "en": "Great. I'll watch it with the lights off.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Do you prefer horror or thrillers? They're quite different.",
+     "level": "B1"
+    },
+    {
+     "en": "Horror tries to frighten you with monsters, ghosts or shocking scenes. A thriller keeps you on the edge of your seat with suspense and a mystery to solve.",
+     "level": "B1"
+    },
+    {
+     "en": "Then try a psychological thriller. The tension builds slowly, and you're never sure who to trust.",
+     "level": "B1"
+    },
+    {
+     "en": "Not much. It's more about the atmosphere and clever plot twists than blood.",
+     "level": "B1"
+    },
+    {
+     "en": "Brave! Make sure a friend is nearby in case it gets too tense.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Not in the mood for a film",
+   "context": "Two friends decide what to do in the evening.",
+   "speakerA": [
+    {
+     "en": "Shall we watch a film tonight? There's a new comedy on.",
+     "level": "B1"
+    },
+    {
+     "en": "Is something wrong? You used to watch one every weekend.",
+     "level": "B1"
+    },
+    {
+     "en": "Then how about something shorter, like an episode of a series?",
+     "level": "B1"
+    },
+    {
+     "en": "A walk sounds nice. It's stopped raining, so we could go to the park.",
+     "level": "B1"
+    },
+    {
+     "en": "Of course. I'll put it on the list for next weekend.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm not really in the mood for films at the moment. I can't concentrate on them.",
+     "level": "B1"
+    },
+    {
+     "en": "Nothing serious. I've had a long week, and two hours sitting still feels like too much.",
+     "level": "B1"
+    },
+    {
+     "en": "That might work, but I'd rather go for a walk or play a board game.",
+     "level": "B1"
+    },
+    {
+     "en": "Good idea. We can watch the film another day.",
+     "level": "B1"
+    },
+    {
+     "en": "Thanks for understanding. Let's get our coats.",
+     "level": "B1"
+    }
+   ]
   }
  ]
 }

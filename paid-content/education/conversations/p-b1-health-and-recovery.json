@@ -384,6 +384,54 @@
      "level": "B1"
     }
    ]
+  },
+  {
+   "scenario": "Wishing a speedy recovery",
+   "context": "Two friends talk about a mother in hospital.",
+   "speakerA": [
+    {
+     "en": "How is your mother doing? I heard she's been in hospital.",
+     "level": "B1"
+    },
+    {
+     "en": "I'm glad to hear that. I hope she gets well soon.",
+     "level": "B1"
+    },
+    {
+     "en": "It's been a hard year for your family, hasn't it?",
+     "level": "B1"
+    },
+    {
+     "en": "I hope this is the last difficult thing you have to go through.",
+     "level": "B1"
+    },
+    {
+     "en": "Let me know if you need help with shopping or driving to the hospital.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "She had an operation last week. She's still weak, but the doctors are pleased with her progress.",
+     "level": "B1"
+    },
+    {
+     "en": "Thank you. We hope she can come home in a few days.",
+     "level": "B1"
+    },
+    {
+     "en": "It really has. First my father's illness, and now this.",
+     "level": "B1"
+    },
+    {
+     "en": "I hope so, too. I'm trying to stay positive.",
+     "level": "B1"
+    },
+    {
+     "en": "I will. Your support means a lot to us.",
+     "level": "B1"
+    }
+   ]
   }
  ]
 }

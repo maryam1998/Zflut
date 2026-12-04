@@ -280,6 +280,62 @@
           "level": "B2"
         }
       ]
+    },
+    {
+      "scenario": "Negotiating a property deal",
+      "context": "A buyer and a seller's agent discuss a building.",
+      "speakerA": [
+        {
+          "en": "Thank you for coming. We're interested in the building on Mill Street, but the asking price seems high.",
+          "level": "B2"
+        },
+        {
+          "en": "Perhaps, but this one needs a new roof and the wiring is outdated. We'd have to invest heavily before renting it out.",
+          "level": "B2"
+        },
+        {
+          "en": "Which is a plus. However, based on the survey, we'd like to offer ten percent below the asking price.",
+          "level": "B2"
+        },
+        {
+          "en": "A quick completion is possible if the legal checks go smoothly. Would you cover the cost of the roof repairs?",
+          "level": "B2"
+        },
+        {
+          "en": "That's a reasonable compromise. Let's say seven percent off, with the survey costs covered.",
+          "level": "B2"
+        },
+        {
+          "en": "Good. Please send the proposal in writing so our lawyers can review it.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "It's priced fairly for the area. Similar properties nearby have sold for about the same.",
+          "level": "B2"
+        },
+        {
+          "en": "I understand, but the location is excellent, and the current tenants have long leases.",
+          "level": "B2"
+        },
+        {
+          "en": "That's too low. I could consider five percent, provided you can complete the purchase within a month.",
+          "level": "B2"
+        },
+        {
+          "en": "I can't commit to that, but I could include the cost of the survey.",
+          "level": "B2"
+        },
+        {
+          "en": "I'll need to consult the owner, but I think that's something we can work with.",
+          "level": "B2"
+        },
+        {
+          "en": "I'll have it with you by tomorrow afternoon.",
+          "level": "B2"
+        }
+      ]
     }
   ]
 }

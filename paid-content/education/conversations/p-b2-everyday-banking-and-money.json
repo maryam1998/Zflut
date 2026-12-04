@@ -336,6 +336,62 @@
           "level": "B2"
         }
       ]
+    },
+    {
+      "scenario": "Where to invest your savings",
+      "context": "Two friends discuss what to do with their savings.",
+      "speakerA": [
+        {
+          "en": "I've managed to put some money aside, and I'm wondering what to invest in. Where would you start?",
+          "level": "B2"
+        },
+        {
+          "en": "I do. After that, what are the options?",
+          "level": "B2"
+        },
+        {
+          "en": "What about property? I've heard it's a solid investment.",
+          "level": "B2"
+        },
+        {
+          "en": "So it's about balancing risk and return.",
+          "level": "B2"
+        },
+        {
+          "en": "How much should I put into each?",
+          "level": "B2"
+        },
+        {
+          "en": "I'll book a consultation. Is there anything I should avoid?",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Before anything else, make sure you have an emergency fund covering several months of expenses.",
+          "level": "B2"
+        },
+        {
+          "en": "Savings accounts are safe but pay little. Shares and funds offer higher returns, though their value can fall as well as rise.",
+          "level": "B2"
+        },
+        {
+          "en": "It can be, but it ties up a lot of capital, and you have to factor in maintenance, taxes and months without tenants.",
+          "level": "B2"
+        },
+        {
+          "en": "Exactly. Most advisers recommend diversifying, so that a loss in one area doesn't wipe out everything.",
+          "level": "B2"
+        },
+        {
+          "en": "That depends on your age, income and how comfortable you are with risk. A licensed financial adviser can give you personal advice.",
+          "level": "B2"
+        },
+        {
+          "en": "Anything that promises guaranteed high returns. If it sounds too good to be true, it usually is.",
+          "level": "B2"
+        }
+      ]
     }
   ]
 }

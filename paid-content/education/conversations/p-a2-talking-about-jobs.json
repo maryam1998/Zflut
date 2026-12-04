@@ -384,6 +384,54 @@
      "level": "A2"
     }
    ]
+  },
+  {
+   "scenario": "My neighbour's farm",
+   "context": "Two friends talk about a neighbour's work.",
+   "speakerA": [
+    {
+     "en": "What does your neighbour do for a living?",
+     "level": "A2"
+    },
+    {
+     "en": "Wow, that's a lot. Does he sell the eggs?",
+     "level": "A2"
+    },
+    {
+     "en": "That sounds like hard work.",
+     "level": "A2"
+    },
+    {
+     "en": "Does he grow anything?",
+     "level": "A2"
+    },
+    {
+     "en": "That's impressive. Is he busy all year?",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "He's a farmer. He has a chicken farm with about two thousand hens.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, he sells them to shops in town. He also has a few cows, so he has a small dairy business.",
+     "level": "A2"
+    },
+    {
+     "en": "It is. He gets up at four every day to feed the animals and collect the milk.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, he grows apples and oranges. Some of the fruit is sold abroad, so he works with an export company.",
+     "level": "A2"
+    },
+    {
+     "en": "Mostly in autumn, when the harvest comes. In winter he has more free time.",
+     "level": "A2"
+    }
+   ]
   }
  ]
 }

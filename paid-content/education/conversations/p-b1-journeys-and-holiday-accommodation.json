@@ -288,6 +288,54 @@
      "level": "B1"
     }
    ]
+  },
+  {
+   "scenario": "A night in the countryside",
+   "context": "Two friends compare stays after a weekend away.",
+   "speakerA": [
+    {
+     "en": "How did you sleep at the farmhouse?",
+     "level": "B1"
+    },
+    {
+     "en": "That sounds peaceful. Did the noise disturb you?",
+     "level": "B1"
+    },
+    {
+     "en": "What happened?",
+     "level": "B1"
+    },
+    {
+     "en": "Ha! That's the countryside for you. Did you meet the owners?",
+     "level": "B1"
+    },
+    {
+     "en": "Lovely. Would you stay there again?",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Better than I expected. At night I could hear crickets and an owl hooting outside the window.",
+     "level": "B1"
+    },
+    {
+     "en": "Not at all. It was a relief after the traffic in the city. But the morning was another story.",
+     "level": "B1"
+    },
+    {
+     "en": "A rooster started crowing at five, and then the crows joined in. After that, there was no way to sleep.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, they were friendly. The neighbours run a chicken farm, so they brought us fresh eggs for breakfast.",
+     "level": "B1"
+    },
+    {
+     "en": "Definitely, but next time I'll bring earplugs for the early mornings.",
+     "level": "B1"
+    }
+   ]
   }
  ]
 }

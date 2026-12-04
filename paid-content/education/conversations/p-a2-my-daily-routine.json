@@ -336,6 +336,54 @@
      "level": "A2"
     }
    ]
+  },
+  {
+   "scenario": "Time for bed",
+   "context": "Two flatmates talk late in the evening.",
+   "speakerA": [
+    {
+     "en": "It's late and I'm very sleepy. I think I'll go to bed.",
+     "level": "A2"
+    },
+    {
+     "en": "I know, but I got up at five this morning.",
+     "level": "A2"
+    },
+    {
+     "en": "I had to catch a train to work. I'm exhausted.",
+     "level": "A2"
+    },
+    {
+     "en": "No, thanks. I just need to brush my teeth and lie down.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, I'll set my phone for seven. Good night!",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Already? It's only ten o'clock.",
+     "level": "A2"
+    },
+    {
+     "en": "Why so early?",
+     "level": "A2"
+    },
+    {
+     "en": "Then go to sleep. Would you like a glass of warm milk first?",
+     "level": "A2"
+    },
+    {
+     "en": "Do you need an alarm for tomorrow?",
+     "level": "A2"
+    },
+    {
+     "en": "Good night. Sleep well.",
+     "level": "A2"
+    }
+   ]
   }
  ]
 }

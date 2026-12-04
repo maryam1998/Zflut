@@ -336,6 +336,54 @@
      "level": "A2"
     }
    ]
+  },
+  {
+   "scenario": "Living alone",
+   "context": "Two colleagues talk about where they live.",
+   "speakerA": [
+    {
+     "en": "Do you live alone?",
+     "level": "A2"
+    },
+    {
+     "en": "Aren't you afraid to be alone at night?",
+     "level": "A2"
+    },
+    {
+     "en": "Do you sleep alone every night?",
+     "level": "A2"
+    },
+    {
+     "en": "I think I would feel lonely.",
+     "level": "A2"
+    },
+    {
+     "en": "That's a good idea. You can come to our house on Sunday, if you like.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, I have a small flat near the station. My sister lives in another city.",
+     "level": "A2"
+    },
+    {
+     "en": "Not really. I lock the door, and I know my neighbours. At first I was a little nervous.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, but my sister visits at weekends, and I call my parents every evening.",
+     "level": "A2"
+    },
+    {
+     "en": "Sometimes I do. Then I invite a friend for dinner or go for a walk.",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you! I'd love to. What time?",
+     "level": "A2"
+    }
+   ]
   }
  ]
 }

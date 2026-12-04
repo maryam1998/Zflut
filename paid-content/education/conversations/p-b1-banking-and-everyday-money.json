@@ -240,6 +240,102 @@
           "level": "B1"
         }
       ]
+    },
+    {
+      "scenario": "Overdue instalments",
+      "context": "Two friends talk about a late loan payment.",
+      "speakerA": [
+        {
+          "en": "Have you paid the overdue instalments on your loan yet?",
+          "level": "B1"
+        },
+        {
+          "en": "You should contact the bank before they contact you. Many banks will agree a plan if you explain the problem.",
+          "level": "B1"
+        },
+        {
+          "en": "Often, yes. They would rather receive the money late than not at all.",
+          "level": "B1"
+        },
+        {
+          "en": "Explain that your salary was late, say when you can pay, and ask them to remove or reduce the penalty.",
+          "level": "B1"
+        },
+        {
+          "en": "If you can, that's best, because the interest keeps growing every day.",
+          "level": "B1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Not yet. I missed two payments when my salary was delayed, and I'm worried about the late fees.",
+          "level": "B1"
+        },
+        {
+          "en": "Would they really do that?",
+          "level": "B1"
+        },
+        {
+          "en": "What should I say?",
+          "level": "B1"
+        },
+        {
+          "en": "That makes sense. Should I pay everything at once?",
+          "level": "B1"
+        },
+        {
+          "en": "I'll transfer it tomorrow and call the bank this afternoon to ask about the fees.",
+          "level": "B1"
+        }
+      ]
+    },
+    {
+      "scenario": "Choosing a savings account",
+      "context": "A customer talks to a bank adviser.",
+      "speakerA": [
+        {
+          "en": "I've saved a little money and I don't want to leave it in my current account. What's the interest rate on savings?",
+          "level": "B1"
+        },
+        {
+          "en": "Is that good?",
+          "level": "B1"
+        },
+        {
+          "en": "Are there accounts with higher rates?",
+          "level": "B1"
+        },
+        {
+          "en": "I might need some of it in an emergency.",
+          "level": "B1"
+        },
+        {
+          "en": "That sounds like a sensible split. Is my money safe?",
+          "level": "B1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "It depends on the account. At the moment it's around three percent for a standard savings account.",
+          "level": "B1"
+        },
+        {
+          "en": "It's not bad, but check the inflation rate. If prices rise faster than your interest, your money loses value.",
+          "level": "B1"
+        },
+        {
+          "en": "Yes, fixed-term accounts pay more, but you can't withdraw the money for a set period, such as one year.",
+          "level": "B1"
+        },
+        {
+          "en": "Then keep an emergency fund in an easy-access account and put the rest in a fixed-term one.",
+          "level": "B1"
+        },
+        {
+          "en": "In most countries, deposits are protected by law up to a certain limit. I can give you the details.",
+          "level": "B1"
+        }
+      ]
     }
   ]
 }
