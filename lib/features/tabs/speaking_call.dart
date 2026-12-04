@@ -6728,11 +6728,11 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
             behavior: HitTestBehavior.opaque,
             onTap: onTap,
             child: Container(
-              width: 32,
-              height: 32,
+              width: full ? 28 : 32,
+              height: full ? 28 : 32,
               decoration: const BoxDecoration(
                   color: Colors.black38, shape: BoxShape.circle),
-              child: Icon(ic, size: 17, color: Colors.white),
+              child: Icon(ic, size: full ? 15 : 17, color: Colors.white),
             ),
           ),
         );
@@ -6906,7 +6906,61 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     });
   }
 
-  /// ⛶ «فقط گوش بده» در تمام‌صفحه: دو کادر + زیرنویس + کنترل‌های پخش
+  /// دکمه‌ی گردِ کوچکِ تمام‌صفحه (کم‌رنگ می‌شود وقتی onTap == null)
+  Widget _fullBtn(IconData ic, VoidCallback? onTap,
+          {Color bg = const Color(0x33FFFFFF),
+          Color fg = Colors.white,
+          double size = 34,
+          String? tip}) =>
+      Opacity(
+        opacity: onTap == null ? 0.4 : 1,
+        child: Tooltip(
+          message: tip ?? '',
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onTap,
+            child: Container(
+              width: size,
+              height: size,
+              decoration: BoxDecoration(color: bg, shape: BoxShape.circle),
+              child: Icon(ic, color: fg, size: size * 0.5),
+            ),
+          ),
+        ),
+      );
+
+  /// ⇄ جابجایی نقش‌ها و 🌐 تغییر زبان (اگر میزبان پشتیبانی کند) — برای هر سه حالتِ تمام‌صفحه
+  List<Widget> _fullExtraBtns() {
+    final busy = _phase == _Phase.ringing || _hintLoading;
+    return [
+      if (widget.onSwapRoles != null)
+        _fullBtn(Icons.swap_horiz_rounded, busy ? null : _swapRoles,
+            tip: _tr(context, 'جابجایی نقش‌ها', 'Swap roles')),
+      if (widget.onChangeLang != null)
+        _fullBtn(Icons.language_rounded,
+            (busy || _langBusy) ? null : _changeLang,
+            tip: _tr(context, 'تغییر زبان', 'Change language')),
+    ];
+  }
+
+  Widget _fullCcBtn() => _fullBtn(
+        _cc ? Icons.closed_caption_rounded : Icons.closed_caption_outlined,
+        () {
+          setState(() => _cc = !_cc);
+          widget.onCcChanged?.call(_cc);
+          if (_cc) _ccToBottom();
+        },
+        bg: _cc ? const Color(0xFFDCFCE7) : const Color(0x33FFFFFF),
+        fg: _cc ? const Color(0xFF16A34A) : Colors.white,
+      );
+
+  Widget _fullVolBtn() =>
+      _fullBtn(_muted ? Icons.volume_off : Icons.volume_up, () {
+        setState(() => _muted = !_muted);
+        if (_muted) _stopSpeaking();
+      });
+
+  /// ⛶ «فقط گوش بده» در تمام‌صفحه: دو کادر + زیرنویس + کنترل‌های پخش (فشرده، کادرِ ویدیو بزرگ‌تر)
   Widget _listenFullPage() {
     return ValueListenableBuilder<int>(
       valueListenable: _pTick,
@@ -6921,25 +6975,11 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
             (native != widget.langCode || widget.isExample != null);
         final canPlay = _phase == _Phase.speaking ||
             (_phase == _Phase.ready && _lHist.isNotEmpty);
-        Widget cb(IconData ic, VoidCallback? onTap,
-                {Color bg = const Color(0x33FFFFFF),
-                Color fg = Colors.white,
-                double size = 40}) =>
-            Opacity(
-              opacity: onTap == null ? 0.4 : 1,
-              child: GestureDetector(
-                onTap: onTap,
-                child: Container(
-                  width: size,
-                  height: size,
-                  decoration: BoxDecoration(color: bg, shape: BoxShape.circle),
-                  child: Icon(ic, color: fg, size: size * 0.5),
-                ),
-              ),
-            );
+        final busy = _phase == _Phase.ringing || _hintLoading;
         return Scaffold(
           backgroundColor: Colors.black,
           body: SafeArea(
+            bottom: false,
             child: Directionality(
               textDirection: TextDirection.ltr,
               child: Column(
@@ -6961,45 +7001,55 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                   ),
                   Container(
                     color: Colors.black,
-                    padding: const EdgeInsets.fromLTRB(10, 10, 10, 14),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
-                        cb(Icons.skip_previous_rounded,
-                            _canBack ? _practiceBack : null),
-                        cb(_muted ? Icons.volume_off : Icons.volume_up, () {
-                          setState(() => _muted = !_muted);
-                          if (_muted) _stopSpeaking();
-                        }),
-                        cb(
-                          _cc
-                              ? Icons.closed_caption_rounded
-                              : Icons.closed_caption_outlined,
-                          () {
-                            setState(() => _cc = !_cc);
-                            widget.onCcChanged?.call(_cc);
-                            if (_cc) _ccToBottom();
-                          },
-                          bg: _cc
-                              ? const Color(0xFFDCFCE7)
-                              : const Color(0x33FFFFFF),
-                          fg: _cc ? const Color(0xFF16A34A) : Colors.white,
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: [
+                            _fullBtn(Icons.skip_previous_rounded,
+                                _canBack ? _practiceBack : null,
+                                size: 38),
+                            _fullBtn(
+                              (_phase == _Phase.speaking && !_lPaused)
+                                  ? Icons.pause_rounded
+                                  : Icons.play_arrow_rounded,
+                              canPlay ? _listenToggle : null,
+                              bg: const Color(0xFF1B4D45),
+                              size: 54,
+                            ),
+                            _fullBtn(Icons.skip_next_rounded,
+                                _canNext ? _practiceNext : null,
+                                size: 38),
+                            _fullBtn(Icons.call_end, () {
+                              _closePFull();
+                              _endCallHere();
+                            }, bg: const Color(0xFFDC2626), size: 42),
+                          ],
                         ),
-                        cb(
-                          (_phase == _Phase.speaking && !_lPaused)
-                              ? Icons.pause_rounded
-                              : Icons.play_arrow_rounded,
-                          canPlay ? _listenToggle : null,
-                          bg: const Color(0xFF1B4D45),
-                          size: 64,
+                        const SizedBox(height: 8),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: [
+                            _fullVolBtn(),
+                            _fullCcBtn(),
+                            _fullBtn(
+                              _selfCam
+                                  ? Icons.videocam_rounded
+                                  : Icons.videocam_outlined,
+                              busy ? null : _toggleSelfCam,
+                              bg: _selfCam
+                                  ? const Color(0xFFC9A227)
+                                  : const Color(0x33FFFFFF),
+                              tip: _tr(context, 'دوربین', 'Camera'),
+                            ),
+                            ..._fullExtraBtns(),
+                            _fullBtn(Icons.fullscreen_exit_rounded, _closePFull,
+                                tip: _tr(context, 'خروج از تمام‌صفحه',
+                                    'Exit full screen')),
+                          ],
                         ),
-                        cb(Icons.skip_next_rounded,
-                            _canNext ? _practiceNext : null),
-                        cb(Icons.call_end, () {
-                          _closePFull();
-                          _endCallHere();
-                        }, bg: const Color(0xFFDC2626)),
-                        cb(Icons.fullscreen_exit_rounded, _closePFull),
                       ],
                     ),
                   ),
@@ -7012,7 +7062,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     );
   }
 
-  /// ⛶ صفحه‌ی تمام‌صفحه (مثلِ واتساپ): تصویر + زیرنویس + کنترل‌های اصلی
+  /// ⛶ صفحه‌ی تمام‌صفحه (مثلِ واتساپ): تصویر + زیرنویس + کنترل‌های فشرده
   Widget _practiceFullPage() {
     return ValueListenableBuilder<int>(
       valueListenable: _pTick,
@@ -7034,22 +7084,12 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
             _phase == _Phase.ringing ||
             _phase == _Phase.thinking ||
             _phase == _Phase.transcribing;
-        Widget cb(IconData ic, VoidCallback? onTap,
-                {Color bg = const Color(0x33FFFFFF),
-                Color fg = Colors.white,
-                double size = 48}) =>
-            GestureDetector(
-              onTap: onTap,
-              child: Container(
-                width: size,
-                height: size,
-                decoration: BoxDecoration(color: bg, shape: BoxShape.circle),
-                child: Icon(ic, color: fg, size: size * 0.5),
-              ),
-            );
+        final camBusy = _phase == _Phase.ringing || _hintLoading;
+        final base = widget.persona.colorValue;
         return Scaffold(
           backgroundColor: Colors.black,
           body: SafeArea(
+            bottom: false,
             child: Directionality(
               textDirection: TextDirection.ltr,
               child: Column(
@@ -7064,113 +7104,26 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                                   begin: Alignment.topCenter,
                                   end: Alignment.bottomCenter,
                                   colors: [
-                                    Color.lerp(widget.persona.colorValue,
-                                        Colors.black, 0.2)!,
-                                    Color.lerp(widget.persona.colorValue,
-                                        Colors.black, 0.72)!,
+                                    Color.lerp(base, Colors.black, 0.2)!,
+                                    Color.lerp(base, Colors.black, 0.72)!,
                                   ],
                                 ),
                               ),
-                              child:
-                                  _practiceAvatarStack(showTr, nativeRtl),
+                              child: _practiceAvatarStack(showTr, nativeRtl),
                             ),
                           ),
                   ),
                   Container(
                     color: Colors.black,
-                    padding: const EdgeInsets.fromLTRB(12, 10, 12, 14),
+                    padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         if (_showTyping) _typingBox(ctx.appColors),
-                        if (canSend)
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 10),
-                            child: FilledButton.icon(
-                              style: FilledButton.styleFrom(
-                                backgroundColor: const Color(0xFF1B4D45),
-                                foregroundColor: Colors.white,
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 26, vertical: 10),
-                                shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(22)),
-                              ),
-                              onPressed: _sendNow,
-                              icon: const Icon(Icons.send_rounded, size: 18),
-                              label: Text(_tr(context, 'ارسال', 'Send'),
-                                  style: const TextStyle(
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w700)),
-                            ),
-                          ),
-                        // ردیفِ کوچک: صدا، زیرنویس، کیبورد، راهنما، خروج از تمام‌صفحه
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [
-                            cb(_muted ? Icons.volume_off : Icons.volume_up, () {
-                              setState(() => _muted = !_muted);
-                              if (_muted) _stopSpeaking();
-                            }, size: 44),
-                            cb(
-                              _cc
-                                  ? Icons.closed_caption_rounded
-                                  : Icons.closed_caption_outlined,
-                              () {
-                                setState(() => _cc = !_cc);
-                                widget.onCcChanged?.call(_cc);
-                                if (_cc) _ccToBottom();
-                              },
-                              bg: _cc
-                                  ? const Color(0xFFDCFCE7)
-                                  : const Color(0x33FFFFFF),
-                              fg: _cc
-                                  ? const Color(0xFF16A34A)
-                                  : Colors.white,
-                              size: 44,
-                            ),
-                            cb(
-                              Icons.keyboard_alt_outlined,
-                              () => setState(() => _showTyping = !_showTyping),
-                              bg: _showTyping
-                                  ? const Color(0xFFC9A227)
-                                  : const Color(0x33FFFFFF),
-                              size: 44,
-                            ),
-                            if (widget.onHint != null)
-                              Opacity(
-                                opacity: hintBusy ? 0.45 : 1,
-                                child: cb(
-                                  _hintLoading
-                                      ? Icons.more_horiz_rounded
-                                      : Icons.lightbulb_outline_rounded,
-                                  () {
-                                    if (hintBusy) return;
-                                    _askHint();
-                                  },
-                                  fg: const Color(0xFFF5C84C),
-                                  size: 44,
-                                ),
-                              ),
-                            cb(
-                              _pCam
-                                  ? Icons.videocam_rounded
-                                  : Icons.videocam_outlined,
-                              _togglePracticeCam,
-                              bg: _pCam
-                                  ? const Color(0xFFC9A227)
-                                  : const Color(0x33FFFFFF),
-                              size: 44,
-                            ),
-                            cb(Icons.fullscreen_exit_rounded, _closePFull,
-                                size: 44),
-                          ],
-                        ),
-                        const SizedBox(height: 12),
-                        // ردیفِ اصلی: میکروفون + پایان تماس
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            cb(
+                            _fullBtn(
                               rec ? Icons.stop_rounded : Icons.mic,
                               canMic ? _onMicTap : null,
                               bg: !canMic
@@ -7178,13 +7131,72 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                                   : rec
                                       ? const Color(0xFFDC2626)
                                       : const Color(0xFF1B4D45),
-                              size: 68,
+                              size: 54,
                             ),
-                            const SizedBox(width: 40),
-                            cb(Icons.call_end, () {
+                            if (canSend) ...[
+                              const SizedBox(width: 14),
+                              FilledButton.icon(
+                                style: FilledButton.styleFrom(
+                                  backgroundColor: const Color(0xFF1B4D45),
+                                  foregroundColor: Colors.white,
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 16, vertical: 8),
+                                  shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(22)),
+                                ),
+                                onPressed: _sendNow,
+                                icon: const Icon(Icons.send_rounded, size: 16),
+                                label: Text(_tr(context, 'ارسال', 'Send'),
+                                    style: const TextStyle(
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w700)),
+                              ),
+                            ],
+                            const SizedBox(width: 24),
+                            _fullBtn(Icons.call_end, () {
                               _closePFull();
                               _endCallHere();
-                            }, bg: const Color(0xFFDC2626), size: 56),
+                            }, bg: const Color(0xFFDC2626), size: 46),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: [
+                            _fullVolBtn(),
+                            _fullCcBtn(),
+                            _fullBtn(
+                              Icons.keyboard_alt_outlined,
+                              () => setState(() => _showTyping = !_showTyping),
+                              bg: _showTyping
+                                  ? const Color(0xFFC9A227)
+                                  : const Color(0x33FFFFFF),
+                              tip: _tr(context, 'نوشتن', 'Type'),
+                            ),
+                            if (widget.onHint != null)
+                              _fullBtn(
+                                _hintLoading
+                                    ? Icons.more_horiz_rounded
+                                    : Icons.lightbulb_outline_rounded,
+                                hintBusy ? null : _askHint,
+                                fg: const Color(0xFFF5C84C),
+                                tip: _tr(context, 'راهنما: چی بگم؟',
+                                    'Hint: what do I say?'),
+                              ),
+                            _fullBtn(
+                              _pCam
+                                  ? Icons.videocam_rounded
+                                  : Icons.videocam_outlined,
+                              camBusy ? null : _togglePracticeCam,
+                              bg: _pCam
+                                  ? const Color(0xFFC9A227)
+                                  : const Color(0x33FFFFFF),
+                              tip: _tr(context, 'دوربین', 'Camera'),
+                            ),
+                            ..._fullExtraBtns(),
+                            _fullBtn(Icons.fullscreen_exit_rounded, _closePFull,
+                                tip: _tr(context, 'خروج از تمام‌صفحه',
+                                    'Exit full screen')),
                           ],
                         ),
                       ],
