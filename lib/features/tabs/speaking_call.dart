@@ -4246,23 +4246,9 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
         stops: [0.0, 0.14],
       ).createShader(r),
       blendMode: BlendMode.dstIn,
-      child: LayoutBuilder(
-        builder: (ctx, cons) => SingleChildScrollView(
-          controller: _ccScroll,
-          // reverse: هر وقت کادر از نو ساخته شود (جابجاییِ تصویرها، تمام‌صفحه، تمرینِ بعدی)
-          // خودش روی آخرین جمله می‌ماند، نه بالای تاریخچه.
-          reverse: true,
-          physics: const BouncingScrollPhysics(),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: cons.maxHeight),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.end,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: items,
-            ),
-          ),
-        ),
-      ),
+      // هر کادر (درون‌صفحه / تمام‌صفحه / حالتِ جابجاشده) کنترلرِ خودش را دارد و با هر ساخت
+      // اگر کاربر دستی بالا نرفته باشد، همان لحظه روی آخرین جمله می‌ماند (بدونِ تأخیر).
+      child: _CcAutoScroll(children: items),
     );
   }
 
@@ -8452,4 +8438,64 @@ class _CallBackdropPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant _CallBackdropPainter old) =>
       old.id != id || old.base != base || old.hint != hint;
+}
+
+
+/// 📜 کادرِ زیرنویسِ اسکرول‌پذیر که همیشه روی آخرین جمله می‌ماند.
+/// - کنترلرِ مستقل (جابجاییِ تصویر/تمام‌صفحه کنترلرِ مشترک را به هم نمی‌ریزد)
+/// - reverse: از پایین شروع می‌شود
+/// - هر بار که ساخته شود (جمله‌ی جدید، ترجمه‌ی رسیده، جابجاییِ تصویرها) در همان فریم می‌چسبد پایین،
+///   مگر اینکه کاربر عمداً تاریخچه را بالا برده باشد.
+class _CcAutoScroll extends StatefulWidget {
+  final List<Widget> children;
+  const _CcAutoScroll({required this.children});
+
+  @override
+  State<_CcAutoScroll> createState() => _CcAutoScrollState();
+}
+
+class _CcAutoScrollState extends State<_CcAutoScroll> {
+  final ScrollController _ctl = ScrollController();
+  bool _pinned = true;
+
+  @override
+  void dispose() {
+    _ctl.dispose();
+    super.dispose();
+  }
+
+  void _snap() {
+    if (!mounted || !_pinned || !_ctl.hasClients) return;
+    final pos = _ctl.position;
+    if (pos.pixels > 0.5) pos.jumpTo(0);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) => _snap());
+    return LayoutBuilder(
+      builder: (ctx, cons) => NotificationListener<ScrollNotification>(
+        onNotification: (n) {
+          if (n is ScrollEndNotification ||
+              (n is ScrollUpdateNotification && n.dragDetails != null)) {
+            _pinned = n.metrics.pixels <= 24;
+          }
+          return false;
+        },
+        child: SingleChildScrollView(
+          controller: _ctl,
+          reverse: true,
+          physics: const BouncingScrollPhysics(),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: cons.maxHeight),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: widget.children,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
