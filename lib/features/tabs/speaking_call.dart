@@ -7133,25 +7133,6 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                                       : const Color(0xFF1B4D45),
                               size: 54,
                             ),
-                            if (canSend) ...[
-                              const SizedBox(width: 14),
-                              FilledButton.icon(
-                                style: FilledButton.styleFrom(
-                                  backgroundColor: const Color(0xFF1B4D45),
-                                  foregroundColor: Colors.white,
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 16, vertical: 8),
-                                  shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(22)),
-                                ),
-                                onPressed: _sendNow,
-                                icon: const Icon(Icons.send_rounded, size: 16),
-                                label: Text(_tr(context, 'ارسال', 'Send'),
-                                    style: const TextStyle(
-                                        fontSize: 13,
-                                        fontWeight: FontWeight.w700)),
-                              ),
-                            ],
                             const SizedBox(width: 24),
                             _fullBtn(Icons.call_end, () {
                               _closePFull();
@@ -7159,7 +7140,37 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                             }, bg: const Color(0xFFDC2626), size: 46),
                           ],
                         ),
-                        const SizedBox(height: 8),
+                        // «ارسال» زیرِ ضبط/قطع؛ جایش همیشه رزرو است تا اندازه‌ی کادرِ ویدیو عوض نشود
+                        SizedBox(
+                          height: 44,
+                          child: Center(
+                            child: IgnorePointer(
+                              ignoring: !canSend,
+                              child: AnimatedOpacity(
+                                opacity: canSend ? 1 : 0,
+                                duration: const Duration(milliseconds: 150),
+                                child: FilledButton.icon(
+                                  style: FilledButton.styleFrom(
+                                    backgroundColor: const Color(0xFF1B4D45),
+                                    foregroundColor: Colors.white,
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 22, vertical: 8),
+                                    shape: RoundedRectangleBorder(
+                                        borderRadius:
+                                            BorderRadius.circular(22)),
+                                  ),
+                                  onPressed: canSend ? _sendNow : null,
+                                  icon: const Icon(Icons.send_rounded,
+                                      size: 16),
+                                  label: Text(_tr(context, 'ارسال', 'Send'),
+                                      style: const TextStyle(
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.w700)),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: [
