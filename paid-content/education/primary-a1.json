@@ -2499,6 +2499,41 @@
      "pos": "verb",
      "en": "take off",
      "fa": "درآوردن (لباس)"
+    },
+    {
+     "id": 960399,
+     "level": "A1",
+     "pos": "noun",
+     "en": "trousers",
+     "fa": "شلوار"
+    },
+    {
+     "id": 960400,
+     "level": "A1",
+     "pos": "noun",
+     "en": "hoodie",
+     "fa": "هودی"
+    },
+    {
+     "id": 960401,
+     "level": "A1",
+     "pos": "noun",
+     "en": "slippers",
+     "fa": "دمپایی"
+    },
+    {
+     "id": 960402,
+     "level": "A1",
+     "pos": "noun",
+     "en": "underwear",
+     "fa": "لباس زیر"
+    },
+    {
+     "id": 960403,
+     "level": "A1",
+     "pos": "noun",
+     "en": "swimsuit",
+     "fa": "لباس شنا"
     }
    ]
   },
@@ -3619,6 +3654,41 @@
      "pos": "verb",
      "en": "draw",
      "fa": "نقاشی کردن"
+    },
+    {
+     "id": 960439,
+     "level": "A1",
+     "pos": "noun",
+     "en": "sharpener",
+     "fa": "مدادتراش"
+    },
+    {
+     "id": 960440,
+     "level": "A1",
+     "pos": "noun",
+     "en": "textbook",
+     "fa": "کتاب درسی"
+    },
+    {
+     "id": 960441,
+     "level": "A1",
+     "pos": "noun",
+     "en": "chalk",
+     "fa": "گچ"
+    },
+    {
+     "id": 960442,
+     "level": "A1",
+     "pos": "noun",
+     "en": "blackboard",
+     "fa": "تخته‌سیاه"
+    },
+    {
+     "id": 960443,
+     "level": "A1",
+     "pos": "noun",
+     "en": "pencil case",
+     "fa": "جامدادی"
     }
    ]
   },
@@ -4018,6 +4088,20 @@
      "pos": "noun",
      "en": "ice lolly",
      "fa": "بستنی یخی"
+    },
+    {
+     "id": 960456,
+     "level": "A1",
+     "pos": "noun",
+     "en": "melon",
+     "fa": "خربزه"
+    },
+    {
+     "id": 960457,
+     "level": "A1",
+     "pos": "noun",
+     "en": "garlic",
+     "fa": "سیر"
     }
    ]
   },
@@ -4277,6 +4361,20 @@
      "pos": "noun",
      "en": "shoe",
      "fa": "کفش"
+    },
+    {
+     "id": 960576,
+     "level": "A1",
+     "pos": "noun",
+     "en": "computer",
+     "fa": "رایانه"
+    },
+    {
+     "id": 960577,
+     "level": "A1",
+     "pos": "noun",
+     "en": "television",
+     "fa": "تلویزیون"
     }
    ]
   },
@@ -4445,6 +4543,41 @@
      "pos": "noun",
      "en": "bubble",
      "fa": "حباب"
+    },
+    {
+     "id": 960544,
+     "level": "A1",
+     "pos": "noun",
+     "en": "football",
+     "fa": "فوتبال"
+    },
+    {
+     "id": 960545,
+     "level": "A1",
+     "pos": "noun",
+     "en": "basketball",
+     "fa": "بسکتبال"
+    },
+    {
+     "id": 960546,
+     "level": "A1",
+     "pos": "noun",
+     "en": "volleyball",
+     "fa": "والیبال"
+    },
+    {
+     "id": 960547,
+     "level": "A1",
+     "pos": "noun",
+     "en": "tennis",
+     "fa": "تنیس"
+    },
+    {
+     "id": 960548,
+     "level": "A1",
+     "pos": "noun",
+     "en": "swimming",
+     "fa": "شنا"
     }
    ]
   },

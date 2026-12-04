@@ -323,6 +323,90 @@
      "pos": "noun",
      "en": "timetable",
      "fa": ""
+    },
+    {
+     "id": 960444,
+     "level": "A2",
+     "pos": "noun",
+     "en": "binder",
+     "fa": "زونکن"
+    },
+    {
+     "id": 960445,
+     "level": "A2",
+     "pos": "noun",
+     "en": "staple",
+     "fa": "سوزن منگنه"
+    },
+    {
+     "id": 960446,
+     "level": "A2",
+     "pos": "noun",
+     "en": "notice board",
+     "fa": "تابلوی اعلانات"
+    },
+    {
+     "id": 960447,
+     "level": "A2",
+     "pos": "noun",
+     "en": "photocopier",
+     "fa": "دستگاه فتوکپی"
+    },
+    {
+     "id": 960448,
+     "level": "A2",
+     "pos": "noun",
+     "en": "envelope",
+     "fa": "پاکت نامه"
+    },
+    {
+     "id": 960449,
+     "level": "A2",
+     "pos": "noun",
+     "en": "stamp",
+     "fa": "تمبر، مهر"
+    },
+    {
+     "id": 960450,
+     "level": "A2",
+     "pos": "noun",
+     "en": "sticky note",
+     "fa": "یادداشت چسبان"
+    },
+    {
+     "id": 960451,
+     "level": "A2",
+     "pos": "noun",
+     "en": "diary",
+     "fa": "دفتر خاطرات"
+    },
+    {
+     "id": 960452,
+     "level": "A2",
+     "pos": "noun",
+     "en": "clipboard",
+     "fa": "تخته‌شاسی"
+    },
+    {
+     "id": 960453,
+     "level": "A2",
+     "pos": "noun",
+     "en": "hole punch",
+     "fa": "پانچ"
+    },
+    {
+     "id": 960454,
+     "level": "A2",
+     "pos": "noun",
+     "en": "paintbrush",
+     "fa": "قلم‌مو"
+    },
+    {
+     "id": 960455,
+     "level": "A2",
+     "pos": "noun",
+     "en": "protractor",
+     "fa": "نقاله"
     }
    ]
   },
@@ -3406,6 +3490,195 @@
      "pos": "other",
      "en": "It's a draw.",
      "fa": ""
+    },
+    {
+     "id": 960549,
+     "level": "A2",
+     "pos": "noun",
+     "en": "boxing",
+     "fa": "بوکس"
+    },
+    {
+     "id": 960550,
+     "level": "A2",
+     "pos": "noun",
+     "en": "judo",
+     "fa": "جودو"
+    },
+    {
+     "id": 960551,
+     "level": "A2",
+     "pos": "noun",
+     "en": "cycling",
+     "fa": "دوچرخه‌سواری"
+    },
+    {
+     "id": 960552,
+     "level": "A2",
+     "pos": "noun",
+     "en": "skiing",
+     "fa": "اسکی"
+    },
+    {
+     "id": 960553,
+     "level": "A2",
+     "pos": "noun",
+     "en": "skating",
+     "fa": "اسکیت"
+    },
+    {
+     "id": 960554,
+     "level": "A2",
+     "pos": "noun",
+     "en": "weightlifting",
+     "fa": "وزنه‌برداری"
+    },
+    {
+     "id": 960555,
+     "level": "A2",
+     "pos": "noun",
+     "en": "archery",
+     "fa": "تیراندازی با کمان"
+    },
+    {
+     "id": 960556,
+     "level": "A2",
+     "pos": "noun",
+     "en": "golf",
+     "fa": "گلف"
+    },
+    {
+     "id": 960557,
+     "level": "A2",
+     "pos": "noun",
+     "en": "baseball",
+     "fa": "بیسبال"
+    },
+    {
+     "id": 960558,
+     "level": "A2",
+     "pos": "noun",
+     "en": "cricket",
+     "fa": "کریکت"
+    },
+    {
+     "id": 960559,
+     "level": "A2",
+     "pos": "noun",
+     "en": "hockey",
+     "fa": "هاکی"
+    },
+    {
+     "id": 960560,
+     "level": "A2",
+     "pos": "noun",
+     "en": "handball",
+     "fa": "هندبال"
+    },
+    {
+     "id": 960561,
+     "level": "A2",
+     "pos": "noun",
+     "en": "climbing",
+     "fa": "صخره‌نوردی"
+    },
+    {
+     "id": 960562,
+     "level": "A2",
+     "pos": "noun",
+     "en": "goggles",
+     "fa": "عینک شنا، عینک ایمنی"
+    },
+    {
+     "id": 960563,
+     "level": "A2",
+     "pos": "noun",
+     "en": "jersey",
+     "fa": "پیراهن ورزشی"
+    },
+    {
+     "id": 960564,
+     "level": "A2",
+     "pos": "noun",
+     "en": "goalkeeper",
+     "fa": "دروازه‌بان"
+    },
+    {
+     "id": 960565,
+     "level": "A2",
+     "pos": "noun",
+     "en": "striker",
+     "fa": "مهاجم"
+    },
+    {
+     "id": 960566,
+     "level": "A2",
+     "pos": "noun",
+     "en": "defender",
+     "fa": "مدافع"
+    },
+    {
+     "id": 960567,
+     "level": "A2",
+     "pos": "noun",
+     "en": "penalty",
+     "fa": "پنالتی، جریمه"
+    },
+    {
+     "id": 960568,
+     "level": "A2",
+     "pos": "noun",
+     "en": "tournament",
+     "fa": "مسابقات، تورنمنت"
+    },
+    {
+     "id": 960569,
+     "level": "A2",
+     "pos": "noun",
+     "en": "dumbbell",
+     "fa": "دمبل"
+    },
+    {
+     "id": 960570,
+     "level": "A2",
+     "pos": "noun",
+     "en": "treadmill",
+     "fa": "تردمیل"
+    },
+    {
+     "id": 960571,
+     "level": "A2",
+     "pos": "noun",
+     "en": "yoga mat",
+     "fa": "تشک یوگا"
+    },
+    {
+     "id": 960572,
+     "level": "A2",
+     "pos": "noun",
+     "en": "jump rope",
+     "fa": "طناب زدن"
+    },
+    {
+     "id": 960573,
+     "level": "A2",
+     "pos": "noun",
+     "en": "court",
+     "fa": "زمین (تنیس و…)"
+    },
+    {
+     "id": 960574,
+     "level": "A2",
+     "pos": "noun",
+     "en": "pitch",
+     "fa": "زمین (فوتبال)"
+    },
+    {
+     "id": 960575,
+     "level": "A2",
+     "pos": "noun",
+     "en": "track",
+     "fa": "پیست، مسیر دوومیدانی"
     }
    ]
   },
@@ -3729,6 +4002,132 @@
      "pos": "other",
      "en": "Let's search online.",
      "fa": ""
+    },
+    {
+     "id": 960578,
+     "level": "A2",
+     "pos": "noun",
+     "en": "earbuds",
+     "fa": "ایربادز، هندزفری"
+    },
+    {
+     "id": 960579,
+     "level": "A2",
+     "pos": "noun",
+     "en": "webcam",
+     "fa": "وب‌کم"
+    },
+    {
+     "id": 960580,
+     "level": "A2",
+     "pos": "noun",
+     "en": "mouse",
+     "fa": "ماوس"
+    },
+    {
+     "id": 960581,
+     "level": "A2",
+     "pos": "noun",
+     "en": "scanner",
+     "fa": "اسکنر"
+    },
+    {
+     "id": 960582,
+     "level": "A2",
+     "pos": "noun",
+     "en": "flash drive",
+     "fa": "فلش مموری"
+    },
+    {
+     "id": 960583,
+     "level": "A2",
+     "pos": "noun",
+     "en": "hard drive",
+     "fa": "هارد دیسک"
+    },
+    {
+     "id": 960584,
+     "level": "A2",
+     "pos": "noun",
+     "en": "memory card",
+     "fa": "کارت حافظه"
+    },
+    {
+     "id": 960585,
+     "level": "A2",
+     "pos": "noun",
+     "en": "router",
+     "fa": "مودم، روتر"
+    },
+    {
+     "id": 960586,
+     "level": "A2",
+     "pos": "noun",
+     "en": "browser",
+     "fa": "مرورگر"
+    },
+    {
+     "id": 960587,
+     "level": "A2",
+     "pos": "noun",
+     "en": "notification",
+     "fa": "اعلان"
+    },
+    {
+     "id": 960588,
+     "level": "A2",
+     "pos": "noun",
+     "en": "power bank",
+     "fa": "پاوربانک"
+    },
+    {
+     "id": 960589,
+     "level": "A2",
+     "pos": "noun",
+     "en": "screenshot",
+     "fa": "اسکرین‌شات"
+    },
+    {
+     "id": 960590,
+     "level": "A2",
+     "pos": "verb",
+     "en": "install",
+     "fa": "نصب کردن"
+    },
+    {
+     "id": 960591,
+     "level": "A2",
+     "pos": "verb",
+     "en": "update",
+     "fa": "به‌روزرسانی کردن"
+    },
+    {
+     "id": 960592,
+     "level": "A2",
+     "pos": "verb",
+     "en": "sign up",
+     "fa": "ثبت‌نام کردن"
+    },
+    {
+     "id": 960593,
+     "level": "A2",
+     "pos": "verb",
+     "en": "swipe",
+     "fa": "کشیدن انگشت روی صفحه"
+    },
+    {
+     "id": 960594,
+     "level": "A2",
+     "pos": "verb",
+     "en": "copy",
+     "fa": "کپی کردن"
+    },
+    {
+     "id": 960595,
+     "level": "A2",
+     "pos": "verb",
+     "en": "paste",
+     "fa": "چسباندن"
     }
    ]
   },
@@ -6263,6 +6662,608 @@
      "pos": "noun",
      "en": "gravy",
      "fa": "سس گوشت"
+    },
+    {
+     "id": 960458,
+     "level": "A2",
+     "pos": "noun",
+     "en": "apricot",
+     "fa": "زردآلو"
+    },
+    {
+     "id": 960459,
+     "level": "A2",
+     "pos": "noun",
+     "en": "plum",
+     "fa": "آلو"
+    },
+    {
+     "id": 960460,
+     "level": "A2",
+     "pos": "noun",
+     "en": "pomegranate",
+     "fa": "انار"
+    },
+    {
+     "id": 960461,
+     "level": "A2",
+     "pos": "noun",
+     "en": "fig",
+     "fa": "انجیر"
+    },
+    {
+     "id": 960462,
+     "level": "A2",
+     "pos": "noun",
+     "en": "quince",
+     "fa": "به"
+    },
+    {
+     "id": 960463,
+     "level": "A2",
+     "pos": "noun",
+     "en": "persimmon",
+     "fa": "خرمالو"
+    },
+    {
+     "id": 960464,
+     "level": "A2",
+     "pos": "noun",
+     "en": "mulberry",
+     "fa": "توت"
+    },
+    {
+     "id": 960465,
+     "level": "A2",
+     "pos": "noun",
+     "en": "blueberry",
+     "fa": "بلوبری، زغال‌اخته"
+    },
+    {
+     "id": 960466,
+     "level": "A2",
+     "pos": "noun",
+     "en": "raspberry",
+     "fa": "تمشک"
+    },
+    {
+     "id": 960467,
+     "level": "A2",
+     "pos": "noun",
+     "en": "blackberry",
+     "fa": "شاه‌توت سیاه"
+    },
+    {
+     "id": 960468,
+     "level": "A2",
+     "pos": "noun",
+     "en": "cranberry",
+     "fa": "کرن‌بری"
+    },
+    {
+     "id": 960469,
+     "level": "A2",
+     "pos": "noun",
+     "en": "kiwi",
+     "fa": "کیوی"
+    },
+    {
+     "id": 960470,
+     "level": "A2",
+     "pos": "noun",
+     "en": "pineapple",
+     "fa": "آناناس"
+    },
+    {
+     "id": 960471,
+     "level": "A2",
+     "pos": "noun",
+     "en": "mango",
+     "fa": "انبه"
+    },
+    {
+     "id": 960472,
+     "level": "A2",
+     "pos": "noun",
+     "en": "papaya",
+     "fa": "پاپایا"
+    },
+    {
+     "id": 960473,
+     "level": "A2",
+     "pos": "noun",
+     "en": "coconut",
+     "fa": "نارگیل"
+    },
+    {
+     "id": 960474,
+     "level": "A2",
+     "pos": "noun",
+     "en": "lime",
+     "fa": "لیموترش"
+    },
+    {
+     "id": 960475,
+     "level": "A2",
+     "pos": "noun",
+     "en": "grapefruit",
+     "fa": "گریپ‌فروت"
+    },
+    {
+     "id": 960476,
+     "level": "A2",
+     "pos": "noun",
+     "en": "tangerine",
+     "fa": "نارنگی"
+    },
+    {
+     "id": 960477,
+     "level": "A2",
+     "pos": "noun",
+     "en": "avocado",
+     "fa": "آووکادو"
+    },
+    {
+     "id": 960478,
+     "level": "A2",
+     "pos": "noun",
+     "en": "olive",
+     "fa": "زیتون"
+    },
+    {
+     "id": 960479,
+     "level": "A2",
+     "pos": "noun",
+     "en": "nectarine",
+     "fa": "شلیل"
+    },
+    {
+     "id": 960480,
+     "level": "A2",
+     "pos": "noun",
+     "en": "eggplant",
+     "fa": "بادمجان"
+    },
+    {
+     "id": 960481,
+     "level": "A2",
+     "pos": "noun",
+     "en": "zucchini",
+     "fa": "کدو سبز"
+    },
+    {
+     "id": 960482,
+     "level": "A2",
+     "pos": "noun",
+     "en": "pumpkin",
+     "fa": "کدو تنبل"
+    },
+    {
+     "id": 960483,
+     "level": "A2",
+     "pos": "noun",
+     "en": "radish",
+     "fa": "تربچه"
+    },
+    {
+     "id": 960484,
+     "level": "A2",
+     "pos": "noun",
+     "en": "beetroot",
+     "fa": "چغندر"
+    },
+    {
+     "id": 960485,
+     "level": "A2",
+     "pos": "noun",
+     "en": "turnip",
+     "fa": "شلغم"
+    },
+    {
+     "id": 960486,
+     "level": "A2",
+     "pos": "noun",
+     "en": "cabbage",
+     "fa": "کلم"
+    },
+    {
+     "id": 960487,
+     "level": "A2",
+     "pos": "noun",
+     "en": "cauliflower",
+     "fa": "گل‌کلم"
+    },
+    {
+     "id": 960488,
+     "level": "A2",
+     "pos": "noun",
+     "en": "broccoli",
+     "fa": "بروکلی"
+    },
+    {
+     "id": 960489,
+     "level": "A2",
+     "pos": "noun",
+     "en": "spinach",
+     "fa": "اسفناج"
+    },
+    {
+     "id": 960490,
+     "level": "A2",
+     "pos": "noun",
+     "en": "lettuce",
+     "fa": "کاهو"
+    },
+    {
+     "id": 960491,
+     "level": "A2",
+     "pos": "noun",
+     "en": "celery",
+     "fa": "کرفس"
+    },
+    {
+     "id": 960492,
+     "level": "A2",
+     "pos": "noun",
+     "en": "leek",
+     "fa": "تره"
+    },
+    {
+     "id": 960493,
+     "level": "A2",
+     "pos": "noun",
+     "en": "spring onion",
+     "fa": "پیازچه"
+    },
+    {
+     "id": 960494,
+     "level": "A2",
+     "pos": "noun",
+     "en": "sweet potato",
+     "fa": "سیب‌زمینی شیرین"
+    },
+    {
+     "id": 960495,
+     "level": "A2",
+     "pos": "noun",
+     "en": "pea",
+     "fa": "نخود فرنگی"
+    },
+    {
+     "id": 960496,
+     "level": "A2",
+     "pos": "noun",
+     "en": "lentil",
+     "fa": "عدس"
+    },
+    {
+     "id": 960497,
+     "level": "A2",
+     "pos": "noun",
+     "en": "chickpea",
+     "fa": "نخود"
+    },
+    {
+     "id": 960498,
+     "level": "A2",
+     "pos": "noun",
+     "en": "mushroom",
+     "fa": "قارچ"
+    },
+    {
+     "id": 960499,
+     "level": "A2",
+     "pos": "noun",
+     "en": "chili",
+     "fa": "فلفل تند"
+    },
+    {
+     "id": 960500,
+     "level": "A2",
+     "pos": "noun",
+     "en": "ginger",
+     "fa": "زنجبیل"
+    },
+    {
+     "id": 960501,
+     "level": "A2",
+     "pos": "noun",
+     "en": "parsley",
+     "fa": "جعفری"
+    },
+    {
+     "id": 960502,
+     "level": "A2",
+     "pos": "noun",
+     "en": "coriander",
+     "fa": "گشنیز"
+    },
+    {
+     "id": 960503,
+     "level": "A2",
+     "pos": "noun",
+     "en": "mint",
+     "fa": "نعنا"
+    },
+    {
+     "id": 960504,
+     "level": "A2",
+     "pos": "noun",
+     "en": "dill",
+     "fa": "شوید"
+    },
+    {
+     "id": 960505,
+     "level": "A2",
+     "pos": "noun",
+     "en": "basil",
+     "fa": "ریحان"
+    },
+    {
+     "id": 960506,
+     "level": "A2",
+     "pos": "noun",
+     "en": "fenugreek",
+     "fa": "شنبلیله"
+    },
+    {
+     "id": 960507,
+     "level": "A2",
+     "pos": "noun",
+     "en": "saffron",
+     "fa": "زعفران"
+    },
+    {
+     "id": 960508,
+     "level": "A2",
+     "pos": "noun",
+     "en": "cinnamon",
+     "fa": "دارچین"
+    },
+    {
+     "id": 960509,
+     "level": "A2",
+     "pos": "noun",
+     "en": "turmeric",
+     "fa": "زردچوبه"
+    },
+    {
+     "id": 960510,
+     "level": "A2",
+     "pos": "noun",
+     "en": "cumin",
+     "fa": "زیره"
+    },
+    {
+     "id": 960511,
+     "level": "A2",
+     "pos": "noun",
+     "en": "cardamom",
+     "fa": "هل"
+    },
+    {
+     "id": 960512,
+     "level": "A2",
+     "pos": "noun",
+     "en": "sumac",
+     "fa": "سماق"
+    },
+    {
+     "id": 960513,
+     "level": "A2",
+     "pos": "noun",
+     "en": "barberry",
+     "fa": "زرشک"
+    },
+    {
+     "id": 960514,
+     "level": "A2",
+     "pos": "noun",
+     "en": "walnut",
+     "fa": "گردو"
+    },
+    {
+     "id": 960515,
+     "level": "A2",
+     "pos": "noun",
+     "en": "almond",
+     "fa": "بادام"
+    },
+    {
+     "id": 960516,
+     "level": "A2",
+     "pos": "noun",
+     "en": "pistachio",
+     "fa": "پسته"
+    },
+    {
+     "id": 960517,
+     "level": "A2",
+     "pos": "noun",
+     "en": "hazelnut",
+     "fa": "فندق"
+    },
+    {
+     "id": 960518,
+     "level": "A2",
+     "pos": "noun",
+     "en": "peanut",
+     "fa": "بادام‌زمینی"
+    },
+    {
+     "id": 960519,
+     "level": "A2",
+     "pos": "noun",
+     "en": "cashew",
+     "fa": "بادام هندی"
+    },
+    {
+     "id": 960520,
+     "level": "A2",
+     "pos": "noun",
+     "en": "raisin",
+     "fa": "کشمش"
+    },
+    {
+     "id": 960521,
+     "level": "A2",
+     "pos": "noun",
+     "en": "dried fruit",
+     "fa": "میوه‌ی خشک"
+    },
+    {
+     "id": 960522,
+     "level": "A2",
+     "pos": "noun",
+     "en": "kebab",
+     "fa": "کباب"
+    },
+    {
+     "id": 960523,
+     "level": "A2",
+     "pos": "noun",
+     "en": "flatbread",
+     "fa": "نان تخت (لواش، تافتون)"
+    },
+    {
+     "id": 960524,
+     "level": "A2",
+     "pos": "noun",
+     "en": "yogurt",
+     "fa": "ماست"
+    },
+    {
+     "id": 960525,
+     "level": "A2",
+     "pos": "noun",
+     "en": "butter",
+     "fa": "کره"
+    },
+    {
+     "id": 960526,
+     "level": "A2",
+     "pos": "noun",
+     "en": "pastry",
+     "fa": "شیرینی، خمیر شیرینی"
+    },
+    {
+     "id": 960527,
+     "level": "A2",
+     "pos": "noun",
+     "en": "cookie",
+     "fa": "کوکی"
+    },
+    {
+     "id": 960528,
+     "level": "A2",
+     "pos": "noun",
+     "en": "biscuit",
+     "fa": "بیسکویت"
+    },
+    {
+     "id": 960529,
+     "level": "A2",
+     "pos": "noun",
+     "en": "chocolate",
+     "fa": "شکلات"
+    },
+    {
+     "id": 960530,
+     "level": "A2",
+     "pos": "noun",
+     "en": "candy",
+     "fa": "آب‌نبات، شیرینی"
+    },
+    {
+     "id": 960531,
+     "level": "A2",
+     "pos": "noun",
+     "en": "sausage",
+     "fa": "سوسیس"
+    },
+    {
+     "id": 960532,
+     "level": "A2",
+     "pos": "noun",
+     "en": "omelette",
+     "fa": "املت"
+    },
+    {
+     "id": 960533,
+     "level": "A2",
+     "pos": "noun",
+     "en": "pancake",
+     "fa": "پنکیک"
+    },
+    {
+     "id": 960534,
+     "level": "A2",
+     "pos": "noun",
+     "en": "dumpling",
+     "fa": "دامپلینگ، کوفته‌ی خمیری"
+    },
+    {
+     "id": 960535,
+     "level": "A2",
+     "pos": "noun",
+     "en": "hummus",
+     "fa": "حمص"
+    },
+    {
+     "id": 960536,
+     "level": "A2",
+     "pos": "noun",
+     "en": "vinegar",
+     "fa": "سرکه"
+    },
+    {
+     "id": 960537,
+     "level": "A2",
+     "pos": "noun",
+     "en": "pickles",
+     "fa": "ترشی"
+    },
+    {
+     "id": 960538,
+     "level": "A2",
+     "pos": "noun",
+     "en": "ketchup",
+     "fa": "سس کچاپ"
+    },
+    {
+     "id": 960539,
+     "level": "A2",
+     "pos": "noun",
+     "en": "mustard",
+     "fa": "خردل"
+    },
+    {
+     "id": 960540,
+     "level": "A2",
+     "pos": "noun",
+     "en": "mayonnaise",
+     "fa": "مایونز"
+    },
+    {
+     "id": 960541,
+     "level": "A2",
+     "pos": "noun",
+     "en": "cooking oil",
+     "fa": "روغن پخت‌وپز"
+    },
+    {
+     "id": 960542,
+     "level": "A2",
+     "pos": "noun",
+     "en": "yeast",
+     "fa": "خمیرمایه"
+    },
+    {
+     "id": 960543,
+     "level": "A2",
+     "pos": "noun",
+     "en": "baking powder",
+     "fa": "بیکینگ‌پودر"
     }
    ]
   },
@@ -7808,6 +8809,132 @@
      "pos": "noun",
      "en": "leather",
      "fa": "چرم"
+    },
+    {
+     "id": 960404,
+     "level": "A2",
+     "pos": "noun",
+     "en": "raincoat",
+     "fa": "بارانی"
+    },
+    {
+     "id": 960405,
+     "level": "A2",
+     "pos": "noun",
+     "en": "vest",
+     "fa": "جلیقه"
+    },
+    {
+     "id": 960406,
+     "level": "A2",
+     "pos": "noun",
+     "en": "cardigan",
+     "fa": "ژاکت بافتنی"
+    },
+    {
+     "id": 960407,
+     "level": "A2",
+     "pos": "noun",
+     "en": "blouse",
+     "fa": "بلوز"
+    },
+    {
+     "id": 960408,
+     "level": "A2",
+     "pos": "noun",
+     "en": "tracksuit",
+     "fa": "لباس ورزشی، گرمکن"
+    },
+    {
+     "id": 960409,
+     "level": "A2",
+     "pos": "noun",
+     "en": "high heels",
+     "fa": "کفش پاشنه‌بلند"
+    },
+    {
+     "id": 960410,
+     "level": "A2",
+     "pos": "noun",
+     "en": "flip-flops",
+     "fa": "دمپایی انگشتی"
+    },
+    {
+     "id": 960411,
+     "level": "A2",
+     "pos": "noun",
+     "en": "earrings",
+     "fa": "گوشواره"
+    },
+    {
+     "id": 960412,
+     "level": "A2",
+     "pos": "noun",
+     "en": "sunglasses",
+     "fa": "عینک آفتابی"
+    },
+    {
+     "id": 960413,
+     "level": "A2",
+     "pos": "noun",
+     "en": "handbag",
+     "fa": "کیف دستی"
+    },
+    {
+     "id": 960414,
+     "level": "A2",
+     "pos": "noun",
+     "en": "headscarf",
+     "fa": "روسری"
+    },
+    {
+     "id": 960415,
+     "level": "A2",
+     "pos": "noun",
+     "en": "hijab",
+     "fa": "حجاب"
+    },
+    {
+     "id": 960416,
+     "level": "A2",
+     "pos": "noun",
+     "en": "overcoat",
+     "fa": "بالاپوش، پالتو"
+    },
+    {
+     "id": 960417,
+     "level": "A2",
+     "pos": "noun",
+     "en": "bow tie",
+     "fa": "پاپیون"
+    },
+    {
+     "id": 960418,
+     "level": "A2",
+     "pos": "noun",
+     "en": "collar",
+     "fa": "یقه"
+    },
+    {
+     "id": 960419,
+     "level": "A2",
+     "pos": "noun",
+     "en": "sleeve",
+     "fa": "آستین"
+    },
+    {
+     "id": 960420,
+     "level": "A2",
+     "pos": "noun",
+     "en": "zipper",
+     "fa": "زیپ"
+    },
+    {
+     "id": 960421,
+     "level": "A2",
+     "pos": "noun",
+     "en": "hem",
+     "fa": "لبه، لبه‌دوزی"
     }
    ]
   },

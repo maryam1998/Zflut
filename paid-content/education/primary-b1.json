@@ -2856,6 +2856,48 @@
      "pos": "adjective",
      "en": "portable",
      "fa": ""
+    },
+    {
+     "id": 960596,
+     "level": "B1",
+     "pos": "noun",
+     "en": "hardware",
+     "fa": "سخت‌افزار"
+    },
+    {
+     "id": 960597,
+     "level": "B1",
+     "pos": "noun",
+     "en": "cloud storage",
+     "fa": "فضای ابری"
+    },
+    {
+     "id": 960598,
+     "level": "B1",
+     "pos": "noun",
+     "en": "backup",
+     "fa": "پشتیبان‌گیری، نسخه‌ی پشتیبان"
+    },
+    {
+     "id": 960599,
+     "level": "B1",
+     "pos": "noun",
+     "en": "firewall",
+     "fa": "دیوار آتش"
+    },
+    {
+     "id": 960600,
+     "level": "B1",
+     "pos": "noun",
+     "en": "bluetooth",
+     "fa": "بلوتوث"
+    },
+    {
+     "id": 960601,
+     "level": "B1",
+     "pos": "noun",
+     "en": "wifi",
+     "fa": "وای‌فای"
     }
    ]
   },
@@ -6169,6 +6211,125 @@
      "pos": "noun",
      "en": "coupon",
      "fa": ""
+    },
+    {
+     "id": 960422,
+     "level": "B1",
+     "pos": "noun",
+     "en": "fabric",
+     "fa": "پارچه"
+    },
+    {
+     "id": 960423,
+     "level": "B1",
+     "pos": "noun",
+     "en": "cotton",
+     "fa": "پنبه، نخی"
+    },
+    {
+     "id": 960424,
+     "level": "B1",
+     "pos": "noun",
+     "en": "wool",
+     "fa": "پشم"
+    },
+    {
+     "id": 960425,
+     "level": "B1",
+     "pos": "noun",
+     "en": "silk",
+     "fa": "ابریشم"
+    },
+    {
+     "id": 960426,
+     "level": "B1",
+     "pos": "noun",
+     "en": "leather",
+     "fa": "چرم"
+    },
+    {
+     "id": 960427,
+     "level": "B1",
+     "pos": "noun",
+     "en": "denim",
+     "fa": "پارچه‌ی جین"
+    },
+    {
+     "id": 960428,
+     "level": "B1",
+     "pos": "noun",
+     "en": "lace",
+     "fa": "توری، دانتل"
+    },
+    {
+     "id": 960429,
+     "level": "B1",
+     "pos": "noun",
+     "en": "velvet",
+     "fa": "مخمل"
+    },
+    {
+     "id": 960430,
+     "level": "B1",
+     "pos": "noun",
+     "en": "tailor",
+     "fa": "خیاط"
+    },
+    {
+     "id": 960431,
+     "level": "B1",
+     "pos": "noun",
+     "en": "stripe",
+     "fa": "راه‌راه"
+    },
+    {
+     "id": 960432,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "plain",
+     "fa": "ساده"
+    },
+    {
+     "id": 960433,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "baggy",
+     "fa": "گشاد"
+    },
+    {
+     "id": 960434,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "tight",
+     "fa": "تنگ"
+    },
+    {
+     "id": 960435,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "loose",
+     "fa": "گشاد، شل"
+    },
+    {
+     "id": 960436,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "fashionable",
+     "fa": "مدروز، شیک"
+    },
+    {
+     "id": 960437,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "casual",
+     "fa": "غیررسمی، راحت"
+    },
+    {
+     "id": 960438,
+     "level": "B1",
+     "pos": "verb",
+     "en": "alter",
+     "fa": "تغییر دادن (اندازه‌ی لباس)"
     }
    ]
   },
