@@ -836,6 +836,195 @@
      "pos": "noun",
      "en": "weakness",
      "fa": ""
+    },
+    {
+     "id": 960025,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "childish",
+     "fa": "بچگانه"
+    },
+    {
+     "id": 960026,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "childlike",
+     "fa": "کودکانه، معصومانه"
+    },
+    {
+     "id": 960027,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "boyish",
+     "fa": "پسرانه"
+    },
+    {
+     "id": 960028,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "girlish",
+     "fa": "دخترانه"
+    },
+    {
+     "id": 960029,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "babyish",
+     "fa": "بچگانه، لوس"
+    },
+    {
+     "id": 960030,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "immature",
+     "fa": "نابالغ، نابالغانه"
+    },
+    {
+     "id": 960031,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "youthful",
+     "fa": "جوان‌منشانه، جوان"
+    },
+    {
+     "id": 960032,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "feminine",
+     "fa": "زنانه"
+    },
+    {
+     "id": 960033,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "masculine",
+     "fa": "مردانه"
+    },
+    {
+     "id": 960034,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "manly",
+     "fa": "مردانه، مردانه‌وار"
+    },
+    {
+     "id": 960035,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "womanly",
+     "fa": "زنانه، زن‌منشانه"
+    },
+    {
+     "id": 960036,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "ladylike",
+     "fa": "بانوانه، باوقار"
+    },
+    {
+     "id": 960037,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "gentlemanly",
+     "fa": "جنتلمنانه، مؤدبانه"
+    },
+    {
+     "id": 960038,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "effeminate",
+     "fa": "زن‌صفت، زنانه‌نما"
+    },
+    {
+     "id": 960039,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "macho",
+     "fa": "مردنما، زورگو"
+    },
+    {
+     "id": 960040,
+     "level": "B1",
+     "pos": "noun",
+     "en": "tomboy",
+     "fa": "دختر پسرنما"
+    },
+    {
+     "id": 960041,
+     "level": "B1",
+     "pos": "adjective",
+     "en": "unisex",
+     "fa": "یونیسکس (مناسب هر دو جنس)"
+    },
+    {
+     "id": 960042,
+     "level": "B1",
+     "pos": "noun",
+     "en": "gender",
+     "fa": "جنسیت"
+    },
+    {
+     "id": 960043,
+     "level": "B1",
+     "pos": "noun",
+     "en": "male",
+     "fa": "مرد، نر"
+    },
+    {
+     "id": 960044,
+     "level": "B1",
+     "pos": "noun",
+     "en": "female",
+     "fa": "زن، ماده"
+    },
+    {
+     "id": 960045,
+     "level": "B1",
+     "pos": "noun",
+     "en": "womanhood",
+     "fa": "زنانگی، دوران زن‌بودن"
+    },
+    {
+     "id": 960046,
+     "level": "B1",
+     "pos": "noun",
+     "en": "manhood",
+     "fa": "مردانگی، دوران مرد‌بودن"
+    },
+    {
+     "id": 960047,
+     "level": "B1",
+     "pos": "noun",
+     "en": "boyhood",
+     "fa": "دوران پسربچگی"
+    },
+    {
+     "id": 960048,
+     "level": "B1",
+     "pos": "noun",
+     "en": "girlhood",
+     "fa": "دوران دختربچگی"
+    },
+    {
+     "id": 960049,
+     "level": "B1",
+     "pos": "noun",
+     "en": "adulthood",
+     "fa": "بزرگسالی"
+    },
+    {
+     "id": 960050,
+     "level": "B1",
+     "pos": "noun",
+     "en": "adolescence",
+     "fa": "نوجوانی"
+    },
+    {
+     "id": 960051,
+     "level": "B1",
+     "pos": "noun",
+     "en": "adolescent",
+     "fa": "نوجوان"
     }
    ]
   },
@@ -1426,6 +1615,552 @@
      "pos": "noun",
      "en": "side effect",
      "fa": ""
+    },
+    {
+     "id": 960052,
+     "level": "B1",
+     "pos": "noun",
+     "en": "organ",
+     "fa": "عضو (بدن)"
+    },
+    {
+     "id": 960053,
+     "level": "B1",
+     "pos": "noun",
+     "en": "internal organs",
+     "fa": "اندام‌های داخلی"
+    },
+    {
+     "id": 960054,
+     "level": "B1",
+     "pos": "noun",
+     "en": "spleen",
+     "fa": "طحال"
+    },
+    {
+     "id": 960055,
+     "level": "B1",
+     "pos": "noun",
+     "en": "pancreas",
+     "fa": "لوزالمعده"
+    },
+    {
+     "id": 960056,
+     "level": "B1",
+     "pos": "noun",
+     "en": "gallbladder",
+     "fa": "کیسه‌ی صفرا"
+    },
+    {
+     "id": 960057,
+     "level": "B1",
+     "pos": "noun",
+     "en": "bile",
+     "fa": "صفرا"
+    },
+    {
+     "id": 960058,
+     "level": "B1",
+     "pos": "noun",
+     "en": "intestine",
+     "fa": "روده"
+    },
+    {
+     "id": 960059,
+     "level": "B1",
+     "pos": "noun",
+     "en": "small intestine",
+     "fa": "روده‌ی کوچک"
+    },
+    {
+     "id": 960060,
+     "level": "B1",
+     "pos": "noun",
+     "en": "large intestine",
+     "fa": "روده‌ی بزرگ"
+    },
+    {
+     "id": 960061,
+     "level": "B1",
+     "pos": "noun",
+     "en": "colon",
+     "fa": "کولون، روده‌ی بزرگ"
+    },
+    {
+     "id": 960062,
+     "level": "B1",
+     "pos": "noun",
+     "en": "rectum",
+     "fa": "راست‌روده"
+    },
+    {
+     "id": 960063,
+     "level": "B1",
+     "pos": "noun",
+     "en": "bladder",
+     "fa": "مثانه"
+    },
+    {
+     "id": 960064,
+     "level": "B1",
+     "pos": "noun",
+     "en": "esophagus",
+     "fa": "مری"
+    },
+    {
+     "id": 960065,
+     "level": "B1",
+     "pos": "noun",
+     "en": "windpipe",
+     "fa": "نای"
+    },
+    {
+     "id": 960066,
+     "level": "B1",
+     "pos": "noun",
+     "en": "trachea",
+     "fa": "نای"
+    },
+    {
+     "id": 960067,
+     "level": "B1",
+     "pos": "noun",
+     "en": "larynx",
+     "fa": "حنجره"
+    },
+    {
+     "id": 960068,
+     "level": "B1",
+     "pos": "noun",
+     "en": "diaphragm",
+     "fa": "دیافراگم"
+    },
+    {
+     "id": 960069,
+     "level": "B1",
+     "pos": "noun",
+     "en": "artery",
+     "fa": "سرخرگ، شریان"
+    },
+    {
+     "id": 960070,
+     "level": "B1",
+     "pos": "noun",
+     "en": "capillary",
+     "fa": "مویرگ"
+    },
+    {
+     "id": 960071,
+     "level": "B1",
+     "pos": "noun",
+     "en": "aorta",
+     "fa": "آئورت"
+    },
+    {
+     "id": 960072,
+     "level": "B1",
+     "pos": "noun",
+     "en": "blood vessel",
+     "fa": "رگ خونی"
+    },
+    {
+     "id": 960073,
+     "level": "B1",
+     "pos": "noun",
+     "en": "heart valve",
+     "fa": "دریچه‌ی قلب"
+    },
+    {
+     "id": 960074,
+     "level": "B1",
+     "pos": "noun",
+     "en": "tonsil",
+     "fa": "لوزه"
+    },
+    {
+     "id": 960075,
+     "level": "B1",
+     "pos": "noun",
+     "en": "thyroid",
+     "fa": "تیروئید"
+    },
+    {
+     "id": 960076,
+     "level": "B1",
+     "pos": "noun",
+     "en": "gland",
+     "fa": "غده"
+    },
+    {
+     "id": 960077,
+     "level": "B1",
+     "pos": "noun",
+     "en": "appendix",
+     "fa": "آپاندیس"
+    },
+    {
+     "id": 960078,
+     "level": "B1",
+     "pos": "noun",
+     "en": "nerve",
+     "fa": "عصب"
+    },
+    {
+     "id": 960079,
+     "level": "B1",
+     "pos": "noun",
+     "en": "spinal cord",
+     "fa": "نخاع"
+    },
+    {
+     "id": 960080,
+     "level": "B1",
+     "pos": "noun",
+     "en": "skull",
+     "fa": "جمجمه"
+    },
+    {
+     "id": 960081,
+     "level": "B1",
+     "pos": "noun",
+     "en": "rib",
+     "fa": "دنده"
+    },
+    {
+     "id": 960082,
+     "level": "B1",
+     "pos": "noun",
+     "en": "rib cage",
+     "fa": "قفسه‌ی سینه (استخوانی)"
+    },
+    {
+     "id": 960083,
+     "level": "B1",
+     "pos": "noun",
+     "en": "backbone",
+     "fa": "ستون فقرات"
+    },
+    {
+     "id": 960084,
+     "level": "B1",
+     "pos": "noun",
+     "en": "pelvis",
+     "fa": "لگن (استخوان)"
+    },
+    {
+     "id": 960085,
+     "level": "B1",
+     "pos": "noun",
+     "en": "collarbone",
+     "fa": "ترقوه"
+    },
+    {
+     "id": 960086,
+     "level": "B1",
+     "pos": "noun",
+     "en": "shoulder blade",
+     "fa": "کتف"
+    },
+    {
+     "id": 960087,
+     "level": "B1",
+     "pos": "noun",
+     "en": "joint",
+     "fa": "مفصل"
+    },
+    {
+     "id": 960088,
+     "level": "B1",
+     "pos": "noun",
+     "en": "tendon",
+     "fa": "تاندون، زردپی"
+    },
+    {
+     "id": 960089,
+     "level": "B1",
+     "pos": "noun",
+     "en": "ligament",
+     "fa": "رباط"
+    },
+    {
+     "id": 960090,
+     "level": "B1",
+     "pos": "noun",
+     "en": "cartilage",
+     "fa": "غضروف"
+    },
+    {
+     "id": 960091,
+     "level": "B1",
+     "pos": "noun",
+     "en": "bone marrow",
+     "fa": "مغز استخوان"
+    },
+    {
+     "id": 960092,
+     "level": "B1",
+     "pos": "noun",
+     "en": "tissue",
+     "fa": "بافت"
+    },
+    {
+     "id": 960093,
+     "level": "B1",
+     "pos": "noun",
+     "en": "womb",
+     "fa": "رحم"
+    },
+    {
+     "id": 960094,
+     "level": "B1",
+     "pos": "noun",
+     "en": "uterus",
+     "fa": "رحم"
+    },
+    {
+     "id": 960095,
+     "level": "B1",
+     "pos": "noun",
+     "en": "ovary",
+     "fa": "تخمدان"
+    },
+    {
+     "id": 960096,
+     "level": "B1",
+     "pos": "noun",
+     "en": "prostate",
+     "fa": "پروستات"
+    },
+    {
+     "id": 960097,
+     "level": "B1",
+     "pos": "noun",
+     "en": "eyeball",
+     "fa": "کره‌ی چشم"
+    },
+    {
+     "id": 960098,
+     "level": "B1",
+     "pos": "noun",
+     "en": "retina",
+     "fa": "شبکیه"
+    },
+    {
+     "id": 960099,
+     "level": "B1",
+     "pos": "noun",
+     "en": "pupil",
+     "fa": "مردمک"
+    },
+    {
+     "id": 960100,
+     "level": "B1",
+     "pos": "noun",
+     "en": "eardrum",
+     "fa": "پرده‌ی گوش"
+    },
+    {
+     "id": 960101,
+     "level": "B1",
+     "pos": "noun",
+     "en": "nostril",
+     "fa": "سوراخ بینی"
+    },
+    {
+     "id": 960102,
+     "level": "B1",
+     "pos": "noun",
+     "en": "gum",
+     "fa": "لثه"
+    },
+    {
+     "id": 960103,
+     "level": "B1",
+     "pos": "noun",
+     "en": "saliva",
+     "fa": "بزاق، آب دهان"
+    },
+    {
+     "id": 960104,
+     "level": "B1",
+     "pos": "noun",
+     "en": "mucus",
+     "fa": "مخاط"
+    },
+    {
+     "id": 960105,
+     "level": "B1",
+     "pos": "noun",
+     "en": "sweat",
+     "fa": "عرق"
+    },
+    {
+     "id": 960106,
+     "level": "B1",
+     "pos": "noun",
+     "en": "tear",
+     "fa": "اشک"
+    },
+    {
+     "id": 960107,
+     "level": "B1",
+     "pos": "noun",
+     "en": "digestive system",
+     "fa": "دستگاه گوارش"
+    },
+    {
+     "id": 960108,
+     "level": "B1",
+     "pos": "noun",
+     "en": "respiratory system",
+     "fa": "دستگاه تنفسی"
+    },
+    {
+     "id": 960109,
+     "level": "B1",
+     "pos": "noun",
+     "en": "nervous system",
+     "fa": "سیستم عصبی"
+    },
+    {
+     "id": 960110,
+     "level": "B1",
+     "pos": "noun",
+     "en": "immune system",
+     "fa": "سیستم ایمنی"
+    },
+    {
+     "id": 960111,
+     "level": "B1",
+     "pos": "noun",
+     "en": "circulatory system",
+     "fa": "دستگاه گردش خون"
+    },
+    {
+     "id": 960112,
+     "level": "B1",
+     "pos": "noun",
+     "en": "lymph node",
+     "fa": "غده‌ی لنفاوی"
+    },
+    {
+     "id": 960113,
+     "level": "B1",
+     "pos": "noun",
+     "en": "bloodstream",
+     "fa": "جریان خون"
+    },
+    {
+     "id": 960114,
+     "level": "B1",
+     "pos": "noun",
+     "en": "wrinkle",
+     "fa": "چین و چروک"
+    },
+    {
+     "id": 960115,
+     "level": "B1",
+     "pos": "noun",
+     "en": "freckle",
+     "fa": "کک‌ومک"
+    },
+    {
+     "id": 960116,
+     "level": "B1",
+     "pos": "noun",
+     "en": "scar",
+     "fa": "جای زخم"
+    },
+    {
+     "id": 960117,
+     "level": "B1",
+     "pos": "noun",
+     "en": "mole",
+     "fa": "خال"
+    },
+    {
+     "id": 960118,
+     "level": "B1",
+     "pos": "noun",
+     "en": "pore",
+     "fa": "منفذ پوست"
+    },
+    {
+     "id": 960119,
+     "level": "B1",
+     "pos": "noun",
+     "en": "liver",
+     "fa": "جگر"
+    },
+    {
+     "id": 960120,
+     "level": "B1",
+     "pos": "noun",
+     "en": "kidney",
+     "fa": "کلیه"
+    },
+    {
+     "id": 960121,
+     "level": "B1",
+     "pos": "noun",
+     "en": "brain",
+     "fa": "مغز"
+    },
+    {
+     "id": 960122,
+     "level": "B1",
+     "pos": "noun",
+     "en": "lung",
+     "fa": "ریه"
+    },
+    {
+     "id": 960123,
+     "level": "B1",
+     "pos": "noun",
+     "en": "heart",
+     "fa": "قلب"
+    },
+    {
+     "id": 960124,
+     "level": "B1",
+     "pos": "noun",
+     "en": "stomach",
+     "fa": "معده"
+    },
+    {
+     "id": 960125,
+     "level": "B1",
+     "pos": "noun",
+     "en": "vein",
+     "fa": "سیاهرگ، ورید"
+    },
+    {
+     "id": 960126,
+     "level": "B1",
+     "pos": "noun",
+     "en": "muscle",
+     "fa": "ماهیچه"
+    },
+    {
+     "id": 960127,
+     "level": "B1",
+     "pos": "noun",
+     "en": "bone",
+     "fa": "استخوان"
+    },
+    {
+     "id": 960128,
+     "level": "B1",
+     "pos": "noun",
+     "en": "skeleton",
+     "fa": "اسکلت"
+    },
+    {
+     "id": 960129,
+     "level": "B1",
+     "pos": "noun",
+     "en": "blood",
+     "fa": "خون"
     }
    ]
   },

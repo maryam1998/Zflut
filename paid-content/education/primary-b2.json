@@ -13404,6 +13404,34 @@
      "pos": "verb",
      "en": "reconcile",
      "fa": ""
+    },
+    {
+     "id": 960130,
+     "level": "B2",
+     "pos": "noun",
+     "en": "femininity",
+     "fa": "زنانگی"
+    },
+    {
+     "id": 960131,
+     "level": "B2",
+     "pos": "noun",
+     "en": "masculinity",
+     "fa": "مردانگی"
+    },
+    {
+     "id": 960132,
+     "level": "B2",
+     "pos": "noun",
+     "en": "gender role",
+     "fa": "نقش جنسیتی"
+    },
+    {
+     "id": 960133,
+     "level": "B2",
+     "pos": "noun",
+     "en": "stereotype",
+     "fa": "کلیشه، تصور قالبی"
     }
    ]
   },

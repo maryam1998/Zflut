@@ -1897,6 +1897,174 @@
      "pos": "noun",
      "en": "stomach",
      "fa": "معده"
+    },
+    {
+     "id": 960001,
+     "level": "A1",
+     "pos": "noun",
+     "en": "forehead",
+     "fa": "پیشانی"
+    },
+    {
+     "id": 960002,
+     "level": "A1",
+     "pos": "noun",
+     "en": "eyebrow",
+     "fa": "ابرو"
+    },
+    {
+     "id": 960003,
+     "level": "A1",
+     "pos": "noun",
+     "en": "eyelash",
+     "fa": "مژه"
+    },
+    {
+     "id": 960004,
+     "level": "A1",
+     "pos": "noun",
+     "en": "jaw",
+     "fa": "فک"
+    },
+    {
+     "id": 960005,
+     "level": "A1",
+     "pos": "noun",
+     "en": "beard",
+     "fa": "ریش"
+    },
+    {
+     "id": 960006,
+     "level": "A1",
+     "pos": "noun",
+     "en": "moustache",
+     "fa": "سبیل"
+    },
+    {
+     "id": 960007,
+     "level": "A1",
+     "pos": "noun",
+     "en": "thumb",
+     "fa": "انگشت شست"
+    },
+    {
+     "id": 960008,
+     "level": "A1",
+     "pos": "noun",
+     "en": "palm",
+     "fa": "کف دست"
+    },
+    {
+     "id": 960009,
+     "level": "A1",
+     "pos": "noun",
+     "en": "wrist",
+     "fa": "مچ دست"
+    },
+    {
+     "id": 960010,
+     "level": "A1",
+     "pos": "noun",
+     "en": "nail",
+     "fa": "ناخن"
+    },
+    {
+     "id": 960011,
+     "level": "A1",
+     "pos": "noun",
+     "en": "chest",
+     "fa": "سینه"
+    },
+    {
+     "id": 960012,
+     "level": "A1",
+     "pos": "noun",
+     "en": "belly",
+     "fa": "شکم"
+    },
+    {
+     "id": 960013,
+     "level": "A1",
+     "pos": "noun",
+     "en": "waist",
+     "fa": "کمر"
+    },
+    {
+     "id": 960014,
+     "level": "A1",
+     "pos": "noun",
+     "en": "hip",
+     "fa": "لگن"
+    },
+    {
+     "id": 960015,
+     "level": "A1",
+     "pos": "noun",
+     "en": "thigh",
+     "fa": "ران"
+    },
+    {
+     "id": 960016,
+     "level": "A1",
+     "pos": "noun",
+     "en": "ankle",
+     "fa": "مچ پا"
+    },
+    {
+     "id": 960017,
+     "level": "A1",
+     "pos": "noun",
+     "en": "heel",
+     "fa": "پاشنه‌ی پا"
+    },
+    {
+     "id": 960018,
+     "level": "A1",
+     "pos": "noun",
+     "en": "brain",
+     "fa": "مغز"
+    },
+    {
+     "id": 960019,
+     "level": "A1",
+     "pos": "noun",
+     "en": "lung",
+     "fa": "ریه"
+    },
+    {
+     "id": 960020,
+     "level": "A1",
+     "pos": "noun",
+     "en": "liver",
+     "fa": "جگر"
+    },
+    {
+     "id": 960021,
+     "level": "A1",
+     "pos": "noun",
+     "en": "kidney",
+     "fa": "کلیه"
+    },
+    {
+     "id": 960022,
+     "level": "A1",
+     "pos": "noun",
+     "en": "bone",
+     "fa": "استخوان"
+    },
+    {
+     "id": 960023,
+     "level": "A1",
+     "pos": "noun",
+     "en": "muscle",
+     "fa": "ماهیچه"
+    },
+    {
+     "id": 960024,
+     "level": "A1",
+     "pos": "noun",
+     "en": "blood",
+     "fa": "خون"
     }
    ]
   },
