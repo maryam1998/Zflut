@@ -27,6 +27,9 @@ class CategoryItem {
 
   /// اختیاری: اگر داده شود به‌جای «N لغت» در پایینِ کارت نشان داده می‌شود (مثلاً «۶ خط»)
   final String? footerText;
+
+  /// false = روی این کارت دایره‌ی «خوانده‌شد» نشان داده نشود (مثلاً الفبا/تلفظ)
+  final bool canRead;
   const CategoryItem({
     required this.key,
     required this.label,
@@ -34,6 +37,7 @@ class CategoryItem {
     this.free,
     this.read,
     this.footerText,
+    this.canRead = true,
   });
 }
 
@@ -120,7 +124,7 @@ class CategoryGrid extends StatelessWidget {
                 ? kAllCategoriesVisual
                 : categoryVisual(list, it.key!),
             onTap: () => onTap(it.key),
-            showRead: readKeys != null && it.key != null,
+            showRead: readKeys != null && it.key != null && it.canRead,
             isRead: it.key != null && (readKeys?.contains(it.key) ?? false),
             onToggleRead: it.key == null || onToggleRead == null
                 ? null

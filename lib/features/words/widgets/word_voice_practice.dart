@@ -10,6 +10,8 @@ import '../../../core/practice/practice_follow.dart';
 import '../../../core/providers/ai_settings_provider.dart';
 import '../../../core/providers/language_selection_provider.dart';
 import '../../../core/providers/my_dictionary_provider.dart' show wordsTabTopicsProvider;
+import '../../../core/providers/primary_school_provider.dart'
+    show primaryTopicsProvider, primaryTopicKeyOfSid;
 import '../../../core/providers/read_ids_provider.dart';
 import '../../../core/providers/word_sources_provider.dart' show topicReadTarget;
 import '../../../core/providers/speech_provider.dart' show speechControllerProvider;
@@ -173,6 +175,14 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
         final topic = _pc.read(wordsTabTopicsProvider)[_ws[_wi].sid];
         if (topic != null && topic.isNotEmpty) {
           _pc.read(readIdsProvider('words-topics').notifier).markRead([topic]);
+        }
+      } else if (lid.startsWith('words_primary_')) {
+        // 🎒 Education stage: کارتِ موضوع (درصدِ پیشرفت روی کارت)
+        final tk = primaryTopicKeyOfSid(
+            _pc.read(primaryTopicsProvider).valueOrNull ?? const [],
+            _ws[_wi].sid);
+        if (tk != null) {
+          _pc.read(readIdsProvider('primary-topics').notifier).markRead([tk]);
         }
       } else {
         // اسلنگ / Vocabulary in Use

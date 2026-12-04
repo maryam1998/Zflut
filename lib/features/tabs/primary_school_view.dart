@@ -7,6 +7,7 @@ import '../../core/theme/app_theme_colors.dart';
 import '../../core/usage/free_limit.dart';
 import '../../core/usage/pro_status.dart';
 import '../../core/providers/primary_school_provider.dart';
+import '../../core/providers/read_ids_provider.dart';
 import '../../core/providers/words_filter_provider.dart';
 import '../../core/widgets/category_grid.dart';
 import '../alphabet/alphabet_data.dart' show kAlphabetScripts;
@@ -44,6 +45,9 @@ class PrimarySchoolView extends ConsumerWidget {
     final searching = q.isNotEmpty;
     final allOpen = ref.watch(categoryAllOpenProvider('primary'));
     final practice = ref.watch(primaryPracticeOpenProvider);
+    // ✅ تیک و 📊 درصدِ خوانده‌شده (هم با پلیر هم با تمرین ثبت می‌شود)
+    final readIds = ref.watch(readIdsProvider(primaryReadListId(levels)));
+    final topicReadKeys = ref.watch(readIdsProvider('primary-topics'));
     // 🔒 کاربرِ رایگان همیشه فقط شبکه‌ی قفل‌شده را می‌بیند (لیستِ لغات/جستجو ندارد)
     final loadFailed = isPro && async.hasError && topics.isEmpty;
     final gridMode = !isPro ||
@@ -152,6 +156,10 @@ class PrimarySchoolView extends ConsumerWidget {
               ui: ui,
               locked: !isPro,
               showScripts: levels.contains('A1'),
+              readIds: readIds,
+              readKeys: topicReadKeys,
+              onToggleRead: (k) =>
+                  ref.read(readIdsProvider('primary-topics').notifier).toggle(k),
               onTap: (k) {
                 // 🔤 دسته‌ی «الفبا و خط»: محتوای داخلِ اپ است و قفلِ Pro ندارد
                 if (k == _kScriptsKey) {
@@ -266,6 +274,9 @@ List<Widget> _gridSections({
   required bool locked,
   required bool showScripts,
   required ValueChanged<String?> onTap,
+  Set<String> readIds = const <String>{},
+  Set<String>? readKeys,
+  ValueChanged<String>? onToggleRead,
 }) {
   // free = 0 → کارتِ قفل‌شده‌ی طلایی با تعدادِ لغات؛ null = کارتِ عادی (Pro)
   CategoryItem item(PrimaryTopic t) => CategoryItem(
@@ -273,6 +284,9 @@ List<Widget> _gridSections({
         label: t.label(ui),
         total: t.count,
         free: locked ? 0 : null,
+        read: locked
+            ? null
+            : t.words.where((w) => readIds.contains(w.sid)).length,
       );
   final allItem = CategoryItem(
       key: null, label: allLabel, total: allTotal, free: locked ? 0 : null);
@@ -286,6 +300,7 @@ List<Widget> _gridSections({
             key: _kScriptsKey,
             label: AlphaI18n.t(ui, 'tab'),
             total: kAlphabetScripts.length,
+            canRead: false,
             footerText: AlphaI18n.t(ui, 'scriptsCount')
                 .replaceAll('{n}', '${kAlphabetScripts.length}'),
           ),
@@ -294,12 +309,15 @@ List<Widget> _gridSections({
             key: _kPronKey,
             label: AlphaI18n.t(ui, 'pronTab'),
             total: kPronLangs.length,
+            canRead: false,
             footerText: AlphaI18n.t(ui, 'langsCount')
                 .replaceAll('{n}', '${kPronLangs.length}'),
           ),
         for (final t in topics) item(t)
       ],
       onTap: onTap,
+      readKeys: locked ? null : readKeys,
+      onToggleRead: onToggleRead,
     ),
   ];
 }

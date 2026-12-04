@@ -227,3 +227,17 @@ final primaryA1AllWordsProvider = Provider<List<DailyWord>>((ref) {
   }
   return out;
 });
+
+/// شناسه‌ی لیستِ ذخیره‌ی «خوانده‌شده»‌ها در Education stage (همان listIdِ WordListView).
+String primaryReadListId(List<String> levels) =>
+    'words_primary_${levels.join('_').toLowerCase()}';
+
+/// کلیدِ موضوعِ یک لغت در Education stage (null = پیدا نشد).
+String? primaryTopicKeyOfSid(List<PrimaryTopic> topics, String sid) {
+  for (final t in topics) {
+    for (final w in t.words) {
+      if (w.sid == sid) return t.key;
+    }
+  }
+  return null;
+}

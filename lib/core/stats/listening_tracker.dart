@@ -17,7 +17,13 @@ import '../player_sync/playback_origin.dart';
 import '../player_sync/player_sync_provider.dart';
 import '../router/app_router.dart' show appRouterProvider, kRestorableTabs;
 import '../providers/my_dictionary_provider.dart' show wordsTabTopicsProvider;
-import '../providers/primary_school_provider.dart' show wordsStageProvider;
+import '../providers/primary_school_provider.dart'
+    show
+        wordsStageProvider,
+        primaryActiveLevelsProvider,
+        primaryTopicsProvider,
+        primaryReadListId,
+        primaryTopicKeyOfSid;
 import '../providers/read_ids_provider.dart';
 import '../providers/speech_provider.dart';
 import '../providers/word_sources_provider.dart'
@@ -489,11 +495,25 @@ final listeningStatsProvider =
             }
           }
         } else if (c.route == '/words') {
-          // 📊 فقط برای درصدِ پیشرفتِ کارت (تیکِ لغت‌ها را عوض نمی‌کند)
-          ref.read(readIdsProvider('words-seen').notifier).markRead([pt.id!]);
-          final topic = ref.read(wordsTabTopicsProvider)[pt.id!];
-          if (topic != null && topic.isNotEmpty) {
-            ref.read(readIdsProvider('words-topics').notifier).markRead([topic]);
+          if (ref.read(wordsStageProvider) != null) {
+            // 🎒 Education stage: تیکِ لغت + درصدِ کارتِ موضوع (مثلِ تمرین)
+            final lid =
+                primaryReadListId(ref.read(primaryActiveLevelsProvider));
+            ref.read(readIdsProvider(lid).notifier).markRead([pt.id!]);
+            final tk = primaryTopicKeyOfSid(
+                ref.read(primaryTopicsProvider).valueOrNull ?? const [],
+                pt.id!);
+            if (tk != null) {
+              ref.read(readIdsProvider('primary-topics').notifier).markRead([tk]);
+            }
+          } else {
+            // ✅ تیکِ لغت (مثلِ تمرین) + 📊 درصدِ کارتِ موضوع
+            ref.read(readIdsProvider('words').notifier).markRead([pt.id!]);
+            ref.read(readIdsProvider('words-seen').notifier).markRead([pt.id!]);
+            final topic = ref.read(wordsTabTopicsProvider)[pt.id!];
+            if (topic != null && topic.isNotEmpty) {
+              ref.read(readIdsProvider('words-topics').notifier).markRead([topic]);
+            }
           }
         } else if (c.route == '/slang' || c.route == '/vocab-in-use') {
           final isSlang = c.route == '/slang';
@@ -504,7 +524,11 @@ final listeningStatsProvider =
           if (list != null) {
             for (final w in list) {
               if (w.sid != pt.id) continue;
-              // 📊 فقط برای درصدِ پیشرفتِ کارت (تیکِ لغت‌ها را عوض نمی‌کند)
+              // ✅ تیکِ لغت (مثلِ تمرین) + 📊 درصدِ پیشرفتِ کارت
+              ref
+                  .read(readIdsProvider(isSlang ? 'slang' : 'vocab-in-use')
+                      .notifier)
+                  .markRead([w.sid]);
               ref
                   .read(readIdsProvider(isSlang ? 'slang-seen' : 'vocab-seen')
                       .notifier)
