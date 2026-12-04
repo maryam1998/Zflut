@@ -2512,6 +2512,104 @@
      "pos": "noun",
      "en": "meeting",
      "fa": ""
+    },
+    {
+     "id": 960640,
+     "level": "B1",
+     "pos": "noun",
+     "en": "plumbing",
+     "fa": "لوله‌کشی"
+    },
+    {
+     "id": 960641,
+     "level": "B1",
+     "pos": "noun",
+     "en": "bricklayer",
+     "fa": "آجرکار"
+    },
+    {
+     "id": 960642,
+     "level": "B1",
+     "pos": "noun",
+     "en": "welder",
+     "fa": "جوشکار"
+    },
+    {
+     "id": 960643,
+     "level": "B1",
+     "pos": "noun",
+     "en": "locksmith",
+     "fa": "قفل‌ساز"
+    },
+    {
+     "id": 960644,
+     "level": "B1",
+     "pos": "noun",
+     "en": "paramedic",
+     "fa": "امدادگر"
+    },
+    {
+     "id": 960645,
+     "level": "B1",
+     "pos": "noun",
+     "en": "psychologist",
+     "fa": "روان‌شناس"
+    },
+    {
+     "id": 960646,
+     "level": "B1",
+     "pos": "noun",
+     "en": "therapist",
+     "fa": "درمانگر"
+    },
+    {
+     "id": 960647,
+     "level": "B1",
+     "pos": "noun",
+     "en": "physiotherapist",
+     "fa": "فیزیوتراپیست"
+    },
+    {
+     "id": 960648,
+     "level": "B1",
+     "pos": "noun",
+     "en": "midwife",
+     "fa": "ماما"
+    },
+    {
+     "id": 960649,
+     "level": "B1",
+     "pos": "noun",
+     "en": "librarian",
+     "fa": "کتابدار"
+    },
+    {
+     "id": 960650,
+     "level": "B1",
+     "pos": "noun",
+     "en": "lecturer",
+     "fa": "مدرس دانشگاه"
+    },
+    {
+     "id": 960651,
+     "level": "B1",
+     "pos": "noun",
+     "en": "professor",
+     "fa": "استاد دانشگاه"
+    },
+    {
+     "id": 960652,
+     "level": "B1",
+     "pos": "noun",
+     "en": "consultant",
+     "fa": "مشاور"
+    },
+    {
+     "id": 960653,
+     "level": "B1",
+     "pos": "noun",
+     "en": "entrepreneur",
+     "fa": "کارآفرین"
     }
    ]
   },

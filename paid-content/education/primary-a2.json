@@ -2352,6 +2352,125 @@
      "pos": "adjective",
      "en": "tiny",
      "fa": ""
+    },
+    {
+     "id": 960686,
+     "level": "A2",
+     "pos": "noun",
+     "en": "daisy",
+     "fa": "گل مروارید، دیزی"
+    },
+    {
+     "id": 960687,
+     "level": "A2",
+     "pos": "noun",
+     "en": "jasmine",
+     "fa": "یاسمن"
+    },
+    {
+     "id": 960688,
+     "level": "A2",
+     "pos": "noun",
+     "en": "lily",
+     "fa": "سوسن"
+    },
+    {
+     "id": 960689,
+     "level": "A2",
+     "pos": "noun",
+     "en": "violet",
+     "fa": "بنفشه"
+    },
+    {
+     "id": 960690,
+     "level": "A2",
+     "pos": "noun",
+     "en": "moss",
+     "fa": "خزه"
+    },
+    {
+     "id": 960691,
+     "level": "A2",
+     "pos": "noun",
+     "en": "pine",
+     "fa": "کاج"
+    },
+    {
+     "id": 960692,
+     "level": "A2",
+     "pos": "noun",
+     "en": "oak",
+     "fa": "بلوط"
+    },
+    {
+     "id": 960693,
+     "level": "A2",
+     "pos": "noun",
+     "en": "willow",
+     "fa": "بید"
+    },
+    {
+     "id": 960694,
+     "level": "A2",
+     "pos": "noun",
+     "en": "cypress",
+     "fa": "سرو"
+    },
+    {
+     "id": 960695,
+     "level": "A2",
+     "pos": "noun",
+     "en": "plane tree",
+     "fa": "چنار"
+    },
+    {
+     "id": 960696,
+     "level": "A2",
+     "pos": "noun",
+     "en": "palm tree",
+     "fa": "نخل"
+    },
+    {
+     "id": 960697,
+     "level": "A2",
+     "pos": "noun",
+     "en": "bamboo",
+     "fa": "بامبو"
+    },
+    {
+     "id": 960698,
+     "level": "A2",
+     "pos": "noun",
+     "en": "flowerpot",
+     "fa": "گلدان"
+    },
+    {
+     "id": 960699,
+     "level": "A2",
+     "pos": "verb",
+     "en": "wither",
+     "fa": "پژمردن"
+    },
+    {
+     "id": 960700,
+     "level": "A2",
+     "pos": "verb",
+     "en": "sprout",
+     "fa": "جوانه زدن"
+    },
+    {
+     "id": 960701,
+     "level": "A2",
+     "pos": "verb",
+     "en": "water",
+     "fa": "آب دادن"
+    },
+    {
+     "id": 960702,
+     "level": "A2",
+     "pos": "verb",
+     "en": "prune",
+     "fa": "هرس کردن"
     }
    ]
   },
@@ -2556,6 +2675,230 @@
      "pos": "adjective",
      "en": "huge",
      "fa": ""
+    },
+    {
+     "id": 960654,
+     "level": "A2",
+     "pos": "noun",
+     "en": "giraffe",
+     "fa": "زرافه"
+    },
+    {
+     "id": 960655,
+     "level": "A2",
+     "pos": "noun",
+     "en": "zebra",
+     "fa": "گورخر"
+    },
+    {
+     "id": 960656,
+     "level": "A2",
+     "pos": "noun",
+     "en": "hippo",
+     "fa": "اسب آبی"
+    },
+    {
+     "id": 960657,
+     "level": "A2",
+     "pos": "noun",
+     "en": "rhino",
+     "fa": "کرگدن"
+    },
+    {
+     "id": 960658,
+     "level": "A2",
+     "pos": "noun",
+     "en": "leopard",
+     "fa": "پلنگ"
+    },
+    {
+     "id": 960659,
+     "level": "A2",
+     "pos": "noun",
+     "en": "cheetah",
+     "fa": "یوزپلنگ"
+    },
+    {
+     "id": 960660,
+     "level": "A2",
+     "pos": "noun",
+     "en": "squirrel",
+     "fa": "سنجاب"
+    },
+    {
+     "id": 960661,
+     "level": "A2",
+     "pos": "noun",
+     "en": "hedgehog",
+     "fa": "خارپشت"
+    },
+    {
+     "id": 960662,
+     "level": "A2",
+     "pos": "noun",
+     "en": "seal",
+     "fa": "فوک"
+    },
+    {
+     "id": 960663,
+     "level": "A2",
+     "pos": "noun",
+     "en": "octopus",
+     "fa": "هشت‌پا"
+    },
+    {
+     "id": 960664,
+     "level": "A2",
+     "pos": "noun",
+     "en": "jellyfish",
+     "fa": "عروس دریایی"
+    },
+    {
+     "id": 960665,
+     "level": "A2",
+     "pos": "noun",
+     "en": "crab",
+     "fa": "خرچنگ"
+    },
+    {
+     "id": 960666,
+     "level": "A2",
+     "pos": "noun",
+     "en": "snail",
+     "fa": "حلزون"
+    },
+    {
+     "id": 960667,
+     "level": "A2",
+     "pos": "noun",
+     "en": "worm",
+     "fa": "کرم"
+    },
+    {
+     "id": 960668,
+     "level": "A2",
+     "pos": "noun",
+     "en": "mosquito",
+     "fa": "پشه"
+    },
+    {
+     "id": 960669,
+     "level": "A2",
+     "pos": "noun",
+     "en": "cockroach",
+     "fa": "سوسک"
+    },
+    {
+     "id": 960670,
+     "level": "A2",
+     "pos": "noun",
+     "en": "scorpion",
+     "fa": "عقرب"
+    },
+    {
+     "id": 960671,
+     "level": "A2",
+     "pos": "noun",
+     "en": "ladybird",
+     "fa": "کفشدوزک"
+    },
+    {
+     "id": 960672,
+     "level": "A2",
+     "pos": "noun",
+     "en": "dragonfly",
+     "fa": "سنجاقک"
+    },
+    {
+     "id": 960673,
+     "level": "A2",
+     "pos": "noun",
+     "en": "swan",
+     "fa": "قو"
+    },
+    {
+     "id": 960674,
+     "level": "A2",
+     "pos": "noun",
+     "en": "crow",
+     "fa": "کلاغ"
+    },
+    {
+     "id": 960675,
+     "level": "A2",
+     "pos": "noun",
+     "en": "pigeon",
+     "fa": "کبوتر"
+    },
+    {
+     "id": 960676,
+     "level": "A2",
+     "pos": "noun",
+     "en": "sparrow",
+     "fa": "گنجشک"
+    },
+    {
+     "id": 960677,
+     "level": "A2",
+     "pos": "noun",
+     "en": "nightingale",
+     "fa": "بلبل"
+    },
+    {
+     "id": 960678,
+     "level": "A2",
+     "pos": "noun",
+     "en": "peacock",
+     "fa": "طاووس"
+    },
+    {
+     "id": 960679,
+     "level": "A2",
+     "pos": "noun",
+     "en": "goose",
+     "fa": "غاز"
+    },
+    {
+     "id": 960680,
+     "level": "A2",
+     "pos": "noun",
+     "en": "puppy",
+     "fa": "توله‌سگ"
+    },
+    {
+     "id": 960681,
+     "level": "A2",
+     "pos": "noun",
+     "en": "kitten",
+     "fa": "بچه‌گربه"
+    },
+    {
+     "id": 960682,
+     "level": "A2",
+     "pos": "noun",
+     "en": "calf",
+     "fa": "گوساله"
+    },
+    {
+     "id": 960683,
+     "level": "A2",
+     "pos": "noun",
+     "en": "foal",
+     "fa": "کره‌اسب"
+    },
+    {
+     "id": 960684,
+     "level": "A2",
+     "pos": "noun",
+     "en": "herd",
+     "fa": "گله"
+    },
+    {
+     "id": 960685,
+     "level": "A2",
+     "pos": "noun",
+     "en": "flock",
+     "fa": "گله (پرنده، گوسفند)"
     }
    ]
   },
@@ -7538,6 +7881,111 @@
      "pos": "other",
      "en": "How do you travel?",
      "fa": ""
+    },
+    {
+     "id": 960703,
+     "level": "A2",
+     "pos": "noun",
+     "en": "subway",
+     "fa": "مترو"
+    },
+    {
+     "id": 960704,
+     "level": "A2",
+     "pos": "noun",
+     "en": "skateboard",
+     "fa": "اسکیت‌برد"
+    },
+    {
+     "id": 960705,
+     "level": "A2",
+     "pos": "noun",
+     "en": "yacht",
+     "fa": "قایق تفریحی، یات"
+    },
+    {
+     "id": 960706,
+     "level": "A2",
+     "pos": "noun",
+     "en": "canoe",
+     "fa": "قایق پاروی"
+    },
+    {
+     "id": 960707,
+     "level": "A2",
+     "pos": "noun",
+     "en": "headlight",
+     "fa": "چراغ جلو"
+    },
+    {
+     "id": 960708,
+     "level": "A2",
+     "pos": "noun",
+     "en": "windscreen",
+     "fa": "شیشه‌ی جلو"
+    },
+    {
+     "id": 960709,
+     "level": "A2",
+     "pos": "noun",
+     "en": "boot",
+     "fa": "صندوق عقب"
+    },
+    {
+     "id": 960710,
+     "level": "A2",
+     "pos": "noun",
+     "en": "licence plate",
+     "fa": "پلاک ماشین"
+    },
+    {
+     "id": 960711,
+     "level": "A2",
+     "pos": "noun",
+     "en": "driving licence",
+     "fa": "گواهینامه‌ی رانندگی"
+    },
+    {
+     "id": 960712,
+     "level": "A2",
+     "pos": "noun",
+     "en": "diesel",
+     "fa": "گازوئیل"
+    },
+    {
+     "id": 960713,
+     "level": "A2",
+     "pos": "verb",
+     "en": "overtake",
+     "fa": "سبقت گرفتن"
+    },
+    {
+     "id": 960714,
+     "level": "A2",
+     "pos": "verb",
+     "en": "reverse",
+     "fa": "دنده‌عقب رفتن"
+    },
+    {
+     "id": 960715,
+     "level": "A2",
+     "pos": "verb",
+     "en": "fill up",
+     "fa": "باک را پر کردن"
+    },
+    {
+     "id": 960716,
+     "level": "A2",
+     "pos": "verb",
+     "en": "take off",
+     "fa": "بلند شدن (هواپیما)"
+    },
+    {
+     "id": 960717,
+     "level": "A2",
+     "pos": "verb",
+     "en": "land",
+     "fa": "فرود آمدن"
     }
    ]
   },
@@ -9713,6 +10161,153 @@
      "level": "B1",
      "pos": "noun",
      "en": "neighborhood",
+     "fa": "محله"
+    },
+    {
+     "id": 960602,
+     "level": "A2",
+     "pos": "noun",
+     "en": "courthouse",
+     "fa": "دادگاه"
+    },
+    {
+     "id": 960603,
+     "level": "A2",
+     "pos": "noun",
+     "en": "embassy",
+     "fa": "سفارت"
+    },
+    {
+     "id": 960604,
+     "level": "A2",
+     "pos": "noun",
+     "en": "temple",
+     "fa": "معبد"
+    },
+    {
+     "id": 960605,
+     "level": "A2",
+     "pos": "noun",
+     "en": "synagogue",
+     "fa": "کنیسه"
+    },
+    {
+     "id": 960606,
+     "level": "A2",
+     "pos": "noun",
+     "en": "palace",
+     "fa": "کاخ"
+    },
+    {
+     "id": 960607,
+     "level": "A2",
+     "pos": "noun",
+     "en": "tower",
+     "fa": "برج"
+    },
+    {
+     "id": 960608,
+     "level": "A2",
+     "pos": "noun",
+     "en": "skyscraper",
+     "fa": "آسمان‌خراش"
+    },
+    {
+     "id": 960609,
+     "level": "A2",
+     "pos": "noun",
+     "en": "apartment block",
+     "fa": "برج مسکونی"
+    },
+    {
+     "id": 960610,
+     "level": "A2",
+     "pos": "noun",
+     "en": "shopping mall",
+     "fa": "مرکز خرید"
+    },
+    {
+     "id": 960611,
+     "level": "A2",
+     "pos": "noun",
+     "en": "car park",
+     "fa": "پارکینگ"
+    },
+    {
+     "id": 960612,
+     "level": "A2",
+     "pos": "noun",
+     "en": "crossroads",
+     "fa": "چهارراه"
+    },
+    {
+     "id": 960613,
+     "level": "A2",
+     "pos": "noun",
+     "en": "pavement",
+     "fa": "پیاده‌رو"
+    },
+    {
+     "id": 960614,
+     "level": "A2",
+     "pos": "noun",
+     "en": "alley",
+     "fa": "کوچه"
+    },
+    {
+     "id": 960615,
+     "level": "A2",
+     "pos": "noun",
+     "en": "fountain",
+     "fa": "فواره"
+    },
+    {
+     "id": 960616,
+     "level": "A2",
+     "pos": "noun",
+     "en": "statue",
+     "fa": "مجسمه"
+    },
+    {
+     "id": 960617,
+     "level": "A2",
+     "pos": "noun",
+     "en": "monument",
+     "fa": "بنای یادبود"
+    },
+    {
+     "id": 960618,
+     "level": "A2",
+     "pos": "noun",
+     "en": "bazaar",
+     "fa": "بازار سنتی"
+    },
+    {
+     "id": 960619,
+     "level": "A2",
+     "pos": "noun",
+     "en": "barbershop",
+     "fa": "آرایشگاه مردانه"
+    },
+    {
+     "id": 960620,
+     "level": "A2",
+     "pos": "noun",
+     "en": "hair salon",
+     "fa": "آرایشگاه زنانه"
+    },
+    {
+     "id": 960621,
+     "level": "A2",
+     "pos": "noun",
+     "en": "suburb",
+     "fa": "حومه، حاشیه‌ی شهر"
+    },
+    {
+     "id": 960622,
+     "level": "A2",
+     "pos": "noun",
+     "en": "neighbourhood",
      "fa": "محله"
     }
    ]
@@ -13505,6 +14100,125 @@
      "pos": "verb",
      "en": "apply",
      "fa": ""
+    },
+    {
+     "id": 960623,
+     "level": "A2",
+     "pos": "noun",
+     "en": "architect",
+     "fa": "معمار"
+    },
+    {
+     "id": 960624,
+     "level": "A2",
+     "pos": "noun",
+     "en": "surgeon",
+     "fa": "جراح"
+    },
+    {
+     "id": 960625,
+     "level": "A2",
+     "pos": "noun",
+     "en": "painter",
+     "fa": "نقاش (ساختمان)"
+    },
+    {
+     "id": 960626,
+     "level": "A2",
+     "pos": "noun",
+     "en": "fisherman",
+     "fa": "ماهیگیر"
+    },
+    {
+     "id": 960627,
+     "level": "A2",
+     "pos": "noun",
+     "en": "salesperson",
+     "fa": "فروشنده"
+    },
+    {
+     "id": 960628,
+     "level": "A2",
+     "pos": "noun",
+     "en": "secretary",
+     "fa": "منشی"
+    },
+    {
+     "id": 960629,
+     "level": "A2",
+     "pos": "noun",
+     "en": "receptionist",
+     "fa": "مسئول پذیرش"
+    },
+    {
+     "id": 960630,
+     "level": "A2",
+     "pos": "noun",
+     "en": "photographer",
+     "fa": "عکاس"
+    },
+    {
+     "id": 960631,
+     "level": "A2",
+     "pos": "noun",
+     "en": "flight attendant",
+     "fa": "مهماندار هواپیما"
+    },
+    {
+     "id": 960632,
+     "level": "A2",
+     "pos": "noun",
+     "en": "sailor",
+     "fa": "ملوان"
+    },
+    {
+     "id": 960633,
+     "level": "A2",
+     "pos": "noun",
+     "en": "guard",
+     "fa": "نگهبان"
+    },
+    {
+     "id": 960634,
+     "level": "A2",
+     "pos": "noun",
+     "en": "programmer",
+     "fa": "برنامه‌نویس"
+    },
+    {
+     "id": 960635,
+     "level": "A2",
+     "pos": "noun",
+     "en": "researcher",
+     "fa": "پژوهشگر"
+    },
+    {
+     "id": 960636,
+     "level": "A2",
+     "pos": "noun",
+     "en": "translator",
+     "fa": "مترجم"
+    },
+    {
+     "id": 960637,
+     "level": "A2",
+     "pos": "noun",
+     "en": "interpreter",
+     "fa": "مترجم شفاهی"
+    },
+    {
+     "id": 960638,
+     "level": "A2",
+     "pos": "noun",
+     "en": "actor",
+     "fa": "بازیگر"
+    },
+    {
+     "id": 960639,
+     "level": "A2",
+     "pos": "noun",
+     "en": "delivery driver",
+     "fa": "پیک، راننده‌ی تحویل"
     }
    ]
   },
