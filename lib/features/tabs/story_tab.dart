@@ -92,13 +92,13 @@ const List<_Opt> _kContentTypes = [
   _Opt('funny', 'خنده‌دار',
       'a genuinely hilarious, absurd comedy that makes the reader laugh out loud. Start with a normal situation that escalates into a chaotic domino effect. Give the main character a ridiculous obsession or flaw, use snappy deadpan dialogue and one running gag that returns at the end, and finish with a surprising punchline twist. Show the humor through events and dialogue, never say that something is funny, no moral lesson, no cliches; keep the jokes understandable at the given level'),
   _Opt('mystery', 'رازآلود و ترسناک',
-      'a suspenseful, eerie story. Start with a normal setting that slowly turns unsettling, use sensory details (shadows, strange sounds), build tension, and end with an unresolved mystery or an unsettling revelation. Never show the monster or blood directly; let the reader\'s imagination work'),
+      'a genuinely terrifying horror story that gives the reader real chills. Open in a believable, ordinary place and time, then let dread creep in through concrete, specific wrong details (a sound that should not be there, something moved, a figure that is too still, a message from someone who cannot be there). Use sensory detail (cold air, creaking, whispers, the smell of damp, a heartbeat), isolation, a ticking sense of being watched or hunted, and a threat that gets closer scene by scene. Keep the narrator frightened and vulnerable. Include at least one truly frightening moment, and end with a shocking, unsettling final twist or a chilling last line that leaves the reader uneasy. Do not make it cozy, funny, or reassuring, no happy ending, no explaining the scare away; the reader must feel scared, not just curious'),
   _Opt('crime', 'جنایی',
       'a suspenseful crime or mystery story. Focus on the investigation, the discovery of clues, and the solving of the case. Plant one fair clue early that pays off at the end, and give it a logical, satisfying ending. Avoid the cliche of a lineup of suspects'),
   _Opt('scientific', 'علمی',
       'a narrative popular-science explainer. A character meets a scientific concept through an everyday event. Explain the science accurately but simply, using analogies, without sounding like a textbook'),
   _Opt('conversational', 'مکالمه‌ای',
-      'a story told almost entirely through natural dialogue between two characters. No long descriptive paragraphs; reveal the plot and the personalities only through conversation. Format: every paragraph is exactly one turn spoken by one character, and the two characters strictly alternate (first character, second character, first character, ...); no speaker labels, no narration or "he said" tags between turns'),
+      'a REAL everyday spoken conversation between exactly two people (for example two friends, family members, coworkers, or a customer and a shop assistant) about an ordinary daily-life topic such as plans, food, work, a problem, a funny thing that happened, or shopping. It must sound like real people talking, NOT like a story: use natural spoken language, contractions, short turns (usually one or two short sentences), questions and answers, reactions (such as "Really?", "No way!", "Oh, I see"), a few natural fillers (well, you know, so, honestly), and normal everyday expressions and idioms suited to the level. People may interrupt, change the subject slightly, agree, disagree, joke, and ask for repetition. Give the two speakers a clear relationship and a small goal in the conversation, and end naturally the way real chats end. Absolutely no narration, no descriptions, no "he said/she said" tags, no speaker labels, no names as labels (names may appear only inside the speech), no quotation marks, no scene-setting. Format: every paragraph is exactly one turn spoken by one person, and the two speakers strictly alternate (first, second, first, second, ...)'),
   _Opt('philosophical', 'فلسفی',
       'a thought-provoking philosophical reflection. Put a character in a situation that awakens a deep question about life, time, or reality, and end with an open question rather than a final answer'),
   _Opt('metaphysical', 'متافیزیکی',
@@ -658,9 +658,21 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     final ln = _kLengths.firstWhere((l) => l.key == _length);
     final langLabel = _enName(lang);
     final lvHint = _kLevelHints[_level] ?? '';
+    // 🎭 مکالمه‌ای: طول بر حسبِ «نوبتِ گفتن» است (هر پاراگراف = یک نوبت)، نه پاراگرافِ چندجمله‌ای
+    final isConv = _contentType == 'conversational';
+    final convTurns = _length == 'long'
+        ? '28-36'
+        : (_length == 'medium' ? '16-22' : '8-12');
+    final lenLine = isConv
+        ? 'Length: $convTurns turns in total (each turn is its own paragraph and '
+            'has only 1-2 short sentences).\n'
+        : 'Length: ${ln.paragraphs} paragraphs, ${ln.hint}.\n';
     final prompt = 'Write ${ct.prompt} in $langLabel at CEFR level $_level'
         '${lvHint.isEmpty ? '' : ' ($lvHint)'}.\n'
-        'Length: ${ln.paragraphs} paragraphs, ${ln.hint}.\n'
+        'The genre is the most important requirement: it must be unmistakable from '
+        'the very first sentence and fully delivered at any level; simplify only '
+        'the language, never the genre.\n'
+        '$lenLine'
         'Use ALL of these words/phrases at least once, in the given form where '
         'possible (change only tense or plural if the sentence needs it): '
         '${_words.join(', ')}.\n'
