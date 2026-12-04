@@ -3994,8 +3994,17 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
   void _ccToBottom() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || !_ccScroll.hasClients) return;
-      _ccScroll.animateTo(_ccScroll.position.maxScrollExtent,
-          duration: const Duration(milliseconds: 220), curve: Curves.easeOut);
+      // کادر «reverse» است (آنکرِ پایین): آفست ۰ = آخرین جمله. اگر لحظه‌ای دو کادر
+      // (مثلاً تمام‌صفحه + درون‌صفحه) به یک کنترلر وصل باشند، همه را می‌بَرد پایین.
+      for (final pos in List<ScrollPosition>.of(_ccScroll.positions)) {
+        try {
+          if (pos.pixels != 0) {
+            pos.animateTo(0,
+                duration: const Duration(milliseconds: 220),
+                curve: Curves.easeOut);
+          }
+        } catch (_) {}
+      }
     });
   }
 
@@ -4240,6 +4249,9 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
       child: LayoutBuilder(
         builder: (ctx, cons) => SingleChildScrollView(
           controller: _ccScroll,
+          // reverse: هر وقت کادر از نو ساخته شود (جابجاییِ تصویرها، تمام‌صفحه، تمرینِ بعدی)
+          // خودش روی آخرین جمله می‌ماند، نه بالای تاریخچه.
+          reverse: true,
           physics: const BouncingScrollPhysics(),
           child: ConstrainedBox(
             constraints: BoxConstraints(minHeight: cons.maxHeight),
