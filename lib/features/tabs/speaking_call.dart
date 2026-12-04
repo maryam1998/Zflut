@@ -6448,6 +6448,33 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                   ),
                 ),
               ),
+              // ⛶ آیکونِ تمام‌صفحه (فقط با لمس؛ خودکار باز نمی‌شود)
+              if (!widget.listenMode && !_pCam)
+                Positioned(
+                  right: 92,
+                  top: 9,
+                  child: Tooltip(
+                    message: _pFull
+                        ? _tr(context, 'خروج از تمام‌صفحه', 'Exit full screen')
+                        : _tr(context, 'تمام‌صفحه', 'Full screen'),
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: _pFull ? _closePFull : _openPFull,
+                      child: Container(
+                        width: 32,
+                        height: 32,
+                        decoration: const BoxDecoration(
+                            color: Colors.black38, shape: BoxShape.circle),
+                        child: Icon(
+                            _pFull
+                                ? Icons.fullscreen_exit_rounded
+                                : Icons.fullscreen_rounded,
+                            size: 17,
+                            color: Colors.white),
+                      ),
+                    ),
+                  ),
+                ),
               // 🎥 لمسِ کادرِ «تو» = روشن کردنِ دوربین (مثلِ ویدیوکال)
               if (!widget.listenMode && !_pCam)
                 PositionedDirectional(
@@ -6481,7 +6508,6 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     if (_closed || _ended || !mounted || widget.listenMode) return;
     if (_phase == _Phase.ringing || _hintLoading) return;
     final turnOn = !_pCam;
-    if (!turnOn) _closePFull();
     setState(() {
       _pCam = turnOn;
       if (!turnOn) {
@@ -6493,7 +6519,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
   }
 
   void _openPFull({bool listen = false}) {
-    if ((!listen && !_pCam) || _pFull || _closed || _ended || !mounted) return;
+    if (_pFull || _closed || _ended || !mounted) return;
     final nav = Navigator.of(context);
     final route = PageRouteBuilder<void>(
       opaque: true,
@@ -6546,7 +6572,6 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
         onUnavailable: () {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (!mounted || !_pCam) return;
-            _closePFull();
             setState(() {
               _pCam = false;
               _pSelfBig = false;
@@ -6992,7 +7017,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     return ValueListenableBuilder<int>(
       valueListenable: _pTick,
       builder: (ctx, _, __) {
-        if (!mounted || _ended || _closed || !_pCam) {
+        if (!mounted || _ended || _closed || widget.listenMode) {
           return const ColoredBox(color: Colors.black);
         }
         final native = _nativeCode;
@@ -7030,7 +7055,26 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
               child: Column(
                 children: [
                   Expanded(
-                    child: _practiceCamStage(showTr, nativeRtl, full: true),
+                    child: _pCam
+                        ? _practiceCamStage(showTr, nativeRtl, full: true)
+                        : ClipRect(
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  begin: Alignment.topCenter,
+                                  end: Alignment.bottomCenter,
+                                  colors: [
+                                    Color.lerp(widget.persona.colorValue,
+                                        Colors.black, 0.2)!,
+                                    Color.lerp(widget.persona.colorValue,
+                                        Colors.black, 0.72)!,
+                                  ],
+                                ),
+                              ),
+                              child:
+                                  _practiceAvatarStack(showTr, nativeRtl),
+                            ),
+                          ),
                   ),
                   Container(
                     color: Colors.black,
@@ -7107,6 +7151,16 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                                   size: 44,
                                 ),
                               ),
+                            cb(
+                              _pCam
+                                  ? Icons.videocam_rounded
+                                  : Icons.videocam_outlined,
+                              _togglePracticeCam,
+                              bg: _pCam
+                                  ? const Color(0xFFC9A227)
+                                  : const Color(0x33FFFFFF),
+                              size: 44,
+                            ),
                             cb(Icons.fullscreen_exit_rounded, _closePFull,
                                 size: 44),
                           ],
@@ -7203,11 +7257,11 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
               ? (_pFull
                   ? const ColoredBox(color: Color(0xFF111111))
                   : _listenStage(showTr, nativeRtl))
-              : (_pCam
-                  ? (_pFull
-                      ? const ColoredBox(color: Color(0xFF111111))
-                      : _practiceCamStage(showTr, nativeRtl))
-                  : _practiceAvatarStack(showTr, nativeRtl)),
+              : (_pFull
+                  ? const ColoredBox(color: Color(0xFF111111))
+                  : (_pCam
+                      ? _practiceCamStage(showTr, nativeRtl)
+                      : _practiceAvatarStack(showTr, nativeRtl))),
         ),
         const SizedBox(height: 10),
         if (_showTyping && !widget.listenMode) _typingBox(c),
