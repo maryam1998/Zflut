@@ -263,6 +263,11 @@ const Map<String, String> _kSecondaryFa = {
   "Environment and Sustainability": "محیط‌زیست و پایداری",
   "Banking and Everyday Money": "بانک و پول روزمره",
   "Emergencies and Lost Items": "اتفاق اضطراری و وسایل گمشده",
+  "Invitations and Weddings": "دعوت‌ها و عروسی",
+  "Cooking at Home: Small Problems": "آشپزی در خانه: مشکل‌های کوچک",
+  "Tea, Coffee and Meals with Family": "چای، قهوه و غذا با خانواده",
+  "Family News and Hard Times": "خبرهای خانوادگی و روزهای سخت",
+  "Pets and Animal Rules": "حیوانات خانگی و قوانین",
 
   // 🎓 Postgraduate / Doctorate (C2)
   "Doctoral Supervision and Research Funding": "راهنمایی دکتری و تأمین مالی پژوهش",
@@ -400,6 +405,11 @@ const Map<String, List<String>> _kTopicTr = {
   "Environment and Sustainability": ["البيئة والاستدامة", "Umwelt und Nachhaltigkeit", "Medio ambiente y sostenibilidad", "Environnement et durabilité"],
   "Banking and Everyday Money": ["الخدمات المصرفية والمال اليومي", "Bank und Alltagsgeld", "Banco y dinero cotidiano", "Banque et argent au quotidien"],
   "Emergencies and Lost Items": ["حالات الطوارئ والأغراض المفقودة", "Notfälle und verlorene Gegenstände", "Emergencias y objetos perdidos", "Urgences et objets perdus"],
+  "Invitations and Weddings": ["الدعوات وحفلات الزفاف", "Einladungen und Hochzeiten", "Invitaciones y bodas", "Invitations et mariages"],
+  "Cooking at Home: Small Problems": ["الطبخ في المنزل: مشاكل صغيرة", "Kochen zu Hause: kleine Probleme", "Cocinar en casa: pequeños problemas", "Cuisiner à la maison : petits problèmes"],
+  "Tea, Coffee and Meals with Family": ["الشاي والقهوة والوجبات مع العائلة", "Tee, Kaffee und Mahlzeiten mit der Familie", "Té, café y comidas en familia", "Thé, café et repas en famille"],
+  "Family News and Hard Times": ["أخبار العائلة والأوقات الصعبة", "Familiennachrichten und schwere Zeiten", "Noticias familiares y tiempos difíciles", "Nouvelles de la famille et moments difficiles"],
+  "Pets and Animal Rules": ["الحيوانات الأليفة والقوانين", "Haustiere und Regeln", "Mascotas y normas", "Animaux de compagnie et règles"],
   // 🎓 Postgraduate / Doctorate (C2)
   "Doctoral Supervision and Research Funding": ["الإشراف على الدكتوراه وتمويل البحث", "Promotionsbetreuung und Forschungsförderung", "Dirección de tesis doctorales y financiación de la investigación", "Direction de thèse et financement de la recherche"],
   "Peer Review and Academic Publishing": ["مراجعة الأقران والنشر الأكاديمي", "Peer-Review und wissenschaftliches Publizieren", "Revisión por pares y publicación académica", "Évaluation par les pairs et publication académique"],

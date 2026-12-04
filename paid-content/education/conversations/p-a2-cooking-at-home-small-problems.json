@@ -1,0 +1,245 @@
+{
+  "topic": "Cooking at Home: Small Problems",
+  "scenarios": [
+    {
+      "scenario": "What to cook for lunch",
+      "context": "A mother and her daughter decide what to cook.",
+      "speakerA": [
+        {
+          "en": "I don't know what to cook for lunch. Do you have an idea?",
+          "level": "A2"
+        },
+        {
+          "en": "We have rice, chicken and some vegetables.",
+          "level": "A2"
+        },
+        {
+          "en": "OK. Can you bring the pot, please?",
+          "level": "A2"
+        },
+        {
+          "en": "The big one. It's under the table.",
+          "level": "A2"
+        },
+        {
+          "en": "Yes, please. Then cut the onions.",
+          "level": "A2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "What do we have at home? Do we have rice or pasta?",
+          "level": "A2"
+        },
+        {
+          "en": "Let's make chicken and rice. It's easy.",
+          "level": "A2"
+        },
+        {
+          "en": "Which pot? The big one or the small one?",
+          "level": "A2"
+        },
+        {
+          "en": "Here it is. Should I wash the vegetables?",
+          "level": "A2"
+        },
+        {
+          "en": "OK. Lunch will be ready in an hour.",
+          "level": "A2"
+        }
+      ]
+    },
+    {
+      "scenario": "Adding spices",
+      "context": "Two cousins cook together.",
+      "speakerA": [
+        {
+          "en": "The food smells good, but it needs something.",
+          "level": "A2"
+        },
+        {
+          "en": "Cinnamon? I never put it in chicken.",
+          "level": "A2"
+        },
+        {
+          "en": "Like this?",
+          "level": "A2"
+        },
+        {
+          "en": "It smells wonderful now. What about mint?",
+          "level": "A2"
+        },
+        {
+          "en": "OK, I'll use only a few leaves.",
+          "level": "A2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Add a little cinnamon. It makes the food tastier.",
+          "level": "A2"
+        },
+        {
+          "en": "Try it. Just a small spoon.",
+          "level": "A2"
+        },
+        {
+          "en": "Yes, that's perfect. Stir it well.",
+          "level": "A2"
+        },
+        {
+          "en": "Don't put in too much mint. It gets bitter.",
+          "level": "A2"
+        },
+        {
+          "en": "Good. Now taste it.",
+          "level": "A2"
+        }
+      ]
+    },
+    {
+      "scenario": "The food is too salty",
+      "context": "A young man calls his aunt for help.",
+      "speakerA": [
+        {
+          "en": "Oh no! The food is too salty. What can I do?",
+          "level": "A2"
+        },
+        {
+          "en": "A potato? Does that really work?",
+          "level": "A2"
+        },
+        {
+          "en": "Let me try. I'll add water first.",
+          "level": "A2"
+        },
+        {
+          "en": "It's better now. Thank you!",
+          "level": "A2"
+        },
+        {
+          "en": "You're right. I'll remember that.",
+          "level": "A2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Don't worry. You can add some water or a peeled potato.",
+          "level": "A2"
+        },
+        {
+          "en": "Yes, it takes some of the salt. A little yogurt or lemon juice helps, too.",
+          "level": "A2"
+        },
+        {
+          "en": "Good. Taste it again after ten minutes.",
+          "level": "A2"
+        },
+        {
+          "en": "Next time, add the salt slowly and taste as you cook.",
+          "level": "A2"
+        },
+        {
+          "en": "Everybody makes this mistake sometimes.",
+          "level": "A2"
+        }
+      ]
+    },
+    {
+      "scenario": "I'm not a good cook",
+      "context": "Two friends talk in the kitchen.",
+      "speakerA": [
+        {
+          "en": "I'm not good at cooking. My food is never tasty.",
+          "level": "A2"
+        },
+        {
+          "en": "I try, but I always burn something.",
+          "level": "A2"
+        },
+        {
+          "en": "Can you teach me one easy recipe?",
+          "level": "A2"
+        },
+        {
+          "en": "That sounds easy. What do I need?",
+          "level": "A2"
+        },
+        {
+          "en": "I have all of those. When can we start?",
+          "level": "A2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Don't say that. You just need more practice.",
+          "level": "A2"
+        },
+        {
+          "en": "Cook on low heat and don't leave the kitchen.",
+          "level": "A2"
+        },
+        {
+          "en": "Of course. Let's start with an omelette.",
+          "level": "A2"
+        },
+        {
+          "en": "Eggs, salt, a little oil and some tomatoes.",
+          "level": "A2"
+        },
+        {
+          "en": "Right now. Wash your hands and come here.",
+          "level": "A2"
+        }
+      ]
+    },
+    {
+      "scenario": "What's for dinner?",
+      "context": "A husband and wife plan dinner.",
+      "speakerA": [
+        {
+          "en": "What are we having for dinner tonight?",
+          "level": "A2"
+        },
+        {
+          "en": "Yes, it's cold today. What do we need?",
+          "level": "A2"
+        },
+        {
+          "en": "We have onions, but we don't have carrots.",
+          "level": "A2"
+        },
+        {
+          "en": "Anything else?",
+          "level": "A2"
+        },
+        {
+          "en": "OK. Do you need bread?",
+          "level": "A2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I'd like to make soup. Is that OK?",
+          "level": "A2"
+        },
+        {
+          "en": "We need carrots, onions and lentils.",
+          "level": "A2"
+        },
+        {
+          "en": "Then please go to the shop and buy one kilo of carrots.",
+          "level": "A2"
+        },
+        {
+          "en": "Some parsley and a lemon, too.",
+          "level": "A2"
+        },
+        {
+          "en": "Yes, please buy two loaves of bread.",
+          "level": "A2"
+        }
+      ]
+    }
+  ]
+}

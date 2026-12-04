@@ -182,6 +182,21 @@
    "id": "p-a2-using-a-computer-and-the-internet",
    "kind": "primary",
    "topic": "Using a Computer and the Internet"
+  },
+  {
+   "id": "p-a2-invitations-and-weddings",
+   "kind": "primary",
+   "topic": "Invitations and Weddings"
+  },
+  {
+   "id": "p-a2-cooking-at-home-small-problems",
+   "kind": "primary",
+   "topic": "Cooking at Home: Small Problems"
+  },
+  {
+   "id": "p-a2-tea-coffee-and-meals-with-family",
+   "kind": "primary",
+   "topic": "Tea, Coffee and Meals with Family"
   }
  ],
  "topics": {
@@ -851,6 +866,63 @@
    ]
   },
   "Using a Computer and the Internet": {
+   "s": 5,
+   "t": [
+    0,
+    50,
+    0,
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    50,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "Invitations and Weddings": {
+   "s": 5,
+   "t": [
+    0,
+    50,
+    0,
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    50,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "Cooking at Home: Small Problems": {
+   "s": 5,
+   "t": [
+    0,
+    50,
+    0,
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    50,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "Tea, Coffee and Meals with Family": {
    "s": 5,
    "t": [
     0,

@@ -1,0 +1,245 @@
+{
+  "topic": "Pets and Animal Rules",
+  "scenarios": [
+    {
+      "scenario": "Neutering a dog",
+      "context": "Two dog owners talk at the park.",
+      "speakerA": [
+        {
+          "en": "Have you had your dog neutered yet?",
+          "level": "B1"
+        },
+        {
+          "en": "Mine was done when she was six months old. She recovered quickly.",
+          "level": "B1"
+        },
+        {
+          "en": "It cost quite a lot, but it prevents health problems and stops unwanted puppies.",
+          "level": "B1"
+        },
+        {
+          "en": "There are always small risks with an operation, but the vet explained everything. Ask yours.",
+          "level": "B1"
+        },
+        {
+          "en": "Often it does, but training is just as important.",
+          "level": "B1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Not yet. The vet said I should wait until he's about a year old.",
+          "level": "B1"
+        },
+        {
+          "en": "Was it expensive?",
+          "level": "B1"
+        },
+        {
+          "en": "That's a good point. Are there any risks?",
+          "level": "B1"
+        },
+        {
+          "en": "I will. I also read that it can make dogs calmer.",
+          "level": "B1"
+        },
+        {
+          "en": "True. I'll book an appointment this week.",
+          "level": "B1"
+        }
+      ]
+    },
+    {
+      "scenario": "Taking a cat to the beach",
+      "context": "A cat owner asks a friend for advice.",
+      "speakerA": [
+        {
+          "en": "Do you think I can take my cat to the beach this weekend?",
+          "level": "B1"
+        },
+        {
+          "en": "Really? I thought pets were allowed everywhere outdoors.",
+          "level": "B1"
+        },
+        {
+          "en": "Where can I find them?",
+          "level": "B1"
+        },
+        {
+          "en": "Good idea. And if it's allowed, should I use a lead?",
+          "level": "B1"
+        },
+        {
+          "en": "I'll bring water and some shade for her, too.",
+          "level": "B1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I'm not sure. Every country has different rules.",
+          "level": "B1"
+        },
+        {
+          "en": "Not always. Some beaches ban animals in summer, so you should read the local rules.",
+          "level": "B1"
+        },
+        {
+          "en": "On the city council's website, or you could call the tourist office.",
+          "level": "B1"
+        },
+        {
+          "en": "Definitely. Cats get scared easily, and she could run away.",
+          "level": "B1"
+        },
+        {
+          "en": "Good. And clean up after her, whatever the rules say.",
+          "level": "B1"
+        }
+      ]
+    },
+    {
+      "scenario": "Animal cruelty is a crime",
+      "context": "Two people talk about a video they saw online.",
+      "speakerA": [
+        {
+          "en": "Did you see that video of a man hitting his dog?",
+          "level": "B1"
+        },
+        {
+          "en": "Can he really get into trouble for that?",
+          "level": "B1"
+        },
+        {
+          "en": "What happens if someone is caught?",
+          "level": "B1"
+        },
+        {
+          "en": "I think the punishments should be stricter.",
+          "level": "B1"
+        },
+        {
+          "en": "What should we do if we see something like that?",
+          "level": "B1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Yes, it was horrible. Someone should report him.",
+          "level": "B1"
+        },
+        {
+          "en": "Of course. Animal cruelty is a crime in most countries.",
+          "level": "B1"
+        },
+        {
+          "en": "They can be fined or even sent to prison, depending on the law.",
+          "level": "B1"
+        },
+        {
+          "en": "Many people agree. Animals have a right to live without being hurt.",
+          "level": "B1"
+        },
+        {
+          "en": "Call the police or an animal charity, and keep any photos or videos as evidence.",
+          "level": "B1"
+        }
+      ]
+    },
+    {
+      "scenario": "Helping a stray cat in winter",
+      "context": "Two neighbours notice a hungry cat outside.",
+      "speakerA": [
+        {
+          "en": "There's a thin cat outside our building. I think she's hungry.",
+          "level": "B1"
+        },
+        {
+          "en": "I don't think so. She was sleeping under a car.",
+          "level": "B1"
+        },
+        {
+          "en": "Good idea. Should we put it near the door?",
+          "level": "B1"
+        },
+        {
+          "en": "Won't the neighbours complain?",
+          "level": "B1"
+        },
+        {
+          "en": "Thank you for helping. I'd feel terrible if she suffered.",
+          "level": "B1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "It's freezing tonight. Poor thing. Does she have a shelter?",
+          "level": "B1"
+        },
+        {
+          "en": "We could make her a small shelter from a cardboard box and some old blankets.",
+          "level": "B1"
+        },
+        {
+          "en": "Somewhere dry, away from the wind. We can leave some food and water, too.",
+          "level": "B1"
+        },
+        {
+          "en": "Most people will understand. I'll talk to them if there's a problem.",
+          "level": "B1"
+        },
+        {
+          "en": "Me too. Let's go to the shop and buy some cat food.",
+          "level": "B1"
+        }
+      ]
+    },
+    {
+      "scenario": "Adopt, don't abandon",
+      "context": "Two friends talk about a cousin who wants a puppy.",
+      "speakerA": [
+        {
+          "en": "My cousin wants a puppy, but he's never had a pet before.",
+          "level": "B1"
+        },
+        {
+          "en": "That's what I told him. He says he can always give it away if it's too much work.",
+          "level": "B1"
+        },
+        {
+          "en": "I agree. Do you think he should adopt from a shelter instead?",
+          "level": "B1"
+        },
+        {
+          "en": "That's true. I'll suggest he visits a shelter first.",
+          "level": "B1"
+        },
+        {
+          "en": "Maybe he could start by looking after a friend's dog for a weekend.",
+          "level": "B1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "It's a big responsibility. A dog needs food, walks and vet visits for many years.",
+          "level": "B1"
+        },
+        {
+          "en": "That's the wrong attitude. Abandoning an animal on the street is cruel and often illegal.",
+          "level": "B1"
+        },
+        {
+          "en": "Yes, there are many dogs waiting for a home, and some are already trained.",
+          "level": "B1"
+        },
+        {
+          "en": "He should also think about his time and his budget before deciding.",
+          "level": "B1"
+        },
+        {
+          "en": "That's an excellent way to test it. A pet is for life, not just for fun.",
+          "level": "B1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "topic": "Tea, Coffee and Meals with Family",
+  "scenarios": [
+    {
+      "scenario": "Tea or coffee?",
+      "context": "A host talks to a guest at home.",
+      "speakerA": [
+        {
+          "en": "Please make some tea for our guest.",
+          "level": "A2"
+        },
+        {
+          "en": "I like tea, but I drink coffee in the morning.",
+          "level": "A2"
+        },
+        {
+          "en": "Light, please, with no sugar.",
+          "level": "A2"
+        },
+        {
+          "en": "Thank you. It smells nice.",
+          "level": "A2"
+        },
+        {
+          "en": "Yes, please. Do you have lemon?",
+          "level": "A2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Of course. Do you like tea or coffee?",
+          "level": "A2"
+        },
+        {
+          "en": "Do you like strong or light tea?",
+          "level": "A2"
+        },
+        {
+          "en": "Here you are. Be careful, it's hot.",
+          "level": "A2"
+        },
+        {
+          "en": "It's my grandmother's tea. Do you want a biscuit?",
+          "level": "A2"
+        },
+        {
+          "en": "Yes, I'll bring some.",
+          "level": "A2"
+        }
+      ]
+    },
+    {
+      "scenario": "I'm an early riser",
+      "context": "Two colleagues talk about their mornings.",
+      "speakerA": [
+        {
+          "en": "You look fresh today. Did you sleep well?",
+          "level": "A2"
+        },
+        {
+          "en": "At five? That's very early!",
+          "level": "A2"
+        },
+        {
+          "en": "I'm not a morning person. I go to bed late.",
+          "level": "A2"
+        },
+        {
+          "en": "At nine, or at ten on weekends.",
+          "level": "A2"
+        },
+        {
+          "en": "Maybe. I'll try tonight.",
+          "level": "A2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Yes, I did. I'm an early riser. I wake up at five.",
+          "level": "A2"
+        },
+        {
+          "en": "I like the quiet morning. I can read and drink tea.",
+          "level": "A2"
+        },
+        {
+          "en": "When do you wake up?",
+          "level": "A2"
+        },
+        {
+          "en": "Try to go to bed earlier. You'll feel better.",
+          "level": "A2"
+        },
+        {
+          "en": "Good luck!",
+          "level": "A2"
+        }
+      ]
+    },
+    {
+      "scenario": "I don't understand you",
+      "context": "A guest forgets an English word at the table.",
+      "speakerA": [
+        {
+          "en": "Can you pass me the thing on the table?",
+          "level": "A2"
+        },
+        {
+          "en": "The thing for the tea.",
+          "level": "A2"
+        },
+        {
+          "en": "No, the small one. For sugar.",
+          "level": "A2"
+        },
+        {
+          "en": "Thank you. Sorry, I forgot the word.",
+          "level": "A2"
+        },
+        {
+          "en": "Can you pass the sugar, please? Thanks.",
+          "level": "A2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Sorry, I don't understand what you mean. Which thing?",
+          "level": "A2"
+        },
+        {
+          "en": "Do you mean the teapot?",
+          "level": "A2"
+        },
+        {
+          "en": "Oh, the sugar bowl! Here you are.",
+          "level": "A2"
+        },
+        {
+          "en": "It's OK. You can say, \"Can you pass the sugar, please?\"",
+          "level": "A2"
+        },
+        {
+          "en": "You're welcome. Your English is getting better.",
+          "level": "A2"
+        }
+      ]
+    },
+    {
+      "scenario": "Setting the table",
+      "context": "A mother and her son get ready for lunch.",
+      "speakerA": [
+        {
+          "en": "Please bring the plates. Lunch is ready.",
+          "level": "A2"
+        },
+        {
+          "en": "Five. And bring the spoons and glasses, too.",
+          "level": "A2"
+        },
+        {
+          "en": "Yes, he's coming in ten minutes.",
+          "level": "A2"
+        },
+        {
+          "en": "Let's wait for Mum. She's coming soon.",
+          "level": "A2"
+        },
+        {
+          "en": "Thank you. Don't forget the salad.",
+          "level": "A2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "How many plates do I need?",
+          "level": "A2"
+        },
+        {
+          "en": "Is Dad eating with us?",
+          "level": "A2"
+        },
+        {
+          "en": "Do you want to eat now, or do we wait for Mum?",
+          "level": "A2"
+        },
+        {
+          "en": "OK. I'll put the food on the table.",
+          "level": "A2"
+        },
+        {
+          "en": "I won't. It's already in the kitchen.",
+          "level": "A2"
+        }
+      ]
+    },
+    {
+      "scenario": "A busy Sunday",
+      "context": "A father wakes up his teenage son.",
+      "speakerA": [
+        {
+          "en": "Get up! It's nine o'clock.",
+          "level": "A2"
+        },
+        {
+          "en": "No. You have things to do today.",
+          "level": "A2"
+        },
+        {
+          "en": "Wash the dishes, clean your room and help me in the kitchen.",
+          "level": "A2"
+        },
+        {
+          "en": "After that, we can have breakfast together.",
+          "level": "A2"
+        },
+        {
+          "en": "Of course. Hurry up!",
+          "level": "A2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Five more minutes, please.",
+          "level": "A2"
+        },
+        {
+          "en": "What things?",
+          "level": "A2"
+        },
+        {
+          "en": "OK, OK. I'm getting up.",
+          "level": "A2"
+        },
+        {
+          "en": "Can I have tea with milk?",
+          "level": "A2"
+        },
+        {
+          "en": "I'm coming.",
+          "level": "A2"
+        }
+      ]
+    }
+  ]
+}
