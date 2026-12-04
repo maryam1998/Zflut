@@ -2948,6 +2948,19 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
   @override
   void dispose() {
     _closed = true;
+    final fr = _pFullRoute;
+    final fnav = _pNav;
+    _pFullRoute = null;
+    _pNav = null;
+    if (fr != null && fnav != null) {
+      scheduleMicrotask(() {
+        try {
+          if (fr.isActive) fnav.removeRoute(fr);
+        } catch (_) {}
+      });
+    }
+    _pDragN.dispose();
+    _pTick.dispose();
     _pinSub?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     _clock?.cancel();
@@ -3251,6 +3264,11 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     final fn = widget.onToggleListen;
     if (fn == null || _closed || _ended || !mounted) return;
     if (_phase == _Phase.ringing || _hintLoading) return;
+    if (_pCam) {
+      _closePFull();
+      _pCam = false;
+      _pSelfBig = false;
+    }
     if (widget.listenMode && _selfCam) {
       _selfCam = false; // کادرِ دوربین فقط در «فقط گوش بده» است
       _myTurnDone();
@@ -5542,6 +5560,25 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                   ),
                 ),
               ],
+              // 🎥 دوربینِ خودم (ویدیوکالِ واقعی) در تمرینِ معمولی
+              if (!widget.listenMode) ...[
+                const SizedBox(width: 6),
+                Opacity(
+                  opacity: (_phase == _Phase.ringing || _hintLoading) ? 0.45 : 1,
+                  child: _circleBtn(
+                    icon: _pCam
+                        ? Icons.videocam_rounded
+                        : Icons.videocam_outlined,
+                    tip: _pCam
+                        ? _tr(context, 'خاموش‌کردنِ دوربین', 'Camera off')
+                        : _tr(context, 'روشن‌کردنِ دوربین', 'Turn camera on'),
+                    size: 38,
+                    bg: _pCam ? c.gold : c.gold.withOpacity(0.18),
+                    fg: _pCam ? Colors.white : c.gold,
+                    onTap: _togglePracticeCam,
+                  ),
+                ),
+              ],
               // ⇄ جابجایی نقش‌ها (فقط در تمرین)
               if (widget.onSwapRoles != null) ...[
                 const SizedBox(width: 6),
@@ -6166,52 +6203,13 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final c = context.appColors;
+  /// 🧑‍🏫 لایه‌ی اواتار (پس‌زمینه + اسم + زیرنویس + کادرِ «تو»). هم داخلِ صفحه و هم در تمام‌صفحه استفاده می‌شود.
+  Widget _practiceAvatarStack(bool showTr, bool nativeRtl) {
     final p = widget.persona;
     final base = p.colorValue;
     final rec = _phase == _Phase.recording;
-    final canSend = rec || _sendArmed; // 📨 بعد از «ارسال»ِ بی‌صدا، دکمه می‌ماند تا ارسالِ دوم ممکن شود
-    final canMic = _phase == _Phase.ready ||
-        _phase == _Phase.error ||
-        _phase == _Phase.recording ||
-        _phase == _Phase.speaking;
     final photoFace = p.photoFace;
-    // 🔗 تنظیماتِ متن/فونتِ اپ (اندازه، بولد، فاصله‌ها، نوع فونت) → زیرنویسِ تماس هم تغییر کند
-    ref.watch(textPrefsProvider);
-    ref.watch(appPrefsProvider);
-
-    if (_ended) return _endedView(c);
-    if (_cc) WidgetsBinding.instance.addPostFrameCallback((_) => _prefetchTr());
-    final native = _nativeCode;
-    final nativeRtl = const ['fa', 'ar', 'he', 'ur'].contains(native);
-    // 📝 تمرینِ لغات (⇄): زبانِ پنل می‌تواند با زبانِ مادری یکی باشد ولی جمله‌ی مثال انگلیسی است
-    final showTr = native.isNotEmpty &&
-        (native != widget.langCode || widget.isExample != null);
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        // ── «ویدیو» ──
-        Container(
-          key: _videoKey,
-          height: widget.listenMode ? 440 : (_showTyping ? 320 : 440),
-          clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                Color.lerp(base, Colors.black, 0.2)!,
-                Color.lerp(base, Colors.black, 0.72)!,
-              ],
-            ),
-          ),
-          child: widget.listenMode
-              ? _listenStage(showTr, nativeRtl)
-              : Stack(
+    return Stack(
             children: [
               if (photoFace != null) ...[
                 // شخصیتِ عکس‌دار: عکس تمام‌قابِ ویدیو است و لب‌هایش حرکت می‌کند
@@ -6383,7 +6381,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                   child: _ccGlassBody(showTr, nativeRtl),
                 ),
               // تصویرِ «خودت» (در حالتِ گوش‌دادن نیست)
-              if (!widget.listenMode)
+              if (!widget.listenMode && !_pCam)
               PositionedDirectional(
                 end: 10,
                 top: 58,
@@ -6432,8 +6430,621 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                   ),
                 ),
               ),
+              // 🎥 لمسِ کادرِ «تو» = روشن کردنِ دوربین (مثلِ ویدیوکال)
+              if (!widget.listenMode && !_pCam)
+                PositionedDirectional(
+                  end: 10,
+                  top: 58,
+                  width: 62,
+                  height: 82,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: _togglePracticeCam,
+                  ),
+                ),
+            ],
+          );
+  }
+
+  // ───────────── 🎥 تمرینِ معمولی با دوربین (مثلِ ویدیوکالِ واقعی) ─────────────
+  // فقط پیش‌نمایشِ زنده است؛ هیچ‌جا ضبط/ذخیره/ارسال نمی‌شود (enableAudio = false).
+  bool _pCam = false; // دوربین روشن است؟
+  bool _pSelfBig = false; // true: من بزرگ، اواتار کوچک
+  bool _pFull = false; // تمام‌صفحه
+  int _pCorner = 1; // گوشه‌ی کادرِ کوچک: 0 بالا-چپ، 1 بالا-راست، 2 پایین-چپ، 3 پایین-راست
+  final ValueNotifier<Offset?> _pDragN = ValueNotifier<Offset?>(null);
+  final ValueNotifier<int> _pTick = ValueNotifier<int>(0);
+  final GlobalKey _pCamKey = GlobalKey();
+  final GlobalKey _pCamKeyFull = GlobalKey();
+  Route<void>? _pFullRoute;
+  NavigatorState? _pNav;
+
+  void _togglePracticeCam() {
+    if (_closed || _ended || !mounted || widget.listenMode) return;
+    if (_phase == _Phase.ringing || _hintLoading) return;
+    final turnOn = !_pCam;
+    if (!turnOn) _closePFull();
+    setState(() {
+      _pCam = turnOn;
+      if (!turnOn) {
+        _pSelfBig = false;
+        _pDragN.value = null;
+      }
+      _info = '';
+    });
+  }
+
+  void _openPFull() {
+    if (!_pCam || _pFull || _closed || _ended || !mounted) return;
+    final nav = Navigator.of(context);
+    final route = PageRouteBuilder<void>(
+      opaque: true,
+      transitionDuration: const Duration(milliseconds: 180),
+      reverseTransitionDuration: const Duration(milliseconds: 120),
+      pageBuilder: (_, __, ___) => _practiceFullPage(),
+      transitionsBuilder: (_, a, __, child) =>
+          FadeTransition(opacity: a, child: child),
+    );
+    _pNav = nav;
+    _pFullRoute = route;
+    setState(() => _pFull = true);
+    nav.push<void>(route).whenComplete(() {
+      if (identical(_pFullRoute, route)) {
+        _pFullRoute = null;
+        _pNav = null;
+      }
+      if (mounted && _pFull) setState(() => _pFull = false);
+    });
+  }
+
+  void _closePFull() {
+    final r = _pFullRoute;
+    final nav = _pNav;
+    _pFullRoute = null;
+    _pNav = null;
+    if (r != null && nav != null && r.isActive) {
+      try {
+        nav.removeRoute(r);
+      } catch (_) {}
+    }
+    if (_pFull) {
+      if (mounted) {
+        setState(() => _pFull = false);
+      } else {
+        _pFull = false;
+      }
+    }
+  }
+
+  Widget _pSelfView(bool full) => SelfCameraView(
+        key: full ? _pCamKeyFull : _pCamKey,
+        loadingText:
+            _tr(context, 'در حال باز کردن دوربین…', 'Opening camera…'),
+        errorText: _tr(
+            context,
+            'دوربین باز نشد. اجازه‌ی دوربین را در تنظیماتِ گوشی بده.',
+            'Camera unavailable. Allow camera access in settings.'),
+        onUnavailable: () {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (!mounted || !_pCam) return;
+            _closePFull();
+            setState(() {
+              _pCam = false;
+              _pSelfBig = false;
+              _info = _tr(context, 'دوربین در دسترس نیست؛ به اواتار برگشتیم.',
+                  'Camera unavailable; back to the avatar.');
+            });
+          });
+        },
+      );
+
+  /// اواتارِ کوچک (وقتی تصویرِ خودم بزرگ است)
+  Widget _pipAvatar(AiPersona p, Color base) {
+    final photo = p.photoFace;
+    if (photo != null) return RepaintBoundary(child: _photoFace(photo));
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        RepaintBoundary(
+          child: CustomPaint(
+            painter: _CallBackdropPainter(p.id, base,
+                hint:
+                    '${p.role} ${p.scenario} ${p.personality} ${p.name} ${p.emoji}'),
+          ),
+        ),
+        Center(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: SizedBox(width: 200, height: 200, child: _avatar()),
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// تصویرِ خودم تمام‌قاب + اسم/وضعیت/زمان/زیرنویس (وقتی جای اواتار عوض شده)
+  Widget _pSelfBigLayer(Widget selfW, bool showTr, bool nativeRtl) {
+    final showCc = _cc ||
+        (widget.listenLang != null &&
+            (_fixes.isNotEmpty || _practiceTarget != null));
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        const Positioned.fill(child: ColoredBox(color: Color(0xFF111111))),
+        Positioned.fill(child: selfW),
+        Positioned(
+          left: 0,
+          right: 0,
+          top: 0,
+          height: 80,
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Colors.black.withOpacity(0.55), Colors.transparent],
+                ),
+              ),
+            ),
+          ),
+        ),
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: showCc ? _kCcHeight + 40 : 60,
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Colors.transparent, Colors.black.withOpacity(0.6)],
+                ),
+              ),
+            ),
+          ),
+        ),
+        Positioned(
+          left: 14,
+          top: 12,
+          right: 210,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(_tr(context, 'من', 'You'),
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800)),
+              Text(_status(context),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                      color: Colors.white.withOpacity(0.85), fontSize: 11.5)),
             ],
           ),
+        ),
+        Positioned(
+          right: 14,
+          top: 12,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            decoration: BoxDecoration(
+              color: Colors.black38,
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 7,
+                  height: 7,
+                  decoration: const BoxDecoration(
+                      color: Color(0xFFEF4444), shape: BoxShape.circle),
+                ),
+                const SizedBox(width: 5),
+                Text(_clock2(),
+                    style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700)),
+              ],
+            ),
+          ),
+        ),
+        if (showCc)
+          Positioned(
+            left: 14,
+            right: 14,
+            bottom: 10,
+            height: _kCcHeight,
+            child: _ccGlassBody(showTr, nativeRtl),
+          ),
+      ],
+    );
+  }
+
+  /// 🎥 کادرِ ویدیوکال: یک تصویرِ بزرگ + یک کادرِ کوچکِ قابل‌کشیدن؛ لمسِ کادرِ کوچک = جابجاییِ بزرگ/کوچک.
+  Widget _practiceCamStage(bool showTr, bool nativeRtl, {bool full = false}) {
+    final p = widget.persona;
+    final base = p.colorValue;
+    final rec = _phase == _Phase.recording;
+    final selfW = _pSelfView(full);
+    final Widget big = _pSelfBig
+        ? _pSelfBigLayer(selfW, showTr, nativeRtl)
+        : _practiceAvatarStack(showTr, nativeRtl);
+    final Widget small = _pSelfBig ? _pipAvatar(p, base) : selfW;
+    final smallLabel = _pSelfBig ? p.name : _tr(context, 'من', 'You');
+
+    Widget chip(IconData ic, String tip, VoidCallback onTap) => Tooltip(
+          message: tip,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onTap,
+            child: Container(
+              width: 32,
+              height: 32,
+              decoration: const BoxDecoration(
+                  color: Colors.black38, shape: BoxShape.circle),
+              child: Icon(ic, size: 17, color: Colors.white),
+            ),
+          ),
+        );
+
+    return LayoutBuilder(builder: (ctx, cons) {
+      final w = cons.maxWidth;
+      final h = cons.maxHeight;
+      final pw = full ? 118.0 : 104.0;
+      final ph = full ? 158.0 : 140.0;
+      const mx = 10.0;
+      const topGap = 58.0;
+      final bottomGap = _cc ? _kCcHeight + 16 : 14.0;
+      Offset corner(int k) {
+        final left = (k % 2 == 0) ? mx : math.max(mx, w - pw - mx);
+        final top = (k < 2) ? topGap : math.max(topGap, h - ph - bottomGap);
+        return Offset(left, top);
+      }
+
+      return Stack(
+        fit: StackFit.expand,
+        children: [
+          Positioned.fill(child: big),
+          // دکمه‌ها: جابجایی بزرگ/کوچک + تمام‌صفحه + خاموش‌کردنِ دوربین
+          Positioned(
+            right: 92,
+            top: 9,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                chip(
+                    Icons.swap_vert_rounded,
+                    _tr(context, 'جابجایی تصویرها', 'Swap views'),
+                    () => setState(() => _pSelfBig = !_pSelfBig)),
+                const SizedBox(width: 6),
+                chip(
+                    full
+                        ? Icons.fullscreen_exit_rounded
+                        : Icons.fullscreen_rounded,
+                    full
+                        ? _tr(context, 'خروج از تمام‌صفحه', 'Exit full screen')
+                        : _tr(context, 'تمام‌صفحه', 'Full screen'),
+                    full ? _closePFull : _openPFull),
+                const SizedBox(width: 6),
+                chip(Icons.videocam_off_rounded,
+                    _tr(context, 'خاموش‌کردنِ دوربین', 'Camera off'),
+                    _togglePracticeCam),
+              ],
+            ),
+          ),
+          // کادرِ کوچکِ قابل‌کشیدن (در پایان به نزدیک‌ترین گوشه می‌چسبد)
+          ValueListenableBuilder<Offset?>(
+            valueListenable: _pDragN,
+            builder: (_, drag, __) {
+              final pos = drag ?? corner(_pCorner);
+              return AnimatedPositioned(
+                duration: drag == null
+                    ? const Duration(milliseconds: 220)
+                    : Duration.zero,
+                curve: Curves.easeOutCubic,
+                left: pos.dx,
+                top: pos.dy,
+                width: pw,
+                height: ph,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => setState(() => _pSelfBig = !_pSelfBig),
+                  onPanStart: (_) => _pDragN.value = corner(_pCorner),
+                  onPanUpdate: (d) {
+                    final cur = _pDragN.value ?? corner(_pCorner);
+                    _pDragN.value = Offset(
+                      (cur.dx + d.delta.dx).clamp(0.0, math.max(0.0, w - pw)).toDouble(),
+                      (cur.dy + d.delta.dy).clamp(0.0, math.max(0.0, h - ph)).toDouble(),
+                    );
+                  },
+                  onPanEnd: (_) {
+                    final cur = _pDragN.value;
+                    if (cur == null) return;
+                    final ctr = cur + Offset(pw / 2, ph / 2);
+                    var best = _pCorner;
+                    var bd = double.infinity;
+                    for (var k = 0; k < 4; k++) {
+                      final d =
+                          (corner(k) + Offset(pw / 2, ph / 2) - ctr).distance;
+                      if (d < bd) {
+                        bd = d;
+                        best = k;
+                      }
+                    }
+                    _pDragN.value = null;
+                    setState(() => _pCorner = best);
+                  },
+                  onPanCancel: () => _pDragN.value = null,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(
+                          color: rec ? const Color(0xFFEF4444) : Colors.white38,
+                          width: rec ? 2 : 1.2),
+                      boxShadow: const [
+                        BoxShadow(color: Colors.black38, blurRadius: 10)
+                      ],
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(12.5),
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          Positioned.fill(child: small),
+                          Positioned(
+                            left: 0,
+                            right: 0,
+                            bottom: 0,
+                            height: 34,
+                            child: IgnorePointer(
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(
+                                  gradient: LinearGradient(
+                                    begin: Alignment.topCenter,
+                                    end: Alignment.bottomCenter,
+                                    colors: [
+                                      Colors.transparent,
+                                      Colors.black.withOpacity(0.6)
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          Positioned(
+                            left: 8,
+                            right: 8,
+                            bottom: 6,
+                            child: IgnorePointer(
+                              child: Text(smallLabel,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w700)),
+                            ),
+                          ),
+                          if (rec && !_pSelfBig)
+                            Positioned(
+                              left: 8,
+                              right: 8,
+                              bottom: 0,
+                              child: IgnorePointer(
+                                child: ValueListenableBuilder<double>(
+                                  valueListenable: _level,
+                                  builder: (_, v, __) => LinearProgressIndicator(
+                                    value: v,
+                                    minHeight: 3,
+                                    backgroundColor: Colors.white12,
+                                    valueColor: const AlwaysStoppedAnimation(
+                                        Color(0xFF86EFAC)),
+                                  ),
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+        ],
+      );
+    });
+  }
+
+  /// ⛶ صفحه‌ی تمام‌صفحه (مثلِ واتساپ): تصویر + زیرنویس + کنترل‌های اصلی
+  Widget _practiceFullPage() {
+    return ValueListenableBuilder<int>(
+      valueListenable: _pTick,
+      builder: (ctx, _, __) {
+        if (!mounted || _ended || _closed || !_pCam) {
+          return const ColoredBox(color: Colors.black);
+        }
+        final native = _nativeCode;
+        final nativeRtl = const ['fa', 'ar', 'he', 'ur'].contains(native);
+        final showTr = native.isNotEmpty &&
+            (native != widget.langCode || widget.isExample != null);
+        final rec = _phase == _Phase.recording;
+        final canSend = rec || _sendArmed;
+        final canMic = _phase == _Phase.ready ||
+            _phase == _Phase.error ||
+            _phase == _Phase.recording ||
+            _phase == _Phase.speaking;
+        Widget cb(IconData ic, VoidCallback? onTap,
+                {Color bg = const Color(0x33FFFFFF),
+                Color fg = Colors.white,
+                double size = 48}) =>
+            GestureDetector(
+              onTap: onTap,
+              child: Container(
+                width: size,
+                height: size,
+                decoration: BoxDecoration(color: bg, shape: BoxShape.circle),
+                child: Icon(ic, color: fg, size: size * 0.5),
+              ),
+            );
+        return Scaffold(
+          backgroundColor: Colors.black,
+          body: SafeArea(
+            child: Directionality(
+              textDirection: TextDirection.ltr,
+              child: Column(
+                children: [
+                  Expanded(
+                    child: _practiceCamStage(showTr, nativeRtl, full: true),
+                  ),
+                  Container(
+                    color: Colors.black,
+                    padding: const EdgeInsets.fromLTRB(12, 10, 12, 14),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (canSend)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 10),
+                            child: FilledButton.icon(
+                              style: FilledButton.styleFrom(
+                                backgroundColor: const Color(0xFF1B4D45),
+                                foregroundColor: Colors.white,
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 26, vertical: 10),
+                                shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(22)),
+                              ),
+                              onPressed: _sendNow,
+                              icon: const Icon(Icons.send_rounded, size: 18),
+                              label: Text(_tr(context, 'ارسال', 'Send'),
+                                  style: const TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w700)),
+                            ),
+                          ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: [
+                            cb(_muted ? Icons.volume_off : Icons.volume_up, () {
+                              setState(() => _muted = !_muted);
+                              if (_muted) _stopSpeaking();
+                            }),
+                            cb(
+                              _cc
+                                  ? Icons.closed_caption_rounded
+                                  : Icons.closed_caption_outlined,
+                              () {
+                                setState(() => _cc = !_cc);
+                                widget.onCcChanged?.call(_cc);
+                                if (_cc) _ccToBottom();
+                              },
+                              bg: _cc
+                                  ? const Color(0xFFDCFCE7)
+                                  : const Color(0x33FFFFFF),
+                              fg: _cc
+                                  ? const Color(0xFF16A34A)
+                                  : Colors.white,
+                              size: 44,
+                            ),
+                            cb(
+                              rec ? Icons.stop_rounded : Icons.mic,
+                              canMic ? _onMicTap : null,
+                              bg: !canMic
+                                  ? const Color(0x33FFFFFF)
+                                  : rec
+                                      ? const Color(0xFFDC2626)
+                                      : const Color(0xFF1B4D45),
+                              size: 68,
+                            ),
+                            cb(Icons.call_end, () {
+                              _closePFull();
+                              _endCallHere();
+                            },
+                                bg: const Color(0xFFDC2626), size: 52),
+                            cb(Icons.fullscreen_exit_rounded, _closePFull,
+                                size: 44),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.appColors;
+    final p = widget.persona;
+    final base = p.colorValue;
+    final rec = _phase == _Phase.recording;
+    final canSend = rec || _sendArmed; // 📨 بعد از «ارسال»ِ بی‌صدا، دکمه می‌ماند تا ارسالِ دوم ممکن شود
+    final canMic = _phase == _Phase.ready ||
+        _phase == _Phase.error ||
+        _phase == _Phase.recording ||
+        _phase == _Phase.speaking;
+    final photoFace = p.photoFace;
+    // 🔗 تنظیماتِ متن/فونتِ اپ (اندازه، بولد، فاصله‌ها، نوع فونت) → زیرنویسِ تماس هم تغییر کند
+    ref.watch(textPrefsProvider);
+    ref.watch(appPrefsProvider);
+
+    if (_ended) {
+      if (_pFullRoute != null) {
+        WidgetsBinding.instance.addPostFrameCallback((_) => _closePFull());
+      }
+      return _endedView(c);
+    }
+    // ⛶ تمام‌صفحه با هر بازسازیِ پنل تازه می‌شود (وضعیت، زیرنویس، میکروفون)
+    if (_pFull) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _pTick.value++;
+      });
+    }
+    if (_cc) WidgetsBinding.instance.addPostFrameCallback((_) => _prefetchTr());
+    final native = _nativeCode;
+    final nativeRtl = const ['fa', 'ar', 'he', 'ur'].contains(native);
+    // 📝 تمرینِ لغات (⇄): زبانِ پنل می‌تواند با زبانِ مادری یکی باشد ولی جمله‌ی مثال انگلیسی است
+    final showTr = native.isNotEmpty &&
+        (native != widget.langCode || widget.isExample != null);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // ── «ویدیو» ──
+        Container(
+          key: _videoKey,
+          height: widget.listenMode ? 440 : (_showTyping ? 320 : 440),
+          clipBehavior: Clip.antiAlias,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(18),
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color.lerp(base, Colors.black, 0.2)!,
+                Color.lerp(base, Colors.black, 0.72)!,
+              ],
+            ),
+          ),
+          child: widget.listenMode
+              ? _listenStage(showTr, nativeRtl)
+              : (_pCam
+                  ? (_pFull
+                      ? const ColoredBox(color: Color(0xFF111111))
+                      : _practiceCamStage(showTr, nativeRtl))
+                  : _practiceAvatarStack(showTr, nativeRtl)),
         ),
         const SizedBox(height: 10),
         if (_showTyping && !widget.listenMode) _typingBox(c),
