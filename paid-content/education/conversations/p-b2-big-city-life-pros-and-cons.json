@@ -280,6 +280,62 @@
           "level": "B2"
         }
       ]
+    },
+    {
+      "scenario": "Practical kindness in a city",
+      "context": "A new volunteer asks an experienced one how to help.",
+      "speakerA": [
+        {
+          "en": "I'd like to help animals in my neighbourhood, but I don't know where to begin.",
+          "level": "B2"
+        },
+        {
+          "en": "Yes, a few cats live in the car park, and there's a dog that wanders around the market.",
+          "level": "B2"
+        },
+        {
+          "en": "And for the dog?",
+          "level": "B2"
+        },
+        {
+          "en": "What if I see someone hurting an animal?",
+          "level": "B2"
+        },
+        {
+          "en": "Won't some neighbours think I'm making a fuss?",
+          "level": "B2"
+        },
+        {
+          "en": "Perhaps I could set up a small group chat for the building.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Start with what's close to home. Are there stray cats or dogs near your building?",
+          "level": "B2"
+        },
+        {
+          "en": "For the cats, you could build a simple winter shelter from a plastic box and straw, and leave out fresh water every day.",
+          "level": "B2"
+        },
+        {
+          "en": "Contact a local rescue group. They can check whether he's vaccinated and look for a home.",
+          "level": "B2"
+        },
+        {
+          "en": "Document it safely with photos or video, and report it to the police or an animal welfare organisation.",
+          "level": "B2"
+        },
+        {
+          "en": "Some might, but you'll probably find more supporters than you expect. People often care but don't know how to act.",
+          "level": "B2"
+        },
+        {
+          "en": "That's a great idea. Sharing the work makes it easier to keep going in the long run.",
+          "level": "B2"
+        }
+      ]
     }
   ]
 }

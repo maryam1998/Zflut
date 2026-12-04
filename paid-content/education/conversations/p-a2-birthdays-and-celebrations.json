@@ -336,6 +336,150 @@
      "level": "A2"
     }
    ]
+  },
+  {
+   "scenario": "A wedding tonight",
+   "context": "Two neighbours talk in the hallway.",
+   "speakerA": [
+    {
+     "en": "Are you busy this evening?",
+     "level": "A2"
+    },
+    {
+     "en": "Oh, nice! Whose wedding is it?",
+     "level": "A2"
+    },
+    {
+     "en": "How lovely! Is it a big wedding?",
+     "level": "A2"
+    },
+    {
+     "en": "What are you going to wear?",
+     "level": "A2"
+    },
+    {
+     "en": "You'll look beautiful. Have a great time!",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, we're invited to a wedding tonight.",
+     "level": "A2"
+    },
+    {
+     "en": "It's my sister-in-law's wedding. She's my husband's sister.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, about three hundred people are coming.",
+     "level": "A2"
+    },
+    {
+     "en": "I'm going to wear my new blue dress, and my husband will wear a suit.",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you! I'll show you the photos tomorrow.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "Asking about the family",
+   "context": "Two old friends meet in the street.",
+   "speakerA": [
+    {
+     "en": "Hello, Ali! How is your family?",
+     "level": "A2"
+    },
+    {
+     "en": "He's well. He works in Canada now.",
+     "level": "A2"
+    },
+    {
+     "en": "Last year. He calls us every Sunday.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, he got married in June.",
+     "level": "A2"
+    },
+    {
+     "en": "I will. Come and visit us soon.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "They're fine, thank you. How is your brother-in-law?",
+     "level": "A2"
+    },
+    {
+     "en": "Really? When did he go?",
+     "level": "A2"
+    },
+    {
+     "en": "That's nice. Is he married?",
+     "level": "A2"
+    },
+    {
+     "en": "Please say hello to him from me.",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you. I'd love to.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "A wedding gift",
+   "context": "Two colleagues choose a gift for a wedding.",
+   "speakerA": [
+    {
+     "en": "I don't know what to buy for the wedding. Do you have an idea?",
+     "level": "A2"
+    },
+    {
+     "en": "That's a good idea. Or I can give money in a card.",
+     "level": "A2"
+    },
+    {
+     "en": "How much money is OK?",
+     "level": "A2"
+    },
+    {
+     "en": "Good idea. Do I need to wrap the gift?",
+     "level": "A2"
+    },
+    {
+     "en": "OK. Will you help me choose it?",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "What about something for their new home, like a lamp or some plates?",
+     "level": "A2"
+    },
+    {
+     "en": "Many people do that. It's easy, and they can buy what they need.",
+     "level": "A2"
+    },
+    {
+     "en": "It depends. Ask your mother. She knows the family.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, please. Use nice paper and a ribbon.",
+     "level": "A2"
+    },
+    {
+     "en": "Of course. Let's go to the shops this afternoon.",
+     "level": "A2"
+    }
+   ]
   }
  ]
 }

@@ -240,6 +240,54 @@
      "level": "B1"
     }
    ]
+  },
+  {
+   "scenario": "Taking a cat to the beach",
+   "context": "A cat owner asks a friend for advice.",
+   "speakerA": [
+    {
+     "en": "Do you think I can take my cat to the beach this weekend?",
+     "level": "B1"
+    },
+    {
+     "en": "Really? I thought pets were allowed everywhere outdoors.",
+     "level": "B1"
+    },
+    {
+     "en": "Where can I find them?",
+     "level": "B1"
+    },
+    {
+     "en": "Good idea. And if it's allowed, should I use a lead?",
+     "level": "B1"
+    },
+    {
+     "en": "I'll bring water and some shade for her, too.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm not sure. Every country has different rules.",
+     "level": "B1"
+    },
+    {
+     "en": "Not always. Some beaches ban animals in summer, so you should read the local rules.",
+     "level": "B1"
+    },
+    {
+     "en": "On the city council's website, or you could call the tourist office.",
+     "level": "B1"
+    },
+    {
+     "en": "Definitely. Cats get scared easily, and she could run away.",
+     "level": "B1"
+    },
+    {
+     "en": "Good. And clean up after her, whatever the rules say.",
+     "level": "B1"
+    }
+   ]
   }
  ]
 }

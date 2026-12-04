@@ -280,6 +280,174 @@
           "level": "B2"
         }
       ]
+    },
+    {
+      "scenario": "Worth beyond usefulness",
+      "context": "Two friends discuss why people value animals.",
+      "speakerA": [
+        {
+          "en": "I've been wondering why we value animals. Most people only seem to care when an animal is useful, like a guard dog or a farm animal.",
+          "level": "B2"
+        },
+        {
+          "en": "But isn't that a natural attitude? People look after what benefits them.",
+          "level": "B2"
+        },
+        {
+          "en": "That's a fair comparison, although many would say humans and animals are different.",
+          "level": "B2"
+        },
+        {
+          "en": "So the question shouldn't be, \"What good is this animal to me?\"",
+          "level": "B2"
+        },
+        {
+          "en": "That reframes things. A stray cat in the yard is no longer a nuisance but a life with its own interests.",
+          "level": "B2"
+        },
+        {
+          "en": "I can see the logic, even if I'd need time to apply it consistently.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "That's exactly the problem. If worth depends on usefulness, anything that isn't useful becomes disposable.",
+          "level": "B2"
+        },
+        {
+          "en": "Perhaps, but we don't measure human worth that way. We'd be horrified if someone said an elderly person has no value because they can't work.",
+          "level": "B2"
+        },
+        {
+          "en": "They are different, but the capacity to feel fear and pain is shared. That alone is a reason to take their lives seriously.",
+          "level": "B2"
+        },
+        {
+          "en": "Right. It should be, \"Does this creature have the right to live, to feel safe and to avoid unnecessary suffering?\"",
+          "level": "B2"
+        },
+        {
+          "en": "And the same goes for a sparrow searching for food in winter, or a dog with nowhere to shelter.",
+          "level": "B2"
+        },
+        {
+          "en": "Most people do. Moral change usually starts with asking a different question.",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "Suffering we cause",
+      "context": "A student and a volunteer talk about different kinds of harm.",
+      "speakerA": [
+        {
+          "en": "When people talk about animal suffering, I think of cruelty, but it seems to be broader than that.",
+          "level": "B2"
+        },
+        {
+          "en": "And cold is similar, I suppose. A cat with no shelter in winter is suffering because of how we've built our cities.",
+          "level": "B2"
+        },
+        {
+          "en": "Then there's deliberate harm, like hurting an animal for entertainment.",
+          "level": "B2"
+        },
+        {
+          "en": "Abandonment is common, isn't it? People adopt a puppy and leave it on the street when it grows up.",
+          "level": "B2"
+        },
+        {
+          "en": "And what about hunting? Surely some of it is necessary.",
+          "level": "B2"
+        },
+        {
+          "en": "So the line you draw is necessity.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "It is. Hunger is a good example: humans destroy a habitat, and then the animals living there can't find food.",
+          "level": "B2"
+        },
+        {
+          "en": "Yes, and thirst. Birds in summer heatwaves often can't find a drop of water.",
+          "level": "B2"
+        },
+        {
+          "en": "Torture and abuse are the most obvious cases, and abandonment is cruelty, too.",
+          "level": "B2"
+        },
+        {
+          "en": "Sadly, yes. It's a choice that creates years of suffering for a creature that trusted them.",
+          "level": "B2"
+        },
+        {
+          "en": "Where hunting is needed for conservation or survival, that's a different matter. Killing for fun, without necessity, is what I object to.",
+          "level": "B2"
+        },
+        {
+          "en": "Exactly. Not every harm can be avoided, but unnecessary harm can.",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "Natural and avoidable suffering",
+      "context": "Two friends debate how far our responsibility goes.",
+      "speakerA": [
+        {
+          "en": "Nature itself is full of suffering. Animals get sick, hunted and killed. Should we try to stop all of it?",
+          "level": "B2"
+        },
+        {
+          "en": "Then where does our responsibility begin?",
+          "level": "B2"
+        },
+        {
+          "en": "I see. One is part of an ecosystem, the other is a failure of human care.",
+          "level": "B2"
+        },
+        {
+          "en": "That's a low-cost action with a clear benefit.",
+          "level": "B2"
+        },
+        {
+          "en": "That sets a more demanding standard than simply \"don't be cruel\".",
+          "level": "B2"
+        },
+        {
+          "en": "Like putting out water, or supporting a local shelter.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "No, that's neither possible nor sensible. Predators need to eat, and illness is part of life in the wild.",
+          "level": "B2"
+        },
+        {
+          "en": "With suffering that we cause or could easily prevent. There's a big difference between a fox hunting a rabbit and a dog tied up outside all winter.",
+          "level": "B2"
+        },
+        {
+          "en": "Exactly. Take a cat that needs shelter in winter. If we're able to build a small wooden house for it, why would we let it freeze?",
+          "level": "B2"
+        },
+        {
+          "en": "And that's my point. Kindness isn't only about not harming animals; it's about reducing the suffering we're able to prevent.",
+          "level": "B2"
+        },
+        {
+          "en": "It does, but it's realistic. Nobody can fix everything, yet everyone can do something within reach.",
+          "level": "B2"
+        },
+        {
+          "en": "Precisely. Small, consistent actions matter more than perfect intentions.",
+          "level": "B2"
+        }
+      ]
     }
   ]
 }

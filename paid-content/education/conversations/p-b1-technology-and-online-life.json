@@ -240,6 +240,54 @@
      "level": "B1"
     }
    ]
+  },
+  {
+   "scenario": "Check before you share",
+   "context": "Two friends discuss a message about a bank.",
+   "speakerA": [
+    {
+     "en": "Did you hear that the bank is closing all its branches next month?",
+     "level": "B1"
+    },
+    {
+     "en": "A friend sent me a message. Lots of people have forwarded it.",
+     "level": "B1"
+    },
+    {
+     "en": "But what if it's true and people lose money?",
+     "level": "B1"
+    },
+    {
+     "en": "You're right. I'll look at the website now.",
+     "level": "B1"
+    },
+    {
+     "en": "The website says nothing about closures. It's only a rumour.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Where did you read that? It sounds strange.",
+     "level": "B1"
+    },
+    {
+     "en": "That doesn't prove it's true. Please don't pass on information unless you've checked it.",
+     "level": "B1"
+    },
+    {
+     "en": "Then the bank's official website or the news will say so. Wrong information spreads faster than the truth.",
+     "level": "B1"
+    },
+    {
+     "en": "Also try to stay up to date with reliable sources, not just social media.",
+     "level": "B1"
+    },
+    {
+     "en": "Good thing you checked before you told everyone.",
+     "level": "B1"
+    }
+   ]
   }
  ]
 }

@@ -240,6 +240,54 @@
      "level": "B1"
     }
    ]
+  },
+  {
+   "scenario": "Offering tea to a guest",
+   "context": "A host welcomes a visitor from abroad.",
+   "speakerA": [
+    {
+     "en": "Please sit down. I'll make some tea. Do you prefer tea or coffee?",
+     "level": "B1"
+    },
+    {
+     "en": "Strong or light? In my family we usually drink it quite strong, but I can add more water.",
+     "level": "B1"
+    },
+    {
+     "en": "In many homes, yes. Offering tea is the first thing you do when a guest arrives. It's a sign of welcome.",
+     "level": "B1"
+    },
+    {
+     "en": "Then try this. My grandmother taught me to brew it slowly so it keeps its aroma.",
+     "level": "B1"
+    },
+    {
+     "en": "Of course. The secret is to let it rest for a few minutes before pouring.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Tea, please. I only drink coffee in the morning.",
+     "level": "B1"
+    },
+    {
+     "en": "Light is perfect, and no sugar for me. Is it true that people here drink tea all day?",
+     "level": "B1"
+    },
+    {
+     "en": "That's a lovely custom. In my country we usually offer coffee and something sweet.",
+     "level": "B1"
+    },
+    {
+     "en": "It's delicious. Would you tell me how to make it?",
+     "level": "B1"
+    },
+    {
+     "en": "I'll write that down. Thank you for such a warm welcome.",
+     "level": "B1"
+    }
+   ]
   }
  ]
 }

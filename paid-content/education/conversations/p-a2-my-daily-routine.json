@@ -240,6 +240,102 @@
      "level": "A2"
     }
    ]
+  },
+  {
+   "scenario": "I'm an early riser",
+   "context": "Two colleagues talk about their mornings.",
+   "speakerA": [
+    {
+     "en": "You look fresh today. Did you sleep well?",
+     "level": "A2"
+    },
+    {
+     "en": "At five? That's very early!",
+     "level": "A2"
+    },
+    {
+     "en": "I'm not a morning person. I go to bed late.",
+     "level": "A2"
+    },
+    {
+     "en": "At nine, or at ten on weekends.",
+     "level": "A2"
+    },
+    {
+     "en": "Maybe. I'll try tonight.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, I did. I'm an early riser. I wake up at five.",
+     "level": "A2"
+    },
+    {
+     "en": "I like the quiet morning. I can read and drink tea.",
+     "level": "A2"
+    },
+    {
+     "en": "When do you wake up?",
+     "level": "A2"
+    },
+    {
+     "en": "Try to go to bed earlier. You'll feel better.",
+     "level": "A2"
+    },
+    {
+     "en": "Good luck!",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "A busy Sunday",
+   "context": "A father wakes up his teenage son.",
+   "speakerA": [
+    {
+     "en": "Get up! It's nine o'clock.",
+     "level": "A2"
+    },
+    {
+     "en": "No. You have things to do today.",
+     "level": "A2"
+    },
+    {
+     "en": "Wash the dishes, clean your room and help me in the kitchen.",
+     "level": "A2"
+    },
+    {
+     "en": "After that, we can have breakfast together.",
+     "level": "A2"
+    },
+    {
+     "en": "Of course. Hurry up!",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Five more minutes, please.",
+     "level": "A2"
+    },
+    {
+     "en": "What things?",
+     "level": "A2"
+    },
+    {
+     "en": "OK, OK. I'm getting up.",
+     "level": "A2"
+    },
+    {
+     "en": "Can I have tea with milk?",
+     "level": "A2"
+    },
+    {
+     "en": "I'm coming.",
+     "level": "A2"
+    }
+   ]
   }
  ]
 }

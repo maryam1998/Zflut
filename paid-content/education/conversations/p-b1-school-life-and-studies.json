@@ -240,6 +240,54 @@
      "level": "B1"
     }
    ]
+  },
+  {
+   "scenario": "Student loans",
+   "context": "Two university students compare their plans for next year.",
+   "speakerA": [
+    {
+     "en": "Did you get a student loan for next year?",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, I got one last month. It covers the tuition but not living costs.",
+     "level": "B1"
+    },
+    {
+     "en": "It's low while I'm studying, but it starts to rise once I graduate.",
+     "level": "B1"
+    },
+    {
+     "en": "About ten years if I find a decent job. I tried a repayment calculator.",
+     "level": "B1"
+    },
+    {
+     "en": "Good idea. Some universities offer grants for students with good grades or financial need.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I applied, but I'm still waiting. Did you?",
+     "level": "B1"
+    },
+    {
+     "en": "What's the interest rate?",
+     "level": "B1"
+    },
+    {
+     "en": "That's worrying. How long will it take to pay it back?",
+     "level": "B1"
+    },
+    {
+     "en": "I'm thinking of applying for a scholarship, too, so I borrow less.",
+     "level": "B1"
+    },
+    {
+     "en": "I'll visit the financial aid office tomorrow and ask about both.",
+     "level": "B1"
+    }
+   ]
   }
  ]
 }

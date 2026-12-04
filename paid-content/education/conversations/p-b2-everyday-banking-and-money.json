@@ -280,6 +280,62 @@
           "level": "B2"
         }
       ]
+    },
+    {
+      "scenario": "Spotting scams and fraud",
+      "context": "A customer asks a friend about a suspicious email.",
+      "speakerA": [
+        {
+          "en": "I received an email saying my account has been blocked and I must click a link to confirm my details.",
+          "level": "B2"
+        },
+        {
+          "en": "It looks very convincing, though. It has the bank's logo and everything.",
+          "level": "B2"
+        },
+        {
+          "en": "It does say I have twenty-four hours.",
+          "level": "B2"
+        },
+        {
+          "en": "What should I do instead?",
+          "level": "B2"
+        },
+        {
+          "en": "And if I had already entered my details?",
+          "level": "B2"
+        },
+        {
+          "en": "I'll also change my passwords and turn on two-step verification.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Don't click it. That's a classic phishing attempt. Banks never ask for your password by email.",
+          "level": "B2"
+        },
+        {
+          "en": "Logos are easy to copy. Check the sender's address, and look for spelling mistakes or pressure to act immediately.",
+          "level": "B2"
+        },
+        {
+          "en": "That's a common trick. Scammers want you to panic before you think.",
+          "level": "B2"
+        },
+        {
+          "en": "Log in through the bank's official app, or phone the number printed on your card, and forward the email to the bank's fraud team.",
+          "level": "B2"
+        },
+        {
+          "en": "Contact the bank immediately so they can freeze the account and change your credentials.",
+          "level": "B2"
+        },
+        {
+          "en": "Good idea. Staying alert is the best protection against fraud.",
+          "level": "B2"
+        }
+      ]
     }
   ]
 }

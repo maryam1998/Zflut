@@ -280,6 +280,62 @@
           "level": "B2"
         }
       ]
+    },
+    {
+      "scenario": "A measure of civilisation",
+      "context": "Two colleagues discuss progress and responsibility.",
+      "speakerA": [
+        {
+          "en": "I read an interesting claim: a civilisation's progress isn't measured by how much it controls nature, but by whether it can live alongside other creatures without harming them.",
+          "level": "B2"
+        },
+        {
+          "en": "Of course, and nobody is suggesting we stop eating or building. The question is how much harm we accept as normal.",
+          "level": "B2"
+        },
+        {
+          "en": "Right. Better housing for animals, shorter transport times and stricter inspections are all practical steps.",
+          "level": "B2"
+        },
+        {
+          "en": "That's a real tension. Perhaps governments should support farmers during the transition rather than leave them to bear the cost.",
+          "level": "B2"
+        },
+        {
+          "en": "And what about pests? Some animals do cause real damage.",
+          "level": "B2"
+        },
+        {
+          "en": "So the goal is not perfection, but a steady reduction in suffering.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "It's appealing, but isn't it a bit idealistic? Humans need food, land and medicine.",
+          "level": "B2"
+        },
+        {
+          "en": "That's fair. For example, we could improve conditions on farms without ending agriculture.",
+          "level": "B2"
+        },
+        {
+          "en": "But those changes cost money, and many families are already struggling with prices.",
+          "level": "B2"
+        },
+        {
+          "en": "That would be fairer. Otherwise the poorest people pay for a moral shift that everyone benefits from.",
+          "level": "B2"
+        },
+        {
+          "en": "Then humane methods should be the first choice, with harm only when there's no reasonable alternative.",
+          "level": "B2"
+        },
+        {
+          "en": "Yes. I think that's what a mature society looks like: always asking whether harm is truly necessary.",
+          "level": "B2"
+        }
+      ]
     }
   ]
 }

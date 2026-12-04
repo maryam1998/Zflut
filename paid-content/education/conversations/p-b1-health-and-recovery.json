@@ -240,6 +240,150 @@
      "level": "B1"
     }
    ]
+  },
+  {
+   "scenario": "Bad news about a relative",
+   "context": "Two cousins talk after hearing that a relative had an accident.",
+   "speakerA": [
+    {
+     "en": "Have you heard about Hamid? He was in a car accident yesterday.",
+     "level": "B1"
+    },
+    {
+     "en": "He's in hospital. He broke his leg, but the doctors say he'll recover.",
+     "level": "B1"
+    },
+    {
+     "en": "A car ran a red light and hit his car.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, she's with him now. She hasn't slept all night.",
+     "level": "B1"
+    },
+    {
+     "en": "Maybe cook something for the children. I'll call you later with news.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Oh no! Is he all right? How is he now?",
+     "level": "B1"
+    },
+    {
+     "en": "Thank goodness it wasn't worse. What happened exactly?",
+     "level": "B1"
+    },
+    {
+     "en": "That's awful. Does his wife know?",
+     "level": "B1"
+    },
+    {
+     "en": "Poor thing. Is there anything we can do to help?",
+     "level": "B1"
+    },
+    {
+     "en": "Of course. Please keep me updated.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Visiting him in hospital",
+   "context": "Two relatives visit Hamid in hospital.",
+   "speakerA": [
+    {
+     "en": "Hello, Hamid. How are you feeling today?",
+     "level": "B1"
+    },
+    {
+     "en": "We were so worried when we heard. Do the doctors say how long you'll stay?",
+     "level": "B1"
+    },
+    {
+     "en": "That's a long time, but you're in good hands. Do you need anything?",
+     "level": "B1"
+    },
+    {
+     "en": "Of course, I'll bring them tomorrow. Is the food here OK?",
+     "level": "B1"
+    },
+    {
+     "en": "Then I'll ask her to bring you something. You need to eat well to get better.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Better, thanks. The pain isn't as bad as yesterday.",
+     "level": "B1"
+    },
+    {
+     "en": "About ten days, and then I'll need crutches for a while.",
+     "level": "B1"
+    },
+    {
+     "en": "Just my phone charger and a few books, if you can.",
+     "level": "B1"
+    },
+    {
+     "en": "To be honest, it's terrible. I miss my wife's cooking.",
+     "level": "B1"
+    },
+    {
+     "en": "Thank you. It means a lot that you came.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Grit your teeth and keep going",
+   "context": "A friend encourages someone who is struggling.",
+   "speakerA": [
+    {
+     "en": "I can't believe how difficult this month has been. The exercises hurt so much.",
+     "level": "B1"
+    },
+    {
+     "en": "Sometimes I feel like giving up.",
+     "level": "B1"
+    },
+    {
+     "en": "You're right. It's just that every day is the same.",
+     "level": "B1"
+    },
+    {
+     "en": "That helps. I wish I had your patience.",
+     "level": "B1"
+    },
+    {
+     "en": "Thank you. I really needed to hear that.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I know it's hard, but you have to grit your teeth and keep going.",
+     "level": "B1"
+    },
+    {
+     "en": "Everyone feels like that. Think how much better you'll feel in a few weeks.",
+     "level": "B1"
+    },
+    {
+     "en": "I understand. Try to focus on one day at a time.",
+     "level": "B1"
+    },
+    {
+     "en": "You have more than you think. You've already come so far.",
+     "level": "B1"
+    },
+    {
+     "en": "Any time. And remember, you're not alone.",
+     "level": "B1"
+    }
+   ]
   }
  ]
 }

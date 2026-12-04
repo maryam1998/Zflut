@@ -336,6 +336,102 @@
      "level": "A2"
     }
    ]
+  },
+  {
+   "scenario": "Are you coming?",
+   "context": "Two friends talk about a party tonight.",
+   "speakerA": [
+    {
+     "en": "Hi Sara! Are you coming tonight?",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, I am. Aren't you coming?",
+     "level": "A2"
+    },
+    {
+     "en": "It starts at eight. Please come!",
+     "level": "A2"
+    },
+    {
+     "en": "That's fine. We can go home early.",
+     "level": "A2"
+    },
+    {
+     "en": "Just bring a cake or some fruit.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I don't know yet. Are you going?",
+     "level": "A2"
+    },
+    {
+     "en": "I'm very tired. What time does it start?",
+     "level": "A2"
+    },
+    {
+     "en": "OK, I'll come, but I can't stay late.",
+     "level": "A2"
+    },
+    {
+     "en": "Great. Should I bring something?",
+     "level": "A2"
+    },
+    {
+     "en": "Good idea. See you tonight.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "Turning down a party invitation",
+   "context": "A student invites a classmate to a party and a wedding.",
+   "speakerA": [
+    {
+     "en": "Are you coming to Reza's party on Friday?",
+     "level": "A2"
+    },
+    {
+     "en": "What a pity! Can't you come after work?",
+     "level": "A2"
+    },
+    {
+     "en": "OK. Aren't you coming to the wedding on Saturday?",
+     "level": "A2"
+    },
+    {
+     "en": "Great. Can we go together?",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you. Don't be late!",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm sorry, I can't. I have to work.",
+     "level": "A2"
+    },
+    {
+     "en": "No, I finish at ten. It will be too late.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, I'm coming to the wedding. I don't want to miss it.",
+     "level": "A2"
+    },
+    {
+     "en": "Of course. I'll pick you up at six.",
+     "level": "A2"
+    },
+    {
+     "en": "I won't. See you on Saturday.",
+     "level": "A2"
+    }
+   ]
   }
  ]
 }

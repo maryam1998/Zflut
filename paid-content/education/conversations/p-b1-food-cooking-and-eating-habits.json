@@ -240,6 +240,246 @@
      "level": "B1"
     }
    ]
+  },
+  {
+   "scenario": "Deciding what to cook",
+   "context": "Two cousins decide what to make for lunch.",
+   "speakerA": [
+    {
+     "en": "I never know what to cook for lunch. Do you have any ideas?",
+     "level": "B1"
+    },
+    {
+     "en": "There's chicken, some rice, and a few vegetables that need eating soon.",
+     "level": "B1"
+    },
+    {
+     "en": "Good. Could you bring me the big pot? The one under the table.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, please, and chop the onions finely so they cook evenly.",
+     "level": "B1"
+    },
+    {
+     "en": "About an hour. If we start now, we'll eat before two.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "What have we got in the fridge? I'd rather use what we have than go shopping.",
+     "level": "B1"
+    },
+    {
+     "en": "Then let's make chicken and rice. It's quick, and everyone likes it.",
+     "level": "B1"
+    },
+    {
+     "en": "This one? It's quite heavy. Do you want me to wash the vegetables as well?",
+     "level": "B1"
+    },
+    {
+     "en": "Will do. How long will it take altogether?",
+     "level": "B1"
+    },
+    {
+     "en": "Perfect. I'll set a timer so nothing burns.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Spices and herbs",
+   "context": "Two friends cook a stew together.",
+   "speakerA": [
+    {
+     "en": "The stew smells good, but it tastes a bit flat. It needs something.",
+     "level": "B1"
+    },
+    {
+     "en": "Cinnamon in a savoury dish? I've never tried that.",
+     "level": "B1"
+    },
+    {
+     "en": "It does smell more interesting now. What about fresh mint?",
+     "level": "B1"
+    },
+    {
+     "en": "So only a few leaves, and at the end?",
+     "level": "B1"
+    },
+    {
+     "en": "That makes sense. Can I taste it now?",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Try adding a little cinnamon. It gives a warm, slightly sweet flavour that makes the dish richer.",
+     "level": "B1"
+    },
+    {
+     "en": "Many traditional recipes use it. Add half a teaspoon to start with and stir it in well.",
+     "level": "B1"
+    },
+    {
+     "en": "Be careful with mint. If you add too much, it turns bitter.",
+     "level": "B1"
+    },
+    {
+     "en": "Exactly. Add them just before serving so they stay fresh.",
+     "level": "B1"
+    },
+    {
+     "en": "Of course. Tell me whether it needs anything else.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Rescuing salty food",
+   "context": "A student phones a friend for help in the kitchen.",
+   "speakerA": [
+    {
+     "en": "I've just made a terrible mistake. I put in far too much salt, and the sauce is almost inedible.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, about two litres.",
+     "level": "B1"
+    },
+    {
+     "en": "A potato? Does that really work?",
+     "level": "B1"
+    },
+    {
+     "en": "I'll add water first and see. If it's still too salty, I'll try the lemon.",
+     "level": "B1"
+    },
+    {
+     "en": "Next time I'll add salt gradually and taste as I go.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Don't panic. Is there still plenty of sauce?",
+     "level": "B1"
+    },
+    {
+     "en": "Then add some water or unsalted stock. A peeled potato simmered for ten minutes absorbs a little salt, too.",
+     "level": "B1"
+    },
+    {
+     "en": "It helps a bit, but dilution matters more. A spoonful of yogurt or a squeeze of lemon also balances the taste.",
+     "level": "B1"
+    },
+    {
+     "en": "Good plan. Taste it after every change instead of adding everything at once.",
+     "level": "B1"
+    },
+    {
+     "en": "That's the best habit. Even professional chefs correct their seasoning in small steps.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Not a confident cook",
+   "context": "A friend gives encouragement and a simple recipe.",
+   "speakerA": [
+    {
+     "en": "I honestly think I'm a bad cook. Whatever I make never tastes as good as I imagined.",
+     "level": "B1"
+    },
+    {
+     "en": "I do try, but I always seem to burn something or forget an ingredient.",
+     "level": "B1"
+    },
+    {
+     "en": "That sounds sensible. Do you have a recipe that's difficult to get wrong?",
+     "level": "B1"
+    },
+    {
+     "en": "What do I need besides eggs?",
+     "level": "B1"
+    },
+    {
+     "en": "I could do that tonight. Will you check how it looks if I send you a photo?",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Most good cooks started that way. It's mostly practice and paying attention.",
+     "level": "B1"
+    },
+    {
+     "en": "Read the whole recipe first, prepare everything before you start, and use lower heat than you think you need.",
+     "level": "B1"
+    },
+    {
+     "en": "Try a vegetable omelette. It takes ten minutes, and you learn how to control the heat.",
+     "level": "B1"
+    },
+    {
+     "en": "Salt, a little oil, a tomato and an onion. Cook the onion gently before pouring in the eggs.",
+     "level": "B1"
+    },
+    {
+     "en": "Absolutely. And don't worry about mistakes; they're the quickest way to learn.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Setting the table",
+   "context": "A brother and sister get lunch ready for the family.",
+   "speakerA": [
+    {
+     "en": "Lunch is almost ready. Could you bring the plates, glasses and cutlery?",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, but he won't be here for another ten minutes.",
+     "level": "B1"
+    },
+    {
+     "en": "Let's wait. She's just parking the car, and food tastes better when everybody sits down together.",
+     "level": "B1"
+    },
+    {
+     "en": "Put it on now, but keep the bread in the oven so it stays warm.",
+     "level": "B1"
+    },
+    {
+     "en": "Please, and bring the jug from the fridge.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Sure. How many places should I set? Is Dad eating with us?",
+     "level": "B1"
+    },
+    {
+     "en": "Shall we wait for Mum, or start without her?",
+     "level": "B1"
+    },
+    {
+     "en": "Fair enough. Do you want the salad on the table now or later?",
+     "level": "B1"
+    },
+    {
+     "en": "Done. Should I pour the water as well?",
+     "level": "B1"
+    },
+    {
+     "en": "Got it. It smells amazing, by the way.",
+     "level": "B1"
+    }
+   ]
   }
  ]
 }

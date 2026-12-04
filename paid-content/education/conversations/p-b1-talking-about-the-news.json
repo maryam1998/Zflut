@@ -240,6 +240,198 @@
      "level": "B1"
     }
    ]
+  },
+  {
+   "scenario": "Have you seen the news?",
+   "context": "Two friends talk about following the news.",
+   "speakerA": [
+    {
+     "en": "Have you seen the news this morning? There's a lot going on.",
+     "level": "B1"
+    },
+    {
+     "en": "I understand, but don't you worry about missing something important?",
+     "level": "B1"
+    },
+    {
+     "en": "Not all of them. And it's useful to know about things like price changes or road closures.",
+     "level": "B1"
+    },
+    {
+     "en": "You don't have to. Choose one reliable source and check it once a day.",
+     "level": "B1"
+    },
+    {
+     "en": "Exactly. That way you stay informed without feeling overwhelmed.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "No, I usually don't watch or read the news. It just makes me anxious.",
+     "level": "B1"
+    },
+    {
+     "en": "If it's really important, someone will tell me. Most stories are bad news anyway.",
+     "level": "B1"
+    },
+    {
+     "en": "That's true. I just don't want to look at it all day.",
+     "level": "B1"
+    },
+    {
+     "en": "Ten minutes in the evening could work.",
+     "level": "B1"
+    },
+    {
+     "en": "OK, I'll try it for a week and see how I feel.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Is the economy getting better?",
+   "context": "Two neighbours discuss a newspaper article.",
+   "speakerA": [
+    {
+     "en": "The newspaper says people's economic situation is getting better. Do you believe it?",
+     "level": "B1"
+    },
+    {
+     "en": "True. Prices are rising more slowly, but they're still higher than two years ago.",
+     "level": "B1"
+    },
+    {
+     "en": "On the other hand, unemployment is lower, and more young people are finding jobs.",
+     "level": "B1"
+    },
+    {
+     "en": "So the statistics may be correct, while ordinary people don't feel any difference yet.",
+     "level": "B1"
+    },
+    {
+     "en": "I hope that happens soon, especially for those with the lowest incomes.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "It depends on who you ask. Inflation has slowed, but my rent hasn't gone down.",
+     "level": "B1"
+    },
+    {
+     "en": "Exactly. And wages haven't kept up for many families.",
+     "level": "B1"
+    },
+    {
+     "en": "That's a positive sign. But a job isn't much help if the salary doesn't cover the basics.",
+     "level": "B1"
+    },
+    {
+     "en": "Probably. Improvement usually takes time to reach people's pockets.",
+     "level": "B1"
+    },
+    {
+     "en": "Me too. Let's see what the figures say next quarter.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "A building collapsed",
+   "context": "Two colleagues talk about a news report.",
+   "speakerA": [
+    {
+     "en": "Did you see the report? A five-storey building collapsed in the old district last night.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, several families lived there. Rescue teams are still searching through the rubble.",
+     "level": "B1"
+    },
+    {
+     "en": "It was about forty years old, and neighbours say they had noticed cracks for months.",
+     "level": "B1"
+    },
+    {
+     "en": "That's what everyone is asking. The authorities say there will be a full investigation.",
+     "level": "B1"
+    },
+    {
+     "en": "Me too. In the meantime, the city has opened a hall for the families who lost their homes.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "That's terrible. Were there people inside?",
+     "level": "B1"
+    },
+    {
+     "en": "How could it just fall down? Was it very old?",
+     "level": "B1"
+    },
+    {
+     "en": "So someone should have inspected it earlier.",
+     "level": "B1"
+    },
+    {
+     "en": "I hope they find the people responsible, not just give explanations.",
+     "level": "B1"
+    },
+    {
+     "en": "Let's see if we can donate blankets and food.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "When will they rebuild?",
+   "context": "A month later, two neighbours ask about the families.",
+   "speakerA": [
+    {
+     "en": "It's been a month since the building collapsed. When are they coming to rebuild?",
+     "level": "B1"
+    },
+    {
+     "en": "Where are the families living now?",
+     "level": "B1"
+    },
+    {
+     "en": "Will the owners get compensation?",
+     "level": "B1"
+    },
+    {
+     "en": "That's so unfair for people who have lost everything.",
+     "level": "B1"
+    },
+    {
+     "en": "Can ordinary people join in?",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "The council promised to start in spring, but nothing is certain.",
+     "level": "B1"
+    },
+    {
+     "en": "Some are with relatives, and others are in temporary flats paid for by the city.",
+     "level": "B1"
+    },
+    {
+     "en": "The insurance company is still checking the documents, so it could take months.",
+     "level": "B1"
+    },
+    {
+     "en": "I agree. A local group is collecting money to help with rent in the meantime.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, they need donations and volunteers to sort clothes. I'll send you the link.",
+     "level": "B1"
+    }
+   ]
   }
  ]
 }

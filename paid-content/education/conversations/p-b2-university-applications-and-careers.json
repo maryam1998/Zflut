@@ -280,6 +280,62 @@
           "level": "B2"
         }
       ]
+    },
+    {
+      "scenario": "Fairness in hiring",
+      "context": "Two colleagues discuss a recruitment decision.",
+      "speakerA": [
+        {
+          "en": "I've just heard that a colleague's cousin got the job I applied for. She had much less experience than I do.",
+          "level": "B2"
+        },
+        {
+          "en": "Only that she was a better cultural fit, which is difficult to measure.",
+          "level": "B2"
+        },
+        {
+          "en": "Exactly. And when it happens regularly, talented employees start looking elsewhere.",
+          "level": "B2"
+        },
+        {
+          "en": "Publish clear selection criteria, use structured interviews and have more than one person score each candidate.",
+          "level": "B2"
+        },
+        {
+          "en": "Should I raise my concerns formally, or just move on?",
+          "level": "B2"
+        },
+        {
+          "en": "That's a sensible approach. I'll ask for it tomorrow.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "That's disappointing. Did the company explain how it made its decision?",
+          "level": "B2"
+        },
+        {
+          "en": "Hiring on personal connections rather than merit is a real problem. It's called favouritism, and it discourages capable people.",
+          "level": "B2"
+        },
+        {
+          "en": "So what can organisations do to prevent it?",
+          "level": "B2"
+        },
+        {
+          "en": "Anonymous application forms help too, since they hide names and personal details at the first stage.",
+          "level": "B2"
+        },
+        {
+          "en": "It's worth asking for feedback in writing. That's polite, professional and creates a record if you decide to take it further.",
+          "level": "B2"
+        },
+        {
+          "en": "And keep applying. A fair process is out there.",
+          "level": "B2"
+        }
+      ]
     }
   ]
 }

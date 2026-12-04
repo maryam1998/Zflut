@@ -288,6 +288,54 @@
      "level": "A2"
     }
    ]
+  },
+  {
+   "scenario": "I don't understand you",
+   "context": "A guest forgets an English word at the table.",
+   "speakerA": [
+    {
+     "en": "Can you pass me the thing on the table?",
+     "level": "A2"
+    },
+    {
+     "en": "The thing for the tea.",
+     "level": "A2"
+    },
+    {
+     "en": "No, the small one. For sugar.",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you. Sorry, I forgot the word.",
+     "level": "A2"
+    },
+    {
+     "en": "Can you pass the sugar, please? Thanks.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Sorry, I don't understand what you mean. Which thing?",
+     "level": "A2"
+    },
+    {
+     "en": "Do you mean the teapot?",
+     "level": "A2"
+    },
+    {
+     "en": "Oh, the sugar bowl! Here you are.",
+     "level": "A2"
+    },
+    {
+     "en": "It's OK. You can say, \"Can you pass the sugar, please?\"",
+     "level": "A2"
+    },
+    {
+     "en": "You're welcome. Your English is getting better.",
+     "level": "A2"
+    }
+   ]
   }
  ]
 }

@@ -240,6 +240,54 @@
      "level": "B1"
     }
    ]
+  },
+  {
+   "scenario": "Nobody knows what's waiting for them",
+   "context": "A granddaughter talks to her grandfather after a disappointing result.",
+   "speakerA": [
+    {
+     "en": "Grandpa, I didn't get into the university I wanted. I feel like my life is ruined.",
+     "level": "B1"
+    },
+    {
+     "en": "Really? What did you want to be?",
+     "level": "B1"
+    },
+    {
+     "en": "And were you happy?",
+     "level": "B1"
+    },
+    {
+     "en": "So you're saying failure can be a good thing?",
+     "level": "B1"
+    },
+    {
+     "en": "I'll try again next year, but maybe I'll also look at other courses.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I understand why you're upset, but nobody knows what is waiting for them. I never planned to become a teacher.",
+     "level": "B1"
+    },
+    {
+     "en": "A sailor. A broken ankle ended that dream when I was nineteen, and I started teaching almost by accident.",
+     "level": "B1"
+    },
+    {
+     "en": "Very. I met your grandmother at that school. If my plan had worked, none of us would be here.",
+     "level": "B1"
+    },
+    {
+     "en": "Not always, but it often points you somewhere you couldn't have imagined.",
+     "level": "B1"
+    },
+    {
+     "en": "That's wise. Make a plan, but keep the door open for surprises.",
+     "level": "B1"
+    }
+   ]
   }
  ]
 }

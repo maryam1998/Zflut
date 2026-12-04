@@ -280,6 +280,118 @@
           "level": "B2"
         }
       ]
+    },
+    {
+      "scenario": "Cutting corners on safety",
+      "context": "Two neighbours discuss a news story about a building.",
+      "speakerA": [
+        {
+          "en": "Did you read about the apartment block that had to be evacuated? Inspectors found serious structural cracks.",
+          "level": "B2"
+        },
+        {
+          "en": "They are, but if a developer uses cheaper materials to save money, problems may only appear years later.",
+          "level": "B2"
+        },
+        {
+          "en": "Exactly. That's why independent inspections and strict building regulations matter.",
+          "level": "B2"
+        },
+        {
+          "en": "Do you think stricter rules would make housing more expensive?",
+          "level": "B2"
+        },
+        {
+          "en": "That's a strong argument. Buyers should also check a building's inspection history before signing anything.",
+          "level": "B2"
+        },
+        {
+          "en": "It sounds like transparency protects everyone.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "It makes you wonder how that happens. Surely buildings are checked before people move in.",
+          "level": "B2"
+        },
+        {
+          "en": "So the savings benefit the builder, while the risk falls on the residents.",
+          "level": "B2"
+        },
+        {
+          "en": "And clear accountability, so that whoever is responsible pays for the repairs rather than the residents.",
+          "level": "B2"
+        },
+        {
+          "en": "Slightly, perhaps, but the cost of a collapse, in lives and money, is far greater.",
+          "level": "B2"
+        },
+        {
+          "en": "Yes, and ask for the documents. A reliable developer will be happy to provide them.",
+          "level": "B2"
+        },
+        {
+          "en": "It does. When information is open, it's harder to ignore problems.",
+          "level": "B2"
+        }
+      ]
+    },
+    {
+      "scenario": "Transparency and trust",
+      "context": "Two friends discuss charities and companies.",
+      "speakerA": [
+        {
+          "en": "I'm thinking of donating to a charity, but I'd like to know where the money actually goes.",
+          "level": "B2"
+        },
+        {
+          "en": "And if they don't?",
+          "level": "B2"
+        },
+        {
+          "en": "Does the same apply to companies?",
+          "level": "B2"
+        },
+        {
+          "en": "Even about mistakes? That sounds risky.",
+          "level": "B2"
+        },
+        {
+          "en": "What about employees who notice something wrong? Should they speak up?",
+          "level": "B2"
+        },
+        {
+          "en": "So trust is built through consistent honesty over time.",
+          "level": "B2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Sensible. Reputable organisations publish annual reports showing how much they spend on projects and on administration.",
+          "level": "B2"
+        },
+        {
+          "en": "That's a warning sign. Transparency is one of the simplest ways for an organisation to earn trust.",
+          "level": "B2"
+        },
+        {
+          "en": "Yes. Customers trust businesses that are open about prices, sources and mistakes.",
+          "level": "B2"
+        },
+        {
+          "en": "In the short term, maybe, but hiding a problem and being found out destroys trust much faster than admitting it.",
+          "level": "B2"
+        },
+        {
+          "en": "Ideally, yes, and good organisations provide a safe, confidential way to do that.",
+          "level": "B2"
+        },
+        {
+          "en": "Exactly. It takes years to build and only a moment to lose.",
+          "level": "B2"
+        }
+      ]
     }
   ]
 }

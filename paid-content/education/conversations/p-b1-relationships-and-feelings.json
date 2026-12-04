@@ -240,6 +240,102 @@
      "level": "B1"
     }
    ]
+  },
+  {
+   "scenario": "It's really hard",
+   "context": "A neighbour talks about looking after her sick mother.",
+   "speakerA": [
+    {
+     "en": "How are you coping with everything?",
+     "level": "B1"
+    },
+    {
+     "en": "That sounds exhausting. I hope you find the strength to keep going.",
+     "level": "B1"
+    },
+    {
+     "en": "May God give you patience. Have you asked your brothers to help?",
+     "level": "B1"
+    },
+    {
+     "en": "That's good. You need a break, too.",
+     "level": "B1"
+    },
+    {
+     "en": "Please let me know if I can sit with her for an afternoon.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Honestly, it's really hard. I look after my mother all day and work at night.",
+     "level": "B1"
+    },
+    {
+     "en": "Thank you. Some days I'm so tired that I can't think.",
+     "level": "B1"
+    },
+    {
+     "en": "They live far away, but my brother is coming next week.",
+     "level": "B1"
+    },
+    {
+     "en": "I know. I haven't had a day off for months.",
+     "level": "B1"
+    },
+    {
+     "en": "That's very kind. I might take you up on that.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Offering practical help",
+   "context": "Two colleagues talk about a coworker's family.",
+   "speakerA": [
+    {
+     "en": "Did you hear that Reza's brother had an accident?",
+     "level": "B1"
+    },
+    {
+     "en": "He's out of danger, but he'll need an operation next week.",
+     "level": "B1"
+    },
+    {
+     "en": "He is. He's asked for time off to be with his family.",
+     "level": "B1"
+    },
+    {
+     "en": "Sure. And maybe we could send flowers to the family.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, please. I'll write a card that everyone can sign.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, I heard this morning. How is he now?",
+     "level": "B1"
+    },
+    {
+     "en": "I'm so sorry. Reza must be very worried.",
+     "level": "B1"
+    },
+    {
+     "en": "We should cover his work this week. Can you take his morning meetings?",
+     "level": "B1"
+    },
+    {
+     "en": "Good idea. Shall I collect some money from the team?",
+     "level": "B1"
+    },
+    {
+     "en": "Perfect. I'll bring it to the office tomorrow.",
+     "level": "B1"
+    }
+   ]
   }
  ]
 }
