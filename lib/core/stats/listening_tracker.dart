@@ -486,11 +486,14 @@ final listeningStatsProvider =
           final topic = pt.extra['topic'];
           if (topic is String && topic.isNotEmpty) {
             ref.read(readIdsProvider('conv-topics').notifier).markRead([topic]);
-            // 📊 فقط برای درصدِ پیشرفتِ کارت (علامتِ سناریوها را عوض نمی‌کند)
+            // 📊 درصدِ پیشرفتِ کارت + ✅ تیکِ خودکارِ سناریو وقتی پلیر به آن می‌رسد (مثلِ تمرین)
             final sc = pt.extra['scenario'];
             if (sc is int) {
               ref
                   .read(readIdsProvider('conv-seen').notifier)
+                  .markRead(['$topic::$sc']);
+              ref
+                  .read(readIdsProvider('conv-scenarios').notifier)
                   .markRead(['$topic::$sc']);
             }
           }
