@@ -18,7 +18,10 @@ class PRule {
   /// توضیحِ قاعده (انگلیسی؛ ترجمه می‌شود)
   final String en;
   final List<PEx> ex;
-  const PRule(this.letters, this.en, this.ex);
+
+  /// توضیحِ فارسیِ دست‌نویس (اختیاری). اگر باشد و زبانِ اپ فارسی باشد، به‌جای ترجمه‌ی خودکار نشان داده می‌شود.
+  final String? fa;
+  const PRule(this.letters, this.en, this.ex, {this.fa});
 }
 
 class PLang {
@@ -27,14 +30,14 @@ class PLang {
   const PLang(this.lang, this.rules);
 }
 
-PRule _r(String letters, String en, String exs) {
+PRule _r(String letters, String en, String exs, {String? fa}) {
   final out = <PEx>[];
   for (final item in exs.split(' ; ')) {
     final p = item.split('|');
     if (p.length < 2) continue;
     out.add(PEx(p[0].trim(), p[1].trim(), p.length > 2 ? p[2].trim() : ''));
   }
-  return PRule(letters, en, out);
+  return PRule(letters, en, out, fa: fa);
 }
 
 final List<PLang> kPronLangs = [
@@ -325,27 +328,38 @@ final List<PLang> kPronLangs = [
   // ───────────────────────── چینی ─────────────────────────
   PLang('zh', [
     _r('Mandarin', 'Mandarin Chinese (Putonghua) is the most spoken native language in the world and the standard language of China. Other varieties, like Cantonese, sound very different. Pinyin writes Mandarin sounds with Latin letters.',
-        '普通话|pǔtōnghuà|Mandarin (common speech) ; 汉语|Hànyǔ|Chinese language ; 中文|zhōngwén|Chinese ; 你好|nǐ hǎo|hello'),
+        '普通话|pǔtōnghuà|Mandarin (common speech) ; 汉语|Hànyǔ|Chinese language ; 中文|zhōngwén|Chinese ; 你好|nǐ hǎo|hello',
+        fa: 'ماندارین (پوتونگهوا) زبانِ رسمیِ چین و پرگویشورترین زبانِ مادریِ دنیاست. گویش‌های دیگه مثل کانتونی خیلی فرق دارن. پین‌یین راهیه که صدای ماندارین رو با حروفِ لاتین می‌نویسه.'),
     _r('tones', 'Chinese has 4 tones (+ neutral). The same syllable with a different tone is a different word.',
-        '妈|mā (1st tone)|mom ; 麻|má (2nd tone)|hemp ; 马|mǎ (3rd tone)|horse ; 骂|mà (4th tone)|to scold'),
+        '妈|mā (1st tone)|mom ; 麻|má (2nd tone)|hemp ; 马|mǎ (3rd tone)|horse ; 骂|mà (4th tone)|to scold',
+        fa: 'چینی ۴ آهنگ داره (به‌علاوهٔ یک آهنگِ خنثی). یک هجای یکسان با آهنگِ متفاوت، کلمهٔ دیگه‌ایه. (تمرینِ گوشیِ آهنگ‌ها: قدمِ ۴ مسیرِ چینی)'),
     _r('3rd + 3rd', 'Two third tones in a row: the first becomes second tone.',
-        '你好|nǐ hǎo → ní hǎo|hello ; 很好|hěn hǎo → hén hǎo|very good ; 水果|shuǐguǒ → shuíguǒ|fruit'),
+        '你好|nǐ hǎo → ní hǎo|hello ; 很好|hěn hǎo → hén hǎo|very good ; 水果|shuǐguǒ → shuíguǒ|fruit',
+        fa: 'وقتی دو آهنگِ سوم پشتِ هم بیان، اولی مثلِ آهنگِ دوم خونده می‌شه. برای همین 你好 رو ní hǎo می‌خونیم، ولی nǐ hǎo می‌نویسیم.'),
     _r('不  bù', '不 is bù, but before a 4th tone it becomes bú.',
-        '不好|bù hǎo|not good ; 不是|bú shì|is not ; 不对|bú duì|not right'),
+        '不好|bù hǎo|not good ; 不是|bú shì|is not ; 不对|bú duì|not right',
+        fa: '不 تنهایی bù خونده می‌شه، ولی قبل از آهنگِ چهارم می‌شه bú.'),
     _r('一  yī', '一 is yī alone; before a 4th tone it becomes yí, before 1st/2nd/3rd tones it becomes yì.',
-        '一个|yí gè|one (of) ; 一天|yì tiān|one day ; 一起|yì qǐ|together'),
+        '一个|yí gè|one (of) ; 一天|yì tiān|one day ; 一起|yì qǐ|together',
+        fa: '一 تنهایی yī ـه. قبل از آهنگِ چهارم می‌شه yí و قبل از آهنگ‌های ۱ و ۲ و ۳ می‌شه yì.'),
     _r('b p  d t  g k', 'b, d, g are plain (no puff); p, t, k have a strong puff of air.',
-        '爸|bà|dad ; 怕|pà|afraid ; 大|dà|big ; 他|tā|he ; 个|gè|measure word ; 可|kě|can'),
+        '爸|bà|dad ; 怕|pà|afraid ; 大|dà|big ; 他|tā|he ; 个|gè|measure word ; 可|kě|can',
+        fa: 'b و d و g ساده‌ان (بدونِ فوت)؛ p و t و k با فوتِ قوی گفته می‌شن. دستت رو جلوی دهنت بگیر و فرقش رو حس کن.'),
     _r('j q x  zh ch sh', 'j, q, x use a flat tongue; zh, ch, sh curl the tongue back.',
-        '鸡|jī|chicken ; 七|qī|seven ; 西|xī|west ; 猪|zhū|pig ; 吃|chī|to eat ; 书|shū|book'),
+        '鸡|jī|chicken ; 七|qī|seven ; 西|xī|west ; 猪|zhū|pig ; 吃|chī|to eat ; 书|shū|book',
+        fa: 'j و q و x با زبانِ صاف و نزدیکِ دندون‌ها گفته می‌شن؛ zh و ch و sh با نوکِ زبانِ برگشته به عقب.'),
     _r('ü  u', 'After j, q, x the letter u is really ü: ju, qu, xu say /y/.',
-        '去|qù|to go ; 鱼|yú|fish ; 绿|lǜ|green ; 学|xué|to study'),
+        '去|qù|to go ; 鱼|yú|fish ; 绿|lǜ|green ; 学|xué|to study',
+        fa: 'بعد از j و q و x حرفِ u در واقع ü ـه: ju و qu و xu با لب‌های گرد و صدایی شبیهِ «ای» گفته می‌شن.'),
     _r('-n  -ng', '-n ends with the tongue up (an, en); -ng ends in the throat (ang, eng).',
-        '山|shān|mountain ; 汤|tāng|soup ; 门|mén|door ; 风|fēng|wind'),
+        '山|shān|mountain ; 汤|tāng|soup ; 门|mén|door ; 风|fēng|wind',
+        fa: '-n با نوکِ زبانِ بالا تموم می‌شه (an، en)؛ -ng از ته گلو تموم می‌شه (ang، eng).'),
     _r('ā á ǎ à', 'The tone mark goes on the main vowel: a first, then e or o. In iu and ui it goes on the last vowel.',
-        '好|hǎo|good ; 来|lái|to come ; 学|xué|to study ; 六|liù|six ; 对|duì|correct'),
+        '好|hǎo|good ; 来|lái|to come ; 学|xué|to study ; 六|liù|six ; 对|duì|correct',
+        fa: 'علامتِ آهنگ روی صدادارِ اصلی میاد: اول a، بعد e یا o. تو iu و ui روی صدادارِ آخر میاد.'),
     _r('no mark', 'A syllable with no mark is neutral: short, light and soft.',
-        '妈妈|māma|mom ; 谢谢|xièxie|thanks ; 你好吗|nǐ hǎo ma|how are you? ; 朋友|péngyou|friend'),
+        '妈妈|māma|mom ; 谢谢|xièxie|thanks ; 你好吗|nǐ hǎo ma|how are you? ; 朋友|péngyou|friend',
+        fa: 'هجایی که علامت نداره آهنگِ خنثی داره: کوتاه، سبک و نرم.'),
   ]),
 
   // ───────────────────────── ژاپنی ─────────────────────────

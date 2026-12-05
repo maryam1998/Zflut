@@ -104,9 +104,13 @@ class PronunciationLangPage extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 10),
-              TrText(r.en,
-                  to: native,
-                  style: TextStyle(color: c.ink, fontSize: 14, height: 1.6)),
+              if (ui == 'fa' && r.fa != null)
+                Text(r.fa!,
+                    style: TextStyle(color: c.ink, fontSize: 14, height: 1.8))
+              else
+                TrText(r.en,
+                    to: native,
+                    style: TextStyle(color: c.ink, fontSize: 14, height: 1.6)),
               const SizedBox(height: 8),
               for (final e in r.ex)
                 InkWell(

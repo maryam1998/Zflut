@@ -202,13 +202,13 @@ const List<PStep> _zhSteps = [
       PBlock.text(
         'چینی از سه بخش ساخته شده',
         'Chinese has three parts',
-        '۱) پین‌یین: نوشتنِ صداهای چینی با حروفِ لاتین. اول اینو یاد می‌گیری تا بتونی بخونی و بگی.\n۲) آهنگ (تون): چینی ۴ آهنگ داره. یک هجا با آهنگِ متفاوت، یک کلمهٔ دیگه‌ست.\n۳) نویسه‌ها (هانزی): چینی الفبا نداره. هر نویسه یک کلمه یا تکه‌ای از یک کلمه‌ست.\n\nترتیبِ ما: اول صدا، بعد آهنگ، بعد نویسه. چون اگه صدا رو بلد نباشی، نویسه‌ها فقط نقاشی‌ان.',
+        '۱) پین‌یین: نوشتنِ صداهای چینی با حروفِ لاتین. اول اینو یاد می‌گیری تا بتونی بخونی و بگی.\n۲) آهنگ (تون): چینی ۴ آهنگ داره. یک هجا با آهنگِ متفاوت، یک کلمهٔ دیگه‌ست.\n۳) کاراکترها (هانزی): چینی الفبا نداره. هر کاراکتر یک کلمه یا تکه‌ای از یک کلمه‌ست.\n\nترتیبِ ما: اول صدا، بعد آهنگ، بعد کاراکتر. چون اگه صدا رو بلد نباشی، کاراکترها فقط نقاشی‌ان.',
         'Chinese has three parts:\n1) Pinyin: the sounds written in Latin letters. You learn this first so you can read and speak.\n2) Tones: Chinese has 4 tones. The same syllable with another tone is another word.\n3) Characters (hanzi): there is no alphabet. Each character is a word or part of a word.\n\nOur order: sounds first, then tones, then characters. Without the sounds, characters are just pictures.',
       ),
       PBlock.text(
         'بعد از ۸ قدم چی بلدی؟',
         'After 8 steps you can…',
-        '• پین‌یین رو بخونی و درست تلفظ کنی\n• چهار آهنگ رو بشنوی و تشخیص بدی\n• اعداد و چند نویسهٔ پرکاربرد رو بشناسی\n• چند جملهٔ اول (سلام، ممنون، خداحافظ) رو بگی',
+        '• پین‌یین رو بخونی و درست تلفظ کنی\n• چهار آهنگ رو بشنوی و تشخیص بدی\n• اعداد و چند کاراکترِ پرکاربرد رو بشناسی\n• چند جملهٔ اول (سلام، ممنون، خداحافظ) رو بگی',
         '• read pinyin and pronounce it correctly\n• hear and tell the four tones apart\n• recognize numbers and a few common characters\n• say your first sentences (hello, thanks, goodbye)',
       ),
     ],
@@ -390,15 +390,15 @@ const List<PStep> _zhSteps = [
   // ۶
   PStep(
     'numbers',
-    'اولین نویسه‌ها: اعداد',
+    'اولین کاراکترها: اعداد',
     'First characters: numbers',
-    'اعداد ساده‌ترین نویسه‌ها هستن و تو هر موقعیتی به کارت میان.',
+    'اعداد ساده‌ترین کاراکترها هستن و تو هر موقعیتی به کارت میان.',
     'Numbers are the simplest characters and useful everywhere.',
     [
       PBlock.text(
-        'نویسه چطور کار می‌کنه؟',
+        'کاراکتر چطور کار می‌کنه؟',
         'How a character works',
-        'هر نویسه = یک معنی. مثلاً 一 «یک» و 二 «دو» و 三 «سه». وقتی نویسه رو می‌بینی، همزمان پین‌یین و صداش رو هم یاد بگیر، نه جدا.',
+        'هر کاراکتر = یک معنی. مثلاً 一 «یک» و 二 «دو» و 三 «سه». وقتی کاراکتر رو می‌بینی، همزمان پین‌یین و صداش رو هم یاد بگیر، نه جدا.',
         'One character = one meaning. For example 一 is "one", 二 "two", 三 "three". Learn the pinyin and the sound together with each character, not separately.',
       ),
       PBlock.audio(
@@ -419,7 +419,7 @@ const List<PStep> _zhSteps = [
       ),
       PBlock.script(
         'hanzi',
-        'باز کردنِ درسِ نویسه‌ها (گروهِ «اعداد» رو انتخاب کن)',
+        'باز کردنِ درسِ کاراکترها (گروهِ «اعداد» رو انتخاب کن)',
         'Open the characters lesson (pick the "Numbers" group)',
       ),
     ],
@@ -427,15 +427,15 @@ const List<PStep> _zhSteps = [
   // ۷
   PStep(
     'common',
-    'نویسه‌های پرکاربرد',
+    'کاراکترهای پرکاربرد',
     'Common characters',
-    'با همین چند نویسه، ساده‌ترین جمله‌ها رو می‌تونی بخونی.',
+    'با همین چند کاراکتر، ساده‌ترین جمله‌ها رو می‌تونی بخونی.',
     'With these few characters you can read the simplest sentences.',
     [
       PBlock.text(
         'چی کار کنم؟',
         'What to do',
-        'درسِ نویسه‌ها بر اساسِ موضوع دسته‌بندی شده: طبیعت، آدم‌ها، بدن، اندازه، کارها و پایه‌ای‌ها. اول گروهِ «پایه‌ای‌ها» (من، تو، او، خوب، نه، است) رو بخون و تمرین کن؛ بعد بقیه رو.',
+        'درسِ کاراکترها بر اساسِ موضوع دسته‌بندی شده: طبیعت، آدم‌ها، بدن، اندازه، کارها و پایه‌ای‌ها. اول گروهِ «پایه‌ای‌ها» (من، تو، او، خوب، نه، است) رو بخون و تمرین کن؛ بعد بقیه رو.',
         'The characters lesson is grouped by topic: nature, people, body, size, actions and basics. Start with the "Basics" group (I, you, he, good, not, is), then move on.',
       ),
       PBlock.audio(
@@ -452,7 +452,7 @@ const List<PStep> _zhSteps = [
       ),
       PBlock.script(
         'hanzi',
-        'باز کردنِ درسِ نویسه‌ها و تمرین',
+        'باز کردنِ درسِ کاراکترها و تمرین',
         'Open the characters lesson and practice',
       ),
     ],
@@ -462,7 +462,7 @@ const List<PStep> _zhSteps = [
     'phrases',
     'اولین جمله‌ها',
     'Your first sentences',
-    'حالا همه چیز رو کنار هم می‌ذاری: صدا + آهنگ + نویسه.',
+    'حالا همه چیز رو کنار هم می‌ذاری: صدا + آهنگ + کاراکتر.',
     'Now you put it together: sound + tone + characters.',
     [
       PBlock.audio(
