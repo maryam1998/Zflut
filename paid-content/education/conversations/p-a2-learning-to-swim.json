@@ -1,0 +1,285 @@
+{
+ "topic": "Learning to Swim",
+ "scenarios": [
+  {
+   "scenario": "The first lesson",
+   "context": "Kai has his first swimming lesson with the coach, Ms Rowe.",
+   "speakerA": [
+    {
+     "en": "Hello, Kai. Welcome to the pool. Are you ready for your first lesson?",
+     "level": "A2"
+    },
+    {
+     "en": "That's fine. Today we'll start in the shallow end.",
+     "level": "A2"
+    },
+    {
+     "en": "Not today. First, hold the side and kick your legs.",
+     "level": "A2"
+    },
+    {
+     "en": "You'll soon get used to it. Kick harder, please.",
+     "level": "A2"
+    },
+    {
+     "en": "Good. That means you're working well.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, but I'll stay next to you. Ready?",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Hello, Ms Rowe. I'm a little nervous.",
+     "level": "A2"
+    },
+    {
+     "en": "Do I need to put my head under the water?",
+     "level": "A2"
+    },
+    {
+     "en": "Like this? The water is cold!",
+     "level": "A2"
+    },
+    {
+     "en": "I can feel my legs getting tired.",
+     "level": "A2"
+    },
+    {
+     "en": "Can I try without holding the side?",
+     "level": "A2"
+    },
+    {
+     "en": "Yes. Look, I'm moving by myself!",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "Afraid of the deep end",
+   "context": "Kai is scared to swim where he can't touch the bottom.",
+   "speakerA": [
+    {
+     "en": "Kai, you look worried. What's wrong?",
+     "level": "A2"
+    },
+    {
+     "en": "Many children feel the same way at first.",
+     "level": "A2"
+    },
+    {
+     "en": "You won't sink. You'll wear a float, and I'll be right beside you.",
+     "level": "A2"
+    },
+    {
+     "en": "It's about two metres, but you'll only swim across a small part.",
+     "level": "A2"
+    },
+    {
+     "en": "You can hold the pole instead. I'll hold the other end.",
+     "level": "A2"
+    },
+    {
+     "en": "I won't. Take a deep breath and start kicking.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I don't like the deep end. I can't stand up there.",
+     "level": "A2"
+    },
+    {
+     "en": "What if I sink?",
+     "level": "A2"
+    },
+    {
+     "en": "Is it very deep?",
+     "level": "A2"
+    },
+    {
+     "en": "Can I hold your hand?",
+     "level": "A2"
+    },
+    {
+     "en": "All right. I'll try, but please don't let go.",
+     "level": "A2"
+    },
+    {
+     "en": "I did it! I swam across the deep end!",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "The forgotten bag",
+   "context": "Kai realises he has forgotten his swimming things before the lesson.",
+   "speakerA": [
+    {
+     "en": "Mum, I think I've forgotten my swimming bag.",
+     "level": "A2"
+    },
+    {
+     "en": "No, it's still by the front door. What shall we do?",
+     "level": "A2"
+    },
+    {
+     "en": "But we'll be late. Ms Rowe doesn't like it when we're late.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, my towel, my goggles and my swimming hat.",
+     "level": "A2"
+    },
+    {
+     "en": "Here it is! It was under my jacket.",
+     "level": "A2"
+    },
+    {
+     "en": "I promise. I'll make a list tonight.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Oh no, Kai. Did you put it in the car this morning?",
+     "level": "A2"
+    },
+    {
+     "en": "We can go home and get it. The lesson starts in twenty minutes.",
+     "level": "A2"
+    },
+    {
+     "en": "We'll call her and explain. Do you remember what was in the bag?",
+     "level": "A2"
+    },
+    {
+     "en": "Let's check the car first. Maybe it's in the back seat.",
+     "level": "A2"
+    },
+    {
+     "en": "What a relief! Next time, check your bag before we leave.",
+     "level": "A2"
+    },
+    {
+     "en": "That's a very good idea, Kai.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "The swimming test",
+   "context": "Kai takes his first swimming test at the end of the course.",
+   "speakerA": [
+    {
+     "en": "Congratulations, Kai. Today you have your final test.",
+     "level": "A2"
+    },
+    {
+     "en": "You must swim twenty-five metres without stopping.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, it is. You swam half of it last week.",
+     "level": "A2"
+    },
+    {
+     "en": "Swim slowly and breathe regularly. You're stronger than you think.",
+     "level": "A2"
+    },
+    {
+     "en": "Of course. Ready? Three, two, one, go!",
+     "level": "A2"
+    },
+    {
+     "en": "Keep going, Kai. Only ten more metres!",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "What do I have to do, Ms Rowe?",
+     "level": "A2"
+    },
+    {
+     "en": "That's a whole length of the pool. Is it possible?",
+     "level": "A2"
+    },
+    {
+     "en": "I'm still a bit worried about getting tired.",
+     "level": "A2"
+    },
+    {
+     "en": "Will you walk next to me along the side?",
+     "level": "A2"
+    },
+    {
+     "en": "I'm halfway! My arms are really tired now!",
+     "level": "A2"
+    },
+    {
+     "en": "I did it! Did I pass?",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "The school swimming race",
+   "context": "Kai and his friend Max talk before the school swimming gala.",
+   "speakerA": [
+    {
+     "en": "Are you excited about the gala tomorrow, Kai?",
+     "level": "A2"
+    },
+    {
+     "en": "I'm in the fifty metres. What about you?",
+     "level": "A2"
+    },
+    {
+     "en": "Do you think we'll win?",
+     "level": "A2"
+    },
+    {
+     "en": "It doesn't matter if we lose. We just have to do our best.",
+     "level": "A2"
+    },
+    {
+     "en": "Mine too. He's going to take photos.",
+     "level": "A2"
+    },
+    {
+     "en": "Good idea. I'll see you at the pool at nine.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, but I'm also nervous. Which race are you swimming in?",
+     "level": "A2"
+    },
+    {
+     "en": "I'm in the relay with three other boys.",
+     "level": "A2"
+    },
+    {
+     "en": "I don't know. Last year the other school was very fast.",
+     "level": "A2"
+    },
+    {
+     "en": "You're right. My dad is coming to watch me.",
+     "level": "A2"
+    },
+    {
+     "en": "We should go to bed early tonight.",
+     "level": "A2"
+    },
+    {
+     "en": "See you there. Good luck, Kai!",
+     "level": "A2"
+    }
+   ]
+  }
+ ]
+}

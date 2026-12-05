@@ -137,6 +137,13 @@ const Map<String, String> _kDailyFa = {
   'Neighbors and Community': 'همسایه‌ها و جامعه',
   'Future Plans and Dreams': 'برنامه‌ها و رؤیاهای آینده',
   'Memories and Past Experiences': 'خاطرات و تجربه‌های گذشته',
+  // 💼🏃📱 رشته‌های هم‌موضوع (کار / ورزش / فناوری)
+  "Mum and Dad at Work": "کار مامان و بابا",
+  "Let's Play Outside": "بیا بیرون بازی کنیم",
+  "My Tablet and Games": "تبلت و بازی‌های من",
+  "My First Weekend Job": "اولین کار آخر هفته‌ی من",
+  "Learning to Swim": "شنا یاد گرفتن",
+  "My First Phone": "اولین گوشی من",
 };
 
 // 🎓 Lower Secondary ▸ B1 و Upper Secondary ▸ B2 — فارسی
@@ -279,6 +286,19 @@ const Map<String, String> _kSecondaryFa = {
   "Debating Ethics and Public Policy": "بحث درباره‌ی اخلاق و سیاست‌گذاری عمومی",
   "Negotiating Contracts and Professional Disputes": "مذاکره‌ی قرارداد و اختلاف‌های حرفه‌ای",
   "Nuance, Irony and Cultural Subtleties": "ظرافت، کنایه و نکته‌های فرهنگی",
+  // 💼🏃📱 رشته‌های هم‌موضوع (کار / ورزش / فناوری)
+  "Starting a New Job": "شروع یک کار تازه",
+  "Joining a Running Club": "پیوستن به باشگاه دویدن",
+  "Fixing Tech Problems": "رفع مشکل‌های فنی",
+  "Meetings, Deadlines and Teamwork": "جلسه، ضرب‌الاجل و کار تیمی",
+  "Training, Injury and Recovery": "تمرین، مصدومیت و بازیابی",
+  "Online Privacy and Scams": "حریم خصوصی آنلاین و کلاهبرداری",
+  "Promotion, Pay and Work-Life Balance": "ارتقا، حقوق و تعادل کار و زندگی",
+  "Competing and Finding Sponsors": "مسابقه دادن و پیدا کردن حامی مالی",
+  "Launching an App with a Friend": "راه‌اندازی یک اپ با دوست",
+  "Leading a Team Through Change": "هدایت تیم در دوران تغییر",
+  "Coaching, Ethics and Life After Sport": "مربی‌گری، اخلاق و زندگی پس از ورزش",
+  "Technology, Trust and Digital Rights": "فناوری، اعتماد و حقوق دیجیتال",
 };
 
 // 🌍 نامِ موضوع‌ها به زبان‌های رابط — ترتیبِ فهرست: [ar, de, es, fr]
@@ -424,6 +444,19 @@ const Map<String, List<String>> _kTopicTr = {
   "Debating Ethics and Public Policy": ["مناقشة الأخلاق والسياسة العامة", "Debatte über Ethik und öffentliche Politik", "Debate sobre ética y políticas públicas", "Débat sur l'éthique et les politiques publiques"],
   "Negotiating Contracts and Professional Disputes": ["التفاوض على العقود والنزاعات المهنية", "Vertragsverhandlungen und berufliche Streitigkeiten", "Negociación de contratos y disputas profesionales", "Négociation de contrats et litiges professionnels"],
   "Nuance, Irony and Cultural Subtleties": ["الفروق الدقيقة والسخرية والتفاصيل الثقافية", "Nuancen, Ironie und kulturelle Feinheiten", "Matices, ironía y sutilezas culturales", "Nuances, ironie et subtilités culturelles"],
+  // 💼🏃📱 رشته‌های هم‌موضوع (کار / ورزش / فناوری)
+  "Starting a New Job": ["بدء وظيفة جديدة", "Einen neuen Job anfangen", "Empezar un trabajo nuevo", "Commencer un nouveau travail"],
+  "Joining a Running Club": ["الانضمام إلى نادي الجري", "Einem Laufverein beitreten", "Unirse a un club de corredores", "Rejoindre un club de course"],
+  "Fixing Tech Problems": ["حل المشكلات التقنية", "Technikprobleme lösen", "Resolver problemas técnicos", "Résoudre des problèmes techniques"],
+  "Meetings, Deadlines and Teamwork": ["الاجتماعات والمواعيد النهائية والعمل الجماعي", "Meetings, Fristen und Teamarbeit", "Reuniones, plazos y trabajo en equipo", "Réunions, échéances et travail d'équipe"],
+  "Training, Injury and Recovery": ["التدريب والإصابة والتعافي", "Training, Verletzung und Erholung", "Entrenamiento, lesión y recuperación", "Entraînement, blessure et récupération"],
+  "Online Privacy and Scams": ["الخصوصية على الإنترنت والاحتيال", "Online-Privatsphäre und Betrug", "Privacidad en línea y estafas", "Vie privée en ligne et arnaques"],
+  "Promotion, Pay and Work-Life Balance": ["الترقية والراتب والتوازن بين العمل والحياة", "Beförderung, Gehalt und Work-Life-Balance", "Ascenso, sueldo y conciliación laboral", "Promotion, salaire et équilibre vie pro-vie perso"],
+  "Competing and Finding Sponsors": ["المنافسة والبحث عن الرعاة", "Wettkampf und Sponsorensuche", "Competir y buscar patrocinadores", "Compétition et recherche de sponsors"],
+  "Launching an App with a Friend": ["إطلاق تطبيق مع صديق", "Eine App mit einem Freund starten", "Lanzar una app con un amigo", "Lancer une application avec un ami"],
+  "Leading a Team Through Change": ["قيادة الفريق خلال التغيير", "Ein Team durch den Wandel führen", "Liderar un equipo en tiempos de cambio", "Diriger une équipe à travers le changement"],
+  "Coaching, Ethics and Life After Sport": ["التدريب والأخلاق والحياة بعد الرياضة", "Coaching, Ethik und das Leben nach dem Sport", "Entrenar, ética y la vida después del deporte", "Coaching, éthique et vie après le sport"],
+  "Technology, Trust and Digital Rights": ["التكنولوجيا والثقة والحقوق الرقمية", "Technologie, Vertrauen und digitale Rechte", "Tecnología, confianza y derechos digitales", "Technologie, confiance et droits numériques"],
 };
 
 /// نامِ نمایشیِ موضوع. [uiLang] کدِ زبانِ رابط (مثلاً 'fa' یا 'en').

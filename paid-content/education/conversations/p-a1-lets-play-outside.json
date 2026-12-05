@@ -1,0 +1,205 @@
+{
+ "topic": "Let's Play Outside",
+ "scenarios": [
+  {
+   "scenario": "Kick the ball",
+   "context": "Kai and Dad play with a ball in the garden.",
+   "speakerA": [
+    {
+     "en": "Kai, come outside. Let's play!",
+     "level": "A1"
+    },
+    {
+     "en": "Kick the ball to me.",
+     "level": "A1"
+    },
+    {
+     "en": "Good kick, Kai!",
+     "level": "A1"
+    },
+    {
+     "en": "I can catch it. Here you go!",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, Dad! I have my ball.",
+     "level": "A1"
+    },
+    {
+     "en": "Like this? Oh, it is far!",
+     "level": "A1"
+    },
+    {
+     "en": "Now you catch it, Dad.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes! I love football.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Ready, steady, go",
+   "context": "Kai and his friend Lily have a running race.",
+   "speakerA": [
+    {
+     "en": "Kai, let's run. Are you ready?",
+     "level": "A1"
+    },
+    {
+     "en": "Ready, steady, go!",
+     "level": "A1"
+    },
+    {
+     "en": "You are very fast. I am slow.",
+     "level": "A1"
+    },
+    {
+     "en": "Well done, Kai! Again?",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, I am ready, Lily.",
+     "level": "A1"
+    },
+    {
+     "en": "I run fast! Look at me!",
+     "level": "A1"
+    },
+    {
+     "en": "I am at the tree. I win!",
+     "level": "A1"
+    },
+    {
+     "en": "Yes! Again, again!",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "The slide",
+   "context": "Kai and Mum are at the playground.",
+   "speakerA": [
+    {
+     "en": "Mum, look at the big slide!",
+     "level": "A1"
+    },
+    {
+     "en": "No, I am not afraid. I can climb.",
+     "level": "A1"
+    },
+    {
+     "en": "I am at the top! Mum, watch me!",
+     "level": "A1"
+    },
+    {
+     "en": "Wheee! It is so fun!",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "It is high. Are you afraid?",
+     "level": "A1"
+    },
+    {
+     "en": "Go up the ladder, Kai. Hold on.",
+     "level": "A1"
+    },
+    {
+     "en": "Slide down now. One, two, three!",
+     "level": "A1"
+    },
+    {
+     "en": "You are brave. Do you want to go again?",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Jump, jump, jump",
+   "context": "Kai and Lily play with a skipping rope.",
+   "speakerA": [
+    {
+     "en": "Kai, do you like to jump?",
+     "level": "A1"
+    },
+    {
+     "en": "I have a rope. Can you jump?",
+     "level": "A1"
+    },
+    {
+     "en": "You can jump ten times. Wow!",
+     "level": "A1"
+    },
+    {
+     "en": "Oh no, I stop. It is hard.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, I do. I can jump high.",
+     "level": "A1"
+    },
+    {
+     "en": "One, two, three. I jump!",
+     "level": "A1"
+    },
+    {
+     "en": "Now it is your turn, Lily.",
+     "level": "A1"
+    },
+    {
+     "en": "Try again. I help you.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "A drink of water",
+   "context": "Kai is hot and thirsty after playing.",
+   "speakerA": [
+    {
+     "en": "Kai, you are hot. Sit down.",
+     "level": "A1"
+    },
+    {
+     "en": "Here is your water bottle.",
+     "level": "A1"
+    },
+    {
+     "en": "Drink slowly. Good boy.",
+     "level": "A1"
+    },
+    {
+     "en": "Do you want to play again?",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, Mum. I am very hot.",
+     "level": "A1"
+    },
+    {
+     "en": "Thank you. I am thirsty.",
+     "level": "A1"
+    },
+    {
+     "en": "Water is good. I feel better.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, please. But first, a rest.",
+     "level": "A1"
+    }
+   ]
+  }
+ ]
+}

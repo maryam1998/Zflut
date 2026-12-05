@@ -1,0 +1,285 @@
+{
+ "topic": "Meetings, Deadlines and Teamwork",
+ "scenarios": [
+  {
+   "scenario": "Disagreeing in a meeting",
+   "context": "Ben questions a plan in a team meeting led by Ms Clarke.",
+   "speakerA": [
+    {
+     "en": "So, the plan is to move all deliveries to a single warehouse by March. Any thoughts?",
+     "level": "B2"
+    },
+    {
+     "en": "Could you be more specific?",
+     "level": "B2"
+    },
+    {
+     "en": "That's a fair point. Do you have an alternative in mind?",
+     "level": "B2"
+    },
+    {
+     "en": "That would take longer, though, and the board wants quick savings.",
+     "level": "B2"
+    },
+    {
+     "en": "I take your point. Could you put together a short proposal by Friday?",
+     "level": "B2"
+    },
+    {
+     "en": "Good. Let's revisit this on Monday, once everyone has read it.",
+     "level": "B2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I see the logic, but I'm concerned about how realistic the timescale is.",
+     "level": "B2"
+    },
+    {
+     "en": "Our current system can't handle that many orders. We'd risk delays during the busiest weeks.",
+     "level": "B2"
+    },
+    {
+     "en": "We could move one region at a time and review the results after each stage.",
+     "level": "B2"
+    },
+    {
+     "en": "True, but a failed launch would cost far more than a slower start.",
+     "level": "B2"
+    },
+    {
+     "en": "Certainly. I'll include a rough timeline and the possible risks.",
+     "level": "B2"
+    },
+    {
+     "en": "Agreed. Thanks for hearing me out.",
+     "level": "B2"
+    }
+   ]
+  },
+  {
+   "scenario": "Missing a deadline",
+   "context": "Ben tells Ms Clarke that a report will be late.",
+   "speakerA": [
+    {
+     "en": "Ms Clarke, I'm afraid I need to talk to you about the quarterly report.",
+     "level": "B2"
+    },
+    {
+     "en": "Yes, and I won't be able to finish it by then. The data from the Leeds depot arrived late.",
+     "level": "B2"
+    },
+    {
+     "en": "I was hoping to catch up, but I've underestimated how long the analysis would take.",
+     "level": "B2"
+    },
+    {
+     "en": "You're right, and I apologise. It won't happen again.",
+     "level": "B2"
+    },
+    {
+     "en": "Two working days should be enough, provided no further problems come up.",
+     "level": "B2"
+    },
+    {
+     "en": "Of course. I'll send a short summary of my progress each day.",
+     "level": "B2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Is something wrong? It's due tomorrow, isn't it?",
+     "level": "B2"
+    },
+    {
+     "en": "Why didn't you tell me earlier?",
+     "level": "B2"
+    },
+    {
+     "en": "I appreciate your honesty, but I would have preferred an earlier warning.",
+     "level": "B2"
+    },
+    {
+     "en": "How much more time do you need?",
+     "level": "B2"
+    },
+    {
+     "en": "All right. I'll let the directors know. Please keep me updated every morning.",
+     "level": "B2"
+    },
+    {
+     "en": "Good. Learning to ask for help early is part of the job.",
+     "level": "B2"
+    }
+   ]
+  },
+  {
+   "scenario": "A colleague not pulling his weight",
+   "context": "Ben speaks to Dev about uneven work in a shared project.",
+   "speakerA": [
+    {
+     "en": "Dev, do you have a moment? I'd like to talk about the client project.",
+     "level": "B2"
+    },
+    {
+     "en": "Well, I feel the workload hasn't been shared equally over the last few weeks.",
+     "level": "B2"
+    },
+    {
+     "en": "I understand, but Ana and I have covered your part of the presentation twice now.",
+     "level": "B2"
+    },
+    {
+     "en": "I didn't want to cause tension, but it's becoming frustrating.",
+     "level": "B2"
+    },
+    {
+     "en": "Could we agree on who does what each week, and check in on Mondays?",
+     "level": "B2"
+    },
+    {
+     "en": "Thanks. That would take a lot of pressure off us.",
+     "level": "B2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Sure. Is there a problem?",
+     "level": "B2"
+    },
+    {
+     "en": "I've been quite busy with other things, to be fair.",
+     "level": "B2"
+    },
+    {
+     "en": "I didn't realise it was causing so much trouble. Why didn't you say something?",
+     "level": "B2"
+    },
+    {
+     "en": "You're right. I should have communicated more clearly about what I could manage.",
+     "level": "B2"
+    },
+    {
+     "en": "That sounds reasonable. I'll take the data section and finish it by Wednesday.",
+     "level": "B2"
+    },
+    {
+     "en": "No, thank you for raising it directly instead of complaining behind my back.",
+     "level": "B2"
+    }
+   ]
+  },
+  {
+   "scenario": "A difficult customer",
+   "context": "Ben deals with a customer whose parcel arrived damaged.",
+   "speakerA": [
+    {
+     "en": "This is the third time my order has arrived damaged. It's completely unacceptable.",
+     "level": "B2"
+    },
+    {
+     "en": "The box was crushed, and the glass inside was broken. I want a full refund.",
+     "level": "B2"
+    },
+    {
+     "en": "It's 48213. And I don't want another apology, I want a solution.",
+     "level": "B2"
+    },
+    {
+     "en": "What about the earlier orders? I wasted a lot of time on those as well.",
+     "level": "B2"
+    },
+    {
+     "en": "That's better than nothing. How do I know it won't happen again?",
+     "level": "B2"
+    },
+    {
+     "en": "All right. I'll give you one more chance.",
+     "level": "B2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm very sorry to hear that. Could you tell me what happened this time?",
+     "level": "B2"
+    },
+    {
+     "en": "I can understand why you're upset. May I ask for your order number?",
+     "level": "B2"
+    },
+    {
+     "en": "Of course. I can refund the full amount today, and arrange a courier to collect the box.",
+     "level": "B2"
+    },
+    {
+     "en": "I'll add a discount of twenty per cent to your next purchase as a gesture of goodwill.",
+     "level": "B2"
+    },
+    {
+     "en": "I'll personally check the packaging and make a note on your account.",
+     "level": "B2"
+    },
+    {
+     "en": "Thank you for your patience. I'll send a confirmation email within the hour.",
+     "level": "B2"
+    }
+   ]
+  },
+  {
+   "scenario": "Working from home or the office?",
+   "context": "Ben and Ms Clarke discuss a new hybrid work policy.",
+   "speakerA": [
+    {
+     "en": "Ben, the company is introducing a hybrid policy. What's your view on it?",
+     "level": "B2"
+    },
+    {
+     "en": "I agree, but many team members say they miss the contact with colleagues.",
+     "level": "B2"
+    },
+    {
+     "en": "So how many days a week in the office would you consider ideal?",
+     "level": "B2"
+    },
+    {
+     "en": "What about newcomers? They'd benefit from being in the office more often.",
+     "level": "B2"
+    },
+    {
+     "en": "That seems fair. Would you be willing to help set up the schedule?",
+     "level": "B2"
+    },
+    {
+     "en": "Excellent. We don't want to impose anything that people will resent.",
+     "level": "B2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "In principle, I like the idea. I'm more productive at home when I need to concentrate.",
+     "level": "B2"
+    },
+    {
+     "en": "That's true. Spontaneous conversations are hard to replace on a video call.",
+     "level": "B2"
+    },
+    {
+     "en": "Perhaps three. Then the team could plan meetings for those days.",
+     "level": "B2"
+    },
+    {
+     "en": "Good point. We could ask new staff to come in four days for the first six months.",
+     "level": "B2"
+    },
+    {
+     "en": "Gladly. I'll draft a proposal and share it with the team for feedback.",
+     "level": "B2"
+    },
+    {
+     "en": "Exactly. A policy only works if people feel they've been listened to.",
+     "level": "B2"
+    }
+   ]
+  }
+ ]
+}

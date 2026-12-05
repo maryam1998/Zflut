@@ -72,6 +72,27 @@ class EducationThreads {
     'p-b2-recording-and-performing': 'music',
     'p-c1-managing-a-band-and-a-career': 'music',
     'p-c2-music-craft-and-a-creative-career': 'music',
+    // 💼 کار: Ben از شغلِ پدر و مادر تا رهبریِ تیم
+    'p-a1-mum-and-dad-at-work': 'work',
+    'p-a2-my-first-weekend-job': 'work',
+    'p-b1-starting-a-new-job': 'work',
+    'p-b2-meetings-deadlines-and-teamwork': 'work',
+    'p-c1-promotion-pay-and-work-life-balance': 'work',
+    'p-c2-leading-a-team-through-change': 'work',
+    // 🏃 ورزش: Kai از بازیِ حیاط تا مربی‌گری و پایانِ دوران قهرمانی
+    'p-a1-lets-play-outside': 'sport',
+    'p-a2-learning-to-swim': 'sport',
+    'p-b1-joining-a-running-club': 'sport',
+    'p-b2-training-injury-and-recovery': 'sport',
+    'p-c1-competing-and-finding-sponsors': 'sport',
+    'p-c2-coaching-ethics-and-life-after-sport': 'sport',
+    // 📱 فناوری: Priya از تبلتِ کودکی تا اخلاقِ دیجیتال
+    'p-a1-my-tablet-and-games': 'tech',
+    'p-a2-my-first-phone': 'tech',
+    'p-b1-fixing-tech-problems': 'tech',
+    'p-b2-online-privacy-and-scams': 'tech',
+    'p-c1-launching-an-app-startup': 'tech',
+    'p-c2-technology-trust-and-digital-rights': 'tech',
   };
 
   /// نامِ رشته‌ی یک موضوع؛ null = موضوعِ مستقل

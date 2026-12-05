@@ -1,0 +1,285 @@
+{
+ "topic": "Launching an App with a Friend",
+ "scenarios": [
+  {
+   "scenario": "Pitching the idea",
+   "context": "Priya explains her app idea to her friend Dan, hoping he will join her as co-founder.",
+   "speakerA": [
+    {
+     "en": "Dan, I've been developing an idea, and I'd value your honest opinion before I commit to it.",
+     "level": "C1"
+    },
+    {
+     "en": "It's an app that connects people who want to swap skills, such as language lessons for guitar lessons.",
+     "level": "C1"
+    },
+    {
+     "en": "A small subscription for premium features, plus a commission on paid sessions.",
+     "level": "C1"
+    },
+    {
+     "en": "There are, but none focuses on genuine exchange rather than payment, which I believe is our niche.",
+     "level": "C1"
+    },
+    {
+     "en": "I surveyed two hundred people, and nearly seventy per cent said they'd use it.",
+     "level": "C1"
+    },
+    {
+     "en": "Your technical skills, ideally. I can handle design and marketing, but I can't build the back end.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Go on. You've got me curious.",
+     "level": "C1"
+    },
+    {
+     "en": "It's a nice concept, but how would it make money?",
+     "level": "C1"
+    },
+    {
+     "en": "And what about competition? There must be similar platforms already.",
+     "level": "C1"
+    },
+    {
+     "en": "Have you tested whether people actually want it?",
+     "level": "C1"
+    },
+    {
+     "en": "That's more promising than I expected. What would you need from me?",
+     "level": "C1"
+    },
+    {
+     "en": "I'm intrigued. Let me think about it over the weekend.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Dividing the equity",
+   "context": "Priya and Dan discuss how to share ownership of the company.",
+   "speakerA": [
+    {
+     "en": "Before we incorporate, we should settle how we'll split the company.",
+     "level": "C1"
+    },
+    {
+     "en": "It's tempting, but I'd like to consider contributions. I've already invested six months and my savings.",
+     "level": "C1"
+    },
+    {
+     "en": "True. So perhaps fifty-fifty, with a vesting schedule over four years?",
+     "level": "C1"
+    },
+    {
+     "en": "That you'd earn your shares gradually, so nobody walks away with half the company after three weeks.",
+     "level": "C1"
+    },
+    {
+     "en": "They'd keep only what they've earned up to that point, and the rest returns to the company.",
+     "level": "C1"
+    },
+    {
+     "en": "Absolutely. A handshake agreement is a recipe for resentment.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I suppose fifty-fifty is the obvious starting point.",
+     "level": "C1"
+    },
+    {
+     "en": "That's fair, though I'll be giving up a stable salary to join full-time.",
+     "level": "C1"
+    },
+    {
+     "en": "What would vesting mean in practice?",
+     "level": "C1"
+    },
+    {
+     "en": "I see the logic. And if one of us leaves early?",
+     "level": "C1"
+    },
+    {
+     "en": "That protects both sides. I'd want a lawyer to draft it, though.",
+     "level": "C1"
+    },
+    {
+     "en": "Then let's find a solicitor who specialises in start-ups.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Feedback from testers",
+   "context": "The founders review disappointing results from their first group of users.",
+   "speakerA": [
+    {
+     "en": "Have you seen the results from the beta testers? They're not what I hoped for.",
+     "level": "C1"
+    },
+    {
+     "en": "What do you think is going wrong?",
+     "level": "C1"
+    },
+    {
+     "en": "That's frustrating, because I thought the onboarding was quite streamlined.",
+     "level": "C1"
+    },
+    {
+     "en": "What should we change first?",
+     "level": "C1"
+    },
+    {
+     "en": "Wouldn't that reduce the amount of data we collect?",
+     "level": "C1"
+    },
+    {
+     "en": "You're right. I'll redesign the screens this week.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I have. Most of them downloaded it, but only a fraction came back after the first day.",
+     "level": "C1"
+    },
+    {
+     "en": "The feedback suggests that the sign-up process is too long and confusing.",
+     "level": "C1"
+    },
+    {
+     "en": "It often feels that way to the people who built it. Users approach it with fresh eyes.",
+     "level": "C1"
+    },
+    {
+     "en": "I'd cut the registration down to three steps and let people browse before they create a profile.",
+     "level": "C1"
+    },
+    {
+     "en": "In the short term, yes, but a smaller database of engaged users is worth more than a large one of ghosts.",
+     "level": "C1"
+    },
+    {
+     "en": "And I'll run the same test again with a different group so that we can compare.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Data protection compliance",
+   "context": "The founders consult a solicitor about legal obligations for user data.",
+   "speakerA": [
+    {
+     "en": "Before launching, we'd like to be sure we're complying with data protection law.",
+     "level": "C1"
+    },
+    {
+     "en": "Names, email addresses, locations and a record of the skills people list.",
+     "level": "C1"
+    },
+    {
+     "en": "Would consent be sufficient?",
+     "level": "C1"
+    },
+    {
+     "en": "What happens if a user asks us to delete their data?",
+     "level": "C1"
+    },
+    {
+     "en": "And what if we suffer a breach?",
+     "level": "C1"
+    },
+    {
+     "en": "That's a heavy responsibility for a team of two.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "A wise precaution. What kind of data will you be collecting?",
+     "level": "C1"
+    },
+    {
+     "en": "Then you'll need a clear privacy policy and a lawful basis for processing it.",
+     "level": "C1"
+    },
+    {
+     "en": "In most cases, yes, provided it's explicit, freely given and easy to withdraw.",
+     "level": "C1"
+    },
+    {
+     "en": "You're obliged to erase it without undue delay, unless there's a legal reason to retain it.",
+     "level": "C1"
+    },
+    {
+     "en": "You must notify the regulator within seventy-two hours, and the affected users if the risk is high.",
+     "level": "C1"
+    },
+    {
+     "en": "It is, but building compliance in from the start is far cheaper than retrofitting it later.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Meeting an investor",
+   "context": "Priya and Dan pitch to an investor, Ms Hartley.",
+   "speakerA": [
+    {
+     "en": "Thank you for seeing us, Ms Hartley. We're seeking two hundred thousand pounds in seed funding.",
+     "level": "C1"
+    },
+    {
+     "en": "Just over four thousand active users, with growth of twelve per cent a month.",
+     "level": "C1"
+    },
+    {
+     "en": "Forty per cent of users are still active after three months, which is well above the sector average.",
+     "level": "C1"
+    },
+    {
+     "en": "Mainly engineering, two developers, and a marketing campaign in three new cities.",
+     "level": "C1"
+    },
+    {
+     "en": "Frankly, a larger competitor copying the model, which is why we're prioritising community over features.",
+     "level": "C1"
+    },
+    {
+     "en": "Fifteen per cent, although we're open to discussing it.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Tell me about your traction. How many users do you have at present?",
+     "level": "C1"
+    },
+    {
+     "en": "And your retention? That's what concerns me with most apps.",
+     "level": "C1"
+    },
+    {
+     "en": "Impressive, if the figures are reliable. What will you spend the money on?",
+     "level": "C1"
+    },
+    {
+     "en": "What's your biggest risk?",
+     "level": "C1"
+    },
+    {
+     "en": "That's an honest answer, and I respect it. How much of the company are you offering?",
+     "level": "C1"
+    },
+    {
+     "en": "I'll need to see the full accounts, but I'm interested. Let's talk again on Thursday.",
+     "level": "C1"
+    }
+   ]
+  }
+ ]
+}

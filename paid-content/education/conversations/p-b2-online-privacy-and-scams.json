@@ -1,0 +1,285 @@
+{
+ "topic": "Online Privacy and Scams",
+ "scenarios": [
+  {
+   "scenario": "A suspicious email",
+   "context": "Priya warns her friend Sophie about a fake bank email.",
+   "speakerA": [
+    {
+     "en": "Priya, I've just received an email from my bank asking me to confirm my details. Should I click on it?",
+     "level": "B2"
+    },
+    {
+     "en": "But it looks exactly like their usual messages, with the logo and everything.",
+     "level": "B2"
+    },
+    {
+     "en": "It's from a strange address with lots of numbers in it. That's odd.",
+     "level": "B2"
+    },
+    {
+     "en": "I almost filled in the form. What should I do now?",
+     "level": "B2"
+    },
+    {
+     "en": "I'll do that. Do these scams often succeed?",
+     "level": "B2"
+    },
+    {
+     "en": "I'm glad I asked you first. Thanks for the warning.",
+     "level": "B2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I wouldn't. Banks never ask you to verify your details by email.",
+     "level": "B2"
+    },
+    {
+     "en": "That's what makes these scams so convincing. Check the sender's address, though.",
+     "level": "B2"
+    },
+    {
+     "en": "Exactly. It's what we call phishing. They try to steal your login information.",
+     "level": "B2"
+    },
+    {
+     "en": "Delete it, and report it as spam. If you're worried, ring the bank directly.",
+     "level": "B2"
+    },
+    {
+     "en": "More often than you'd think, especially when people are in a hurry.",
+     "level": "B2"
+    },
+    {
+     "en": "No problem. When in doubt, never click on a link.",
+     "level": "B2"
+    }
+   ]
+  },
+  {
+   "scenario": "Passwords and two-factor login",
+   "context": "Priya persuades her father to improve his online security.",
+   "speakerA": [
+    {
+     "en": "Dad, I noticed that you use the same password for every account. That's quite risky.",
+     "level": "B2"
+    },
+    {
+     "en": "If someone steals one, they can access everything else, including your bank.",
+     "level": "B2"
+    },
+    {
+     "en": "Hackers don't choose targets personally. They use programs to test stolen passwords everywhere.",
+     "level": "B2"
+    },
+    {
+     "en": "Use a password manager. It creates and stores a different, complex password for each site.",
+     "level": "B2"
+    },
+    {
+     "en": "Exactly, and I'd also turn on two-factor authentication, which sends a code to your phone.",
+     "level": "B2"
+    },
+    {
+     "en": "It takes ten seconds, and it could save you from losing thousands of pounds.",
+     "level": "B2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "It's easier to remember, though. I can't keep track of dozens of different ones.",
+     "level": "B2"
+    },
+    {
+     "en": "Is that really likely? I'm not exactly a target.",
+     "level": "B2"
+    },
+    {
+     "en": "What would you suggest?",
+     "level": "B2"
+    },
+    {
+     "en": "And I'd only have to remember one?",
+     "level": "B2"
+    },
+    {
+     "en": "That sounds like a nuisance every time I log in.",
+     "level": "B2"
+    },
+    {
+     "en": "All right, you've convinced me. Will you help me set it up this weekend?",
+     "level": "B2"
+    }
+   ]
+  },
+  {
+   "scenario": "Oversharing online",
+   "context": "Priya warns her cousin Raj that employers may check social media.",
+   "speakerA": [
+    {
+     "en": "Raj, did you see that your public profile has photos from last weekend's party?",
+     "level": "B2"
+    },
+    {
+     "en": "It's a problem if a future employer sees them. Many companies check candidates online.",
+     "level": "B2"
+    },
+    {
+     "en": "Legally, it's usually allowed if the information is public, so it's best to be careful.",
+     "level": "B2"
+    },
+    {
+     "en": "Change your settings so that only friends can see your posts, and delete anything embarrassing.",
+     "level": "B2"
+    },
+    {
+     "en": "You don't have to do it all at once, but start with the most recent ones.",
+     "level": "B2"
+    },
+    {
+     "en": "Precisely. And think twice before posting anything in the future.",
+     "level": "B2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "So what? It was just a bit of fun with friends.",
+     "level": "B2"
+    },
+    {
+     "en": "Isn't that an invasion of privacy?",
+     "level": "B2"
+    },
+    {
+     "en": "I never thought of it that way. What should I do?",
+     "level": "B2"
+    },
+    {
+     "en": "That's a lot of work. I've posted thousands of photos.",
+     "level": "B2"
+    },
+    {
+     "en": "I suppose it's better than missing out on a job because of a silly picture.",
+     "level": "B2"
+    },
+    {
+     "en": "I'll go through them tonight. Thanks for the heads-up.",
+     "level": "B2"
+    }
+   ]
+  },
+  {
+   "scenario": "A fake online shop",
+   "context": "Priya reports a fraudulent website to the consumer helpline after buying trainers.",
+   "speakerA": [
+    {
+     "en": "I'd like to report a scam. I ordered a pair of trainers online three weeks ago, and they never arrived.",
+     "level": "B2"
+    },
+    {
+     "en": "It's called SportDeals-Direct. The prices were suspiciously low, but I ignored that.",
+     "level": "B2"
+    },
+    {
+     "en": "By debit card, about eighty pounds.",
+     "level": "B2"
+    },
+    {
+     "en": "I've sent four emails, and the phone number doesn't work.",
+     "level": "B2"
+    },
+    {
+     "en": "Will they refund me?",
+     "level": "B2"
+    },
+    {
+     "en": "I'll do that today. Is there anything else I can do?",
+     "level": "B2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm sorry to hear that. Could you give me the name of the website?",
+     "level": "B2"
+    },
+    {
+     "en": "Did you pay by card or through a payment service?",
+     "level": "B2"
+    },
+    {
+     "en": "Have you tried contacting the seller?",
+     "level": "B2"
+    },
+    {
+     "en": "That's typical of a fake shop. You should contact your bank immediately to request a chargeback.",
+     "level": "B2"
+    },
+    {
+     "en": "There's a good chance, provided you can show that the goods were never delivered.",
+     "level": "B2"
+    },
+    {
+     "en": "You could report the site to the police fraud service so that they can warn other shoppers.",
+     "level": "B2"
+    }
+   ]
+  },
+  {
+   "scenario": "App permissions and data",
+   "context": "Priya and a colleague discuss why a free app wants so much personal data.",
+   "speakerA": [
+    {
+     "en": "Have you noticed that this new fitness app wants access to our contacts and microphone?",
+     "level": "B2"
+    },
+    {
+     "en": "Presumably it's collecting data to sell to advertisers.",
+     "level": "B2"
+    },
+    {
+     "en": "Can we refuse the permissions and still use it?",
+     "level": "B2"
+    },
+    {
+     "en": "Let's try that. I'd rather lose a few features than my privacy.",
+     "level": "B2"
+    },
+    {
+     "en": "Honestly, who has the time? It's forty pages of legal language.",
+     "level": "B2"
+    },
+    {
+     "en": "Perhaps we should skim the section on third parties.",
+     "level": "B2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I did, and I find it rather suspicious. Why would a step counter need either?",
+     "level": "B2"
+    },
+    {
+     "en": "That's what usually lies behind free apps. If you're not paying, you're the product.",
+     "level": "B2"
+    },
+    {
+     "en": "It depends. Some apps stop working, but many carry on perfectly well.",
+     "level": "B2"
+    },
+    {
+     "en": "I agree. Have you read the privacy policy, by any chance?",
+     "level": "B2"
+    },
+    {
+     "en": "True, but it's where they admit what they do with your data.",
+     "level": "B2"
+    },
+    {
+     "en": "Good idea. If it mentions sharing with partners, I'm deleting the app.",
+     "level": "B2"
+    }
+   ]
+  }
+ ]
+}

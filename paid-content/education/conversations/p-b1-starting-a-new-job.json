@@ -1,0 +1,285 @@
+{
+ "topic": "Starting a New Job",
+ "scenarios": [
+  {
+   "scenario": "The first morning",
+   "context": "Ben meets the HR officer on his first day at Redline Logistics.",
+   "speakerA": [
+    {
+     "en": "Good morning, Ben. Welcome to Redline Logistics. I'm Carla from HR.",
+     "level": "B1"
+    },
+    {
+     "en": "That's perfectly normal. Everyone feels like that on their first day.",
+     "level": "B1"
+    },
+    {
+     "en": "First, we'll go through your contract. Then I'll show you around the building.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, a few forms. You also need to choose your pension plan.",
+     "level": "B1"
+    },
+    {
+     "en": "Of course. You pay a small part of your salary, and the company adds some too.",
+     "level": "B1"
+    },
+    {
+     "en": "Take your time. You'll meet your manager, Ms Clarke, at eleven.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Good morning. It's nice to meet you. I'm a bit nervous, to be honest.",
+     "level": "B1"
+    },
+    {
+     "en": "Could you tell me what I'll be doing today?",
+     "level": "B1"
+    },
+    {
+     "en": "Is there anything I need to sign?",
+     "level": "B1"
+    },
+    {
+     "en": "I haven't had a pension plan before. Could you explain how it works?",
+     "level": "B1"
+    },
+    {
+     "en": "That sounds sensible. I'll read the details carefully.",
+     "level": "B1"
+    },
+    {
+     "en": "Great. I'm looking forward to it.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Lunch with the team",
+   "context": "Ben has lunch with two colleagues, Ana and Dev, for the first time.",
+   "speakerA": [
+    {
+     "en": "Hi, Ben. Do you want to join us for lunch? We always eat in the kitchen.",
+     "level": "B1"
+    },
+    {
+     "en": "Don't worry. How are you finding your first week?",
+     "level": "B1"
+    },
+    {
+     "en": "You'll soon get used to them. I was lost for the first month.",
+     "level": "B1"
+    },
+    {
+     "en": "I've been here for three years. Ana joined a year later.",
+     "level": "B1"
+    },
+    {
+     "en": "Mostly, yes. The team is friendly, and we're allowed to work from home on Fridays.",
+     "level": "B1"
+    },
+    {
+     "en": "Well, here you only have to survive the coffee machine.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Thanks, that would be great. I didn't know where to sit.",
+     "level": "B1"
+    },
+    {
+     "en": "It's busy, but everyone has been very helpful. I'm still learning the systems.",
+     "level": "B1"
+    },
+    {
+     "en": "Really? That makes me feel better. How long have you worked here?",
+     "level": "B1"
+    },
+    {
+     "en": "And do you enjoy the work?",
+     "level": "B1"
+    },
+    {
+     "en": "That's a big advantage. My last part-time job was in a café, and it was exhausting.",
+     "level": "B1"
+    },
+    {
+     "en": "I'll try. Thanks for inviting me.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Asking for help",
+   "context": "Ben asks Dev to help him with a spreadsheet he doesn't understand.",
+   "speakerA": [
+    {
+     "en": "Dev, have you got a minute? I'm stuck with this delivery spreadsheet.",
+     "level": "B1"
+    },
+    {
+     "en": "The totals don't add up, and I don't know what I've done wrong.",
+     "level": "B1"
+    },
+    {
+     "en": "Oh no. How can I remove them?",
+     "level": "B1"
+    },
+    {
+     "en": "That's so much easier. I'd never have found that myself.",
+     "level": "B1"
+    },
+    {
+     "en": "I will. Is it all right if I ask you quite often?",
+     "level": "B1"
+    },
+    {
+     "en": "I really appreciate it. I'll buy you a coffee later.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Sure. What's the problem?",
+     "level": "B1"
+    },
+    {
+     "en": "Let me have a look. Ah, you've included the cancelled orders.",
+     "level": "B1"
+    },
+    {
+     "en": "Use this filter. If you select 'active', only the real orders will appear.",
+     "level": "B1"
+    },
+    {
+     "en": "It took me ages to learn it too. If you get stuck again, just ask.",
+     "level": "B1"
+    },
+    {
+     "en": "Of course. Everybody needs help at the beginning.",
+     "level": "B1"
+    },
+    {
+     "en": "That's a deal. Now go and fix your totals!",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Swapping shifts",
+   "context": "Ben tries to swap a shift with Ana, and they have a small misunderstanding.",
+   "speakerA": [
+    {
+     "en": "Ana, could we swap shifts next week? I have a dentist appointment on Thursday.",
+     "level": "B1"
+    },
+    {
+     "en": "I'm working the early shift on Thursday. Could you take it?",
+     "level": "B1"
+    },
+    {
+     "en": "No, I'm sorry. I should have explained more clearly.",
+     "level": "B1"
+    },
+    {
+     "en": "I understand. What if I took your late shift on Friday instead?",
+     "level": "B1"
+    },
+    {
+     "en": "Do you think she'll agree?",
+     "level": "B1"
+    },
+    {
+     "en": "Then I'll ask her right now. Thanks for being so flexible.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I think so. Which shift do you want to swap?",
+     "level": "B1"
+    },
+    {
+     "en": "Early, as in six o'clock? I thought you meant the late shift.",
+     "level": "B1"
+    },
+    {
+     "en": "I can't do six. I have to take my daughter to school.",
+     "level": "B1"
+    },
+    {
+     "en": "That would work for me, but you'd have to ask Ms Clarke first.",
+     "level": "B1"
+    },
+    {
+     "en": "Probably, as long as both shifts are covered.",
+     "level": "B1"
+    },
+    {
+     "en": "No problem. Let me know what she says.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "The first review",
+   "context": "After three months, Ms Clarke gives Ben some feedback.",
+   "speakerA": [
+    {
+     "en": "Come in, Ben. Let's talk about how your first three months have gone.",
+     "level": "B1"
+    },
+    {
+     "en": "Overall, yes. You've learned quickly, and customers have been happy with you.",
+     "level": "B1"
+    },
+    {
+     "en": "You sometimes agree to deadlines that are too tight. Say no if you need more time.",
+     "level": "B1"
+    },
+    {
+     "en": "I'd prefer an honest answer to a missed deadline.",
+     "level": "B1"
+    },
+    {
+     "en": "That's what I wanted to hear. How would you feel about training the next new employee?",
+     "level": "B1"
+    },
+    {
+     "en": "Excellent. We'll make your contract permanent from next month.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Thank you. I hope it's good news.",
+     "level": "B1"
+    },
+    {
+     "en": "That's good to hear. Is there anything I should improve?",
+     "level": "B1"
+    },
+    {
+     "en": "I didn't want to look lazy, so I accepted everything.",
+     "level": "B1"
+    },
+    {
+     "en": "I'll remember that. Could I take on more responsibility?",
+     "level": "B1"
+    },
+    {
+     "en": "I'd love to. It would be a good way to help others, like Dev helped me.",
+     "level": "B1"
+    },
+    {
+     "en": "Thank you so much. That's the best news I've had all year.",
+     "level": "B1"
+    }
+   ]
+  }
+ ]
+}

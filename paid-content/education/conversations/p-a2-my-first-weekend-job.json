@@ -1,0 +1,285 @@
+{
+ "topic": "My First Weekend Job",
+ "scenarios": [
+  {
+   "scenario": "Asking for a job",
+   "context": "Ben asks the owner of a café if there is a weekend job.",
+   "speakerA": [
+    {
+     "en": "Good morning. Can I help you?",
+     "level": "A2"
+    },
+    {
+     "en": "How old are you?",
+     "level": "A2"
+    },
+    {
+     "en": "Have you worked before?",
+     "level": "A2"
+    },
+    {
+     "en": "Well, we need someone to wash dishes and clean tables.",
+     "level": "A2"
+    },
+    {
+     "en": "Can you start next Saturday at nine o'clock?",
+     "level": "A2"
+    },
+    {
+     "en": "Good. Please bring your ID and a parent's letter.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, please. I'm looking for a weekend job. Do you have any work?",
+     "level": "A2"
+    },
+    {
+     "en": "I'm fifteen. I can work on Saturdays and Sundays.",
+     "level": "A2"
+    },
+    {
+     "en": "No, but I learn quickly, and I'm very careful.",
+     "level": "A2"
+    },
+    {
+     "en": "That's fine. I don't mind hard work.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, I can. Thank you very much!",
+     "level": "A2"
+    },
+    {
+     "en": "I'll bring them. See you on Saturday!",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "The first day",
+   "context": "Ben's first morning at the café with the manager, Mrs Hill.",
+   "speakerA": [
+    {
+     "en": "Welcome, Ben. This is your apron. Please put it on.",
+     "level": "A2"
+    },
+    {
+     "en": "First, wash your hands. Then clean the tables near the window.",
+     "level": "A2"
+    },
+    {
+     "en": "Use the blue ones for tables. The red ones are for the floor.",
+     "level": "A2"
+    },
+    {
+     "en": "You can have a break at twelve. It lasts thirty minutes.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, you can have a sandwich and a drink.",
+     "level": "A2"
+    },
+    {
+     "en": "Good. If you have a question, just ask me.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Thank you. Where should I start?",
+     "level": "A2"
+    },
+    {
+     "en": "Which cloths should I use? There are blue ones and red ones.",
+     "level": "A2"
+    },
+    {
+     "en": "I understand. What time is my break?",
+     "level": "A2"
+    },
+    {
+     "en": "Great. Can I eat something in the break?",
+     "level": "A2"
+    },
+    {
+     "en": "That's very kind. I'll start now.",
+     "level": "A2"
+    },
+    {
+     "en": "I will. Thanks for your help, Mrs Hill.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "A mistake with the change",
+   "context": "Ben gives a customer the wrong change and tells Mrs Hill.",
+   "speakerA": [
+    {
+     "en": "Ben, you look worried. What's the matter?",
+     "level": "A2"
+    },
+    {
+     "en": "Oh dear. Did he leave the café?",
+     "level": "A2"
+    },
+    {
+     "en": "Don't worry. Everyone makes mistakes at the start.",
+     "level": "A2"
+    },
+    {
+     "en": "No, it isn't. But next time, count the money slowly.",
+     "level": "A2"
+    },
+    {
+     "en": "We can't. We don't know his name.",
+     "level": "A2"
+    },
+    {
+     "en": "It's only five pounds. You were honest, and that's important.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I gave a customer the wrong change. I gave him five pounds too much.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, he left five minutes ago. I'm very sorry.",
+     "level": "A2"
+    },
+    {
+     "en": "Is it going to come out of my pay?",
+     "level": "A2"
+    },
+    {
+     "en": "I will. Should I tell the customer?",
+     "level": "A2"
+    },
+    {
+     "en": "I feel bad about it.",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you. I'll be more careful.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "Pay and hours",
+   "context": "At the end of the month, Ben asks Mrs Hill about his pay.",
+   "speakerA": [
+    {
+     "en": "Mrs Hill, can I ask you about my pay?",
+     "level": "A2"
+    },
+    {
+     "en": "How much do I earn for each hour?",
+     "level": "A2"
+    },
+    {
+     "en": "So I earn fifty-six pounds a week?",
+     "level": "A2"
+    },
+    {
+     "en": "Will it be cash or in the bank?",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, I have a youth account. I'll write the number for you.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, I'm saving for a new bike.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Of course. What would you like to know?",
+     "level": "A2"
+    },
+    {
+     "en": "You earn seven pounds an hour. You work eight hours a week.",
+     "level": "A2"
+    },
+    {
+     "en": "That's right. You get your money on the last Friday of the month.",
+     "level": "A2"
+    },
+    {
+     "en": "We pay into your bank account. Do you have one?",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you. Are you saving the money?",
+     "level": "A2"
+    },
+    {
+     "en": "That's a good idea. Keep working hard.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "A day off",
+   "context": "Ben asks for a day off because of a school exam.",
+   "speakerA": [
+    {
+     "en": "Mrs Hill, can I talk to you for a minute?",
+     "level": "A2"
+    },
+    {
+     "en": "I have an important exam on Monday. I need to study this weekend.",
+     "level": "A2"
+    },
+    {
+     "en": "No, I'm afraid I can't. I'm very sorry.",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you for understanding. Can I work two extra hours next week?",
+     "level": "A2"
+    },
+    {
+     "en": "I'll come after school on Friday, then.",
+     "level": "A2"
+    },
+    {
+     "en": "Thanks. I'll tell you how it goes.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Sure, Ben. What's the problem?",
+     "level": "A2"
+    },
+    {
+     "en": "I see. So you can't come on Saturday?",
+     "level": "A2"
+    },
+    {
+     "en": "That's all right. School comes first.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, that's a good idea. We're always busy on Fridays.",
+     "level": "A2"
+    },
+    {
+     "en": "Great. Good luck with your exam!",
+     "level": "A2"
+    },
+    {
+     "en": "Please do. See you next week, Ben.",
+     "level": "A2"
+    }
+   ]
+  }
+ ]
+}

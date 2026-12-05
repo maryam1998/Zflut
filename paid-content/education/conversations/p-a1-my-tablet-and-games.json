@@ -1,0 +1,205 @@
+{
+ "topic": "My Tablet and Games",
+ "scenarios": [
+  {
+   "scenario": "Turn it on",
+   "context": "Priya and Mum turn on the family tablet.",
+   "speakerA": [
+    {
+     "en": "Mum, can I use the tablet?",
+     "level": "A1"
+    },
+    {
+     "en": "It is on! I see the screen.",
+     "level": "A1"
+    },
+    {
+     "en": "I want to play a game.",
+     "level": "A1"
+    },
+    {
+     "en": "It is a cat game! I like cats.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, Priya. Press the button.",
+     "level": "A1"
+    },
+    {
+     "en": "Good. What do you want to do?",
+     "level": "A1"
+    },
+    {
+     "en": "Touch the picture. Here it is.",
+     "level": "A1"
+    },
+    {
+     "en": "Have fun, but be careful.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "A fun game",
+   "context": "Priya plays a colour game and shows her brother.",
+   "speakerA": [
+    {
+     "en": "Tom, look at my game!",
+     "level": "A1"
+    },
+    {
+     "en": "It is a colour game. Touch red, red, red.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes! You get ten points.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, you can. It is your turn.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "What is it, Priya?",
+     "level": "A1"
+    },
+    {
+     "en": "I see a red ball. I touch it.",
+     "level": "A1"
+    },
+    {
+     "en": "Can I play now?",
+     "level": "A1"
+    },
+    {
+     "en": "Thank you. I love this game.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Calling Grandma",
+   "context": "Priya has a video call with Grandma.",
+   "speakerA": [
+    {
+     "en": "Hello, Priya! I see you!",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, I can. You look so happy.",
+     "level": "A1"
+    },
+    {
+     "en": "Show me your toy, please.",
+     "level": "A1"
+    },
+    {
+     "en": "It is lovely. What is its name?",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Hello, Grandma! Can you see me?",
+     "level": "A1"
+    },
+    {
+     "en": "I am happy. I have a new toy.",
+     "level": "A1"
+    },
+    {
+     "en": "Look, it is a little rabbit.",
+     "level": "A1"
+    },
+    {
+     "en": "Its name is Snow. I love you, Grandma.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "The battery is low",
+   "context": "The tablet screen goes dark and Priya asks Mum for help.",
+   "speakerA": [
+    {
+     "en": "Mum, the tablet is off!",
+     "level": "A1"
+    },
+    {
+     "en": "Can I fix it?",
+     "level": "A1"
+    },
+    {
+     "en": "Here is the charger, Mum.",
+     "level": "A1"
+    },
+    {
+     "en": "Now it is charging. How long?",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Oh, the battery is low. It is empty.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes. We need the charger.",
+     "level": "A1"
+    },
+    {
+     "en": "Put it in here. Look, a red light.",
+     "level": "A1"
+    },
+    {
+     "en": "Wait one hour. Let's read a book.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Time to stop",
+   "context": "Mum tells Priya it is time to stop playing.",
+   "speakerA": [
+    {
+     "en": "Priya, it is time to stop.",
+     "level": "A1"
+    },
+    {
+     "en": "No, sweetie. It is dinner time.",
+     "level": "A1"
+    },
+    {
+     "en": "You can play again tomorrow.",
+     "level": "A1"
+    },
+    {
+     "en": "Thank you. Wash your hands, please.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Five more minutes, please!",
+     "level": "A1"
+    },
+    {
+     "en": "But I am on level three.",
+     "level": "A1"
+    },
+    {
+     "en": "Okay, Mum. I turn it off.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, Mum. I am hungry!",
+     "level": "A1"
+    }
+   ]
+  }
+ ]
+}

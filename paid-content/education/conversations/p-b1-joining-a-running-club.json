@@ -1,0 +1,285 @@
+{
+ "topic": "Joining a Running Club",
+ "scenarios": [
+  {
+   "scenario": "Asking about the club",
+   "context": "Kai asks the captain of the Riverside Runners about joining.",
+   "speakerA": [
+    {
+     "en": "Hi, I saw your poster at the library. Are you still accepting new members?",
+     "level": "B1"
+    },
+    {
+     "en": "Not really. I used to swim a lot, but I want to try something different.",
+     "level": "B1"
+    },
+    {
+     "en": "How often do you train?",
+     "level": "B1"
+    },
+    {
+     "en": "How much does it cost to join?",
+     "level": "B1"
+    },
+    {
+     "en": "That's very reasonable. Do I need any special equipment?",
+     "level": "B1"
+    },
+    {
+     "en": "Great. Can I come along this Saturday?",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, of course. I'm Hannah, the club captain. Have you done much running?",
+     "level": "B1"
+    },
+    {
+     "en": "That's fine. We have members at all levels, from complete beginners to marathon runners.",
+     "level": "B1"
+    },
+    {
+     "en": "We meet on Tuesday evenings and Saturday mornings. You can come to both or just one.",
+     "level": "B1"
+    },
+    {
+     "en": "It's thirty pounds a year, and your first two sessions are free.",
+     "level": "B1"
+    },
+    {
+     "en": "Just a decent pair of running shoes. We can give you advice on that later.",
+     "level": "B1"
+    },
+    {
+     "en": "Of course. We start at the park gate at nine o'clock.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "The first group run",
+   "context": "Kai joins his first run and talks to another member, Jack.",
+   "speakerA": [
+    {
+     "en": "You must be the new member. I'm Jack. Have you run with a group before?",
+     "level": "B1"
+    },
+    {
+     "en": "Don't worry. We run in groups according to speed, and nobody gets left behind.",
+     "level": "B1"
+    },
+    {
+     "en": "About five kilometres. If you feel tired, you can walk for a bit.",
+     "level": "B1"
+    },
+    {
+     "en": "I run at about six minutes per kilometre. Would that suit you?",
+     "level": "B1"
+    },
+    {
+     "en": "We always do. Have you warmed up?",
+     "level": "B1"
+    },
+    {
+     "en": "Just follow the others. We do some stretches and a slow jog first.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "No, this is my first time. I hope I can keep up.",
+     "level": "B1"
+    },
+    {
+     "en": "How far are we going today?",
+     "level": "B1"
+    },
+    {
+     "en": "I'll try to run the whole way. What pace do you usually keep?",
+     "level": "B1"
+    },
+    {
+     "en": "I think so, as long as we start slowly.",
+     "level": "B1"
+    },
+    {
+     "en": "Not yet. What should I do?",
+     "level": "B1"
+    },
+    {
+     "en": "Thanks, Jack. It's really kind of you to help.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Choosing running shoes",
+   "context": "Kai goes to a sports shop to buy proper running shoes.",
+   "speakerA": [
+    {
+     "en": "Good afternoon. I'm looking for a pair of running shoes.",
+     "level": "B1"
+    },
+    {
+     "en": "I've just joined a club. I run about ten kilometres a week.",
+     "level": "B1"
+    },
+    {
+     "en": "Mostly in the park, so on paths and grass.",
+     "level": "B1"
+    },
+    {
+     "en": "May I try them on? I usually wear size forty-two.",
+     "level": "B1"
+    },
+    {
+     "en": "They're comfortable, but a bit tight at the toes.",
+     "level": "B1"
+    },
+    {
+     "en": "That feels much better. How much are they?",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Certainly. Have you got any experience with running?",
+     "level": "B1"
+    },
+    {
+     "en": "In that case, I'd recommend a pair with good cushioning. Do you run on roads or paths?",
+     "level": "B1"
+    },
+    {
+     "en": "These ones might suit you. They're light and have a good grip.",
+     "level": "B1"
+    },
+    {
+     "en": "Of course. Walk around the shop and tell me how they feel.",
+     "level": "B1"
+    },
+    {
+     "en": "Try half a size larger. Your feet get bigger when you run.",
+     "level": "B1"
+    },
+    {
+     "en": "They're normally ninety pounds, but they're on sale for seventy. Would you like to take them?",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Missing a training session",
+   "context": "Kai gives excuses to Hannah for skipping training.",
+   "speakerA": [
+    {
+     "en": "Kai, we didn't see you on Tuesday. Is everything all right?",
+     "level": "B1"
+    },
+    {
+     "en": "That's understandable. But you also missed Saturday's run.",
+     "level": "B1"
+    },
+    {
+     "en": "Everyone feels like that sometimes. What matters is getting back into the routine.",
+     "level": "B1"
+    },
+    {
+     "en": "Not at all. Two sessions won't make a difference, as long as you don't stop completely.",
+     "level": "B1"
+    },
+    {
+     "en": "Why don't you run with Jack? He lives near you.",
+     "level": "B1"
+    },
+    {
+     "en": "Exactly. It's much harder to cancel on a friend than on yourself.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Sorry, Hannah. I was going to come, but I had a lot of homework.",
+     "level": "B1"
+    },
+    {
+     "en": "I know. It was raining, and I just didn't feel like getting up.",
+     "level": "B1"
+    },
+    {
+     "en": "I'm worried I've lost the progress I made.",
+     "level": "B1"
+    },
+    {
+     "en": "I'll come this Tuesday, I promise.",
+     "level": "B1"
+    },
+    {
+     "en": "That's a good idea. It's easier when someone is waiting for me.",
+     "level": "B1"
+    },
+    {
+     "en": "You're right. I'll text him tonight.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Race day",
+   "context": "Kai talks to Jack just before his first 10k race.",
+   "speakerA": [
+    {
+     "en": "How are you feeling, Kai? You look a bit pale.",
+     "level": "B1"
+    },
+    {
+     "en": "You'll finish. You've done eight kilometres in training, haven't you?",
+     "level": "B1"
+    },
+    {
+     "en": "The crowd will actually help. You'll be surprised how much energy it gives you.",
+     "level": "B1"
+    },
+    {
+     "en": "Start slowly and speed up in the second half. Many beginners make the mistake of rushing.",
+     "level": "B1"
+    },
+    {
+     "en": "I'll run beside you for the first five kilometres, then you're on your own.",
+     "level": "B1"
+    },
+    {
+     "en": "Here we go. Remember to enjoy it!",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm so nervous that I couldn't eat breakfast. What if I can't finish?",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, but that was without hundreds of other people around me.",
+     "level": "B1"
+    },
+    {
+     "en": "What's the best way to start? I don't want to go too fast.",
+     "level": "B1"
+    },
+    {
+     "en": "I'll try to remember that. Will you stay with me?",
+     "level": "B1"
+    },
+    {
+     "en": "That's fine. I just need to hear your voice at the start.",
+     "level": "B1"
+    },
+    {
+     "en": "Thanks, Jack. See you at the finish line!",
+     "level": "B1"
+    }
+   ]
+  }
+ ]
+}

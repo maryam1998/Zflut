@@ -1,0 +1,285 @@
+{
+ "topic": "Technology, Trust and Digital Rights",
+ "scenarios": [
+  {
+   "scenario": "Disclosing a data breach",
+   "context": "Priya, now CEO, and her head of security decide how to tell users about a breach.",
+   "speakerA": [
+    {
+     "en": "I'll be blunt: we've confirmed that the email addresses of roughly thirty thousand users were exposed.",
+     "level": "C2"
+    },
+    {
+     "en": "Fortunately not, but the incident reveals vulnerabilities that we should have identified months ago.",
+     "level": "C2"
+    },
+    {
+     "en": "Within seventy-two hours, and I'd argue we should tell users at the same time rather than hide behind legal deadlines.",
+     "level": "C2"
+    },
+    {
+     "en": "I understand their anxiety, but silence would do far greater harm if the story broke without us.",
+     "level": "C2"
+    },
+    {
+     "en": "Exactly what happened, what data was affected, what we're doing about it, and what users can do to protect themselves.",
+     "level": "C2"
+    },
+    {
+     "en": "None. People can forgive an error far more readily than they forgive evasion.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Were passwords involved?",
+     "level": "C2"
+    },
+    {
+     "en": "How soon must we inform the regulator?",
+     "level": "C2"
+    },
+    {
+     "en": "Some of the board will fear the reputational damage.",
+     "level": "C2"
+    },
+    {
+     "en": "What should the message say?",
+     "level": "C2"
+    },
+    {
+     "en": "No euphemisms, no carefully engineered vagueness?",
+     "level": "C2"
+    },
+    {
+     "en": "Then draft it, and I'll sign it personally.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Synthetic content and transparency",
+   "context": "Priya takes part in a debate on labelling AI-generated material.",
+   "speakerA": [
+    {
+     "en": "Ms Shah, do you accept that AI-generated content should be labelled as such?",
+     "level": "C2"
+    },
+    {
+     "en": "Yet some argue that labels would stigmatise perfectly legitimate creative tools.",
+     "level": "C2"
+    },
+    {
+     "en": "Won't bad actors simply ignore the rules?",
+     "level": "C2"
+    },
+    {
+     "en": "Isn't that a rather expensive proposition for smaller companies?",
+     "level": "C2"
+    },
+    {
+     "en": "And who decides what counts as synthetic when almost everything involves some automated assistance?",
+     "level": "C2"
+    },
+    {
+     "en": "That standard is clearer than most, though enforcing it will be messy.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "In principle, absolutely. Audiences have a right to know what they're consuming.",
+     "level": "C2"
+    },
+    {
+     "en": "That concern isn't groundless, but a label describes the provenance, not the quality.",
+     "level": "C2"
+    },
+    {
+     "en": "Some will, which is why labelling must be paired with technical standards that are difficult to strip out.",
+     "level": "C2"
+    },
+    {
+     "en": "It would be, if imposed without support, so regulation should scale with a company's size and reach.",
+     "level": "C2"
+    },
+    {
+     "en": "A fair challenge. I'd draw the line at material that could reasonably mislead a viewer about what actually happened.",
+     "level": "C2"
+    },
+    {
+     "en": "Messy, certainly, but doing nothing is a choice with consequences of its own.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "A request from the authorities",
+   "context": "Priya consults her lawyer after the police demand user data.",
+   "speakerA": [
+    {
+     "en": "We've received a request from the police for the location history of one of our users.",
+     "level": "C2"
+    },
+    {
+     "en": "No, merely a letter citing an ongoing investigation and requesting voluntary cooperation.",
+     "level": "C2"
+    },
+    {
+     "en": "But if the investigation concerns something serious, refusing could look obstructive.",
+     "level": "C2"
+    },
+    {
+     "en": "Our terms of service promise users that we protect their privacy. Isn't this precisely the moment that promise is tested?",
+     "level": "C2"
+    },
+    {
+     "en": "Should we tell the user?",
+     "level": "C2"
+    },
+    {
+     "en": "Then let's reply to the police in writing, politely and firmly.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Is it accompanied by a court order?",
+     "level": "C2"
+    },
+    {
+     "en": "Then you're under no obligation to comply, and I'd advise against doing so without proper authorisation.",
+     "level": "C2"
+    },
+    {
+     "en": "It could, which is why we should offer to cooperate fully once a valid warrant is produced.",
+     "level": "C2"
+    },
+    {
+     "en": "Quite so. A promise that bends under informal pressure is hardly a promise at all.",
+     "level": "C2"
+    },
+    {
+     "en": "Unless a court prohibits it, I believe we should. Transparency is the only thing that makes our policy credible.",
+     "level": "C2"
+    },
+    {
+     "en": "I'll draft the letter this afternoon.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Designing for wellbeing",
+   "context": "Priya challenges her product team about features that encourage compulsive use.",
+   "speakerA": [
+    {
+     "en": "I've been reviewing our engagement figures, and I'm uneasy about how we achieved them.",
+     "level": "C2"
+    },
+    {
+     "en": "Not if it's the result of features designed to exploit habits rather than to serve users.",
+     "level": "C2"
+    },
+    {
+     "en": "It's also the reason people told us they felt anxious about missing a single day.",
+     "level": "C2"
+    },
+    {
+     "en": "I'm suggesting we ask who benefits. If the answer is mainly our metrics, we should rethink it.",
+     "level": "C2"
+    },
+    {
+     "en": "Quite possibly, and I'd rather have fewer people who feel better for using the product.",
+     "level": "C2"
+    },
+    {
+     "en": "Then let's prepare the evidence, so that it becomes a principled choice rather than a gamble.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Surely higher engagement is what we want. Investors certainly think so.",
+     "level": "C2"
+    },
+    {
+     "en": "The streak counter is hardly sinister. It's a common motivational device.",
+     "level": "C2"
+    },
+    {
+     "en": "Are you suggesting we remove it?",
+     "level": "C2"
+    },
+    {
+     "en": "That could cost us a considerable share of daily active users.",
+     "level": "C2"
+    },
+    {
+     "en": "That's a bold position to take with the board.",
+     "level": "C2"
+    },
+    {
+     "en": "I'll pull together the research on user wellbeing by Friday.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Looking ahead",
+   "context": "Priya reflects on the future of technology at an alumni event.",
+   "speakerA": [
+    {
+     "en": "Priya, from a child with a tablet to the head of a company: did you ever foresee this?",
+     "level": "C2"
+    },
+    {
+     "en": "Do you worry about the world you're helping to build?",
+     "level": "C2"
+    },
+    {
+     "en": "What concerns you most?",
+     "level": "C2"
+    },
+    {
+     "en": "Are you optimistic, nonetheless?",
+     "level": "C2"
+    },
+    {
+     "en": "What would you say to a young engineer starting out today?",
+     "level": "C2"
+    },
+    {
+     "en": "A charming test, and surprisingly demanding.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Hardly. I just wanted to play the cat game for five more minutes.",
+     "level": "C2"
+    },
+    {
+     "en": "Constantly, and I think that discomfort is healthy in anyone shaping these tools.",
+     "level": "C2"
+    },
+    {
+     "en": "That convenience will quietly erode things we only notice once they've gone, like privacy and attention.",
+     "level": "C2"
+    },
+    {
+     "en": "Cautiously. Every generation faces a technology that it must learn to live with wisely.",
+     "level": "C2"
+    },
+    {
+     "en": "Build things you'd be comfortable explaining to your grandmother.",
+     "level": "C2"
+    },
+    {
+     "en": "It is, and my own grandmother was a rather unforgiving critic, as it happens.",
+     "level": "C2"
+    }
+   ]
+  }
+ ]
+}

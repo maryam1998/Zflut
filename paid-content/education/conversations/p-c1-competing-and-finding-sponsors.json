@@ -1,0 +1,285 @@
+{
+ "topic": "Competing and Finding Sponsors",
+ "scenarios": [
+  {
+   "scenario": "A post-race interview",
+   "context": "A journalist interviews Kai after he narrowly misses a national qualifying time.",
+   "speakerA": [
+    {
+     "en": "Kai, you missed the qualifying standard by just four seconds. How are you feeling?",
+     "level": "C1"
+    },
+    {
+     "en": "Do you feel you could have run the final kilometre differently?",
+     "level": "C1"
+    },
+    {
+     "en": "Is there a chance you'll get another opportunity before the deadline?",
+     "level": "C1"
+    },
+    {
+     "en": "Some critics suggest you're trying to do too much alongside your day job.",
+     "level": "C1"
+    },
+    {
+     "en": "What would you say to young athletes watching you today?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you, Kai, and best of luck with the next race.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Disappointed, naturally, but also encouraged. Two years ago I couldn't have come close.",
+     "level": "C1"
+    },
+    {
+     "en": "Probably. I misjudged my pace in the middle section, and it cost me at the end.",
+     "level": "C1"
+    },
+    {
+     "en": "There's one more qualifying race in six weeks, and I intend to be ready for it.",
+     "level": "C1"
+    },
+    {
+     "en": "I'm aware of that opinion, but it's a trade-off I've deliberately chosen.",
+     "level": "C1"
+    },
+    {
+     "en": "That setbacks are rarely as final as they feel at the time.",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. I appreciate your support.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Pitching to a sponsor",
+   "context": "Kai presents himself to a sports brand's marketing manager.",
+   "speakerA": [
+    {
+     "en": "Thank you for coming in, Kai. Tell me why you think our brand should support you.",
+     "level": "C1"
+    },
+    {
+     "en": "Could you elaborate on your audience? Social media numbers matter these days.",
+     "level": "C1"
+    },
+    {
+     "en": "That's precisely the market we're targeting. What exactly would you offer us?",
+     "level": "C1"
+    },
+    {
+     "en": "And what would you expect in return?",
+     "level": "C1"
+    },
+    {
+     "en": "We'd need to see your results over the next season before committing to a retainer.",
+     "level": "C1"
+    },
+    {
+     "en": "I'll discuss it with the board and come back to you next week.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I believe my profile aligns with your values: perseverance, authenticity and accessibility.",
+     "level": "C1"
+    },
+    {
+     "en": "I have forty thousand followers, and most of them are amateur runners aged twenty to forty.",
+     "level": "C1"
+    },
+    {
+     "en": "Regular content featuring your products, appearances at events and honest feedback on new designs.",
+     "level": "C1"
+    },
+    {
+     "en": "Free equipment, a modest monthly retainer and a contribution towards travel to competitions.",
+     "level": "C1"
+    },
+    {
+     "en": "That's reasonable, provided we can agree on a bonus for qualifying for national events.",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. I'm confident we could build something mutually beneficial.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Reading the small print",
+   "context": "Kai and his agent, Sasha, go through a sponsorship contract.",
+   "speakerA": [
+    {
+     "en": "Before you sign anything, Kai, I'd like to flag a few clauses I'm not comfortable with.",
+     "level": "C1"
+    },
+    {
+     "en": "Clause seven makes the arrangement exclusive. You couldn't wear any other brand, even in training.",
+     "level": "C1"
+    },
+    {
+     "en": "That's exactly the problem. As drafted, it would, until the contract formally ends.",
+     "level": "C1"
+    },
+    {
+     "en": "Too long, in my view. If you improve, you'll want to renegotiate. I'd suggest eighteen months.",
+     "level": "C1"
+    },
+    {
+     "en": "They own the rights to all photographs for ten years, without any additional payment to you.",
+     "level": "C1"
+    },
+    {
+     "en": "I'm confident we can. They want you more than you realise.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Go ahead. I was so excited about the money that I barely read it.",
+     "level": "C1"
+    },
+    {
+     "en": "That seems restrictive. Does it apply if they stop paying me?",
+     "level": "C1"
+    },
+    {
+     "en": "What about the term? I saw it was three years.",
+     "level": "C1"
+    },
+    {
+     "en": "Anything else worrying you?",
+     "level": "C1"
+    },
+    {
+     "en": "That's outrageous. Surely we can negotiate that.",
+     "level": "C1"
+    },
+    {
+     "en": "In that case, let's push back on all three and see how they respond.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Facing online criticism",
+   "context": "After a poor race, Kai discusses online abuse with his coach.",
+   "speakerA": [
+    {
+     "en": "Have you seen what people are saying about me online after Sunday's race?",
+     "level": "C1"
+    },
+    {
+     "en": "Some of it is quite cruel. One person wrote that I was wasting everyone's time.",
+     "level": "C1"
+    },
+    {
+     "en": "I know that, but it still stings. I wonder whether they have a point.",
+     "level": "C1"
+    },
+    {
+     "en": "Of course not. But the sponsors will see it.",
+     "level": "C1"
+    },
+    {
+     "en": "So I should simply ignore it?",
+     "level": "C1"
+    },
+    {
+     "en": "That feels like sensible advice. I'll draft something tonight.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I have, and I'd advise you to stop reading it. It rarely does anyone any good.",
+     "level": "C1"
+    },
+    {
+     "en": "People are often bolder behind a screen than they would ever be face to face.",
+     "level": "C1"
+    },
+    {
+     "en": "Did those commenters train through the winter, or give up their weekends for three years?",
+     "level": "C1"
+    },
+    {
+     "en": "Sponsors care about how you respond far more than about the occasional bad result.",
+     "level": "C1"
+    },
+    {
+     "en": "I'd suggest a brief, dignified statement, and then silence. Let your performances do the talking.",
+     "level": "C1"
+    },
+    {
+     "en": "Send it to me first. A second pair of eyes never hurts.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Balancing work and training",
+   "context": "Kai asks his employer for flexible hours to prepare for the national championships.",
+   "speakerA": [
+    {
+     "en": "Thank you for seeing me. I'd like to discuss my working arrangements over the next three months.",
+     "level": "C1"
+    },
+    {
+     "en": "Yes. I've qualified for the national championships, and my training schedule is becoming very demanding.",
+     "level": "C1"
+    },
+    {
+     "en": "To start at ten rather than nine, so I can train in the morning, and to work through lunch to compensate.",
+     "level": "C1"
+    },
+    {
+     "en": "I'd ensure that all my meetings are scheduled for the afternoon.",
+     "level": "C1"
+    },
+    {
+     "en": "I'd use annual leave for those, and make up any shortfall in the evenings.",
+     "level": "C1"
+    },
+    {
+     "en": "I'd be honoured. It means a great deal to have your backing.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Of course. Is this connected to your running?",
+     "level": "C1"
+    },
+    {
+     "en": "Congratulations. That's wonderful news for the company too. What exactly are you asking for?",
+     "level": "C1"
+    },
+    {
+     "en": "That seems manageable, provided your clients' needs aren't affected.",
+     "level": "C1"
+    },
+    {
+     "en": "What about the weeks when you travel for competitions?",
+     "level": "C1"
+    },
+    {
+     "en": "That's a generous offer. I'd be happy to support you, and we could mention it in our newsletter.",
+     "level": "C1"
+    },
+    {
+     "en": "Let's put it in writing and review it after the championships.",
+     "level": "C1"
+    }
+   ]
+  }
+ ]
+}

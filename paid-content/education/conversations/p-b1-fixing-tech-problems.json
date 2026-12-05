@@ -1,0 +1,285 @@
+{
+ "topic": "Fixing Tech Problems",
+ "scenarios": [
+  {
+   "scenario": "A slow laptop",
+   "context": "Priya takes her slow laptop to a repair shop.",
+   "speakerA": [
+    {
+     "en": "Hi, I've brought my laptop in. It's been getting slower and slower.",
+     "level": "B1"
+    },
+    {
+     "en": "About four years. Last week it took ten minutes just to start.",
+     "level": "B1"
+    },
+    {
+     "en": "I don't think so, but I do download a lot of files for my studies.",
+     "level": "B1"
+    },
+    {
+     "en": "Is it serious? I have an important essay due on Friday.",
+     "level": "B1"
+    },
+    {
+     "en": "Can you fix it quickly?",
+     "level": "B1"
+    },
+    {
+     "en": "That's fine. Will I lose any of my files?",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "How long have you had it?",
+     "level": "B1"
+    },
+    {
+     "en": "Have you installed anything recently?",
+     "level": "B1"
+    },
+    {
+     "en": "It's probably full. Let me check how much space is left.",
+     "level": "B1"
+    },
+    {
+     "en": "The hard drive is almost full, and it hasn't been updated for a year.",
+     "level": "B1"
+    },
+    {
+     "en": "I can clear the space and update it by tomorrow. It'll cost forty pounds.",
+     "level": "B1"
+    },
+    {
+     "en": "No, but I'd back them up first if I were you.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Forgotten password",
+   "context": "Priya calls a help line after forgetting her password.",
+   "speakerA": [
+    {
+     "en": "Thank you for calling. How can I help?",
+     "level": "B1"
+    },
+    {
+     "en": "No problem. Could you tell me the email address you used to register?",
+     "level": "B1"
+    },
+    {
+     "en": "Thank you. I'm sending a reset link to that address now.",
+     "level": "B1"
+    },
+    {
+     "en": "Click on it and choose a new password. It must have at least eight characters.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, and one capital letter. Don't use your name.",
+     "level": "B1"
+    },
+    {
+     "en": "Perfect. Try logging in with the new one.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I can't log in to my account. I've forgotten my password.",
+     "level": "B1"
+    },
+    {
+     "en": "It's priya.shah@mailbox.com.",
+     "level": "B1"
+    },
+    {
+     "en": "I've got it. It says the link is valid for ten minutes.",
+     "level": "B1"
+    },
+    {
+     "en": "Does it have to include a number?",
+     "level": "B1"
+    },
+    {
+     "en": "Done. It says my password has been changed.",
+     "level": "B1"
+    },
+    {
+     "en": "It worked! Thank you so much for your help.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "No internet",
+   "context": "Priya phones her internet provider because the wifi has stopped working.",
+   "speakerA": [
+    {
+     "en": "Hello. My internet has been down since this morning. I can't work from home.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, I tried that twice, but the light is still red.",
+     "level": "B1"
+    },
+    {
+     "en": "Let me check. Yes, it looks fine.",
+     "level": "B1"
+    },
+    {
+     "en": "Of course. How long will it take?",
+     "level": "B1"
+    },
+    {
+     "en": "When will it be fixed?",
+     "level": "B1"
+    },
+    {
+     "en": "Could I get some compensation for the day I've lost?",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm sorry to hear that. Have you tried switching the router off and on again?",
+     "level": "B1"
+    },
+    {
+     "en": "A red light usually means there's a problem with the connection. Is the cable plugged in properly?",
+     "level": "B1"
+    },
+    {
+     "en": "In that case, there may be a fault in your area. Please hold while I check.",
+     "level": "B1"
+    },
+    {
+     "en": "There's a problem on your street, and engineers are already working on it.",
+     "level": "B1"
+    },
+    {
+     "en": "By this evening, I hope. We'll send you a text when it's working.",
+     "level": "B1"
+    },
+    {
+     "en": "I'll add a credit of five pounds to your next bill.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "A cracked screen",
+   "context": "Priya asks about a repair after dropping her phone.",
+   "speakerA": [
+    {
+     "en": "I dropped my phone yesterday, and now the screen is cracked. Is it covered by the warranty?",
+     "level": "B1"
+    },
+    {
+     "en": "About eight months ago. I've got the receipt here.",
+     "level": "B1"
+    },
+    {
+     "en": "That's disappointing. How much would a repair cost?",
+     "level": "B1"
+    },
+    {
+     "en": "Is it worth repairing, or would it be better to buy a new phone?",
+     "level": "B1"
+    },
+    {
+     "en": "Will I lose my photos if you replace the screen?",
+     "level": "B1"
+    },
+    {
+     "en": "All right. Please go ahead with the repair.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Let me look at it. When did you buy it?",
+     "level": "B1"
+    },
+    {
+     "en": "Unfortunately, our warranty doesn't cover accidental damage.",
+     "level": "B1"
+    },
+    {
+     "en": "Around eighty pounds for a new screen. It takes about an hour.",
+     "level": "B1"
+    },
+    {
+     "en": "The phone is still in good condition, so repairing it makes more sense.",
+     "level": "B1"
+    },
+    {
+     "en": "No, the data stays on the phone. But I'd still recommend saving a copy.",
+     "level": "B1"
+    },
+    {
+     "en": "Great. Come back at four o'clock, and it'll be ready.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Helping a neighbour",
+   "context": "Priya helps her elderly neighbour, Mr Evans, set up a printer.",
+   "speakerA": [
+    {
+     "en": "Priya, I'm glad you're here. I've bought a printer, but I can't get it to work.",
+     "level": "B1"
+    },
+    {
+     "en": "Done. The light's flashing green. Is that good?",
+     "level": "B1"
+    },
+    {
+     "en": "How do we do that? I'm not good with technology.",
+     "level": "B1"
+    },
+    {
+     "en": "It's written on the back of the router. I'll fetch my glasses.",
+     "level": "B1"
+    },
+    {
+     "en": "Oh, it's working! It's printing something!",
+     "level": "B1"
+    },
+    {
+     "en": "You're a lifesaver. Would you like a cup of tea?",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Don't worry, Mr Evans. Let's start by plugging it in and turning it on.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, it's ready. Now we need to connect it to your computer.",
+     "level": "B1"
+    },
+    {
+     "en": "We'll use the wifi. Could you tell me your wifi password?",
+     "level": "B1"
+    },
+    {
+     "en": "Thanks. Now I'll select the printer and print a test page.",
+     "level": "B1"
+    },
+    {
+     "en": "There you are. You can print documents from your computer now.",
+     "level": "B1"
+    },
+    {
+     "en": "I'd love one. And I can show you how to print photos too.",
+     "level": "B1"
+    }
+   ]
+  }
+ ]
+}

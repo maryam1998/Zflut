@@ -1,0 +1,205 @@
+{
+ "topic": "Mum and Dad at Work",
+ "scenarios": [
+  {
+   "scenario": "Dad's job",
+   "context": "Ben asks Dad about his job at the bakery.",
+   "speakerA": [
+    {
+     "en": "Ben, I go to work now.",
+     "level": "A1"
+    },
+    {
+     "en": "I work at a bakery.",
+     "level": "A1"
+    },
+    {
+     "en": "I make bread and cakes.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, you can. Come to the bakery on Saturday.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Where do you work, Dad?",
+     "level": "A1"
+    },
+    {
+     "en": "What do you do there?",
+     "level": "A1"
+    },
+    {
+     "en": "I like cake! Can I have one?",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, please! I love your bakery.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Mum's job",
+   "context": "Ben waits at the bus stop and sees Mum's bus.",
+   "speakerA": [
+    {
+     "en": "Look, Ben! This is my bus.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, I am. I drive a big bus.",
+     "level": "A1"
+    },
+    {
+     "en": "No, it is fun. I like my job.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, you can. Sit here.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Mum, you are the driver!",
+     "level": "A1"
+    },
+    {
+     "en": "Is it hard?",
+     "level": "A1"
+    },
+    {
+     "en": "Can I sit in the front?",
+     "level": "A1"
+    },
+    {
+     "en": "Wow, I can see the road!",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Playing shop",
+   "context": "Ben and Grandma play shop in the living room.",
+   "speakerA": [
+    {
+     "en": "Hello! I want some apples, please.",
+     "level": "A1"
+    },
+    {
+     "en": "How much is it?",
+     "level": "A1"
+    },
+    {
+     "en": "Here is the money.",
+     "level": "A1"
+    },
+    {
+     "en": "Thank you, shopkeeper Ben!",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Here you are. One, two, three apples.",
+     "level": "A1"
+    },
+    {
+     "en": "It is two pounds, please.",
+     "level": "A1"
+    },
+    {
+     "en": "Thank you! Have a nice day.",
+     "level": "A1"
+    },
+    {
+     "en": "You are a good shopkeeper!",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Dad's hat",
+   "context": "Ben tries on Dad's white baker's hat.",
+   "speakerA": [
+    {
+     "en": "What is that, Dad?",
+     "level": "A1"
+    },
+    {
+     "en": "It is big! Can I wear it?",
+     "level": "A1"
+    },
+    {
+     "en": "I am a baker now!",
+     "level": "A1"
+    },
+    {
+     "en": "I make bread, like you.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "It is my work hat. It is white.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, you can. Look in the mirror.",
+     "level": "A1"
+    },
+    {
+     "en": "You are a very good baker.",
+     "level": "A1"
+    },
+    {
+     "en": "Wash your hands first, baker Ben!",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "What do you want to be?",
+   "context": "At school, a teacher asks the children about jobs.",
+   "speakerA": [
+    {
+     "en": "Ben, what do you want to be?",
+     "level": "A1"
+    },
+    {
+     "en": "A pilot! Why?",
+     "level": "A1"
+    },
+    {
+     "en": "That is a great job.",
+     "level": "A1"
+    },
+    {
+     "en": "And you want to fly planes!",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I want to be a pilot.",
+     "level": "A1"
+    },
+    {
+     "en": "I like planes. They are big and fast.",
+     "level": "A1"
+    },
+    {
+     "en": "Dad is a baker. Mum is a driver.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes! Vroom! I am a pilot.",
+     "level": "A1"
+    }
+   ]
+  }
+ ]
+}

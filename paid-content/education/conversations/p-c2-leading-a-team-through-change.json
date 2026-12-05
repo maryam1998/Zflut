@@ -1,0 +1,285 @@
+{
+ "topic": "Leading a Team Through Change",
+ "scenarios": [
+  {
+   "scenario": "Announcing a restructure",
+   "context": "Ben, now Operations Director, tells his department about a restructure.",
+   "speakerA": [
+    {
+     "en": "I'd like to be candid with you all: the company is restructuring, and some roles will change.",
+     "level": "C2"
+    },
+    {
+     "en": "I won't pretend otherwise: a number of positions are at risk, though no decisions have been finalised.",
+     "level": "C2"
+    },
+    {
+     "en": "Because I'd rather you heard it from me than through the grapevine, however uncomfortable that may be.",
+     "level": "C2"
+    },
+    {
+     "en": "I couldn't agree more, which is why I'll update you every week, even when there's little to report.",
+     "level": "C2"
+    },
+    {
+     "en": "Role overlap and business need, not performance alone, and every case will be reviewed by HR.",
+     "level": "C2"
+    },
+    {
+     "en": "I'll argue for the department's value as forcefully as I can, but I can't promise any particular outcome.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Will there be redundancies? Rumours have been circulating for weeks.",
+     "level": "C2"
+    },
+    {
+     "en": "Then why announce it now, if nothing's been decided?",
+     "level": "C2"
+    },
+    {
+     "en": "That's appreciated, but uncertainty is almost worse than bad news.",
+     "level": "C2"
+    },
+    {
+     "en": "What criteria will be used to decide who stays?",
+     "level": "C2"
+    },
+    {
+     "en": "Will you fight for us?",
+     "level": "C2"
+    },
+    {
+     "en": "That's more honesty than we expected. Thank you.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "A resistant senior colleague",
+   "context": "Ben speaks with Margaret, a long-serving manager who opposes the new system.",
+   "speakerA": [
+    {
+     "en": "Margaret, I sensed some reservations in the meeting. I'd value your candid view.",
+     "level": "C2"
+    },
+    {
+     "en": "I respect that, and your experience is exactly why I want your input.",
+     "level": "C2"
+    },
+    {
+     "en": "Not at all. But I'd be failing in my duty if I ignored that our competitors process orders twice as fast.",
+     "level": "C2"
+    },
+    {
+     "en": "That's precisely the strength I want to preserve. Could you lead the transition for the client-facing side?",
+     "level": "C2"
+    },
+    {
+     "en": "I'm asking you to shape it, so that it reflects what you believe matters.",
+     "level": "C2"
+    },
+    {
+     "en": "Perhaps, but I'd rather give you influence than mere compliance.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Frankly, I think this new system is change for change's sake. We've managed perfectly well for twenty years.",
+     "level": "C2"
+    },
+    {
+     "en": "Experience that, I suspect, you consider rather dated.",
+     "level": "C2"
+    },
+    {
+     "en": "Speed isn't everything. We've built relationships with clients that no software can replicate.",
+     "level": "C2"
+    },
+    {
+     "en": "Are you asking me to endorse something I don't believe in?",
+     "level": "C2"
+    },
+    {
+     "en": "That puts me in an awkward position, as I suspect you intended.",
+     "level": "C2"
+    },
+    {
+     "en": "Very well. I'll consider it, on the understanding that you'll listen when I object.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "A client reopens the contract",
+   "context": "Ben negotiates with a major client who wants to renegotiate mid-contract.",
+   "speakerA": [
+    {
+     "en": "We've been reviewing our costs, and we believe the terms we agreed last year are no longer tenable.",
+     "level": "C2"
+    },
+    {
+     "en": "Nevertheless, market conditions have shifted considerably since then.",
+     "level": "C2"
+    },
+    {
+     "en": "We're prepared to discuss a modest adjustment, but not the reduction we originally had in mind.",
+     "level": "C2"
+    },
+    {
+     "en": "How long a commitment are you thinking of?",
+     "level": "C2"
+    },
+    {
+     "en": "That would require approval at board level, and I can't guarantee they'd accept.",
+     "level": "C2"
+    },
+    {
+     "en": "Agreed. For what it's worth, we'd prefer to keep working with you.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I appreciate the candour, but the contract runs for another eighteen months, and it was negotiated in good faith.",
+     "level": "C2"
+    },
+    {
+     "en": "They have, for both of us. Our own costs have risen, and we've absorbed them without passing them on.",
+     "level": "C2"
+    },
+    {
+     "en": "I'd be amenable to exploring flexibility, provided we receive something in return, such as a longer commitment.",
+     "level": "C2"
+    },
+    {
+     "en": "Three years, with a price review clause linked to inflation, which protects us both.",
+     "level": "C2"
+    },
+    {
+     "en": "Understood. I'd suggest we both go back to our principals and reconvene in a fortnight.",
+     "level": "C2"
+    },
+    {
+     "en": "The feeling is mutual, which is why I'm confident we'll find common ground.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Raising an ethical concern",
+   "context": "Ben confronts the CEO about cutting corners on safety checks.",
+   "speakerA": [
+    {
+     "en": "I need to raise something that I find deeply troubling: the proposal to shorten the safety inspections.",
+     "level": "C2"
+    },
+    {
+     "en": "Negligible isn't the same as zero, and the consequences of a failure would fall on our drivers.",
+     "level": "C2"
+    },
+    {
+     "en": "Complying with the minimum has never struck me as the same thing as acting responsibly.",
+     "level": "C2"
+    },
+    {
+     "en": "Not at all. I'm suggesting the decision hasn't been examined as thoroughly as it should be.",
+     "level": "C2"
+    },
+    {
+     "en": "Then I'd ask for my concerns to be recorded formally, and I'd have to consider my own position.",
+     "level": "C2"
+    },
+    {
+     "en": "I'd call it a matter of conscience, although I recognise the distinction may be academic to you.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "It's a cost-saving measure, Ben, and all the figures suggest the risk is negligible.",
+     "level": "C2"
+    },
+    {
+     "en": "We'd still comply with the legal minimum.",
+     "level": "C2"
+    },
+    {
+     "en": "You're suggesting I'm indifferent to safety, which I resent.",
+     "level": "C2"
+    },
+    {
+     "en": "And if I overrule your objection?",
+     "level": "C2"
+    },
+    {
+     "en": "That sounds suspiciously like an ultimatum.",
+     "level": "C2"
+    },
+    {
+     "en": "Give me a week. I'll have the engineers reassess, and we'll revisit this honestly.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Looking back on a career",
+   "context": "At his farewell dinner, Ben talks with Ana about his career.",
+   "speakerA": [
+    {
+     "en": "Thirty years at one company. Did you ever imagine, back in that first week, that you'd end up here?",
+     "level": "C2"
+    },
+    {
+     "en": "And yet you're leaving as the person everyone turns to when things go wrong.",
+     "level": "C2"
+    },
+    {
+     "en": "You underestimate yourself, as you always have. What are you proudest of?",
+     "level": "C2"
+    },
+    {
+     "en": "Any regrets, with the benefit of hindsight?",
+     "level": "C2"
+    },
+    {
+     "en": "That's a sentiment many people share, though few admit it so readily.",
+     "level": "C2"
+    },
+    {
+     "en": "Then I hope you intend to make up for lost time.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Never. I was a terrified boy who couldn't make a spreadsheet add up.",
+     "level": "C2"
+    },
+    {
+     "en": "I'd say that was more a matter of stubbornness than talent.",
+     "level": "C2"
+    },
+    {
+     "en": "Honestly, not the promotions, but the people I've helped along the way, some of whom now outrank me.",
+     "level": "C2"
+    },
+    {
+     "en": "Plenty of evenings I spent at my desk that I'd happily trade for time with my family.",
+     "level": "C2"
+    },
+    {
+     "en": "Perhaps it comes with age. One only learns what matters once there's less time to act on it.",
+     "level": "C2"
+    },
+    {
+     "en": "I intend to bake bread with my dad's old recipes, so in a sense I'm going back to where I began.",
+     "level": "C2"
+    }
+   ]
+  }
+ ]
+}

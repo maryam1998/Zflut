@@ -1,0 +1,285 @@
+{
+ "topic": "My First Phone",
+ "scenarios": [
+  {
+   "scenario": "Choosing a phone",
+   "context": "Priya and her dad choose a phone in a shop.",
+   "speakerA": [
+    {
+     "en": "Good afternoon. How can I help you?",
+     "level": "A2"
+    },
+    {
+     "en": "How old is she?",
+     "level": "A2"
+    },
+    {
+     "en": "This one has a very good camera, and it costs a hundred and fifty pounds.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, it lasts a whole day. It also comes in blue or black.",
+     "level": "A2"
+    },
+    {
+     "en": "I like the blue one. Can I hold it?",
+     "level": "A2"
+    },
+    {
+     "en": "It's light and not too big. Dad, can we buy it?",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Hello. My daughter needs her first phone. We don't want an expensive one.",
+     "level": "A2"
+    },
+    {
+     "en": "I'm twelve. I'd like one with a good camera.",
+     "level": "A2"
+    },
+    {
+     "en": "Is the battery good? I use my phone a lot.",
+     "level": "A2"
+    },
+    {
+     "en": "Which colour do you like, Priya?",
+     "level": "A2"
+    },
+    {
+     "en": "Of course. How does it feel?",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, let's take it. Thank you for your help.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "Setting it up",
+   "context": "Priya's cousin Raj helps her set up the new phone.",
+   "speakerA": [
+    {
+     "en": "Priya, let's set up your phone. First, choose your language.",
+     "level": "A2"
+    },
+    {
+     "en": "Now you need a password. Don't use your birthday.",
+     "level": "A2"
+    },
+    {
+     "en": "Good idea. Next, we can add your family's numbers.",
+     "level": "A2"
+    },
+    {
+     "en": "Ask your mum. It's better to have the numbers in your contacts.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, but ask your parents first. Some games cost money.",
+     "level": "A2"
+    },
+    {
+     "en": "You can listen to music with this app. It's free.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "English, please. What do I do next?",
+     "level": "A2"
+    },
+    {
+     "en": "I'll use my cat's name and some numbers.",
+     "level": "A2"
+    },
+    {
+     "en": "I know Mum's number, but I don't know Grandma's.",
+     "level": "A2"
+    },
+    {
+     "en": "Can I download some games?",
+     "level": "A2"
+    },
+    {
+     "en": "I understand. What about music?",
+     "level": "A2"
+    },
+    {
+     "en": "That's brilliant. Thanks for helping me, Raj.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "Sending photos",
+   "context": "Priya takes photos and sends them to her friend Lucy.",
+   "speakerA": [
+    {
+     "en": "Lucy, I took lots of photos at the zoo yesterday!",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, but I'm not sure how. Can you help me?",
+     "level": "A2"
+    },
+    {
+     "en": "I see it. Now I choose your name, right?",
+     "level": "A2"
+    },
+    {
+     "en": "It says 'sending'. Oh, now it says 'sent'!",
+     "level": "A2"
+    },
+    {
+     "en": "He was eating a banana when I took the picture.",
+     "level": "A2"
+    },
+    {
+     "en": "Of course. I'll take one at lunchtime.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Really? Can you send them to me?",
+     "level": "A2"
+    },
+    {
+     "en": "Open the photo, then press this little arrow.",
+     "level": "A2"
+    },
+    {
+     "en": "That's right. Then you press send.",
+     "level": "A2"
+    },
+    {
+     "en": "I got it! Look at this monkey. It's so funny!",
+     "level": "A2"
+    },
+    {
+     "en": "Can you take a photo of me tomorrow at school?",
+     "level": "A2"
+    },
+    {
+     "en": "Great. We can make a photo album together.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "Where is my phone?",
+   "context": "Priya has lost her phone and asks her mum for help.",
+   "speakerA": [
+    {
+     "en": "Mum, I can't find my phone! I've looked everywhere.",
+     "level": "A2"
+    },
+    {
+     "en": "I used it after school, and then I had a snack.",
+     "level": "A2"
+    },
+    {
+     "en": "No, I checked there. Maybe it's in my school bag.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes! I can hear it ringing upstairs.",
+     "level": "A2"
+    },
+    {
+     "en": "Here it is. It was under my pillow!",
+     "level": "A2"
+    },
+    {
+     "en": "I know. I'm going to keep it on my desk from now on.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "When did you last see it?",
+     "level": "A2"
+    },
+    {
+     "en": "Did you leave it in the kitchen?",
+     "level": "A2"
+    },
+    {
+     "en": "Let me call it. Can you hear anything?",
+     "level": "A2"
+    },
+    {
+     "en": "Go and look in your bedroom.",
+     "level": "A2"
+    },
+    {
+     "en": "You must be more careful, Priya.",
+     "level": "A2"
+    },
+    {
+     "en": "That's a good plan. Phones are expensive!",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "The phone rules",
+   "context": "Priya's parents talk to her about rules for the new phone.",
+   "speakerA": [
+    {
+     "en": "Priya, we need to talk about some rules for your phone.",
+     "level": "A2"
+    },
+    {
+     "en": "Only a few. First, you must not use it at the dinner table.",
+     "level": "A2"
+    },
+    {
+     "en": "Second, you must give it to us at nine o'clock at night.",
+     "level": "A2"
+    },
+    {
+     "en": "You can listen to music on the radio. Phones are bad for sleeping.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes. Never talk to people you don't know online.",
+     "level": "A2"
+    },
+    {
+     "en": "Good girl. If you follow the rules, you can keep the phone.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Oh no. Are there a lot of rules?",
+     "level": "A2"
+    },
+    {
+     "en": "That's fine. I can wait until after dinner.",
+     "level": "A2"
+    },
+    {
+     "en": "But I like to listen to music before I sleep.",
+     "level": "A2"
+    },
+    {
+     "en": "All right. Is there a third rule?",
+     "level": "A2"
+    },
+    {
+     "en": "I won't. I only talk to my friends and family.",
+     "level": "A2"
+    },
+    {
+     "en": "I promise. Thank you for trusting me.",
+     "level": "A2"
+    }
+   ]
+  }
+ ]
+}

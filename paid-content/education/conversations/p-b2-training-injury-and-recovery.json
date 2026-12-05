@@ -1,0 +1,285 @@
+{
+ "topic": "Training, Injury and Recovery",
+ "scenarios": [
+  {
+   "scenario": "Planning for a marathon",
+   "context": "Kai discusses a marathon training plan with his coach, Marco.",
+   "speakerA": [
+    {
+     "en": "So, Kai, you've decided to run a marathon. When is the race?",
+     "level": "B2"
+    },
+    {
+     "en": "It's ambitious but possible, provided you follow the plan closely.",
+     "level": "B2"
+    },
+    {
+     "en": "Four to begin with, and five in the final month. One of those will be a long run.",
+     "level": "B2"
+    },
+    {
+     "en": "They'll increase gradually, from fifteen kilometres up to thirty-two.",
+     "level": "B2"
+    },
+    {
+     "en": "Most injuries come from doing too much too soon, so we'll build up carefully.",
+     "level": "B2"
+    },
+    {
+     "en": "Strength training twice a week would help, and you can keep swimming as a recovery session.",
+     "level": "B2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "In sixteen weeks. I'd like to finish in under four hours, if that's realistic.",
+     "level": "B2"
+    },
+    {
+     "en": "How many days a week should I be training?",
+     "level": "B2"
+    },
+    {
+     "en": "How long should the long runs be?",
+     "level": "B2"
+    },
+    {
+     "en": "That sounds daunting. What if I get injured?",
+     "level": "B2"
+    },
+    {
+     "en": "Should I do any other kind of exercise?",
+     "level": "B2"
+    },
+    {
+     "en": "That's reassuring. Let's get started.",
+     "level": "B2"
+    }
+   ]
+  },
+  {
+   "scenario": "Eating and drinking properly",
+   "context": "Kai asks a sports nutritionist for advice before his long runs.",
+   "speakerA": [
+    {
+     "en": "I've been feeling exhausted halfway through my long runs. Could my diet be the problem?",
+     "level": "B2"
+    },
+    {
+     "en": "Just a coffee and a piece of toast, to be honest.",
+     "level": "B2"
+    },
+    {
+     "en": "What would you suggest?",
+     "level": "B2"
+    },
+    {
+     "en": "And what about drinking during the run?",
+     "level": "B2"
+    },
+    {
+     "en": "I've always avoided gels because they taste awful.",
+     "level": "B2"
+    },
+    {
+     "en": "Is there anything I should avoid?",
+     "level": "B2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "It's quite likely. What do you usually eat before you run?",
+     "level": "B2"
+    },
+    {
+     "en": "That's hardly enough fuel. You should have a proper meal two or three hours beforehand.",
+     "level": "B2"
+    },
+    {
+     "en": "Porridge with banana, or pasta the night before. The aim is to store enough carbohydrates.",
+     "level": "B2"
+    },
+    {
+     "en": "Take water every twenty minutes, and an energy gel after an hour if you're running for longer.",
+     "level": "B2"
+    },
+    {
+     "en": "You'll get used to them, although you should test different brands before race day.",
+     "level": "B2"
+    },
+    {
+     "en": "Anything new on race day. Stick to what your body already knows.",
+     "level": "B2"
+    }
+   ]
+  },
+  {
+   "scenario": "A painful knee",
+   "context": "Kai visits a physiotherapist, Helen, with a sore knee.",
+   "speakerA": [
+    {
+     "en": "So what brings you in today, Kai?",
+     "level": "B2"
+    },
+    {
+     "en": "Have you kept running through the pain?",
+     "level": "B2"
+    },
+    {
+     "en": "That may have made it worse. Let me examine it. Does this hurt?",
+     "level": "B2"
+    },
+    {
+     "en": "I think it's runner's knee. It's very common, and it's usually caused by overuse.",
+     "level": "B2"
+    },
+    {
+     "en": "With rest and exercises, probably four to six weeks.",
+     "level": "B2"
+    },
+    {
+     "en": "It's possible, but only if you follow my advice strictly and don't rush the recovery.",
+     "level": "B2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "My right knee has been hurting for two weeks, especially when I go downstairs.",
+     "level": "B2"
+    },
+    {
+     "en": "I have, though I've cut back a little. I didn't want to lose my fitness.",
+     "level": "B2"
+    },
+    {
+     "en": "Yes, right there. It's a sharp pain.",
+     "level": "B2"
+    },
+    {
+     "en": "How long will it take to heal?",
+     "level": "B2"
+    },
+    {
+     "en": "But the marathon is in ten weeks. Will I be able to run it?",
+     "level": "B2"
+    },
+    {
+     "en": "I'll do whatever it takes. What do I need to do first?",
+     "level": "B2"
+    }
+   ]
+  },
+  {
+   "scenario": "Frustration with resting",
+   "context": "Kai complains to Marco about having to stop training.",
+   "speakerA": [
+    {
+     "en": "I can't stand sitting around, Marco. I feel like I'm losing everything.",
+     "level": "B2"
+    },
+    {
+     "en": "It's been two weeks without running. My fitness must have dropped.",
+     "level": "B2"
+    },
+    {
+     "en": "But it isn't the same. I miss the feeling after a long run.",
+     "level": "B2"
+    },
+    {
+     "en": "What if I never get back to where I was?",
+     "level": "B2"
+    },
+    {
+     "en": "I suppose I've been impatient. I wanted quick results.",
+     "level": "B2"
+    },
+    {
+     "en": "All right. I'll follow the programme and stop worrying.",
+     "level": "B2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I understand the frustration, but you're not losing as much as you think.",
+     "level": "B2"
+    },
+    {
+     "en": "Only slightly. Swimming and cycling have kept your heart in good shape.",
+     "level": "B2"
+    },
+    {
+     "en": "Of course you do. Running is part of who you are now.",
+     "level": "B2"
+    },
+    {
+     "en": "You will. Athletes who rest properly usually come back stronger than those who push through.",
+     "level": "B2"
+    },
+    {
+     "en": "That's the trap many runners fall into. Patience is part of the training.",
+     "level": "B2"
+    },
+    {
+     "en": "Good. We'll test the knee on a short run next Monday.",
+     "level": "B2"
+    }
+   ]
+  },
+  {
+   "scenario": "To run or not to run",
+   "context": "A week before the race, Kai talks with Marco about whether to take part.",
+   "speakerA": [
+    {
+     "en": "The race is on Sunday. How's the knee feeling?",
+     "level": "B2"
+    },
+    {
+     "en": "And have you managed any runs longer than that?",
+     "level": "B2"
+    },
+    {
+     "en": "So you're well behind schedule. Have you considered running a shorter distance?",
+     "level": "B2"
+    },
+    {
+     "en": "It would be a safer option, and you could still enjoy the atmosphere.",
+     "level": "B2"
+    },
+    {
+     "en": "I'd say it's choosing wisely. The marathon will still be there next year.",
+     "level": "B2"
+    },
+    {
+     "en": "Then you'll switch to the half marathon?",
+     "level": "B2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Much better, though it still twinges after eight kilometres.",
+     "level": "B2"
+    },
+    {
+     "en": "No, my longest has been ten, and I'd planned to reach thirty by now.",
+     "level": "B2"
+    },
+    {
+     "en": "The half marathon, you mean? I hadn't thought about that.",
+     "level": "B2"
+    },
+    {
+     "en": "It feels like giving up, though.",
+     "level": "B2"
+    },
+    {
+     "en": "You're right. A damaged knee would be far worse than a missed race.",
+     "level": "B2"
+    },
+    {
+     "en": "Yes. And I'll aim to run the full distance in the spring, properly prepared.",
+     "level": "B2"
+    }
+   ]
+  }
+ ]
+}

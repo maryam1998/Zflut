@@ -1,0 +1,285 @@
+{
+ "topic": "Coaching, Ethics and Life After Sport",
+ "scenarios": [
+  {
+   "scenario": "A doping rumour",
+   "context": "Kai, now captain of the national squad, confronts his coach about a rumour.",
+   "speakerA": [
+    {
+     "en": "Coach, I need to ask you something delicate. There's talk that one of our athletes has been using a banned substance.",
+     "level": "C2"
+    },
+    {
+     "en": "With respect, I've seen behaviour that makes me uneasy, and I won't pretend otherwise.",
+     "level": "C2"
+    },
+    {
+     "en": "Sudden improvements, an evasive attitude towards testing, and a supplement that no one has been able to identify.",
+     "level": "C2"
+    },
+    {
+     "en": "I'm aware of that, which is why I'm raising it with you rather than the press.",
+     "level": "C2"
+    },
+    {
+     "en": "Request an additional test, quietly, and let the result speak for itself.",
+     "level": "C2"
+    },
+    {
+     "en": "That's a risk, but a dirty sport would damage far more people than one bruised ego.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Rumours circulate in every team, Kai. I wouldn't put much stock in them.",
+     "level": "C2"
+    },
+    {
+     "en": "What exactly have you seen?",
+     "level": "C2"
+    },
+    {
+     "en": "None of that amounts to proof, and accusations without evidence can destroy a career.",
+     "level": "C2"
+    },
+    {
+     "en": "What do you expect me to do?",
+     "level": "C2"
+    },
+    {
+     "en": "And if it comes back clean, the athlete will know he was suspected.",
+     "level": "C2"
+    },
+    {
+     "en": "Very well. I'll speak to the federation, though I fear nothing good will come of this.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "A young talent and his parents",
+   "context": "Kai coaches Amir, a gifted teenager whose father is pressuring him.",
+   "speakerA": [
+    {
+     "en": "Amir, I couldn't help noticing that you looked miserable during the last session.",
+     "level": "C2"
+    },
+    {
+     "en": "And what do you think?",
+     "level": "C2"
+    },
+    {
+     "en": "Talent is a strange thing. It doesn't vanish because you rest, but it can burn out if you overuse it.",
+     "level": "C2"
+    },
+    {
+     "en": "Is that what you want, or what he wants?",
+     "level": "C2"
+    },
+    {
+     "en": "That's a warning sign worth taking seriously. Would you mind if I spoke to him?",
+     "level": "C2"
+    },
+    {
+     "en": "Perhaps, but I'd like to persuade him that a happy athlete lasts longer than a pressured one.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "My father says I should train twice a day if I'm serious about this.",
+     "level": "C2"
+    },
+    {
+     "en": "I think I'd collapse. But he claims I'm wasting my talent.",
+     "level": "C2"
+    },
+    {
+     "en": "He wants me to turn professional at sixteen. He thinks it's now or never.",
+     "level": "C2"
+    },
+    {
+     "en": "I honestly don't know any more. I used to love running. Now I dread it.",
+     "level": "C2"
+    },
+    {
+     "en": "He wouldn't listen to you. He thinks coaches are only interested in medals.",
+     "level": "C2"
+    },
+    {
+     "en": "If anyone can, you can. Thank you for caring.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Deciding to retire",
+   "context": "Kai tells his wife that he is considering retiring from competition.",
+   "speakerA": [
+    {
+     "en": "You've been unusually quiet since you got back from training. Is something on your mind?",
+     "level": "C2"
+    },
+    {
+     "en": "That's quite a statement. What prompted it?",
+     "level": "C2"
+    },
+    {
+     "en": "You've always said you'd know when the time came.",
+     "level": "C2"
+    },
+    {
+     "en": "Are you afraid of who you'll be without it?",
+     "level": "C2"
+    },
+    {
+     "en": "But it isn't the whole of you, Kai, whatever you may believe at the moment.",
+     "level": "C2"
+    },
+    {
+     "en": "Then take the season to decide, and we'll face whatever you choose together.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I've been wondering whether I should stop competing after this season.",
+     "level": "C2"
+    },
+    {
+     "en": "My body no longer recovers the way it did, and I can feel the margins shrinking.",
+     "level": "C2"
+    },
+    {
+     "en": "I suppose I'm discovering that knowing and accepting are two different things.",
+     "level": "C2"
+    },
+    {
+     "en": "Terrified, if I'm candid. Running has defined me for twenty years.",
+     "level": "C2"
+    },
+    {
+     "en": "I know that intellectually. It's the emotional side that hasn't caught up.",
+     "level": "C2"
+    },
+    {
+     "en": "That's exactly what I needed to hear. Thank you.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "A panel on funding",
+   "context": "At a conference, Kai debates sports funding with a government official.",
+   "speakerA": [
+    {
+     "en": "Mr Collins, why does elite funding keep flowing to sports that already win medals?",
+     "level": "C2"
+    },
+    {
+     "en": "That logic starves grassroots sport, which is where future champions come from.",
+     "level": "C2"
+    },
+    {
+     "en": "Yet participation rates are falling, and obesity is rising. Surely that's a public health concern.",
+     "level": "C2"
+    },
+    {
+     "en": "In theory. In practice, children who never see a role model rarely take up a sport at all.",
+     "level": "C2"
+    },
+    {
+     "en": "No one is asking for a blank cheque, merely a rebalancing in favour of access.",
+     "level": "C2"
+    },
+    {
+     "en": "That's a welcome admission. I'd be glad to help draft the review.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Because results justify the investment. Taxpayers expect a return on their money.",
+     "level": "C2"
+    },
+    {
+     "en": "Grassroots programmes are funded locally, and it isn't the government's role to subsidise every pastime.",
+     "level": "C2"
+    },
+    {
+     "en": "I wouldn't conflate health policy with elite performance. They're separate budgets.",
+     "level": "C2"
+    },
+    {
+     "en": "Role models are valuable, but they can't be manufactured with public money alone.",
+     "level": "C2"
+    },
+    {
+     "en": "I'll concede that the current distribution deserves scrutiny.",
+     "level": "C2"
+    },
+    {
+     "en": "We'll certainly consider it, though I make no promises about the outcome.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Looking back",
+   "context": "A journalist interviews Kai about his legacy on the day he retires.",
+   "speakerA": [
+    {
+     "en": "Kai, after two decades, how would you like to be remembered?",
+     "level": "C2"
+    },
+    {
+     "en": "That's a modest answer for a man with three national titles.",
+     "level": "C2"
+    },
+    {
+     "en": "Is there a moment from your career that you return to most often?",
+     "level": "C2"
+    },
+    {
+     "en": "Why that one?",
+     "level": "C2"
+    },
+    {
+     "en": "What advice would you give to the young Kai who first joined a running club?",
+     "level": "C2"
+    },
+    {
+     "en": "And what's next for you?",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "As someone who treated the sport with respect, both when I won and when I lost.",
+     "level": "C2"
+    },
+    {
+     "en": "Titles fade, but how you treat teammates and rivals stays with them for life.",
+     "level": "C2"
+    },
+    {
+     "en": "Not a victory, curiously. A race I lost by a stride, where my rival and I embraced afterwards.",
+     "level": "C2"
+    },
+    {
+     "en": "Because it taught me that competition and friendship aren't opposites.",
+     "level": "C2"
+    },
+    {
+     "en": "To enjoy every mile, because you rarely appreciate the ordinary days until they're gone.",
+     "level": "C2"
+    },
+    {
+     "en": "Coaching, with luck, and teaching children to swim, which, funnily enough, is where it all began.",
+     "level": "C2"
+    }
+   ]
+  }
+ ]
+}

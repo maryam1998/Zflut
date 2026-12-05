@@ -1,0 +1,285 @@
+{
+ "topic": "Promotion, Pay and Work-Life Balance",
+ "scenarios": [
+  {
+   "scenario": "Negotiating a salary",
+   "context": "Ben negotiates his salary with the director after being offered a promotion.",
+   "speakerA": [
+    {
+     "en": "Ben, we'd like to offer you the role of Team Leader, with a salary of forty-two thousand.",
+     "level": "C1"
+    },
+    {
+     "en": "What kind of figure did you have in mind?",
+     "level": "C1"
+    },
+    {
+     "en": "That's a considerable jump. What makes you think it's justified?",
+     "level": "C1"
+    },
+    {
+     "en": "That's undeniable. However, our budget for this position is limited.",
+     "level": "C1"
+    },
+    {
+     "en": "That's a reasonable compromise. I'd need approval from finance, though.",
+     "level": "C1"
+    },
+    {
+     "en": "Certainly. You'll have it by the end of the week.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Thank you. I'm genuinely pleased, though I'd hoped the figure would reflect the additional responsibilities.",
+     "level": "C1"
+    },
+    {
+     "en": "Given that I'd be managing six people and the Leeds account, forty-eight would be more appropriate.",
+     "level": "C1"
+    },
+    {
+     "en": "Over the past year, I've reduced delivery errors by a third, and the Leeds contract has grown considerably.",
+     "level": "C1"
+    },
+    {
+     "en": "I appreciate that. Would you consider forty-five, together with a review after six months?",
+     "level": "C1"
+    },
+    {
+     "en": "Naturally. Could I have the details in writing once it's confirmed?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. I'm excited to take this on.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "The interview for team leader",
+   "context": "Ben is interviewed by a panel for the Team Leader position.",
+   "speakerA": [
+    {
+     "en": "Tell us about a time when you had to manage a conflict within a team.",
+     "level": "C1"
+    },
+    {
+     "en": "How did you approach it?",
+     "level": "C1"
+    },
+    {
+     "en": "And what was the outcome?",
+     "level": "C1"
+    },
+    {
+     "en": "What would you say is your greatest weakness as a potential leader?",
+     "level": "C1"
+    },
+    {
+     "en": "How would you motivate a team that was demoralised after a poor quarter?",
+     "level": "C1"
+    },
+    {
+     "en": "That's a thoughtful answer. Do you have any questions for us?",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Last year, two colleagues disagreed over how to divide a major client project.",
+     "level": "C1"
+    },
+    {
+     "en": "I met each of them separately to understand their concerns, then brought them together to agree on clear responsibilities.",
+     "level": "C1"
+    },
+    {
+     "en": "The project was delivered on time, and the working relationship improved noticeably afterwards.",
+     "level": "C1"
+    },
+    {
+     "en": "I tend to take on too much myself instead of delegating, which I'm actively working on.",
+     "level": "C1"
+    },
+    {
+     "en": "I'd start by acknowledging the difficulty honestly, then set small, achievable goals so they could see progress.",
+     "level": "C1"
+    },
+    {
+     "en": "Yes. How do you envisage the role evolving over the next two years?",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Setting boundaries",
+   "context": "Ben tells his manager that he cannot keep working extra hours.",
+   "speakerA": [
+    {
+     "en": "Ben, I wondered whether you could stay late again this week. The Leeds deadline is tight.",
+     "level": "C1"
+    },
+    {
+     "en": "I realise it's been demanding, but we're short-staffed at the moment.",
+     "level": "C1"
+    },
+    {
+     "en": "Would a couple of extra hours on Wednesday and Thursday be feasible, then?",
+     "level": "C1"
+    },
+    {
+     "en": "That seems fair. I hadn't appreciated how much pressure you were under.",
+     "level": "C1"
+    },
+    {
+     "en": "On the contrary, speaking up shows good judgement. We can't run on goodwill alone.",
+     "level": "C1"
+    },
+    {
+     "en": "That's a sensible suggestion. I'll raise it at the next budget meeting.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "To be frank, I've worked late every night for three weeks, and it's starting to affect me.",
+     "level": "C1"
+    },
+    {
+     "en": "I understand, and I'm not trying to shirk my responsibilities. But I'm exhausted.",
+     "level": "C1"
+    },
+    {
+     "en": "I could manage Wednesday, provided I can leave early on Friday to recover.",
+     "level": "C1"
+    },
+    {
+     "en": "I should have said something sooner. I didn't want to appear unable to cope.",
+     "level": "C1"
+    },
+    {
+     "en": "Could we also discuss hiring a temporary assistant? It would prevent this recurring.",
+     "level": "C1"
+    },
+    {
+     "en": "I'd be grateful. Thank you for being so understanding.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Mentoring a new colleague",
+   "context": "Ben mentors Jordan, a nervous new graduate in the team.",
+   "speakerA": [
+    {
+     "en": "Ben, I'm slightly overwhelmed. There seems to be so much to learn.",
+     "level": "C1"
+    },
+    {
+     "en": "How did you cope with it?",
+     "level": "C1"
+    },
+    {
+     "en": "That makes sense. I keep worrying that I'll make a costly mistake.",
+     "level": "C1"
+    },
+    {
+     "en": "Did you ever make a really serious one?",
+     "level": "C1"
+    },
+    {
+     "en": "That's reassuring, in a way. Should I be checking everything twice?",
+     "level": "C1"
+    },
+    {
+     "en": "I'll do that. Could we meet for twenty minutes every Friday?",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "That's entirely natural. I felt exactly the same when I started.",
+     "level": "C1"
+    },
+    {
+     "en": "I focused on one process at a time, rather than trying to understand everything at once.",
+     "level": "C1"
+    },
+    {
+     "en": "You will make mistakes. What matters is spotting them early and learning from them.",
+     "level": "C1"
+    },
+    {
+     "en": "I once sent a client's order to the wrong country. It was embarrassing, but we fixed it within days.",
+     "level": "C1"
+    },
+    {
+     "en": "Within reason. Double-check the addresses and quantities, and leave the rest to the system.",
+     "level": "C1"
+    },
+    {
+     "en": "Absolutely. I'd find it useful too. Explaining things helps me understand them better.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Making a case for hiring",
+   "context": "Ben presents a business case for hiring two new staff members.",
+   "speakerA": [
+    {
+     "en": "Ben, you've asked for a meeting about staffing. What exactly are you proposing?",
+     "level": "C1"
+    },
+    {
+     "en": "That's a significant outlay. What's the justification?",
+     "level": "C1"
+    },
+    {
+     "en": "Do you have figures to support that?",
+     "level": "C1"
+    },
+    {
+     "en": "So you're suggesting the hiring would partly pay for itself?",
+     "level": "C1"
+    },
+    {
+     "en": "What if demand drops next year?",
+     "level": "C1"
+    },
+    {
+     "en": "That's a prudent approach. Send me the proposal, and I'll bring it to the board.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm requesting approval to hire two additional coordinators for the Leeds and Manchester accounts.",
+     "level": "C1"
+    },
+    {
+     "en": "Orders have risen by thirty per cent, yet the team hasn't grown in two years. Errors and overtime are increasing accordingly.",
+     "level": "C1"
+    },
+    {
+     "en": "Yes. Overtime costs alone have exceeded forty thousand pounds this year, which is nearly the cost of one new employee.",
+     "level": "C1"
+    },
+    {
+     "en": "Largely, yes. Moreover, it would reduce the risk of losing experienced staff to burnout.",
+     "level": "C1"
+    },
+    {
+     "en": "We could hire on fixed-term contracts at first and convert them if demand holds.",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. I'll have it ready by Thursday.",
+     "level": "C1"
+    }
+   ]
+  }
+ ]
+}
