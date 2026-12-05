@@ -2325,9 +2325,12 @@ async function callDeepSeek(prompt, maxTokens, env) {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
     body: JSON.stringify({
-      model: env.DEEPSEEK_MODEL || "deepseek-v4.1-flash",
+      model: env.DEEPSEEK_MODEL || "deepseek-flash",
       messages: [{ role: "user", content: prompt }],
       max_tokens: maxTokens,
+      // 🧠 در DeepSeek حالتِ thinking به‌صورتِ پیش‌فرض روشن است و توکنِ خروجی (max_tokens) را می‌خورد → خروجیِ خالی/کند/گران.
+      //    برای ترجمه/چت خاموش؛ برای روشن‌کردن: DEEPSEEK_THINKING = "1"
+      ...(String(env.DEEPSEEK_THINKING || "") === "1" ? {} : { thinking: { type: "disabled" } }),
     }),
   });
   const data = await safeJson(r);

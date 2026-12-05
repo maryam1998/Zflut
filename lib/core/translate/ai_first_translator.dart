@@ -230,13 +230,16 @@ class _Listener {
 }
 
 class _Job {
-  _Job(this.key, this.svc, this.base, this.text, this.from, this.to);
+  _Job(this.key, this.svc, this.base, this.text, this.from, this.to,
+      {this.direct = false});
   final String key;
   final TranslationService svc;
   final String base;
   final String text;
   final String from;
   final String to;
+  // 🎯 «AI مستقیم»: بعد از کش‌ها (قفل‌شده/آماده/گوشی/سرور/known) بدونِ ML Kit و بدونِ پیش‌نویس یک‌راست به AI می‌رود
+  final bool direct;
   final List<_Listener> listeners = <_Listener>[];
   String? latest;
   bool latestFinal = false;
@@ -304,7 +307,8 @@ class AiFirstTranslator {
 
   /// خواندنِ همگام (برای نمایشِ فوریِ ردیف). null = هنوز چیزی نیست.
   static ({String text, bool isFinal})? peek(
-      TranslationService svc, String text, String from, String to) {
+      TranslationService svc, String text, String from, String to,
+      {bool direct = false}) {
     final db = TranslationCacheDb.instance;
     if (db.isReady) {
       final pin = svc.pinned(text, to);
@@ -332,7 +336,9 @@ class AiFirstTranslator {
     // 💸 ترجمه‌ی رایگانِ سالم و غیرمشکوک (و نه اصطلاح) نهایی است؛ AI فقط برای مشکوک‌ها
     return (
       text: t,
-      isFinal: !needsAiReview(text, t, from, to) &&
+      // 🎯 در حالتِ «AI مستقیم» ترجمه‌ی رایگانِ قدیمی هرگز نهایی نیست (فقط نشانه‌ی AI بالا نهایی می‌کند)
+      isFinal: !direct &&
+          !needsAiReview(text, t, from, to) &&
           db.peek(_btBadMarker(from, to, text)) == null
     );
   }
@@ -349,14 +355,15 @@ class AiFirstTranslator {
     required String to,
     required void Function(String text, bool isFinal) onValue,
     required void Function() onGiveUp,
+    bool direct = false,
   }) {
     unawaited(BundledTranslations.ensureLoaded());
     final l = _Listener(onValue, onGiveUp);
-    final key = '${from.isEmpty ? 'auto' : from}>$to|$text';
+    final key = '${from.isEmpty ? 'auto' : from}>$to|$text${direct ? '|D' : ''}';
 
     var job = _jobs[key];
     if (job == null) {
-      job = _Job(key, svc, ai.baseUrl, text, from, to);
+      job = _Job(key, svc, ai.baseUrl, text, from, to, direct: direct);
       job.listeners.add(l);
       _jobs[key] = job;
       unawaited(_run(job));
@@ -444,7 +451,7 @@ class AiFirstTranslator {
     }
 
     // ۱ و ۲: قفل‌شده / نهایی روی گوشی
-    final p = peek(j.svc, j.text, j.from, j.to);
+    final p = peek(j.svc, j.text, j.from, j.to, direct: j.direct);
     if (p != null) {
       _emit(j, p.text, p.isFinal);
       if (p.isFinal) return;
@@ -491,7 +498,10 @@ class AiFirstTranslator {
       return false;
     }
 
-    if (!await tryFree()) {
+    if (j.direct) {
+      // 🎯 AI مستقیم (Talk / لغات / مثال‌ها): بدونِ ML Kit و بدونِ پیش‌نویس → یک‌راست DeepSeek (از طریقِ Worker)
+      draft = '';
+    } else if (!await tryFree()) {
       // هیچ پیش‌نویسِ رایگانی نیست → AI نه؛ فقط مسیرِ رایگان را چند بار دوباره امتحان کن
       var tries = 0;
       while (j.listeners.isNotEmpty && tries < _kFreeRetryDelays.length) {
@@ -524,7 +534,7 @@ class AiFirstTranslator {
     j.draft = d;
     var aiDone = false;
     // پنجره‌ی ۴۰۰ms: مشکوک‌های یک صفحه (که با فاصله‌ی کمی از ML Kit می‌رسند) در «یک» درخواست جمع می‌شوند
-    final aiFut = _askAi(j, window: _kReviewWindow)
+    final aiFut = _askAi(j, window: j.direct ? _kBatchWindow : _kReviewWindow)
         .then<String?>((v) => v, onError: (_) => null);
     unawaited(aiFut.whenComplete(() => aiDone = true));
     if (j.latest == null) {
@@ -532,7 +542,7 @@ class AiFirstTranslator {
         aiFut.then((_) {}),
         Future<void>.delayed(_kGrace),
       ]);
-      if (!aiDone && j.latest == null) _emit(j, d, false);
+      if (!aiDone && j.latest == null && d.isNotEmpty) _emit(j, d, false);
     }
 
     var ai = await aiFut;

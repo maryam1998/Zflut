@@ -63,8 +63,8 @@ class SyncItemCard extends ConsumerStatefulWidget {
   /// زبانِ متنِ اصلیِ کارت (پیش‌فرض انگلیسی؛ لغاتِ شخصیِ زبان‌های دیگر هم می‌توانند باشند).
   final String lang;
 
-  /// 🤖 ترجمه‌ی «اول AI» (فعلاً فقط تب مکالمه): کشِ گوشی ← کشِ مشترکِ سرور ← AI؛
-  /// تا رسیدنِ AI ترجمه‌ی موقتِ ML Kit/آنلاین و بعد جایگزینیِ بی‌صدا.
+  /// 🤖 ترجمه‌ی «AI مستقیم» (تب مکالمه + لغات/اصطلاحات/دیکشنری من): کشِ گوشی ← کشِ مشترکِ سرور ← known ← AI (DeepSeek)؛
+  /// ML Kit فقط وقتی AI جواب ندهد، بی‌صدا جایگزین می‌شود.
   final bool aiFirst;
 
   /// 🎭 لغتِ اصطلاح/عامیانه (pos از دیتابیس): ترجمه‌ی رایگانش مشکوک حساب می‌شود و برای بازبینی (دسته‌ای) به AI می‌رود.
@@ -606,8 +606,9 @@ class _SyncTranslationRowState extends ConsumerState<SyncTranslationRow> {
   /// 🤖 «اول AI»: نمایشِ فوریِ آنچه روی گوشی هست، بعد AI/کشِ مشترک؛ موقتی‌ها بی‌صدا جایگزین می‌شوند.
   void _resolveAiFirst(int gen) {
     final service = ref.read(translationServiceProvider);
-    final peek =
-        AiFirstTranslator.peek(service, widget.en, widget.sourceLang, widget.langCode);
+    final peek = AiFirstTranslator.peek(
+        service, widget.en, widget.sourceLang, widget.langCode,
+        direct: true);
     if (_hasKnown) {
       KnownTranslations.put(
           widget.en, widget.sourceLang, widget.langCode, widget.knownText);
@@ -627,6 +628,7 @@ class _SyncTranslationRowState extends ConsumerState<SyncTranslationRow> {
       text: widget.en,
       from: widget.sourceLang,
       to: widget.langCode,
+      direct: true, // 🎯 AI مستقیم
       onValue: (t, isFinal) {
         if (!mounted || gen != _gen) return;
         final s = t.trim();

@@ -1,13 +1,11 @@
 // 📁 مسیر: lib/core/translate/example_translate.dart
 //
-// ترجمه‌ی مثال‌ها (مثال‌ساز / مثال‌های ذخیره‌شده) — همان منطقِ بقیه‌ی بخش‌ها:
+// ترجمه‌ی مثال‌ها (مثال‌ساز / مثال‌های ذخیره‌شده) — «AI مستقیم»:
 //   ۱. کش (پین‌شده / کشِ گوشی)                         → فوری، بدونِ شبکه و AI
-//   ۲. ترجمه‌ی رایگان (کشِ مشترک ← ML Kit ← مترجم‌های آنلاین)
-//   ۳. فقط اگر «مشکوک» بود → AI، از مسیرِ دسته‌ای (/api/translate-batch)
-// ترجمه‌ی سالم هیچ‌وقت AI نمی‌خورد (forceVerify حذف شد).
+//   ۲. 🎯 AI (DeepSeek) از مسیرِ دسته‌ای (/api/translate-batch؛ Worker کشِ مشترکِ D1 را همان‌جا جواب می‌دهد)
+//   ۳. فقط اگر AI جواب نداد (سهمیه/خطا/مکث) → بی‌صدا ترجمه‌ی رایگان (ML Kit/آنلاین)
 
 import 'ai_first_translator.dart';
-import 'reviewed_translate.dart' show isSuspiciousTranslation;
 import 'translation_service.dart';
 
 /// هیچ‌وقت exception نمی‌دهد؛ اگر چیزی پیدا نشد '' برمی‌گرداند.
@@ -30,34 +28,27 @@ Future<String> translateExample({
     if (hit.isNotEmpty && hit != src) return hit;
   } catch (_) {}
 
-  // ۲. ترجمه‌ی رایگان (بدونِ AI)
+  // ۲. 🎯 AI مستقیم (دسته‌ای؛ کش‌گذاری با خودِ ما)
+  if (ai != null) {
+    String? r;
+    try {
+      r = await AiFirstTranslator.askAiBatched(
+          svc: svc, base: ai.baseUrl, text: src, from: from, to: to);
+    } catch (_) {}
+    final v = r?.trim() ?? '';
+    if (v.isNotEmpty && v != src) {
+      try {
+        await svc.cachePut(src, from, to, v);
+      } catch (_) {}
+      return v;
+    }
+  }
+
+  // ۳. AI جواب نداد → ترجمه‌ی رایگان به‌عنوان جایگزینِ بی‌صدا
   var draft = '';
   try {
     draft = (await svc.translate(text: src, targetLang: to, sourceLang: from))
         .trim();
   } catch (_) {}
-  final usable = draft.isNotEmpty && draft != src;
-  final suspicious =
-      !usable || isSuspiciousTranslation(src, draft, from, to);
-  if (!suspicious || ai == null) return usable ? draft : '';
-
-  // ۳. مشکوک → AI دسته‌ای (تا آماده شدن، پیش‌نویس نشان داده می‌شود)
-  if (usable && onDraft != null) {
-    try {
-      onDraft(draft);
-    } catch (_) {}
-  }
-  String? r;
-  try {
-    r = await AiFirstTranslator.askAiBatched(
-        svc: svc, base: ai.baseUrl, text: src, from: from, to: to);
-  } catch (_) {}
-  final v = r?.trim() ?? '';
-  if (v.isNotEmpty && v != src) {
-    try {
-      await svc.cachePut(src, from, to, v);
-    } catch (_) {}
-    return v;
-  }
-  return usable ? draft : '';
+  return (draft.isNotEmpty && draft != src) ? draft : '';
 }

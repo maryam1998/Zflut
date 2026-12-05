@@ -67,6 +67,7 @@ class WordCard extends StatelessWidget {
       onToggleRead: onToggleRead,
       lang: lang,
       isExpression: pos == 'idiom' || pos == 'slang',
+      aiFirst: true, // 🎯 ترجمه‌ی لغات/اصطلاحات/دیکشنری من: مستقیم AI (DeepSeek) بعد از کش‌ها
     );
   }
 
