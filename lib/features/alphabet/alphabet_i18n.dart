@@ -53,6 +53,27 @@ class AlphaI18n {
     'noSets': {'fa': 'برای این خط هنوز جفتِ شبیه ثبت نشده.', 'en': 'No similar sets for this script yet.'},
     'qListen': {'fa': 'کدام حرف را شنیدی؟', 'en': 'Which letter did you hear?'},
     'qSound': {'fa': 'این حرف چه صدایی دارد؟', 'en': 'What sound is this letter?'},
+    // 🧭 «الفبا، خط و تلفظ» (کارتِ ادغام‌شده + مسیرِ قدم‌به‌قدم)
+    'hubTab': {'fa': 'الفبا، خط و تلفظ', 'en': 'Script & Sounds'},
+    'hubTitle': {'fa': 'الفبا، خط و تلفظ', 'en': 'Script & Sounds'},
+    'hubIntro': {
+      'fa': 'از صفر شروع کن. زبانت رو انتخاب کن؛ هر زبان یک مسیرِ قدم‌به‌قدم داره که خط، صداها و قاعده‌های تلفظ رو به‌ترتیب یادت می‌ده.',
+      'en': 'Start from zero. Pick a language; each one has a step-by-step path that teaches the script, sounds and pronunciation rules in order.',
+    },
+    'pathIntro': {
+      'fa': 'قدم‌ها رو از بالا به پایین برو. هر قدم کوتاهه و آخرش «انجام شد» رو می‌زنی.',
+      'en': 'Go through the steps from top to bottom. Each step is short; tap "Done" at the end.',
+    },
+    'stepOf': {'fa': 'قدم {i} از {n}', 'en': 'Step {i} of {n}'},
+    'stepsDone': {'fa': '{i} از {n} قدم انجام شده', 'en': '{i} of {n} steps done'},
+    'nextStep': {'fa': 'قدمِ بعدیِ تو', 'en': 'Your next step'},
+    'why': {'fa': 'چرا این قدم؟', 'en': 'Why this step?'},
+    'markDone': {'fa': 'انجام شد', 'en': 'Done'},
+    'stepDone': {'fa': 'انجام شده ✓ (برای برداشتن بزن)', 'en': 'Done ✓ (tap to undo)'},
+    'tapToHear': {'fa': 'روی هر ردیف بزن تا صداش رو بشنوی.', 'en': 'Tap a row to hear it.'},
+    'toneQuizTitle': {'fa': 'آزمونِ گوش: کدوم آهنگ بود؟', 'en': 'Listening quiz: which tone?'},
+    'toneQ': {'fa': 'کدوم رو شنیدی؟', 'en': 'Which one did you hear?'},
+    'quizStart': {'fa': 'شروعِ آزمون (۵ سؤال)', 'en': 'Start (5 questions)'},
     'tip': {'fa': 'نکته', 'en': 'Tip'},
   };
 

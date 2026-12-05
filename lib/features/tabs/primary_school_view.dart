@@ -10,11 +10,9 @@ import '../../core/providers/primary_school_provider.dart';
 import '../../core/providers/read_ids_provider.dart';
 import '../../core/providers/words_filter_provider.dart';
 import '../../core/widgets/category_grid.dart';
-import '../alphabet/alphabet_data.dart' show kAlphabetScripts;
 import '../alphabet/alphabet_i18n.dart';
-import '../alphabet/alphabet_tab.dart';
-import '../alphabet/pronunciation_data.dart' show kPronLangs;
-import '../alphabet/pronunciation_page.dart';
+import '../alphabet/start_hub_page.dart';
+import '../alphabet/start_path_data.dart' show startHubLangs;
 import '../words/widgets/stage_chips_bar.dart';
 import '../words/widgets/word_list_view.dart';
 import 'listening_practice_page.dart';
@@ -165,14 +163,7 @@ class PrimarySchoolView extends ConsumerWidget {
                 if (k == _kScriptsKey) {
                   Navigator.of(context, rootNavigator: true).push(
                     MaterialPageRoute<void>(
-                        builder: (_) => const AlphabetTab()),
-                  );
-                  return;
-                }
-                if (k == _kPronKey) {
-                  Navigator.of(context, rootNavigator: true).push(
-                    MaterialPageRoute<void>(
-                        builder: (_) => const PronunciationHomePage()),
+                        builder: (_) => const StartHubPage()),
                   );
                   return;
                 }
@@ -211,9 +202,6 @@ class PrimarySchoolView extends ConsumerWidget {
 
 /// کلیدِ دسته‌ی «الفبا و خط» در شبکه‌ی Preschool (آیکونش در category_icons.dart)
 const String _kScriptsKey = 'world_scripts';
-
-/// کلیدِ دسته‌ی «تلفظ و قاعده‌ها» (آیکونش در category_icons.dart)
-const String _kPronKey = 'pronunciation';
 
 /// کارتِ ورود به یک تمرین (بالای شبکه‌ی موضوع‌های A2)
 class _PracticeCard extends StatelessWidget {
@@ -298,20 +286,11 @@ List<Widget> _gridSections({
         if (showScripts)
           CategoryItem(
             key: _kScriptsKey,
-            label: AlphaI18n.t(ui, 'tab'),
-            total: kAlphabetScripts.length,
-            canRead: false,
-            footerText: AlphaI18n.t(ui, 'scriptsCount')
-                .replaceAll('{n}', '${kAlphabetScripts.length}'),
-          ),
-        if (showScripts)
-          CategoryItem(
-            key: _kPronKey,
-            label: AlphaI18n.t(ui, 'pronTab'),
-            total: kPronLangs.length,
+            label: AlphaI18n.t(ui, 'hubTab'),
+            total: startHubLangs().length,
             canRead: false,
             footerText: AlphaI18n.t(ui, 'langsCount')
-                .replaceAll('{n}', '${kPronLangs.length}'),
+                .replaceAll('{n}', '${startHubLangs().length}'),
           ),
         for (final t in topics) item(t)
       ],

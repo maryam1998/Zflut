@@ -3,31 +3,24 @@ import 'package:flutter/material.dart';
 import '../../core/constants/category_icons.dart' show categoryVisual;
 import '../../core/constants/topic_icons.dart' show badgeBgColor;
 import '../../core/theme/app_theme_colors.dart';
-import 'alphabet_data.dart' show kAlphabetScripts;
 import 'alphabet_i18n.dart';
-import 'alphabet_tab.dart';
-import 'pronunciation_data.dart' show kPronLangs;
-import 'pronunciation_page.dart';
+import 'start_hub_page.dart';
+import 'start_path_data.dart' show startHubLangs;
 
-/// کارتِ دسته‌ی «الفبا و خط» داخلِ شبکه‌ی موضوع‌های Preschool در تبِ مکالمه.
-/// هم‌شکلِ کارت‌های موضوع (آیکونِ گرد، نام، شمارنده)؛ آیکون = دسته‌ی `world_scripts`.
+/// تنها کارتِ «الفبا، خط و تلفظ» داخلِ شبکه‌ی موضوع‌های Preschool در تبِ مکالمه
+/// (الفبا/خط و تلفظ/قاعده‌ها ادغام شده‌اند). هم‌شکلِ کارت‌های موضوع؛ آیکون = دسته‌ی `world_scripts`.
 class AlphabetEntryCard extends StatelessWidget {
-  /// true = دسته‌ی «تلفظ و قاعده‌ها» (کنارِ «الفبا و خط»)
-  final bool pronunciation;
-  const AlphabetEntryCard({super.key, this.pronunciation = false});
+  const AlphabetEntryCard({super.key});
 
   @override
   Widget build(BuildContext context) {
     final c = context.appColors;
     final ui = Localizations.localeOf(context).languageCode;
-    final v = categoryVisual('daily', pronunciation ? 'pronunciation' : 'world_scripts');
-    final n = pronunciation ? kPronLangs.length : kAlphabetScripts.length;
+    final v = categoryVisual('daily', 'world_scripts');
+    final n = startHubLangs().length;
     return GestureDetector(
       onTap: () => Navigator.of(context, rootNavigator: true).push(
-        MaterialPageRoute<void>(
-            builder: (_) => pronunciation
-                ? const PronunciationHomePage()
-                : const AlphabetTab()),
+        MaterialPageRoute<void>(builder: (_) => const StartHubPage()),
       ),
       child: Container(
         padding: const EdgeInsets.fromLTRB(6, 16, 6, 8),
@@ -51,7 +44,7 @@ class AlphabetEntryCard extends StatelessWidget {
               child: Align(
                 alignment: Alignment.topCenter,
                 child: Text(
-                  AlphaI18n.t(ui, pronunciation ? 'pronTab' : 'tab'),
+                  AlphaI18n.t(ui, 'hubTab'),
                   textAlign: TextAlign.center,
                   maxLines: 3,
                   overflow: TextOverflow.ellipsis,
@@ -69,7 +62,7 @@ class AlphabetEntryCard extends StatelessWidget {
               height: 20,
               child: Center(
                 child: Text(
-                  AlphaI18n.t(ui, pronunciation ? 'langsCount' : 'scriptsCount')
+                  AlphaI18n.t(ui, 'langsCount')
                       .replaceAll('{n}', '$n'),
                   style: TextStyle(
                       color: c.inkSoft, fontSize: 11, fontWeight: FontWeight.w600),
