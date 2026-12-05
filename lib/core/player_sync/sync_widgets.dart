@@ -168,6 +168,7 @@ class _SyncPlayScopeState extends ConsumerState<SyncPlayScope> {
       final a = ActiveSync(widget.mainCode, id);
       _lastActive = a;
       _scrollToken++;
+      _scrollAuto = false;
       _scrollTo(a, _scrollToken, 0);
       return;
     }
@@ -1248,15 +1249,26 @@ class _SyncPlayScopeState extends ConsumerState<SyncPlayScope> {
   }
 
   // ───────────────────────── اسکرول خودکار ─────────────────────────
-  void _onActive(ActiveSync? a) {
+  // 🛑 اسکرولِ «خودکار» (با تغییرِ خطِ فعال) فقط وقتی پلیر واقعاً در حالِ پخش است؛
+  // مکث/توقف نباید کاربر را به‌زور به خط ببرد (نمی‌گذاشت متن را انتخاب/کپی کند).
+  // اسکرولِ درخواستیِ کاربر (لمسِ طولانیِ پلی، پرش از نمودار) همیشه کار می‌کند.
+  bool _scrollAuto = false;
+
+  bool get _isPlayingNow =>
+      ref.read(speechControllerProvider).status == SpeechStatus.playing;
+
+  void _onActive(ActiveSync? a, {bool auto = false}) {
     _lastActive = a;
     if (a == null) return;
+    if (auto && !_isPlayingNow) return;
     _scrollToken++;
+    _scrollAuto = auto;
     _scrollTo(a, _scrollToken, 0);
   }
 
   void _scrollTo(ActiveSync a, int token, int attempt) {
     if (!mounted || token != _scrollToken || _lastActive != a) return;
+    if (_scrollAuto && !_isPlayingNow) return;
 
     final anchor = SyncAnchorRegistry.find(a.code, a.id);
     if (anchor != null) {
@@ -1333,7 +1345,7 @@ class _SyncPlayScopeState extends ConsumerState<SyncPlayScope> {
   @override
   Widget build(BuildContext context) {
     ref.listen<ActiveSync?>(activeSyncProvider, (prev, next) {
-      if (prev != next) _onActive(next);
+      if (prev != next) _onActive(next, auto: true);
     });
     // پخش از این اسکوپ شروع شد/متنش عوض شد → مبدأ را ثبت کن
     ref.listen<({String? key, bool active})>(
