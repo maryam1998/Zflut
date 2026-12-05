@@ -3,336 +3,264 @@
  "scenarios": [
   {
    "scenario": "Registering with a GP surgery",
-   "context": "A new student registers with a local doctor's surgery at the front desk.",
+   "context": "Leo, now a postgraduate student in a new city, has felt unwell for weeks and registers at a local surgery.",
    "speakerA": [
     {
-     "en": "Hello. I've recently moved to the area, and I'd like to register as a patient at this surgery, please.",
+     "en": "Good morning. I've just moved to the area, and I'd like to register as a new patient.",
      "level": "C1"
     },
     {
-     "en": "Yes, it's on the form. I'm living in university accommodation, just a ten-minute walk from here.",
+     "en": "I've brought my passport and a copy of my tenancy agreement. Will those suffice?",
      "level": "C1"
     },
     {
-     "en": "I've brought my passport and a letter from the university. Will that be acceptable?",
+     "en": "I've had a persistent cough and fatigue for several weeks, so I was hoping to be seen fairly soon.",
      "level": "C1"
     },
     {
-     "en": "I take nothing regularly, but I have an old prescription from my home country. Should I mention it?",
+     "en": "Is there any chance of something sooner? I'm becoming increasingly concerned.",
      "level": "C1"
     },
     {
-     "en": "I'll do that. How soon will I be able to book an appointment once I'm registered?",
-     "level": "C1"
-    },
-    {
-     "en": "Wonderful. And do you offer any services specifically for students, such as vaccinations?",
+     "en": "That would be extremely helpful. I'd be grateful if you could arrange that.",
      "level": "C1"
     }
    ],
    "speakerB": [
     {
-     "en": "Of course. Are you within our catchment area? Could you tell me your postcode, please?",
+     "en": "Certainly. Could I see some proof of address and a form of identification?",
      "level": "C1"
     },
     {
-     "en": "That's well within our area. Do you have any ID and proof of address with you, such as your student card or tenancy agreement?",
+     "en": "Perfectly. I'll also need you to complete this registration form, including your previous medical history.",
      "level": "C1"
     },
     {
-     "en": "Yes, that's fine. We'll also ask you to complete a short registration form, including any medication you're currently taking.",
+     "en": "Understood. Once you're registered, I can offer you an appointment, although the earliest slot is on Thursday.",
      "level": "C1"
     },
     {
-     "en": "Please do, and bring any medical records you have, ideally with a translation. It helps the doctor understand your history.",
+     "en": "If your symptoms are worsening, I can ask the duty doctor to call you back this afternoon.",
      "level": "C1"
     },
     {
-     "en": "Your registration should be confirmed within a week, and you'll receive a text message. After that, you can book online or by phone.",
-     "level": "C1"
-    },
-    {
-     "en": "We do. There's a student health clinic on Tuesdays, and the nurse can advise you about vaccinations and general health checks.",
-     "level": "C1"
-    }
-   ]
-  },
-  {
-   "scenario": "Booking an urgent appointment",
-   "context": "A patient phones the surgery and explains the problem to the receptionist.",
-   "speakerA": [
-    {
-     "en": "Good morning. I'd like to book an appointment with a doctor as soon as possible, please. I've been feeling really unwell since the weekend.",
-     "level": "C1"
-    },
-    {
-     "en": "I've had a high temperature, a sore throat and a persistent cough, and I'm exhausted.",
-     "level": "C1"
-    },
-    {
-     "en": "No, nothing like that. It's just that I can't seem to shake it off, and the symptoms are getting worse each day.",
-     "level": "C1"
-    },
-    {
-     "en": "That would be perfect. Do I need to bring anything specific with me?",
-     "level": "C1"
-    },
-    {
-     "en": "Of course. What happens if I'm running late? My lecture finishes at four.",
-     "level": "C1"
-    },
-    {
-     "en": "Understood. I'll leave early, and thank you for fitting me in at such short notice.",
-     "level": "C1"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "I'm sorry to hear that. Could you briefly tell me what the problem is, so that I can assess how urgent it is?",
-     "level": "C1"
-    },
-    {
-     "en": "Thank you. Are you having any difficulty breathing, or any chest pain?",
-     "level": "C1"
-    },
-    {
-     "en": "In that case, I can offer you an appointment this afternoon at ten past four. Would that suit you?",
-     "level": "C1"
-    },
-    {
-     "en": "Just your patient number and a list of any medication you're taking. And please wear a mask when you arrive.",
-     "level": "C1"
-    },
-    {
-     "en": "If you're more than ten minutes late, we may have to rebook you, so do ring ahead if there's a delay.",
-     "level": "C1"
-    },
-    {
-     "en": "You're welcome. If your symptoms worsen before then, call back or contact the emergency service straight away.",
+     "en": "Of course. We'll ring the mobile number you've provided. Welcome to the practice.",
      "level": "C1"
     }
    ]
   },
   {
    "scenario": "Describing symptoms to the doctor",
-   "context": "A patient explains their symptoms, and the doctor asks follow-up questions.",
+   "context": "The doctor asks follow-up questions about Leo's symptoms.",
    "speakerA": [
     {
-     "en": "Thank you for seeing me. For about five days I've had a sore throat and a dry cough that keeps me up at night.",
+     "en": "Thank you for coming in at such short notice, Leo. Could you describe what's been happening?",
      "level": "C1"
     },
     {
-     "en": "Yes, around thirty-eight degrees at the beginning, though it's come down a little. I've also been feeling dizzy when I stand up.",
+     "en": "Is the cough worse at any particular time of day?",
      "level": "C1"
     },
     {
-     "en": "Not really. My appetite has gone, and I've been struggling to swallow anything solid.",
+     "en": "Have you noticed any weight loss, night sweats or pain when you breathe in?",
      "level": "C1"
     },
     {
-     "en": "Is that serious? I've got a presentation next week, and I can't afford to be ill for long.",
+     "en": "Have there been any changes in your circumstances recently? Moving house, for instance, or stress?",
      "level": "C1"
     },
     {
-     "en": "Will the results take long? I'm anxious to know whether I need antibiotics.",
+     "en": "That could well be contributing, but I'd like to rule out anything more serious. I'll examine your chest first.",
      "level": "C1"
     },
     {
-     "en": "Understood. Should I stay away from lectures until the results come back?",
+     "en": "It's one possibility, as is a lingering infection. I'll arrange a breathing test to be certain.",
      "level": "C1"
     }
    ],
    "speakerB": [
     {
-     "en": "I see. Have you had a temperature, and if so, did you measure it?",
+     "en": "For about a month I've had a nagging cough, and I get tired far more easily than usual.",
      "level": "C1"
     },
     {
-     "en": "And are you eating and drinking normally? Dizziness can be a sign that you're dehydrated.",
+     "en": "Mostly at night, and occasionally I wake up feeling slightly breathless.",
      "level": "C1"
     },
     {
-     "en": "Let me examine your throat. Please open wide. It's quite inflamed, and the glands in your neck are swollen.",
+     "en": "No weight loss, but there's a dull ache in my chest when I've been coughing for a while.",
      "level": "C1"
     },
     {
-     "en": "It doesn't look serious. It seems to be an infection, but I'd like to find out whether it's viral or bacterial, so I'll take a swab.",
+     "en": "Both, in fact. I've moved cities, and I've been working on a demanding dissertation.",
      "level": "C1"
     },
     {
-     "en": "Usually two to three days. In the meantime, rest, drink plenty of fluids, and take paracetamol for the fever and the pain.",
+     "en": "Of course. Do you think it might be asthma?",
      "level": "C1"
     },
     {
-     "en": "I'd advise it, at least until the fever has gone, and I can give you a note for the university if you need one.",
+     "en": "Thank you. I'd rather know what I'm dealing with.",
      "level": "C1"
     }
    ]
   },
   {
    "scenario": "Understanding a prescription",
-   "context": "The doctor explains the treatment, the dosage and the possible side effects to a patient.",
+   "context": "Leo collects medicine and asks the pharmacist for advice.",
    "speakerA": [
     {
-     "en": "The swab has come back, and it shows a bacterial infection, so I'm going to prescribe you a course of antibiotics.",
+     "en": "Hello. I've been prescribed an inhaler, and I'd like to make sure I'm using it correctly.",
      "level": "C1"
     },
     {
-     "en": "One tablet three times a day, with food, for seven days. It's important to finish the whole course, even if you feel better.",
+     "en": "The doctor gave a brief demonstration, but I'm afraid I didn't follow all of it.",
      "level": "C1"
     },
     {
-     "en": "Some people experience nausea or an upset stomach. If you develop a rash or any swelling of the face, stop taking them and contact us immediately.",
+     "en": "And how often should I take it?",
      "level": "C1"
     },
     {
-     "en": "It's best to avoid alcohol, and you should space the tablets evenly through the day, so set an alarm on your phone as a reminder.",
+     "en": "Are there any side effects I ought to be aware of?",
      "level": "C1"
     },
     {
-     "en": "That's fine, but take them a couple of hours apart. If your symptoms haven't improved within three days, please book a follow-up.",
+     "en": "Is it safe to combine it with the painkillers I already take?",
      "level": "C1"
     },
     {
-     "en": "No, it's been sent electronically to the pharmacy of your choice. Just give them your name and date of birth.",
+     "en": "That's reassuring. Thank you for being so thorough.",
      "level": "C1"
     }
    ],
    "speakerB": [
     {
-     "en": "That's a relief, in a way. How should I take them, and for how long?",
+     "en": "Certainly. Has anyone shown you how to use it?",
      "level": "C1"
     },
     {
-     "en": "Understood. Are there any side effects I should watch out for?",
+     "en": "Let me walk you through it. Breathe out fully, press the inhaler as you inhale, and hold your breath for ten seconds.",
      "level": "C1"
     },
     {
-     "en": "Should I avoid anything while I'm on them, such as alcohol or certain foods?",
+     "en": "Two puffs in the morning and two in the evening, unless your symptoms flare up, in which case you can use the blue one.",
      "level": "C1"
     },
     {
-     "en": "Good idea. I'm also taking vitamin supplements. Is it safe to carry on with those?",
+     "en": "Some people experience a mild tremor or a sore throat, so rinsing your mouth afterwards is advisable.",
      "level": "C1"
     },
     {
-     "en": "I will. Where do I collect the prescription from? Do I have to bring a paper form?",
+     "en": "There shouldn't be any interaction, but it's worth mentioning to your doctor at the review.",
      "level": "C1"
     },
     {
-     "en": "Brilliant. Thank you for explaining everything so clearly. I really appreciate it.",
+     "en": "You're very welcome. Do come back if you have any questions.",
      "level": "C1"
     }
    ]
   },
   {
-   "scenario": "Collecting medicine at the pharmacy",
-   "context": "A patient collects a prescription and asks the pharmacist for advice.",
+   "scenario": "A sports injury and an urgent appointment",
+   "context": "Leo phones the surgery after twisting his knee in a charity run.",
    "speakerA": [
     {
-     "en": "Good afternoon. I'm here to collect my prescription from the surgery on the high street.",
+     "en": "Good morning. I'd like to book an urgent appointment, please. I twisted my knee during a run yesterday.",
      "level": "C1"
     },
     {
-     "en": "Of course. It's the student accommodation on Mill Road, flat twelve.",
+     "en": "With difficulty. It's swollen, and it gives way when I try to climb stairs.",
      "level": "C1"
     },
     {
-     "en": "Please do. The doctor mentioned taking them with food, but I wasn't sure whether that meant during or after a meal.",
+     "en": "That would be ideal. Should I bring anything with me?",
      "level": "C1"
     },
     {
-     "en": "I have paracetamol at home, but would a throat spray help with the soreness?",
+     "en": "I'll do that. Might I need an X-ray?",
      "level": "C1"
     },
     {
-     "en": "Good to know. Is it expensive? I'm on a student budget and wasn't sure about prescription charges.",
-     "level": "C1"
-    },
-    {
-     "en": "I'll check. Thank you for your help, and for being so patient with my questions.",
+     "en": "I'd prefer to avoid any lasting damage, so I'll follow whatever she recommends.",
      "level": "C1"
     }
    ],
    "speakerB": [
     {
-     "en": "Let me have a look. Could you confirm your full name and your address, please?",
+     "en": "I'm sorry to hear that. Can you put any weight on it?",
      "level": "C1"
     },
     {
-     "en": "Thank you. Here are your antibiotics, and I'd like to go through the instructions with you, if that's all right.",
+     "en": "In that case, I'd suggest coming in this morning. Dr Okafor has a cancellation at ten fifteen.",
      "level": "C1"
     },
     {
-     "en": "Just after eating, ideally. Otherwise they can upset your stomach. Do you need anything for the pain or the fever as well?",
+     "en": "Just your medication list. And try to keep the leg elevated until you arrive.",
      "level": "C1"
     },
     {
-     "en": "It might offer some temporary relief. Just don't use it more often than the label says, and keep drinking warm fluids.",
+     "en": "The doctor will decide after the examination, but she may refer you for a scan or to a physiotherapist.",
      "level": "C1"
     },
     {
-     "en": "Prescriptions are charged at a fixed rate, but you may be exempt depending on your age and circumstances, so it's worth checking online.",
-     "level": "C1"
-    },
-    {
-     "en": "Not at all. If you feel worse, or develop a rash, stop the course and call your doctor straight away.",
+     "en": "Very sensible. We'll see you at ten fifteen.",
      "level": "C1"
     }
    ]
   },
   {
-   "scenario": "Rescheduling an appointment and renewing a prescription",
-   "context": "A patient rings the surgery to move an appointment and to ask about a repeat prescription.",
+   "scenario": "Follow-up and lifestyle",
+   "context": "At a review, the doctor and Leo discuss his recovery and how to prevent further problems.",
    "speakerA": [
     {
-     "en": "Good morning, Riverside Surgery. I have you down for an appointment on Thursday. Is that what you're ringing about?",
+     "en": "How has the knee been since the physiotherapy began, Leo?",
      "level": "C1"
     },
     {
-     "en": "Let me check the diary. I have Monday at 9.30 or Tuesday afternoon at 4.10. If neither suits, I can put you on the cancellation list in case someone else drops out.",
+     "en": "That's to be expected. And the breathing? Has the inhaler made a difference?",
      "level": "C1"
     },
     {
-     "en": "Done. You're booked in for Monday at 9.30 with Dr Hughes. Was there anything else you needed to arrange while I have your record open?",
+     "en": "Excellent. Now, given that both problems have a bearing on your fitness, shall we discuss your routine?",
      "level": "C1"
     },
     {
-     "en": "Normally you can renew it online or through the pharmacy, but your last medication review is overdue, so the doctor may want to see you first. I'll ask her to look into it today.",
+     "en": "It rarely does. I'd recommend short breaks every hour and a gradual return to running.",
      "level": "C1"
     },
     {
-     "en": "I'll make a note of that. I'll ask her to sign off a seven-day supply if necessary, and one of the receptionists will ring you tomorrow to follow up on it.",
+     "en": "It could be, provided you build up slowly and listen to your body.",
      "level": "C1"
     },
     {
-     "en": "We have the results on file, but do bring a list of any questions you'd like to raise. It's easy to forget them once you're in the room.",
+     "en": "Yes, in three months. If anything flares up before then, don't wait for the appointment.",
      "level": "C1"
     }
    ],
    "speakerB": [
     {
-     "en": "Yes, it is. Unfortunately, something has come up at work, so I'm afraid I'll need to reschedule. Would there be any availability early next week instead?",
+     "en": "Considerably better. I can manage stairs now, though it still stiffens up after a long walk.",
      "level": "C1"
     },
     {
-     "en": "Monday at 9.30 would be ideal. Could you book me in for that and cancel Thursday's slot, so that somebody else can have it?",
+     "en": "Markedly. I've hardly coughed at night this past fortnight.",
      "level": "C1"
     },
     {
-     "en": "Yes, actually. My repeat prescription runs out on Friday, and I'm not sure how to renew it. Do I need to see the doctor first, or can it be sorted out over the phone?",
+     "en": "By all means. I've been sitting for hours at a time while writing, which I suspect hasn't helped.",
      "level": "C1"
     },
     {
-     "en": "That would be a great help. If she can't authorise it before Friday, might it be possible to arrange a short-term supply so that I don't go without?",
+     "en": "I'd like to complete a half marathon next spring, if that's realistic.",
      "level": "C1"
     },
     {
-     "en": "Thank you. Should I bring anything to Monday's appointment, such as my previous test results, or will the surgery already have everything on file?",
+     "en": "I'll keep that in mind. Should I book another review?",
      "level": "C1"
     },
     {
-     "en": "Good advice, I'll write them down. Thank you for sorting everything out so quickly.",
+     "en": "Understood. Thank you, doctor.",
      "level": "C1"
     }
    ]

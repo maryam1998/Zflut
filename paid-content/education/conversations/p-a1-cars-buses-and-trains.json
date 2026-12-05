@@ -2,241 +2,217 @@
  "topic": "Cars, Buses and Trains",
  "scenarios": [
   {
-   "scenario": "Cars and buses",
-   "context": "Two children watch the street.",
+   "scenario": "How do we go?",
+   "context": "Nora and Dad plan a trip to Grandma's house.",
    "speakerA": [
     {
-     "en": "Look at the red car!",
+     "en": "We go to Grandma's on Saturday.",
      "level": "A1"
     },
     {
-     "en": "What is that?",
+     "en": "No. The car is old. We go by train.",
      "level": "A1"
     },
     {
-     "en": "I like big buses.",
+     "en": "Yes. Here is your ticket.",
      "level": "A1"
     },
     {
-     "en": "Look! Another bus. It's green.",
-     "level": "A1"
-    },
-    {
-     "en": "It has six wheels.",
+     "en": "Yes. Keep it in your hand.",
      "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "I see it! It's fast.",
+     "en": "Yay! Do we go by car?",
      "level": "A1"
     },
     {
-     "en": "It's a bus.",
+     "en": "I like trains. They are big.",
      "level": "A1"
     },
     {
-     "en": "Me too. It's yellow.",
+     "en": "It is blue. Can I hold it?",
      "level": "A1"
     },
     {
-     "en": "How many wheels does it have?",
-     "level": "A1"
-    },
-    {
-     "en": "Wow! Buses have many wheels.",
+     "en": "OK, Dad. I am ready.",
      "level": "A1"
     }
    ]
   },
   {
-   "scenario": "The train",
-   "context": "A child and Dad are at the train station.",
+   "scenario": "At the station",
+   "context": "Nora and Dad are at the station on Saturday.",
    "speakerA": [
     {
-     "en": "Dad, is that a train?",
+     "en": "Look, Nora. This is our train.",
      "level": "A1"
     },
     {
-     "en": "Is it big?",
+     "en": "The red one. It is platform three.",
      "level": "A1"
     },
     {
-     "en": "Can we go on a train?",
+     "en": "It is here. Come with me.",
      "level": "A1"
     },
     {
-     "en": "Yay! Where do we go?",
+     "en": "Good. Get on the train.",
      "level": "A1"
     },
     {
-     "en": "I love Grandma. I want to sit by the window.",
+     "en": "Yes. Sit here.",
      "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "Yes, it is.",
+     "en": "Which one? There are two trains.",
      "level": "A1"
     },
     {
-     "en": "Yes, it's very long.",
+     "en": "Where is platform three?",
      "level": "A1"
     },
     {
-     "en": "Yes, next week.",
+     "en": "Dad, the door is open.",
      "level": "A1"
     },
     {
-     "en": "We go to see Grandma.",
+     "en": "Can I sit by the window?",
      "level": "A1"
     },
     {
-     "en": "OK. You can sit by the window.",
+     "en": "Thank you. I see a bus!",
      "level": "A1"
     }
    ]
   },
   {
-   "scenario": "A plane in the sky",
-   "context": "Two children look up.",
+   "scenario": "The bus is late",
+   "context": "After the train, they wait for a bus to Grandma's street.",
    "speakerA": [
     {
-     "en": "Look at the sky!",
+     "en": "The bus is late, Nora.",
      "level": "A1"
     },
     {
-     "en": "Where is it going?",
+     "en": "No. It is five minutes by bus.",
      "level": "A1"
     },
     {
-     "en": "I want to fly.",
+     "en": "Here is my hat.",
      "level": "A1"
     },
     {
-     "en": "The plane is very small.",
-     "level": "A1"
-    },
-    {
-     "en": "Is it faster than a bus?",
+     "en": "No, that is a car. Wait.",
      "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "I see a plane!",
+     "en": "Is it far to Grandma's house?",
      "level": "A1"
     },
     {
-     "en": "I don't know.",
+     "en": "I am cold, Dad.",
      "level": "A1"
     },
     {
-     "en": "Me too!",
+     "en": "Thank you. Look, a bus!",
      "level": "A1"
     },
     {
-     "en": "It's far away, so it looks small.",
-     "level": "A1"
-    },
-    {
-     "en": "Yes, it's much faster.",
+     "en": "Now it is the bus! It is number ten.",
      "level": "A1"
     }
    ]
   },
   {
-   "scenario": "My bike",
-   "context": "A child shows a new bike.",
+   "scenario": "Where is my bag?",
+   "context": "At Grandma's house, Nora cannot find her bag.",
    "speakerA": [
     {
-     "en": "Is this your bike?",
+     "en": "Nora, where is your bag?",
      "level": "A1"
     },
     {
-     "en": "What color is it?",
+     "en": "Did you have it on the bus?",
      "level": "A1"
     },
     {
-     "en": "Can I ride it?",
+     "en": "Let's call the bus office.",
      "level": "A1"
     },
     {
-     "en": "OK. Is this my helmet?",
+     "en": "Hello? We lost a blue bag. It has a cat on it.",
      "level": "A1"
     },
     {
-     "en": "Here it is. Now I'm ready.",
+     "en": "Yes! They have it. We go tomorrow.",
      "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "Yes, it is new.",
+     "en": "I don't know. It is not here.",
      "level": "A1"
     },
     {
-     "en": "It's blue.",
+     "en": "Yes. It is blue, with a cat on it.",
      "level": "A1"
     },
     {
-     "en": "Yes, but wear a helmet.",
+     "en": "Please, Dad. My teddy is in the bag.",
      "level": "A1"
     },
     {
-     "en": "No, that's mine. Yours is red.",
+     "en": "Is the bag there?",
      "level": "A1"
     },
     {
-     "en": "Ride slowly, please.",
+     "en": "Thank you, Dad. I am happy.",
      "level": "A1"
     }
    ]
   },
   {
-   "scenario": "A boat on the lake",
-   "context": "A family is at the lake.",
+   "scenario": "Back home",
+   "context": "Nora and Dad go home on Sunday evening.",
    "speakerA": [
     {
-     "en": "Look at the boat!",
+     "en": "Did you like Grandma's house?",
      "level": "A1"
     },
     {
-     "en": "Is it fast?",
+     "en": "Do you like the train?",
      "level": "A1"
     },
     {
-     "en": "Can we go in the boat?",
+     "en": "Now we go home by car. Grandpa has it.",
      "level": "A1"
     },
     {
-     "en": "Put on your life jacket first.",
-     "level": "A1"
-    },
-    {
-     "en": "Yes. Now you are safe.",
+     "en": "Good. Close your eyes now.",
      "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "It's a big boat.",
+     "en": "Yes! I like her cake.",
      "level": "A1"
     },
     {
-     "en": "No, it's slow.",
+     "en": "Yes. And I like the bus too.",
      "level": "A1"
     },
     {
-     "en": "Yes, let's go!",
+     "en": "Dad, I have my bag and my teddy.",
      "level": "A1"
     },
     {
-     "en": "OK. Is it tight?",
-     "level": "A1"
-    },
-    {
-     "en": "Let's go! I love boats.",
+     "en": "OK. Good night, Dad.",
      "level": "A1"
     }
    ]

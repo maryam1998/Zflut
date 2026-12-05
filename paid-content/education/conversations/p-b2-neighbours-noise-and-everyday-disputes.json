@@ -1,1 +1,237 @@
-{"topic":"Neighbours, Noise and Everyday Disputes","scenarios":[{"scenario":"Noisy music late at night","context":"A tenant politely complains to the neighbour upstairs.","speakerA":[{"en":"Hello, sorry to bother you. I'm your neighbour from the flat below. Do you have a minute?","level":"B2"},{"en":"It's about the music last night. It carried on until two in the morning, and I couldn't get a wink of sleep.","level":"B2"},{"en":"I don't mind the occasional party, but I have an early shift, and I was exhausted today.","level":"B2"},{"en":"Would you mind letting me know the next time, so I can plan around it?","level":"B2"},{"en":"I'd really appreciate that. Thank you for being so understanding.","level":"B2"},{"en":"Me too. By the way, you're welcome to some of the cake I baked yesterday.","level":"B2"}],"speakerB":[{"en":"Of course. Is something wrong?","level":"B2"},{"en":"I'm so sorry. I had no idea that it was that loud. I was having a few friends round for my birthday.","level":"B2"},{"en":"That's completely fair. If I'd realised, I would have turned it down after eleven.","level":"B2"},{"en":"Absolutely. I'll knock on your door beforehand, and I'll keep the volume down.","level":"B2"},{"en":"Not at all. I'd much rather sort things out like this than get into an argument.","level":"B2"},{"en":"That's very kind. Let's start again on a better footing, shall we?","level":"B2"}]},{"scenario":"The shared hallway","context":"Two neighbours discuss the state of the communal stairs.","speakerA":[{"en":"Have you noticed the state of the stairs lately? There are bikes and boxes everywhere.","level":"B2"},{"en":"The trouble is that nobody wants to take responsibility. Everyone assumes it's somebody else's job.","level":"B2"},{"en":"That might work, but I doubt that it will change anything on its own.","level":"B2"},{"en":"That's a good idea. If we split the cleaning into a weekly rota, nobody will feel overburdened.","level":"B2"},{"en":"It's worth asking. Safety is an issue, too, if there were ever a fire.","level":"B2"},{"en":"Deal. And if he refuses, we'll have to tell him that we're prepared to go to the housing office.","level":"B2"}],"speakerB":[{"en":"I certainly have. Yesterday I nearly tripped over a pram on my way down with the shopping.","level":"B2"},{"en":"We could put a note on the noticeboard asking people to keep the hallway clear.","level":"B2"},{"en":"What about calling a meeting of all the residents? We could agree on a few rules together.","level":"B2"},{"en":"I'd be happy to organise it. Do you think the landlord would pay for a bike rack?","level":"B2"},{"en":"Exactly. I'll draft the letter tonight, and you can add your signature.","level":"B2"},{"en":"Let's hope it won't come to that. Most people respond well when they're asked politely.","level":"B2"}]},{"scenario":"A leak from upstairs","context":"A tenant discovers a damp patch on the ceiling and goes upstairs.","speakerA":[{"en":"Excuse me, I'm sorry to disturb you, but there's a wet patch on my ceiling, and it seems to be spreading.","level":"B2"},{"en":"Yes, it's right above my kitchen. The plaster is starting to peel off.","level":"B2"},{"en":"I'd be grateful if you'd get it looked at. If it isn't fixed soon, the damage could get much worse.","level":"B2"},{"en":"Thank you. Do you have home insurance? It might cover the redecoration of my ceiling.","level":"B2"},{"en":"I've already taken some. Shall I send them to you?","level":"B2"},{"en":"I appreciate your attitude. Many people would have blamed me and slammed the door.","level":"B2"}],"speakerB":[{"en":"Oh dear. I did leave the bath running for a while earlier. Is it directly below the bathroom?","level":"B2"},{"en":"I'm terribly sorry. I'll go and check the pipes at once. Perhaps the seal has come loose.","level":"B2"},{"en":"I'll call a plumber tomorrow morning. Whatever it costs, I'll take care of it.","level":"B2"},{"en":"I do, and I'll send you a copy of the policy. We should take photos of the damage, just in case.","level":"B2"},{"en":"Please do. I want to sort this out properly so that we don't have problems later.","level":"B2"},{"en":"There's no point in arguing. Accidents happen, as long as we deal with them responsibly.","level":"B2"}]},{"scenario":"The barking dog","context":"A resident raises a problem with the owner of a noisy dog.","speakerA":[{"en":"Good evening. I don't want to make a fuss, but your dog has been barking for hours while you're out.","level":"B2"},{"en":"It starts at about eight in the morning and goes on until you get back. My daughter can't concentrate on her revision.","level":"B2"},{"en":"I understand. Is there anyone who could take him out during the day?","level":"B2"},{"en":"That sounds like a sensible solution. I'm not trying to cause trouble. I just want a bit of peace.","level":"B2"},{"en":"So would I. If it's all right with you, we'll see how things go over the next two weeks.","level":"B2"},{"en":"Good idea. And please bring him round to say hello one day. I've always been fond of dogs.","level":"B2"}],"speakerB":[{"en":"Oh no, has he? I had no idea. He's usually quiet when I leave him.","level":"B2"},{"en":"I'm so sorry. I've been working long shifts lately, and I suppose he gets lonely.","level":"B2"},{"en":"My sister lives nearby, so I could ask her. Failing that, I'll hire a dog walker.","level":"B2"},{"en":"You've done the right thing by talking to me directly. I'd hate for it to turn into a formal complaint.","level":"B2"},{"en":"That's very fair of you. I'll put a camera in the flat to see how he behaves when I'm out.","level":"B2"},{"en":"I'll do that. Thanks for being so patient with us.","level":"B2"}]},{"scenario":"The parking space","context":"Two neighbours argue about a shared parking space and find a compromise.","speakerA":[{"en":"Excuse me, you've parked in my space again. It's the third time this week.","level":"B2"},{"en":"No, they're numbered. Mine is number twelve, and it's written on the ground.","level":"B2"},{"en":"I'd appreciate that. I come home late from work, and I can't park anywhere else.","level":"B2"},{"en":"That's true. Perhaps we should ask the management company to mark the spaces properly.","level":"B2"},{"en":"Good thinking. In the meantime, would you mind if I used number eleven when it's empty?","level":"B2"},{"en":"Deal. I'll leave a note on the dashboard with my phone number, just in case.","level":"B2"}],"speakerB":[{"en":"Is it yours? I thought the spaces were first come, first served.","level":"B2"},{"en":"Oh, I hadn't noticed. I'm so sorry. I'll move the car right now.","level":"B2"},{"en":"To be fair, there are only ten spaces for fourteen flats, so it's a recipe for conflict.","level":"B2"},{"en":"We could even propose a visitors' space for guests, since that causes a lot of the trouble.","level":"B2"},{"en":"Not at all, as long as you move out when its owner returns.","level":"B2"},{"en":"Thanks. It's much better to settle this between ourselves than to let it grow into a feud.","level":"B2"}]}]}
+{
+ "topic": "Neighbours, Noise and Everyday Disputes",
+ "scenarios": [
+  {
+   "scenario": "Moving in and meeting the neighbours",
+   "context": "Sam, now twenty-four, moves into a new flat and introduces himself.",
+   "speakerA": [
+    {
+     "en": "Hello there. You must be the new tenant. I'm Maria from the flat across the hall.",
+     "level": "B2"
+    },
+    {
+     "en": "Not at all. How are you finding the building so far?",
+     "level": "B2"
+    },
+    {
+     "en": "That's a nice attitude. If anything ever bothers you, do come and tell me rather than letting it build up.",
+     "level": "B2"
+    },
+    {
+     "en": "Just the usual, really. No loud noise after ten, and bins go out on Thursdays.",
+     "level": "B2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Nice to meet you. I'm Sam. I've only just moved in, so please excuse the boxes in the corridor.",
+     "level": "B2"
+    },
+    {
+     "en": "Quiet and friendly, from what I've seen. I'd like to make a good start with everyone.",
+     "level": "B2"
+    },
+    {
+     "en": "I'll do the same. Is there anything I should know about the building's rules?",
+     "level": "B2"
+    },
+    {
+     "en": "Understood. I'll make sure that I stick to them.",
+     "level": "B2"
+    }
+   ]
+  },
+  {
+   "scenario": "Noisy music late at night",
+   "context": "Sam politely complains to the neighbour upstairs.",
+   "speakerA": [
+    {
+     "en": "Hello. I'm sorry to bother you, but I wanted to mention the music last night.",
+     "level": "B2"
+    },
+    {
+     "en": "I'm afraid it carried right through my ceiling, and I couldn't get to sleep until after one.",
+     "level": "B2"
+    },
+    {
+     "en": "I understand, and I don't mind the odd party. Would it be possible to turn it down after eleven?",
+     "level": "B2"
+    },
+    {
+     "en": "That would be much appreciated. I'm up early for work, you see.",
+     "level": "B2"
+    },
+    {
+     "en": "No problem. I'd rather sort things out face to face.",
+     "level": "B2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Oh, was it too loud? I had no idea it could be heard downstairs.",
+     "level": "B2"
+    },
+    {
+     "en": "I'm sorry. I'd had some friends round, and we completely lost track of time.",
+     "level": "B2"
+    },
+    {
+     "en": "Of course. I'll tell my friends as well, and I'll let you know in advance next time.",
+     "level": "B2"
+    },
+    {
+     "en": "Fair enough. Thanks for raising it so politely rather than leaving a note.",
+     "level": "B2"
+    },
+    {
+     "en": "Agreed. Let's hope it doesn't happen again.",
+     "level": "B2"
+    }
+   ]
+  },
+  {
+   "scenario": "The shared hallway",
+   "context": "Sam and Maria discuss the state of the communal stairs.",
+   "speakerA": [
+    {
+     "en": "Have you noticed the state of the hallway lately? There are bikes and bags everywhere.",
+     "level": "B2"
+    },
+    {
+     "en": "It's a fire hazard, apart from being untidy. Shouldn't we raise it with the landlord?",
+     "level": "B2"
+    },
+    {
+     "en": "That's reasonable. Why don't we put a polite notice on the board?",
+     "level": "B2"
+    },
+    {
+     "en": "Should we offer to organise a cleaning rota as well?",
+     "level": "B2"
+    },
+    {
+     "en": "I'll write the notice tonight, and you can read it before I put it up.",
+     "level": "B2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I have, and someone left a pushchair on the stairs yesterday. I nearly tripped over it.",
+     "level": "B2"
+    },
+    {
+     "en": "I'd rather speak to the neighbours first. They may simply not have realised it's a problem.",
+     "level": "B2"
+    },
+    {
+     "en": "Good idea. We could suggest keeping the stairs clear and storing bikes in the yard.",
+     "level": "B2"
+    },
+    {
+     "en": "If everyone shared the work, it would cost the landlord nothing, so he might agree.",
+     "level": "B2"
+    },
+    {
+     "en": "Fine. Let's hope people respond sensibly.",
+     "level": "B2"
+    }
+   ]
+  },
+  {
+   "scenario": "A leak from upstairs",
+   "context": "Sam discovers a damp patch on his ceiling and goes upstairs.",
+   "speakerA": [
+    {
+     "en": "Hello, sorry to disturb you. There's a damp patch on my bathroom ceiling, and it's getting bigger.",
+     "level": "B2"
+    },
+    {
+     "en": "It could be a leak. Would you mind if I came in and had a look?",
+     "level": "B2"
+    },
+    {
+     "en": "There's water around the base of the bath. It looks as if the seal has failed.",
+     "level": "B2"
+    },
+    {
+     "en": "It's done now. Shall we call the landlord together?",
+     "level": "B2"
+    },
+    {
+     "en": "Good thinking. I'll do the same downstairs.",
+     "level": "B2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Oh dear. I did notice the bath was draining slowly yesterday.",
+     "level": "B2"
+    },
+    {
+     "en": "Not at all. Please, come in. The bathroom is on the left.",
+     "level": "B2"
+    },
+    {
+     "en": "I should have reported it earlier. If I'd known it would damage your flat, I would have acted at once.",
+     "level": "B2"
+    },
+    {
+     "en": "Yes, and I'll take photographs in case there's an insurance claim.",
+     "level": "B2"
+    },
+    {
+     "en": "Again, I'm very sorry. I'll pay for the repair if it turns out to be my fault.",
+     "level": "B2"
+    }
+   ]
+  },
+  {
+   "scenario": "The parking space",
+   "context": "Sam and Maria argue about a shared parking space and find a compromise.",
+   "speakerA": [
+    {
+     "en": "Sam, I'm afraid someone has been parking in my space for the past week, and I think it's your visitors.",
+     "level": "B2"
+    },
+    {
+     "en": "No, they're numbered, and mine is number four. I pay extra for it.",
+     "level": "B2"
+    },
+    {
+     "en": "I appreciate that. Would you object if I used a visitor space occasionally?",
+     "level": "B2"
+    },
+    {
+     "en": "I'd be happy to swap if you ever need a space for a weekend.",
+     "level": "B2"
+    },
+    {
+     "en": "Then it's settled. Let's shake on it.",
+     "level": "B2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Really? I didn't realise it was assigned. I thought the spaces were first come, first served.",
+     "level": "B2"
+    },
+    {
+     "en": "In that case, I owe you an apology. I'll ask my friends to use the street instead.",
+     "level": "B2"
+    },
+    {
+     "en": "Not at all. As long as it's only occasionally, I don't see why not.",
+     "level": "B2"
+    },
+    {
+     "en": "That would be great. My parents are visiting next month.",
+     "level": "B2"
+    },
+    {
+     "en": "Agreed. I'm glad we sorted this out without involving the landlord.",
+     "level": "B2"
+    }
+   ]
+  }
+ ]
+}

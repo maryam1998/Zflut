@@ -3,240 +3,216 @@
  "scenarios": [
   {
    "scenario": "My house",
-   "context": "A girl shows her house to a friend.",
+   "context": "Sam shows his house to his friend Ben.",
    "speakerA": [
     {
-     "en": "This is my house.",
+     "en": "This is my house, Ben.",
      "level": "A1"
     },
     {
-     "en": "There are five rooms.",
+     "en": "Yes. This is the living room.",
      "level": "A1"
     },
     {
-     "en": "Not very big, but it's nice.",
+     "en": "Thank you. Come with me.",
      "level": "A1"
     },
     {
-     "en": "Do you want to see my room?",
-     "level": "A1"
-    },
-    {
-     "en": "It's upstairs. Come with me.",
+     "en": "Yes. Mum is here.",
      "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "It's beautiful! How many rooms are there?",
+     "en": "It is big!",
      "level": "A1"
     },
     {
-     "en": "Is it big?",
+     "en": "I like the red sofa.",
      "level": "A1"
     },
     {
-     "en": "I like it.",
+     "en": "Is this the kitchen?",
      "level": "A1"
     },
     {
-     "en": "Yes, please!",
-     "level": "A1"
-    },
-    {
-     "en": "OK. I'm coming.",
+     "en": "Hello, Sam's mum!",
      "level": "A1"
     }
    ]
   },
   {
    "scenario": "In the kitchen",
-   "context": "A boy looks for his mother.",
+   "context": "Sam looks for his mum at lunch time.",
    "speakerA": [
     {
-     "en": "Where is Mom?",
+     "en": "Mum, where are you?",
      "level": "A1"
     },
     {
-     "en": "What is she doing?",
+     "en": "What is on the table?",
      "level": "A1"
     },
     {
-     "en": "I'm hungry. Can I help?",
+     "en": "I am hungry. Can I sit here?",
      "level": "A1"
     },
     {
-     "en": "Where are the forks?",
-     "level": "A1"
-    },
-    {
-     "en": "Dinner smells good!",
+     "en": "OK. The bathroom is up the stairs.",
      "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "She's in the kitchen.",
+     "en": "I am in the kitchen, Sam.",
      "level": "A1"
     },
     {
-     "en": "She's making dinner.",
+     "en": "It is lunch. Soup and bread.",
      "level": "A1"
     },
     {
-     "en": "Yes. Put the plates on the table.",
+     "en": "Yes. Wash your hands first.",
      "level": "A1"
     },
     {
-     "en": "They are in the drawer.",
-     "level": "A1"
-    },
-    {
-     "en": "Thank you. It's ready in five minutes.",
+     "en": "Good boy. Then come and eat.",
      "level": "A1"
     }
    ]
   },
   {
-   "scenario": "In the bedroom",
-   "context": "A girl shows her bedroom.",
+   "scenario": "In my bedroom",
+   "context": "Sam shows Ben his bedroom.",
    "speakerA": [
     {
-     "en": "This is my bedroom.",
+     "en": "This is my bedroom, Ben.",
      "level": "A1"
     },
     {
-     "en": "Yes. And that's my desk.",
+     "en": "Yes. And here is my desk.",
      "level": "A1"
     },
     {
-     "en": "Yes, I read here at night.",
+     "en": "My books and my lamp.",
      "level": "A1"
     },
     {
-     "en": "Thank you. Do you have a bedroom?",
+     "en": "They are in the box.",
      "level": "A1"
     },
     {
-     "en": "Is it big?",
+     "en": "Thank you. Let's play.",
      "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "Nice! Is that your bed?",
+     "en": "I see a big bed.",
      "level": "A1"
     },
     {
-     "en": "There is a lamp on the desk.",
+     "en": "What is on the desk?",
      "level": "A1"
     },
     {
-     "en": "It's a lovely room.",
+     "en": "Where are your toys?",
      "level": "A1"
     },
     {
-     "en": "Yes, I share it with my brother.",
+     "en": "Wow! I like your room.",
      "level": "A1"
     },
     {
-     "en": "No, it's small, but it's fun.",
-     "level": "A1"
-    }
-   ]
-  },
-  {
-   "scenario": "Bathroom and living room",
-   "context": "A guest arrives at a friend's home.",
-   "speakerA": [
-    {
-     "en": "Where is the bathroom, please?",
-     "level": "A1"
-    },
-    {
-     "en": "Thank you. Where do we sit?",
-     "level": "A1"
-    },
-    {
-     "en": "Can I watch TV?",
-     "level": "A1"
-    },
-    {
-     "en": "Thanks. Can I have some water, too?",
-     "level": "A1"
-    },
-    {
-     "en": "Where is the kitchen?",
-     "level": "A1"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "It's next to the kitchen.",
-     "level": "A1"
-    },
-    {
-     "en": "Sit in the living room, on the sofa.",
-     "level": "A1"
-    },
-    {
-     "en": "Sure. The remote is on the table.",
-     "level": "A1"
-    },
-    {
-     "en": "Yes, the glass is in the kitchen.",
-     "level": "A1"
-    },
-    {
-     "en": "It's next to the living room.",
+     "en": "Yes, please!",
      "level": "A1"
     }
    ]
   },
   {
    "scenario": "Where is the cat?",
-   "context": "Two children look for their cat.",
+   "context": "Sam and Ben cannot find Sam's cat.",
    "speakerA": [
     {
-     "en": "Where is the cat?",
+     "en": "Ben, where is Tiger?",
      "level": "A1"
     },
     {
-     "en": "It isn't there.",
+     "en": "No. He is not in my bed.",
      "level": "A1"
     },
     {
-     "en": "Found it! It's sleeping.",
+     "en": "No. Tiger! Tiger!",
      "level": "A1"
     },
     {
-     "en": "Is it a boy or a girl?",
+     "en": "It is in the garden! Look!",
      "level": "A1"
     },
     {
-     "en": "She is so cute.",
+     "en": "Oh, Tiger. Come down, please.",
      "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "It's under the bed.",
+     "en": "I don't know. Is he in your bed?",
      "level": "A1"
     },
     {
-     "en": "Look behind the sofa.",
+     "en": "Is he under the table?",
      "level": "A1"
     },
     {
-     "en": "Shh! Don't wake it up.",
+     "en": "Listen. I hear a sound.",
      "level": "A1"
     },
     {
-     "en": "It's a girl. Her name is Luna.",
+     "en": "He is in the tree!",
      "level": "A1"
     },
     {
-     "en": "Yes, she likes to sleep here.",
+     "en": "Hooray! He is here.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "A new house",
+   "context": "Dad tells Sam that the family will move.",
+   "speakerA": [
+    {
+     "en": "Sam, we have a new house.",
+     "level": "A1"
+    },
+    {
+     "en": "It is near the park. You have a big room.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes. And there is a place for Tiger.",
+     "level": "A1"
+    },
+    {
+     "en": "We have boxes. Help me, please.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "A new house? Where is it?",
+     "level": "A1"
+    },
+    {
+     "en": "Is there a garden?",
+     "level": "A1"
+    },
+    {
+     "en": "I am happy, Dad.",
+     "level": "A1"
+    },
+    {
+     "en": "OK. I put my toys in a box.",
      "level": "A1"
     }
    ]

@@ -3,240 +3,248 @@
  "scenarios": [
   {
    "scenario": "Looking at a flat",
-   "context": "A student visits a flat with the owner.",
+   "context": "Sam is nineteen. He is a student, and he visits a flat with the owner.",
    "speakerA": [
     {
-     "en": "Thank you for showing me the flat. How big is it?",
+     "en": "Come in, Sam. This is the living room, and the kitchen is through there.",
      "level": "B1"
     },
     {
-     "en": "Is it furnished?",
+     "en": "Yes, the sofa, the table and the beds are included.",
      "level": "B1"
     },
     {
-     "en": "How much is the rent?",
+     "en": "About twenty minutes by bus. There's a stop right outside.",
      "level": "B1"
     },
     {
-     "en": "That's a bit more than I expected. Is it negotiable?",
+     "en": "That's right, plus bills. Heating and internet are about sixty pounds a month.",
      "level": "B1"
     },
     {
-     "en": "I'll think about it and call you tomorrow.",
+     "en": "Yes, one month's rent. If you look after the flat, you'll get it back.",
      "level": "B1"
     }
    ],
    "speakerB": [
     {
-     "en": "It's sixty square metres, with two bedrooms and a balcony.",
+     "en": "It's bigger than I expected. Is it furnished?",
      "level": "B1"
     },
     {
-     "en": "Partly. The kitchen is fully equipped, but the bedrooms are empty.",
+     "en": "How far is it from the university?",
      "level": "B1"
     },
     {
-     "en": "It's four hundred a month, and the bills are not included.",
+     "en": "And what's the rent? The advertisement said four hundred pounds.",
      "level": "B1"
     },
     {
-     "en": "Maybe. If you sign for a year, I could reduce it a little.",
+     "en": "I've never rented before. Do I have to pay a deposit?",
      "level": "B1"
     },
     {
-     "en": "Of course. Don't wait too long. Several people are interested.",
-     "level": "B1"
-    }
-   ]
-  },
-  {
-   "scenario": "A phone call about a room",
-   "context": "A student phones about an advertisement.",
-   "speakerA": [
-    {
-     "en": "Hello, I'm calling about the room you advertised. Is it still available?",
-     "level": "B1"
-    },
-    {
-     "en": "Yes, I study at the university. Is the room near a bus stop?",
-     "level": "B1"
-    },
-    {
-     "en": "Do I have to share the bathroom?",
-     "level": "B1"
-    },
-    {
-     "en": "Sounds good. Can I come and see it this evening?",
-     "level": "B1"
-    },
-    {
-     "en": "Great. Thank you. See you then.",
-     "level": "B1"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "Yes, it is. Are you a student?",
-     "level": "B1"
-    },
-    {
-     "en": "There's a stop two minutes away, and the buses run every ten minutes.",
-     "level": "B1"
-    },
-    {
-     "en": "You'd share it with one other person. She's very tidy.",
-     "level": "B1"
-    },
-    {
-     "en": "Yes, come at six. The address is 12 Rose Street.",
-     "level": "B1"
-    },
-    {
-     "en": "See you. Ring the bell twice.",
+     "en": "OK. I'd like to think about it and phone you tomorrow.",
      "level": "B1"
     }
    ]
   },
   {
    "scenario": "The contract",
-   "context": "A tenant asks about the rules before signing.",
+   "context": "Sam asks about the rules before signing.",
    "speakerA": [
     {
-     "en": "Before I sign, could you explain a few things? How long is the contract?",
+     "en": "I've read the contract, but I'd like to ask a few questions before I sign.",
      "level": "B1"
     },
     {
-     "en": "And how much is the deposit?",
+     "en": "How long is the contract? Can I leave early if I have to?",
      "level": "B1"
     },
     {
-     "en": "Are pets allowed?",
+     "en": "Is it allowed to have guests stay overnight?",
      "level": "B1"
     },
     {
-     "en": "That's a shame. I have a small cat.",
+     "en": "What about pets? A friend wants to give me a cat.",
      "level": "B1"
     },
     {
-     "en": "I understand. I'll have to look for another place, then.",
+     "en": "I see. Who pays if something breaks?",
+     "level": "B1"
+    },
+    {
+     "en": "That seems fair. Where do I sign?",
      "level": "B1"
     }
    ],
    "speakerB": [
     {
-     "en": "It's for twelve months, and you must give one month's notice if you leave.",
+     "en": "Of course. What would you like to know?",
      "level": "B1"
     },
     {
-     "en": "One month's rent. You'll get it back if there's no damage.",
+     "en": "It's for twelve months. If you want to leave earlier, you have to give two months' notice.",
      "level": "B1"
     },
     {
-     "en": "I'm afraid not. The building has a no-pets rule.",
+     "en": "Yes, for a few days, but not for weeks at a time.",
      "level": "B1"
     },
     {
-     "en": "If it were my decision, I'd allow it, but the owner is strict.",
+     "en": "I'm afraid pets aren't allowed. That's a rule in all my flats.",
      "level": "B1"
     },
     {
-     "en": "Good luck. I hope you find something nice.",
-     "level": "B1"
-    }
-   ]
-  },
-  {
-   "scenario": "A problem in the flat",
-   "context": "A tenant phones the owner about the heating.",
-   "speakerA": [
-    {
-     "en": "Hello, it's Maria from flat 5. The heating hasn't worked since Monday.",
+     "en": "If it's normal wear, I'll pay. If you break it, you'll have to pay.",
      "level": "B1"
     },
     {
-     "en": "Yes, I've tried everything. It's freezing, and I've been wearing my coat indoors.",
-     "level": "B1"
-    },
-    {
-     "en": "Can he come today? I've got a baby, and it's very cold.",
-     "level": "B1"
-    },
-    {
-     "en": "Thank you. I'd really appreciate it.",
-     "level": "B1"
-    },
-    {
-     "en": "That would be great. I'll come and pick it up.",
-     "level": "B1"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "I'm sorry. Have you checked the thermostat?",
-     "level": "B1"
-    },
-    {
-     "en": "I'll send a repairman tomorrow morning.",
-     "level": "B1"
-    },
-    {
-     "en": "Let me see what I can do. I'll call you back in ten minutes.",
-     "level": "B1"
-    },
-    {
-     "en": "No problem. In the meantime, you can borrow a heater from the office.",
-     "level": "B1"
-    },
-    {
-     "en": "I'll leave it at the front desk.",
+     "en": "Here, on the last page. And please initial each page.",
      "level": "B1"
     }
    ]
   },
   {
    "scenario": "Choosing flatmates",
-   "context": "Two students make rules for a shared flat.",
+   "context": "Sam and two friends make rules for a shared flat.",
    "speakerA": [
     {
-     "en": "We need a new flatmate. What kind of person should we look for?",
+     "en": "If we're going to share, we need some rules, don't you think?",
      "level": "B1"
     },
     {
-     "en": "Should we ask them to cook for everybody?",
+     "en": "Good idea. I'll do the kitchen on Mondays, if you take the bathroom.",
      "level": "B1"
     },
     {
-     "en": "Good idea. We should also agree about visitors.",
+     "en": "We'll keep quiet after eleven, and we can use headphones.",
      "level": "B1"
     },
     {
-     "en": "What if someone breaks the rules?",
+     "en": "They'd better tell the others first, so nobody is surprised.",
      "level": "B1"
     },
     {
-     "en": "Fair enough. Let's write everything down before the interviews.",
+     "en": "Together. I'll open an account, and we can all pay in on the first of the month.",
      "level": "B1"
     }
    ],
    "speakerB": [
     {
-     "en": "Someone who is clean, quiet and pays the rent on time.",
+     "en": "Definitely. Let's start with cleaning. How about a weekly rota?",
      "level": "B1"
     },
     {
-     "en": "No, that's too much. But we could make a cleaning timetable.",
+     "en": "Fine. And what about noise? I often study late at night.",
      "level": "B1"
     },
     {
-     "en": "Yes, they must leave by ten on weekdays, unless we all agree.",
+     "en": "What if someone wants to have friends over?",
      "level": "B1"
     },
     {
-     "en": "We'll talk to them first. If it keeps happening, we'll ask them to leave.",
+     "en": "Should we pay the bills together or separately?",
      "level": "B1"
     },
     {
-     "en": "I'll make the list tonight.",
+     "en": "Perfect. Let's write it all down so we don't forget.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "A problem in the flat",
+   "context": "The heating stops working, and Sam phones the owner.",
+   "speakerA": [
+    {
+     "en": "Hello, Mrs Clarke. It's Sam from the flat on Mill Street.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, the heating hasn't worked since Sunday, and it's freezing.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, and we've turned the thermostat up, but nothing happens.",
+     "level": "B1"
+    },
+    {
+     "en": "I have a lecture in the morning, but my flatmate will be here all day.",
+     "level": "B1"
+    },
+    {
+     "en": "Thank you. When could we collect them?",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Hello, Sam. Is something wrong?",
+     "level": "B1"
+    },
+    {
+     "en": "Have you checked that the boiler is switched on?",
+     "level": "B1"
+    },
+    {
+     "en": "I'll ask an engineer to come as soon as possible. Will anyone be in tomorrow?",
+     "level": "B1"
+    },
+    {
+     "en": "Good. In the meantime, I'll lend you two electric heaters.",
+     "level": "B1"
+    },
+    {
+     "en": "I'll drop them off this evening. I'm sorry for the trouble.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Meeting the neighbours",
+   "context": "A week later, Sam meets the neighbour downstairs.",
+   "speakerA": [
+    {
+     "en": "Hello, you must be the new student upstairs. I'm Mr Evans.",
+     "level": "B1"
+    },
+    {
+     "en": "How are you finding the flat? I hope it isn't too cold.",
+     "level": "B1"
+    },
+    {
+     "en": "Good. If you ever need anything, just knock on my door.",
+     "level": "B1"
+    },
+    {
+     "en": "Not before ten, but please keep it down after that.",
+     "level": "B1"
+    },
+    {
+     "en": "Thank you. Welcome to the building. I think you'll like it here.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Nice to meet you. I'm Sam, and I moved in last week.",
+     "level": "B1"
+    },
+    {
+     "en": "It's much better now. The heating has been repaired.",
+     "level": "B1"
+    },
+    {
+     "en": "That's very kind. By the way, we sometimes play music in the evenings. Does it disturb you?",
+     "level": "B1"
+    },
+    {
+     "en": "Of course. We'll be careful.",
+     "level": "B1"
+    },
+    {
+     "en": "I'm sure I will. See you around!",
      "level": "B1"
     }
    ]

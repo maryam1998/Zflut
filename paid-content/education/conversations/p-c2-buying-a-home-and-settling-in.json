@@ -1,0 +1,245 @@
+{
+ "topic": "Buying a Home and Settling In",
+ "scenarios": [
+  {
+   "scenario": "Viewing a house",
+   "context": "Sam, now in his mid-thirties, views a house with an estate agent.",
+   "speakerA": [
+    {
+     "en": "As you can see, the property has been lovingly maintained, and the garden is a real selling point.",
+     "level": "C2"
+    },
+    {
+     "en": "To some extent, yes. The owners are keen to sell, and there's been little interest at this level.",
+     "level": "C2"
+    },
+    {
+     "en": "Almost four months, which is longer than they'd anticipated.",
+     "level": "C2"
+    },
+    {
+     "en": "Quiet and well established. Most residents have lived here for years, so there's a genuine sense of community.",
+     "level": "C2"
+    },
+    {
+     "en": "Both are excellent. The station is a ten-minute walk, and there's a highly regarded primary school nearby.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "It's charming, though I notice the kitchen is rather dated. Has that been factored into the asking price?",
+     "level": "C2"
+    },
+    {
+     "en": "How long has it been on the market?",
+     "level": "C2"
+    },
+    {
+     "en": "That gives me some room to manoeuvre, I take it. What's the neighbourhood like?",
+     "level": "C2"
+    },
+    {
+     "en": "And the schools and transport links? They matter a great deal to me.",
+     "level": "C2"
+    },
+    {
+     "en": "I'd like to return with my partner at the weekend. Would that be possible?",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Making an offer",
+   "context": "Sam negotiates the price with the seller's agent.",
+   "speakerA": [
+    {
+     "en": "I'd like to put in an offer, though I should say it's somewhat below the asking price.",
+     "level": "C2"
+    },
+    {
+     "en": "I'm offering twelve thousand under, which reflects the kitchen and the roof repairs I'd have to undertake.",
+     "level": "C2"
+    },
+    {
+     "en": "I'm prepared to meet them partway, provided that they leave the appliances and the garden furniture.",
+     "level": "C2"
+    },
+    {
+     "en": "I am. My mortgage has been agreed in principle, and I've no property to sell.",
+     "level": "C2"
+    },
+    {
+     "en": "Thank you. I'd be grateful if you'd make clear that I'm a serious buyer.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm all ears. The owners are open to reasonable proposals, but they won't entertain anything derisory.",
+     "level": "C2"
+    },
+    {
+     "en": "That's a bold opening. They may counter at a figure closer to the middle.",
+     "level": "C2"
+    },
+    {
+     "en": "Those could be sweeteners on their side. Are you in a position to proceed quickly?",
+     "level": "C2"
+    },
+    {
+     "en": "That strengthens your hand considerably. I'll relay the offer this afternoon.",
+     "level": "C2"
+    },
+    {
+     "en": "Rest assured, I will.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Arranging a mortgage",
+   "context": "Sam asks a mortgage adviser about fixed and variable rates.",
+   "speakerA": [
+    {
+     "en": "I'd like to understand the trade-offs between a fixed and a variable rate before committing.",
+     "level": "C2"
+    },
+    {
+     "en": "Whereas a variable rate could fall, but equally it could climb sharply.",
+     "level": "C2"
+    },
+    {
+     "en": "I'd rather not lie awake worrying about rate rises, so stability appeals to me.",
+     "level": "C2"
+    },
+    {
+     "en": "How significant are those charges?",
+     "level": "C2"
+    },
+    {
+     "en": "I'll weigh it up with my partner this evening. Could you email a comparison?",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "A fixed rate gives you certainty for a set period, typically two to five years, regardless of what the market does.",
+     "level": "C2"
+    },
+    {
+     "en": "Precisely. Much depends on how much risk you're comfortable with and how tight your budget is.",
+     "level": "C2"
+    },
+    {
+     "en": "Then a five-year fix might suit you, though early repayment charges may apply if you move before it ends.",
+     "level": "C2"
+    },
+    {
+     "en": "Typically a percentage of the outstanding balance, which can run into thousands, so it's worth reading the small print.",
+     "level": "C2"
+    },
+    {
+     "en": "Of course. I'll include a breakdown of the total cost over each term.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "A survey reveals problems",
+   "context": "The survey uncovers damp and structural issues, and Sam renegotiates.",
+   "speakerA": [
+    {
+     "en": "The surveyor's report makes uncomfortable reading. There's rising damp in the back room and some movement in the chimney.",
+     "level": "C2"
+    },
+    {
+     "en": "Not catastrophic, but the repairs would cost upwards of eight thousand pounds, and I hadn't budgeted for that.",
+     "level": "C2"
+    },
+    {
+     "en": "I'd prefer not to, as I love the house, but I can't simply absorb the cost. I'd propose a reduction in the price.",
+     "level": "C2"
+    },
+    {
+     "en": "I did, but not to this extent, and the report is hardly something they can dismiss out of hand.",
+     "level": "C2"
+    },
+    {
+     "en": "Seven thousand would be reasonable, with the balance covered by my own savings.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I was aware of the damp, but the chimney is news to me. How serious is it?",
+     "level": "C2"
+    },
+    {
+     "en": "I understand your hesitation. Would you consider withdrawing?",
+     "level": "C2"
+    },
+    {
+     "en": "The owners may argue that you knew the property needed work.",
+     "level": "C2"
+    },
+    {
+     "en": "Fair enough. What reduction did you have in mind?",
+     "level": "C2"
+    },
+    {
+     "en": "I'll put it to them. I wouldn't be surprised if they agreed to meet you halfway.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Settling into the community",
+   "context": "A month after completion, Sam chats with a neighbour on the street.",
+   "speakerA": [
+    {
+     "en": "You must be the new owner. We've been wondering when we'd finally meet you.",
+     "level": "C2"
+    },
+    {
+     "en": "No need to apologise. We had our own share of chaos when we arrived thirty years ago.",
+     "level": "C2"
+    },
+    {
+     "en": "I like to think so. We hold a summer party on the green, and you and your partner would be most welcome.",
+     "level": "C2"
+    },
+    {
+     "en": "Just yourselves, though a dessert wouldn't go amiss, if you're feeling generous.",
+     "level": "C2"
+    },
+    {
+     "en": "Give it a few months, and it'll feel as if you've lived here forever.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Guilty as charged. I'm Sam. The move has been rather hectic, I'm afraid, so I haven't had a chance to introduce myself properly.",
+     "level": "C2"
+    },
+    {
+     "en": "Thirty years! You must know the street better than anyone.",
+     "level": "C2"
+    },
+    {
+     "en": "We'd love to come. Is there anything we can bring?",
+     "level": "C2"
+    },
+    {
+     "en": "Consider it done. It's a relief to feel at home so quickly.",
+     "level": "C2"
+    },
+    {
+     "en": "I rather hope so. This house has been a long time coming.",
+     "level": "C2"
+    }
+   ]
+  }
+ ]
+}

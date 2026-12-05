@@ -1,285 +1,245 @@
 {
-  "topic": "Renting and Landlord Problems",
-  "scenarios": [
+ "topic": "Renting and Landlord Problems",
+ "scenarios": [
+  {
+   "scenario": "Negotiating a tenancy agreement",
+   "context": "Sam, now twenty-nine, queries the terms of a contract with a letting agent.",
+   "speakerA": [
     {
-      "scenario": "Negotiating a tenancy agreement",
-      "context": "A prospective tenant queries the terms of a contract with a letting agent.",
-      "speakerA": [
-        {
-          "en": "So, that's the standard twelve-month agreement. If you're happy with the terms, we can have it signed by the end of the week.",
-          "level": "C1"
-        },
-        {
-          "en": "It's fairly standard wording, though in practice most landlords only raise the rent at renewal. I can't promise that in writing, I'm afraid.",
-          "level": "C1"
-        },
-        {
-          "en": "I'll put it to him, but I wouldn't count on it. He's had several applicants for the flat. Was there anything else that concerned you?",
-          "level": "C1"
-        },
-        {
-          "en": "That's all handled by us. The deposit goes into a government-backed scheme, and you'll get the certificate by email. Any deductions would have to be itemised and justified.",
-          "level": "C1"
-        },
-        {
-          "en": "We carry out a check-in inspection with photographs, and you'll have seven days to dispute anything on the report. After that, it's treated as accepted.",
-          "level": "C1"
-        },
-        {
-          "en": "There's a break clause after six months, subject to two months' notice. It's in clause fourteen, in the small print.",
-          "level": "C1"
-        }
-      ],
-      "speakerB": [
-        {
-          "en": "I'd like to go through a couple of clauses first. Clause nine says the landlord may increase the rent at any time with one month's notice. Is that really enforceable, or is it just boilerplate?",
-          "level": "C1"
-        },
-        {
-          "en": "In that case, would the landlord consider adding a clause that fixes the rent for the first twelve months? Otherwise, I'd be committing to a lease without knowing what I'll be paying in the second half of it.",
-          "level": "C1"
-        },
-        {
-          "en": "Yes. The deposit. I understand it's capped at five weeks' rent, but I want to be certain it will be protected in a recognised scheme, and that I'll receive the prescribed information within thirty days.",
-          "level": "C1"
-        },
-        {
-          "en": "Good. And what about the inventory? I'd rather not be held liable for marks on the walls and wear on the carpets that were clearly there before I moved in.",
-          "level": "C1"
-        },
-        {
-          "en": "Then I'd like to take the full seven days. Finally, is there a break clause? My job contract is still on a probationary basis, so I'd want some flexibility.",
-          "level": "C1"
-        },
-        {
-          "en": "Excellent. If the landlord agrees to the rent clause, I'm happy to sign. Could you send me an amended copy so that I can read it properly over the weekend?",
-          "level": "C1"
-        }
-      ]
+     "en": "Before I sign, I'd like to clarify a few clauses in the tenancy agreement, if I may.",
+     "level": "C1"
     },
     {
-      "scenario": "Reporting damp and asking for repairs",
-      "context": "A tenant presses the landlord to deal with mould in the bathroom.",
-      "speakerA": [
-        {
-          "en": "Hello, it's Mr Evans. You left a message saying there was some problem with the bathroom?",
-          "level": "C1"
-        },
-        {
-          "en": "I did see the messages, but I assumed it was condensation. It's quite common in older buildings, and it often just needs better ventilation.",
-          "level": "C1"
-        },
-        {
-          "en": "You may be right. It's difficult to tell without having someone take a proper look. I'm reluctant to pay for a surveyor if the cause turns out to be lifestyle-related.",
-          "level": "C1"
-        },
-        {
-          "en": "There's no need to escalate things. I'll arrange for a contractor to inspect it this week. Could you give him access on Thursday morning?",
-          "level": "C1"
-        },
-        {
-          "en": "I'll do what I can, although it depends on the findings. If the work is extensive, you may have to move out of the bathroom for several days.",
-          "level": "C1"
-        },
-        {
-          "en": "Fair enough. I'd rather settle this between ourselves than be dragged into a formal dispute. I'll confirm the appointment this afternoon.",
-          "level": "C1"
-        }
-      ],
-      "speakerB": [
-        {
-          "en": "Yes, thank you for calling back. There's a serious damp problem on the ceiling and along the outside wall. It's been spreading since October, and I reported it by email twice. I'm afraid I haven't had a reply.",
-          "level": "C1"
-        },
-        {
-          "en": "I don't think that's the whole story. I keep the window open, and I run the extractor fan after every shower. The plaster is actually flaking, and there's a damp patch in the bedroom on the other side of the wall, which suggests a leak.",
-          "level": "C1"
-        },
-        {
-          "en": "With respect, as the landlord, you're legally obliged to keep the property fit for habitation. If the cause is structural, the cost falls to you, not to me. I'd prefer to resolve it informally, but I'm prepared to involve the council's environmental health team.",
-          "level": "C1"
-        },
-        {
-          "en": "Thursday is fine, provided that I'm given notice in writing at least twenty-four hours in advance. And I'd appreciate a written timeline for the repairs, once the cause has been identified.",
-          "level": "C1"
-        },
-        {
-          "en": "In that case, I'd expect a reduction in rent for the period of disruption. I'll put everything in an email so that we both have a record of what's been agreed.",
-          "level": "C1"
-        },
-        {
-          "en": "Thank you. I'm sure we can sort it out amicably, as long as the problem is dealt with promptly.",
-          "level": "C1"
-        }
-      ]
+     "en": "The rent review clause, for a start. It allows an increase after six months, which seems unusually short.",
+     "level": "C1"
     },
     {
-      "scenario": "Disputing deductions from a deposit",
-      "context": "A former tenant challenges a landlord's proposed deductions.",
-      "speakerA": [
-        {
-          "en": "I've been through the flat, and I'm afraid I'll have to retain three hundred and forty pounds from your deposit. There's a stain on the living-room carpet, and the oven wasn't left in a satisfactory condition.",
-          "level": "C1"
-        },
-        {
-          "en": "It's near the window. I'm certain it wasn't there before, but I'll admit I haven't checked the original report in detail.",
-          "level": "C1"
-        },
-        {
-          "en": "That's a valid point, though the cleaner may not have been as thorough as you suppose. There was still grease on the back panel.",
-          "level": "C1"
-        },
-        {
-          "en": "I'd rather not drag this out. Would you accept a compromise, say one hundred and fifty pounds, to cover the cleaning?",
-          "level": "C1"
-        },
-        {
-          "en": "That seems fair. I'll check the inventory tonight and email you with a final figure.",
-          "level": "C1"
-        },
-        {
-          "en": "Neither would I. It would only cost both of us time. I'll return the rest within a few days.",
-          "level": "C1"
-        }
-      ],
-      "speakerB": [
-        {
-          "en": "I'm surprised by that. The carpet was already worn and discoloured when I moved in. It's noted on page six of the inventory, with photographs. Could I see which stain you're referring to?",
-          "level": "C1"
-        },
-        {
-          "en": "I'd suggest you do. As for the oven, I cleaned it professionally and I still have the receipt, which I can forward to you. Fair wear and tear can't be deducted from a deposit, as I understand it.",
-          "level": "C1"
-        },
-        {
-          "en": "I'm happy to look at a photograph. But if the claim can't be substantiated, I'd expect the full amount to be returned within ten days, as the scheme requires.",
-          "level": "C1"
-        },
-        {
-          "en": "I'm reluctant to accept a deduction for a service I've already paid for. However, in the interests of closing the matter, I'd consider a hundred, provided that you withdraw the claim for the carpet in writing.",
-          "level": "C1"
-        },
-        {
-          "en": "Please do. If we can't agree, I'll have no choice but to use the free dispute resolution service offered by the deposit scheme, and I'd prefer not to.",
-          "level": "C1"
-        },
-        {
-          "en": "Thank you. I'd be grateful for a written summary of the agreement, so that there's no ambiguity later on.",
-          "level": "C1"
-        }
-      ]
+     "en": "What counts as reasonable? I'd prefer a specific figure to be stipulated.",
+     "level": "C1"
     },
     {
-      "scenario": "Problems with a noisy neighbour",
-      "context": "A tenant asks the landlord to mediate a dispute over noise.",
-      "speakerA": [
-        {
-          "en": "You wanted to see me about a complaint? I gather it's the people in the flat upstairs.",
-          "level": "C1"
-        },
-        {
-          "en": "Have you spoken to them face to face, or did you leave a note? Sometimes people simply have no idea how far the sound travels.",
-          "level": "C1"
-        },
-        {
-          "en": "I see. That's unfortunate. Do you have any evidence, such as recordings or a log of when it happens?",
-          "level": "C1"
-        },
-        {
-          "en": "I do take it seriously. I can write to the tenants and remind them of the clause on nuisance in their agreement. If that fails, there may be grounds for a formal warning.",
-          "level": "C1"
-        },
-        {
-          "en": "Let's see whether a letter has an effect first. In the meantime, would you be willing to attend a mediation session if the other tenants agree?",
-          "level": "C1"
-        },
-        {
-          "en": "Good idea. I'll send the letter tomorrow and keep you informed. In the meantime, please let me know straight away if it continues.",
-          "level": "C1"
-        }
-      ],
-      "speakerB": [
-        {
-          "en": "That's right. For the past month, there's been loud music and heavy footsteps until two or three in the morning, almost every night. I've asked them politely to keep the noise down, but nothing has changed.",
-          "level": "C1"
-        },
-        {
-          "en": "I knocked on their door twice. The first time, they apologised and it was quiet for a day. The second time, the man was quite hostile, and he suggested that I should find somewhere more suitable if I was so sensitive.",
-          "level": "C1"
-        },
-        {
-          "en": "I've kept a diary with dates and times, and I've recorded the noise on my phone on several occasions. I'm not trying to get anyone into trouble, but I can't continue to function on four hours' sleep.",
-          "level": "C1"
-        },
-        {
-          "en": "I'd welcome that. Failing that, I'd consider reporting it to the council's noise team, who can issue an abatement notice. But I'd much prefer that it didn't come to that.",
-          "level": "C1"
-        },
-        {
-          "en": "Yes, provided that it's a structured meeting and the landlord is present. A neutral party often makes people more reasonable.",
-          "level": "C1"
-        },
-        {
-          "en": "I will, and thank you for taking this seriously. It's a great relief to know that someone is on my side.",
-          "level": "C1"
-        }
-      ]
+     "en": "And the break clause? I may need to relocate for work within the year.",
+     "level": "C1"
     },
     {
-      "scenario": "Giving notice and moving out",
-      "context": "A tenant discusses ending the lease and handing back the keys.",
-      "speakerA": [
-        {
-          "en": "Thank you for coming in. I received your letter. You're giving notice, I take it, and not simply enquiring about the procedure?",
-          "level": "C1"
-        },
-        {
-          "en": "The notice period starts from the date it was received, not when it was sent. That makes it the fifteenth, so the tenancy would end on the fifteenth of next month.",
-          "level": "C1"
-        },
-        {
-          "en": "Certainly. I can come on the twelfth. Will you be arranging a professional clean, or would you prefer to do it yourself?",
-          "level": "C1"
-        },
-        {
-          "en": "Good thinking. You'll need to notify the utility companies and cancel your direct debits. Don't forget the council tax, either; you'll be liable until the date you leave.",
-          "level": "C1"
-        },
-        {
-          "en": "It's up to you. If you leave anything behind, I'll treat it as abandoned and dispose of it, so I'd take whatever you want to keep.",
-          "level": "C1"
-        },
-        {
-          "en": "Within ten days of the end of the tenancy, assuming there's no dispute. I'll need your forwarding address and bank details in writing.",
-          "level": "C1"
-        }
-      ],
-      "speakerB": [
-        {
-          "en": "Yes, it's a formal notice. I've been offered a position in Manchester, so I need to leave by the end of next month. I've kept to the two-month notice period in the agreement, if you check the dates.",
-          "level": "C1"
-        },
-        {
-          "en": "Then I'm happy to be out by the fifteenth. Would it be possible to arrange the check-out inspection a day or two earlier, so that any issues can be put right before I hand over the keys?",
-          "level": "C1"
-        },
-        {
-          "en": "I'll organise a clean, and I can send you the invoice. I'd also like to clarify the arrangements for the final bills. The meter readings will be taken on the day of the inspection.",
-          "level": "C1"
-        },
-        {
-          "en": "I've already written to the council. What about the garden? I've left a couple of potted plants. Do I need to take those with me?",
-          "level": "C1"
-        },
-        {
-          "en": "Understood. And when can I expect the deposit to be refunded? I'll need it for the new place.",
-          "level": "C1"
-        },
-        {
-          "en": "I'll send them this week. Thanks for being so accommodating about all of this.",
-          "level": "C1"
-        }
-      ]
+     "en": "That would be acceptable. Could you send me the amended draft before the weekend?",
+     "level": "C1"
     }
-  ]
+   ],
+   "speakerB": [
+    {
+     "en": "Certainly. Which ones are concerning you?",
+     "level": "C1"
+    },
+    {
+     "en": "That's standard, but it's subject to a cap. Any rise must be reasonable and given in writing.",
+     "level": "C1"
+    },
+    {
+     "en": "I can ask the landlord about including a maximum of three per cent.",
+     "level": "C1"
+    },
+    {
+     "en": "He might agree to a break after six months, provided you give two months' notice.",
+     "level": "C1"
+    },
+    {
+     "en": "Of course. I'll put it in an email this afternoon.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Reporting damp and asking for repairs",
+   "context": "Sam presses the landlord to deal with mould in the bathroom.",
+   "speakerA": [
+    {
+     "en": "Thank you for taking my call. I'm writing, and now phoning, about persistent damp in the bathroom.",
+     "level": "C1"
+    },
+    {
+     "en": "I'm afraid it's more than that. There's mould spreading across the ceiling, and the plaster is flaking.",
+     "level": "C1"
+    },
+    {
+     "en": "Consistently, and I've run the extractor fan after every shower. I suspect there's a leak somewhere.",
+     "level": "C1"
+    },
+    {
+     "en": "That's entirely reasonable, but I'd ask for one within the next fortnight. It's affecting my health.",
+     "level": "C1"
+    },
+    {
+     "en": "I'd appreciate that. I'll also send photographs for the record.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, I received your email. I assumed it was just condensation.",
+     "level": "C1"
+    },
+    {
+     "en": "Have you been ventilating the room properly?",
+     "level": "C1"
+    },
+    {
+     "en": "Well, I'm reluctant to commit to expensive work without an inspection.",
+     "level": "C1"
+    },
+    {
+     "en": "Very well. I'll arrange for a surveyor to visit on Monday.",
+     "level": "C1"
+    },
+    {
+     "en": "Please do. And I'll confirm the appointment in writing.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Problems with a noisy neighbour",
+   "context": "Sam asks the landlord to mediate a dispute over noise.",
+   "speakerA": [
+    {
+     "en": "I'd like to discuss the noise coming from the flat above. It's become a persistent problem.",
+     "level": "C1"
+    },
+    {
+     "en": "I have, twice, but while he was apologetic, nothing has changed.",
+     "level": "C1"
+    },
+    {
+     "en": "His agreement presumably includes a clause on nuisance. The noise continues until two in the morning.",
+     "level": "C1"
+    },
+    {
+     "en": "I've kept a record for the past month, and a couple of other residents are willing to corroborate it.",
+     "level": "C1"
+    },
+    {
+     "en": "I'd welcome that, provided it's mediated. I'd rather avoid any further friction.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I see. Have you spoken to the tenant directly?",
+     "level": "C1"
+    },
+    {
+     "en": "It's difficult to intervene unless there's a breach of the tenancy terms.",
+     "level": "C1"
+    },
+    {
+     "en": "You're right, it does. Do you have any evidence, such as a log of dates and times?",
+     "level": "C1"
+    },
+    {
+     "en": "That helps considerably. I'll write to him formally and propose a meeting between the two of you.",
+     "level": "C1"
+    },
+    {
+     "en": "Agreed. I'll let you know the date.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Disputing deductions from a deposit",
+   "context": "After moving out, Sam challenges the landlord's proposed deductions.",
+   "speakerA": [
+    {
+     "en": "I've received your itemised list of deductions, and I'd like to contest several of them.",
+     "level": "C1"
+    },
+    {
+     "en": "The carpet cleaning charge, for one. The carpet was stained when I moved in, as the inventory confirms.",
+     "level": "C1"
+    },
+    {
+     "en": "It was. And I'm also unclear about the two hundred pounds for repainting.",
+     "level": "C1"
+    },
+    {
+     "en": "Surely some degree of redecoration is expected after a three-year tenancy?",
+     "level": "C1"
+    },
+    {
+     "en": "I'd settle for a fifty per cent reduction, provided that the carpet charge is dropped.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Which items in particular? I considered them quite justified.",
+     "level": "C1"
+    },
+    {
+     "en": "I'd have to check the original report. It may have been recorded as fair wear and tear.",
+     "level": "C1"
+    },
+    {
+     "en": "The walls were marked, and a fresh coat was necessary before the next tenant.",
+     "level": "C1"
+    },
+    {
+     "en": "That's a fair point. I'm willing to reduce the charge, though not remove it entirely.",
+     "level": "C1"
+    },
+    {
+     "en": "Let me consider it and reply by Friday.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Giving notice and moving out",
+   "context": "Sam discusses ending the lease and handing back the keys.",
+   "speakerA": [
+    {
+     "en": "I'm calling to give formal notice. I'll be vacating the flat at the end of next month.",
+     "level": "C1"
+    },
+    {
+     "en": "Of course. I'll send a letter by recorded delivery today, as the agreement requires.",
+     "level": "C1"
+    },
+    {
+     "en": "Would it be possible to carry that out in the morning? I'm catching an afternoon train.",
+     "level": "C1"
+    },
+    {
+     "en": "I've already taken photographs of the current condition, and I'll submit them with the keys.",
+     "level": "C1"
+    },
+    {
+     "en": "I'd be grateful if it could be paid into the account on file.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Thank you for letting me know. I'll need that in writing, with the exact date.",
+     "level": "C1"
+    },
+    {
+     "en": "Good. We'll arrange a check-out inspection on your last day.",
+     "level": "C1"
+    },
+    {
+     "en": "I'll do my best. Please make sure that the flat is clean and that all the meter readings are recorded.",
+     "level": "C1"
+    },
+    {
+     "en": "Excellent, that will speed things up. Your deposit should be returned within ten days.",
+     "level": "C1"
+    },
+    {
+     "en": "It will be. Thank you for being a considerate tenant.",
+     "level": "C1"
+    }
+   ]
+  }
+ ]
 }

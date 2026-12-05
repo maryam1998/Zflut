@@ -1,0 +1,277 @@
+{
+ "topic": "Specialist Referral and Informed Decisions",
+ "scenarios": [
+  {
+   "scenario": "A symptom that won't go away",
+   "context": "Leo, now in his thirties, confides in a colleague about a back problem he has long played down.",
+   "speakerA": [
+    {
+     "en": "You've been wincing every time you stand up, Leo. How long has this been going on?",
+     "level": "C2"
+    },
+    {
+     "en": "Pretending rarely makes a problem go away. What's held you back from seeing someone?",
+     "level": "C2"
+    },
+    {
+     "en": "Surely it would be better to know where you stand than to keep second-guessing yourself.",
+     "level": "C2"
+    },
+    {
+     "en": "Then that's all the more reason to act. I'd book an appointment today rather than waiting for it to worsen.",
+     "level": "C2"
+    },
+    {
+     "en": "Good. If you'd like, I'll cover your meeting so you can go.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "On and off for the better part of two years, though I've been rather adept at pretending otherwise.",
+     "level": "C2"
+    },
+    {
+     "en": "Partly stubbornness, I suppose, and partly a fear that I'd be told to give up everything I enjoy.",
+     "level": "C2"
+    },
+    {
+     "en": "You're right, of course. It's just that the pain has begun to spread down my leg, which unsettles me.",
+     "level": "C2"
+    },
+    {
+     "en": "I'll ring the surgery as soon as we're done. I can't keep putting it off.",
+     "level": "C2"
+    },
+    {
+     "en": "That's very kind. I'd be grateful.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "The GP's referral",
+   "context": "The GP explains why she is referring Leo to a specialist.",
+   "speakerA": [
+    {
+     "en": "Having examined you and reviewed your history, I'd like to refer you to a spinal specialist.",
+     "level": "C2"
+    },
+    {
+     "en": "Not necessarily, but the nerve pain you describe warrants a closer look than I can offer here.",
+     "level": "C2"
+    },
+    {
+     "en": "Realistically, six to eight weeks, although I'll flag it as urgent given the radiating symptoms.",
+     "level": "C2"
+    },
+    {
+     "en": "Prolonged sitting and heavy lifting, chiefly. Gentle walking is fine, and arguably beneficial.",
+     "level": "C2"
+    },
+    {
+     "en": "Should you experience numbness or lose control of your bladder, go straight to A&E. That is rare, but it can't be ignored.",
+     "level": "C2"
+    },
+    {
+     "en": "It's better that you're fully informed. Here's the referral letter, and I'll follow up in a fortnight.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Is that because you suspect something serious?",
+     "level": "C2"
+    },
+    {
+     "en": "How long might I have to wait for an appointment?",
+     "level": "C2"
+    },
+    {
+     "en": "In the meantime, is there anything I should avoid?",
+     "level": "C2"
+    },
+    {
+     "en": "And if the pain suddenly intensifies?",
+     "level": "C2"
+    },
+    {
+     "en": "Understood. I appreciate your being so candid.",
+     "level": "C2"
+    },
+    {
+     "en": "Thank you. I'll wait to hear from the hospital.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Weighing up medication",
+   "context": "Leo asks his pharmacist whether long-term painkillers are a sensible option.",
+   "speakerA": [
+    {
+     "en": "I've been taking these anti-inflammatories daily for a while now. Is that actually advisable?",
+     "level": "C2"
+    },
+    {
+     "en": "That's what I feared. The relief is considerable, though, and I'm reluctant to stop abruptly.",
+     "level": "C2"
+    },
+    {
+     "en": "Such as?",
+     "level": "C2"
+    },
+    {
+     "en": "Would it be wise to take them on an empty stomach?",
+     "level": "C2"
+    },
+    {
+     "en": "I'll keep that in mind. I don't want to trade one problem for another.",
+     "level": "C2"
+    },
+    {
+     "en": "I will. Thank you for being so frank with me.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Frankly, not indefinitely. They can irritate the stomach lining if used continuously.",
+     "level": "C2"
+    },
+    {
+     "en": "I wouldn't suggest stopping without guidance, but it may be worth discussing alternatives with your doctor.",
+     "level": "C2"
+    },
+    {
+     "en": "Physiotherapy, perhaps, or a different class of medication that carries fewer risks over time.",
+     "level": "C2"
+    },
+    {
+     "en": "Certainly not. Always take them with food, and never exceed the recommended dose, however tempting it may be.",
+     "level": "C2"
+    },
+    {
+     "en": "A sensible approach. Do let your specialist know exactly what you've been taking.",
+     "level": "C2"
+    },
+    {
+     "en": "Not at all. I hope the new plan works well for you.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "The consultant's assessment",
+   "context": "Leo discusses his scan results and treatment options with a consultant.",
+   "speakerA": [
+    {
+     "en": "Thank you for waiting, Leo. I've reviewed your scan, and there's a disc pressing on a nerve.",
+     "level": "C2"
+    },
+    {
+     "en": "In many cases, yes. Targeted physiotherapy and an injection can bring substantial relief.",
+     "level": "C2"
+    },
+    {
+     "en": "Then surgery would be an option, though I'd regard it as a last resort rather than a first step.",
+     "level": "C2"
+    },
+    {
+     "en": "Infection and nerve damage are rare but possible, and there's no guarantee that the pain would vanish entirely.",
+     "level": "C2"
+    },
+    {
+     "en": "Precisely. I'll give you written information, and I'd encourage you to seek a second opinion if you wish.",
+     "level": "C2"
+    },
+    {
+     "en": "Of course. No decision needs to be taken today.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I see. Is that something that can be treated without surgery?",
+     "level": "C2"
+    },
+    {
+     "en": "And if those fail to work?",
+     "level": "C2"
+    },
+    {
+     "en": "What are the risks? I'd rather hear them now than be taken by surprise later.",
+     "level": "C2"
+    },
+    {
+     "en": "So it comes down to weighing the likely benefit against the risk.",
+     "level": "C2"
+    },
+    {
+     "en": "I'd like some time to digest all this before making up my mind.",
+     "level": "C2"
+    },
+    {
+     "en": "Thank you. It's reassuring to be treated as a partner in this.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Recovery and a sustainable routine",
+   "context": "After treatment, Leo reviews his progress and long-term habits with his physiotherapist.",
+   "speakerA": [
+    {
+     "en": "You've come a long way since our first session, Leo. How would you describe things now?",
+     "level": "C2"
+    },
+    {
+     "en": "Wonderful. What do you put the improvement down to?",
+     "level": "C2"
+    },
+    {
+     "en": "Those small adjustments tend to make the biggest difference over time.",
+     "level": "C2"
+    },
+    {
+     "en": "A healthy scepticism of your own willpower is no bad thing. Build the routine into your week so it doesn't depend on motivation.",
+     "level": "C2"
+    },
+    {
+     "en": "Gradually, yes. Start with walk-run intervals, and stop if you feel any warning signs.",
+     "level": "C2"
+    },
+    {
+     "en": "Noted, and forgiven. Let's schedule a final review in three months.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Night and day, honestly. I can sit through a whole meeting without fidgeting, and the leg pain has almost vanished.",
+     "level": "C2"
+    },
+    {
+     "en": "Largely the exercises, though I've also overhauled my desk setup and stopped working through lunch.",
+     "level": "C2"
+    },
+    {
+     "en": "I'm slightly wary of complacency, though. I'd hate to slip back into old habits.",
+     "level": "C2"
+    },
+    {
+     "en": "Does that mean I could return to running?",
+     "level": "C2"
+    },
+    {
+     "en": "I'll take it step by step, if you'll forgive the pun.",
+     "level": "C2"
+    },
+    {
+     "en": "Please do. I'll book it on my way out.",
+     "level": "C2"
+    }
+   ]
+  }
+ ]
+}

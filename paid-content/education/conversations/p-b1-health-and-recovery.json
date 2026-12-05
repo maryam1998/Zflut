@@ -3,432 +3,256 @@
  "scenarios": [
   {
    "scenario": "Feeling ill at home",
-   "context": "A mother notices that her son is not well.",
+   "context": "Leo is fifteen. He hasn't felt well for three days, and his mother is worried.",
    "speakerA": [
     {
-     "en": "You look pale this morning. What's wrong?",
+     "en": "Leo, you haven't eaten anything since yesterday. What's wrong?",
      "level": "B1"
     },
     {
-     "en": "Do you have a fever? Let me check your temperature.",
+     "en": "Have you been drinking enough water?",
      "level": "B1"
     },
     {
-     "en": "It's thirty-eight point five. You should stay at home today and rest.",
+     "en": "That might be the problem. If you don't drink more, you'll feel worse.",
      "level": "B1"
     },
     {
-     "en": "No, your health is more important. I'll call the school and take you to the doctor.",
+     "en": "I think we should see Dr Evans. I'll call the clinic now.",
      "level": "B1"
     },
     {
-     "en": "Good. I'll bring you some soup at lunchtime. Call me if you feel worse.",
+     "en": "Your health is more important than one exam. I'll write a note to your teacher.",
      "level": "B1"
     }
    ],
    "speakerB": [
     {
-     "en": "I have a sore throat and a headache. I also feel very tired.",
+     "en": "I've had a headache for three days, and my stomach hurts.",
      "level": "B1"
     },
     {
-     "en": "I think so. I felt hot and cold during the night.",
+     "en": "Not really. I've been in my room playing games all week.",
      "level": "B1"
     },
     {
-     "en": "But I have an important test at school. Can't I go?",
+     "en": "I know. I also feel dizzy when I stand up.",
      "level": "B1"
     },
     {
-     "en": "Okay. Thanks, Mum. I'll drink some warm water and try to sleep.",
+     "en": "Do I have to go? I have an important exam on Friday.",
      "level": "B1"
     },
     {
-     "en": "I will. Can you ask my friend Jack to send me today's homework?",
+     "en": "All right. Thanks, Mum.",
      "level": "B1"
     }
    ]
   },
   {
    "scenario": "Visiting the doctor",
-   "context": "A boy describes his symptoms to a doctor.",
+   "context": "Dr Evans asks Leo about his symptoms.",
    "speakerA": [
     {
-     "en": "Hello, Jack. What seems to be the problem?",
+     "en": "Hello, Leo. Your mother says you haven't felt well for a few days.",
      "level": "B1"
     },
     {
-     "en": "Open your mouth, please. Your throat is red. Do you have a fever?",
+     "en": "Have you had a fever, or have you been sick?",
      "level": "B1"
     },
     {
-     "en": "It looks like a bad infection. I'll write a prescription. Take this medicine twice a day.",
+     "en": "How have you been sleeping and eating?",
      "level": "B1"
     },
     {
-     "en": "For five days. Drink plenty of water, rest, and avoid cold drinks.",
+     "en": "I see. Your temperature is normal, so I don't think it's serious.",
      "level": "B1"
     },
     {
-     "en": "Come back on Monday, and I'll give you a note for your school, too.",
+     "en": "You're tired and stressed, and you haven't had enough water. If you rest and eat regularly, you'll recover soon.",
+     "level": "B1"
+    },
+    {
+     "en": "Only a painkiller if the headache is bad. Come back if you aren't better in a week.",
      "level": "B1"
     }
    ],
    "speakerB": [
     {
-     "en": "I've had a cough and a runny nose for four days, and now my chest hurts.",
+     "en": "Yes, I've had a headache and a sore stomach since Monday.",
      "level": "B1"
     },
     {
-     "en": "Yes, yesterday it was thirty-eight. I also have trouble sleeping.",
+     "en": "I felt hot yesterday, but I haven't been sick.",
      "level": "B1"
     },
     {
-     "en": "For how long should I take it?",
+     "en": "Badly. I've stayed up late studying, and I often skip breakfast.",
      "level": "B1"
     },
     {
-     "en": "Thank you, doctor. I'll come back on Monday if I still feel bad.",
+     "en": "So what's wrong with me?",
      "level": "B1"
     },
     {
-     "en": "Thank you very much. Goodbye, doctor.",
+     "en": "Should I take any medicine?",
+     "level": "B1"
+    },
+    {
+     "en": "OK, I'll try to look after myself.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Getting medicine",
+   "context": "Leo asks the pharmacist about a painkiller.",
+   "speakerA": [
+    {
+     "en": "Excuse me, my doctor suggested a painkiller for headaches.",
+     "level": "B1"
+    },
+    {
+     "en": "No, I don't. How often can I take it?",
+     "level": "B1"
+    },
+    {
+     "en": "Should I take it before or after eating?",
+     "level": "B1"
+    },
+    {
+     "en": "Are there any side effects?",
+     "level": "B1"
+    },
+    {
+     "en": "Good to know. Thank you for explaining.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Of course. Do you have any allergies?",
+     "level": "B1"
+    },
+    {
+     "en": "One tablet every six hours, but never more than four a day.",
+     "level": "B1"
+    },
+    {
+     "en": "After eating is better, because it can upset your stomach.",
+     "level": "B1"
+    },
+    {
+     "en": "You might feel a little sleepy. If you get a rash, stop taking it and see a doctor.",
+     "level": "B1"
+    },
+    {
+     "en": "No problem. Look after yourself, and drink plenty of water.",
      "level": "B1"
     }
    ]
   },
   {
    "scenario": "An injury on sports day",
-   "context": "A teacher helps a student who fell during a race.",
+   "context": "Leo falls during a race, and his teacher helps him.",
    "speakerA": [
     {
-     "en": "What happened, Ryan? Are you hurt?",
+     "en": "Leo, don't move! You fell very badly.",
      "level": "B1"
     },
     {
-     "en": "Sit down and don't move it. Can you see any swelling?",
+     "en": "Can you move your fingers?",
      "level": "B1"
     },
     {
-     "en": "I don't know. We'll put some ice on it and call your parents. You need an X-ray.",
+     "en": "Hold it still. I'll get some ice from the nurse.",
      "level": "B1"
     },
     {
-     "en": "It depends on the results, but you must rest it for now. Let's get you to the clinic.",
+     "en": "Yes, I'm afraid so. If it's broken, you'll need an X-ray.",
      "level": "B1"
     },
     {
-     "en": "Don't thank me yet. Let's wait for the doctor's advice before we decide anything.",
+     "en": "I know, but your health comes first. I'll phone your mum.",
      "level": "B1"
     }
    ],
    "speakerB": [
     {
-     "en": "I fell during the race, and my ankle hurts a lot. I can't walk properly.",
+     "en": "I think I've hurt my wrist. It really hurts.",
      "level": "B1"
     },
     {
-     "en": "Yes, it's getting bigger. Do you think it's broken?",
+     "en": "Yes, but it hurts when I try to turn my hand.",
      "level": "B1"
     },
     {
-     "en": "Will I have to stay out of sports for a long time?",
+     "en": "Am I going to miss the rest of the race?",
      "level": "B1"
     },
     {
-     "en": "Okay. Thank you for helping me, sir.",
+     "en": "That's so unlucky. I've trained for weeks.",
      "level": "B1"
     },
     {
-     "en": "You're right, sir. I hope it's not too serious.",
+     "en": "OK. I hope it isn't too serious.",
      "level": "B1"
     }
    ]
   },
   {
    "scenario": "Recovering from an injury",
-   "context": "Two friends talk about a slow recovery.",
+   "context": "Two weeks later, Leo talks to his friend Ava about his slow recovery.",
    "speakerA": [
     {
-     "en": "Hi, Ryan! It's good to see you. How's your ankle?",
+     "en": "How's your wrist now, Leo? Have you taken the cast off?",
      "level": "B1"
     },
     {
-     "en": "That sounds painful. Can you walk without crutches now?",
+     "en": "Is it helping?",
      "level": "B1"
     },
     {
-     "en": "When can you play football again?",
+     "en": "You must be bored. You haven't played any sport for weeks.",
      "level": "B1"
     },
     {
-     "en": "Be patient. We'll miss you in the team, but your health comes first.",
+     "en": "That's true. Maybe you could join our walking group.",
      "level": "B1"
     },
     {
-     "en": "Great. That will make me feel part of the team again.",
+     "en": "Then let's start on Saturday. We'll walk for an hour and have lunch.",
+     "level": "B1"
+    },
+    {
+     "en": "Exactly. Grit your teeth, and keep going.",
      "level": "B1"
     }
    ],
    "speakerB": [
     {
-     "en": "Much better, thanks. The doctor said it was a small crack, so I wore a cast for three weeks.",
+     "en": "Yes, last Friday. It's still weak, so I've started physiotherapy.",
      "level": "B1"
     },
     {
-     "en": "Yes, but I still do exercises every day. The doctor says recovery takes time.",
+     "en": "A bit. I do exercises every morning, and it's slowly getting better.",
      "level": "B1"
     },
     {
-     "en": "In about a month, if I follow the advice and don't hurry.",
+     "en": "I am, but the physio says that if I rush, I'll hurt it again.",
      "level": "B1"
     },
     {
-     "en": "I know. Meanwhile, I'll come and watch every match.",
+     "en": "Good idea. I need fresh air, and I'd like to build healthier habits.",
      "level": "B1"
     },
     {
-     "en": "Exactly. And I'll bring you some snacks, so you don't get bored.",
-     "level": "B1"
-    }
-   ]
-  },
-  {
-   "scenario": "Healthy habits",
-   "context": "Two friends talk about a healthier lifestyle.",
-   "speakerA": [
-    {
-     "en": "You look full of energy lately. What's your secret?",
+     "en": "Deal. If I eat better and sleep more, I'll recover faster.",
      "level": "B1"
     },
     {
-     "en": "Really? I find it hard to avoid sugar. What do you eat instead?",
-     "level": "B1"
-    },
-    {
-     "en": "And do you do any exercise?",
-     "level": "B1"
-    },
-    {
-     "en": "I should try that. I always feel tired by the afternoon.",
-     "level": "B1"
-    },
-    {
-     "en": "Okay, I'll meet you at the gate at four. I'll try to drink more water, too.",
-     "level": "B1"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "I changed my habits. I sleep eight hours and eat fewer sweets.",
-     "level": "B1"
-    },
-    {
-     "en": "Fruit, nuts and yoghurt. I also drink water instead of fizzy drinks.",
-     "level": "B1"
-    },
-    {
-     "en": "I walk to school and play badminton twice a week. It helps me concentrate in class.",
-     "level": "B1"
-    },
-    {
-     "en": "Start with small steps. Come for a walk with me tomorrow after school.",
-     "level": "B1"
-    },
-    {
-     "en": "Perfect. After a week, we can see who feels more energetic.",
-     "level": "B1"
-    }
-   ]
-  },
-  {
-   "scenario": "Bad news about a relative",
-   "context": "Two cousins talk after hearing that a relative had an accident.",
-   "speakerA": [
-    {
-     "en": "Have you heard about Ethan? He was in a car accident yesterday.",
-     "level": "B1"
-    },
-    {
-     "en": "He's in hospital. He broke his leg, but the doctors say he'll recover.",
-     "level": "B1"
-    },
-    {
-     "en": "A car ran a red light and hit his car.",
-     "level": "B1"
-    },
-    {
-     "en": "Yes, she's with him now. She hasn't slept all night.",
-     "level": "B1"
-    },
-    {
-     "en": "Maybe cook something for the children. I'll call you later with news.",
-     "level": "B1"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "Oh no! Is he all right? How is he now?",
-     "level": "B1"
-    },
-    {
-     "en": "Thank goodness it wasn't worse. What happened exactly?",
-     "level": "B1"
-    },
-    {
-     "en": "That's awful. Does his wife know?",
-     "level": "B1"
-    },
-    {
-     "en": "Poor thing. Is there anything we can do to help?",
-     "level": "B1"
-    },
-    {
-     "en": "Of course. Please keep me updated.",
-     "level": "B1"
-    }
-   ]
-  },
-  {
-   "scenario": "Visiting him in hospital",
-   "context": "Two relatives visit Ethan in hospital.",
-   "speakerA": [
-    {
-     "en": "Hello, Ethan. How are you feeling today?",
-     "level": "B1"
-    },
-    {
-     "en": "We were so worried when we heard. Do the doctors say how long you'll stay?",
-     "level": "B1"
-    },
-    {
-     "en": "That's a long time, but you're in good hands. Do you need anything?",
-     "level": "B1"
-    },
-    {
-     "en": "Of course, I'll bring them tomorrow. Is the food here OK?",
-     "level": "B1"
-    },
-    {
-     "en": "Then I'll ask her to bring you something. You need to eat well to get better.",
-     "level": "B1"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "Better, thanks. The pain isn't as bad as yesterday.",
-     "level": "B1"
-    },
-    {
-     "en": "About ten days, and then I'll need crutches for a while.",
-     "level": "B1"
-    },
-    {
-     "en": "Just my phone charger and a few books, if you can.",
-     "level": "B1"
-    },
-    {
-     "en": "To be honest, it's terrible. I miss my wife's cooking.",
-     "level": "B1"
-    },
-    {
-     "en": "Thank you. It means a lot that you came.",
-     "level": "B1"
-    }
-   ]
-  },
-  {
-   "scenario": "Grit your teeth and keep going",
-   "context": "A friend encourages someone who is struggling.",
-   "speakerA": [
-    {
-     "en": "I can't believe how difficult this month has been. The exercises hurt so much.",
-     "level": "B1"
-    },
-    {
-     "en": "Sometimes I feel like giving up.",
-     "level": "B1"
-    },
-    {
-     "en": "You're right. It's just that every day is the same.",
-     "level": "B1"
-    },
-    {
-     "en": "That helps. I wish I had your patience.",
-     "level": "B1"
-    },
-    {
-     "en": "Thank you. I really needed to hear that.",
-     "level": "B1"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "I know it's hard, but you have to grit your teeth and keep going.",
-     "level": "B1"
-    },
-    {
-     "en": "Everyone feels like that. Think how much better you'll feel in a few weeks.",
-     "level": "B1"
-    },
-    {
-     "en": "I understand. Try to focus on one day at a time.",
-     "level": "B1"
-    },
-    {
-     "en": "You have more than you think. You've already come so far.",
-     "level": "B1"
-    },
-    {
-     "en": "Any time. And remember, you're not alone.",
-     "level": "B1"
-    }
-   ]
-  },
-  {
-   "scenario": "Wishing a speedy recovery",
-   "context": "Two friends talk about a mother in hospital.",
-   "speakerA": [
-    {
-     "en": "How is your mother doing? I heard she's been in hospital.",
-     "level": "B1"
-    },
-    {
-     "en": "I'm glad to hear that. I hope she gets well soon.",
-     "level": "B1"
-    },
-    {
-     "en": "It's been a hard year for your family, hasn't it?",
-     "level": "B1"
-    },
-    {
-     "en": "I hope this is the last difficult thing you have to go through.",
-     "level": "B1"
-    },
-    {
-     "en": "Let me know if you need help with shopping or driving to the hospital.",
-     "level": "B1"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "She had an operation last week. She's still weak, but the doctors are pleased with her progress.",
-     "level": "B1"
-    },
-    {
-     "en": "Thank you. We hope she can come home in a few days.",
-     "level": "B1"
-    },
-    {
-     "en": "It really has. First my father's illness, and now this.",
-     "level": "B1"
-    },
-    {
-     "en": "I hope so, too. I'm trying to stay positive.",
-     "level": "B1"
-    },
-    {
-     "en": "I will. Your support means a lot to us.",
+     "en": "Thanks, Ava. You always cheer me up.",
      "level": "B1"
     }
    ]

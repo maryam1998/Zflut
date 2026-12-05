@@ -3,336 +3,240 @@
  "scenarios": [
   {
    "scenario": "Buying a train ticket",
-   "context": "A student buys a ticket and compares fares at a station ticket office.",
+   "context": "Nora, now a project manager, buys a ticket for a business trip to Manchester.",
    "speakerA": [
     {
-     "en": "Hello, I'd like to travel to Manchester on Friday morning. What's the cheapest way to do that?",
+     "en": "Good morning. I need to be in Manchester by half past nine on Thursday. What would you recommend?",
      "level": "C1"
     },
     {
-     "en": "I need to be there by eleven for a meeting. Anything leaving around seven or eight would be fine.",
+     "en": "Is there anything earlier that's quieter?",
      "level": "C1"
     },
     {
-     "en": "Does a return ticket have to be used on a specific train as well?",
+     "en": "Would an advance ticket be considerably less expensive than an anytime fare?",
      "level": "C1"
     },
     {
-     "en": "I'm not sure what time the meeting will finish, so flexibility matters. How much is the off-peak return?",
+     "en": "My schedule is somewhat unpredictable. Is there any flexibility?",
      "level": "C1"
     },
     {
-     "en": "I do have a student railcard. Would it be valid for this journey?",
-     "level": "C1"
-    },
-    {
-     "en": "Perfect, I'll take that one. Could I also reserve a seat, preferably by the window?",
+     "en": "I'll take the flexible option. Could I reserve a seat in the quiet carriage?",
      "level": "C1"
     }
    ],
    "speakerB": [
     {
-     "en": "The cheapest tickets are advance fares, which are tied to a specific train. Is your arrival time flexible?",
+     "en": "The seven-fifteen service gets you there at nine twelve, but it's one of the busiest trains.",
      "level": "C1"
     },
     {
-     "en": "There's a seven-fifteen service arriving at ten-twenty. An advance single is thirty-two pounds, or fifty-eight return.",
+     "en": "The six-thirty is generally less crowded, and the fare is slightly cheaper.",
      "level": "C1"
     },
     {
-     "en": "Yes, you'd pick the return train when booking. If you're unsure, an off-peak return gives you much more freedom, but it costs more.",
+     "en": "Significantly, yes, though advance tickets are tied to a specific train, and they can't be refunded.",
      "level": "C1"
     },
     {
-     "en": "Seventy-four pounds. If you have a railcard, you'd save a third.",
+     "en": "An off-peak open return would give you more freedom, at a higher price.",
      "level": "C1"
     },
     {
-     "en": "Yes, as long as you show it with the ticket. That brings it down to around forty-nine pounds.",
-     "level": "C1"
-    },
-    {
-     "en": "Certainly. Coach C, seat twenty-one, by the window. Your ticket can be collected from the machine using this reference.",
-     "level": "C1"
-    }
-   ]
-  },
-  {
-   "scenario": "Dealing with a cancelled train",
-   "context": "A passenger asks a station employee for options after a cancellation.",
-   "speakerA": [
-    {
-     "en": "Excuse me, my train to Birmingham has just been cancelled. Could you tell me what my options are?",
-     "level": "C1"
-    },
-    {
-     "en": "Forty minutes is rather long, and I have a connection at the other end. Is there anything quicker?",
-     "level": "C1"
-    },
-    {
-     "en": "How much later would I arrive on that one?",
-     "level": "C1"
-    },
-    {
-     "en": "That's reassuring. Will I be able to claim compensation for the delay?",
-     "level": "C1"
-    },
-    {
-     "en": "Should I keep the cancelled ticket, or exchange it for a new one?",
-     "level": "C1"
-    },
-    {
-     "en": "Understood. I'll take the slow train, and thank you for explaining things so clearly.",
-     "level": "C1"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "I'm sorry about that. There's a replacement service in forty minutes, and your ticket is valid on it.",
-     "level": "C1"
-    },
-    {
-     "en": "You could take the slow train from platform four. It leaves in fifteen minutes, but it stops at every station.",
-     "level": "C1"
-    },
-    {
-     "en": "About thirty minutes later than the original. If you miss your connection because of the cancellation, the next service is covered by your ticket.",
-     "level": "C1"
-    },
-    {
-     "en": "If you arrive more than half an hour late, yes. You'd complete a form on our website, with your ticket number.",
-     "level": "C1"
-    },
-    {
-     "en": "Keep it, and don't throw it away. You'll need it to make the claim.",
-     "level": "C1"
-    },
-    {
-     "en": "You're welcome. Platform four, and do mind the gap when boarding.",
+     "en": "Of course. I'll book that and print the ticket for you.",
      "level": "C1"
     }
    ]
   },
   {
    "scenario": "Checking in at the airport",
-   "context": "A passenger checks in a suitcase that is slightly overweight.",
+   "context": "Nora checks in a suitcase that is slightly overweight.",
    "speakerA": [
     {
-     "en": "Good morning. I'm checking in for the flight to Lisbon. Here's my passport and booking reference.",
+     "en": "Good afternoon. I'm checking in for the flight to Frankfurt, and I have one suitcase.",
      "level": "C1"
     },
     {
-     "en": "Just one suitcase, and a small rucksack that I'll carry on board.",
+     "en": "I wasn't aware of that. Would it be possible to redistribute the contents into my hand luggage?",
      "level": "C1"
     },
     {
-     "en": "Oh dear. What are my options? I wasn't aware that the limit was so strict.",
+     "en": "And if I couldn't manage it, what would the surcharge be?",
      "level": "C1"
     },
     {
-     "en": "I'll move some things. Let me take out these shoes and the heavy book.",
+     "en": "I'll take out a couple of files and my coat. Will that suffice?",
      "level": "C1"
     },
     {
-     "en": "Thank you. Could I have an aisle seat, if there's one available?",
-     "level": "C1"
-    },
-    {
-     "en": "Brilliant. Which terminal is the gate in, and how long does security usually take?",
+     "en": "Is the flight expected to depart on schedule?",
      "level": "C1"
     }
    ],
    "speakerB": [
     {
-     "en": "Thank you. How many bags are you checking in today?",
+     "en": "Thank you. Could you place it on the scales? It's about two kilos over the allowance.",
      "level": "C1"
     },
     {
-     "en": "Could you place the suitcase on the scale, please? It's twenty-three point six kilos, which is slightly over the limit.",
+     "en": "You may, provided that your carry-on stays within the size limit.",
      "level": "C1"
     },
     {
-     "en": "You could remove a few items and put them in your hand luggage, or pay an excess baggage fee of forty pounds.",
+     "en": "Sixty euros, payable at the desk. It's considerably cheaper to repack, if you're able to.",
      "level": "C1"
     },
     {
-     "en": "That's better. It's now twenty-two point nine, so you're within the allowance.",
+     "en": "That brings it just under. I'll tag the suitcase, and your boarding pass is here.",
      "level": "C1"
     },
     {
-     "en": "There's one in row twelve. Here's your boarding card; the gate opens at ten-fifteen, and boarding starts at ten-forty-five.",
-     "level": "C1"
-    },
-    {
-     "en": "Gate twenty-four, in the main terminal. At this time of day, allow about twenty minutes for security.",
+     "en": "Currently, yes, although boarding may be brought forward. Do keep an eye on the screens.",
      "level": "C1"
     }
    ]
   },
   {
    "scenario": "Missing a connecting flight",
-   "context": "A passenger who missed a connection because of a delay asks the airline desk to rebook them.",
+   "context": "A delay causes Nora to miss her connection, and she asks the airline desk to rebook her.",
    "speakerA": [
     {
-     "en": "Hello, I've just landed from Dublin, and I've missed my connecting flight to Prague, because my first flight was delayed.",
+     "en": "Excuse me. My inbound flight was delayed, and I've missed my connection to Vienna.",
      "level": "C1"
     },
     {
-     "en": "Here they are. Both flights were booked on the same ticket, so I assume you'll rebook me.",
+     "en": "I have a meeting tomorrow morning, so it's imperative that I arrive tonight, if at all possible.",
      "level": "C1"
     },
     {
-     "en": "How soon can I get another flight? I have an important meeting tomorrow morning.",
+     "en": "That would be acceptable. Will my luggage be transferred automatically?",
      "level": "C1"
     },
     {
-     "en": "That's fine. Will my suitcase be transferred automatically, or do I have to collect it?",
+     "en": "Since the delay wasn't of my making, I'd appreciate a meal voucher while I wait.",
      "level": "C1"
     },
     {
-     "en": "Thank you. I also have several hours to wait. Is there any compensation for the inconvenience?",
-     "level": "C1"
-    },
-    {
-     "en": "That's helpful. Where do I apply for the compensation, and how long does it take?",
+     "en": "Thank you. Could you also email me written confirmation of the rebooking?",
      "level": "C1"
     }
    ],
    "speakerB": [
     {
-     "en": "I'm sorry to hear that. Could I see your boarding passes and your booking reference, please?",
+     "en": "I'm sorry. May I see your boarding card? I'll check what's available.",
      "level": "C1"
     },
     {
-     "en": "That's right. Since the delay was ours, we're responsible for getting you there. Let me see what's available.",
+     "en": "Unfortunately, the last direct flight has left. I can offer you a seat via Munich, arriving shortly before midnight.",
      "level": "C1"
     },
     {
-     "en": "There's a flight at eight tonight with seats available, arriving at eleven-thirty. Would that work?",
+     "en": "Yes, it's tagged through to your final destination, so you won't need to collect it.",
      "level": "C1"
     },
     {
-     "en": "It should be transferred, but I'll double-check. I'll mark it as priority, and give you a receipt for the baggage.",
+     "en": "Of course. I'll print that, along with your new boarding pass.",
      "level": "C1"
     },
     {
-     "en": "I'll give you vouchers for meals and a lounge pass, and you may also be entitled to financial compensation, depending on the length of the delay.",
-     "level": "C1"
-    },
-    {
-     "en": "I'll give you a leaflet and a reference. You can claim online, and a decision usually takes about four weeks.",
+     "en": "Certainly. You'll receive it within a few minutes.",
      "level": "C1"
     }
    ]
   },
   {
    "scenario": "Reporting lost luggage",
-   "context": "A passenger reports a missing suitcase at the baggage services desk.",
+   "context": "At the baggage services desk in Vienna, Nora reports a missing suitcase.",
    "speakerA": [
     {
-     "en": "Good evening. I've waited at the carousel for forty minutes, and my suitcase hasn't appeared. I think it's been lost.",
+     "en": "Good evening. My suitcase hasn't arrived, and I understand there was a connection in Munich.",
      "level": "C1"
     },
     {
-     "en": "Here's the tag. I flew from Madrid, with a short stop in Paris, so it might have been left there.",
+     "en": "It's navy, hard-shelled, with a distinctive yellow strap. Everything for tomorrow's presentation is inside.",
      "level": "C1"
     },
     {
-     "en": "It's a medium-sized, dark green suitcase with a red ribbon on the handle, and a name tag with my address.",
+     "en": "When can I expect it to be delivered to my hotel?",
      "level": "C1"
     },
     {
-     "en": "So it's still in Paris. When can I expect to have it delivered?",
+     "en": "That might be too late for my meeting. Is there any provision for essentials?",
      "level": "C1"
     },
     {
-     "en": "I have a few essential items in there, such as medication and a laptop charger. Can I claim for emergency purchases in the meantime?",
-     "level": "C1"
-    },
-    {
-     "en": "Thank you. Could I have a copy of the report, with the reference number?",
+     "en": "Understood. Could I have a reference number for the claim?",
      "level": "C1"
     }
    ],
    "speakerB": [
     {
-     "en": "I'm sorry about that. Could I see your baggage tag, and could you tell me where you flew from?",
+     "en": "I'm sorry. Could I take your baggage claim tag and a description of the suitcase?",
      "level": "C1"
     },
     {
-     "en": "That's possible. I'll trace it in our system. Could you describe the suitcase for me?",
+     "en": "We'll trace it straight away. The system suggests it's still in Munich.",
      "level": "C1"
     },
     {
-     "en": "Thank you. I can see that it was scanned in Paris, but there's no record of it boarding the flight to here.",
+     "en": "Most likely tomorrow afternoon. I'll arrange for a courier to bring it directly.",
      "level": "C1"
     },
     {
-     "en": "Hopefully by tomorrow evening, on the next flight. We'll deliver it to your address, free of charge.",
+     "en": "You may purchase necessary items and claim them back, provided you keep the receipts.",
      "level": "C1"
     },
     {
-     "en": "Yes, within reason. Keep the receipts, and submit them with this report. We can reimburse up to a hundred pounds.",
-     "level": "C1"
-    },
-    {
-     "en": "Certainly. Here it is, and you can track the suitcase on our website with this number.",
+     "en": "Certainly. It's printed here, and you can track the case online.",
      "level": "C1"
     }
    ]
   },
   {
    "scenario": "Rebooking a cancelled flight and claiming expenses",
-   "context": "A passenger speaks to an airline agent after her flight has been cancelled because of a strike.",
+   "context": "After a strike cancels her return flight, Nora speaks to an airline agent.",
    "speakerA": [
     {
-     "en": "I'm afraid your flight to Lisbon has been cancelled because of the air-traffic strike. I can either book you onto tomorrow morning's service or refund the ticket in full.",
+     "en": "I've just been informed that my flight home has been cancelled because of a strike. What are my options?",
      "level": "C1"
     },
     {
-     "en": "The earliest seat is on the 7.45 flight tomorrow. If you'd prefer to reschedule for the weekend, I can look into availability, but you would have to pay the difference in fare.",
+     "en": "That's two nights from now. Is there nothing sooner, perhaps with another carrier?",
      "level": "C1"
     },
     {
-     "en": "You'll need to submit a claim online within thirty days, with your receipts attached. I'll note on your file that the cancellation was beyond your control, which should speed things up.",
+     "en": "I'd prefer that, if it's possible. And who will cover my accommodation tonight?",
      "level": "C1"
     },
     {
-     "en": "The car-hire company is independent of us, so I'd advise contacting them directly. Most firms are flexible about rescheduling once they see a cancellation notice, and I can print one for you.",
+     "en": "What about compensation for the disruption itself?",
      "level": "C1"
     },
     {
-     "en": "Of course. I'll email the new itinerary within a few minutes, along with a reference number you can quote if anyone needs to follow up on your claim.",
-     "level": "C1"
-    },
-    {
-     "en": "The customer-relations team, at the address on the email. Please quote the reference, and they'll look into it promptly. I'm sorry again for the disruption, and I hope tomorrow's journey goes smoothly.",
+     "en": "I'd like that confirmed in writing, so there's no dispute later.",
      "level": "C1"
     }
    ],
    "speakerB": [
     {
-     "en": "I'd rather not cancel the trip altogether, so could you book me onto the earliest departure? I have an important meeting on Friday that I can't afford to miss.",
+     "en": "I'm very sorry. I can rebook you on the first available flight, which leaves the day after tomorrow.",
      "level": "C1"
     },
     {
-     "en": "Tomorrow morning is fine, as long as the airline will reimburse me for tonight's hotel. Is that something you can sort out here, or do I have to apply for it separately?",
+     "en": "I can check, though I can't promise anything. Rerouting through Paris might get you home tomorrow evening.",
      "level": "C1"
     },
     {
-     "en": "That's reassuring. Could you also help with the car I booked at the other end? I'll be arriving about fourteen hours later than planned, so I'll have to cancel the original collection time.",
+     "en": "We'll provide a hotel voucher and reimburse reasonable meal costs, as long as you keep your receipts.",
      "level": "C1"
     },
     {
-     "en": "Please do. And might I ask for written confirmation of the rebooking? Last time I only had a verbal promise, and it took weeks to sort out the mix-up afterwards.",
+     "en": "Strikes are regarded as extraordinary circumstances, so compensation isn't normally payable, but your other expenses are covered.",
      "level": "C1"
     },
     {
-     "en": "Thank you, that's very helpful. If the claim hasn't been processed in a fortnight, who should I get in touch with to chase it up?",
-     "level": "C1"
-    },
-    {
-     "en": "I appreciate your help. You've dealt with a very frustrating evening far more efficiently than I expected, so thank you.",
+     "en": "Certainly. I'll email you the full terms and the claim form.",
      "level": "C1"
     }
    ]

@@ -1,0 +1,245 @@
+{
+ "topic": "Travel Disruption, Rights and Compensation",
+ "scenarios": [
+  {
+   "scenario": "Booking a complex itinerary",
+   "context": "Nora, now a senior consultant, plans a multi-stop trip with a travel specialist.",
+   "speakerA": [
+    {
+     "en": "I'm looking to piece together a trip with four stops across three continents, and the dates are far from set in stone.",
+     "level": "C2"
+    },
+    {
+     "en": "I'm inclined to agree. Last year a single delay unravelled my entire schedule.",
+     "level": "C2"
+    },
+    {
+     "en": "Would that also simplify matters if something went wrong mid-journey?",
+     "level": "C2"
+    },
+    {
+     "en": "What about the flexibility to change dates without punitive fees?",
+     "level": "C2"
+    },
+    {
+     "en": "I'd gladly pay a premium for that peace of mind. Could you draw up a couple of options?",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "That's certainly achievable, but I'd advise building in generous buffers between legs.",
+     "level": "C2"
+    },
+    {
+     "en": "Then I'd recommend booking on one ticket where possible, so the airline is responsible for connections.",
+     "level": "C2"
+    },
+    {
+     "en": "Considerably. With separate tickets, you'd bear the cost of any missed flight yourself.",
+     "level": "C2"
+    },
+    {
+     "en": "Some fares allow one free change, but anything more tends to get expensive.",
+     "level": "C2"
+    },
+    {
+     "en": "By all means. I'll send them across tomorrow with the fare conditions set out in plain terms.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Denied boarding",
+   "context": "Nora is refused boarding on an overbooked flight and holds her ground at the gate.",
+   "speakerA": [
+    {
+     "en": "I appreciate the situation is awkward, but I hold a confirmed ticket, and I'd like to know on what grounds I'm being refused boarding.",
+     "level": "C2"
+    },
+    {
+     "en": "Voluntarily, I presume. I haven't agreed to give up my seat.",
+     "level": "C2"
+    },
+    {
+     "en": "What exactly are you offering? I'd need to arrive by tomorrow morning at the latest.",
+     "level": "C2"
+    },
+    {
+     "en": "Cash rather than a voucher would be preferable, and I'd want everything set out in writing.",
+     "level": "C2"
+    },
+    {
+     "en": "I'd be grateful. I'm not trying to be difficult, merely to be treated fairly.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm afraid the flight has been overbooked, and we're asking some passengers to take a later service.",
+     "level": "C2"
+    },
+    {
+     "en": "Strictly speaking, yes. We're hoping you might consider a rebooking with a generous incentive.",
+     "level": "C2"
+    },
+    {
+     "en": "A seat on the next departure at six tomorrow, a hotel, meals and a six-hundred-euro voucher.",
+     "level": "C2"
+    },
+    {
+     "en": "Let me speak to my supervisor. I can't promise, but I'll do what I can.",
+     "level": "C2"
+    },
+    {
+     "en": "Understood, and I'll be back shortly with a proper answer.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Rerouting after a strike",
+   "context": "A strike closes the airport, and Nora and the airline agent look for a way out.",
+   "speakerA": [
+    {
+     "en": "With the airport shut until further notice, I'm keen to find any route that gets me to Lisbon by the weekend.",
+     "level": "C2"
+    },
+    {
+     "en": "Would a train to a neighbouring city, followed by a flight from there, be feasible?",
+     "level": "C2"
+    },
+    {
+     "en": "Then let me ask for it now, so there's no ambiguity later.",
+     "level": "C2"
+    },
+    {
+     "en": "And the hotel tonight? I'd rather not be stranded in the terminal.",
+     "level": "C2"
+    },
+    {
+     "en": "Understood. I'll make my own way there, and you can send the voucher by email.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'll be candid: every direct service has been cancelled, and alternative seats are being snapped up quickly.",
+     "level": "C2"
+    },
+    {
+     "en": "It's possible, but we can only reimburse that route if you obtain our approval beforehand.",
+     "level": "C2"
+    },
+    {
+     "en": "Noted. I can authorise the train fare up to a certain limit, provided you retain every receipt.",
+     "level": "C2"
+    },
+    {
+     "en": "We'll cover one night at a partner hotel, though the staff are already stretched.",
+     "level": "C2"
+    },
+    {
+     "en": "Done. I'm sorry we can't offer more certainty.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "A damaged suitcase",
+   "context": "At the baggage desk, Nora submits a claim for a damaged suitcase and its contents.",
+   "speakerA": [
+    {
+     "en": "The handle of my suitcase has snapped off, and the lining is torn. I'd like to lodge a claim.",
+     "level": "C2"
+    },
+    {
+     "en": "I did, which is why I came straight here rather than going through customs.",
+     "level": "C2"
+    },
+    {
+     "en": "Of course. Some items inside were broken too, including a camera lens worth a few hundred pounds.",
+     "level": "C2"
+    },
+    {
+     "en": "Surely that can't override the airline's duty to handle luggage with reasonable care?",
+     "level": "C2"
+    },
+    {
+     "en": "I appreciate the candour. I'll attach photographs and the receipts, and I'll follow it up in writing.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm sorry. Did you notice the damage before you left the baggage hall?",
+     "level": "C2"
+    },
+    {
+     "en": "That's helpful, since claims reported later are often disputed. Could you complete this form?",
+     "level": "C2"
+    },
+    {
+     "en": "Fragile items are usually excluded unless they were declared at check-in.",
+     "level": "C2"
+    },
+    {
+     "en": "It's a grey area, and I'd rather be upfront about it than raise your hopes.",
+     "level": "C2"
+    },
+    {
+     "en": "That would strengthen your case. You should hear back within three weeks.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Escalating a complaint",
+   "context": "After weeks of silence, Nora phones customer relations to press her compensation claim.",
+   "speakerA": [
+    {
+     "en": "I'm calling about a claim I filed six weeks ago, to which I've received no substantive reply.",
+     "level": "C2"
+    },
+    {
+     "en": "Certainly. It was the overbooked service to Lisbon, and I was promised a cash payment.",
+     "level": "C2"
+    },
+    {
+     "en": "That isn't acceptable, I'm afraid. Your own policy promises a response within thirty days.",
+     "level": "C2"
+    },
+    {
+     "en": "Before you do, could you confirm when I can expect a decision?",
+     "level": "C2"
+    },
+    {
+     "en": "Thank you. If there's still nothing by then, I'll have to take the matter to the ombudsman.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I do apologise. Could I take your reference number and the date of the flight?",
+     "level": "C2"
+    },
+    {
+     "en": "I can see the file. It says the claim is still under review.",
+     "level": "C2"
+    },
+    {
+     "en": "You're quite right, and I regret the delay. Let me escalate it to a senior colleague.",
+     "level": "C2"
+    },
+    {
+     "en": "I'll ask for a reply within five working days, and I'll note that on your file.",
+     "level": "C2"
+    },
+    {
+     "en": "I understand entirely. I'll make sure that it doesn't come to that.",
+     "level": "C2"
+    }
+   ]
+  }
+ ]
+}

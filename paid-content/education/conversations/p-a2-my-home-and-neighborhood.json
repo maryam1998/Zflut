@@ -2,385 +2,241 @@
  "topic": "My Home and Neighborhood",
  "scenarios": [
   {
-   "scenario": "My apartment",
-   "context": "Two friends talk about a new home.",
+   "scenario": "Our new apartment",
+   "context": "Sam is twelve. His family has moved to an apartment, and he shows it to his grandma on a video call.",
    "speakerA": [
     {
-     "en": "Tell me about your new apartment.",
+     "en": "Sam, show me your new apartment!",
      "level": "A2"
     },
     {
-     "en": "Is it on a high floor?",
+     "en": "It's lovely. How many bedrooms are there?",
      "level": "A2"
     },
     {
-     "en": "Do you have a balcony?",
+     "en": "Is the kitchen big?",
      "level": "A2"
     },
     {
-     "en": "Is it near the metro?",
+     "en": "Do you like living on the fourth floor?",
      "level": "A2"
     },
     {
-     "en": "That's very convenient. I want to visit soon.",
+     "en": "Is there a lift?",
      "level": "A2"
     }
    ],
    "speakerB": [
     {
-     "en": "It's small, but it's very bright. It has two bedrooms.",
+     "en": "OK, Grandma. This is the living room. It's bright and has a big window.",
      "level": "A2"
     },
     {
-     "en": "It's on the fifth floor, and there's a lift.",
+     "en": "There are three. I have a small room, and my sister has the biggest one.",
      "level": "A2"
     },
     {
-     "en": "Yes, I have one. I drink my coffee there every morning.",
+     "en": "Not really, but we have a table for four people.",
      "level": "A2"
     },
     {
-     "en": "Yes, it's five minutes from the station.",
+     "en": "Yes. I can see the park from my window.",
      "level": "A2"
     },
     {
-     "en": "Come on Saturday. I'll cook lunch.",
-     "level": "A2"
-    }
-   ]
-  },
-  {
-   "scenario": "Renting a flat",
-   "context": "A customer talks to an agent.",
-   "speakerA": [
-    {
-     "en": "I'm looking for a flat to rent. Do you have any?",
-     "level": "A2"
-    },
-    {
-     "en": "How many rooms does it have?",
-     "level": "A2"
-    },
-    {
-     "en": "How much is the rent?",
-     "level": "A2"
-    },
-    {
-     "en": "Is it furnished?",
-     "level": "A2"
-    },
-    {
-     "en": "Can I see the flat tomorrow?",
-     "level": "A2"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "Yes. There's one near the station.",
-     "level": "A2"
-    },
-    {
-     "en": "Three rooms, a kitchen and a bathroom.",
-     "level": "A2"
-    },
-    {
-     "en": "It's six hundred dollars a month.",
-     "level": "A2"
-    },
-    {
-     "en": "Yes, it has a bed, a sofa and a table.",
-     "level": "A2"
-    },
-    {
-     "en": "Of course. Come at ten o'clock.",
+     "en": "Yes, but I usually take the stairs.",
      "level": "A2"
     }
    ]
   },
   {
    "scenario": "Our neighborhood",
-   "context": "Two coworkers talk about where they live.",
+   "context": "Sam walks around the new area with his friend Ben.",
    "speakerA": [
     {
-     "en": "Do you like your neighborhood?",
+     "en": "Is there a supermarket near your apartment?",
      "level": "A2"
     },
     {
-     "en": "Are there any shops near you?",
+     "en": "What about a library or a sports centre?",
      "level": "A2"
     },
     {
-     "en": "Is there a park?",
+     "en": "How do you get to school?",
      "level": "A2"
     },
     {
-     "en": "Is it easy to get to the city center?",
+     "en": "Do you like the neighborhood?",
      "level": "A2"
     },
     {
-     "en": "That sounds great. Are the neighbors friendly?",
+     "en": "Can we play football there after school?",
      "level": "A2"
     }
    ],
    "speakerB": [
     {
-     "en": "Yes, it's quiet and safe.",
+     "en": "Yes, there's a small one on the corner. We buy bread there.",
      "level": "A2"
     },
     {
-     "en": "There's a supermarket and a small bakery on our street.",
+     "en": "The library is next to the post office. The sports centre is two streets away.",
      "level": "A2"
     },
     {
-     "en": "Yes, we walk there on weekends.",
+     "en": "I take the number twelve bus. It takes about fifteen minutes.",
      "level": "A2"
     },
     {
-     "en": "Yes, the bus stops near our building.",
+     "en": "Yes, it's quiet, and there's a park near the bus stop.",
      "level": "A2"
     },
     {
-     "en": "Very friendly. We often talk in the hall.",
+     "en": "Of course. I'll bring the ball.",
      "level": "A2"
     }
    ]
   },
   {
    "scenario": "Buying furniture",
-   "context": "Two friends plan a shopping trip.",
+   "context": "Sam and his parents choose furniture for the new apartment.",
    "speakerA": [
     {
-     "en": "What furniture do you need for the living room?",
+     "en": "We need a new desk for your room, Sam.",
      "level": "A2"
     },
     {
-     "en": "What about the bedroom?",
+     "en": "Let's check the price. It's eighty pounds.",
      "level": "A2"
     },
     {
-     "en": "Let's go to the furniture store on Saturday.",
+     "en": "No, the chair is thirty pounds. Do you want it?",
      "level": "A2"
     },
     {
-     "en": "How much money do you want to spend?",
+     "en": "What about the bed? Do you want a bigger one?",
      "level": "A2"
     },
     {
-     "en": "That should be enough for a sofa and a lamp.",
+     "en": "OK. Let's pay and ask them to deliver everything on Saturday.",
      "level": "A2"
     }
    ],
    "speakerB": [
     {
-     "en": "A sofa, a table and a lamp.",
+     "en": "Can I choose the colour? I like the blue one.",
      "level": "A2"
     },
     {
-     "en": "I already have a bed, but I need a wardrobe.",
+     "en": "That's cheap. Does it come with a chair?",
      "level": "A2"
     },
     {
-     "en": "Good idea. I'll make a list.",
+     "en": "Yes, please. My old chair is too small.",
      "level": "A2"
     },
     {
-     "en": "About eight hundred dollars in total.",
+     "en": "No, thanks. My bed is fine.",
      "level": "A2"
     },
     {
-     "en": "I hope so. We can look for sales.",
+     "en": "Great. I can't wait to arrange my room.",
      "level": "A2"
     }
    ]
   },
   {
    "scenario": "A broken tap",
-   "context": "A tenant calls the landlord.",
+   "context": "Dad phones the landlord about a problem in the kitchen.",
    "speakerA": [
     {
-     "en": "Hello, the kitchen tap is broken.",
+     "en": "Hello, Mr Brown. It's Tom Taylor from flat eight.",
      "level": "A2"
     },
     {
-     "en": "Water is coming out all the time.",
+     "en": "The kitchen tap is broken. Water is running all the time.",
      "level": "A2"
     },
     {
-     "en": "Can he come today? It's a big problem.",
+     "en": "A little. We put a bowl under it.",
      "level": "A2"
     },
     {
-     "en": "Thank you. I'll be at home all afternoon.",
+     "en": "Yes, my wife will be here until noon.",
      "level": "A2"
     },
     {
-     "en": "Should I turn off the water?",
+     "en": "OK. Thank you for your help.",
      "level": "A2"
     }
    ],
    "speakerB": [
     {
-     "en": "What's wrong with it?",
+     "en": "Hello, Mr Taylor. What can I do for you?",
      "level": "A2"
     },
     {
-     "en": "I'll send a plumber tomorrow morning.",
+     "en": "Oh no. Is there water on the floor?",
      "level": "A2"
     },
     {
-     "en": "Let me check. Yes, he can come at five o'clock.",
+     "en": "I'll send a plumber tomorrow morning. Will someone be at home?",
      "level": "A2"
     },
     {
-     "en": "Good. The plumber's name is Mr. Evans.",
+     "en": "Good. Please turn off the water under the sink for now.",
      "level": "A2"
     },
     {
-     "en": "Yes, please. There's a small valve under the sink.",
-     "level": "A2"
-    }
-   ]
-  },
-  {
-   "scenario": "Moving to a new apartment",
-   "context": "Two friends carry boxes.",
-   "speakerA": [
-    {
-     "en": "What's in this box?",
-     "level": "A2"
-    },
-    {
-     "en": "And in that box?",
-     "level": "A2"
-    },
-    {
-     "en": "Where is the table?",
-     "level": "A2"
-    },
-    {
-     "en": "Which box is the heaviest?",
-     "level": "A2"
-    },
-    {
-     "en": "I'll carry it. Where does it go?",
-     "level": "A2"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "Books and cups.",
-     "level": "A2"
-    },
-    {
-     "en": "A lamp and a clock.",
-     "level": "A2"
-    },
-    {
-     "en": "It's next to the window.",
-     "level": "A2"
-    },
-    {
-     "en": "The one with the books. Be careful.",
-     "level": "A2"
-    },
-    {
-     "en": "Put it in the bedroom, please.",
+     "en": "No problem. See you soon.",
      "level": "A2"
     }
    ]
   },
   {
    "scenario": "Meeting a new neighbor",
-   "context": "Two neighbors meet for the first time.",
+   "context": "Sam meets the girl who lives next door.",
    "speakerA": [
     {
-     "en": "Hello! I'm Emily. I live in 5B.",
+     "en": "Hi! Are you the new boy in flat eight?",
      "level": "A2"
     },
     {
-     "en": "Nice to meet you, Jack. Are you new here?",
+     "en": "I'm Lily. I live in flat nine, next to you.",
      "level": "A2"
     },
     {
-     "en": "Welcome! I'm happy to meet you.",
+     "en": "Yes, I do. My school is just round the corner.",
      "level": "A2"
     },
     {
-     "en": "Do you need help with anything?",
+     "en": "I often go to the park with my brother.",
      "level": "A2"
     },
     {
-     "en": "There's a good bakery on the corner.",
+     "en": "Sure! Knock on my door at four o'clock.",
      "level": "A2"
     }
    ],
    "speakerB": [
     {
-     "en": "Hi Emily! I'm Jack. Nice to meet you.",
+     "en": "Yes, I'm Sam. We moved here last week.",
      "level": "A2"
     },
     {
-     "en": "Yes, I am. I live in 6B.",
+     "en": "Nice to meet you. Do you like living here?",
      "level": "A2"
     },
     {
-     "en": "Thank you. See you soon!",
+     "en": "What do you do after school?",
      "level": "A2"
     },
     {
-     "en": "Yes, where can I buy fresh bread?",
+     "en": "Can I come with you tomorrow?",
      "level": "A2"
     },
     {
-     "en": "Thank you! You're very kind.",
-     "level": "A2"
-    }
-   ]
-  },
-  {
-   "scenario": "Living alone",
-   "context": "Two colleagues talk about where they live.",
-   "speakerA": [
-    {
-     "en": "Do you live alone?",
-     "level": "A2"
-    },
-    {
-     "en": "Aren't you afraid to be alone at night?",
-     "level": "A2"
-    },
-    {
-     "en": "Do you sleep alone every night?",
-     "level": "A2"
-    },
-    {
-     "en": "I think I would feel lonely.",
-     "level": "A2"
-    },
-    {
-     "en": "That's a good idea. You can come to our house on Sunday, if you like.",
-     "level": "A2"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "Yes, I have a small flat near the station. My sister lives in another city.",
-     "level": "A2"
-    },
-    {
-     "en": "Not really. I lock the door, and I know my neighbours. At first I was a little nervous.",
-     "level": "A2"
-    },
-    {
-     "en": "Yes, but my sister visits at weekends, and I call my parents every evening.",
-     "level": "A2"
-    },
-    {
-     "en": "Sometimes I do. Then I invite a friend for dinner or go for a walk.",
-     "level": "A2"
-    },
-    {
-     "en": "Thank you! I'd love to. What time?",
+     "en": "Great. See you tomorrow.",
      "level": "A2"
     }
    ]

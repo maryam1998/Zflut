@@ -2,241 +2,241 @@
  "topic": "Planning a Trip",
  "scenarios": [
   {
-   "scenario": "Have you ever traveled abroad?",
-   "context": "Two friends talk about trips.",
-   "speakerA": [
-    {
-     "en": "Have you ever travelled abroad?",
-     "level": "B1"
-    },
-    {
-     "en": "What did you like most about it?",
-     "level": "B1"
-    },
-    {
-     "en": "How long was your journey?",
-     "level": "B1"
-    },
-    {
-     "en": "That sounds great. I'd like to go there someday.",
-     "level": "B1"
-    },
-    {
-     "en": "Thank you. Which city should I visit first?",
-     "level": "B1"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "Yes, I visited Turkey last year.",
-     "level": "B1"
-    },
-    {
-     "en": "I really enjoyed the culture and the food.",
-     "level": "B1"
-    },
-    {
-     "en": "It was about three hours by plane. The flight was easy and comfortable.",
-     "level": "B1"
-    },
-    {
-     "en": "You should! I can give you some advice about the best places.",
-     "level": "B1"
-    },
-    {
-     "en": "Start with Istanbul. There's a lot to see, and the people are very friendly.",
-     "level": "B1"
-    }
-   ]
-  },
-  {
    "scenario": "Choosing a destination",
-   "context": "A family decides where to go on holiday.",
+   "context": "Nora is seventeen. She and her friend Zoe decide where to go this summer.",
    "speakerA": [
     {
-     "en": "So, where shall we go for our summer holiday?",
+     "en": "Have you ever been abroad, Zoe? I've only been to Wales.",
      "level": "B1"
     },
     {
-     "en": "Hmm, I prefer the beach. I want to swim every day.",
+     "en": "How about Spain? Flights are cheap in June, and we could stay near the beach.",
      "level": "B1"
     },
     {
-     "en": "That's a good compromise. How far is it from here?",
+     "en": "If we go in early June, it'll be quieter and cheaper.",
      "level": "B1"
     },
     {
-     "en": "Fine with me. Let's look for it on the internet tonight.",
+     "en": "I'll look at hostels online. We can't spend more than forty pounds a night.",
      "level": "B1"
     },
     {
-     "en": "Me too. I'll check the weather forecast and the hotel prices.",
+     "en": "Perfect. I'll ask my parents if I can go, and then we'll book it.",
      "level": "B1"
     }
    ],
    "speakerB": [
     {
-     "en": "I suggest the north. It's green and the weather is cool in July.",
+     "en": "I went to France once, but I was only ten. I'd love to go somewhere new.",
      "level": "B1"
     },
     {
-     "en": "Why don't we go to a town near the sea? There are mountains nearby, too.",
+     "en": "That sounds good, but I've heard it's very crowded in summer.",
      "level": "B1"
     },
     {
-     "en": "About five hours by car. We can leave early in the morning.",
+     "en": "True. We could visit two cities and spend a few days at the coast.",
      "level": "B1"
     },
     {
-     "en": "Great. I'm already excited about the trip!",
+     "en": "I've saved enough from my part-time job, so I can pay for the flight.",
      "level": "B1"
     },
     {
-     "en": "Good. We should also decide how long we want to stay.",
+     "en": "Let's do it. I can't wait!",
      "level": "B1"
     }
    ]
   },
   {
-   "scenario": "Booking accommodation",
-   "context": "A father and daughter book a hotel online.",
+   "scenario": "Packing and getting to the airport",
+   "context": "Nora and Zoe check in at the airport.",
    "speakerA": [
     {
-     "en": "Dad, I found two hotels near the sea. One is cheaper but far from the beach.",
+     "en": "Have you got your passport and your boarding pass?",
      "level": "B1"
     },
     {
-     "en": "It's more expensive, but it's only five minutes from the beach, and breakfast is included.",
+     "en": "Let's go to the check-in desk. If we're early, we might get seats together.",
      "level": "B1"
     },
     {
-     "en": "Yes, it does. And there's a family room for four people.",
+     "en": "I'm not sure. I've packed far too many clothes.",
      "level": "B1"
     },
     {
-     "en": "I'll fill in the form. We need to pay a deposit today.",
+     "en": "Nineteen point five. That was close!",
      "level": "B1"
     },
     {
-     "en": "I've read them. We can cancel for free up to three days before.",
+     "en": "I haven't got one. Only my phone and a camera.",
      "level": "B1"
     }
    ],
    "speakerB": [
     {
-     "en": "What about the other one?",
+     "en": "Yes, they're in my bag. I've checked three times!",
      "level": "B1"
     },
     {
-     "en": "That sounds better. Does the room have air conditioning?",
+     "en": "Good thinking. How heavy is your suitcase?",
      "level": "B1"
     },
     {
-     "en": "Perfect. Let's book it for five nights.",
+     "en": "Put it on the scales. The limit is twenty kilos.",
      "level": "B1"
     },
     {
-     "en": "Okay. Check the cancellation rules before you pay.",
+     "en": "Now we have to go through security. Don't forget to take out your laptop.",
      "level": "B1"
     },
     {
-     "en": "That's perfect. Go ahead and pay the deposit.",
+     "en": "Then we're ready. Let's find our gate.",
      "level": "B1"
     }
    ]
   },
   {
-   "scenario": "Making a packing list",
-   "context": "Two friends prepare for a trip.",
+   "scenario": "A delayed flight",
+   "context": "Nora and Zoe hear that their flight has been delayed.",
    "speakerA": [
     {
-     "en": "We leave tomorrow morning. Have you packed your bag yet?",
+     "en": "Did you hear that announcement? Our flight's been delayed.",
      "level": "B1"
     },
     {
-     "en": "Take light clothes, a hat, sunscreen and a swimsuit.",
+     "en": "It says two hours because of bad weather.",
      "level": "B1"
     },
     {
-     "en": "Yes, a thin one. And don't forget your passport and tickets.",
+     "en": "Excuse me, how long will the delay be?",
      "level": "B1"
     },
     {
-     "en": "Good idea. Also, charge your phone and bring a charger.",
+     "en": "Will we get a voucher for food?",
      "level": "B1"
     },
     {
-     "en": "And remember to put your things in the bag the night before, not in the morning.",
+     "en": "Thank you. Zoe, shall we message your cousin?",
      "level": "B1"
     }
    ],
    "speakerB": [
     {
-     "en": "Not yet. What do I need to bring?",
+     "en": "How long for? I told my cousin we'd arrive at six.",
      "level": "B1"
     },
     {
-     "en": "Should I bring a jacket? The evenings can be cool.",
+     "en": "Let's ask at the information desk. They might have more news.",
      "level": "B1"
     },
     {
-     "en": "I always forget something. Let me write a list.",
+     "en": "I'm afraid it could be longer than two hours. We'll update the screen as soon as we know.",
      "level": "B1"
     },
     {
-     "en": "Thanks! I'll check everything twice.",
+     "en": "Yes, you can get one at the desk. If the delay is over three hours, you'll get a larger one.",
      "level": "B1"
     },
     {
-     "en": "Right. I'll be ready by ten tonight.",
+     "en": "Yes, I'll tell her we'll be late and that she shouldn't wait at the airport.",
      "level": "B1"
     }
    ]
   },
   {
-   "scenario": "Solving a problem at the station",
-   "context": "A traveler asks for help when plans change.",
+   "scenario": "A problem at the hotel",
+   "context": "Nora and Zoe find a problem with their booking.",
    "speakerA": [
     {
-     "en": "Excuse me. My train to the capital isn't on the screen. Is it cancelled?",
+     "en": "Good evening. We've booked a double room under the name Hale.",
      "level": "B1"
     },
     {
-     "en": "Oh no. What can I do? I have a hotel booking for tonight.",
+     "en": "We booked it online two months ago. Here's the confirmation email.",
      "level": "B1"
     },
     {
-     "en": "How long does the bus journey take?",
+     "en": "That can't be right. We chose these dates ourselves.",
      "level": "B1"
     },
     {
-     "en": "I'll take the bus. Where do I get on it?",
+     "en": "What can we do? It's late, and we don't know the city.",
      "level": "B1"
     },
     {
-     "en": "Thank you very much. You've been really helpful.",
+     "en": "Thank you. We'd really appreciate that.",
      "level": "B1"
     }
    ],
    "speakerB": [
     {
-     "en": "I'm afraid so. There was a technical problem this morning.",
+     "en": "One moment. I'm sorry, but I can't find your booking.",
      "level": "B1"
     },
     {
-     "en": "You can take the bus at two o'clock. Your train ticket is still valid.",
+     "en": "I see the problem. The booking is for next week, not this week.",
      "level": "B1"
     },
     {
-     "en": "About four hours, but it's comfortable. Or you can wait for the next train at eight.",
+     "en": "Perhaps there was a mistake on the website. Unfortunately, we're full tonight.",
      "level": "B1"
     },
     {
-     "en": "Go to platform six. And try to arrive early to get a good seat.",
+     "en": "I'll phone our sister hotel. They may have a room for you.",
      "level": "B1"
     },
     {
-     "en": "You're welcome. Have a safe journey.",
+     "en": "They have a room. I'll book a taxi for you, and we'll pay for it.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Telling friends about the trip",
+   "context": "Back home, Nora tells her friends about the holiday.",
+   "speakerA": [
+    {
+     "en": "So, how was Spain? Did everything go well?",
+     "level": "B1"
+    },
+    {
+     "en": "Weren't you angry?",
+     "level": "B1"
+    },
+    {
+     "en": "What was the best part?",
+     "level": "B1"
+    },
+    {
+     "en": "Would you go again?",
+     "level": "B1"
+    },
+    {
+     "en": "Did you take lots of photos?",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Mostly. Our flight was late, and the hotel lost our booking, but it all worked out.",
+     "level": "B1"
+    },
+    {
+     "en": "A little, but we stayed calm, and the staff were really helpful.",
+     "level": "B1"
+    },
+    {
+     "en": "The old town in Seville. We walked around for hours and tried loads of food.",
+     "level": "B1"
+    },
+    {
+     "en": "Definitely. Next time I'll check my booking dates more carefully!",
+     "level": "B1"
+    },
+    {
+     "en": "Hundreds. I'll show you tonight, and I'll tell you about the beach too.",
      "level": "B1"
     }
    ]
