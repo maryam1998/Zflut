@@ -31,6 +31,9 @@ TopicVisual visualForTopic(String topic) {
   if (t.contains('visits and pharmacy advice')) return const TopicVisual(Icons.medication_rounded, _rose);
   if (t.contains('friendships, misunderstandings and making up')) return const TopicVisual(Icons.diversity_1_rounded, _purple);
 
+  if (t.contains('winter storms and community resilience')) return const TopicVisual(Icons.thunderstorm_rounded, _blue);
+  if (t.contains('mountain roads and the ethics of risk')) return const TopicVisual(Icons.landscape_rounded, _brown);
+  if (t.contains('accident aftermath, liability and road safety')) return const TopicVisual(Icons.traffic_rounded, _rose);
   // ═══ Upper Secondary ▸ B2 (آیکونِ اختصاصیِ هر موضوع؛ قبل از قاعده‌های عمومی) ═══
   if (t.contains('exams, revision and study skills')) return const TopicVisual(Icons.fact_check_rounded, _purple);
   if (t.contains('university applications and careers')) return const TopicVisual(Icons.workspace_premium_rounded, _blue);
