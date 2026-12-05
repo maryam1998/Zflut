@@ -1,245 +1,429 @@
 {
- "topic": "Comparing Things",
- "scenarios": [
-  {
-   "scenario": "Two phones",
-   "context": "A customer compares phones.",
-   "speakerA": [
+  "topic": "Comparing Things",
+  "scenarios": [
     {
-     "en": "Which phone is better, this one or that one?",
-     "level": "A2"
+      "scenario": "Which pet is easier to look after?",
+      "context": "Emma and Tom compare a dog and a cat.",
+      "speakerA": [
+        {
+          "en": "Are you going to get a pet, Tom?",
+          "level": "A2"
+        },
+        {
+          "en": "A dog is bigger than a cat.",
+          "level": "A2"
+        },
+        {
+          "en": "Cats are quieter and more independent.",
+          "level": "A2"
+        },
+        {
+          "en": "Which is cheaper to look after?",
+          "level": "A2"
+        },
+        {
+          "en": "Dog food costs about thirty pounds a month.",
+          "level": "A2"
+        },
+        {
+          "en": "So a dog is ten pounds more expensive every month.",
+          "level": "A2"
+        },
+        {
+          "en": "What are you going to choose?",
+          "level": "A2"
+        },
+        {
+          "en": "That makes sense. Tell me when you get one.",
+          "level": "A2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I'm thinking about a dog, but I'm not sure.",
+          "level": "A2"
+        },
+        {
+          "en": "Yes, and dogs need more exercise.",
+          "level": "A2"
+        },
+        {
+          "en": "But dogs are friendlier and more active.",
+          "level": "A2"
+        },
+        {
+          "en": "A cat is cheaper because it eats less.",
+          "level": "A2"
+        },
+        {
+          "en": "Cat food costs about twenty pounds.",
+          "level": "A2"
+        },
+        {
+          "en": "And we must add vet visits, toys and a bed.",
+          "level": "A2"
+        },
+        {
+          "en": "I think a cat is more suitable for a small flat.",
+          "level": "A2"
+        },
+        {
+          "en": "I will. Then you can meet it.",
+          "level": "A2"
+        }
+      ]
     },
     {
-     "en": "Is the camera good?",
-     "level": "A2"
+      "scenario": "Two bikes",
+      "context": "Emma compares two bikes in a shop.",
+      "speakerA": [
+        {
+          "en": "I want to buy a new bike. Which one is better?",
+          "level": "A2"
+        },
+        {
+          "en": "The blue one is cheaper. It costs one hundred and fifty pounds.",
+          "level": "A2"
+        },
+        {
+          "en": "How many gears does the blue one have?",
+          "level": "A2"
+        },
+        {
+          "en": "Is the red one faster?",
+          "level": "A2"
+        },
+        {
+          "en": "Which one is more comfortable?",
+          "level": "A2"
+        },
+        {
+          "en": "I only ride in town. Do I need so many gears?",
+          "level": "A2"
+        },
+        {
+          "en": "Then I'll take the blue one and save fifty pounds.",
+          "level": "A2"
+        },
+        {
+          "en": "That's a smart idea.",
+          "level": "A2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Let's compare them. The red one costs two hundred pounds.",
+          "level": "A2"
+        },
+        {
+          "en": "But the red one has more gears.",
+          "level": "A2"
+        },
+        {
+          "en": "Only six. The red one has twenty-one.",
+          "level": "A2"
+        },
+        {
+          "en": "Not always. It is lighter, so it is easier to ride uphill.",
+          "level": "A2"
+        },
+        {
+          "en": "The red seat is wider and softer.",
+          "level": "A2"
+        },
+        {
+          "en": "Probably not. The blue bike is good enough for town.",
+          "level": "A2"
+        },
+        {
+          "en": "You can buy a helmet with that money.",
+          "level": "A2"
+        },
+        {
+          "en": "Let's go to the cash desk.",
+          "level": "A2"
+        }
+      ]
     },
     {
-     "en": "Hmm. The cheaper one is bigger.",
-     "level": "A2"
+      "scenario": "Flat or house?",
+      "context": "Emma and Tom compare where they live.",
+      "speakerA": [
+        {
+          "en": "Where do you live, in a flat or in a house?",
+          "level": "A2"
+        },
+        {
+          "en": "Is it bigger than your old house?",
+          "level": "A2"
+        },
+        {
+          "en": "How much is the rent?",
+          "level": "A2"
+        },
+        {
+          "en": "A house like my aunt's costs eight hundred.",
+          "level": "A2"
+        },
+        {
+          "en": "But a house has a garden.",
+          "level": "A2"
+        },
+        {
+          "en": "Which one is quieter?",
+          "level": "A2"
+        },
+        {
+          "en": "Would you like to move?",
+          "level": "A2"
+        },
+        {
+          "en": "Good luck with that.",
+          "level": "A2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I live in a flat near the centre.",
+          "level": "A2"
+        },
+        {
+          "en": "No, it is smaller, but it is cheaper.",
+          "level": "A2"
+        },
+        {
+          "en": "Six hundred pounds a month.",
+          "level": "A2"
+        },
+        {
+          "en": "So a house is two hundred pounds more expensive.",
+          "level": "A2"
+        },
+        {
+          "en": "Yes, and a flat is warmer and easier to clean.",
+          "level": "A2"
+        },
+        {
+          "en": "The house. My flat is next to a busy road.",
+          "level": "A2"
+        },
+        {
+          "en": "Maybe one day, when I have more money.",
+          "level": "A2"
+        },
+        {
+          "en": "Thanks, Emma.",
+          "level": "A2"
+        }
+      ]
     },
     {
-     "en": "Does the new one have a bigger screen?",
-     "level": "A2"
+      "scenario": "Seasons and weather",
+      "context": "Emma and Tom talk about their favourite seasons.",
+      "speakerA": [
+        {
+          "en": "Which season do you like best?",
+          "level": "A2"
+        },
+        {
+          "en": "I prefer autumn. It is cooler and the colours are beautiful.",
+          "level": "A2"
+        },
+        {
+          "en": "Winter is the coldest season here.",
+          "level": "A2"
+        },
+        {
+          "en": "Spring is the nicest for walking.",
+          "level": "A2"
+        },
+        {
+          "en": "So every season has good and bad points.",
+          "level": "A2"
+        },
+        {
+          "en": "Let's take a walk this weekend.",
+          "level": "A2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I like summer. The days are longer and warmer.",
+          "level": "A2"
+        },
+        {
+          "en": "But autumn is rainier than summer.",
+          "level": "A2"
+        },
+        {
+          "en": "And the darkest. I get up when it's still night.",
+          "level": "A2"
+        },
+        {
+          "en": "Yes, it's not too hot and not too cold.",
+          "level": "A2"
+        },
+        {
+          "en": "True. That is why I like all four.",
+          "level": "A2"
+        },
+        {
+          "en": "Great idea. It's better than staying at home.",
+          "level": "A2"
+        }
+      ]
     },
     {
-     "en": "I think I'll buy the new one.",
-     "level": "A2"
+      "scenario": "Two cafés",
+      "context": "Emma and Tom choose between two cafés for lunch.",
+      "speakerA": [
+        {
+          "en": "Where shall we have lunch today?",
+          "level": "A2"
+        },
+        {
+          "en": "The Corner Café is cheaper than Green Bay.",
+          "level": "A2"
+        },
+        {
+          "en": "Four pounds. At Green Bay it is five fifty.",
+          "level": "A2"
+        },
+        {
+          "en": "Is the service better there?",
+          "level": "A2"
+        },
+        {
+          "en": "What about the coffee?",
+          "level": "A2"
+        },
+        {
+          "en": "Which one has the nicer seats?",
+          "level": "A2"
+        },
+        {
+          "en": "I only have ten pounds today.",
+          "level": "A2"
+        },
+        {
+          "en": "Fine. Next time we'll try Green Bay.",
+          "level": "A2"
+        },
+        {
+          "en": "Thanks, Tom. You're the most generous friend I have.",
+          "level": "A2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "There are two cafés near here. Let's compare them.",
+          "level": "A2"
+        },
+        {
+          "en": "How much is a sandwich there?",
+          "level": "A2"
+        },
+        {
+          "en": "But Green Bay's sandwiches are bigger.",
+          "level": "A2"
+        },
+        {
+          "en": "Yes, it is faster, but the café is more crowded.",
+          "level": "A2"
+        },
+        {
+          "en": "The Corner Café's coffee is stronger, and Green Bay's is smoother.",
+          "level": "A2"
+        },
+        {
+          "en": "Green Bay. It has comfortable sofas and a garden.",
+          "level": "A2"
+        },
+        {
+          "en": "Then the Corner Café is the better choice for us.",
+          "level": "A2"
+        },
+        {
+          "en": "Deal. It's my turn to pay.",
+          "level": "A2"
+        },
+        {
+          "en": "No problem. Let's go before it gets busy.",
+          "level": "A2"
+        }
+      ]
+    },
+    {
+      "scenario": "Two cities",
+      "context": "Emma and Tom compare London with their own town.",
+      "speakerA": [
+        {
+          "en": "Have you been to London?",
+          "level": "A2"
+        },
+        {
+          "en": "Is it more expensive than our town?",
+          "level": "A2"
+        },
+        {
+          "en": "But there are more things to do.",
+          "level": "A2"
+        },
+        {
+          "en": "What about the transport?",
+          "level": "A2"
+        },
+        {
+          "en": "Is it noisier than here?",
+          "level": "A2"
+        },
+        {
+          "en": "Would you like to live there?",
+          "level": "A2"
+        },
+        {
+          "en": "I think I prefer a big city. It has more opportunities.",
+          "level": "A2"
+        },
+        {
+          "en": "Let's go together next month.",
+          "level": "A2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Yes. It's the biggest city I have ever visited.",
+          "level": "A2"
+        },
+        {
+          "en": "Much more expensive. A coffee costs almost twice as much.",
+          "level": "A2"
+        },
+        {
+          "en": "True. There are more museums, shops and parks.",
+          "level": "A2"
+        },
+        {
+          "en": "The underground is faster than driving, but it is more crowded.",
+          "level": "A2"
+        },
+        {
+          "en": "Yes, it is the noisiest place I know.",
+          "level": "A2"
+        },
+        {
+          "en": "I'd like to visit more often, but I prefer a quieter life.",
+          "level": "A2"
+        },
+        {
+          "en": "That's a fair point. Everyone has different priorities.",
+          "level": "A2"
+        },
+        {
+          "en": "Great. I'll look for cheap train tickets.",
+          "level": "A2"
+        }
+      ]
     }
-   ],
-   "speakerB": [
-    {
-     "en": "This one is newer, but it's more expensive.",
-     "level": "A2"
-    },
-    {
-     "en": "It's much better than the old one.",
-     "level": "A2"
-    },
-    {
-     "en": "Yes, but the battery is not as good.",
-     "level": "A2"
-    },
-    {
-     "en": "No, the screen is smaller, but it's brighter.",
-     "level": "A2"
-    },
-    {
-     "en": "Good choice. It's the best phone we have.",
-     "level": "A2"
-    }
-   ]
-  },
-  {
-   "scenario": "Two cities",
-   "context": "Two friends talk about travel.",
-   "speakerA": [
-    {
-     "en": "Do you prefer Paris or London?",
-     "level": "A2"
-    },
-    {
-     "en": "But London has more museums, doesn't it?",
-     "level": "A2"
-    },
-    {
-     "en": "Which city is more expensive?",
-     "level": "A2"
-    },
-    {
-     "en": "Is Paris more beautiful than London?",
-     "level": "A2"
-    },
-    {
-     "en": "I want to see both someday.",
-     "level": "A2"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "Paris. It's smaller and more relaxed.",
-     "level": "A2"
-    },
-    {
-     "en": "Yes, and the weather is colder.",
-     "level": "A2"
-    },
-    {
-     "en": "London, I think. Everything costs more there.",
-     "level": "A2"
-    },
-    {
-     "en": "I think so, but London is more exciting.",
-     "level": "A2"
-    },
-    {
-     "en": "Go in spring. The weather is better.",
-     "level": "A2"
-    }
-   ]
-  },
-  {
-   "scenario": "Bus or train?",
-   "context": "Two coworkers plan a trip.",
-   "speakerA": [
-    {
-     "en": "Is it faster to take the bus or the train?",
-     "level": "A2"
-    },
-    {
-     "en": "How much cheaper?",
-     "level": "A2"
-    },
-    {
-     "en": "Then I'll take the bus. I'm not in a hurry.",
-     "level": "A2"
-    },
-    {
-     "en": "How long is the bus trip?",
-     "level": "A2"
-    },
-    {
-     "en": "That's one hour longer, but OK.",
-     "level": "A2"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "The train is faster, but the bus is cheaper.",
-     "level": "A2"
-    },
-    {
-     "en": "The bus ticket is five dollars less.",
-     "level": "A2"
-    },
-    {
-     "en": "Good choice. The seats are more comfortable too.",
-     "level": "A2"
-    },
-    {
-     "en": "Three hours. The train takes two.",
-     "level": "A2"
-    },
-    {
-     "en": "Take a book. It's a long ride.",
-     "level": "A2"
-    }
-   ]
-  },
-  {
-   "scenario": "Two restaurants",
-   "context": "Two friends choose a place to eat.",
-   "speakerA": [
-    {
-     "en": "Is this restaurant better than the one near work?",
-     "level": "A2"
-    },
-    {
-     "en": "Which one has bigger portions?",
-     "level": "A2"
-    },
-    {
-     "en": "Wow. Then it's the best choice.",
-     "level": "A2"
-    },
-    {
-     "en": "Is the service better here, too?",
-     "level": "A2"
-    },
-    {
-     "en": "Then let's bring our colleagues next time.",
-     "level": "A2"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "The food is similar, but this one is quieter.",
-     "level": "A2"
-    },
-    {
-     "en": "This one. And it's the cheapest in town.",
-     "level": "A2"
-    },
-    {
-     "en": "I think so. Let's come here again.",
-     "level": "A2"
-    },
-    {
-     "en": "Yes, the waiters are friendlier than at the other place.",
-     "level": "A2"
-    },
-    {
-     "en": "Good idea. I'll make a reservation.",
-     "level": "A2"
-    }
-   ]
-  },
-  {
-   "scenario": "The tallest building",
-   "context": "A tourist asks a local.",
-   "speakerA": [
-    {
-     "en": "Which is the tallest building in your city?",
-     "level": "A2"
-    },
-    {
-     "en": "Is it the oldest one too?",
-     "level": "A2"
-    },
-    {
-     "en": "Which one is the most famous?",
-     "level": "A2"
-    },
-    {
-     "en": "Is the church bigger than the tower?",
-     "level": "A2"
-    },
-    {
-     "en": "Can I go to the top of the tower?",
-     "level": "A2"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "The Blue Tower. It's more than two hundred meters.",
-     "level": "A2"
-    },
-    {
-     "en": "No, the oldest is the church in the old town.",
-     "level": "A2"
-    },
-    {
-     "en": "I think the Blue Tower. Everyone takes a photo of it.",
-     "level": "A2"
-    },
-    {
-     "en": "No, the tower is much bigger. The church is smaller.",
-     "level": "A2"
-    },
-    {
-     "en": "Yes, it's the best view in the city.",
-     "level": "A2"
-    }
-   ]
-  }
- ]
+  ]
 }

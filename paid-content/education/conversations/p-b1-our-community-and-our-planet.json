@@ -147,10 +147,10 @@
   },
   {
    "scenario": "Talking about a traditional festival",
-   "context": "A student asks her friend about a festival in her culture.",
+   "context": "A student asks her friend about a festival in her town.",
    "speakerA": [
     {
-     "en": "Is there a special festival in your country, Leila? I'd love to learn about it.",
+     "en": "Is there a special festival in your town, Emily? I'd love to learn about it.",
      "level": "B1"
     },
     {
@@ -158,7 +158,7 @@
      "level": "B1"
     },
     {
-     "en": "That's a beautiful tradition. Do you have special food, too?",
+     "en": "That's a beautiful tradition. Is there special food, too?",
      "level": "B1"
     },
     {
@@ -166,21 +166,21 @@
      "level": "B1"
     },
     {
-     "en": "Thank you. Could you tell me a few Persian words to say hello?",
+     "en": "Thank you. Could you teach me a few words people say at the festival?",
      "level": "B1"
     }
    ],
    "speakerB": [
     {
-     "en": "Yes, Nowruz, the Persian New Year. It begins on the first day of spring.",
+     "en": "Yes, the Harvest Festival. It takes place in autumn, after the crops are collected.",
      "level": "B1"
     },
     {
-     "en": "We clean our houses, visit our relatives and set a special table with seven items.",
+     "en": "We decorate the square, share a big meal and listen to live music.",
      "level": "B1"
     },
     {
-     "en": "Yes, we eat rice with herbs and fish. Children usually get small gifts from the elders.",
+     "en": "Yes, we bake apple pies and fresh bread. Children usually win small prizes at the games.",
      "level": "B1"
     },
     {
@@ -188,7 +188,7 @@
      "level": "B1"
     },
     {
-     "en": "Sure. 'Salam' means hello, and 'Nowruz mobarak' means happy Nowruz.",
+     "en": "Sure. 'Cheers' is for a toast, and 'Happy harvest' is the greeting.",
      "level": "B1"
     }
    ]
@@ -198,7 +198,7 @@
    "context": "Two friends decide to help someone in their community.",
    "speakerA": [
     {
-     "en": "Have you seen Mr. Rahimi lately? He hasn't come out for a week.",
+     "en": "Have you seen Mr. Clark lately? He hasn't come out for a week.",
      "level": "B1"
     },
     {

@@ -3,336 +3,464 @@
   "scenarios": [
     {
       "scenario": "Opening a bank account",
-      "context": "A customer opens a new current account.",
+      "context": "Emma has started a part-time job and opens her first current account.",
       "speakerA": [
         {
-          "en": "Good morning. How can I help you today?",
+          "en": "Good morning. How can I help you?",
           "level": "B1"
         },
         {
-          "en": "Of course. Have you got your passport and proof of address with you?",
+          "en": "Of course. Have you brought any ID?",
           "level": "B1"
         },
         {
-          "en": "That will be fine. Do you want a debit card and online banking as well?",
+          "en": "Thank you. Do you also have proof of address?",
           "level": "B1"
         },
         {
-          "en": "No, there is no fee, but you must pay in at least five hundred pounds a month.",
+          "en": "That's fine. We have two types of account. One has no monthly fee, but no extra benefits.",
           "level": "B1"
         },
         {
-          "en": "It should arrive in about a week, and your PIN will come in a separate letter.",
+          "en": "Then this is the right one. You'll get a debit card and online banking.",
+          "level": "B1"
+        },
+        {
+          "en": "About five working days. You'll receive the PIN in a separate letter.",
+          "level": "B1"
+        },
+        {
+          "en": "Yes, you can transfer money online once your login details are activated.",
+          "level": "B1"
+        },
+        {
+          "en": "Yes, five hundred pounds a day from cash machines.",
+          "level": "B1"
+        },
+        {
+          "en": "You're welcome, Ms Hill. Welcome to the bank.",
           "level": "B1"
         }
       ],
       "speakerB": [
         {
-          "en": "I would like to open a current account, please. I have just started a new job.",
+          "en": "Hi. I've just started a part-time job, and I'd like to open a current account.",
           "level": "B1"
         },
         {
-          "en": "I have my passport, and I brought a letter from my landlord. Is that enough?",
+          "en": "Yes, I've got my passport and a letter from my employer.",
           "level": "B1"
         },
         {
-          "en": "Yes, both, please. Is there a monthly fee for this account?",
+          "en": "I've got a utility bill with my name on it.",
           "level": "B1"
         },
         {
-          "en": "That should not be a problem. When will I receive my card?",
+          "en": "I'd prefer the one with no fee. I'm just starting out.",
           "level": "B1"
         },
         {
-          "en": "Great. Thank you. Could you also explain how to use the mobile app?",
+          "en": "How long will the card take to arrive?",
+          "level": "B1"
+        },
+        {
+          "en": "Can I use the account before the card arrives?",
+          "level": "B1"
+        },
+        {
+          "en": "Great. Is there a limit on cash withdrawals?",
+          "level": "B1"
+        },
+        {
+          "en": "That's more than enough. Thank you for explaining everything.",
+          "level": "B1"
+        },
+        {
+          "en": "Thanks. I'm looking forward to using it.",
+          "level": "B1"
+        }
+      ]
+    },
+    {
+      "scenario": "Putting money aside",
+      "context": "Emma asks the adviser about a savings account.",
+      "speakerA": [
+        {
+          "en": "I'd like to ask about a savings account.",
+          "level": "B1"
+        },
+        {
+          "en": "About a hundred pounds, if possible.",
+          "level": "B1"
+        },
+        {
+          "en": "How does it work?",
+          "level": "B1"
+        },
+        {
+          "en": "What if I need the money in an emergency?",
+          "level": "B1"
+        },
+        {
+          "en": "So there's a trade-off between interest and flexibility.",
+          "level": "B1"
+        },
+        {
+          "en": "Is my money safe?",
+          "level": "B1"
+        },
+        {
+          "en": "Can I think about it and come back?",
+          "level": "B1"
+        },
+        {
+          "en": "Thank you. I'll compare the options at home.",
+          "level": "B1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Certainly. How much are you hoping to save each month?",
+          "level": "B1"
+        },
+        {
+          "en": "We have a regular saver account that pays a fixed interest rate.",
+          "level": "B1"
+        },
+        {
+          "en": "You pay in once a month, and you can't withdraw for a year.",
+          "level": "B1"
+        },
+        {
+          "en": "Then an instant-access account might suit you better, though the interest rate is lower.",
+          "level": "B1"
+        },
+        {
+          "en": "Exactly. Some customers keep both types of account.",
+          "level": "B1"
+        },
+        {
+          "en": "Yes. Deposits are protected up to a certain limit by a national scheme.",
+          "level": "B1"
+        },
+        {
+          "en": "Of course. Here's a leaflet with the current rates.",
+          "level": "B1"
+        },
+        {
+          "en": "Take your time. We're open until five.",
+          "level": "B1"
+        }
+      ]
+    },
+    {
+      "scenario": "Making a budget together",
+      "context": "Emma and Lucy plan the monthly costs for their new flat.",
+      "speakerA": [
+        {
+          "en": "Shall we make a monthly budget for the flat?",
+          "level": "B1"
+        },
+        {
+          "en": "I earn about one thousand two hundred pounds after tax.",
+          "level": "B1"
+        },
+        {
+          "en": "So together we have about two thousand one hundred.",
+          "level": "B1"
+        },
+        {
+          "en": "Then there are bills: electricity, internet and phones.",
+          "level": "B1"
+        },
+        {
+          "en": "Food is another big cost. I'd say three hundred.",
+          "level": "B1"
+        },
+        {
+          "en": "That leaves roughly eight hundred and twenty pounds.",
+          "level": "B1"
+        },
+        {
+          "en": "How about three hundred a month?",
+          "level": "B1"
+        },
+        {
+          "en": "What about fun? Cinema, eating out?",
+          "level": "B1"
+        },
+        {
+          "en": "We can review it every three months.",
+          "level": "B1"
+        },
+        {
+          "en": "I'll create a shared spreadsheet tonight.",
+          "level": "B1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Good idea. Let's start with our income.",
+          "level": "B1"
+        },
+        {
+          "en": "And I earn about nine hundred.",
+          "level": "B1"
+        },
+        {
+          "en": "Now let's list the fixed costs. Rent is seven hundred.",
+          "level": "B1"
+        },
+        {
+          "en": "About two hundred altogether.",
+          "level": "B1"
+        },
+        {
+          "en": "Transport is about eighty.",
+          "level": "B1"
+        },
+        {
+          "en": "We should put some into savings first.",
+          "level": "B1"
+        },
+        {
+          "en": "Fine. Then we'll have about five hundred for everything else.",
+          "level": "B1"
+        },
+        {
+          "en": "Let's set aside two hundred and see how it goes.",
+          "level": "B1"
+        },
+        {
+          "en": "Good. If we overspend, we'll adjust the budget.",
+          "level": "B1"
+        },
+        {
+          "en": "Perfect. That makes it easy to track.",
           "level": "B1"
         }
       ]
     },
     {
       "scenario": "Reporting a lost card",
-      "context": "A customer phones the bank after losing a debit card.",
+      "context": "Emma phones the bank after losing her debit card.",
       "speakerA": [
         {
-          "en": "Customer service. How can I help you?",
+          "en": "Hello. I'd like to report a lost card.",
           "level": "B1"
         },
         {
-          "en": "I am sorry to hear that. First, I need to check your identity. Can you tell me your date of birth?",
+          "en": "Emma Hill, born on the fourth of May.",
           "level": "B1"
         },
         {
-          "en": "I have blocked it now. I can also see two small payments after six o'clock. Do you recognise them?",
+          "en": "Yesterday evening, at a supermarket.",
           "level": "B1"
         },
         {
-          "en": "Then I will report them as suspicious. You should get the money back within a few days.",
+          "en": "No, but I haven't checked my account today.",
           "level": "B1"
         },
         {
-          "en": "We can send a new card by express post, and you can use a virtual card in the app today.",
+          "en": "That's a relief.",
+          "level": "B1"
+        },
+        {
+          "en": "Can I get a replacement?",
+          "level": "B1"
+        },
+        {
+          "en": "What should I do until then?",
+          "level": "B1"
+        },
+        {
+          "en": "Thank you for your help.",
           "level": "B1"
         }
       ],
       "speakerB": [
         {
-          "en": "I think I have lost my debit card. I last used it yesterday evening at a restaurant.",
+          "en": "I'm sorry to hear that. Can I have your name and date of birth?",
           "level": "B1"
         },
         {
-          "en": "Yes, it is the twelfth of May, nineteen ninety-four. Please block the card as soon as possible.",
+          "en": "Thank you. When did you last use the card?",
           "level": "B1"
         },
         {
-          "en": "No, I only made one payment at the restaurant. The others were not made by me.",
+          "en": "Have you noticed any payments you didn't make?",
           "level": "B1"
         },
         {
-          "en": "How can I pay for things in the meantime? I am going away this weekend.",
+          "en": "I'll check now. There's no unusual activity so far.",
           "level": "B1"
         },
         {
-          "en": "That is a relief. Thank you for acting so quickly.",
+          "en": "I'll block the card straight away, so nobody can use it.",
+          "level": "B1"
+        },
+        {
+          "en": "Yes. It'll arrive in three to five working days.",
+          "level": "B1"
+        },
+        {
+          "en": "You can use your banking app, or withdraw cash with your ID at a branch.",
+          "level": "B1"
+        },
+        {
+          "en": "You're welcome. Please keep your PIN secret.",
           "level": "B1"
         }
       ]
     },
     {
-      "scenario": "Making a budget with a partner",
-      "context": "Two people plan their monthly spending.",
+      "scenario": "Paying in instalments",
+      "context": "Emma has forgotten a payment for her laptop, and Lucy gives advice.",
       "speakerA": [
         {
-          "en": "We need to talk about our money. We seem to spend more than we earn.",
+          "en": "Have you paid your laptop instalment yet?",
           "level": "B1"
         },
         {
-          "en": "That is far too much. If we cooked at home more often, we could save at least two hundred.",
+          "en": "Will they charge you a late fee?",
           "level": "B1"
         },
         {
-          "en": "I think we pay too much for the gym. I have only gone twice this month.",
+          "en": "You should check it today.",
           "level": "B1"
         },
         {
-          "en": "How much do we want to save every month? I was thinking of three hundred pounds.",
+          "en": "What does it say?",
           "level": "B1"
         },
         {
-          "en": "I will make a list on my laptop tonight, and we can look at it together at the weekend.",
+          "en": "Can you pay today?",
+          "level": "B1"
+        },
+        {
+          "en": "Maybe you could set up an automatic payment.",
+          "level": "B1"
+        },
+        {
+          "en": "Then it will leave your account every month.",
+          "level": "B1"
+        },
+        {
+          "en": "A reminder text can help with that.",
           "level": "B1"
         }
       ],
       "speakerB": [
         {
-          "en": "I agree. I counted everything last month, and we spent four hundred pounds on eating out.",
+          "en": "No, I forgot. It was due last Friday.",
           "level": "B1"
         },
         {
-          "en": "Good idea. What about the other things, like the phone and the gym?",
+          "en": "Probably, but I haven't looked at the email yet.",
           "level": "B1"
         },
         {
-          "en": "Then let us cancel it. We could use that money for our holiday fund instead.",
+          "en": "Yes. I'll log in to the app now.",
           "level": "B1"
         },
         {
-          "en": "That is possible if we are careful. We should also check our bills for anything we do not need.",
+          "en": "A fee of ten pounds, and the payment is five days late.",
           "level": "B1"
         },
         {
-          "en": "Perfect. It will be easier once we can see everything in one place.",
-          "level": "B1"
-        }
-      ]
-    },
-    {
-      "scenario": "Asking about a savings account",
-      "context": "A customer talks to a bank adviser about saving money.",
-      "speakerA": [
-        {
-          "en": "Hello. I would like some advice about saving money. I have about three thousand pounds.",
+          "en": "Yes. I'll transfer it now.",
           "level": "B1"
         },
         {
-          "en": "I would like to buy a car in two years, but I might need the money earlier in an emergency.",
+          "en": "That would be useful. I keep forgetting dates.",
           "level": "B1"
         },
         {
-          "en": "What is the interest rate? And how often do you pay the interest?",
+          "en": "I must make sure there's enough money in my account.",
           "level": "B1"
         },
         {
-          "en": "What if I put in more money every month? Does the rate change?",
-          "level": "B1"
-        },
-        {
-          "en": "That sounds good. What documents do I need to open the account?",
-          "level": "B1"
-        }
-      ],
-      "speakerB": [
-        {
-          "en": "Certainly. Are you saving for something special, or would you like the money to be available at any time?",
-          "level": "B1"
-        },
-        {
-          "en": "In that case, an easy-access account would suit you. The interest rate is lower, but you can take your money out whenever you want.",
-          "level": "B1"
-        },
-        {
-          "en": "It is three per cent a year, and it is paid once a month, directly into the account.",
-          "level": "B1"
-        },
-        {
-          "en": "No, but you can add up to five hundred pounds a month without any fee.",
-          "level": "B1"
-        },
-        {
-          "en": "Just your ID and your current account details. We can set it up in ten minutes.",
+          "en": "Good idea. I'll turn on the alerts.",
           "level": "B1"
         }
       ]
     },
     {
       "scenario": "Sending money abroad",
-      "context": "A customer asks how to send money to a relative.",
+      "context": "Emma wants to send money to her cousin in Canada.",
       "speakerA": [
         {
-          "en": "Hi. I need to send some money to my sister in Italy. What is the best way?",
+          "en": "Hello. I'd like to send money to my cousin in Canada.",
           "level": "B1"
         },
         {
-          "en": "That is a bit expensive. Is there a cheaper way?",
+          "en": "I have her account number and the name of the bank.",
           "level": "B1"
         },
         {
-          "en": "Are they safe? I have never used one before.",
+          "en": "I don't have those. Is there another way?",
           "level": "B1"
         },
         {
-          "en": "What details do I need from my sister?",
+          "en": "OK. How long will the transfer take?",
           "level": "B1"
         },
         {
-          "en": "I see. Is there a limit on how much I can send?",
+          "en": "Is there a fee?",
+          "level": "B1"
+        },
+        {
+          "en": "Is it cheaper to send it online?",
+          "level": "B1"
+        },
+        {
+          "en": "Then I'll do it online. Can you show me how?",
+          "level": "B1"
+        },
+        {
+          "en": "What about the exchange rate?",
+          "level": "B1"
+        },
+        {
+          "en": "Perfect. Thank you very much.",
           "level": "B1"
         }
       ],
       "speakerB": [
         {
-          "en": "You can do a bank transfer, but there is a fee of ten pounds, and it takes two or three days.",
+          "en": "Of course. Do you have her bank details?",
           "level": "B1"
         },
         {
-          "en": "You could use an online money transfer service. They are usually faster and cost less.",
+          "en": "For international transfers we also need the IBAN and the BIC.",
           "level": "B1"
         },
         {
-          "en": "Yes, if you choose a well-known company that is registered with the authorities. Check the reviews first.",
+          "en": "You can ask her to send them by message.",
           "level": "B1"
         },
         {
-          "en": "Her full name, her IBAN and the bank's BIC code. If one detail is wrong, the money may be returned.",
+          "en": "Usually one to three working days.",
           "level": "B1"
         },
         {
-          "en": "For most services it is several thousand pounds a day, so it should not be a problem.",
-          "level": "B1"
-        }
-      ]
-    },
-    {
-      "scenario": "Overdue instalments",
-      "context": "Two friends talk about a late loan payment.",
-      "speakerA": [
-        {
-          "en": "Have you paid the overdue instalments on your loan yet?",
+          "en": "Yes, it costs fifteen pounds for each transfer.",
           "level": "B1"
         },
         {
-          "en": "You should contact the bank before they contact you. Many banks will agree a plan if you explain the problem.",
+          "en": "It's ten pounds online, so slightly cheaper.",
           "level": "B1"
         },
         {
-          "en": "Often, yes. They would rather receive the money late than not at all.",
+          "en": "Certainly. Open the app and choose 'Send money abroad'.",
           "level": "B1"
         },
         {
-          "en": "Explain that your salary was late, say when you can pay, and ask them to remove or reduce the penalty.",
+          "en": "The app shows the rate before you confirm.",
           "level": "B1"
         },
         {
-          "en": "If you can, that's best, because the interest keeps growing every day.",
-          "level": "B1"
-        }
-      ],
-      "speakerB": [
-        {
-          "en": "Not yet. I missed two payments when my salary was delayed, and I'm worried about the late fees.",
-          "level": "B1"
-        },
-        {
-          "en": "Would they really do that?",
-          "level": "B1"
-        },
-        {
-          "en": "What should I say?",
-          "level": "B1"
-        },
-        {
-          "en": "That makes sense. Should I pay everything at once?",
-          "level": "B1"
-        },
-        {
-          "en": "I'll transfer it tomorrow and call the bank this afternoon to ask about the fees.",
-          "level": "B1"
-        }
-      ]
-    },
-    {
-      "scenario": "Choosing a savings account",
-      "context": "A customer talks to a bank adviser.",
-      "speakerA": [
-        {
-          "en": "I've saved a little money and I don't want to leave it in my current account. What's the interest rate on savings?",
-          "level": "B1"
-        },
-        {
-          "en": "Is that good?",
-          "level": "B1"
-        },
-        {
-          "en": "Are there accounts with higher rates?",
-          "level": "B1"
-        },
-        {
-          "en": "I might need some of it in an emergency.",
-          "level": "B1"
-        },
-        {
-          "en": "That sounds like a sensible split. Is my money safe?",
-          "level": "B1"
-        }
-      ],
-      "speakerB": [
-        {
-          "en": "It depends on the account. At the moment it's around three percent for a standard savings account.",
-          "level": "B1"
-        },
-        {
-          "en": "It's not bad, but check the inflation rate. If prices rise faster than your interest, your money loses value.",
-          "level": "B1"
-        },
-        {
-          "en": "Yes, fixed-term accounts pay more, but you can't withdraw the money for a set period, such as one year.",
-          "level": "B1"
-        },
-        {
-          "en": "Then keep an emergency fund in an easy-access account and put the rest in a fixed-term one.",
-          "level": "B1"
-        },
-        {
-          "en": "In most countries, deposits are protected by law up to a certain limit. I can give you the details.",
+          "en": "You're welcome. Check every detail before you press send.",
           "level": "B1"
         }
       ]

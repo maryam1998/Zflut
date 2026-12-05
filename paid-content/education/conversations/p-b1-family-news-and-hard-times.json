@@ -6,7 +6,7 @@
       "context": "Two cousins talk after hearing that a relative had an accident.",
       "speakerA": [
         {
-          "en": "Have you heard about Hamid? He was in a car accident yesterday.",
+          "en": "Have you heard about Ryan? He was in a car accident yesterday.",
           "level": "B1"
         },
         {
@@ -51,10 +51,10 @@
     },
     {
       "scenario": "Visiting him in hospital",
-      "context": "Two relatives visit Hamid in hospital.",
+      "context": "Two relatives visit Ryan in hospital.",
       "speakerA": [
         {
-          "en": "Hello, Hamid. How are you feeling today?",
+          "en": "Hello, Ryan. How are you feeling today?",
           "level": "B1"
         },
         {
@@ -158,7 +158,7 @@
           "level": "B1"
         },
         {
-          "en": "May God give you patience. Have you asked your brothers to help?",
+          "en": "I hope things get easier soon. Have you asked your brothers to help?",
           "level": "B1"
         },
         {
@@ -198,7 +198,7 @@
       "context": "Two colleagues talk about a coworker's family.",
       "speakerA": [
         {
-          "en": "Did you hear that Reza's brother had an accident?",
+          "en": "Did you hear that Jack's brother had an accident?",
           "level": "B1"
         },
         {
@@ -224,7 +224,7 @@
           "level": "B1"
         },
         {
-          "en": "I'm so sorry. Reza must be very worried.",
+          "en": "I'm so sorry. Jack must be very worried.",
           "level": "B1"
         },
         {

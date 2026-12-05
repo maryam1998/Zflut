@@ -3,7 +3,7 @@
   "scenarios": [
     {
       "scenario": "How much is it?",
-      "context": "A customer asks the price of a jacket.",
+      "context": "Emma buys her first jacket with her own money.",
       "speakerA": [
         {
           "en": "Hello. Can I help you?",
@@ -22,7 +22,19 @@
           "level": "A2"
         },
         {
-          "en": "Of course. Please put your card in the machine.",
+          "en": "Would you like a bag?",
+          "level": "A2"
+        },
+        {
+          "en": "Of course. Please count the money on the counter.",
+          "level": "A2"
+        },
+        {
+          "en": "That is exactly right. Here is your receipt.",
+          "level": "A2"
+        },
+        {
+          "en": "Congratulations. Enjoy it!",
           "level": "A2"
         }
       ],
@@ -40,203 +52,367 @@
           "level": "A2"
         },
         {
-          "en": "It fits well. I will take it. Can I pay by card?",
+          "en": "It fits well. I will take it.",
           "level": "A2"
         },
         {
-          "en": "Thank you. Can I have a receipt, please?",
-          "level": "A2"
-        }
-      ]
-    },
-    {
-      "scenario": "Paying in cash and getting change",
-      "context": "A customer buys lunch at a café.",
-      "speakerA": [
-        {
-          "en": "Good afternoon. What would you like?",
+          "en": "No, thank you. I saved thirty pounds. Can I pay in cash?",
           "level": "A2"
         },
         {
-          "en": "That is six pounds fifty, please.",
+          "en": "Here you are. Ten, twenty, thirty pounds.",
           "level": "A2"
         },
         {
-          "en": "No problem. Here is your change: three pounds fifty.",
+          "en": "Thank you. This is my first jacket from my own money!",
           "level": "A2"
         },
         {
-          "en": "Yes, we make it every morning. Would you like a bag?",
-          "level": "A2"
-        },
-        {
-          "en": "Great. Please take a seat. I will bring your food.",
-          "level": "A2"
-        }
-      ],
-      "speakerB": [
-        {
-          "en": "A cheese sandwich and an orange juice, please.",
-          "level": "A2"
-        },
-        {
-          "en": "Here is ten pounds. Sorry, I do not have smaller money.",
-          "level": "A2"
-        },
-        {
-          "en": "Thank you. Is the juice fresh?",
-          "level": "A2"
-        },
-        {
-          "en": "No, thanks. I have my own bag.",
-          "level": "A2"
-        },
-        {
-          "en": "Thank you. How much is a coffee, please? Maybe I want one later.",
-          "level": "A2"
-        }
-      ]
-    },
-    {
-      "scenario": "Asking for a discount",
-      "context": "A shopper asks about a sale at a shoe shop.",
-      "speakerA": [
-        {
-          "en": "Can I help you with anything?",
-          "level": "A2"
-        },
-        {
-          "en": "Yes, but only the brown ones. The black ones are not in the sale.",
-          "level": "A2"
-        },
-        {
-          "en": "They were eighty pounds. Now they are forty pounds.",
-          "level": "A2"
-        },
-        {
-          "en": "Let me check. Yes, we have one pair left.",
-          "level": "A2"
-        },
-        {
-          "en": "Sorry, you cannot use two offers together. But you can get a free pair of socks.",
-          "level": "A2"
-        }
-      ],
-      "speakerB": [
-        {
-          "en": "Yes. These shoes have a sign: fifty per cent off. Is that right?",
-          "level": "A2"
-        },
-        {
-          "en": "What is the price of the brown ones now?",
-          "level": "A2"
-        },
-        {
-          "en": "That is a good price. Do you have size forty-one?",
-          "level": "A2"
-        },
-        {
-          "en": "Can I get a student discount as well?",
-          "level": "A2"
-        },
-        {
-          "en": "That is nice. I will take the shoes, please.",
+          "en": "Thanks. Goodbye!",
           "level": "A2"
         }
       ]
     },
     {
       "scenario": "Saving money and spending too much",
-      "context": "Two friends talk about their money.",
+      "context": "Emma and Tom talk about pocket money.",
       "speakerA": [
         {
-          "en": "I have no money left, and it is only the twentieth of the month.",
+          "en": "Did you buy those trainers, Tom?",
           "level": "A2"
         },
         {
-          "en": "Clothes, mostly. And I eat out a lot. How about you?",
+          "en": "Sixty pounds? That is a lot.",
           "level": "A2"
         },
         {
-          "en": "That is a good idea. How do you save?",
+          "en": "How much do you get each week?",
           "level": "A2"
         },
         {
-          "en": "Maybe I should do that. Can you show me how?",
+          "en": "I get eight, and I try to save two.",
           "level": "A2"
         },
         {
-          "en": "Thanks. I need to stop buying coffee every day.",
+          "en": "I put two pounds in my jar every Friday.",
+          "level": "A2"
+        },
+        {
+          "en": "I buy one snack and save the rest.",
+          "level": "A2"
+        },
+        {
+          "en": "Write down what you spend each day.",
+          "level": "A2"
+        },
+        {
+          "en": "Then you will see where your money goes.",
           "level": "A2"
         }
       ],
       "speakerB": [
         {
-          "en": "What did you spend it on?",
+          "en": "Yes, but they cost sixty pounds.",
           "level": "A2"
         },
         {
-          "en": "I try to save fifty pounds every month. I want to buy a new laptop.",
+          "en": "I know. Now I have only five pounds left.",
           "level": "A2"
         },
         {
-          "en": "I write down everything I buy. It helps me spend less.",
+          "en": "I get ten pounds from my parents.",
           "level": "A2"
         },
         {
-          "en": "Sure. There is a free app for it. I will send you the name.",
+          "en": "How do you do that?",
           "level": "A2"
         },
         {
-          "en": "Yes! That alone costs about sixty pounds a month.",
+          "en": "But then you cannot buy snacks.",
+          "level": "A2"
+        },
+        {
+          "en": "Maybe I should do the same.",
+          "level": "A2"
+        },
+        {
+          "en": "That is a good idea. I will start tomorrow.",
+          "level": "A2"
+        },
+        {
+          "en": "Thanks, Emma. You are a good friend.",
           "level": "A2"
         }
       ]
     },
     {
       "scenario": "Splitting the bill with friends",
-      "context": "Friends pay for a meal together.",
+      "context": "Emma, Tom and Lucy work out who owes what at a café.",
       "speakerA": [
         {
-          "en": "Can we have the bill, please?",
+          "en": "The bill is twenty-four pounds.",
           "level": "A2"
         },
         {
-          "en": "There are four of us. How much is that for each person?",
+          "en": "I only had a sandwich and a glass of water.",
           "level": "A2"
         },
         {
-          "en": "I only have a card. Is that OK?",
+          "en": "Should we pay for what we ate?",
           "level": "A2"
         },
         {
-          "en": "I did not eat a dessert. Can I pay a little less?",
+          "en": "That is five pounds. And Lucy had cake.",
           "level": "A2"
         },
         {
-          "en": "All right. I will leave a tip. Is two pounds enough?",
+          "en": "That is nine pounds for Lucy.",
+          "level": "A2"
+        },
+        {
+          "en": "Five, nine and ten. That is twenty-four.",
+          "level": "A2"
+        },
+        {
+          "en": "Let's pay the exact amounts, then.",
+          "level": "A2"
+        },
+        {
+          "en": "Next time I will pay for the cake.",
           "level": "A2"
         }
       ],
       "speakerB": [
         {
-          "en": "Here you are. The total is seventy-two pounds.",
+          "en": "There are three of us. That is eight pounds each.",
           "level": "A2"
         },
         {
-          "en": "Eighteen pounds each. Does everyone have the money?",
+          "en": "And I had a pizza and a juice.",
           "level": "A2"
         },
         {
-          "en": "Yes, you can pay by card. I will pay in cash.",
+          "en": "Let's check. Emma's sandwich was four pounds and the water was one.",
           "level": "A2"
         },
         {
-          "en": "Okay, but it is only three pounds. Let us just split it equally.",
+          "en": "Yes. My salad was six pounds and the cake was three.",
           "level": "A2"
         },
         {
-          "en": "That is fine. Thank you, everyone. It was a lovely evening.",
+          "en": "Then Tom's pizza and juice come to ten.",
+          "level": "A2"
+        },
+        {
+          "en": "Perfect. Everything matches.",
+          "level": "A2"
+        },
+        {
+          "en": "Good idea. It is fair for everybody.",
+          "level": "A2"
+        },
+        {
+          "en": "Thank you, Lucy. That is kind.",
+          "level": "A2"
+        }
+      ]
+    },
+    {
+      "scenario": "I lost my wallet",
+      "context": "Emma goes back to the café to look for her wallet.",
+      "speakerA": [
+        {
+          "en": "Excuse me. I think I lost my wallet.",
+          "level": "A2"
+        },
+        {
+          "en": "I paid for lunch here, at the café.",
+          "level": "A2"
+        },
+        {
+          "en": "It is small and black. It has twenty pounds inside.",
+          "level": "A2"
+        },
+        {
+          "en": "Is this it?",
+          "level": "A2"
+        },
+        {
+          "en": "Please check the money.",
+          "level": "A2"
+        },
+        {
+          "en": "You were lucky.",
+          "level": "A2"
+        },
+        {
+          "en": "Good idea. Have a nice afternoon.",
+          "level": "A2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "When did you have it last?",
+          "level": "A2"
+        },
+        {
+          "en": "What does it look like?",
+          "level": "A2"
+        },
+        {
+          "en": "Let me check the lost property box.",
+          "level": "A2"
+        },
+        {
+          "en": "Yes, that is it! Thank you so much.",
+          "level": "A2"
+        },
+        {
+          "en": "Twenty pounds, and my school card is here too.",
+          "level": "A2"
+        },
+        {
+          "en": "Yes. Next time I will keep it in a zipped pocket.",
+          "level": "A2"
+        },
+        {
+          "en": "You too. Goodbye!",
+          "level": "A2"
+        }
+      ]
+    },
+    {
+      "scenario": "Asking for a discount",
+      "context": "Emma asks about a mark on a pair of sale shoes.",
+      "speakerA": [
+        {
+          "en": "Excuse me. Is this the sale price?",
+          "level": "A2"
+        },
+        {
+          "en": "These shoes were fifty pounds.",
+          "level": "A2"
+        },
+        {
+          "en": "The left shoe has a small mark.",
+          "level": "A2"
+        },
+        {
+          "en": "Can you give me a discount?",
+          "level": "A2"
+        },
+        {
+          "en": "So that is thirty pounds?",
+          "level": "A2"
+        },
+        {
+          "en": "Can I pay by card?",
+          "level": "A2"
+        },
+        {
+          "en": "Would you like a receipt?",
+          "level": "A2"
+        },
+        {
+          "en": "You can return them within fourteen days.",
+          "level": "A2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Yes. Everything on this shelf is thirty per cent off.",
+          "level": "A2"
+        },
+        {
+          "en": "Now they are thirty-five pounds.",
+          "level": "A2"
+        },
+        {
+          "en": "Let me see. Yes, there is a mark.",
+          "level": "A2"
+        },
+        {
+          "en": "I can take off five more pounds.",
+          "level": "A2"
+        },
+        {
+          "en": "Yes, thirty pounds.",
+          "level": "A2"
+        },
+        {
+          "en": "Of course. Please enter your PIN.",
+          "level": "A2"
+        },
+        {
+          "en": "Yes, please. I may need it to return them.",
+          "level": "A2"
+        },
+        {
+          "en": "Great. Thank you for your help.",
+          "level": "A2"
+        }
+      ]
+    },
+    {
+      "scenario": "Money in another country",
+      "context": "Emma changes pounds into euros before a school trip.",
+      "speakerA": [
+        {
+          "en": "Hello. I would like to change some money.",
+          "level": "A2"
+        },
+        {
+          "en": "I have a hundred pounds. I need euros.",
+          "level": "A2"
+        },
+        {
+          "en": "So how many euros will I get?",
+          "level": "A2"
+        },
+        {
+          "en": "How big is the fee?",
+          "level": "A2"
+        },
+        {
+          "en": "Then I get a hundred and twelve euros.",
+          "level": "A2"
+        },
+        {
+          "en": "Can I have some small notes?",
+          "level": "A2"
+        },
+        {
+          "en": "Thank you. Should I pay by card or cash there?",
+          "level": "A2"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Of course. Which currency do you have?",
+          "level": "A2"
+        },
+        {
+          "en": "Today one pound is one euro and fifteen cents.",
+          "level": "A2"
+        },
+        {
+          "en": "A hundred and fifteen euros, minus a small fee.",
+          "level": "A2"
+        },
+        {
+          "en": "It is three euros.",
+          "level": "A2"
+        },
+        {
+          "en": "That is right. Please sign here.",
+          "level": "A2"
+        },
+        {
+          "en": "Yes. Here are tens and fives.",
+          "level": "A2"
+        },
+        {
+          "en": "Cards are common, but small shops often prefer cash.",
           "level": "A2"
         }
       ]

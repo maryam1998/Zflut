@@ -1,245 +1,325 @@
 {
- "topic": "Big and Small",
- "scenarios": [
-  {
-   "scenario": "Big or small?",
-   "context": "Two children look at animals.",
-   "speakerA": [
+  "topic": "Big and Small",
+  "scenarios": [
     {
-     "en": "Look at the elephant. It's big.",
-     "level": "A1"
+      "scenario": "Two pets",
+      "context": "Emma and Tom talk about their pets.",
+      "speakerA": [
+        {
+          "en": "I have a dog. He is big.",
+          "level": "A1"
+        },
+        {
+          "en": "What is her name?",
+          "level": "A1"
+        },
+        {
+          "en": "How old is Coco?",
+          "level": "A1"
+        },
+        {
+          "en": "Max is five. He is old.",
+          "level": "A1"
+        },
+        {
+          "en": "Max can run fast.",
+          "level": "A1"
+        },
+        {
+          "en": "I love my big dog.",
+          "level": "A1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I have a cat. She is small.",
+          "level": "A1"
+        },
+        {
+          "en": "Her name is Coco.",
+          "level": "A1"
+        },
+        {
+          "en": "She is two. How old is your dog?",
+          "level": "A1"
+        },
+        {
+          "en": "Coco is young.",
+          "level": "A1"
+        },
+        {
+          "en": "Coco can run fast, too.",
+          "level": "A1"
+        },
+        {
+          "en": "I love my small cat.",
+          "level": "A1"
+        }
+      ]
     },
     {
-     "en": "Is the cat big or small?",
-     "level": "A1"
+      "scenario": "Two balls",
+      "context": "Emma and Tom look at two balls.",
+      "speakerA": [
+        {
+          "en": "Look at the balls.",
+          "level": "A1"
+        },
+        {
+          "en": "The red ball is big.",
+          "level": "A1"
+        },
+        {
+          "en": "Which ball do you like?",
+          "level": "A1"
+        },
+        {
+          "en": "I like the small ball.",
+          "level": "A1"
+        },
+        {
+          "en": "Throw the red ball to me.",
+          "level": "A1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I see a red ball and a blue ball.",
+          "level": "A1"
+        },
+        {
+          "en": "The blue ball is small.",
+          "level": "A1"
+        },
+        {
+          "en": "I like the big ball.",
+          "level": "A1"
+        },
+        {
+          "en": "Let's play with both.",
+          "level": "A1"
+        },
+        {
+          "en": "Here you go!",
+          "level": "A1"
+        }
+      ]
     },
     {
-     "en": "The horse is bigger than the dog.",
-     "level": "A1"
+      "scenario": "Big room, small room",
+      "context": "Tom asks about Emma's room.",
+      "speakerA": [
+        {
+          "en": "Is your room big?",
+          "level": "A1"
+        },
+        {
+          "en": "What is in your room?",
+          "level": "A1"
+        },
+        {
+          "en": "Is the living room big?",
+          "level": "A1"
+        },
+        {
+          "en": "Where do you play?",
+          "level": "A1"
+        },
+        {
+          "en": "Is your bed big or small?",
+          "level": "A1"
+        },
+        {
+          "en": "Can I see your room?",
+          "level": "A1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "No, my room is small.",
+          "level": "A1"
+        },
+        {
+          "en": "A bed, a desk and a lamp.",
+          "level": "A1"
+        },
+        {
+          "en": "Yes, it is very big.",
+          "level": "A1"
+        },
+        {
+          "en": "I play in the big room.",
+          "level": "A1"
+        },
+        {
+          "en": "My bed is small, but it is soft.",
+          "level": "A1"
+        },
+        {
+          "en": "Yes. Come in!",
+          "level": "A1"
+        }
+      ]
     },
     {
-     "en": "Is the lion big?",
-     "level": "A1"
+      "scenario": "Hot and cold",
+      "context": "Emma and Tom talk about the weather.",
+      "speakerA": [
+        {
+          "en": "Is it hot today?",
+          "level": "A1"
+        },
+        {
+          "en": "Is it cold in winter?",
+          "level": "A1"
+        },
+        {
+          "en": "Do you like summer?",
+          "level": "A1"
+        },
+        {
+          "en": "I like winter. I play in the snow.",
+          "level": "A1"
+        },
+        {
+          "en": "Let's have a cold drink.",
+          "level": "A1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Yes, it is very hot.",
+          "level": "A1"
+        },
+        {
+          "en": "Yes, it is very cold.",
+          "level": "A1"
+        },
+        {
+          "en": "Yes. I swim in summer.",
+          "level": "A1"
+        },
+        {
+          "en": "That sounds fun!",
+          "level": "A1"
+        },
+        {
+          "en": "Good idea. I am hot.",
+          "level": "A1"
+        }
+      ]
     },
     {
-     "en": "Is the bird big or small?",
-     "level": "A1"
+      "scenario": "Apple or banana?",
+      "context": "Emma shares a snack with Tom.",
+      "speakerA": [
+        {
+          "en": "Do you want an apple or a banana?",
+          "level": "A1"
+        },
+        {
+          "en": "The apple is red.",
+          "level": "A1"
+        },
+        {
+          "en": "Is the apple big or small?",
+          "level": "A1"
+        },
+        {
+          "en": "The banana is long.",
+          "level": "A1"
+        },
+        {
+          "en": "Can I have half an apple?",
+          "level": "A1"
+        },
+        {
+          "en": "Thank you. It is yummy.",
+          "level": "A1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "I want a banana, please.",
+          "level": "A1"
+        },
+        {
+          "en": "The banana is yellow.",
+          "level": "A1"
+        },
+        {
+          "en": "It is big.",
+          "level": "A1"
+        },
+        {
+          "en": "It is sweet, too.",
+          "level": "A1"
+        },
+        {
+          "en": "Yes. Here you are.",
+          "level": "A1"
+        },
+        {
+          "en": "I like both.",
+          "level": "A1"
+        }
+      ]
+    },
+    {
+      "scenario": "Big city, small town",
+      "context": "Tom lives in a small town, and Emma asks about it.",
+      "speakerA": [
+        {
+          "en": "Do you live in a big city?",
+          "level": "A1"
+        },
+        {
+          "en": "Is your town quiet?",
+          "level": "A1"
+        },
+        {
+          "en": "The city has many cars.",
+          "level": "A1"
+        },
+        {
+          "en": "The buildings are tall.",
+          "level": "A1"
+        },
+        {
+          "en": "Do you like the city?",
+          "level": "A1"
+        },
+        {
+          "en": "Let's visit each other.",
+          "level": "A1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "No, I live in a small town.",
+          "level": "A1"
+        },
+        {
+          "en": "Yes, it is very quiet.",
+          "level": "A1"
+        },
+        {
+          "en": "My town has a few cars.",
+          "level": "A1"
+        },
+        {
+          "en": "My house is small, but it has a garden.",
+          "level": "A1"
+        },
+        {
+          "en": "I like it, but I like my town more.",
+          "level": "A1"
+        },
+        {
+          "en": "Yes. Come to my town!",
+          "level": "A1"
+        }
+      ]
     }
-   ],
-   "speakerB": [
-    {
-     "en": "Yes. And the mouse is small.",
-     "level": "A1"
-    },
-    {
-     "en": "It's small. The dog is bigger.",
-     "level": "A1"
-    },
-    {
-     "en": "Yes. It's very big.",
-     "level": "A1"
-    },
-    {
-     "en": "Yes, the lion is very big.",
-     "level": "A1"
-    },
-    {
-     "en": "It's small.",
-     "level": "A1"
-    }
-   ]
-  },
-  {
-   "scenario": "Long and short",
-   "context": "Two children compare pencils.",
-   "speakerA": [
-    {
-     "en": "My pencil is long.",
-     "level": "A1"
-    },
-    {
-     "en": "Can I see?",
-     "level": "A1"
-    },
-    {
-     "en": "Yours is longer.",
-     "level": "A1"
-    },
-    {
-     "en": "Can I draw with your pencil?",
-     "level": "A1"
-    },
-    {
-     "en": "Look! A long line and a short line.",
-     "level": "A1"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "My pencil is short.",
-     "level": "A1"
-    },
-    {
-     "en": "Here you are.",
-     "level": "A1"
-    },
-    {
-     "en": "Yes. Mine is new.",
-     "level": "A1"
-    },
-    {
-     "en": "Yes. Draw a long line.",
-     "level": "A1"
-    },
-    {
-     "en": "Very good!",
-     "level": "A1"
-    }
-   ]
-  },
-  {
-   "scenario": "Fast and slow",
-   "context": "Children watch animals run.",
-   "speakerA": [
-    {
-     "en": "The rabbit is fast.",
-     "level": "A1"
-    },
-    {
-     "en": "I can run fast.",
-     "level": "A1"
-    },
-    {
-     "en": "Yes, I can. Look!",
-     "level": "A1"
-    },
-    {
-     "en": "Is the snail fast or slow?",
-     "level": "A1"
-    },
-    {
-     "en": "Who is faster, you or me?",
-     "level": "A1"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "The turtle is slow.",
-     "level": "A1"
-    },
-    {
-     "en": "Can you walk slowly?",
-     "level": "A1"
-    },
-    {
-     "en": "Good job!",
-     "level": "A1"
-    },
-    {
-     "en": "It's very slow.",
-     "level": "A1"
-    },
-    {
-     "en": "I think you are faster.",
-     "level": "A1"
-    }
-   ]
-  },
-  {
-   "scenario": "Hot and cold",
-   "context": "A child touches a cup.",
-   "speakerA": [
-    {
-     "en": "Be careful. The tea is hot.",
-     "level": "A1"
-    },
-    {
-     "en": "The water is cold.",
-     "level": "A1"
-    },
-    {
-     "en": "Yes. It's not hot. It's warm.",
-     "level": "A1"
-    },
-    {
-     "en": "Is the soup hot or cold?",
-     "level": "A1"
-    },
-    {
-     "en": "Can I have a cold juice?",
-     "level": "A1"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "And the water?",
-     "level": "A1"
-    },
-    {
-     "en": "Can I have warm milk?",
-     "level": "A1"
-    },
-    {
-     "en": "Thank you.",
-     "level": "A1"
-    },
-    {
-     "en": "It's hot. Wait a minute.",
-     "level": "A1"
-    },
-    {
-     "en": "Yes, here you are.",
-     "level": "A1"
-    }
-   ]
-  },
-  {
-   "scenario": "Old and new",
-   "context": "Two children compare shoes.",
-   "speakerA": [
-    {
-     "en": "I have new shoes.",
-     "level": "A1"
-    },
-    {
-     "en": "Your shoes are old.",
-     "level": "A1"
-    },
-    {
-     "en": "They are still good.",
-     "level": "A1"
-    },
-    {
-     "en": "Do you want new shoes?",
-     "level": "A1"
-    },
-    {
-     "en": "Old shoes are soft.",
-     "level": "A1"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "They are nice!",
-     "level": "A1"
-    },
-    {
-     "en": "Yes, my shoes are old.",
-     "level": "A1"
-    },
-    {
-     "en": "Yes. I like them.",
-     "level": "A1"
-    },
-    {
-     "en": "Yes, but I like these, too.",
-     "level": "A1"
-    },
-    {
-     "en": "Yes, they are.",
-     "level": "A1"
-    }
-   ]
-  }
- ]
+  ]
 }

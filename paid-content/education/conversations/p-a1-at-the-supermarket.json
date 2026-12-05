@@ -1,245 +1,301 @@
 {
- "topic": "At the Supermarket",
- "scenarios": [
-  {
-   "scenario": "Let's buy milk",
-   "context": "A child shops with Mom.",
-   "speakerA": [
+  "topic": "At the Supermarket",
+  "scenarios": [
     {
-     "en": "Mom, we need milk.",
-     "level": "A1"
+      "scenario": "Let's buy milk",
+      "context": "Emma shops with Mum and pays for the milk.",
+      "speakerA": [
+        {
+          "en": "Emma, we need milk.",
+          "level": "A1"
+        },
+        {
+          "en": "How much is it?",
+          "level": "A1"
+        },
+        {
+          "en": "Good. Let's pay.",
+          "level": "A1"
+        },
+        {
+          "en": "Yes. Here is a pound coin.",
+          "level": "A1"
+        },
+        {
+          "en": "Well done, Emma.",
+          "level": "A1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Here is the milk, Mum.",
+          "level": "A1"
+        },
+        {
+          "en": "It is one pound.",
+          "level": "A1"
+        },
+        {
+          "en": "Can I give the money?",
+          "level": "A1"
+        },
+        {
+          "en": "Thank you, Mum.",
+          "level": "A1"
+        },
+        {
+          "en": "Now we have milk.",
+          "level": "A1"
+        }
+      ]
     },
     {
-     "en": "Look! It's over there.",
-     "level": "A1"
+      "scenario": "The coin jar",
+      "context": "Emma gets her change and wants to save it.",
+      "speakerA": [
+        {
+          "en": "Here is your change, Emma.",
+          "level": "A1"
+        },
+        {
+          "en": "It is twenty pence.",
+          "level": "A1"
+        },
+        {
+          "en": "Yes. Put it in your jar at home.",
+          "level": "A1"
+        },
+        {
+          "en": "Small coins are important.",
+          "level": "A1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "How much is it?",
+          "level": "A1"
+        },
+        {
+          "en": "Can I keep it?",
+          "level": "A1"
+        },
+        {
+          "en": "I like my coin jar.",
+          "level": "A1"
+        },
+        {
+          "en": "I will save a lot of coins.",
+          "level": "A1"
+        }
+      ]
     },
     {
-     "en": "Here you are, Mom.",
-     "level": "A1"
+      "scenario": "Who pays?",
+      "context": "Dad and Emma are at the checkout.",
+      "speakerA": [
+        {
+          "en": "Who pays today?",
+          "level": "A1"
+        },
+        {
+          "en": "Does Dad have money?",
+          "level": "A1"
+        },
+        {
+          "en": "Can I pay with a card?",
+          "level": "A1"
+        },
+        {
+          "en": "OK. I will carry the bag.",
+          "level": "A1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Dad pays today.",
+          "level": "A1"
+        },
+        {
+          "en": "Yes, he has a card.",
+          "level": "A1"
+        },
+        {
+          "en": "No. Cards are for adults.",
+          "level": "A1"
+        },
+        {
+          "en": "Thank you, Emma.",
+          "level": "A1"
+        }
+      ]
     },
     {
-     "en": "Where is the bread?",
-     "level": "A1"
+      "scenario": "Which is cheaper?",
+      "context": "Emma and Dad compare two bottles of juice.",
+      "speakerA": [
+        {
+          "en": "Look, Dad. Two juices.",
+          "level": "A1"
+        },
+        {
+          "en": "That juice is two pounds.",
+          "level": "A1"
+        },
+        {
+          "en": "Which juice is cheaper?",
+          "level": "A1"
+        },
+        {
+          "en": "But it is very small.",
+          "level": "A1"
+        },
+        {
+          "en": "How many do we need?",
+          "level": "A1"
+        },
+        {
+          "en": "Two big bottles are four pounds.",
+          "level": "A1"
+        },
+        {
+          "en": "OK. Let's take two big bottles.",
+          "level": "A1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "This juice is one pound.",
+          "level": "A1"
+        },
+        {
+          "en": "The big juice is more expensive.",
+          "level": "A1"
+        },
+        {
+          "en": "The small one is cheaper.",
+          "level": "A1"
+        },
+        {
+          "en": "The big one is better for the family.",
+          "level": "A1"
+        },
+        {
+          "en": "We need two bottles.",
+          "level": "A1"
+        },
+        {
+          "en": "Yes. That is a good price.",
+          "level": "A1"
+        },
+        {
+          "en": "Great. Now we pay.",
+          "level": "A1"
+        }
+      ]
     },
     {
-     "en": "Can we get a big one?",
-     "level": "A1"
+      "scenario": "The wrong change",
+      "context": "Something goes wrong at the checkout.",
+      "speakerA": [
+        {
+          "en": "Excuse me. This is not right.",
+          "level": "A1"
+        },
+        {
+          "en": "I gave you five pounds.",
+          "level": "A1"
+        },
+        {
+          "en": "Here is two pounds change.",
+          "level": "A1"
+        },
+        {
+          "en": "Oh, sorry. Here are four pounds.",
+          "level": "A1"
+        },
+        {
+          "en": "Sorry about that.",
+          "level": "A1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "What is the problem?",
+          "level": "A1"
+        },
+        {
+          "en": "Yes. The milk is one pound.",
+          "level": "A1"
+        },
+        {
+          "en": "I need four pounds change.",
+          "level": "A1"
+        },
+        {
+          "en": "Thank you. Now it is right.",
+          "level": "A1"
+        },
+        {
+          "en": "That is OK. Everybody makes mistakes.",
+          "level": "A1"
+        }
+      ]
+    },
+    {
+      "scenario": "A present for Mum",
+      "context": "Emma buys flowers with her saved coins.",
+      "speakerA": [
+        {
+          "en": "Dad, I want a present for Mum.",
+          "level": "A1"
+        },
+        {
+          "en": "I want flowers. How much are they?",
+          "level": "A1"
+        },
+        {
+          "en": "I have three pounds in my jar!",
+          "level": "A1"
+        },
+        {
+          "en": "Can I pay?",
+          "level": "A1"
+        },
+        {
+          "en": "Here you are. Three pounds.",
+          "level": "A1"
+        },
+        {
+          "en": "Happy birthday, Mum!",
+          "level": "A1"
+        }
+      ],
+      "speakerB": [
+        {
+          "en": "Good idea. What is it?",
+          "level": "A1"
+        },
+        {
+          "en": "The flowers are three pounds.",
+          "level": "A1"
+        },
+        {
+          "en": "Great! You saved your coins.",
+          "level": "A1"
+        },
+        {
+          "en": "Yes. Give the money to the lady.",
+          "level": "A1"
+        },
+        {
+          "en": "Thank you. Have a nice day.",
+          "level": "A1"
+        },
+        {
+          "en": "Thank you, Emma. I love them.",
+          "level": "A1"
+        }
+      ]
     }
-   ],
-   "speakerB": [
-    {
-     "en": "Yes. Where is the milk?",
-     "level": "A1"
-    },
-    {
-     "en": "Good job. Take one bottle.",
-     "level": "A1"
-    },
-    {
-     "en": "Thank you. Now let's get bread.",
-     "level": "A1"
-    },
-    {
-     "en": "It's next to the cakes.",
-     "level": "A1"
-    },
-    {
-     "en": "Yes, one big bread, please.",
-     "level": "A1"
-    }
-   ]
-  },
-  {
-   "scenario": "Can I have an apple?",
-   "context": "A child asks for fruit.",
-   "speakerA": [
-    {
-     "en": "Mom, I like apples.",
-     "level": "A1"
-    },
-    {
-     "en": "Can I have a red apple?",
-     "level": "A1"
-    },
-    {
-     "en": "Thank you. I love apples!",
-     "level": "A1"
-    },
-    {
-     "en": "Can I have a banana, too?",
-     "level": "A1"
-    },
-    {
-     "en": "Three, please.",
-     "level": "A1"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "We have red apples and green apples.",
-     "level": "A1"
-    },
-    {
-     "en": "Yes, you can. Take two.",
-     "level": "A1"
-    },
-    {
-     "en": "You're welcome.",
-     "level": "A1"
-    },
-    {
-     "en": "OK. How many bananas?",
-     "level": "A1"
-    },
-    {
-     "en": "Here you are. Put them in the basket.",
-     "level": "A1"
-    }
-   ]
-  },
-  {
-   "scenario": "Do we need eggs?",
-   "context": "Dad and a child look at the list.",
-   "speakerA": [
-    {
-     "en": "Dad, do we need eggs?",
-     "level": "A1"
-    },
-    {
-     "en": "How many eggs?",
-     "level": "A1"
-    },
-    {
-     "en": "Here are the eggs.",
-     "level": "A1"
-    },
-    {
-     "en": "Do we need milk, too?",
-     "level": "A1"
-    },
-    {
-     "en": "Do we need rice?",
-     "level": "A1"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "Let me see. Yes, we do.",
-     "level": "A1"
-    },
-    {
-     "en": "We need six eggs.",
-     "level": "A1"
-    },
-    {
-     "en": "Great. Put them in the basket.",
-     "level": "A1"
-    },
-    {
-     "en": "No, we have milk at home.",
-     "level": "A1"
-    },
-    {
-     "en": "Yes, one bag of rice.",
-     "level": "A1"
-    }
-   ]
-  },
-  {
-   "scenario": "At the checkout",
-   "context": "A child helps pay.",
-   "speakerA": [
-    {
-     "en": "Hello. Is this all?",
-     "level": "A1"
-    },
-    {
-     "en": "It's ten dollars.",
-     "level": "A1"
-    },
-    {
-     "en": "Thank you. Have a nice day!",
-     "level": "A1"
-    },
-    {
-     "en": "Do you need a bag?",
-     "level": "A1"
-    },
-    {
-     "en": "Here is your bag.",
-     "level": "A1"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "Yes, it is. How much is it?",
-     "level": "A1"
-    },
-    {
-     "en": "Here you are.",
-     "level": "A1"
-    },
-    {
-     "en": "You too. Goodbye!",
-     "level": "A1"
-    },
-    {
-     "en": "Yes, please.",
-     "level": "A1"
-    },
-    {
-     "en": "Thank you very much.",
-     "level": "A1"
-    }
-   ]
-  },
-  {
-   "scenario": "I can't find the cheese",
-   "context": "A child is lost for a moment.",
-   "speakerA": [
-    {
-     "en": "Mom, where is the cheese?",
-     "level": "A1"
-    },
-    {
-     "en": "I can't see it.",
-     "level": "A1"
-    },
-    {
-     "en": "Oh, I see it now!",
-     "level": "A1"
-    },
-    {
-     "en": "Can I put it in the basket?",
-     "level": "A1"
-    },
-    {
-     "en": "What do we need now?",
-     "level": "A1"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "It's next to the milk.",
-     "level": "A1"
-    },
-    {
-     "en": "Look up. It's on the top shelf.",
-     "level": "A1"
-    },
-    {
-     "en": "Good. Let's go.",
-     "level": "A1"
-    },
-    {
-     "en": "Yes, please.",
-     "level": "A1"
-    },
-    {
-     "en": "Just some juice. Then we go home.",
-     "level": "A1"
-    }
-   ]
-  }
- ]
+  ]
 }

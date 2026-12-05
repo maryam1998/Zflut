@@ -44,7 +44,7 @@
      "level": "B1"
     },
     {
-     "en": "I will. Can you ask my friend Ali to send me today's homework?",
+     "en": "I will. Can you ask my friend Jack to send me today's homework?",
      "level": "B1"
     }
    ]
@@ -54,7 +54,7 @@
    "context": "A boy describes his symptoms to a doctor.",
    "speakerA": [
     {
-     "en": "Hello, Ali. What seems to be the problem?",
+     "en": "Hello, Jack. What seems to be the problem?",
      "level": "B1"
     },
     {
@@ -102,7 +102,7 @@
    "context": "A teacher helps a student who fell during a race.",
    "speakerA": [
     {
-     "en": "What happened, Omid? Are you hurt?",
+     "en": "What happened, Ryan? Are you hurt?",
      "level": "B1"
     },
     {
@@ -150,7 +150,7 @@
    "context": "Two friends talk about a slow recovery.",
    "speakerA": [
     {
-     "en": "Hi, Omid! It's good to see you. How's your ankle?",
+     "en": "Hi, Ryan! It's good to see you. How's your ankle?",
      "level": "B1"
     },
     {
@@ -246,7 +246,7 @@
    "context": "Two cousins talk after hearing that a relative had an accident.",
    "speakerA": [
     {
-     "en": "Have you heard about Hamid? He was in a car accident yesterday.",
+     "en": "Have you heard about Ethan? He was in a car accident yesterday.",
      "level": "B1"
     },
     {
@@ -291,10 +291,10 @@
   },
   {
    "scenario": "Visiting him in hospital",
-   "context": "Two relatives visit Hamid in hospital.",
+   "context": "Two relatives visit Ethan in hospital.",
    "speakerA": [
     {
-     "en": "Hello, Hamid. How are you feeling today?",
+     "en": "Hello, Ethan. How are you feeling today?",
      "level": "B1"
     },
     {

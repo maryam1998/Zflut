@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app.dart';
+import '../../core/constants/education_threads.dart';
 import '../../core/constants/topic_icons.dart';
 import '../../core/constants/topic_titles.dart';
 import '../../core/models/conversation.dart';
@@ -637,6 +638,25 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
           final r = _stageRank(a).compareTo(_stageRank(b));
           return r != 0 ? r : order[a.id]!.compareTo(order[b.id]!);
         });
+      // 🧵 موضوع‌های یک رشته‌ی داستانی (مثلاً money) کنارِ هم، به ترتیبِ A1 → C1
+      final anchor = <String, int>{};
+      for (var i = 0; i < topics.length; i++) {
+        final th = EducationThreads.of(topics[i].id);
+        if (th != null) anchor.putIfAbsent(th, () => i);
+      }
+      if (anchor.isNotEmpty) {
+        final pos = <String, int>{
+          for (var i = 0; i < topics.length; i++) topics[i].id: i,
+        };
+        int keyOf(ConversationTopic t) {
+          final th = EducationThreads.of(t.id);
+          return th == null ? pos[t.id]! : anchor[th]!;
+        }
+        topics = [...topics]..sort((a, b) {
+            final k = keyOf(a).compareTo(keyOf(b));
+            return k != 0 ? k : pos[a.id]!.compareTo(pos[b.id]!);
+          });
+      }
     }
     // 📚 شمارشِ جمله‌ی هر موضوع به‌تفکیکِ سطح (همه لازم دارند: متنِ موضوع‌ها لود تنبل است)
     final index = ref.watch(conversationsIndexProvider).valueOrNull;

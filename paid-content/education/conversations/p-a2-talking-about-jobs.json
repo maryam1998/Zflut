@@ -76,7 +76,7 @@
    ],
    "speakerB": [
     {
-     "en": "I'm Ali. I have three years of experience as a cashier.",
+     "en": "I'm Jack. I have three years of experience as a cashier.",
      "level": "A2"
     },
     {
@@ -246,7 +246,7 @@
    "context": "A new employee meets a coworker.",
    "speakerA": [
     {
-     "en": "Good morning! I'm Mina. I'm new.",
+     "en": "Good morning! I'm Emily. I'm new.",
      "level": "A2"
     },
     {
@@ -268,7 +268,7 @@
    ],
    "speakerB": [
     {
-     "en": "Good morning, Mina. I'm David. Welcome!",
+     "en": "Good morning, Emily. I'm David. Welcome!",
      "level": "A2"
     },
     {

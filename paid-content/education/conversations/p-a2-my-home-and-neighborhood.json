@@ -294,11 +294,11 @@
    "context": "Two neighbors meet for the first time.",
    "speakerA": [
     {
-     "en": "Hello! I'm Sara. I live in 5B.",
+     "en": "Hello! I'm Emily. I live in 5B.",
      "level": "A2"
     },
     {
-     "en": "Nice to meet you, Ali. Are you new here?",
+     "en": "Nice to meet you, Jack. Are you new here?",
      "level": "A2"
     },
     {
@@ -316,7 +316,7 @@
    ],
    "speakerB": [
     {
-     "en": "Hi Sara! I'm Ali. Nice to meet you.",
+     "en": "Hi Emily! I'm Jack. Nice to meet you.",
      "level": "A2"
     },
     {

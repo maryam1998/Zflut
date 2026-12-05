@@ -54,7 +54,7 @@
    "context": "A guest arrives at the front desk.",
    "speakerA": [
     {
-     "en": "Good afternoon. I have a reservation under Maria Lopez.",
+     "en": "Good afternoon. I have a reservation under Maria Clark.",
      "level": "A2"
     },
     {
@@ -250,7 +250,7 @@
      "level": "A2"
     },
     {
-     "en": "How old are you, Hana?",
+     "en": "How old are you, Emily?",
      "level": "A2"
     },
     {
@@ -268,7 +268,7 @@
    ],
    "speakerB": [
     {
-     "en": "My name is Hana Kim.",
+     "en": "My name is Emily Kim.",
      "level": "A2"
     },
     {
