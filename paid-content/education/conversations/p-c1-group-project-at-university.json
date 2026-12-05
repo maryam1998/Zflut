@@ -1,1 +1,245 @@
-{"topic":"Group Project at University","scenarios":[{"scenario":"Organising the group","context":"Four students meet for the first time to plan a joint assignment.","speakerA":[{"en":"Since we've all been put in the same group, shall we start by agreeing how we'll work together?","level":"C1"},{"en":"That sounds sensible. Should we also assign roles, so that nobody is unsure of their responsibilities?","level":"C1"},{"en":"What are your strengths, then? I'm reasonably good at data analysis and at structuring arguments.","level":"C1"},{"en":"I can take responsibility for the presentation, provided that someone helps me with the slides.","level":"C1"},{"en":"Then we have a reasonable split. Who will coordinate the whole project?","level":"C1"}],"speakerB":[{"en":"Good idea. I'd suggest a short meeting each week and a shared document for all our drafts.","level":"C1"},{"en":"Yes, though I'd prefer to allocate the tasks according to people's strengths than by drawing lots.","level":"C1"},{"en":"I enjoy research and writing, but I'm less confident with presentations.","level":"C1"},{"en":"I'm happy to design the slides. Visual layout is something I quite enjoy.","level":"C1"},{"en":"I'll do it if nobody else wants to, but I'd rather we all felt responsible for the outcome.","level":"C1"}]},{"scenario":"Dividing the workload fairly","context":"The group discusses an uneven distribution of tasks.","speakerA":[{"en":"I'm a little concerned that I've ended up with most of the writing, and the deadline is approaching.","level":"C1"},{"en":"It's not a criticism, but I think we need to redistribute some of the sections.","level":"C1"},{"en":"The literature review and the discussion of limitations, if you're willing.","level":"C1"},{"en":"That's acceptable. Would it help if I read through the limitations section once you've drafted it?","level":"C1"},{"en":"Then let's note the revised deadlines in the shared document.","level":"C1"},{"en":"Thank you both. I feel much better about the schedule now.","level":"C1"}],"speakerB":[{"en":"I'm sorry. I didn't realise that it had become such a burden.","level":"C1"},{"en":"Of course. Which sections could I take over?","level":"C1"},{"en":"I can do the review by Friday, but the limitations section may take a little longer.","level":"C1"},{"en":"That would be very useful, thank you. I tend to be too harsh on my own work.","level":"C1"},{"en":"I'll update it straight away.","level":"C1"},{"en":"It's better to raise problems early than to resent them silently.","level":"C1"}]},{"scenario":"Dealing with a member who isn't contributing","context":"Two members discuss a colleague who has missed deadlines.","speakerA":[{"en":"Have you heard from Sam? He hasn't submitted his section, and he hasn't replied to any of our messages.","level":"C1"},{"en":"Perhaps we should contact him directly and ask whether something is wrong, before we assume the worst.","level":"C1"},{"en":"And if he simply hasn't been doing the work?","level":"C1"},{"en":"I'd prefer to avoid involving the tutor unless it's necessary.","level":"C1"},{"en":"Agreed. I'll write to him this evening, and we can discuss his reply tomorrow.","level":"C1"},{"en":"I will. I'll offer to help him if he's struggling.","level":"C1"}],"speakerB":[{"en":"Not since last week. I'm starting to worry that it will affect the whole project.","level":"C1"},{"en":"That's fairer. There may be a reason we don't know about.","level":"C1"},{"en":"Then we should tell him clearly what we need and by when, and inform the tutor if nothing changes.","level":"C1"},{"en":"So would I, but we also shouldn't allow our grades to suffer because of someone else's inaction.","level":"C1"},{"en":"Please keep the tone friendly. It's easier to resolve things that way.","level":"C1"},{"en":"That's generous, and it's likely to be more effective than an ultimatum.","level":"C1"}]},{"scenario":"Resolving a disagreement over content","context":"Two members disagree about what should be included in the report.","speakerA":[{"en":"I think the section on ethical issues should be cut, because it makes the report too long.","level":"C1"},{"en":"Does it? I must have overlooked that.","level":"C1"},{"en":"In that case I withdraw my objection. Could we shorten it instead, though?","level":"C1"},{"en":"That would help. The report is currently a hundred words over the limit.","level":"C1"},{"en":"Let's do that and then ask the others to check the final version.","level":"C1"},{"en":"Thank you for being so reasonable about it.","level":"C1"}],"speakerB":[{"en":"I strongly disagree. The assignment brief specifically mentions ethical considerations.","level":"C1"},{"en":"It's in the marking criteria on the second page. We'd lose marks if we omitted it.","level":"C1"},{"en":"Certainly. I could condense it to two paragraphs without losing the essential points.","level":"C1"},{"en":"Then the ethics section and the introduction can each lose fifty words.","level":"C1"},{"en":"Fine. I'll make the changes tonight.","level":"C1"},{"en":"It's easier when we assume that we both want the same result.","level":"C1"}]},{"scenario":"Finalising and submitting","context":"The group completes the last checks before the deadline.","speakerA":[{"en":"Right, I think we're nearly there. Has everyone read the complete draft?","level":"C1"},{"en":"Thank you. I'll correct those and check that the formatting matches the guidelines.","level":"C1"},{"en":"Excellent. Are we sure that each person's contribution has been acknowledged in the declaration?","level":"C1"},{"en":"Everything looks accurate to me. Shall I submit it?","level":"C1"},{"en":"Done. It's been submitted, with two hours to spare.","level":"C1"},{"en":"I agree. Shall we meet next week to reflect on what we've learned?","level":"C1"}],"speakerB":[{"en":"I have, and I found a few inconsistencies in the references. I've marked them in yellow.","level":"C1"},{"en":"I've also rehearsed the presentation, and it's within the time limit, with about a minute to spare.","level":"C1"},{"en":"I'll add it now. We should all confirm that we agree with the wording.","level":"C1"},{"en":"Please do, and send us the confirmation so that we all have a record.","level":"C1"},{"en":"Well done, everyone. I think we worked remarkably well as a team.","level":"C1"},{"en":"A good idea. It would be useful for the next project.","level":"C1"}]}]}
+{
+ "topic": "Group Project at University",
+ "scenarios": [
+  {
+   "scenario": "Organising the group",
+   "context": "Jay, now twenty-one, meets his group for a university project.",
+   "speakerA": [
+    {
+     "en": "Since we've been assigned to work together, I suggest we agree on how to proceed from the outset.",
+     "level": "C1"
+    },
+    {
+     "en": "I have some experience with data analysis, so I'd be happy to take on that side.",
+     "level": "C1"
+    },
+    {
+     "en": "Excellent. Might we also designate someone to coordinate deadlines?",
+     "level": "C1"
+    },
+    {
+     "en": "I'm happy to do that, provided we all commit to a weekly check-in.",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. Let's reconvene on Thursday with a draft outline.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "A sensible approach. Shall we begin by identifying everyone's strengths?",
+     "level": "C1"
+    },
+    {
+     "en": "I'm more comfortable with writing and editing, which should complement it nicely.",
+     "level": "C1"
+    },
+    {
+     "en": "I'd propose Jay, since he's been the most organised in our seminars.",
+     "level": "C1"
+    },
+    {
+     "en": "Agreed. I'll set up a shared folder and a group chat this afternoon.",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. Let's keep to that schedule, and we should be fine.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Dividing the workload fairly",
+   "context": "The group negotiates who does what.",
+   "speakerA": [
+    {
+     "en": "Looking at the brief, there appear to be four distinct strands: research, analysis, writing and presentation.",
+     "level": "C1"
+    },
+    {
+     "en": "Which is why I'd like to avoid an arbitrary split. Could we estimate the hours for each?",
+     "level": "C1"
+    },
+    {
+     "en": "In that case, I'll take analysis, and Sara could share the writing with Ahmed.",
+     "level": "C1"
+    },
+    {
+     "en": "Naturally. We can each present one section, and rehearse together beforehand.",
+     "level": "C1"
+    },
+    {
+     "en": "Splendid. Let's circulate it to the group for approval.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "And some are considerably more time-consuming than others.",
+     "level": "C1"
+    },
+    {
+     "en": "Analysis will probably take the longest, but the writing involves a lot of revision.",
+     "level": "C1"
+    },
+    {
+     "en": "That seems balanced, provided that the presentation is shared equally.",
+     "level": "C1"
+    },
+    {
+     "en": "I'll draft a table showing who's responsible for what, and the deadlines.",
+     "level": "C1"
+    },
+    {
+     "en": "Good. If anyone objects, we can adjust it at the next meeting.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "A disagreement over content",
+   "context": "Two members disagree about the project's argument.",
+   "speakerA": [
+    {
+     "en": "I've read your draft, and I have reservations about the central argument.",
+     "level": "C1"
+    },
+    {
+     "en": "It relies heavily on a single study, which has been challenged on methodological grounds.",
+     "level": "C1"
+    },
+    {
+     "en": "Corroborated only partially. I'd feel more comfortable acknowledging the limitations explicitly.",
+     "level": "C1"
+    },
+    {
+     "en": "On the contrary, it would demonstrate critical awareness, which is precisely what the markers reward.",
+     "level": "C1"
+    },
+    {
+     "en": "I'd welcome that. I'll draft a paragraph and send it to you tonight.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Which aspect troubles you? I thought the evidence was fairly robust.",
+     "level": "C1"
+    },
+    {
+     "en": "That's a fair criticism, though I'd argue its findings are corroborated elsewhere.",
+     "level": "C1"
+    },
+    {
+     "en": "I'm concerned that doing so might weaken our position.",
+     "level": "C1"
+    },
+    {
+     "en": "You may have a point. Shall we add a short section on limitations?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. That's a constructive way forward.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "A member who isn't contributing",
+   "context": "Jay raises a concern about an absent group member.",
+   "speakerA": [
+    {
+     "en": "Daniel, may I have a word? I'd like to discuss your contribution to the project.",
+     "level": "C1"
+    },
+    {
+     "en": "Frankly, we haven't heard from you in over two weeks, and your section remains unwritten.",
+     "level": "C1"
+    },
+    {
+     "en": "I appreciate your candour, and I'm sorry to hear that. Would an extension to your portion help?",
+     "level": "C1"
+    },
+    {
+     "en": "We could reassign the introduction to Sara and give you the references and the proofreading.",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. If anything else crops up, please tell us sooner rather than later.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Of course. Is there a problem?",
+     "level": "C1"
+    },
+    {
+     "en": "I'm sorry. I've been struggling with a family situation, and I didn't know how to tell you.",
+     "level": "C1"
+    },
+    {
+     "en": "It would, though I'd also like to take on something smaller.",
+     "level": "C1"
+    },
+    {
+     "en": "That's generous. I'll make sure I deliver that on time.",
+     "level": "C1"
+    },
+    {
+     "en": "I will. Thank you for being so understanding.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Finalising and submitting",
+   "context": "The group finalises the project before the deadline.",
+   "speakerA": [
+    {
+     "en": "We have two days until the deadline, and the report still needs a thorough proofread.",
+     "level": "C1"
+    },
+    {
+     "en": "I'll standardise the headings and check that every citation appears in the bibliography.",
+     "level": "C1"
+    },
+    {
+     "en": "By about three hundred words. I'd cut the second case study, as it's the least relevant.",
+     "level": "C1"
+    },
+    {
+     "en": "Let's submit together in a call, so that nobody has any doubts.",
+     "level": "C1"
+    },
+    {
+     "en": "I thought you'd never ask.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I've merged all the sections, but the formatting is inconsistent in places.",
+     "level": "C1"
+    },
+    {
+     "en": "Has anybody confirmed the word count? We're apparently over the limit.",
+     "level": "C1"
+    },
+    {
+     "en": "Agreed. Shall I upload the final version, or should we submit together?",
+     "level": "C1"
+    },
+    {
+     "en": "Wise. And afterwards, perhaps a celebratory coffee?",
+     "level": "C1"
+    },
+    {
+     "en": "Then it's a date. See you on the call.",
+     "level": "C1"
+    }
+   ]
+  }
+ ]
+}

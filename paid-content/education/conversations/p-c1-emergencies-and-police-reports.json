@@ -1,285 +1,245 @@
 {
-  "topic": "Emergencies and Police Reports",
-  "scenarios": [
+ "topic": "Emergencies and Police Reports",
+ "scenarios": [
+  {
+   "scenario": "A neighbourhood safety meeting",
+   "context": "Mia, now twenty-nine, attends a meeting with a community police officer.",
+   "speakerA": [
     {
-      "scenario": "Reporting a burglary",
-      "context": "A homeowner gives a statement to a police officer after a break-in.",
-      "speakerA": [
-        {
-          "en": "I'm Constable Hughes. I understand that you returned home this afternoon and found that someone had broken in. Can you take me through what happened, as precisely as you can?",
-          "level": "C1"
-        },
-        {
-          "en": "That was the right decision. Has anything been touched since you arrived, and has anyone else been inside?",
-          "level": "C1"
-        },
-        {
-          "en": "We've already done a preliminary sweep, and there's nobody inside. Could you walk through each room with me now, and tell me what's missing? Try not to touch any surfaces.",
-          "level": "C1"
-        },
-        {
-          "en": "Do you have serial numbers, receipts or photographs of the items? They'd help us identify them if they turn up in a pawnshop or online.",
-          "level": "C1"
-        },
-        {
-          "en": "I understand. Did you notice anyone suspicious in the area recently, or any vehicles that didn't belong? Is there a security camera on your street?",
-          "level": "C1"
-        },
-        {
-          "en": "That would be extremely helpful. I'll note it in the report. You'll receive a crime reference number by text, which you'll need for your insurance claim. A scenes-of-crime officer will visit in the morning to take fingerprints.",
-          "level": "C1"
-        }
-      ],
-      "speakerB": [
-        {
-          "en": "I left for work at around eight, and I got back at twenty to six. The back door was ajar, and the glass panel beside the handle had been smashed. I didn't go in, in case the intruder was still inside, and I rang you from the garden.",
-          "level": "C1"
-        },
-        {
-          "en": "No, my neighbour came over when she heard me on the phone, but neither of us has entered the house. I'd rather you checked that it's safe before I do anything.",
-          "level": "C1"
-        },
-        {
-          "en": "The laptop on the desk has gone, and so have my wife's jewellery box and a camera. The drawers in the bedroom have been pulled out, but I can't tell yet whether anything else is missing.",
-          "level": "C1"
-        },
-        {
-          "en": "I have the receipt for the laptop, and the camera is registered with the manufacturer. As for the jewellery, there are photographs in the cloud, but the pieces were mostly family heirlooms, so their value is more sentimental than financial.",
-          "level": "C1"
-        },
-        {
-          "en": "There's a doorbell camera at number twelve, and it faces the road. I can ask the owner whether he'd be willing to share the footage with you.",
-          "level": "C1"
-        },
-        {
-          "en": "Thank you. Is there anything I should do tonight, apart from boarding up the window? I'm slightly worried about staying here.",
-          "level": "C1"
-        }
-      ]
+     "en": "Thank you all for coming. Burglaries in this area have risen over the past quarter, and we'd like to discuss prevention.",
+     "level": "C1"
     },
     {
-      "scenario": "Giving a statement after a road accident",
-      "context": "A witness tells a police officer what they saw.",
-      "speakerA": [
-        {
-          "en": "Thank you for waiting. I'd like to take a statement from you as a witness. Could you begin by telling me where you were when the collision occurred?",
-          "level": "C1"
-        },
-        {
-          "en": "And what exactly did you see? Please try to distinguish between what you observed yourself and what you assumed afterwards.",
-          "level": "C1"
-        },
-        {
-          "en": "You said the van seemed to slow down. Are you certain about that, or might you have been influenced by the way it came to a halt afterwards?",
-          "level": "C1"
-        },
-        {
-          "en": "That's a helpful detail. Could you estimate its speed, and did you notice whether the driver was using a phone or looking in a different direction?",
-          "level": "C1"
-        },
-        {
-          "en": "I'll record that as your impression, not as a fact. Did you speak to either party after the accident, and did they say anything that you could hear?",
-          "level": "C1"
-        },
-        {
-          "en": "Thank you. I'll read the statement back to you, and if you agree it's accurate, you'll be asked to sign each page. You may be contacted again if the case goes to court.",
-          "level": "C1"
-        }
-      ],
-      "speakerB": [
-        {
-          "en": "I was standing at the bus stop on the north side of the junction, about fifteen metres from the traffic lights. I had a clear view of both roads.",
-          "level": "C1"
-        },
-        {
-          "en": "The lights were on red for the cars coming from the east. The white van seemed to slow down, and then it accelerated at the last moment and went through. The cyclist, who had the green light, had no time to react.",
-          "level": "C1"
-        },
-        {
-          "en": "I can't be a hundred per cent sure. What I'm certain of is that the light was red when the van entered the junction, because the pedestrian signal had already turned green for the people crossing next to me.",
-          "level": "C1"
-        },
-        {
-          "en": "It was going faster than the limit, I'd say, around forty, perhaps more. I couldn't see the driver clearly, but I think he was looking down for a moment before he reached the lights.",
-          "level": "C1"
-        },
-        {
-          "en": "The cyclist was in too much pain to talk. The driver got out and said, 'I didn't see him,' several times. I'm not sure whether he was speaking to me or to himself.",
-          "level": "C1"
-        },
-        {
-          "en": "That's fine. I'd like to help in whatever way I can, especially as the cyclist seems to have been badly hurt.",
-          "level": "C1"
-        }
-      ]
+     "en": "Chiefly, make sure that doors and windows are properly secured, and avoid advertising when you're away.",
+     "level": "C1"
     },
     {
-      "scenario": "Reporting a stolen vehicle",
-      "context": "A car owner reports a theft and explains the circumstances.",
-      "speakerA": [
-        {
-          "en": "Thank you for calling. I understand your car's been stolen. Can you give me the registration number, and the make and model?",
-          "level": "C1"
-        },
-        {
-          "en": "Was the car locked, and did you leave anything valuable inside? Did you have a spare key anywhere in the property?",
-          "level": "C1"
-        },
-        {
-          "en": "There's no sign of forced entry, I take it? It's quite common for thieves to use devices that copy the signal from a key fob through the front door.",
-          "level": "C1"
-        },
-        {
-          "en": "Not necessarily, but they may ask about the security measures you had in place, such as a steering lock or a tracker. Did you have either?",
-          "level": "C1"
-        },
-        {
-          "en": "Please try to reset the password and, if you can locate the vehicle, don't approach it yourself. Pass the location to us immediately and let us deal with it.",
-          "level": "C1"
-        },
-        {
-          "en": "Yes, contact your insurer within twenty-four hours and give them the crime reference number. I'd also notify the licensing authority so that you're not held responsible for any offences committed in the car.",
-          "level": "C1"
-        }
-      ],
-      "speakerB": [
-        {
-          "en": "It's a silver Ford Focus, registration KD19 TRX. I parked it outside my building last night at about eleven, and when I went out this morning, the space was empty.",
-          "level": "C1"
-        },
-        {
-          "en": "It was definitely locked. There was a laptop bag in the boot, and the spare key was in a drawer in my hallway. That's what worries me. I wonder whether somebody got into the flat while we were sleeping.",
-          "level": "C1"
-        },
-        {
-          "en": "No sign at all. I'd never heard of that, to be honest. Does that mean the insurance company might regard me as negligent?",
-          "level": "C1"
-        },
-        {
-          "en": "The car has a factory immobiliser, and I recently installed a tracker. I haven't managed to log in to the app, though. I seem to be locked out of my account.",
-          "level": "C1"
-        },
-        {
-          "en": "Understood. Do I need to inform anyone else, such as the vehicle licensing authority or my insurer, before I leave the station?",
-          "level": "C1"
-        },
-        {
-          "en": "I'll ring them as soon as I'm outside. Is there any realistic chance that I'll get the car back in one piece?",
-          "level": "C1"
-        }
-      ]
+     "en": "Absolutely. It tends to deter opportunists, provided that members report anything suspicious promptly.",
+     "level": "C1"
     },
     {
-      "scenario": "Asking for help during a power cut and flooding",
-      "context": "A resident phones the emergency line during severe weather.",
-      "speakerA": [
-        {
-          "en": "Emergency line. What's the nature of your emergency?",
-          "level": "C1"
-        },
-        {
-          "en": "I understand. Is your mother conscious and breathing without difficulty? Does she have a backup oxygen cylinder?",
-          "level": "C1"
-        },
-        {
-          "en": "Stay upstairs, and please don't go into the water. There could be live cables. I'm treating this as a priority call and I'm sending paramedics. Are you able to give me the exact address?",
-          "level": "C1"
-        },
-        {
-          "en": "Thank you. I'll ask the fire and rescue service to attend with a boat. Is anyone else in the building who might need assistance?",
-          "level": "C1"
-        },
-        {
-          "en": "I'll pass that on straight away. Please keep the line open. If your mother's condition worsens, tell me immediately, and I'll talk you through what to do until help arrives.",
-          "level": "C1"
-        },
-        {
-          "en": "The estimate is about twenty-five minutes, because of the conditions. Conserve the oxygen by using it only when she really needs it, and keep her warm.",
-          "level": "C1"
-        }
-      ],
-      "speakerB": [
-        {
-          "en": "There's water flooding the ground floor of our building, and the power's been out for two hours. I'm at the top of the stairs with my elderly mother, and she uses an oxygen concentrator that stopped working when the electricity failed.",
-          "level": "C1"
-        },
-        {
-          "en": "She's awake, but she's very anxious and she's struggling to breathe. There's a small cylinder, but it will only last about forty-five minutes. The water in the hall is almost knee-deep, and we can't get out without wading.",
-          "level": "C1"
-        },
-        {
-          "en": "It's fourteen Willow Lane, the second building from the bridge. The road is already under water, so I doubt that a normal ambulance will get through.",
-          "level": "C1"
-        },
-        {
-          "en": "There's a family with young children on the first floor, and a man in the basement flat, whom I haven't been able to contact. I'm worried about him, since the basement must be completely flooded.",
-          "level": "C1"
-        },
-        {
-          "en": "She seems a little calmer now that she's sitting upright. How long do you think it will take for the rescue team to reach us?",
-          "level": "C1"
-        },
-        {
-          "en": "I'll do that. Please tell them to hurry. We can hear the water rising.",
-          "level": "C1"
-        }
-      ]
+     "en": "That's a legitimate concern. Members should observe and report, never confront anyone themselves.",
+     "level": "C1"
     },
     {
-      "scenario": "Registering a complaint against a company",
-      "context": "A customer reports a suspected scam to a police fraud desk.",
-      "speakerA": [
-        {
-          "en": "Fraud desk. How can I help you today?",
-          "level": "C1"
-        },
-        {
-          "en": "I'm sorry to hear that. How did you first come across the company, and what convinced you to invest?",
-          "level": "C1"
-        },
-        {
-          "en": "That sort of pressure is a classic warning sign. Did you check whether the firm was authorised by the financial regulator before you handed over the money?",
-          "level": "C1"
-        },
-        {
-          "en": "Have you kept all the emails, call records and bank transfer details? Please don't delete anything, even if it's embarrassing.",
-          "level": "C1"
-        },
-        {
-          "en": "That's the right step. We'll record the offence and pass your details to the national fraud reporting centre. I should be honest with you, though: the chances of full recovery are limited, especially if the funds have gone abroad.",
-          "level": "C1"
-        },
-        {
-          "en": "Don't engage with anyone who contacts you about recovering your money for a fee. These 'recovery' services are often run by the same people. Report each call, and block the numbers.",
-          "level": "C1"
-        }
-      ],
-      "speakerB": [
-        {
-          "en": "I think I've been the victim of an investment scam. Three weeks ago, I transferred eight thousand pounds to a company that promised a guaranteed return of twelve per cent, and now I can't contact them at all.",
-          "level": "C1"
-        },
-        {
-          "en": "A representative rang me out of the blue after I'd filled in a comparison form online. He was very persuasive, he sent me a professional-looking brochure, and he said that the offer would expire by the end of the day.",
-          "level": "C1"
-        },
-        {
-          "en": "Unfortunately, I didn't. I looked at the website, and it had testimonials and an address in London. Afterwards, I discovered that the address belongs to a shared office space and that nobody there has heard of the company.",
-          "level": "C1"
-        },
-        {
-          "en": "I have everything, including a recording of one conversation. I've already contacted my bank, and they've started a recall request, but they warned me that it might not succeed.",
-          "level": "C1"
-        },
-        {
-          "en": "I appreciate your honesty. Is there anything I can do to avoid being targeted again? I've been getting suspicious calls ever since.",
-          "level": "C1"
-        },
-        {
-          "en": "That's useful to know. Thank you for taking me seriously. I felt very foolish coming in.",
-          "level": "C1"
-        }
-      ]
+     "en": "We'll send an officer to brief your group. Leave your details with my colleague.",
+     "level": "C1"
     }
-  ]
+   ],
+   "speakerB": [
+    {
+     "en": "What would you advise residents to do first? Many of us are rather anxious.",
+     "level": "C1"
+    },
+    {
+     "en": "Would it be worthwhile to form a neighbourhood watch scheme?",
+     "level": "C1"
+    },
+    {
+     "en": "Is there a risk that it could encourage vigilantism?",
+     "level": "C1"
+    },
+    {
+     "en": "I'd be happy to coordinate it, if someone could provide guidance on the legal limits.",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. I'll pass the details on to the other residents tonight.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Giving a statement after a road accident",
+   "context": "Mia describes a collision to a police officer.",
+   "speakerA": [
+    {
+     "en": "Could you take me through what you saw, from the moment you noticed the vehicle?",
+     "level": "C1"
+    },
+    {
+     "en": "Did the van stop?",
+     "level": "C1"
+    },
+    {
+     "en": "That's extremely useful. Could you describe the driver?",
+     "level": "C1"
+    },
+    {
+     "en": "Were there any other witnesses?",
+     "level": "C1"
+    },
+    {
+     "en": "Excellent. I'll record all of this formally, and I'd ask you to read it through before signing.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I was crossing at the junction when a white van approached far too quickly, and it clipped a cyclist.",
+     "level": "C1"
+    },
+    {
+     "en": "It slowed down, but then it accelerated and drove off. I managed to memorise part of the registration.",
+     "level": "C1"
+    },
+    {
+     "en": "Only briefly. He was a man in his forties, wearing a dark cap.",
+     "level": "C1"
+    },
+    {
+     "en": "A woman at the bus stop saw it as well, and I took her number.",
+     "level": "C1"
+    },
+    {
+     "en": "Of course. I'd be willing to attend court if it came to that.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Reporting a burglary",
+   "context": "Mia reports a break-in at the office where she works.",
+   "speakerA": [
+    {
+     "en": "I'd like to report a burglary at our premises. We discovered it when we opened this morning.",
+     "level": "C1"
+    },
+    {
+     "en": "The side door had been prised open, and the alarm hadn't gone off, which is troubling in itself.",
+     "level": "C1"
+    },
+    {
+     "en": "Several laptops and a safe containing petty cash. We're still conducting an inventory.",
+     "level": "C1"
+    },
+    {
+     "en": "We've cordoned it off, and I've asked everyone to wait in the lobby.",
+     "level": "C1"
+    },
+    {
+     "en": "I'll have it ready. May I ask how long the investigation is likely to take?",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Understood. Was there any sign of forced entry?",
+     "level": "C1"
+    },
+    {
+     "en": "What appears to be missing?",
+     "level": "C1"
+    },
+    {
+     "en": "Please don't touch the area until our forensic team arrives.",
+     "level": "C1"
+    },
+    {
+     "en": "Sensible. We'll also need the footage from your CCTV cameras.",
+     "level": "C1"
+    },
+    {
+     "en": "It depends on the evidence, but we'll update you within the week.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Help during a power cut and flooding",
+   "context": "Mia phones the council during a storm.",
+   "speakerA": [
+    {
+     "en": "I'm calling about the flooding on our street. The power has been out since last night.",
+     "level": "C1"
+    },
+    {
+     "en": "Not at the moment, but my elderly neighbour is on the ground floor, and the water is rising.",
+     "level": "C1"
+    },
+    {
+     "en": "Yes, an oxygen machine, which runs on mains electricity.",
+     "level": "C1"
+    },
+    {
+     "en": "In the meantime, is there somewhere people can shelter?",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. I'll help her get there if the team is delayed.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I appreciate that it's distressing. Are you or anyone in your household in danger?",
+     "level": "C1"
+    },
+    {
+     "en": "I'll note that as a priority. Does she depend on any medical equipment?",
+     "level": "C1"
+    },
+    {
+     "en": "Then I'll alert the emergency team straight away, and they'll arrange a generator or relocate her.",
+     "level": "C1"
+    },
+    {
+     "en": "The community centre on Elm Road has opened as a rest centre, with blankets and hot food.",
+     "level": "C1"
+    },
+    {
+     "en": "Please do, but avoid wading through floodwater.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Complaining about an insurance decision",
+   "context": "Mia disputes an insurer's refusal to pay a claim.",
+   "speakerA": [
+    {
+     "en": "I'm calling about my claim for the flood damage, which your company has rejected.",
+     "level": "C1"
+    },
+    {
+     "en": "It's on the letter. The reason cited was that the damage resulted from \"gradual deterioration\", which I dispute.",
+     "level": "C1"
+    },
+    {
+     "en": "That contradicts the surveyor's report I commissioned, which attributes it entirely to the flooding.",
+     "level": "C1"
+    },
+    {
+     "en": "I will, along with photographs taken on the day. I'd also like the assessor's findings in writing.",
+     "level": "C1"
+    },
+    {
+     "en": "And if it's still refused, I assume I can escalate it to the ombudsman?",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm sorry to hear you're unhappy. May I take your reference number?",
+     "level": "C1"
+    },
+    {
+     "en": "The assessor concluded that the problem pre-dated the storm.",
+     "level": "C1"
+    },
+    {
+     "en": "I wasn't aware of a second report. Could you forward it?",
+     "level": "C1"
+    },
+    {
+     "en": "Of course. I'll ask for the claim to be reviewed by a senior colleague.",
+     "level": "C1"
+    },
+    {
+     "en": "You can, and I'll include the details in my confirmation.",
+     "level": "C1"
+    }
+   ]
+  }
+ ]
 }

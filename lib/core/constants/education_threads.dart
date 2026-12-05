@@ -39,6 +39,27 @@ class EducationThreads {
     'p-b2-neighbours-noise-and-everyday-disputes': 'housing',
     'p-c1-renting-and-landlord-problems': 'housing',
     'p-c2-buying-a-home-and-settling-in': 'housing',
+    // 🚨 اضطراری: Mia از ایمنیِ خیابان تا مسئولیت‌پذیریِ بحران
+    'p-a1-street-safety': 'emergencies',
+    'p-a2-getting-lost-and-emergencies': 'emergencies',
+    'p-b1-emergencies-and-lost-items': 'emergencies',
+    'p-b2-emergencies-and-lost-property': 'emergencies',
+    'p-c1-emergencies-and-police-reports': 'emergencies',
+    'p-c2-crisis-response-and-accountability': 'emergencies',
+    // 🍽️ غذا: Ella از ناهارِ مدرسه تا رستورانِ خودش
+    'p-a1-lunch-at-school': 'food',
+    'p-a2-ordering-food-at-a-restaurant': 'food',
+    'p-b1-food-cooking-and-eating-habits': 'food',
+    'p-b2-eating-out-and-dietary-needs': 'food',
+    'p-c1-cooking-in-a-shared-kitchen': 'food',
+    'p-c2-running-a-small-restaurant': 'food',
+    // 🎓 تحصیل: Jay از کلاسِ اول تا پژوهشِ دکتری
+    'p-a1-in-the-classroom': 'school',
+    'p-a2-at-school': 'school',
+    'p-b1-school-life-and-studies': 'school',
+    'p-b2-exams-revision-and-study-skills': 'school',
+    'p-c1-group-project-at-university': 'school',
+    'p-c2-collaborating-on-research-and-defending-findings': 'school',
   };
 
   /// نامِ رشته‌ی یک موضوع؛ null = موضوعِ مستقل

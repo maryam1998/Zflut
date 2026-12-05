@@ -2,289 +2,241 @@
  "topic": "School Life and Studies",
  "scenarios": [
   {
-   "scenario": "Giving a class presentation",
-   "context": "Two classmates prepare for a presentation.",
+   "scenario": "Choosing an after-school class",
+   "context": "Jay is sixteen. He talks to a teacher about clubs.",
    "speakerA": [
     {
-     "en": "Are you ready for the presentation tomorrow, Emily?",
+     "en": "Jay, have you thought about joining an after-school club this term?",
      "level": "B1"
     },
     {
-     "en": "Don't worry. You know the topic well. Have you practised it?",
+     "en": "The drama club is on Tuesdays, and the coding club is on Thursdays, so you could do both.",
      "level": "B1"
     },
     {
-     "en": "Try looking at the back wall and speak slowly. I can listen to you tonight if you want.",
+     "en": "If you plan your week carefully, you should be fine. Many students manage it.",
      "level": "B1"
     },
     {
-     "en": "Of course. And remember to smile. It helps everyone relax.",
+     "en": "You build small games and apps. Last year, some students won a regional prize.",
      "level": "B1"
     },
     {
-     "en": "Good. Let's practise your first two minutes again, and then you can go home.",
+     "en": "Good idea. You can always drop one if it's too much.",
      "level": "B1"
     }
    ],
    "speakerB": [
     {
-     "en": "Not really. I'm nervous because I have to speak in front of the whole class.",
+     "en": "I'd like to, but I can't decide. I've always liked drama and computing.",
      "level": "B1"
     },
     {
-     "en": "Twice. But I forget my words when I look at people.",
+     "en": "Would that leave me enough time for homework?",
      "level": "B1"
     },
     {
-     "en": "That would be great. Could you tell me if I speak too fast?",
+     "en": "What do you do in the coding club?",
      "level": "B1"
     },
     {
-     "en": "Thanks, Emily. I already feel more confident.",
+     "en": "That sounds exciting. I'll try both and see how it goes.",
      "level": "B1"
     },
     {
-     "en": "Okay. I'll stand up and speak as if the class were here.",
+     "en": "Thanks, Mr Park. Where do I sign up?",
      "level": "B1"
     }
    ]
   },
   {
    "scenario": "Planning a group project",
-   "context": "Two classmates decide when and where to work on a project.",
+   "context": "Jay and his classmates plan a history project.",
    "speakerA": [
     {
-     "en": "Our science project is due next Friday. When can we meet?",
+     "en": "So, we have three weeks to finish the project. How shall we divide the work?",
      "level": "B1"
     },
     {
-     "en": "Tuesday is fine for me. Where should we work, the library or someone's house?",
+     "en": "I'll do the timeline. Ben, could you find some pictures?",
      "level": "B1"
     },
     {
-     "en": "Okay. Let's decide who does what. I can make the poster and find the pictures.",
+     "en": "We should all write a section, and then one person can edit it.",
      "level": "B1"
     },
     {
-     "en": "Sure. I'll message him tonight and send everyone the time.",
+     "en": "I'd be happy to, as long as everybody sends me their part by the twentieth.",
      "level": "B1"
     },
     {
-     "en": "I will. I'll also bring some coloured pens and glue for the poster.",
+     "en": "Great. We'll meet at lunch on Friday to check how we're getting on.",
      "level": "B1"
     }
    ],
    "speakerB": [
     {
-     "en": "I have football practice on Monday and Wednesday. How about Tuesday after school?",
+     "en": "I could research the causes of the war, if someone else does the timeline.",
      "level": "B1"
     },
     {
-     "en": "The library is quieter, but we can't talk much there. Let's go to my house.",
+     "en": "Sure. But who's going to write the final report?",
      "level": "B1"
     },
     {
-     "en": "I'll write the report. Could you ask Jack to prepare the presentation?",
+     "en": "Jay, you're good at writing. Would you mind doing the editing?",
      "level": "B1"
     },
     {
-     "en": "Perfect. Please remind everyone to bring their notes.",
+     "en": "Let's make a shared document so we can see what everyone has done.",
      "level": "B1"
     },
     {
-     "en": "Great. We'll have a good project if we all do our part.",
+     "en": "Perfect. I think we have a good plan.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Giving a class presentation",
+   "context": "Jay presents his project to the class.",
+   "speakerA": [
+    {
+     "en": "Good morning, everyone. Today I'm going to talk about renewable energy.",
+     "level": "B1"
+    },
+    {
+     "en": "Sorry. First, I'll explain what renewable energy is, and then I'll show some examples.",
+     "level": "B1"
+    },
+    {
+     "en": "As you can see on this slide, solar panels turn sunlight into electricity.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes. The wind turns the blades, and this makes a generator produce power.",
+     "level": "B1"
+    },
+    {
+     "en": "They can be expensive to build, and they don't work when there's no wind.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Jay, please speak a little louder so everyone can hear you.",
+     "level": "B1"
+    },
+    {
+     "en": "That's a clear structure. Please carry on.",
+     "level": "B1"
+    },
+    {
+     "en": "Could you explain how wind turbines work?",
+     "level": "B1"
+    },
+    {
+     "en": "Very interesting. Are there any disadvantages?",
+     "level": "B1"
+    },
+    {
+     "en": "Thank you, Jay. That was an excellent presentation.",
      "level": "B1"
     }
    ]
   },
   {
    "scenario": "Apologizing to a teacher",
-   "context": "A student apologizes after being late and rude in class.",
+   "context": "Jay was late with his homework and apologizes.",
    "speakerA": [
     {
-     "en": "Excuse me, Mrs. Brown. Do you have a minute?",
+     "en": "Jay, I haven't received your essay. It was due yesterday.",
      "level": "B1"
     },
     {
-     "en": "I'm sorry I was late and talked during the lesson yesterday. It was rude of me.",
+     "en": "What happened? You're usually very reliable.",
      "level": "B1"
     },
     {
-     "en": "My bus broke down, but I should have called the school. It won't happen again.",
+     "en": "I understand, but you should have told me in advance.",
      "level": "B1"
     },
     {
-     "en": "I will. Can I do anything to make up for the lesson I missed?",
+     "en": "Can you hand it in by Monday?",
      "level": "B1"
     },
     {
-     "en": "Thank you, Mrs. Brown. I'll read it tonight.",
+     "en": "All right. I'll accept it, but I'll have to reduce the mark slightly.",
      "level": "B1"
     }
    ],
    "speakerB": [
     {
-     "en": "Of course. What's the matter?",
+     "en": "I'm really sorry, Mrs Hill. I haven't finished it yet.",
      "level": "B1"
     },
     {
-     "en": "Thank you for telling me. Why were you late?",
+     "en": "I spent all weekend helping my uncle move, and I fell behind.",
      "level": "B1"
     },
     {
-     "en": "I understand. Next time, send a message, and I'll know you are safe.",
+     "en": "You're right. I should have asked for more time. It won't happen again.",
      "level": "B1"
     },
     {
-     "en": "Just read page forty and ask me tomorrow if you have any questions.",
+     "en": "Yes, I promise. I'll work on it tonight.",
      "level": "B1"
     },
     {
-     "en": "Good. I'm glad you came to talk to me. That was a mature thing to do.",
+     "en": "That's fair. Thank you for being understanding.",
      "level": "B1"
     }
    ]
   },
   {
    "scenario": "Talking about a test result",
-   "context": "Two friends talk about their maths test results.",
+   "context": "Jay and Ben discuss their maths test.",
    "speakerA": [
     {
-     "en": "Did you get your maths test result? I'm a little worried about mine.",
+     "en": "Did you get your maths test back, Ben?",
      "level": "B1"
     },
     {
-     "en": "That's excellent! I only got twelve. I made silly mistakes in the last questions.",
+     "en": "That's not bad. I only got fifty-five.",
      "level": "B1"
     },
     {
-     "en": "I know, but my parents expect more. I'm afraid to show them the paper.",
+     "en": "I made silly mistakes in the algebra questions.",
      "level": "B1"
     },
     {
-     "en": "Really? That would help me a lot. Which topics are difficult for you?",
+     "en": "That would be great. If we study twice a week, we'll improve.",
      "level": "B1"
     },
     {
-     "en": "Thanks. Let's begin this Saturday at your house, if that's okay.",
+     "en": "Deal. I'd like to do better in the next test.",
      "level": "B1"
     }
    ],
    "speakerB": [
     {
-     "en": "Yes, I got seventeen out of twenty. I was surprised because I didn't study much.",
+     "en": "Yes, I got sixty-eight per cent. I was hoping for more.",
      "level": "B1"
     },
     {
-     "en": "Don't be upset. Twelve isn't bad, and you can improve it next time.",
+     "en": "Really? I thought you'd done well. You were so confident.",
      "level": "B1"
     },
     {
-     "en": "Just be honest and tell them your plan. Maybe you can study with me at weekends.",
+     "en": "Maybe we could revise together. I've got a good set of notes.",
      "level": "B1"
     },
     {
-     "en": "Fractions were hard at first. We can practise them together and check each other's answers.",
+     "en": "Let's start on Wednesday after school. We can use the library.",
      "level": "B1"
     },
     {
-     "en": "Of course. Come at ten, and we'll work until lunchtime.",
-     "level": "B1"
-    }
-   ]
-  },
-  {
-   "scenario": "Choosing an after-school class",
-   "context": "A mother and her daughter talk about new classes at school.",
-   "speakerA": [
-    {
-     "en": "Mum, our school offers new after-school classes. I want to join one.",
-     "level": "B1"
-    },
-    {
-     "en": "There's a drawing class, a robotics club and an English conversation course.",
-     "level": "B1"
-    },
-    {
-     "en": "I like robotics, but English will help me in the future, too.",
-     "level": "B1"
-    },
-    {
-     "en": "Good point. I'll take English on Sundays and ask my teacher about robotics later.",
-     "level": "B1"
-    },
-    {
-     "en": "Okay. I'll find my school number and ask my teacher for the form.",
-     "level": "B1"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "That's a good idea. What are your choices?",
-     "level": "B1"
-    },
-    {
-     "en": "They all sound useful. Which one are you most interested in?",
-     "level": "B1"
-    },
-    {
-     "en": "Why not choose English now and try robotics next term? It's better not to do too much.",
-     "level": "B1"
-    },
-    {
-     "en": "Great. Let's register online tonight before the places are full.",
-     "level": "B1"
-    },
-    {
-     "en": "Good. After dinner we'll fill it in together.",
-     "level": "B1"
-    }
-   ]
-  },
-  {
-   "scenario": "Student loans",
-   "context": "Two university students compare their plans for next year.",
-   "speakerA": [
-    {
-     "en": "Did you get a student loan for next year?",
-     "level": "B1"
-    },
-    {
-     "en": "Yes, I got one last month. It covers the tuition but not living costs.",
-     "level": "B1"
-    },
-    {
-     "en": "It's low while I'm studying, but it starts to rise once I graduate.",
-     "level": "B1"
-    },
-    {
-     "en": "About ten years if I find a decent job. I tried a repayment calculator.",
-     "level": "B1"
-    },
-    {
-     "en": "Good idea. Some universities offer grants for students with good grades or financial need.",
-     "level": "B1"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "I applied, but I'm still waiting. Did you?",
-     "level": "B1"
-    },
-    {
-     "en": "What's the interest rate?",
-     "level": "B1"
-    },
-    {
-     "en": "That's worrying. How long will it take to pay it back?",
-     "level": "B1"
-    },
-    {
-     "en": "I'm thinking of applying for a scholarship, too, so I borrow less.",
-     "level": "B1"
-    },
-    {
-     "en": "I'll visit the financial aid office tomorrow and ask about both.",
+     "en": "Me too. We can help each other.",
      "level": "B1"
     }
    ]

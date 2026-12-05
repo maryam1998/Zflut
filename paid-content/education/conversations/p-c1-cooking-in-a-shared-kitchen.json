@@ -2,393 +2,241 @@
  "topic": "Cooking in a Shared Kitchen",
  "scenarios": [
   {
-   "scenario": "Agreeing on kitchen rules and shelf space",
-   "context": "Two new housemates decide how to share the fridge, the cupboards and the cleaning.",
+   "scenario": "Agreeing on kitchen rules",
+   "context": "Ella, now twenty-seven, moves into a shared house and discusses the kitchen with her housemates.",
    "speakerA": [
     {
-     "en": "Before we start stocking up, shall we work out how to divide the fridge and the cupboards?",
+     "en": "Since we're all going to be using the kitchen, shall we agree on a few ground rules?",
      "level": "C1"
     },
     {
-     "en": "Fair enough. I was thinking you could take the top two shelves, and I'll have the bottom shelf plus the salad drawer.",
+     "en": "Agreed. What about shelf space? The fridge is already rather full.",
      "level": "C1"
     },
     {
-     "en": "Agreed. What about the basics, like salt, cooking oil and washing-up liquid? Should we buy those together?",
+     "en": "And should we be wary of borrowing each other's ingredients?",
      "level": "C1"
     },
     {
-     "en": "And the cleaning? I'm happy to wipe down the hob and the worktops every evening if you do the floor at weekends.",
+     "en": "That seems fair. What about cleaning the oven and the hob?",
      "level": "C1"
     },
     {
-     "en": "Absolutely. Nothing puts me off cooking like a sink full of someone else's greasy pans.",
-     "level": "C1"
-    },
-    {
-     "en": "Perfect. I'll draft it tonight and you can tweak anything you disagree with.",
+     "en": "I'll draw one up tonight and pin it on the noticeboard.",
      "level": "C1"
     }
    ],
    "speakerB": [
     {
-     "en": "Good idea. I'd rather sort it out now than have a row over a missing carton of milk in a month.",
+     "en": "By all means. I'd suggest that everyone washes up immediately after cooking, rather than leaving things to pile up.",
      "level": "C1"
     },
     {
-     "en": "That suits me, as long as we both label anything we don't want shared, such as my expensive olive oil.",
+     "en": "We could allocate each person a shelf and a cupboard, with the top shelf reserved for shared items.",
      "level": "C1"
     },
     {
-     "en": "I'd say so. We can take it in turns to restock them and keep the receipts, so that nobody ends up out of pocket.",
+     "en": "Within reason, I'd say. If someone uses something substantial, they ought to replace it.",
      "level": "C1"
     },
     {
-     "en": "That sounds reasonable, though I'd add that whoever cooks washes up straight away, rather than leaving everything to soak overnight.",
+     "en": "A rota would work, rotating weekly, so that no one bears the burden alone.",
      "level": "C1"
     },
     {
-     "en": "Then we're agreed. Let's put the rules on a sheet on the fridge door so the others know what to expect when they move in.",
-     "level": "C1"
-    },
-    {
-     "en": "Brilliant. Honestly, I think this will work far better than my last flat, where chaos ruled.",
+     "en": "Perfect. Then we'll all know where we stand.",
      "level": "C1"
     }
    ]
   },
   {
    "scenario": "Following a recipe together",
-   "context": "Two flatmates cook a roasted vegetable dish with rice and share out the preparation.",
+   "context": "Ella and her housemate Priya cook a dish from a new cookbook.",
    "speakerA": [
     {
-     "en": "The recipe says to preheat the oven to two hundred degrees, so could you switch it on while I get the vegetables out?",
+     "en": "According to the recipe, we're supposed to sweat the onions gently without letting them colour.",
      "level": "C1"
     },
     {
-     "en": "You chop, and I'll dice the carrots. Mind the knife, though; it's dreadfully sharp and the board keeps slipping.",
+     "en": "Should I add the garlic now, or wait a few minutes?",
      "level": "C1"
     },
     {
-     "en": "Crushed, apparently. Then we toss everything in olive oil, season generously and spread it on the baking tray.",
+     "en": "What about the spices? It says to toast them in a dry pan first.",
      "level": "C1"
     },
     {
-     "en": "Make sure it only simmers, though. If it comes to a rolling boil, it will catch on the bottom and taste burnt.",
+     "en": "Right. And then we add the tomatoes and let everything reduce for twenty minutes.",
      "level": "C1"
     },
     {
-     "en": "The recipe says thirty-five to forty, depending on the oven. Ours runs hot, so I'd check them at thirty.",
-     "level": "C1"
-    },
-    {
-     "en": "Go on, and add some black pepper while you're at it. Then we can lay the table and eat the moment it's ready.",
+     "en": "Splendid. This is considerably more enjoyable than eating takeaways.",
      "level": "C1"
     }
    ],
    "speakerB": [
     {
-     "en": "Already done. Shall I chop the onions and peppers, or would you rather do that and leave the washing up to me?",
+     "en": "That requires patience. The heat needs to be quite low.",
      "level": "C1"
     },
     {
-     "en": "Put a damp tea towel underneath it, and it won't slide about. Now, how finely does the recipe want the garlic?",
+     "en": "Later, otherwise it'll scorch and turn bitter.",
      "level": "C1"
     },
     {
-     "en": "Done. Once that's in the oven, I'll boil the rice and keep an eye on the sauce in the saucepan.",
+     "en": "That releases their aroma, though you need to keep them moving.",
      "level": "C1"
     },
     {
-     "en": "Noted. I'll turn it right down and give it a stir every few minutes. Is thirty-five minutes enough for the vegetables?",
+     "en": "Meanwhile, I'll prepare the rice, and we can taste the sauce before adding the seasoning.",
      "level": "C1"
     },
     {
-     "en": "Sensible. Shall I taste the sauce now? It could probably do with a pinch more salt and a squeeze of lemon.",
-     "level": "C1"
-    },
-    {
-     "en": "Lovely. This is miles better than a ready meal, and it costs about a quarter of the price.",
+     "en": "I couldn't agree more.",
      "level": "C1"
     }
    ]
   },
   {
-   "scenario": "Dealing with a kitchen mishap",
-   "context": "A flatmate burns the sauce, sets off the smoke alarm and apologises to a housemate.",
+   "scenario": "A kitchen mishap",
+   "context": "A pan catches fire, and Ella reacts.",
    "speakerA": [
     {
-     "en": "I'm terribly sorry about the alarm. I took a phone call and completely forgot about the sauce on the hob.",
+     "en": "Quick, the oil has caught fire! Pass me the lid.",
      "level": "C1"
     },
     {
-     "en": "I'm trying. Honestly, the pan is ruined; the bottom has welded itself to a black crust.",
+     "en": "No, and the smoke alarm's about to go off. Turn off the gas.",
      "level": "C1"
     },
     {
-     "en": "I'll give that a go. Do you know how to switch on the extractor fan? I can't find the button.",
+     "en": "Yes, but don't move the pan. The lid will smother the flames.",
      "level": "C1"
     },
     {
-     "en": "Thank goodness. I'm afraid dinner is a write-off now, because the chicken was still frozen when I started and I never defrosted it properly.",
+     "en": "I'd left it unattended while I answered the door. A rookie error.",
      "level": "C1"
     },
     {
-     "en": "That's generous, but I insist on paying my share, given that it was my mistake.",
-     "level": "C1"
-    },
-    {
-     "en": "Lesson learnt. I'll set a timer on my phone whenever I leave anything on the hob.",
+     "en": "I'll order one tomorrow. Perhaps a short refresher on kitchen safety wouldn't go amiss either.",
      "level": "C1"
     }
    ],
    "speakerB": [
     {
-     "en": "Don't worry, it happens. Just open the window and flap a tea towel under the detector before the whole corridor evacuates.",
+     "en": "Don't pour water on it. Is the extractor fan on?",
      "level": "C1"
     },
     {
-     "en": "Leave it to soak in hot water with a drop of washing-up liquid. Baking soda works wonders on burnt-on food, too.",
+     "en": "Done. Should I open the window?",
      "level": "C1"
     },
     {
-     "en": "It's the dial beside the cooker hood, not a remote. There you go; it should clear the smell within minutes.",
+     "en": "It's out now, thank goodness. That was far too close for comfort.",
      "level": "C1"
     },
     {
-     "en": "That's a risky one. Never cook meat that's half-frozen. Why don't we order a takeaway, and I'll put it on my card?",
+     "en": "It happens to the best of us, but we should keep a fire blanket within easy reach.",
      "level": "C1"
     },
     {
-     "en": "We can argue about it later. Just remember that next time you can defrost things in the fridge overnight.",
-     "level": "C1"
-    },
-    {
-     "en": "Sensible. And for what it's worth, the first time I burnt something, I set the alarm off at three in the morning.",
+     "en": "I'll put it on the agenda for our next house meeting.",
      "level": "C1"
     }
    ]
   },
   {
-   "scenario": "Borrowing ingredients and utensils",
-   "context": "A student knocks on a flatmate's door to borrow equipment and ingredients before baking a cake.",
+   "scenario": "Planning a dinner with dietary needs",
+   "context": "Ella and her housemates plan a shared dinner.",
    "speakerA": [
     {
-     "en": "Sorry to disturb you. Would you mind if I borrowed your whisk and a large mixing bowl? Mine are still in a box.",
+     "en": "We're expecting eight for dinner on Saturday. Do you know if there are any dietary restrictions?",
      "level": "C1"
     },
     {
-     "en": "Yes, a birthday cake for a friend. I've got everything except baking powder, I'm afraid. Do you happen to have any to spare?",
+     "en": "That narrows things down considerably. Would a vegetable tagine with couscous be a reasonable compromise?",
      "level": "C1"
     },
     {
-     "en": "Deal. I'll replace them tomorrow when I go to the shop, and I'll bring you a slice of the cake as well.",
+     "en": "Then let's offer quinoa to everyone, and keep the dish dairy-free from the start.",
      "level": "C1"
     },
     {
-     "en": "I am, and I'm not sure how to set the fan function. Would you mind showing me?",
+     "en": "A coconut panna cotta might do the trick, provided we use gelatine-free setting agent.",
      "level": "C1"
     },
     {
-     "en": "Thanks, that's really useful. And is it all right if I use the microwave to melt the butter?",
-     "level": "C1"
-    },
-    {
-     "en": "Brilliant. I'll clean up properly afterwards, and the whisk will go straight back in the drawer.",
+     "en": "Perfect. I'll draft the shopping list and divide the cost between us.",
      "level": "C1"
     }
    ],
    "speakerB": [
     {
-     "en": "Not at all. They're in the bottom drawer, beside the spatulas. Are you baking something?",
+     "en": "Two guests are vegetarian, one is coeliac, and Sam avoids dairy.",
      "level": "C1"
     },
     {
-     "en": "I do, but I'm nearly out of eggs. Could we do a swap? I'll give you the baking powder if you spare me two eggs.",
+     "en": "Couscous contains gluten, so for the coeliac guest we'd have to serve rice or quinoa.",
      "level": "C1"
     },
     {
-     "en": "You don't have to, but I won't say no. Are you using the oven? It takes ages to heat up properly.",
+     "en": "What about dessert? Fruit salad would suit everybody, but it's a little uninspiring.",
      "level": "C1"
     },
     {
-     "en": "Turn this dial to the symbol with the little fan, then set the temperature a bit lower than the recipe says, around one-sixty.",
+     "en": "I'll check the labels carefully, as hidden ingredients are always a concern.",
      "level": "C1"
     },
     {
-     "en": "Of course. Cover it with a plate and do it in short bursts, otherwise it splatters everywhere.",
-     "level": "C1"
-    },
-    {
-     "en": "No rush. Honestly, it's refreshing to meet someone who bothers to ask first. My last flatmate used to just help himself.",
+     "en": "Sounds good. I'll bring the wine and sort out the desserts.",
      "level": "C1"
     }
    ]
   },
   {
-   "scenario": "Planning a shared dinner with dietary needs",
-   "context": "Housemates plan a communal meal while balancing a vegetarian, a nut allergy and the budget.",
+   "scenario": "A dinner party",
+   "context": "Ella and her housemates host their dinner.",
    "speakerA": [
     {
-     "en": "I'd like us to cook a proper meal together on Friday. Have you any idea what everyone can and can't eat?",
+     "en": "Everything's more or less ready, though the roast potatoes are taking longer than I'd anticipated.",
      "level": "C1"
     },
     {
-     "en": "Then how about a big vegetable lasagne? It's filling and cheap, and we could use a nut-free sauce for extra flavour.",
+     "en": "A sensible idea. Have you put out the labels showing which dishes contain allergens?",
      "level": "C1"
     },
     {
-     "en": "Fair point. Shall I write the shopping list, and we'll divide the total between the five of us afterwards?",
+     "en": "Wonderful. How are we doing for drinks?",
      "level": "C1"
     },
     {
-     "en": "Good thinking. We could make a double batch, too, and freeze the leftovers in portions for lunches next week.",
+     "en": "Splendid. I think we've thought of everything.",
      "level": "C1"
     },
     {
-     "en": "True. Should we also draw up a rota, so that everyone takes a turn cooking on a weeknight?",
-     "level": "C1"
-    },
-    {
-     "en": "Absolutely. I'll set up a group chat and propose a schedule, and we can fine-tune it on Friday over dinner.",
+     "en": "A tempting proposition, but the rota says otherwise.",
      "level": "C1"
     }
    ],
    "speakerB": [
     {
-     "en": "Well, Emily is vegetarian, and Tom can't touch anything with nuts in it, so we'll need to be careful with the sauces.",
+     "en": "Why don't we serve the starters while they finish? Nobody will mind.",
      "level": "C1"
     },
     {
-     "en": "Sounds good, provided we check the labels. Some ready-made sauces contain traces of nuts without making it obvious.",
+     "en": "I have, and I've placed the gluten-free dishes at the end, to avoid any cross-contact.",
      "level": "C1"
     },
     {
-     "en": "Yes, and let's use an app to split the cost, so nobody has to do mental arithmetic at the till.",
+     "en": "I've chilled the wine and made a jug of mint lemonade for those who prefer something non-alcoholic.",
      "level": "C1"
     },
     {
-     "en": "That would save a fortune. Just make sure we label the containers properly, or they'll vanish within a day.",
+     "en": "Apart from the washing-up, which I propose we leave until tomorrow.",
      "level": "C1"
     },
     {
-     "en": "I'd be all for that, as long as people can swap days when they have deadlines or a late lecture.",
-     "level": "C1"
-    },
-    {
-     "en": "Excellent. If it works, it'll be the best thing to come out of this flat share so far.",
-     "level": "C1"
-    }
-   ]
-  },
-  {
-   "scenario": "Defrosting and cooking a weeknight curry",
-   "context": "Two flatmates cook a quick curry after realising that the chicken is still frozen.",
-   "speakerA": [
-    {
-     "en": "I've just realised the chicken is still frozen solid. We should have taken it out of the freezer this morning. Is there any way to defrost it quickly?",
-     "level": "C1"
-    },
-    {
-     "en": "The microwave it is, then. While that's going, shall I chop the onions and peppers? And how finely do you want the garlic and ginger?",
-     "level": "C1"
-    },
-    {
-     "en": "Sure. Once everything's chopped, should I fry the onions first? I always worry about burning the spices if the pan gets too hot.",
-     "level": "C1"
-    },
-    {
-     "en": "Right, the chicken is defrosted now. Do I add it straight in, or should I brown it separately before it goes into the sauce?",
-     "level": "C1"
-    },
-    {
-     "en": "How will we know when it's ready? I've ruined curries before by letting them simmer for too long, and the sauce ended up like glue.",
-     "level": "C1"
-    },
-    {
-     "en": "Perfect. I'll cook the rice while it simmers, and we can eat in half an hour. Honestly, this is far better than ordering a takeaway.",
-     "level": "C1"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "We could put it in a bowl of cold water, or use the microwave's defrost setting. Cold water takes about forty minutes, but the microwave is quicker if we keep an eye on it.",
-     "level": "C1"
-    },
-    {
-     "en": "Chop the onions roughly, but mince the garlic and ginger as finely as you can, because they need to melt into the sauce. Could you also dice the tomatoes while you're at it?",
-     "level": "C1"
-    },
-    {
-     "en": "Fry the onions on a medium heat until they're soft and golden, then add the spices for a minute. If the pan gets too dry, add a splash of water to stop them sticking.",
-     "level": "C1"
-    },
-    {
-     "en": "Brown it for a few minutes first, then pour in the tomatoes and coconut milk. After that, bring everything to the boil and let it simmer, with the lid slightly off, for about twenty-five minutes.",
-     "level": "C1"
-    },
-    {
-     "en": "The chicken should be cooked through and the sauce thick enough to coat a spoon. If it reduces too much, just loosen it with a little hot water and stir well.",
-     "level": "C1"
-    },
-    {
-     "en": "Agreed, and much cheaper too. Next time we'll defrost the chicken the night before, so we aren't rushing.",
-     "level": "C1"
-    }
-   ]
-  },
-  {
-   "scenario": "Grilling and roasting for a dinner party",
-   "context": "Two housemates plan the main course for a dinner party and agree how to cook it.",
-   "speakerA": [
-    {
-     "en": "For the main course, I'm torn between roasting the vegetables and grilling the fish. Which would you recommend for ten people, bearing in mind our oven is tiny?",
-     "level": "C1"
-    },
-    {
-     "en": "Good thinking. Shall I preheat the oven before the guests arrive, or only when we're ready to put the tray in? I don't want to waste energy.",
-     "level": "C1"
-    },
-    {
-     "en": "Understood. What about the marinade for the fish? I was thinking of lemon, garlic and herbs, but I don't want to overpower the flavour.",
-     "level": "C1"
-    },
-    {
-     "en": "Right. And how long should I grill each side? I've overcooked fish before, and it turned dry and rubbery, which would be embarrassing in front of guests.",
-     "level": "C1"
-    },
-    {
-     "en": "That's helpful. For the sauce, should I chop the herbs very finely and stir them into the yoghurt, or leave them coarse for a rustic look?",
-     "level": "C1"
-    },
-    {
-     "en": "Lovely. I'll prepare everything this afternoon, so all we need to do tonight is light the grill and enjoy ourselves.",
-     "level": "C1"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "I'd grill the fish on the barbecue outside and keep the oven for the vegetables. That way neither dish has to wait for the other, and nothing goes cold.",
-     "level": "C1"
-    },
-    {
-     "en": "Preheat it to two hundred degrees about twenty minutes beforehand. Roast vegetables need a hot start to caramelise properly, otherwise they just go soft and soggy.",
-     "level": "C1"
-    },
-    {
-     "en": "Keep it simple. Marinate the fish for half an hour at most, because the acid in the lemon will start to cook it if you leave it any longer.",
-     "level": "C1"
-    },
-    {
-     "en": "Four or five minutes per side over a medium heat, depending on thickness. Don't keep turning it, and let it rest for a couple of minutes before you serve.",
-     "level": "C1"
-    },
-    {
-     "en": "Chop them finely, so the flavour spreads evenly, and add a squeeze of lemon at the last minute. It should stay bright and fresh rather than turn dull.",
-     "level": "C1"
-    },
-    {
-     "en": "Exactly. If we stay organised, we might even have time to sit down with our guests before the main course.",
+     "en": "Rules are rules, I suppose.",
      "level": "C1"
     }
    ]

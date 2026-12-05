@@ -3,288 +3,240 @@
  "scenarios": [
   {
    "scenario": "First day of class",
-   "context": "A new student arrives in class.",
+   "context": "Jay is twelve. He starts at a new secondary school.",
    "speakerA": [
     {
-     "en": "Hi, is this the English class?",
+     "en": "Welcome to our school. What's your name?",
      "level": "A2"
     },
     {
-     "en": "My name is Ryan. Where should I put my bag?",
+     "en": "Nice to meet you, Jay. I'm Mr Park, your form teacher.",
      "level": "A2"
     },
     {
-     "en": "Do I need a notebook and a pen?",
+     "en": "You can sit next to Ben, at the back.",
      "level": "A2"
     },
     {
-     "en": "Yes, I'll bring it. Is there homework for tomorrow?",
+     "en": "Yes, you can leave your coat there.",
      "level": "A2"
     },
     {
-     "en": "OK. Can I ask you if I have a problem?",
+     "en": "At a quarter to nine. Ben will show you the way.",
      "level": "A2"
     }
    ],
    "speakerB": [
     {
-     "en": "Yes, it is. Please sit down. What's your name?",
+     "en": "My name's Jay Khan. I'm new in this class.",
      "level": "A2"
     },
     {
-     "en": "You can put it under the desk. We start in five minutes.",
+     "en": "Where do I sit, Mr Park?",
      "level": "A2"
     },
     {
-     "en": "Yes, and please bring a dictionary tomorrow.",
+     "en": "Thank you. Is there a school bag room?",
      "level": "A2"
     },
     {
-     "en": "Yes, please read page ten and answer the questions.",
+     "en": "What time does the first lesson start?",
      "level": "A2"
     },
     {
-     "en": "Of course. You can ask me any time.",
-     "level": "A2"
-    }
-   ]
-  },
-  {
-   "scenario": "Parent and teacher",
-   "context": "A parent meets a teacher.",
-   "speakerA": [
-    {
-     "en": "Thank you for meeting me. How is my son doing?",
-     "level": "A2"
-    },
-    {
-     "en": "Does he do his homework every day?",
-     "level": "A2"
-    },
-    {
-     "en": "I'm sorry. I'll talk to him tonight.",
-     "level": "A2"
-    },
-    {
-     "en": "Does he have friends in class?",
-     "level": "A2"
-    },
-    {
-     "en": "That makes me happy. Thank you very much.",
-     "level": "A2"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "He's doing well. He's good at math and likes science.",
-     "level": "A2"
-    },
-    {
-     "en": "Yes, he does. But he's sometimes late for class.",
-     "level": "A2"
-    },
-    {
-     "en": "Thank you. It's a small problem, and he's a very kind student.",
-     "level": "A2"
-    },
-    {
-     "en": "Yes, he has many friends. He helps other students.",
-     "level": "A2"
-    },
-    {
-     "en": "You're welcome. Please come again next month.",
+     "en": "Great. I'm a little nervous.",
      "level": "A2"
     }
    ]
   },
   {
    "scenario": "Class schedule",
-   "context": "Two students compare their timetables.",
+   "context": "Jay and Ben look at the timetable.",
    "speakerA": [
     {
-     "en": "What subjects do you have on Monday?",
+     "en": "Look, Jay. We have maths first on Mondays.",
      "level": "A2"
     },
     {
-     "en": "Do you have any classes in the afternoon?",
+     "en": "English at ten o'clock, then break at eleven.",
      "level": "A2"
     },
     {
-     "en": "Which one is your favorite?",
+     "en": "Yes, after lunch. The lesson is in the lab.",
      "level": "A2"
     },
     {
-     "en": "What time does school finish?",
+     "en": "Wednesday and Friday afternoons.",
      "level": "A2"
     },
     {
-     "en": "Football! Is it a school team?",
+     "en": "Yes, the team practises after school on Thursdays.",
      "level": "A2"
     }
    ],
    "speakerB": [
     {
-     "en": "I have math at nine and history at eleven.",
+     "en": "And what do we have after that?",
      "level": "A2"
     },
     {
-     "en": "Yes, English at two and sport at three thirty.",
+     "en": "Do we have science today?",
      "level": "A2"
     },
     {
-     "en": "English, because the teacher is very funny.",
+     "en": "Which day do we have sport?",
      "level": "A2"
     },
     {
-     "en": "At four fifteen. Then I have football practice.",
+     "en": "I love sport. Is there a football team?",
      "level": "A2"
     },
     {
-     "en": "Yes, we play every Wednesday.",
+     "en": "Can I join it?",
      "level": "A2"
     }
    ]
   },
   {
    "scenario": "Asking the teacher",
-   "context": "A student asks about a word.",
+   "context": "Jay asks for help after a lesson.",
    "speakerA": [
     {
-     "en": "Excuse me, I don't understand this word.",
+     "en": "Excuse me, Mrs Hill. Can I ask you a question?",
      "level": "A2"
     },
     {
-     "en": "This one. What does \"borrow\" mean?",
+     "en": "I don't understand the homework. Can you explain it again?",
      "level": "A2"
     },
     {
-     "en": "Can I borrow your pen, then?",
+     "en": "Then I write the answers in my notebook?",
      "level": "A2"
     },
     {
-     "en": "Thank you. Can you give me an example with \"borrow\"?",
+     "en": "When do I have to give it to you?",
      "level": "A2"
     },
     {
-     "en": "I understand now. Thank you, teacher.",
+     "en": "Yes. Thank you for helping me.",
      "level": "A2"
     }
    ],
    "speakerB": [
     {
-     "en": "Which one? Show me.",
+     "en": "Of course, Jay. What is it?",
      "level": "A2"
     },
     {
-     "en": "It means to take something and give it back later.",
+     "en": "Yes. Look at question three. First you read the text.",
      "level": "A2"
     },
     {
-     "en": "Of course. Here you are.",
+     "en": "Exactly. Write one sentence for each question.",
      "level": "A2"
     },
     {
-     "en": "Sure. I borrow books from the library.",
+     "en": "By Friday morning. Is that OK?",
      "level": "A2"
     },
     {
-     "en": "You're welcome. Ask me if you have more questions.",
+     "en": "You're welcome. Come to me any time.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "Parent and teacher",
+   "context": "Jay's mum meets Mr Park at the parents' evening.",
+   "speakerA": [
+    {
+     "en": "Good evening, Mrs Khan. Please sit down.",
+     "level": "A2"
+    },
+    {
+     "en": "He's doing well. He works hard and he's very polite.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, he plays football with Ben and Tom at break time.",
+     "level": "A2"
+    },
+    {
+     "en": "His writing is a bit slow, but it's getting better every week.",
+     "level": "A2"
+    },
+    {
+     "en": "That would help. He could read for twenty minutes every evening.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Thank you. How is Jay doing at school?",
+     "level": "A2"
+    },
+    {
+     "en": "Is he making friends?",
+     "level": "A2"
+    },
+    {
+     "en": "That's good news. Is there anything he needs to improve?",
+     "level": "A2"
+    },
+    {
+     "en": "We'll practise more at home.",
+     "level": "A2"
+    },
+    {
+     "en": "I'll make sure he does. Thank you, Mr Park.",
      "level": "A2"
     }
    ]
   },
   {
    "scenario": "Exam day",
-   "context": "Two classmates talk the day before a test.",
+   "context": "Jay is nervous before his first exam.",
    "speakerA": [
     {
-     "en": "Are you ready for the exam tomorrow?",
+     "en": "Are you ready for the exam, Jay?",
      "level": "A2"
     },
     {
-     "en": "Don't worry. You always do well.",
+     "en": "Did you study last night?",
      "level": "A2"
     },
     {
-     "en": "At nine o'clock in room twelve.",
+     "en": "Good. Take a deep breath, and read each question slowly.",
      "level": "A2"
     },
     {
-     "en": "Do you want to study together tonight?",
+     "en": "No, but you can ask me if you don't understand a word.",
      "level": "A2"
     },
     {
-     "en": "Yes. I'll bring my notes.",
+     "en": "One hour. I'll tell you when there are ten minutes left.",
      "level": "A2"
     }
    ],
    "speakerB": [
     {
-     "en": "Not really. I studied for three hours, but I'm still worried.",
+     "en": "I think so, but I'm very nervous.",
      "level": "A2"
     },
     {
-     "en": "I hope so. What time does it start?",
+     "en": "Yes, I studied for two hours with my mum.",
      "level": "A2"
     },
     {
-     "en": "Then I'll go to bed early tonight.",
+     "en": "Can I use a dictionary?",
      "level": "A2"
     },
     {
-     "en": "That's a good idea. Can you come at six?",
+     "en": "How long do we have?",
      "level": "A2"
     },
     {
-     "en": "Great! I'll make some tea.",
-     "level": "A2"
-    }
-   ]
-  },
-  {
-   "scenario": "In a language class",
-   "context": "Two students meet on the first day.",
-   "speakerA": [
-    {
-     "en": "Hello! I'm Lina. I'm from Spain.",
-     "level": "A2"
-    },
-    {
-     "en": "Nice to meet you, Jack.",
-     "level": "A2"
-    },
-    {
-     "en": "Yes, I am. And you?",
-     "level": "A2"
-    },
-    {
-     "en": "Do you live near the school?",
-     "level": "A2"
-    },
-    {
-     "en": "I live far away. I take the bus.",
-     "level": "A2"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "Hi Lina! I'm Jack. I'm from Egypt.",
-     "level": "A2"
-    },
-    {
-     "en": "Nice to meet you too. Are you a student?",
-     "level": "A2"
-    },
-    {
-     "en": "Yes, I am. I like English.",
-     "level": "A2"
-    },
-    {
-     "en": "Yes, I live ten minutes from here.",
-     "level": "A2"
-    },
-    {
-     "en": "Maybe we can study together after class.",
+     "en": "OK. Wish me luck!",
      "level": "A2"
     }
    ]

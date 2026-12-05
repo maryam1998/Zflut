@@ -1,245 +1,245 @@
 {
-  "topic": "Getting Lost and Emergencies",
-  "scenarios": [
+ "topic": "Getting Lost and Emergencies",
+ "scenarios": [
+  {
+   "scenario": "I am lost",
+   "context": "Mia is thirteen. She is lost in a new town.",
+   "speakerA": [
     {
-      "scenario": "I am lost",
-      "context": "A tourist asks a stranger for help.",
-      "speakerA": [
-        {
-          "en": "Excuse me. I am lost. Can you help me?",
-          "level": "A2"
-        },
-        {
-          "en": "I want to go to the train station. I have a map, but I cannot find it.",
-          "level": "A2"
-        },
-        {
-          "en": "Turn left at the bank. Then what?",
-          "level": "A2"
-        },
-        {
-          "en": "Thank you. Is it better to walk or take a bus?",
-          "level": "A2"
-        },
-        {
-          "en": "Thanks a lot. You are very kind.",
-          "level": "A2"
-        }
-      ],
-      "speakerB": [
-        {
-          "en": "Of course. Where do you want to go?",
-          "level": "A2"
-        },
-        {
-          "en": "It is not far. Go straight and turn left at the bank.",
-          "level": "A2"
-        },
-        {
-          "en": "Then walk for five minutes. The station is next to a big supermarket.",
-          "level": "A2"
-        },
-        {
-          "en": "You can walk. It is faster. The bus is slow at this time.",
-          "level": "A2"
-        },
-        {
-          "en": "No problem. Have a good trip!",
-          "level": "A2"
-        }
-      ]
+     "en": "Excuse me, can you help me? I'm lost.",
+     "level": "A2"
     },
     {
-      "scenario": "Calling for an ambulance",
-      "context": "A person phones the emergency number.",
-      "speakerA": [
-        {
-          "en": "Emergency services. What is your emergency?",
-          "level": "A2"
-        },
-        {
-          "en": "Where are you now? Please give me the address.",
-          "level": "A2"
-        },
-        {
-          "en": "Is the man awake? Can he talk?",
-          "level": "A2"
-        },
-        {
-          "en": "Do not move him. The ambulance is coming now.",
-          "level": "A2"
-        },
-        {
-          "en": "About seven minutes. Please stay with him.",
-          "level": "A2"
-        }
-      ],
-      "speakerB": [
-        {
-          "en": "Please send an ambulance. A man fell down in the street.",
-          "level": "A2"
-        },
-        {
-          "en": "I am on Park Road, in front of the cinema.",
-          "level": "A2"
-        },
-        {
-          "en": "Yes, but he says his leg really hurts. He cannot stand up.",
-          "level": "A2"
-        },
-        {
-          "en": "How long will it take?",
-          "level": "A2"
-        },
-        {
-          "en": "OK, I will stay here. Thank you very much.",
-          "level": "A2"
-        }
-      ]
+     "en": "I want to go to the station. I don't know the way.",
+     "level": "A2"
     },
     {
-      "scenario": "A lost wallet",
-      "context": "A person reports a lost wallet at a police station.",
-      "speakerA": [
-        {
-          "en": "Good afternoon. How can I help you?",
-          "level": "A2"
-        },
-        {
-          "en": "What does it look like?",
-          "level": "A2"
-        },
-        {
-          "en": "When did you lose it?",
-          "level": "A2"
-        },
-        {
-          "en": "Please write your name and phone number here.",
-          "level": "A2"
-        },
-        {
-          "en": "Yes, we will. You should also call your bank about the cards.",
-          "level": "A2"
-        }
-      ],
-      "speakerB": [
-        {
-          "en": "I lost my wallet. I think it was on the bus.",
-          "level": "A2"
-        },
-        {
-          "en": "It is small and black. It has some money and two cards.",
-          "level": "A2"
-        },
-        {
-          "en": "This morning, at about eight. I took bus number twelve.",
-          "level": "A2"
-        },
-        {
-          "en": "Here you are. Will you call me if you find it?",
-          "level": "A2"
-        },
-        {
-          "en": "Good idea. I will do it now. Thank you.",
-          "level": "A2"
-        }
-      ]
+     "en": "Is it a long walk?",
+     "level": "A2"
     },
     {
-      "scenario": "Feeling sick in the street",
-      "context": "A passer-by helps someone who feels ill.",
-      "speakerA": [
-        {
-          "en": "Are you OK? You look very pale.",
-          "level": "A2"
-        },
-        {
-          "en": "Sit here on this bench. Do you want some water?",
-          "level": "A2"
-        },
-        {
-          "en": "Here is some water. Do you have any medicine with you?",
-          "level": "A2"
-        },
-        {
-          "en": "Shall I call a doctor or a friend for you?",
-          "level": "A2"
-        },
-        {
-          "en": "I am calling him now. Stay here and rest.",
-          "level": "A2"
-        }
-      ],
-      "speakerB": [
-        {
-          "en": "I feel dizzy. I think I need to sit down.",
-          "level": "A2"
-        },
-        {
-          "en": "Yes, please. I did not eat breakfast today.",
-          "level": "A2"
-        },
-        {
-          "en": "No, I do not. I only feel weak.",
-          "level": "A2"
-        },
-        {
-          "en": "Please call my friend. His number is in my phone.",
-          "level": "A2"
-        },
-        {
-          "en": "Thank you. You are very kind to help me.",
-          "level": "A2"
-        }
-      ]
+     "en": "Thank you. Is that near the bus stop?",
+     "level": "A2"
     },
     {
-      "scenario": "A fire in the building",
-      "context": "A neighbour warns someone about a fire alarm.",
-      "speakerA": [
-        {
-          "en": "Wake up! The fire alarm is on!",
-          "level": "A2"
-        },
-        {
-          "en": "I can smell smoke. We must leave the building now.",
-          "level": "A2"
-        },
-        {
-          "en": "Take only your phone and your keys. Do not use the lift.",
-          "level": "A2"
-        },
-        {
-          "en": "Use the stairs. Stay low and keep calm.",
-          "level": "A2"
-        },
-        {
-          "en": "The firefighters are here. They will help her.",
-          "level": "A2"
-        }
-      ],
-      "speakerB": [
-        {
-          "en": "What? Is there really a fire?",
-          "level": "A2"
-        },
-        {
-          "en": "Should I take my bag and phone?",
-          "level": "A2"
-        },
-        {
-          "en": "Which way do we go? I am on the fifth floor.",
-          "level": "A2"
-        },
-        {
-          "en": "Is everyone out? What about the old lady in flat six?",
-          "level": "A2"
-        },
-        {
-          "en": "Thank goodness we are safe. Let us wait outside.",
-          "level": "A2"
-        }
-      ]
+     "en": "Thanks. I'll call my mum when I'm there.",
+     "level": "A2"
     }
-  ]
+   ],
+   "speakerB": [
+    {
+     "en": "Of course. Where do you want to go?",
+     "level": "A2"
+    },
+    {
+     "en": "It's not far. Go straight and turn left at the bank.",
+     "level": "A2"
+    },
+    {
+     "en": "About ten minutes. You'll see a big clock.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, it's just opposite. Don't worry.",
+     "level": "A2"
+    },
+    {
+     "en": "Good idea. Take care.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "Calling an ambulance",
+   "context": "Mia's grandpa feels very ill, and she phones for help.",
+   "speakerA": [
+    {
+     "en": "Emergency services. What do you need?",
+     "level": "A2"
+    },
+    {
+     "en": "What's the address?",
+     "level": "A2"
+    },
+    {
+     "en": "What's wrong with him?",
+     "level": "A2"
+    },
+    {
+     "en": "Is he awake?",
+     "level": "A2"
+    },
+    {
+     "en": "The ambulance is on its way. Stay with him.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "An ambulance, please. My grandpa is ill.",
+     "level": "A2"
+    },
+    {
+     "en": "Twelve Mill Lane. It's near the church.",
+     "level": "A2"
+    },
+    {
+     "en": "He has a bad pain in his chest, and he can't talk.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, but he looks very pale.",
+     "level": "A2"
+    },
+    {
+     "en": "OK. Please hurry.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "A lost wallet",
+   "context": "Mia loses her wallet at a café.",
+   "speakerA": [
+    {
+     "en": "Excuse me, I think I left my wallet here this morning.",
+     "level": "A2"
+    },
+    {
+     "en": "It's small and green, with a zip.",
+     "level": "A2"
+    },
+    {
+     "en": "I had about thirty pounds and my school card inside.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, that's mine! Thank you so much.",
+     "level": "A2"
+    },
+    {
+     "en": "It's all here. You're very kind.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "What does it look like?",
+     "level": "A2"
+    },
+    {
+     "en": "I haven't seen it. Let me ask my colleague.",
+     "level": "A2"
+    },
+    {
+     "en": "Wait a moment. Is this it?",
+     "level": "A2"
+    },
+    {
+     "en": "It was under a chair. Please check everything.",
+     "level": "A2"
+    },
+    {
+     "en": "No problem. Be careful next time.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "A fire in the building",
+   "context": "The fire alarm rings at Mia's school.",
+   "speakerA": [
+    {
+     "en": "Everyone, stop! That's the fire alarm.",
+     "level": "A2"
+    },
+    {
+     "en": "I don't know. Leave your bags and line up.",
+     "level": "A2"
+    },
+    {
+     "en": "Use the stairs, not the lift.",
+     "level": "A2"
+    },
+    {
+     "en": "Stay calm and stay together. Walk quickly.",
+     "level": "A2"
+    },
+    {
+     "en": "On the football field. Count your friends.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Is it a drill, Miss?",
+     "level": "A2"
+    },
+    {
+     "en": "Which way do we go?",
+     "level": "A2"
+    },
+    {
+     "en": "I can smell smoke, Miss.",
+     "level": "A2"
+    },
+    {
+     "en": "Where do we meet?",
+     "level": "A2"
+    },
+    {
+     "en": "OK. We're all here.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "After the alarm",
+   "context": "The teacher talks to the class after the fire.",
+   "speakerA": [
+    {
+     "en": "Is everyone here? Let's count.",
+     "level": "A2"
+    },
+    {
+     "en": "Good. The fire was small, and nobody is hurt.",
+     "level": "A2"
+    },
+    {
+     "en": "A cooker in the canteen. The fire fighters put it out.",
+     "level": "A2"
+    },
+    {
+     "en": "Not yet. We must wait until it's safe.",
+     "level": "A2"
+    },
+    {
+     "en": "That's normal. You all did very well.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, all twenty-five of us.",
+     "level": "A2"
+    },
+    {
+     "en": "What started it?",
+     "level": "A2"
+    },
+    {
+     "en": "Can we go back inside?",
+     "level": "A2"
+    },
+    {
+     "en": "I was a bit scared.",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you, Miss.",
+     "level": "A2"
+    }
+   ]
+  }
+ ]
 }

@@ -1,0 +1,245 @@
+{
+ "topic": "Crisis Response and Accountability",
+ "scenarios": [
+  {
+   "scenario": "Drawing up an emergency plan",
+   "context": "Mia, now head of operations, briefs her team on contingency planning.",
+   "speakerA": [
+    {
+     "en": "The point of this exercise isn't to alarm anyone, but to ensure that nobody is improvising in the middle of a crisis.",
+     "level": "C2"
+    },
+    {
+     "en": "Precisely, which is why I'd like each floor to have a designated marshal and a deputy.",
+     "level": "C2"
+    },
+    {
+     "en": "They're covered by a personal evacuation plan, agreed in advance, and reviewed every six months.",
+     "level": "C2"
+    },
+    {
+     "en": "Then the on-call manager assumes command, with authority to close the building without seeking approval.",
+     "level": "C2"
+    },
+    {
+     "en": "It is, and I'd rather someone had it than that we lost an hour awaiting permission.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Our last evacuation was chaotic, as I recall. Half the floor didn't know where to assemble.",
+     "level": "C2"
+    },
+    {
+     "en": "What about colleagues with reduced mobility? They can't rely on the stairs.",
+     "level": "C2"
+    },
+    {
+     "en": "And if the incident occurs outside working hours?",
+     "level": "C2"
+    },
+    {
+     "en": "That's a significant delegation of responsibility.",
+     "level": "C2"
+    },
+    {
+     "en": "Understood. I'll draft the marshals' list and circulate it this week.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Coordinating an evacuation",
+   "context": "A gas leak forces an evacuation, and Mia liaises with the fire service.",
+   "speakerA": [
+    {
+     "en": "We've cleared the building, and the marshals have accounted for every member of staff bar two.",
+     "level": "C2"
+    },
+    {
+     "en": "A contractor on the third floor and a colleague who was working remotely, but may be on site.",
+     "level": "C2"
+    },
+    {
+     "en": "Understood. How long should we expect to be out?",
+     "level": "C2"
+    },
+    {
+     "en": "I'll arrange for staff to wait in the café opposite, and I'll keep them informed.",
+     "level": "C2"
+    },
+    {
+     "en": "Agreed. I'll send updates every half hour, even if there's nothing new to report.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Who is unaccounted for, and when were they last seen?",
+     "level": "C2"
+    },
+    {
+     "en": "I'll relay that to the crews. We can't enter until the gas supplier has isolated the main.",
+     "level": "C2"
+    },
+    {
+     "en": "Realistically, a couple of hours, though I wouldn't commit to a time.",
+     "level": "C2"
+    },
+    {
+     "en": "Please do. Rumours spread quickly in situations like this, and they can complicate matters.",
+     "level": "C2"
+    },
+    {
+     "en": "Thank you. We'll keep the lines open until everyone is accounted for.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "A break-in and data theft",
+   "context": "Mia reports an office break-in in which devices holding client data were stolen.",
+   "speakerA": [
+    {
+     "en": "I'd like to report a theft of equipment containing sensitive client data, which raises more than just a criminal matter.",
+     "level": "C2"
+    },
+    {
+     "en": "Most were, but two laptops had been issued recently, and I'm not certain the encryption had been enabled.",
+     "level": "C2"
+    },
+    {
+     "en": "We're already preparing the notification, and the clients will be informed individually.",
+     "level": "C2"
+    },
+    {
+     "en": "I'll provide it, along with the access logs, which may show whether anyone attempted to log in.",
+     "level": "C2"
+    },
+    {
+     "en": "Nothing so far, but we're monitoring all channels and have changed every password.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Do you know whether the devices were encrypted?",
+     "level": "C2"
+    },
+    {
+     "en": "In that case, you'll need to notify the data protection regulator within seventy-two hours.",
+     "level": "C2"
+    },
+    {
+     "en": "It would help us to have a full list of what was taken, including serial numbers.",
+     "level": "C2"
+    },
+    {
+     "en": "That's valuable. Has any ransom or contact been made?",
+     "level": "C2"
+    },
+    {
+     "en": "Good. Send us the log as soon as you have it, and we'll take it from there.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Assessing flood damage",
+   "context": "After a storm floods the archive, Mia meets a loss adjuster.",
+   "speakerA": [
+    {
+     "en": "Thank you for coming so promptly. As you can see, the water reached nearly half a metre.",
+     "level": "C2"
+    },
+    {
+     "en": "Mainly paper records, though we'd digitised about sixty per cent, which is a mercy.",
+     "level": "C2"
+    },
+    {
+     "en": "It was flagged as a moderate risk, and we'd planned to relocate the records next year.",
+     "level": "C2"
+    },
+    {
+     "en": "We'd documented every step we'd taken, including the installation of the pumps.",
+     "level": "C2"
+    },
+    {
+     "en": "Of course. I'll have a dossier ready by Friday.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I can see that, and I'll need to establish what was stored down here, and how it was protected.",
+     "level": "C2"
+    },
+    {
+     "en": "Was the archive on the flood risk assessment when the policy was renewed?",
+     "level": "C2"
+    },
+    {
+     "en": "That could complicate matters, as insurers sometimes argue that known risks weren't mitigated.",
+     "level": "C2"
+    },
+    {
+     "en": "That will count in your favour. I'd advise gathering all of it before I submit my report.",
+     "level": "C2"
+    },
+    {
+     "en": "Excellent. I'll visit again once I've reviewed it.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "A review of lessons learned",
+   "context": "Mia answers questions at a board review of the response.",
+   "speakerA": [
+    {
+     "en": "Looking back, what, in your view, worked best, and what failed outright?",
+     "level": "C2"
+    },
+    {
+     "en": "That's a candid admission. Who bears responsibility for that lapse?",
+     "level": "C2"
+    },
+    {
+     "en": "Accountability aside, what would you change?",
+     "level": "C2"
+    },
+    {
+     "en": "That would carry a cost. How do you justify it to shareholders?",
+     "level": "C2"
+    },
+    {
+     "en": "A persuasive case. Please put it in writing, with figures, for the next board meeting.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "The marshals performed admirably, and communication was clear. What failed was the backup of our offsite records.",
+     "level": "C2"
+    },
+    {
+     "en": "Ultimately, I do. I signed off the arrangement without insisting on a test restore.",
+     "level": "C2"
+    },
+    {
+     "en": "I'd mandate annual drills, including scenarios that disrupt systems rather than just buildings.",
+     "level": "C2"
+    },
+    {
+     "en": "By comparing it with the cost of this incident, which was far greater than any drill.",
+     "level": "C2"
+    },
+    {
+     "en": "I'll have it with you by the end of the month.",
+     "level": "C2"
+    }
+   ]
+  }
+ ]
+}

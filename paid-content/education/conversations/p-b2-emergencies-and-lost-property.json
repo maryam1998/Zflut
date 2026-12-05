@@ -1,285 +1,245 @@
 {
-  "topic": "Emergencies and Lost Property",
-  "scenarios": [
+ "topic": "Emergencies and Lost Property",
+ "scenarios": [
+  {
+   "scenario": "Preparing for emergencies",
+   "context": "Mia, now twenty-four, moves into a flat and talks to her flatmate about safety.",
+   "speakerA": [
     {
-      "scenario": "Calling the emergency services",
-      "context": "A passer-by calls the emergency number after a road accident.",
-      "speakerA": [
-        {
-          "en": "Emergency services. Which service do you require?",
-          "level": "B2"
-        },
-        {
-          "en": "I'm sending help now. Is the cyclist conscious and breathing?",
-          "level": "B2"
-        },
-        {
-          "en": "Stay calm. Don't move him unless he's in immediate danger. Is the bleeding coming from his leg?",
-          "level": "B2"
-        },
-        {
-          "en": "Good. Keep applying firm pressure and don't remove the jacket. Is there anyone else with you who can help?",
-          "level": "B2"
-        },
-        {
-          "en": "That's very sensible. Is the driver of the car injured as well?",
-          "level": "B2"
-        },
-        {
-          "en": "Understood. The ambulance will be with you in about six minutes. Please stay on the line until it arrives.",
-          "level": "B2"
-        }
-      ],
-      "speakerB": [
-        {
-          "en": "Ambulance, please. There's been a car accident on Mill Road, near the petrol station, and a cyclist is lying on the ground.",
-          "level": "B2"
-        },
-        {
-          "en": "He's conscious, but he can't move his leg and there's quite a lot of blood. He keeps saying that his head hurts, too.",
-          "level": "B2"
-        },
-        {
-          "en": "Yes, from just below the knee. I've pressed my jacket against it, but it's soaking through.",
-          "level": "B2"
-        },
-        {
-          "en": "Two other people have stopped. One of them is directing the traffic so that no one drives into him.",
-          "level": "B2"
-        },
-        {
-          "en": "She seems to be in shock, but she isn't bleeding. She says she didn't see him until it was too late.",
-          "level": "B2"
-        },
-        {
-          "en": "I'll stay here. I can see the flashing lights already. Thank you so much.",
-          "level": "B2"
-        }
-      ]
+     "en": "Before we unpack, we should check the smoke alarms. Have you tested yours?",
+     "level": "B2"
     },
     {
-      "scenario": "Reporting a theft to the police",
-      "context": "A tourist reports a stolen bag at a police station.",
-      "speakerA": [
-        {
-          "en": "Good morning. How can I help you?",
-          "level": "B2"
-        },
-        {
-          "en": "I'm sorry to hear that. Could you describe exactly what happened and where it took place?",
-          "level": "B2"
-        },
-        {
-          "en": "Did you see anyone near you at the time? Even a small detail might help.",
-          "level": "B2"
-        },
-        {
-          "en": "That's useful. Could you list what was in the bag, and roughly what it was worth?",
-          "level": "B2"
-        },
-        {
-          "en": "You'll need to cancel your cards immediately, if you haven't already. Do you have any proof of ownership for the phone or the camera?",
-          "level": "B2"
-        },
-        {
-          "en": "We'll note the number you give us, but you must also contact your embassy about the passport. Here is your crime reference number. You'll need it for your insurance claim.",
-          "level": "B2"
-        }
-      ],
-      "speakerB": [
-        {
-          "en": "Good morning. My bag was stolen from a café about an hour ago. I'd like to report it, please.",
-          "level": "B2"
-        },
-        {
-          "en": "I was sitting outside the café on Queen Street. I put the bag on the chair beside me, and when I turned round it was gone.",
-          "level": "B2"
-        },
-        {
-          "en": "There was a young man in a grey hoodie at the next table, but I can't be certain that it was him. He left just before I noticed.",
-          "level": "B2"
-        },
-        {
-          "en": "My passport, a wallet with two credit cards, my phone and a camera. The camera alone is worth around six hundred pounds.",
-          "level": "B2"
-        },
-        {
-          "en": "I can send you the serial numbers, because I registered both online. Will you need a copy of my passport for the report?",
-          "level": "B2"
-        },
-        {
-          "en": "Thank you. I'll phone the bank straight away. Is there any chance that I'll get my belongings back?",
-          "level": "B2"
-        }
-      ]
+     "en": "It's also worth finding out where the fire exits are, and where the fuse box is.",
+     "level": "B2"
     },
     {
-      "scenario": "Visiting the lost property office",
-      "context": "A passenger tries to recover a bag left on a train.",
-      "speakerA": [
-        {
-          "en": "Lost property. How can I help?",
-          "level": "B2"
-        },
-        {
-          "en": "It's possible. Can you describe the bag, and tell me which carriage you were sitting in?",
-          "level": "B2"
-        },
-        {
-          "en": "What was inside it? We'll need you to identify the contents before we can release anything.",
-          "level": "B2"
-        },
-        {
-          "en": "Let me check the register. ... Yes, a bag matching that description was handed in by a cleaner at the terminus. Could you give me your name and some photo ID?",
-          "level": "B2"
-        },
-        {
-          "en": "You can do either. If you want us to send it, we charge a handling fee of fifteen pounds. Otherwise, you can collect it between nine and five.",
-          "level": "B2"
-        },
-        {
-          "en": "That's fine, provided that they bring a letter of authority from you and their own ID.",
-          "level": "B2"
-        }
-      ],
-      "speakerB": [
-        {
-          "en": "Hello. I think I left a laptop bag on the ten-fifteen train from Leeds this morning. Has anything like that been handed in?",
-          "level": "B2"
-        },
-        {
-          "en": "It's a black leather bag with a red tag on the handle. I was in carriage C, in a window seat, and I must have left it on the luggage rack.",
-          "level": "B2"
-        },
-        {
-          "en": "A silver laptop, a charger, a blue notebook and a pair of glasses in a green case. There's also a business card with my name on it in the front pocket.",
-          "level": "B2"
-        },
-        {
-          "en": "Of course. Here's my driving licence. Do I have to collect it in person, or can you post it to me?",
-          "level": "B2"
-        },
-        {
-          "en": "I'll come in this afternoon. Would it be a problem if a colleague picked it up on my behalf?",
-          "level": "B2"
-        },
-        {
-          "en": "Perfect. Thank you so much. I was beginning to think I'd never see that laptop again.",
-          "level": "B2"
-        }
-      ]
+     "en": "Definitely, and a small first-aid kit in the kitchen.",
+     "level": "B2"
     },
     {
-      "scenario": "A burst pipe in the flat",
-      "context": "A tenant phones an emergency plumber and then the landlord.",
-      "speakerA": [
-        {
-          "en": "Quick Fix Plumbing, twenty-four-hour service. What's the problem?",
-          "level": "B2"
-        },
-        {
-          "en": "Don't panic. Have you located the stopcock? It's usually under the sink or near the front door.",
-          "level": "B2"
-        },
-        {
-          "en": "Good. Now switch off the electricity at the fuse box if there are any sockets near the water. Are you a tenant or the owner?",
-          "level": "B2"
-        },
-        {
-          "en": "In most cases, the landlord pays for repairs to the plumbing, unless the damage was caused by the tenant. I can be with you in forty minutes.",
-          "level": "B2"
-        },
-        {
-          "en": "It's eighty pounds for the visit, plus parts and labour. We'll give you a written quote before we start any work.",
-          "level": "B2"
-        },
-        {
-          "en": "A very good idea. Keep any receipts, too. We'll see you shortly.",
-          "level": "B2"
-        }
-      ],
-      "speakerB": [
-        {
-          "en": "Water is pouring out from under the kitchen sink, and I can't stop it. I've put towels on the floor, but they're already soaked.",
-          "level": "B2"
-        },
-        {
-          "en": "I found it under the sink, and I've turned it off. The water has slowed down, but the floor is still wet and the cupboard is full of water.",
-          "level": "B2"
-        },
-        {
-          "en": "I'm a tenant. I'll have to ring the landlord as well, because I'm not sure who is responsible for the repair.",
-          "level": "B2"
-        },
-        {
-          "en": "That would be a great help. How much will the call-out charge be, in case my landlord doesn't agree to pay?",
-          "level": "B2"
-        },
-        {
-          "en": "Thank you. I'll take photos of the damage in the meantime, so that I can send them to the landlord and the insurer.",
-          "level": "B2"
-        },
-        {
-          "en": "Thanks. I'll call my landlord now. Please come as quickly as you can.",
-          "level": "B2"
-        }
-      ]
+     "en": "And let's agree that whoever leaves last checks the cooker.",
+     "level": "B2"
     },
     {
-      "scenario": "Visiting urgent care after a fall",
-      "context": "A patient describes an injury to a receptionist and a nurse.",
-      "speakerA": [
-        {
-          "en": "Good afternoon. Can I take your details? What seems to be the problem?",
-          "level": "B2"
-        },
-        {
-          "en": "I'm sorry to hear that. Have you taken any painkillers, and do you have any allergies or medical conditions we should know about?",
-          "level": "B2"
-        },
-        {
-          "en": "Thank you. Please take a seat, and a nurse will call you shortly. ... Hello, I'm the nurse who'll be looking at you. Can you show me where it hurts the most?",
-          "level": "B2"
-        },
-        {
-          "en": "I'd like to send you for an X-ray to see whether there's a fracture. It may be a bad sprain, but we can't tell without a scan.",
-          "level": "B2"
-        },
-        {
-          "en": "The X-ray should take about twenty minutes. If it's a break, you'll probably need a cast, and you should rest your hand for several weeks.",
-          "level": "B2"
-        },
-        {
-          "en": "Certainly. The doctor will write one after the result. For now, keep your arm raised, and I'll put some ice on it.",
-          "level": "B2"
-        }
-      ],
-      "speakerB": [
-        {
-          "en": "I slipped on the stairs about an hour ago and landed on my wrist. It's swollen and I can hardly move my fingers.",
-          "level": "B2"
-        },
-        {
-          "en": "I took two paracetamol, and I'm allergic to penicillin. Apart from that, I'm in good health.",
-          "level": "B2"
-        },
-        {
-          "en": "Just here, at the base of my thumb. It's a sharp pain, and it gets worse when I try to turn my hand.",
-          "level": "B2"
-        },
-        {
-          "en": "How long will that take? I have to be at work tomorrow, and I do a lot of typing.",
-          "level": "B2"
-        },
-        {
-          "en": "I see. Would I be able to get a doctor's note for my employer, in that case?",
-          "level": "B2"
-        },
-        {
-          "en": "Thank you, that's a relief. I'll wait here until the result comes through.",
-          "level": "B2"
-        }
-      ]
+     "en": "Exactly. A little preparation now could save us a lot of trouble later.",
+     "level": "B2"
     }
-  ]
+   ],
+   "speakerB": [
+    {
+     "en": "Not yet. I'll ask the landlord if the batteries are new.",
+     "level": "B2"
+    },
+    {
+     "en": "Good point. Would it be sensible to keep a list of emergency numbers on the fridge?",
+     "level": "B2"
+    },
+    {
+     "en": "I'll buy one tomorrow. I wouldn't want to be searching for plasters in a crisis.",
+     "level": "B2"
+    },
+    {
+     "en": "Fair enough. I've known people who've had a nasty surprise after forgetting.",
+     "level": "B2"
+    },
+    {
+     "en": "Agreed. I'll start with the first-aid kit on my way home.",
+     "level": "B2"
+    }
+   ]
+  },
+  {
+   "scenario": "Calling the emergency services",
+   "context": "Mia witnesses a car crash and calls for help.",
+   "speakerA": [
+    {
+     "en": "Emergency services. Which service do you require?",
+     "level": "B2"
+    },
+    {
+     "en": "Can you tell me exactly where you are?",
+     "level": "B2"
+    },
+    {
+     "en": "Is anyone injured?",
+     "level": "B2"
+    },
+    {
+     "en": "Don't try to move the injured driver. Are there any fumes or signs of fire?",
+     "level": "B2"
+    },
+    {
+     "en": "That's the right thing to do. Help is on its way, and I'll stay on the line.",
+     "level": "B2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Police and ambulance, please. There's been a car accident on the bypass.",
+     "level": "B2"
+    },
+    {
+     "en": "Just before the roundabout, near the petrol station. I can see two cars, one of them turned over.",
+     "level": "B2"
+    },
+    {
+     "en": "The driver of the first car is trapped, and he's bleeding. The other driver seems shaken but unhurt.",
+     "level": "B2"
+    },
+    {
+     "en": "There's a smell of petrol, so I've asked people to stay back.",
+     "level": "B2"
+    },
+    {
+     "en": "Thank you. I can hear the sirens already.",
+     "level": "B2"
+    }
+   ]
+  },
+  {
+   "scenario": "Reporting a theft to the police",
+   "context": "Mia reports a burglary at her flat.",
+   "speakerA": [
+    {
+     "en": "I'd like to report a break-in. It happened while I was at work.",
+     "level": "B2"
+    },
+    {
+     "en": "The back window was smashed. My laptop, my camera and some jewellery are missing.",
+     "level": "B2"
+    },
+    {
+     "en": "Hardly anything. As soon as I saw the mess, I went outside and rang you.",
+     "level": "B2"
+    },
+    {
+     "en": "I've got them for the laptop and camera, but not the jewellery.",
+     "level": "B2"
+    },
+    {
+     "en": "Will you be able to recover anything?",
+     "level": "B2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm sorry to hear that. Was the door forced, or did someone have a key?",
+     "level": "B2"
+    },
+    {
+     "en": "Did you touch anything when you came in?",
+     "level": "B2"
+    },
+    {
+     "en": "Good. We'll send an officer to take fingerprints. Do you have the serial numbers of the items?",
+     "level": "B2"
+    },
+    {
+     "en": "Photographs would be useful. Meanwhile, you'll need a crime reference number for your insurer.",
+     "level": "B2"
+    },
+    {
+     "en": "We can't promise, but we'll circulate the descriptions to local shops.",
+     "level": "B2"
+    }
+   ]
+  },
+  {
+   "scenario": "A burst pipe in the flat",
+   "context": "Mia phones the landlord about water coming through the ceiling.",
+   "speakerA": [
+    {
+     "en": "Hello, it's Mia Reed. I'm afraid we have an emergency. A pipe has burst, and water is pouring through the ceiling.",
+     "level": "B2"
+    },
+    {
+     "en": "I've done that, but the carpet is already soaked, and the lights are flickering.",
+     "level": "B2"
+    },
+    {
+     "en": "Done. How soon can you send a plumber?",
+     "level": "B2"
+    },
+    {
+     "en": "Who is going to pay for the damage to my belongings?",
+     "level": "B2"
+    },
+    {
+     "en": "I've taken photographs, in case it's needed for a claim.",
+     "level": "B2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Have you turned off the water at the stopcock?",
+     "level": "B2"
+    },
+    {
+     "en": "Switch off the electricity immediately, and keep away from the sockets.",
+     "level": "B2"
+    },
+    {
+     "en": "I'll call the emergency number, and someone should arrive within an hour.",
+     "level": "B2"
+    },
+    {
+     "en": "That should be covered by the building insurance, though your contents may need your own cover.",
+     "level": "B2"
+    },
+    {
+     "en": "Well done. Send them to me, and I'll start the paperwork.",
+     "level": "B2"
+    }
+   ]
+  },
+  {
+   "scenario": "Making an insurance claim",
+   "context": "A week later, Mia phones her insurer.",
+   "speakerA": [
+    {
+     "en": "Good morning. I'd like to make a claim for damage caused by a burst pipe.",
+     "level": "B2"
+    },
+    {
+     "en": "Yes, it's on the letter in front of me. The leak ruined my sofa and some books.",
+     "level": "B2"
+    },
+    {
+     "en": "I have photographs, but only a few of the receipts.",
+     "level": "B2"
+    },
+    {
+     "en": "How long will the claim take to process?",
+     "level": "B2"
+    },
+    {
+     "en": "Is there an excess I have to pay?",
+     "level": "B2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm sorry to hear that. Could I take your policy number?",
+     "level": "B2"
+    },
+    {
+     "en": "Do you have photographs and receipts for the items?",
+     "level": "B2"
+    },
+    {
+     "en": "That's fine. Bank statements can serve as proof of purchase.",
+     "level": "B2"
+    },
+    {
+     "en": "Normally about three weeks, once an assessor has seen the damage.",
+     "level": "B2"
+    },
+    {
+     "en": "Yes, one hundred pounds, which will be deducted from the settlement.",
+     "level": "B2"
+    }
+   ]
+  }
+ ]
 }

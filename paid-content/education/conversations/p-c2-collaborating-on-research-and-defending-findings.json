@@ -1,0 +1,245 @@
+{
+ "topic": "Collaborating on Research and Defending Findings",
+ "scenarios": [
+  {
+   "scenario": "Framing a research question",
+   "context": "Jay, now a doctoral researcher, refines his question with his supervisor.",
+   "speakerA": [
+    {
+     "en": "Your proposal is ambitious, but I'm not yet convinced that the question is sufficiently tractable.",
+     "level": "C2"
+    },
+    {
+     "en": "Breadth has its attractions, yet it can also dilute the argument. What, precisely, are you trying to establish?",
+     "level": "C2"
+    },
+    {
+     "en": "That last clause is doing considerable work. Can you defend it?",
+     "level": "C2"
+    },
+    {
+     "en": "I'd go further. Pick one context, one population and one measurable outcome.",
+     "level": "C2"
+    },
+    {
+     "en": "It's better to answer a small question rigorously than a large one superficially.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I take your point. I was hoping that its breadth would allow me to draw on several datasets.",
+     "level": "C2"
+    },
+    {
+     "en": "That peer feedback alters how students revise their writing, regardless of their prior proficiency.",
+     "level": "C2"
+    },
+    {
+     "en": "Admittedly, the evidence is mixed, so perhaps I should narrow it to a particular proficiency band.",
+     "level": "C2"
+    },
+    {
+     "en": "That's rather daunting, but I can see the sense in it.",
+     "level": "C2"
+    },
+    {
+     "en": "Point taken. I'll bring a narrower proposal to our next meeting.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Dividing roles on a co-authored paper",
+   "context": "Jay negotiates authorship and responsibilities with collaborators.",
+   "speakerA": [
+    {
+     "en": "Before we write another word, we ought to settle the question of authorship order.",
+     "level": "C2"
+    },
+    {
+     "en": "I conducted the fieldwork and drafted the methods, so I'd expect to be first author.",
+     "level": "C2"
+    },
+    {
+     "en": "It will be, in the contribution statement. Perhaps you could take the lead on the discussion section?",
+     "level": "C2"
+    },
+    {
+     "en": "Then let's hold a session next week to align on the key claims.",
+     "level": "C2"
+    },
+    {
+     "en": "I'm happy to do that, as long as you review every response before it goes out.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I agree. It tends to become contentious if left until the end.",
+     "level": "C2"
+    },
+    {
+     "en": "That seems reasonable, though I designed the analysis, and I'd like that reflected.",
+     "level": "C2"
+    },
+    {
+     "en": "Gladly, provided we agree on the interpretation beforehand.",
+     "level": "C2"
+    },
+    {
+     "en": "And the corresponding author? Someone needs to field the reviewers' queries.",
+     "level": "C2"
+    },
+    {
+     "en": "Fine. I'll send round a draft agreement before the end of the week.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Responding to conflicting reviews",
+   "context": "Jay and his co-author address contradictory reviewer comments.",
+   "speakerA": [
+    {
+     "en": "Reviewer One wants us to cut the theoretical framework, whereas Reviewer Two wants it expanded.",
+     "level": "C2"
+    },
+    {
+     "en": "Perhaps we could condense it in the main text and move the extended discussion to an appendix.",
+     "level": "C2"
+    },
+    {
+     "en": "We should justify our decision in the response letter, citing the reasons openly.",
+     "level": "C2"
+    },
+    {
+     "en": "There's also the matter of the sample size, which both of them criticise.",
+     "level": "C2"
+    },
+    {
+     "en": "A candid approach, and probably the most persuasive one.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "A classic bind. How do we satisfy both without compromising the paper?",
+     "level": "C2"
+    },
+    {
+     "en": "That might placate them, though the editor may not welcome additional length.",
+     "level": "C2"
+    },
+    {
+     "en": "Agreed. I'd rather disagree courteously than comply with advice that undermines the argument.",
+     "level": "C2"
+    },
+    {
+     "en": "We can't change that now, but we can acknowledge it as a limitation, and temper our claims.",
+     "level": "C2"
+    },
+    {
+     "en": "I'll draft the letter, and you can polish the tone.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "A disagreement about interpretation",
+   "context": "Jay and a co-author argue over what the data show.",
+   "speakerA": [
+    {
+     "en": "I'm uneasy about describing the effect as causal. The design doesn't license that claim.",
+     "level": "C2"
+    },
+    {
+     "en": "Consistency isn't causation, and a hostile reader would pounce on the wording.",
+     "level": "C2"
+    },
+    {
+     "en": "The obvious ones, certainly, but what about motivation, which we haven't measured?",
+     "level": "C2"
+    },
+    {
+     "en": "It would be more defensible, though I'd also want a sentence acknowledging alternative explanations.",
+     "level": "C2"
+    },
+    {
+     "en": "It won't. Cautious language isn't the same as timid language.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "But the pattern is remarkably consistent across all three cohorts.",
+     "level": "C2"
+    },
+    {
+     "en": "I'd argue we've controlled for the obvious confounds.",
+     "level": "C2"
+    },
+    {
+     "en": "Touché. Would \"is associated with\" strike you as a fair compromise?",
+     "level": "C2"
+    },
+    {
+     "en": "I can live with that, provided the discussion doesn't undersell the findings.",
+     "level": "C2"
+    },
+    {
+     "en": "Well put. I'll redraft the paragraph tonight.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Defending findings at a conference",
+   "context": "Jay answers a challenging question after his talk.",
+   "speakerA": [
+    {
+     "en": "Thank you for a stimulating talk. I wonder whether your findings might simply reflect a selection effect.",
+     "level": "C2"
+    },
+    {
+     "en": "Yet the attrition rate was substantial, and I suspect that it wasn't random.",
+     "level": "C2"
+    },
+    {
+     "en": "Doesn't that undermine the central claim?",
+     "level": "C2"
+    },
+    {
+     "en": "I'd be interested to see those figures. Are they in the paper?",
+     "level": "C2"
+    },
+    {
+     "en": "Thank you. I may not be wholly persuaded, but I appreciate the candour.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "That's a perceptive question, and one we were mindful of. Participants were randomly assigned to conditions.",
+     "level": "C2"
+    },
+    {
+     "en": "You're right that attrition was higher in the control group, which we flag as a limitation.",
+     "level": "C2"
+    },
+    {
+     "en": "It qualifies it, certainly, but a sensitivity analysis suggests that the effect persists even under pessimistic assumptions.",
+     "level": "C2"
+    },
+    {
+     "en": "They're in the supplementary materials, and I'd be glad to share them after the session.",
+     "level": "C2"
+    },
+    {
+     "en": "Likewise. Scepticism is exactly what the work needs.",
+     "level": "C2"
+    }
+   ]
+  }
+ ]
+}

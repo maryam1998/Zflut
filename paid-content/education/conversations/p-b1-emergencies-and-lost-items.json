@@ -1,245 +1,245 @@
 {
-  "topic": "Emergencies and Lost Items",
-  "scenarios": [
+ "topic": "Emergencies and Lost Items",
+ "scenarios": [
+  {
+   "scenario": "Walking home safely",
+   "context": "Mia is seventeen. She and her friend Kate talk about safety after dark.",
+   "speakerA": [
     {
-      "scenario": "Calling the ambulance",
-      "context": "A caller reports an accident to the emergency service.",
-      "speakerA": [
-        {
-          "en": "Emergency services. Which service do you need?",
-          "level": "B1"
-        },
-        {
-          "en": "Is he awake? Is he breathing normally?",
-          "level": "B1"
-        },
-        {
-          "en": "Do not move him. Can you tell me the address?",
-          "level": "B1"
-        },
-        {
-          "en": "The ambulance is on its way. Please stay on the line with me.",
-          "level": "B1"
-        },
-        {
-          "en": "A blanket is fine, but no water. Just keep him warm and talk to him.",
-          "level": "B1"
-        }
-      ],
-      "speakerB": [
-        {
-          "en": "An ambulance, please. My neighbour fell off a ladder, and he is not moving much.",
-          "level": "B1"
-        },
-        {
-          "en": "Yes, he is awake, but he says his back hurts badly, and he cannot feel his left foot.",
-          "level": "B1"
-        },
-        {
-          "en": "It is twenty-three Maple Street. The gate is blue, and I am standing outside.",
-          "level": "B1"
-        },
-        {
-          "en": "Should I give him some water or a blanket?",
-          "level": "B1"
-        },
-        {
-          "en": "I can hear the siren now. Thank you for your help.",
-          "level": "B1"
-        }
-      ]
+     "en": "It's getting dark. Shall we take the main road home?",
+     "level": "B1"
     },
     {
-      "scenario": "Reporting a stolen phone",
-      "context": "A tourist reports a theft at a police station.",
-      "speakerA": [
-        {
-          "en": "Good afternoon. How can I help?",
-          "level": "B1"
-        },
-        {
-          "en": "I am sorry to hear that. Can you tell me exactly what happened?",
-          "level": "B1"
-        },
-        {
-          "en": "What make and colour is the phone? Do you know the serial number?",
-          "level": "B1"
-        },
-        {
-          "en": "We will need that number for the report. Is the phone locked with a code?",
-          "level": "B1"
-        },
-        {
-          "en": "You should lock the phone from another device and tell your mobile company. Here is your crime reference number.",
-          "level": "B1"
-        }
-      ],
-      "speakerB": [
-        {
-          "en": "My phone was stolen about an hour ago while I was waiting for a bus.",
-          "level": "B1"
-        },
-        {
-          "en": "I put it in my back pocket, and when I got on the bus, it had gone. Someone must have taken it in the crowd.",
-          "level": "B1"
-        },
-        {
-          "en": "It is a black one, about two years old. The number is on the box, which I have at the hotel.",
-          "level": "B1"
-        },
-        {
-          "en": "Yes, but all my photos from the trip are on it. I am worried about that.",
-          "level": "B1"
-        },
-        {
-          "en": "Thank you. I will do that as soon as I get back to the hotel.",
-          "level": "B1"
-        }
-      ]
+     "en": "Have you told your mum where you are?",
+     "level": "B1"
     },
     {
-      "scenario": "At the lost property office",
-      "context": "A passenger looks for a bag left on a train.",
-      "speakerA": [
-        {
-          "en": "Lost property. Can I help you?",
-          "level": "B1"
-        },
-        {
-          "en": "What time was the train, and which seat were you in?",
-          "level": "B1"
-        },
-        {
-          "en": "What does the bag look like, and what was inside?",
-          "level": "B1"
-        },
-        {
-          "en": "Let me check. Yes, a green rucksack was handed in this afternoon. Can you describe the laptop?",
-          "level": "B1"
-        },
-        {
-          "en": "That is correct. I just need to see some ID before I can give it to you.",
-          "level": "B1"
-        }
-      ],
-      "speakerB": [
-        {
-          "en": "I hope so. I left my rucksack on the train from Bristol this morning.",
-          "level": "B1"
-        },
-        {
-          "en": "It was the half past eight train, and I sat in coach D, near the window.",
-          "level": "B1"
-        },
-        {
-          "en": "It is green with a white logo. Inside there is a laptop, a charger and a blue umbrella.",
-          "level": "B1"
-        },
-        {
-          "en": "It is silver, and there is a sticker with a star on the lid.",
-          "level": "B1"
-        },
-        {
-          "en": "Here is my driving licence. Thank you so much. I was very worried.",
-          "level": "B1"
-        }
-      ]
+     "en": "I always share my location with my sister, too.",
+     "level": "B1"
     },
     {
-      "scenario": "A flooded kitchen",
-      "context": "A tenant phones the landlord about a leak.",
-      "speakerA": [
-        {
-          "en": "Hello, it is Mr Davis. You left me an urgent message.",
-          "level": "B1"
-        },
-        {
-          "en": "Have you turned off the water at the main tap?",
-          "level": "B1"
-        },
-        {
-          "en": "That is good. Please switch off the electricity near the sink as well, to be safe.",
-          "level": "B1"
-        },
-        {
-          "en": "I will send a plumber today. He will call you in about thirty minutes.",
-          "level": "B1"
-        },
-        {
-          "en": "If it is an old pipe, yes. I will ask the plumber to write a short report.",
-          "level": "B1"
-        }
-      ],
-      "speakerB": [
-        {
-          "en": "Yes, thank you for calling. There is water all over the kitchen floor. I think a pipe under the sink has burst.",
-          "level": "B1"
-        },
-        {
-          "en": "Yes, I found it, and the water has nearly stopped. But the floor and some cupboards are very wet.",
-          "level": "B1"
-        },
-        {
-          "en": "I have done that. Who should I call for the repair, you or a plumber?",
-          "level": "B1"
-        },
-        {
-          "en": "Will you pay for the repair? I do not want to pay for something that is not my fault.",
-          "level": "B1"
-        },
-        {
-          "en": "Thank you. I will take some photos in the meantime for the insurance.",
-          "level": "B1"
-        }
-      ]
+     "en": "Look, there's a man behind us. He's been following us since the corner.",
+     "level": "B1"
     },
     {
-      "scenario": "Helping at an accident",
-      "context": "A witness gives information to the police at the scene.",
-      "speakerA": [
-        {
-          "en": "Officer, I saw the accident. May I tell you what I saw?",
-          "level": "B1"
-        },
-        {
-          "en": "I was at the bus stop on the corner. I saw a red car drive through the lights.",
-          "level": "B1"
-        },
-        {
-          "en": "It was definitely red. The pedestrians had already started to cross the road.",
-          "level": "B1"
-        },
-        {
-          "en": "It hit a cyclist. He fell off his bike, but he stood up a minute later and said he was fine.",
-          "level": "B1"
-        },
-        {
-          "en": "I only saw the first three letters, but I wrote them down on my phone.",
-          "level": "B1"
-        }
-      ],
-      "speakerB": [
-        {
-          "en": "Yes, please. Where were you when it happened?",
-          "level": "B1"
-        },
-        {
-          "en": "Was the light red, or was it orange?",
-          "level": "B1"
-        },
-        {
-          "en": "Did the car hit anyone?",
-          "level": "B1"
-        },
-        {
-          "en": "Did you notice the driver, or the number plate?",
-          "level": "B1"
-        },
-        {
-          "en": "That is very helpful. Please give me your name and phone number in case we need you again.",
-          "level": "B1"
-        }
-      ]
+     "en": "Good idea. Better to be careful than sorry.",
+     "level": "B1"
     }
-  ]
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, it's longer, but the park is empty at night.",
+     "level": "B1"
+    },
+    {
+     "en": "I've just sent her a message. She worries when I'm late.",
+     "level": "B1"
+    },
+    {
+     "en": "That's smart. If something happens, someone knows where to look.",
+     "level": "B1"
+    },
+    {
+     "en": "Let's cross the road and walk into the shop. If he follows us, we'll tell the shopkeeper.",
+     "level": "B1"
+    },
+    {
+     "en": "I agree. He's gone the other way now, but I'm glad we checked.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Calling the ambulance",
+   "context": "Mia sees a cyclist fall and phones the emergency services.",
+   "speakerA": [
+    {
+     "en": "Emergency services. Which service do you need?",
+     "level": "B1"
+    },
+    {
+     "en": "Is he conscious? Is he breathing normally?",
+     "level": "B1"
+    },
+    {
+     "en": "Don't move him. Is anyone else with you?",
+     "level": "B1"
+    },
+    {
+     "en": "Good. The ambulance will arrive in about eight minutes.",
+     "level": "B1"
+    },
+    {
+     "en": "Please do. Tell me if his condition changes.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "An ambulance, please. A cyclist has fallen off his bike on Park Road.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, but he can't move his arm, and there's blood on his head.",
+     "level": "B1"
+    },
+    {
+     "en": "A woman has stopped, and she's put her coat over him.",
+     "level": "B1"
+    },
+    {
+     "en": "Should I stay on the line?",
+     "level": "B1"
+    },
+    {
+     "en": "He's trying to speak. I'll tell him help is coming.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Reporting a stolen phone",
+   "context": "Mia reports a theft at the police station.",
+   "speakerA": [
+    {
+     "en": "Good afternoon. How can I help you?",
+     "level": "B1"
+    },
+    {
+     "en": "When did this happen?",
+     "level": "B1"
+    },
+    {
+     "en": "Can you describe the phone?",
+     "level": "B1"
+    },
+    {
+     "en": "Have you tried to call it or track it?",
+     "level": "B1"
+    },
+    {
+     "en": "I'll write a report. You'll need the reference number for your insurance.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'd like to report a stolen phone. Someone took it from my bag on the bus.",
+     "level": "B1"
+    },
+    {
+     "en": "About an hour ago, between the station and the market.",
+     "level": "B1"
+    },
+    {
+     "en": "It's a black smartphone with a blue case, and it has a crack on the corner.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, but it's switched off now.",
+     "level": "B1"
+    },
+    {
+     "en": "Thank you. Will you contact me if you find it?",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "At the lost property office",
+   "context": "Mia asks about a lost bag at the bus company's office.",
+   "speakerA": [
+    {
+     "en": "Hello. I left my rucksack on the number twelve bus yesterday.",
+     "level": "B1"
+    },
+    {
+     "en": "It's grey, with a white zip, and my name is on a tag inside.",
+     "level": "B1"
+    },
+    {
+     "en": "A laptop, a notebook and my water bottle.",
+     "level": "B1"
+    },
+    {
+     "en": "I'd be really grateful. My project is on that laptop.",
+     "level": "B1"
+    },
+    {
+     "en": "Mia Reed. Oh, thank goodness!",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Can you describe it, please?",
+     "level": "B1"
+    },
+    {
+     "en": "What was in it?",
+     "level": "B1"
+    },
+    {
+     "en": "Let me check the shelves. We haven't looked at the bags from last night yet.",
+     "level": "B1"
+    },
+    {
+     "en": "I think this one is yours. Can you tell me the name on the tag?",
+     "level": "B1"
+    },
+    {
+     "en": "Please sign here. Be careful with your things next time.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "A flooded kitchen",
+   "context": "Mia comes home to find water on the kitchen floor.",
+   "speakerA": [
+    {
+     "en": "Dad, there's water everywhere! The kitchen is flooded.",
+     "level": "B1"
+    },
+    {
+     "en": "Where is it? I've never done that before.",
+     "level": "B1"
+    },
+    {
+     "en": "Done. Now the water has stopped, but the floor is soaked.",
+     "level": "B1"
+    },
+    {
+     "en": "What if the water has reached the electricity sockets?",
+     "level": "B1"
+    },
+    {
+     "en": "This is a disaster. Our dinner was on the floor too.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Oh no. Turn off the water at the main tap, quickly.",
+     "level": "B1"
+    },
+    {
+     "en": "Under the sink, on the left. Turn it to the right.",
+     "level": "B1"
+    },
+    {
+     "en": "I'll call a plumber. Get some towels and a bucket.",
+     "level": "B1"
+    },
+    {
+     "en": "Don't touch them. I'll switch off the power at the box.",
+     "level": "B1"
+    },
+    {
+     "en": "It could be worse. Nobody is hurt, and we'll clean it together.",
+     "level": "B1"
+    }
+   ]
+  }
+ ]
 }

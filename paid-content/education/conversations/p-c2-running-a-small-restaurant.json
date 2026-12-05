@@ -1,0 +1,245 @@
+{
+ "topic": "Running a Small Restaurant",
+ "scenarios": [
+  {
+   "scenario": "Designing a tasting menu",
+   "context": "Ella, now a chef-owner in her thirties, plans a seasonal menu with her sous-chef.",
+   "speakerA": [
+    {
+     "en": "I'd like the autumn menu to tell a story, rather than simply listing what's in season.",
+     "level": "C2"
+    },
+    {
+     "en": "Precisely. I'm thinking of a chilled pumpkin velouté, followed by wild mushrooms on a barley risotto.",
+     "level": "C2"
+    },
+    {
+     "en": "A fair point. We could shrink the portions and add a sharp palate cleanser between the savoury courses.",
+     "level": "C2"
+    },
+    {
+     "en": "Let's trial it on staff on Thursday. If the response is lukewarm, we'll rethink the middle section.",
+     "level": "C2"
+    },
+    {
+     "en": "We'll keep it fair. I'd rather lose a little margin than alienate regulars.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "A narrative of the harvest, perhaps? Starting with something light and ending in something earthy?",
+     "level": "C2"
+    },
+    {
+     "en": "That's rather hearty for a tasting menu. Might guests feel overwhelmed by the third course?",
+     "level": "C2"
+    },
+    {
+     "en": "A pear sorbet with a hint of thyme would do the job nicely.",
+     "level": "C2"
+    },
+    {
+     "en": "And pricing? We're not exactly cheap as it is.",
+     "level": "C2"
+    },
+    {
+     "en": "Fair enough. I'll start prepping the trial dishes tomorrow.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Negotiating with a supplier",
+   "context": "Ella negotiates prices and quality with a local farmer.",
+   "speakerA": [
+    {
+     "en": "I appreciate how consistently you've supplied us, but the last two deliveries of leeks were below standard.",
+     "level": "C2"
+    },
+    {
+     "en": "I understand, though I'm obliged to hold suppliers to a certain standard. Could we agree on a rebate for those batches?",
+     "level": "C2"
+    },
+    {
+     "en": "How large are we talking?",
+     "level": "C2"
+    },
+    {
+     "en": "That's a stretch for us, but I'd consider it if you guaranteed the quality in writing.",
+     "level": "C2"
+    },
+    {
+     "en": "That seems a sensible arrangement for both of us.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I won't pretend otherwise. We had a poor season, and the weather didn't help.",
+     "level": "C2"
+    },
+    {
+     "en": "I'd be willing to offer a ten per cent reduction, if you commit to a larger order next month.",
+     "level": "C2"
+    },
+    {
+     "en": "Roughly double what you currently take, which would help me plan the planting.",
+     "level": "C2"
+    },
+    {
+     "en": "Fair enough. I'll draw up a short agreement, and we can review it each quarter.",
+     "level": "C2"
+    },
+    {
+     "en": "Then we have a deal. I'll send you the draft on Monday.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Handling a complaint",
+   "context": "A guest complains about a dish, and Ella speaks to him herself.",
+   "speakerA": [
+    {
+     "en": "I'm afraid the lamb was overcooked, and, frankly, rather underwhelming for the price.",
+     "level": "C2"
+    },
+    {
+     "en": "I'd hoped for something pink and tender. This was grey and tough.",
+     "level": "C2"
+    },
+    {
+     "en": "I don't want a fuss. I'd simply like to be taken seriously.",
+     "level": "C2"
+    },
+    {
+     "en": "Well, that's reassuring. I'd happily try a fresh portion.",
+     "level": "C2"
+    },
+    {
+     "en": "That's very gracious of you. I'm obliged.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm genuinely sorry to hear that. May I ask how it compared with what you were expecting?",
+     "level": "C2"
+    },
+    {
+     "en": "That's not the standard we aim for. I'd like to replace it, or remove it from your bill, whichever you prefer.",
+     "level": "C2"
+    },
+    {
+     "en": "You are, and I appreciate your frankness. I'll review how we handle the roast with the kitchen team.",
+     "level": "C2"
+    },
+    {
+     "en": "Of course. And please accept a dessert, with our compliments.",
+     "level": "C2"
+    },
+    {
+     "en": "Not at all. Feedback like yours is how we improve.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "An allergic reaction",
+   "context": "A guest has a reaction, and Ella manages the incident.",
+   "speakerA": [
+    {
+     "en": "Chef, table six says her daughter is having a reaction. Her lips are swelling.",
+     "level": "C2"
+    },
+    {
+     "en": "Her mother has one, and she's using it now.",
+     "level": "C2"
+    },
+    {
+     "en": "What do I tell the kitchen? They're anxious to know what caused it.",
+     "level": "C2"
+    },
+    {
+     "en": "The ambulance is on its way. Should I tell the mother we'll cover everything?",
+     "level": "C2"
+    },
+    {
+     "en": "Understood. I'll let you know the moment the paramedics arrive.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Call an ambulance at once, and ask whether she has an adrenaline pen.",
+     "level": "C2"
+    },
+    {
+     "en": "Good. Clear a space around them, and keep other guests calm.",
+     "level": "C2"
+    },
+    {
+     "en": "Tell them to stop all service for that section and set aside every dish she was served.",
+     "level": "C2"
+    },
+    {
+     "en": "Yes, but only after the girl is safe. For now, stay with them and keep me informed.",
+     "level": "C2"
+    },
+    {
+     "en": "Thank you. We'll review our allergen procedures once this is over.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Debating sourcing and sustainability",
+   "context": "Ella debates sourcing policy with a food journalist.",
+   "speakerA": [
+    {
+     "en": "You've built your reputation on local sourcing, but isn't that a luxury only few restaurants can afford?",
+     "level": "C2"
+    },
+    {
+     "en": "Such as?",
+     "level": "C2"
+    },
+    {
+     "en": "Critics argue that it can be performative, a marketing exercise dressed up as ethics.",
+     "level": "C2"
+    },
+    {
+     "en": "And if prices rise further? Would you abandon those principles?",
+     "level": "C2"
+    },
+    {
+     "en": "That's an admirable stance, if a commercially risky one.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "It's a fair challenge. It does cost more, though I'd argue the benefits outweigh the premium.",
+     "level": "C2"
+    },
+    {
+     "en": "Fresher produce, a smaller carbon footprint, and a relationship with growers that makes the whole chain more resilient.",
+     "level": "C2"
+    },
+    {
+     "en": "Some of it surely is. That's why we publish our suppliers and our waste figures.",
+     "level": "C2"
+    },
+    {
+     "en": "I'd adapt the menu rather than the principles, even if it meant fewer dishes.",
+     "level": "C2"
+    },
+    {
+     "en": "Perhaps, but I'd rather be consistent than comfortable.",
+     "level": "C2"
+    }
+   ]
+  }
+ ]
+}

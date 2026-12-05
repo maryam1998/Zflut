@@ -2,481 +2,241 @@
  "topic": "Food, Cooking and Eating Habits",
  "scenarios": [
   {
-   "scenario": "Cooking together",
-   "context": "Two brothers make soup.",
+   "scenario": "Eating habits",
+   "context": "Ella is seventeen. She talks to her friend Jo about her habits.",
    "speakerA": [
     {
-     "en": "Would you like to help me make vegetable soup tonight?",
+     "en": "Do you usually have breakfast, Ella?",
      "level": "B1"
     },
     {
-     "en": "Four big ones, and a little salt. Could you peel them first?",
+     "en": "That's not enough. I always eat porridge, because it keeps me full until lunch.",
      "level": "B1"
     },
     {
-     "en": "Yes, and then we'll fry the onions until they're soft.",
+     "en": "What do you normally eat in the evening?",
      "level": "B1"
     },
     {
-     "en": "About ten minutes. If you stir it often, it won't burn.",
+     "en": "If you buy fruit instead of crisps, you'll feel better.",
      "level": "B1"
     },
     {
-     "en": "Perfect. When the soup is ready, we'll add some fresh herbs.",
+     "en": "Why don't we make a plan together? We could try new things each week.",
      "level": "B1"
     }
    ],
    "speakerB": [
     {
-     "en": "Sure. How many potatoes do we need?",
+     "en": "Not always. I'm often in a hurry, so I only have a banana.",
      "level": "B1"
     },
     {
-     "en": "Okay. Should I cut them into small pieces?",
+     "en": "I've tried to change, but I can never get up early enough.",
      "level": "B1"
     },
     {
-     "en": "How long does it take?",
+     "en": "My dad cooks, so we have a proper meal. But I snack a lot while I study.",
      "level": "B1"
     },
     {
-     "en": "I'll stay next to the pot.",
+     "en": "You're right. I've noticed I get tired in the afternoon.",
      "level": "B1"
     },
     {
-     "en": "It already smells wonderful.",
+     "en": "Good idea. I'd like to eat more healthily.",
      "level": "B1"
     }
    ]
   },
   {
-   "scenario": "Eating habits",
-   "context": "Two friends talk about breakfast and drinks.",
+   "scenario": "Booking a table for a birthday",
+   "context": "Ella phones a restaurant for her friend's party.",
    "speakerA": [
     {
-     "en": "What do you usually eat for breakfast?",
+     "en": "Good afternoon. I'd like to reserve a table for eight people on Saturday.",
      "level": "B1"
     },
     {
-     "en": "That isn't healthy. You should eat something in the morning.",
+     "en": "Around seven o'clock. It's a birthday dinner.",
      "level": "B1"
     },
     {
-     "en": "How about a banana or some yoghurt?",
+     "en": "That's fine. Could we have a table near the window?",
      "level": "B1"
     },
     {
-     "en": "I'd also drink fewer fizzy drinks if I were you.",
+     "en": "One friend is a vegetarian, and another can't eat gluten.",
      "level": "B1"
     },
     {
-     "en": "Try water with a slice of lemon.",
+     "en": "Perfect. Could you bring out a cake at the end?",
      "level": "B1"
     }
    ],
    "speakerB": [
     {
-     "en": "I've never been a big breakfast person. I just have a cup of tea.",
+     "en": "What time would you like to come?",
      "level": "B1"
     },
     {
-     "en": "I know, but I'm never hungry before ten.",
+     "en": "We have a table for eight at seven fifteen. Is that all right?",
      "level": "B1"
     },
     {
-     "en": "That's easy. I could take them to school.",
+     "en": "I'll note that, but I can't promise. Do any of your guests have special diets?",
      "level": "B1"
     },
     {
-     "en": "You're right. I've been drinking too many of them lately.",
+     "en": "No problem. We have dishes for both, and the chef can adapt others.",
      "level": "B1"
     },
     {
-     "en": "Okay. I'll start tomorrow.",
+     "en": "Of course, if you bring it with you. Can I have a name for the booking?",
      "level": "B1"
     }
    ]
   },
   {
    "scenario": "A family recipe",
-   "context": "A girl asks her friend about a dish.",
+   "context": "Ella cooks her grandmother's soup with her mum.",
    "speakerA": [
     {
-     "en": "This rice is delicious. Who taught you to make it?",
+     "en": "Mum, I'd like to try Grandma's lentil soup. Do you remember the recipe?",
      "level": "B1"
     },
     {
-     "en": "What's the secret?",
+     "en": "How long should I fry them?",
      "level": "B1"
     },
     {
-     "en": "Do you add any spices?",
+     "en": "Then I add the lentils?",
      "level": "B1"
     },
     {
-     "en": "Could you write the recipe for me?",
+     "en": "What about spices? Grandma's soup always had a special taste.",
      "level": "B1"
     },
     {
-     "en": "Then I'll practise every weekend.",
+     "en": "I'll write it down so I don't forget.",
      "level": "B1"
     }
    ],
    "speakerB": [
     {
-     "en": "My grandmother. The recipe has been used in our family for generations.",
+     "en": "Of course. We always start by frying onions and garlic.",
      "level": "B1"
     },
     {
-     "en": "The rice is washed three times, and then it's cooked slowly with a little butter.",
+     "en": "Until they're soft and golden, about five minutes. Don't let them burn.",
      "level": "B1"
     },
     {
-     "en": "Just saffron. Too much saffron makes it bitter, so you have to be careful.",
+     "en": "Yes, with carrots and a litre of stock. Then simmer for half an hour.",
      "level": "B1"
     },
     {
-     "en": "Of course. But practice is the real secret. Mine didn't taste good at first.",
+     "en": "She used cumin and a little lemon juice at the end.",
      "level": "B1"
     },
     {
-     "en": "And invite me to taste it.",
-     "level": "B1"
-    }
-   ]
-  },
-  {
-   "scenario": "Planning a party menu",
-   "context": "Two cousins plan food for a birthday party.",
-   "speakerA": [
-    {
-     "en": "We're having a birthday party on Saturday. What shall we cook?",
-     "level": "B1"
-    },
-    {
-     "en": "Good idea. We could make it ourselves. We'll need flour, cheese and tomatoes.",
-     "level": "B1"
-    },
-    {
-     "en": "Some olives and mushrooms. And lemonade, but not too sweet.",
-     "level": "B1"
-    },
-    {
-     "en": "Yes, for those who don't eat meat. Many of the guests are vegetarian.",
-     "level": "B1"
-    },
-    {
-     "en": "Thank you. If we start at four, everything will be ready by six.",
-     "level": "B1"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "How about pizza? Everyone likes it.",
-     "level": "B1"
-    },
-    {
-     "en": "I'll go shopping this afternoon. Is there anything else we need?",
-     "level": "B1"
-    },
-    {
-     "en": "Should we prepare a salad as well?",
-     "level": "B1"
-    },
-    {
-     "en": "Then I'll buy extra vegetables.",
-     "level": "B1"
-    },
-    {
-     "en": "I'll come early to help you.",
-     "level": "B1"
-    }
-   ]
-  },
-  {
-   "scenario": "Trying new food",
-   "context": "A boy is nervous about a new cuisine.",
-   "speakerA": [
-    {
-     "en": "Have you ever tried Japanese food?",
-     "level": "B1"
-    },
-    {
-     "en": "You don't have to eat that. There are many other dishes, like noodles and rice balls.",
-     "level": "B1"
-    },
-    {
-     "en": "They're soft and salty, and usually served in a hot soup.",
-     "level": "B1"
-    },
-    {
-     "en": "There's a small one near the station. It's cheap, and the food is very fresh.",
-     "level": "B1"
-    },
-    {
-     "en": "Deal. I think you'll be surprised.",
-     "level": "B1"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "Never. I'm not sure I'd like raw fish.",
-     "level": "B1"
-    },
-    {
-     "en": "Hmm, noodles sound okay. What do they taste like?",
-     "level": "B1"
-    },
-    {
-     "en": "That doesn't sound bad. Would you recommend a restaurant?",
-     "level": "B1"
-    },
-    {
-     "en": "Let's go on Friday. If I don't like it, I'll just order rice.",
-     "level": "B1"
-    },
-    {
-     "en": "I hope so. I'd like to be more adventurous with food.",
-     "level": "B1"
-    }
-   ]
-  },
-  {
-   "scenario": "Deciding what to cook",
-   "context": "Two cousins decide what to make for lunch.",
-   "speakerA": [
-    {
-     "en": "I never know what to cook for lunch. Do you have any ideas?",
-     "level": "B1"
-    },
-    {
-     "en": "There's chicken, some rice, and a few vegetables that need eating soon.",
-     "level": "B1"
-    },
-    {
-     "en": "Good. Could you bring me the big pot? The one under the table.",
-     "level": "B1"
-    },
-    {
-     "en": "Yes, please, and chop the onions finely so they cook evenly.",
-     "level": "B1"
-    },
-    {
-     "en": "About an hour. If we start now, we'll eat before two.",
-     "level": "B1"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "What have we got in the fridge? I'd rather use what we have than go shopping.",
-     "level": "B1"
-    },
-    {
-     "en": "Then let's make chicken and rice. It's quick, and everyone likes it.",
-     "level": "B1"
-    },
-    {
-     "en": "This one? It's quite heavy. Do you want me to wash the vegetables as well?",
-     "level": "B1"
-    },
-    {
-     "en": "Will do. How long will it take altogether?",
-     "level": "B1"
-    },
-    {
-     "en": "Perfect. I'll set a timer so nothing burns.",
-     "level": "B1"
-    }
-   ]
-  },
-  {
-   "scenario": "Spices and herbs",
-   "context": "Two friends cook a stew together.",
-   "speakerA": [
-    {
-     "en": "The stew smells good, but it tastes a bit flat. It needs something.",
-     "level": "B1"
-    },
-    {
-     "en": "Cinnamon in a savoury dish? I've never tried that.",
-     "level": "B1"
-    },
-    {
-     "en": "It does smell more interesting now. What about fresh mint?",
-     "level": "B1"
-    },
-    {
-     "en": "So only a few leaves, and at the end?",
-     "level": "B1"
-    },
-    {
-     "en": "That makes sense. Can I taste it now?",
-     "level": "B1"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "Try adding a little cinnamon. It gives a warm, slightly sweet flavour that makes the dish richer.",
-     "level": "B1"
-    },
-    {
-     "en": "Many traditional recipes use it. Add half a teaspoon to start with and stir it in well.",
-     "level": "B1"
-    },
-    {
-     "en": "Be careful with mint. If you add too much, it turns bitter.",
-     "level": "B1"
-    },
-    {
-     "en": "Exactly. Add them just before serving so they stay fresh.",
-     "level": "B1"
-    },
-    {
-     "en": "Of course. Tell me whether it needs anything else.",
+     "en": "Good. Passing recipes on is how families keep traditions alive.",
      "level": "B1"
     }
    ]
   },
   {
    "scenario": "Rescuing salty food",
-   "context": "A student phones a friend for help in the kitchen.",
+   "context": "Ella has added too much salt, and her dad helps.",
    "speakerA": [
     {
-     "en": "I've just made a terrible mistake. I put in far too much salt, and the sauce is almost inedible.",
+     "en": "Dad, I've made a mistake. I put too much salt in the sauce.",
      "level": "B1"
     },
     {
-     "en": "Yes, about two litres.",
+     "en": "Can I fix it, or do I have to start again?",
      "level": "B1"
     },
     {
-     "en": "A potato? Does that really work?",
+     "en": "What else could I do?",
      "level": "B1"
     },
     {
-     "en": "I'll add water first and see. If it's still too salty, I'll try the lemon.",
+     "en": "I'll do that. Should I stir it for a few minutes?",
      "level": "B1"
     },
     {
-     "en": "Next time I'll add salt gradually and taste as I go.",
+     "en": "It's much better now. Thanks for the tip!",
      "level": "B1"
     }
    ],
    "speakerB": [
     {
-     "en": "Don't panic. Is there still plenty of sauce?",
+     "en": "Let me taste it. Yes, it's very salty.",
      "level": "B1"
     },
     {
-     "en": "Then add some water or unsalted stock. A peeled potato simmered for ten minutes absorbs a little salt, too.",
+     "en": "Try adding a peeled potato. It absorbs some of the salt.",
      "level": "B1"
     },
     {
-     "en": "It helps a bit, but dilution matters more. A spoonful of yogurt or a squeeze of lemon also balances the taste.",
+     "en": "Add a bit more water or tomatoes, and a spoonful of sugar.",
      "level": "B1"
     },
     {
-     "en": "Good plan. Taste it after every change instead of adding everything at once.",
+     "en": "Yes, and taste it again before you serve it.",
      "level": "B1"
     },
     {
-     "en": "That's the best habit. Even professional chefs correct their seasoning in small steps.",
+     "en": "You're welcome. Everyone makes mistakes in the kitchen.",
      "level": "B1"
     }
    ]
   },
   {
-   "scenario": "Not a confident cook",
-   "context": "A friend gives encouragement and a simple recipe.",
+   "scenario": "Planning a party menu",
+   "context": "Ella and Jo plan food for a graduation party.",
    "speakerA": [
     {
-     "en": "I honestly think I'm a bad cook. Whatever I make never tastes as good as I imagined.",
+     "en": "How many people are coming to the party?",
      "level": "B1"
     },
     {
-     "en": "I do try, but I always seem to burn something or forget an ingredient.",
+     "en": "What if we make pizzas and a big salad?",
      "level": "B1"
     },
     {
-     "en": "That sounds sensible. Do you have a recipe that's difficult to get wrong?",
+     "en": "We could bake a chocolate cake and buy some ice cream.",
      "level": "B1"
     },
     {
-     "en": "What do I need besides eggs?",
+     "en": "Let's make a shopping list. If we go on Friday, we can cook on Saturday.",
      "level": "B1"
     },
     {
-     "en": "I could do that tonight. Will you check how it looks if I send you a photo?",
+     "en": "Great. I'm sure everyone will love it.",
      "level": "B1"
     }
    ],
    "speakerB": [
     {
-     "en": "Most good cooks started that way. It's mostly practice and paying attention.",
+     "en": "About twenty, so we'll need a lot of food.",
      "level": "B1"
     },
     {
-     "en": "Read the whole recipe first, prepare everything before you start, and use lower heat than you think you need.",
+     "en": "That's easy, but what about dessert?",
      "level": "B1"
     },
     {
-     "en": "Try a vegetable omelette. It takes ten minutes, and you learn how to control the heat.",
+     "en": "Don't forget the drinks. I'll buy juice and some lemonade.",
      "level": "B1"
     },
     {
-     "en": "Salt, a little oil, a tomato and an onion. Cook the onion gently before pouring in the eggs.",
+     "en": "I'll ask my mum if we can use the oven all afternoon.",
      "level": "B1"
     },
     {
-     "en": "Absolutely. And don't worry about mistakes; they're the quickest way to learn.",
-     "level": "B1"
-    }
-   ]
-  },
-  {
-   "scenario": "Setting the table",
-   "context": "A brother and sister get lunch ready for the family.",
-   "speakerA": [
-    {
-     "en": "Lunch is almost ready. Could you bring the plates, glasses and cutlery?",
-     "level": "B1"
-    },
-    {
-     "en": "Yes, but he won't be here for another ten minutes.",
-     "level": "B1"
-    },
-    {
-     "en": "Let's wait. She's just parking the car, and food tastes better when everybody sits down together.",
-     "level": "B1"
-    },
-    {
-     "en": "Put it on now, but keep the bread in the oven so it stays warm.",
-     "level": "B1"
-    },
-    {
-     "en": "Please, and bring the jug from the fridge.",
-     "level": "B1"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "Sure. How many places should I set? Is Dad eating with us?",
-     "level": "B1"
-    },
-    {
-     "en": "Shall we wait for Mum, or start without her?",
-     "level": "B1"
-    },
-    {
-     "en": "Fair enough. Do you want the salad on the table now or later?",
-     "level": "B1"
-    },
-    {
-     "en": "Done. Should I pour the water as well?",
-     "level": "B1"
-    },
-    {
-     "en": "Got it. It smells amazing, by the way.",
+     "en": "I hope so. I can't wait to see their faces.",
      "level": "B1"
     }
    ]

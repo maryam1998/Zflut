@@ -3,10 +3,10 @@
  "scenarios": [
   {
    "scenario": "What is in your lunch box?",
-   "context": "Two friends open their lunch boxes.",
+   "context": "Ella and her friend Tom eat lunch at school.",
    "speakerA": [
     {
-     "en": "What's in your lunch box?",
+     "en": "What is in your lunch box, Ella?",
      "level": "A1"
     },
     {
@@ -14,15 +14,11 @@
      "level": "A1"
     },
     {
-     "en": "Yes, I do. It's my favorite.",
+     "en": "Yes, I have juice too.",
      "level": "A1"
     },
     {
-     "en": "Do you have a drink?",
-     "level": "A1"
-    },
-    {
-     "en": "I have water.",
+     "en": "Let's eat together.",
      "level": "A1"
     }
    ],
@@ -32,211 +28,191 @@
      "level": "A1"
     },
     {
-     "en": "Yummy! Do you like it?",
+     "en": "Yum! Do you have water?",
      "level": "A1"
     },
     {
-     "en": "Me too. Let's eat!",
+     "en": "I like juice. It is sweet.",
      "level": "A1"
     },
     {
-     "en": "Yes, I have juice.",
-     "level": "A1"
-    },
-    {
-     "en": "Water is good, too.",
+     "en": "OK! I am hungry.",
      "level": "A1"
     }
    ]
   },
   {
-   "scenario": "Can I have some water?",
-   "context": "A child is thirsty.",
+   "scenario": "At the cafe",
+   "context": "Ella and Mum order at a small cafe.",
    "speakerA": [
     {
-     "en": "Excuse me. Can I have some water?",
+     "en": "Hello. What do you want, please?",
      "level": "A1"
     },
     {
-     "en": "Thank you.",
+     "en": "And for you, little girl?",
      "level": "A1"
     },
     {
-     "en": "Yes, I am very thirsty.",
+     "en": "Yes. One pancake and one milk, please.",
      "level": "A1"
     },
     {
-     "en": "Do you want some more?",
-     "level": "A1"
-    },
-    {
-     "en": "Good. Now eat your lunch.",
+     "en": "Yes, be careful. Wait a minute.",
      "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "Yes. Here is your cup.",
+     "en": "I want a cheese sandwich.",
      "level": "A1"
     },
     {
-     "en": "Are you thirsty?",
+     "en": "Can I have a pancake, Mum?",
      "level": "A1"
     },
     {
-     "en": "Drink slowly, please.",
+     "en": "Thank you. Is it hot?",
      "level": "A1"
     },
     {
-     "en": "No, thank you. I'm OK now.",
-     "level": "A1"
-    },
-    {
-     "en": "OK. Thank you, teacher.",
+     "en": "OK. I wait.",
      "level": "A1"
     }
    ]
   },
   {
-   "scenario": "I don't like carrots",
-   "context": "A child does not want a vegetable.",
+   "scenario": "Let's cook",
+   "context": "Ella makes pancakes with Dad.",
    "speakerA": [
     {
-     "en": "I don't like carrots.",
+     "en": "Ella, we make pancakes today.",
      "level": "A1"
     },
     {
-     "en": "No, thank you.",
+     "en": "We need eggs, milk and flour.",
      "level": "A1"
     },
     {
-     "en": "OK. One small carrot.",
+     "en": "Yes. Put them in the bowl.",
      "level": "A1"
     },
     {
-     "en": "Do you want another one?",
+     "en": "Good. Mix it. Mix, mix, mix!",
      "level": "A1"
     },
     {
-     "en": "OK. Eat your sandwich.",
+     "en": "It is OK. We are cooking.",
      "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "Try one small carrot.",
+     "en": "Yay! What do we need?",
      "level": "A1"
     },
     {
-     "en": "Carrots are good for you.",
+     "en": "I have the eggs. Are they big?",
      "level": "A1"
     },
     {
-     "en": "Well done! Is it good?",
+     "en": "Now the milk. Is that OK?",
      "level": "A1"
     },
     {
-     "en": "No, thank you. One is enough.",
+     "en": "Dad, it is a mess!",
      "level": "A1"
     },
     {
-     "en": "Yes, teacher.",
+     "en": "I love cooking with you.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "I can't eat nuts",
+   "context": "Ella's friend cannot eat nuts at the party.",
+   "speakerA": [
+    {
+     "en": "Ella, the cake has nuts.",
+     "level": "A1"
+    },
+    {
+     "en": "Are you sick when you eat nuts?",
+     "level": "A1"
+    },
+    {
+     "en": "I tell the teacher. Wait here.",
+     "level": "A1"
+    },
+    {
+     "en": "Miss Brown has a different cake.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes. It is safe.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Oh no! I can't eat nuts.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes. My face is red. I can't breathe.",
+     "level": "A1"
+    },
+    {
+     "en": "Thank you. I want cake, but not this one.",
+     "level": "A1"
+    },
+    {
+     "en": "It is a cake with no nuts?",
+     "level": "A1"
+    },
+    {
+     "en": "Good. Thank you, Miss Brown.",
      "level": "A1"
     }
    ]
   },
   {
    "scenario": "Let's share",
-   "context": "Two friends share food.",
+   "context": "Ella shares her snack with a new friend.",
    "speakerA": [
     {
-     "en": "I have two cookies.",
+     "en": "Hi, Ella. I have no snack today.",
      "level": "A1"
     },
     {
-     "en": "Yes, you can. Here you are.",
+     "en": "Really? Thank you!",
      "level": "A1"
     },
     {
-     "en": "Yes, please.",
+     "en": "And I have a cookie. Do you want it?",
      "level": "A1"
     },
     {
-     "en": "What do you like best?",
-     "level": "A1"
-    },
-    {
-     "en": "Me too. They are sweet.",
+     "en": "You are my friend.",
      "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "Can I have one?",
+     "en": "Don't worry. Let's share.",
      "level": "A1"
     },
     {
-     "en": "Thank you! I have grapes. Do you want some?",
+     "en": "Here is half of my banana.",
      "level": "A1"
     },
     {
-     "en": "Here. Let's share.",
+     "en": "Yes, please. It is nice.",
      "level": "A1"
     },
     {
-     "en": "I like grapes.",
-     "level": "A1"
-    },
-    {
-     "en": "Yes. Let's eat them together.",
-     "level": "A1"
-    }
-   ]
-  },
-  {
-   "scenario": "Wash your hands",
-   "context": "The teacher says it is lunch time.",
-   "speakerA": [
-    {
-     "en": "Time for lunch, children!",
-     "level": "A1"
-    },
-    {
-     "en": "First, wash your hands.",
-     "level": "A1"
-    },
-    {
-     "en": "It's next to the sink.",
-     "level": "A1"
-    },
-    {
-     "en": "Now you can sit down.",
-     "level": "A1"
-    },
-    {
-     "en": "Sit next to Anna.",
-     "level": "A1"
-    }
-   ],
-   "speakerB": [
-    {
-     "en": "Can we eat now?",
-     "level": "A1"
-    },
-    {
-     "en": "OK. Where is the soap?",
-     "level": "A1"
-    },
-    {
-     "en": "Thank you, teacher.",
-     "level": "A1"
-    },
-    {
-     "en": "Where do I sit?",
-     "level": "A1"
-    },
-    {
-     "en": "OK. Hi, Anna!",
+     "en": "Yes! We are friends.",
      "level": "A1"
     }
    ]

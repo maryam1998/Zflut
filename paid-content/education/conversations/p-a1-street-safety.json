@@ -3,240 +3,216 @@
  "scenarios": [
   {
    "scenario": "Stop and look",
-   "context": "A father and a child are at the street.",
+   "context": "Mia and Dad are at the road.",
    "speakerA": [
     {
-     "en": "Stop at the street, please.",
+     "en": "Stop, Mia. Look left.",
      "level": "A1"
     },
     {
-     "en": "Look left and right. Is it safe?",
+     "en": "Now look right.",
      "level": "A1"
     },
     {
-     "en": "Now we can go.",
+     "en": "Wait. The car goes.",
      "level": "A1"
     },
     {
-     "en": "Walk, don't run.",
-     "level": "A1"
-    },
-    {
-     "en": "Good. We are on the other side now.",
+     "en": "Yes. Hold my hand and go.",
      "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "OK, Dad.",
+     "en": "I look left, Dad.",
      "level": "A1"
     },
     {
-     "en": "No, a car is coming.",
+     "en": "A red car! It is fast.",
      "level": "A1"
     },
     {
-     "en": "Yes. Hold my hand.",
+     "en": "Now it is OK?",
      "level": "A1"
     },
     {
-     "en": "OK, I'm walking.",
-     "level": "A1"
-    },
-    {
-     "en": "That was safe!",
+     "en": "I am safe.",
      "level": "A1"
     }
    ]
   },
   {
-   "scenario": "Red light, green light",
-   "context": "Two children wait at the traffic light.",
+   "scenario": "I need help",
+   "context": "Mia loses Mum in the shop.",
    "speakerA": [
     {
-     "en": "The light is red.",
+     "en": "Mia, where is your mum?",
      "level": "A1"
     },
     {
-     "en": "Now it is green.",
+     "en": "Don't cry. I help you.",
      "level": "A1"
     },
     {
-     "en": "Look first!",
+     "en": "What is your mum's name?",
      "level": "A1"
     },
     {
-     "en": "Are the cars stopping?",
-     "level": "A1"
-    },
-    {
-     "en": "OK, now we can walk.",
+     "en": "Stay here with me. We call her.",
      "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "We must wait.",
+     "en": "I don't know. I am lost.",
      "level": "A1"
     },
     {
-     "en": "Let's cross.",
+     "en": "Thank you. I am scared.",
      "level": "A1"
     },
     {
-     "en": "OK, I look.",
+     "en": "She is Anna Reed.",
      "level": "A1"
     },
     {
-     "en": "Yes, all the cars are stopping.",
-     "level": "A1"
-    },
-    {
-     "en": "Let's walk across.",
+     "en": "There she is! Mum!",
      "level": "A1"
     }
    ]
   },
   {
-   "scenario": "Hold my hand",
-   "context": "A mother and a child are in a parking lot.",
+   "scenario": "My lost mitten",
+   "context": "Mia loses a mitten at the park.",
    "speakerA": [
     {
-     "en": "Hold my hand, please.",
+     "en": "Mia, where is your red mitten?",
      "level": "A1"
     },
     {
-     "en": "Cars are moving here.",
+     "en": "Look in your bag.",
      "level": "A1"
     },
     {
-     "en": "Good girl.",
+     "en": "Let's ask the man at the park.",
      "level": "A1"
     },
     {
-     "en": "Yes. Look at the cars first.",
+     "en": "Is it red?",
      "level": "A1"
     },
     {
-     "en": "Let's wait for it to stop.",
+     "en": "Here it is, little girl.",
      "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "Why, Mom?",
+     "en": "I don't know. It is gone.",
      "level": "A1"
     },
     {
-     "en": "OK. I'm holding it.",
+     "en": "It is not in my bag.",
      "level": "A1"
     },
     {
-     "en": "Can we go now?",
+     "en": "Excuse me. I lost my mitten.",
      "level": "A1"
     },
     {
-     "en": "I see a car. It's moving.",
+     "en": "Yes. It has a star.",
      "level": "A1"
     },
     {
-     "en": "OK. Now it's safe.",
+     "en": "Thank you, sir!",
      "level": "A1"
     }
    ]
   },
   {
-   "scenario": "Seat belt",
-   "context": "A child gets in the car.",
+   "scenario": "Fire!",
+   "context": "The smoke alarm rings at home.",
    "speakerA": [
     {
-     "en": "Put on your seat belt.",
+     "en": "Mia, listen! The alarm!",
      "level": "A1"
     },
     {
-     "en": "Is it tight?",
+     "en": "Come with me. Go to the door.",
      "level": "A1"
     },
     {
-     "en": "Good. Let's go.",
+     "en": "Don't stop. Go outside now.",
      "level": "A1"
     },
     {
-     "en": "Don't open the door while we drive.",
+     "en": "He is here with the dog. Look.",
      "level": "A1"
     },
     {
-     "en": "Good. Safe children wear seat belts.",
+     "en": "We are safe. Call the fire fighters.",
      "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "It's on, Dad.",
+     "en": "It is loud, Mum.",
      "level": "A1"
     },
     {
-     "en": "Yes, it is.",
+     "en": "Is there a fire?",
      "level": "A1"
     },
     {
-     "en": "I'm ready!",
+     "en": "I am outside. Where is Dad?",
      "level": "A1"
     },
     {
-     "en": "OK. I never open the door.",
+     "en": "I am scared, Mum.",
      "level": "A1"
     },
     {
-     "en": "I always wear my seat belt.",
+     "en": "OK, I call. Number nine nine nine.",
      "level": "A1"
     }
    ]
   },
   {
-   "scenario": "The crosswalk",
-   "context": "A teacher and a child are on the street.",
+   "scenario": "We are safe",
+   "context": "After the alarm, Mia talks to a fire fighter.",
    "speakerA": [
     {
-     "en": "Where do we cross?",
+     "en": "Are you OK, Mia?",
      "level": "A1"
     },
     {
-     "en": "Do we run?",
+     "en": "You are a good girl. You went outside fast.",
      "level": "A1"
     },
     {
-     "en": "Why?",
+     "en": "Yes. Never go back for toys.",
      "level": "A1"
     },
     {
-     "en": "Do we look at the cars?",
-     "level": "A1"
-    },
-    {
-     "en": "What color is the light now?",
+     "en": "The house is safe now.",
      "level": "A1"
     }
    ],
    "speakerB": [
     {
-     "en": "Here, at the crosswalk.",
+     "en": "Yes. I am OK.",
      "level": "A1"
     },
     {
-     "en": "No, we walk.",
+     "en": "Mum said, \"Don't stop.\"",
      "level": "A1"
     },
     {
-     "en": "It's safe.",
+     "en": "I understand.",
      "level": "A1"
     },
     {
-     "en": "Yes. We look left and right.",
-     "level": "A1"
-    },
-    {
-     "en": "It's green. We can cross.",
+     "en": "Thank you, fire fighter.",
      "level": "A1"
     }
    ]
