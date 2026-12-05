@@ -1,0 +1,341 @@
+{
+ "topic": "Weighing Up Options and Trade-offs",
+ "scenarios": [
+  {
+   "scenario": "Contract or pay upfront?",
+   "context": "Emma asks Tom which way of buying her phone makes more sense.",
+   "speakerA": [
+    {
+     "en": "I've narrowed it down to two options. I can buy the phone outright or take a two-year contract.",
+     "level": "B2"
+    },
+    {
+     "en": "Thirty-two pounds, which includes unlimited data, whereas the SIM-only plan I have now is fifteen.",
+     "level": "B2"
+    },
+    {
+     "en": "Put like that, buying it outright seems much more sensible.",
+     "level": "B2"
+    },
+    {
+     "en": "That's true, although I'd be tied in, and if I wanted to switch, I'd have to pay a penalty.",
+     "level": "B2"
+    },
+    {
+     "en": "I hadn't thought of that. Then flexibility matters more to me than convenience.",
+     "level": "B2"
+    },
+    {
+     "en": "I'll check my savings first. If I can manage it, I'll go for the outright purchase.",
+     "level": "B2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "What does the contract cost per month?",
+     "level": "B2"
+    },
+    {
+     "en": "So over two years, that comes to nearly eight hundred pounds, compared with about six hundred for the phone plus the cheaper plan.",
+     "level": "B2"
+    },
+    {
+     "en": "Not necessarily. You'd have to find the money upfront, and the contract spreads the cost.",
+     "level": "B2"
+    },
+    {
+     "en": "Plus the contract price tends to rise every year, which people don't always notice.",
+     "level": "B2"
+    },
+    {
+     "en": "In that case, I'd pay upfront, as long as it doesn't leave you short for the rest of the month.",
+     "level": "B2"
+    },
+    {
+     "en": "Wise. Just make sure it comes with a decent warranty.",
+     "level": "B2"
+    }
+   ]
+  },
+  {
+   "scenario": "Getting to the new office",
+   "context": "Emma's office has moved, and she compares three ways of commuting.",
+   "speakerA": [
+    {
+     "en": "Tom, I'm comparing ways of getting to work now that my office has moved out of the centre.",
+     "level": "B2"
+    },
+    {
+     "en": "Driving, the train, or sharing a lift with a colleague.",
+     "level": "B2"
+    },
+    {
+     "en": "That's what worries me. A season ticket for the train is cheaper, though the connection isn't great.",
+     "level": "B2"
+    },
+    {
+     "en": "About twenty minutes each way, which adds up to nearly an hour and a half per week.",
+     "level": "B2"
+    },
+    {
+     "en": "True. And sharing a lift would cost almost nothing, but I'd depend on someone else's schedule.",
+     "level": "B2"
+    },
+    {
+     "en": "So the train offers the best balance between cost and reliability.",
+     "level": "B2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "What are you considering?",
+     "level": "B2"
+    },
+    {
+     "en": "Driving would be the quickest, but parking is expensive, and you'd have to pay for fuel.",
+     "level": "B2"
+    },
+    {
+     "en": "How much longer would the train take?",
+     "level": "B2"
+    },
+    {
+     "en": "Mind you, you could read or catch up on messages, so it wouldn't be wasted time.",
+     "level": "B2"
+    },
+    {
+     "en": "That's the drawback. If they work late, you'd be stuck.",
+     "level": "B2"
+    },
+    {
+     "en": "I'd agree, and you could still carpool occasionally when it suits both of you.",
+     "level": "B2"
+    }
+   ]
+  },
+  {
+   "scenario": "Renting or buying?",
+   "context": "Emma and Lucy wonder whether it is worth buying a home.",
+   "speakerA": [
+    {
+     "en": "Lucy and I have been wondering whether it's worth buying a place instead of renting.",
+     "level": "B2"
+    },
+    {
+     "en": "At least five years, I'd say, although I can't be certain.",
+     "level": "B2"
+    },
+    {
+     "en": "But the deposit is enormous, and we'd have to take out a mortgage for decades.",
+     "level": "B2"
+    },
+    {
+     "en": "Whereas renting gives us the freedom to move if one of us gets a job elsewhere.",
+     "level": "B2"
+    },
+    {
+     "en": "I suppose we value flexibility at the moment, since neither of us knows where we'll be in five years.",
+     "level": "B2"
+    },
+    {
+     "en": "That's what Lucy thinks as well. We might revisit the question next year.",
+     "level": "B2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "It depends on how long you're planning to stay in the area.",
+     "level": "B2"
+    },
+    {
+     "en": "Then buying could be a better investment, because you'd stop paying rent to a landlord.",
+     "level": "B2"
+    },
+    {
+     "en": "True, and you'd be responsible for repairs, which can be costly.",
+     "level": "B2"
+    },
+    {
+     "en": "Exactly. Neither option is clearly superior; it comes down to what you value more, security or flexibility.",
+     "level": "B2"
+    },
+    {
+     "en": "In that case, I'd keep renting and put the difference into savings.",
+     "level": "B2"
+    },
+    {
+     "en": "Sounds reasonable. There's no need to rush.",
+     "level": "B2"
+    }
+   ]
+  },
+  {
+   "scenario": "Train or plane?",
+   "context": "Emma and Tom decide how to travel to a wedding in Edinburgh.",
+   "speakerA": [
+    {
+     "en": "Tom, we have to decide how to get to the wedding in Edinburgh.",
+     "level": "B2"
+    },
+    {
+     "en": "And once you add the check-in time and the transfer into the city, it's not much faster than the train.",
+     "level": "B2"
+    },
+    {
+     "en": "Mind you, it's more expensive if we don't book early.",
+     "level": "B2"
+    },
+    {
+     "en": "That's a point in its favour. I'd feel better about taking the train.",
+     "level": "B2"
+    },
+    {
+     "en": "Then we'd better leave plenty of time, just in case.",
+     "level": "B2"
+    },
+    {
+     "en": "Then let's book it tonight before the prices go up.",
+     "level": "B2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Flying would be quicker, but the airport is a long way from where we live.",
+     "level": "B2"
+    },
+    {
+     "en": "The train is certainly more relaxing. You can walk around, and there's no baggage limit.",
+     "level": "B2"
+    },
+    {
+     "en": "We have booked early, so the fares are reasonable. Besides, it's greener than flying.",
+     "level": "B2"
+    },
+    {
+     "en": "On the other hand, the return journey is on a Sunday, and there might be delays because of engineering work.",
+     "level": "B2"
+    },
+    {
+     "en": "Agreed. All things considered, I think the train is the better choice.",
+     "level": "B2"
+    },
+    {
+     "en": "Done. I'll send you the booking confirmation as soon as I've paid.",
+     "level": "B2"
+    }
+   ]
+  },
+  {
+   "scenario": "Salary or prospects?",
+   "context": "Emma has two job offers and talks them through with Tom.",
+   "speakerA": [
+    {
+     "en": "I've been offered two positions, and I honestly can't decide.",
+     "level": "B2"
+    },
+    {
+     "en": "One is at a large bank, with a higher salary and better benefits. The other is at a small start-up.",
+     "level": "B2"
+    },
+    {
+     "en": "I'd have more responsibility much sooner, and the people seem more enthusiastic.",
+     "level": "B2"
+    },
+    {
+     "en": "Exactly. The bank is secure, though I'd probably spend the first few years doing routine work.",
+     "level": "B2"
+    },
+    {
+     "en": "Probably the start-up. But my parents think I'd be foolish to turn down a stable career.",
+     "level": "B2"
+    },
+    {
+     "en": "True. I think I'll ask the start-up for a clearer picture of its finances before I decide.",
+     "level": "B2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Congratulations! Tell me about them.",
+     "level": "B2"
+    },
+    {
+     "en": "What's attractive about the start-up?",
+     "level": "B2"
+    },
+    {
+     "en": "But presumably it's riskier, since new companies sometimes run out of money.",
+     "level": "B2"
+    },
+    {
+     "en": "Which would you regret not trying?",
+     "level": "B2"
+    },
+    {
+     "en": "Their advice is understandable, but you're the one who has to live with the choice.",
+     "level": "B2"
+    },
+    {
+     "en": "That's a sensible compromise. If the answers satisfy you, you can accept with confidence.",
+     "level": "B2"
+    }
+   ]
+  },
+  {
+   "scenario": "Staying in London or moving to Berlin?",
+   "context": "Emma is offered a transfer abroad and weighs it up with Tom.",
+   "speakerA": [
+    {
+     "en": "I've been offered a transfer to our Berlin office, and I'm torn.",
+     "level": "B2"
+    },
+    {
+     "en": "Experience, a chance to improve my German, and a city that's cheaper than London.",
+     "level": "B2"
+    },
+    {
+     "en": "My friends, my routines and the flat I've just furnished, to be honest.",
+     "level": "B2"
+    },
+    {
+     "en": "The company guarantees me a position here for the first two years.",
+     "level": "B2"
+    },
+    {
+     "en": "That's true, although settling in somewhere new is tiring, and I'm not sure how I'll cope with the winter.",
+     "level": "B2"
+    },
+    {
+     "en": "I think the advantages outweigh the disadvantages, provided I stay in touch with everyone.",
+     "level": "B2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "What would you gain by going?",
+     "level": "B2"
+    },
+    {
+     "en": "And what would you lose?",
+     "level": "B2"
+    },
+    {
+     "en": "Would you be able to come back if it didn't work out?",
+     "level": "B2"
+    },
+    {
+     "en": "Then the risk is smaller than it appears. If you hate it, you can return.",
+     "level": "B2"
+    },
+    {
+     "en": "Berlin is colder than London, but people say the summers are wonderful.",
+     "level": "B2"
+    },
+    {
+     "en": "We'll visit you, and you'll be back before you know it.",
+     "level": "B2"
+    }
+   ]
+  }
+ ]
+}

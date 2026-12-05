@@ -1,0 +1,349 @@
+{
+ "topic": "Managing Money and Big Financial Decisions",
+ "scenarios": [
+  {
+   "scenario": "Choosing a mortgage",
+   "context": "Emma, now in her thirties, discusses fixed and variable rates with a mortgage adviser.",
+   "speakerA": [
+    {
+     "en": "I'd like to understand what separates a fixed-rate deal from a tracker before I commit to anything.",
+     "level": "C2"
+    },
+    {
+     "en": "So the fixed option buys certainty, at the price of flexibility?",
+     "level": "C2"
+    },
+    {
+     "en": "Given how unpredictable rates have been, I'm inclined towards a five-year fix, though I'd hate to overpay for peace of mind.",
+     "level": "C2"
+    },
+    {
+     "en": "And if my income rises, can I overpay without penalty?",
+     "level": "C2"
+    },
+    {
+     "en": "Then I'd rather accept a slightly higher rate in exchange for that flexibility.",
+     "level": "C2"
+    },
+    {
+     "en": "I intend to. Could you run the figures at two percentage points higher, just so that I can see the worst case?",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Certainly. A fixed rate guarantees your repayments for a set period, whereas a tracker moves in line with the base rate.",
+     "level": "C2"
+    },
+    {
+     "en": "Precisely, and early repayment charges can be steep if you want to leave the deal before it ends.",
+     "level": "C2"
+    },
+    {
+     "en": "That's a reasonable instinct. Shorter fixes are cheaper initially, but you'd be remortgaging into an unknown market sooner.",
+     "level": "C2"
+    },
+    {
+     "en": "Most lenders allow up to ten per cent of the balance each year, which is more generous than people tend to assume.",
+     "level": "C2"
+    },
+    {
+     "en": "It's a defensible trade-off, provided you stress-test your budget against a further rise in rates.",
+     "level": "C2"
+    },
+    {
+     "en": "Of course. I'll have the illustrations ready by Thursday, and we can decide then.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Planning for retirement",
+   "context": "Emma asks a financial planner whether it is too late to build a decent pension.",
+   "speakerA": [
+    {
+     "en": "I've neglected my pension for years, and I'd like to know whether it's too late to make up for lost time.",
+     "level": "C2"
+    },
+    {
+     "en": "How much would I realistically need to contribute to retire comfortably at sixty-seven?",
+     "level": "C2"
+    },
+    {
+     "en": "That's rather daunting. I'm thirty-six, so eighteen per cent?",
+     "level": "C2"
+    },
+    {
+     "en": "Is it wise to put everything into equities, given the volatility?",
+     "level": "C2"
+    },
+    {
+     "en": "I'm wary of fees eroding my returns over thirty years.",
+     "level": "C2"
+    },
+    {
+     "en": "Then I'll compare low-cost index funds before committing.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "It's rarely too late, though the earlier you start, the more compounding does the work for you.",
+     "level": "C2"
+    },
+    {
+     "en": "It depends on the lifestyle you envisage, but a common rule of thumb is to save around half your age as a percentage of income.",
+     "level": "C2"
+    },
+    {
+     "en": "Roughly, though employer contributions count towards that, so the burden on you may be lighter.",
+     "level": "C2"
+    },
+    {
+     "en": "Not necessarily. Diversification matters more than chasing returns, and your allocation should shift towards safer assets as retirement nears.",
+     "level": "C2"
+    },
+    {
+     "en": "Rightly so. A seemingly small difference in annual charges can cost tens of thousands over a working life.",
+     "level": "C2"
+    },
+    {
+     "en": "A sensible approach. I'd suggest reviewing your plan annually rather than reacting to every headline.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Rethinking the household budget",
+   "context": "Emma and Lucy, who have just bought a house together, rework their shared finances.",
+   "speakerA": [
+    {
+     "en": "Now that we own the place jointly, I think we need a more formal arrangement than splitting everything down the middle.",
+     "level": "C2"
+    },
+    {
+     "en": "What do you propose? Proportional contributions?",
+     "level": "C2"
+    },
+    {
+     "en": "I'm comfortable with that, provided we set up a joint account purely for the mortgage and the bills.",
+     "level": "C2"
+    },
+    {
+     "en": "Precisely. We should also agree what happens if one of us can't pay for a few months.",
+     "level": "C2"
+    },
+    {
+     "en": "I'd also like it in writing, not out of distrust, but because memories fade and circumstances change.",
+     "level": "C2"
+    },
+    {
+     "en": "Wonderful. It's reassuring to tackle this before it becomes a source of tension.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Agreed. Our incomes differ, so an even split might be unfair on me.",
+     "level": "C2"
+    },
+    {
+     "en": "That would seem fairer. If you earn forty per cent more, you could cover forty per cent more of the fixed costs.",
+     "level": "C2"
+    },
+    {
+     "en": "And keep our personal spending separate, so neither of us feels scrutinised.",
+     "level": "C2"
+    },
+    {
+     "en": "A fair point. We could build a buffer equivalent to three months of costs before we spend anything on extras.",
+     "level": "C2"
+    },
+    {
+     "en": "A short agreement is sensible. I'll draft something and we can tweak it over the weekend.",
+     "level": "C2"
+    },
+    {
+     "en": "Hear, hear. Money is the one subject on which friendships tend to come unstuck.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Falling victim to a sophisticated scam",
+   "context": "Emma phones the bank's fraud team after authorising a payment she now regrets.",
+   "speakerA": [
+    {
+     "en": "I've just realised that I've been the victim of a scam, and I authorised the payment myself, which makes me feel rather foolish.",
+     "level": "C2"
+    },
+    {
+     "en": "I received a call from someone claiming to be from your fraud department, who said that my account had been compromised.",
+     "level": "C2"
+    },
+    {
+     "en": "Yes. They knew my name, my address and even my recent transactions, which is why I believed them.",
+     "level": "C2"
+    },
+    {
+     "en": "How much of the money might I recover?",
+     "level": "C2"
+    },
+    {
+     "en": "What should I do in the meantime?",
+     "level": "C2"
+    },
+    {
+     "en": "Is there anything I could have done to spot it?",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Please don't blame yourself. These schemes are designed to deceive sensible people. Could you walk me through what happened?",
+     "level": "C2"
+    },
+    {
+     "en": "And they asked you to move money to a \"safe account\"?",
+     "level": "C2"
+    },
+    {
+     "en": "That's typical. Fraudsters often buy leaked data, and they can spoof a genuine number on your screen.",
+     "level": "C2"
+    },
+    {
+     "en": "I can't promise anything, but we'll contact the receiving bank immediately, and under the current rules, many victims are reimbursed in full.",
+     "level": "C2"
+    },
+    {
+     "en": "Change your online credentials, ignore calls from unknown numbers, and report it to the police so there's an official record.",
+     "level": "C2"
+    },
+    {
+     "en": "A genuine bank will never ask you to transfer funds for safekeeping. If in doubt, hang up and ring the number on your card.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Disputing an error on a credit report",
+   "context": "Emma has been refused a credit card and suspects a mistake on her file.",
+   "speakerA": [
+    {
+     "en": "I've been refused a credit card, and I strongly suspect that an error on my credit file is to blame.",
+     "level": "C2"
+    },
+    {
+     "en": "I do. There's a defaulted account listed in my name, which I've never opened.",
+     "level": "C2"
+    },
+    {
+     "en": "Not yet. I wanted to speak to you first, because I'm not certain of my rights.",
+     "level": "C2"
+    },
+    {
+     "en": "How long does that take, realistically?",
+     "level": "C2"
+    },
+    {
+     "en": "Could it be a case of identity theft?",
+     "level": "C2"
+    },
+    {
+     "en": "Thank you. I'd rather be cautious than discover a second problem further down the line.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Let's see what we can find. Do you have a copy of your report from the reference agency?",
+     "level": "C2"
+    },
+    {
+     "en": "That does look anomalous. Have you contacted the lender that supposedly issued it?",
+     "level": "C2"
+    },
+    {
+     "en": "You're entitled to have inaccuracies corrected, and the agency is obliged to investigate once you notify them in writing.",
+     "level": "C2"
+    },
+    {
+     "en": "Typically a month, although the entry should be flagged as disputed in the meantime, which shields you from its effects.",
+     "level": "C2"
+    },
+    {
+     "en": "It's possible, and I'd urge you to rule it out. I'll arrange a fraud check on your accounts as a precaution.",
+     "level": "C2"
+    },
+    {
+     "en": "Quite right. I'll send you a template letter for the agency this afternoon.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Receiving money from abroad",
+   "context": "Emma has inherited a sum from a relative in Canada and asks how to bring it home.",
+   "speakerA": [
+    {
+     "en": "A relative in Canada has left me a modest sum, and I'm unsure how best to bring it into this country.",
+     "level": "C2"
+    },
+    {
+     "en": "Would I be taxed on an inheritance from abroad?",
+     "level": "C2"
+    },
+    {
+     "en": "Should I wait for the exchange rate to improve?",
+     "level": "C2"
+    },
+    {
+     "en": "That seems prudent. Will the bank ask for evidence of where the money came from?",
+     "level": "C2"
+    },
+    {
+     "en": "I'd prefer to get all the paperwork in order first, so that nothing is delayed.",
+     "level": "C2"
+    },
+    {
+     "en": "And if I wanted to put part of it towards my mortgage?",
+     "level": "C2"
+    },
+    {
+     "en": "Then I'll take my time. There's no sense in rushing a decision of that size.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm sorry for your loss. The main considerations are the transfer costs, the exchange rate and any tax obligations.",
+     "level": "C2"
+    },
+    {
+     "en": "Generally, tax is levied on the estate rather than the beneficiary, but you may need to declare it, and the rules vary depending on where the assets are held.",
+     "level": "C2"
+    },
+    {
+     "en": "Currency movements are notoriously difficult to predict. Many people split the transfer into stages to average out the risk.",
+     "level": "C2"
+    },
+    {
+     "en": "Yes. We're legally required to verify the source of large sums, so you'll need the executor's letter and a copy of the will.",
+     "level": "C2"
+    },
+    {
+     "en": "A wise decision. I'll note down precisely what's required, and you can bring it all in one go.",
+     "level": "C2"
+    },
+    {
+     "en": "That's a decision for later, but yes, overpaying could save you a considerable amount of interest.",
+     "level": "C2"
+    },
+    {
+     "en": "Quite so. Contact me once the funds have cleared, and we'll go through your options properly.",
+     "level": "C2"
+    }
+   ]
+  }
+ ]
+}

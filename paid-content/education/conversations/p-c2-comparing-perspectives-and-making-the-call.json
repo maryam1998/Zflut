@@ -1,0 +1,341 @@
+{
+ "topic": "Comparing Perspectives and Making the Call",
+ "scenarios": [
+  {
+   "scenario": "Too many options",
+   "context": "Emma complains to Tom that choosing a washing machine has become exhausting.",
+   "speakerA": [
+    {
+     "en": "I spent three hours comparing washing machines last night and ended up more confused than when I started.",
+     "level": "C2"
+    },
+    {
+     "en": "It's absurd. They're all marginally different, and the reviews contradict one another.",
+     "level": "C2"
+    },
+    {
+     "en": "Quite. Yet I can't shake the feeling that the cheaper one will break within a year.",
+     "level": "C2"
+    },
+    {
+     "en": "A hunch, frankly, fuelled by a couple of reviews from disgruntled customers.",
+     "level": "C2"
+    },
+    {
+     "en": "Fair enough. I'll apply a rule of thumb: set my criteria beforehand and choose the first model that meets them.",
+     "level": "C2"
+    },
+    {
+     "en": "Then I'll satisfice. A decent machine today beats a perfect one next month.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "That's the paradox of choice in action. The more alternatives there are, the harder it is to feel satisfied with any of them.",
+     "level": "C2"
+    },
+    {
+     "en": "Which suggests that the differences matter far less than the marketing would have us believe.",
+     "level": "C2"
+    },
+    {
+     "en": "Is there any evidence for that, or is it merely a hunch?",
+     "level": "C2"
+    },
+    {
+     "en": "Then you're giving anecdote more weight than it deserves. Reliability data from an independent source would be more telling.",
+     "level": "C2"
+    },
+    {
+     "en": "Psychologists call that \"satisficing\", and it tends to make people happier than hunting for the optimal choice.",
+     "level": "C2"
+    },
+    {
+     "en": "And you'll have reclaimed several evenings of your life.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "A fair charge or a tax on necessity?",
+   "context": "Emma and Tom debate a new congestion charge in their city.",
+   "speakerA": [
+    {
+     "en": "Do you think the new congestion charge is a fair policy or simply a tax on people who can't avoid driving?",
+     "level": "C2"
+    },
+    {
+     "en": "That's my reservation. A nurse working night shifts can't rely on a bus network that stops at eleven.",
+     "level": "C2"
+    },
+    {
+     "en": "Even so, I'd concede that the status quo isn't sustainable. The air quality in parts of the city is appalling.",
+     "level": "C2"
+    },
+    {
+     "en": "Precisely. A policy can be right in theory and unjust in practice if the transition is mishandled.",
+     "level": "C2"
+    },
+    {
+     "en": "People tend to resist change until they've lived with it, and then wonder what the fuss was about.",
+     "level": "C2"
+    },
+    {
+     "en": "Agreed. The test of a good policy is how it treats those it inconveniences most.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "It cuts both ways. It reduces traffic and pollution, but it burdens those with no alternative.",
+     "level": "C2"
+    },
+    {
+     "en": "Which is why the charge ought to come with exemptions and better public transport, otherwise it's regressive.",
+     "level": "C2"
+    },
+    {
+     "en": "So you favour the principle but doubt the execution?",
+     "level": "C2"
+    },
+    {
+     "en": "The evidence from other cities suggests that support grows once the benefits become visible.",
+     "level": "C2"
+    },
+    {
+     "en": "Though one shouldn't dismiss genuine hardship as mere resistance to change.",
+     "level": "C2"
+    },
+    {
+     "en": "A fair yardstick, and rather a demanding one.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Owning or renting: a question of values",
+   "context": "Emma and Tom discuss why the property debate is so heated.",
+   "speakerA": [
+    {
+     "en": "I've come to suspect that the rent-versus-buy debate has less to do with arithmetic than with values.",
+     "level": "C2"
+    },
+    {
+     "en": "Well, the sums can be made to favour either side, depending on what assumptions you feed in. What really differs is how much weight people attach to security and freedom.",
+     "level": "C2"
+    },
+    {
+     "en": "And renting spares you the maintenance, though you're at the mercy of a landlord who may sell up at short notice.",
+     "level": "C2"
+    },
+    {
+     "en": "Which is why I distrust anyone who claims there's a single correct answer.",
+     "level": "C2"
+    },
+    {
+     "en": "Whereas here, property has become a proxy for success, which seems to me rather unhealthy.",
+     "level": "C2"
+    },
+    {
+     "en": "For now, I'm content to keep renting and to stop apologising for it.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "How do you mean?",
+     "level": "C2"
+    },
+    {
+     "en": "There's something in that. Ownership offers stability, but it can also tether you to a place and a mortgage.",
+     "level": "C2"
+    },
+    {
+     "en": "Neither choice is risk-free; they simply distribute risk differently.",
+     "level": "C2"
+    },
+    {
+     "en": "Quite. Cultural attitudes play a part too. In some countries renting for life is perfectly respectable.",
+     "level": "C2"
+    },
+    {
+     "en": "I'd go further and say it distorts the economy, but that's a debate for another evening.",
+     "level": "C2"
+    },
+    {
+     "en": "That, I think, is the real liberation: choosing without feeling judged.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Is travel still worth it?",
+   "context": "Emma and Tom reflect on how they holiday and what it costs.",
+   "speakerA": [
+    {
+     "en": "I've been reflecting on whether our holidays are enriching us or merely exhausting us.",
+     "level": "C2"
+    },
+    {
+     "en": "We returned from the last trip needing a holiday to recover from the holiday, having ticked off every landmark in sight.",
+     "level": "C2"
+    },
+    {
+     "en": "Whereas a week in one village, doing very little, might have left us far more refreshed.",
+     "level": "C2"
+    },
+    {
+     "en": "True, but novelty can be found in small places just as readily as in famous ones.",
+     "level": "C2"
+    },
+    {
+     "en": "Which raises an ethical dimension. Are we complicit in spoiling the places that we claim to love?",
+     "level": "C2"
+    },
+    {
+     "en": "Even so, I'd rather travel slowly, and with a lighter footprint.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "A provocative thought. What prompted it?",
+     "level": "C2"
+    },
+    {
+     "en": "The classic trap: treating travel as a checklist rather than an experience.",
+     "level": "C2"
+    },
+    {
+     "en": "Though there's a counter-argument that novelty is what makes travel valuable, and novelty requires movement.",
+     "level": "C2"
+    },
+    {
+     "en": "And the famous ones are increasingly overrun. Overtourism has made some destinations almost unbearable.",
+     "level": "C2"
+    },
+    {
+     "en": "To some extent, yes, though individual choices are a drop in the ocean compared with what airlines and developers decide.",
+     "level": "C2"
+    },
+    {
+     "en": "Then let's plan something modest and see whether it feels any less rewarding.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Ambition or contentment?",
+   "context": "Emma explains to Tom why she turned down a directorship.",
+   "speakerA": [
+    {
+     "en": "Do you ever wonder whether ambition is overrated, or is that a heresy in our line of work?",
+     "level": "C2"
+    },
+    {
+     "en": "I turned down a directorship last month, and I've been fielding raised eyebrows ever since.",
+     "level": "C2"
+    },
+    {
+     "en": "Because I realised that I'd be trading the parts of my job I love for a title and a bigger salary.",
+     "level": "C2"
+    },
+    {
+     "en": "Fewer than I expected. Admittedly, there are moments when I envy colleagues who have climbed higher.",
+     "level": "C2"
+    },
+    {
+     "en": "A shrewd distinction. I suspect it's the recognition, which isn't worth restructuring my life for.",
+     "level": "C2"
+    },
+    {
+     "en": "Perhaps, though I may yet change my mind. Contentment, after all, isn't fixed.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Not heresy, but it's certainly unfashionable to say so aloud. What's brought this on?",
+     "level": "C2"
+    },
+    {
+     "en": "Why did you decline, if you don't mind my asking?",
+     "level": "C2"
+    },
+    {
+     "en": "And do you have any regrets?",
+     "level": "C2"
+    },
+    {
+     "en": "That's only natural. The question is whether you envy the position or merely the recognition.",
+     "level": "C2"
+    },
+    {
+     "en": "Then you've reached a conclusion that many people take decades to arrive at.",
+     "level": "C2"
+    },
+    {
+     "en": "Nor is ambition. Both seem to shift with the seasons of a life.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Where is home?",
+   "context": "After years abroad, Emma and Tom ask what home really means.",
+   "speakerA": [
+    {
+     "en": "After all these years abroad, I'm no longer sure what the word \"home\" actually means.",
+     "level": "C2"
+    },
+    {
+     "en": "Probably all three, which is precisely the difficulty. No single city supplies them simultaneously.",
+     "level": "C2"
+    },
+    {
+     "en": "Yet those rituals can be rebuilt anywhere, which suggests that home is portable.",
+     "level": "C2"
+    },
+    {
+     "en": "That's the trade-off I keep coming back to: depth of roots versus breadth of experience.",
+     "level": "C2"
+    },
+    {
+     "en": "Though they pay for it with a certain restlessness, the sense of never being entirely anywhere.",
+     "level": "C2"
+    },
+    {
+     "en": "I'd like to believe that, but ask me again when I'm sixty.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Is it a place, a set of people, or a feeling?",
+     "level": "C2"
+    },
+    {
+     "en": "In my experience, belonging is built rather than inherited. It takes years of small rituals.",
+     "level": "C2"
+    },
+    {
+     "en": "Up to a point. Some things, like a shared childhood, can't be reproduced in a new setting.",
+     "level": "C2"
+    },
+    {
+     "en": "And it's a false dichotomy, to a degree. Plenty of people manage both by keeping one foot in each world.",
+     "level": "C2"
+    },
+    {
+     "en": "A price worth paying, perhaps, if the alternative is never having left.",
+     "level": "C2"
+    },
+    {
+     "en": "I shall, and I suspect your answer will surprise us both.",
+     "level": "C2"
+    }
+   ]
+  }
+ ]
+}

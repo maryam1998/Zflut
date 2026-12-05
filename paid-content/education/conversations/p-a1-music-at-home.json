@@ -1,0 +1,221 @@
+{
+ "topic": "Music at Home",
+ "scenarios": [
+  {
+   "scenario": "I hear music",
+   "context": "Zoe and Dad hear a song in the kitchen.",
+   "speakerA": [
+    {
+     "en": "Zoe, listen. What do you hear?",
+     "level": "A1"
+    },
+    {
+     "en": "Do you like it?",
+     "level": "A1"
+    },
+    {
+     "en": "Can you dance?",
+     "level": "A1"
+    },
+    {
+     "en": "Very good, Zoe!",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I hear music, Dad.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, I like it. It is happy.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, I can. Look at me!",
+     "level": "A1"
+    },
+    {
+     "en": "Dad, dance with me.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Grandpa's guitar",
+   "context": "Zoe finds an old guitar at Grandpa's house.",
+   "speakerA": [
+    {
+     "en": "Grandpa, what is this?",
+     "level": "A1"
+    },
+    {
+     "en": "It is big. Is it old?",
+     "level": "A1"
+    },
+    {
+     "en": "Can I touch it?",
+     "level": "A1"
+    },
+    {
+     "en": "It makes a sound! Listen!",
+     "level": "A1"
+    },
+    {
+     "en": "Yes! Can you play it, Grandpa?",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "It is a guitar, Zoe.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, it is very old.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, you can. Be gentle.",
+     "level": "A1"
+    },
+    {
+     "en": "Good. Do you like it?",
+     "level": "A1"
+    },
+    {
+     "en": "Yes, I can. Sit here.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Loud and quiet",
+   "context": "Zoe plays with a drum, and Mum asks her to be quiet.",
+   "speakerA": [
+    {
+     "en": "Mum, is this a drum?",
+     "level": "A1"
+    },
+    {
+     "en": "Boom, boom! It is loud!",
+     "level": "A1"
+    },
+    {
+     "en": "Boom... boom... It is quiet.",
+     "level": "A1"
+    },
+    {
+     "en": "I like the loud drum.",
+     "level": "A1"
+    },
+    {
+     "en": "Oh! Sorry, Mum. Quiet drum.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, it is. Hit it like this.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes. Now play a quiet drum.",
+     "level": "A1"
+    },
+    {
+     "en": "Very good. Loud, quiet, loud!",
+     "level": "A1"
+    },
+    {
+     "en": "Me too, but the baby is sleeping.",
+     "level": "A1"
+    },
+    {
+     "en": "Thank you, Zoe.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "Sing with me",
+   "context": "Zoe and her friend Max sing at school.",
+   "speakerA": [
+    {
+     "en": "Zoe, let's sing a song.",
+     "level": "A1"
+    },
+    {
+     "en": "A song about a cat.",
+     "level": "A1"
+    },
+    {
+     "en": "La la la!",
+     "level": "A1"
+    },
+    {
+     "en": "You sing well, Zoe.",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes! Which song?",
+     "level": "A1"
+    },
+    {
+     "en": "I know it! One, two, three!",
+     "level": "A1"
+    },
+    {
+     "en": "La la la! It is fun.",
+     "level": "A1"
+    },
+    {
+     "en": "Thank you, Max. You sing well too.",
+     "level": "A1"
+    }
+   ]
+  },
+  {
+   "scenario": "My own song",
+   "context": "Zoe makes up a song for Mum.",
+   "speakerA": [
+    {
+     "en": "Mum, I have a song for you.",
+     "level": "A1"
+    },
+    {
+     "en": "Yes. It is about you.",
+     "level": "A1"
+    },
+    {
+     "en": "Mum, you are kind. Mum, you are nice.",
+     "level": "A1"
+    },
+    {
+     "en": "Do you like it?",
+     "level": "A1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "A song? For me?",
+     "level": "A1"
+    },
+    {
+     "en": "I love it already. Please sing.",
+     "level": "A1"
+    },
+    {
+     "en": "Oh, Zoe! That is a beautiful song.",
+     "level": "A1"
+    },
+    {
+     "en": "I love it. Thank you, my darling.",
+     "level": "A1"
+    }
+   ]
+  }
+ ]
+}

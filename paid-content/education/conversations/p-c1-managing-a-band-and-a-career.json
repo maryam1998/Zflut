@@ -1,0 +1,301 @@
+{
+ "topic": "Managing a Band and a Career",
+ "scenarios": [
+  {
+   "scenario": "An offer from a record label",
+   "context": "A label representative meets Zoe to discuss a licensing deal for the band's album.",
+   "speakerA": [
+    {
+     "en": "Having listened to your EP several times, we'd be keen to discuss a licensing agreement.",
+     "level": "C1"
+    },
+    {
+     "en": "In essence, we'd fund the production and distribution of an album in return for a share of the revenue.",
+     "level": "C1"
+    },
+    {
+     "en": "Typically fifty-fifty after recoupment, meaning we deduct our initial costs first.",
+     "level": "C1"
+    },
+    {
+     "en": "We would, for a period of ten years, after which the rights revert to you.",
+     "level": "C1"
+    },
+    {
+     "en": "There may be, particularly if you can demonstrate a strong following.",
+     "level": "C1"
+    },
+    {
+     "en": "Very wise. I'll send over the draft contract so your solicitor can review it.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "That's encouraging, but before we go any further, I'd like to understand what the deal actually involves.",
+     "level": "C1"
+    },
+    {
+     "en": "What proportion are we talking about?",
+     "level": "C1"
+    },
+    {
+     "en": "And who would own the master recordings?",
+     "level": "C1"
+    },
+    {
+     "en": "That's a considerable length of time. Is there room for negotiation on the term?",
+     "level": "C1"
+    },
+    {
+     "en": "In that case, we'd like some time to take legal advice before signing anything.",
+     "level": "C1"
+    },
+    {
+     "en": "Thank you. We'll respond within two weeks.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Royalties and songwriting credits",
+   "context": "Zoe asks a music-rights adviser why her royalty statement looks wrong.",
+   "speakerA": [
+    {
+     "en": "I'd like to understand how royalties work, because the figures on my statement don't seem to add up.",
+     "level": "C1"
+    },
+    {
+     "en": "Three songs from our album, which have been played quite a lot on the radio.",
+     "level": "C1"
+    },
+    {
+     "en": "But I wrote all three songs, so shouldn't I receive the full amount?",
+     "level": "C1"
+    },
+    {
+     "en": "I did sign something, but I hadn't realised it affected my royalties so drastically.",
+     "level": "C1"
+    },
+    {
+     "en": "Can the band's other members claim a share, too?",
+     "level": "C1"
+    },
+    {
+     "en": "That could cause friction, so I'll raise it with them before it becomes an issue.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Let's go through it. Which songs are you referring to?",
+     "level": "C1"
+    },
+    {
+     "en": "Radio airplay generates performance royalties, which are collected on behalf of the songwriters and publishers.",
+     "level": "C1"
+    },
+    {
+     "en": "Not exactly. If you've signed a publishing agreement, a percentage goes to the publisher.",
+     "level": "C1"
+    },
+    {
+     "en": "That's quite common. It's worth reading the terms again and, if necessary, asking for an audit.",
+     "level": "C1"
+    },
+    {
+     "en": "Only if they co-wrote the songs. Contributing a guitar part doesn't automatically entitle them to a writing credit.",
+     "level": "C1"
+    },
+    {
+     "en": "A sensible precaution. Agreements about songwriting splits are best settled in writing, early on.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "A band drifting apart",
+   "context": "Max tells Zoe he is worried about the band's future.",
+   "speakerA": [
+    {
+     "en": "I'll be frank with you, Zoe. I'm worried that the band is drifting apart.",
+     "level": "C1"
+    },
+    {
+     "en": "Partly, I suspect, it's that everyone has different ambitions. Ben wants to tour, whereas Priya is considering going back to university.",
+     "level": "C1"
+    },
+    {
+     "en": "I want to keep going, but not at the expense of my health. The schedule has been punishing.",
+     "level": "C1"
+    },
+    {
+     "en": "Not unreasonably. But there's a difference between commitment and burnout.",
+     "level": "C1"
+    },
+    {
+     "en": "That would clear the air. Otherwise, resentment will build up and spoil the music.",
+     "level": "C1"
+    },
+    {
+     "en": "Excellent idea. Better to talk now than to disband in a bitter row later.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I've sensed it as well. What do you think the problem is?",
+     "level": "C1"
+    },
+    {
+     "en": "And what about you? Where do you see yourself in two years?",
+     "level": "C1"
+    },
+    {
+     "en": "I agree, and I take some responsibility. I've been pushing everyone to work harder.",
+     "level": "C1"
+    },
+    {
+     "en": "Then perhaps we need a proper conversation, with everyone present, about what we each want.",
+     "level": "C1"
+    },
+    {
+     "en": "Let's arrange it for next week, and agree on ground rules beforehand, so nobody feels ambushed.",
+     "level": "C1"
+    },
+    {
+     "en": "Absolutely. The band matters more to me than winning any argument.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "A radio interview",
+   "context": "Zoe is interviewed about the band's second album.",
+   "speakerA": [
+    {
+     "en": "Zoe, your second album has been described as a departure from your earlier work. Would you agree?",
+     "level": "C1"
+    },
+    {
+     "en": "Was that a risky decision, given the success of the first album?",
+     "level": "C1"
+    },
+    {
+     "en": "Critics have noted a more reflective tone in the lyrics. What inspired that?",
+     "level": "C1"
+    },
+    {
+     "en": "Do you ever worry that audiences will find it too personal?",
+     "level": "C1"
+    },
+    {
+     "en": "And what do you hope listeners take from it?",
+     "level": "C1"
+    },
+    {
+     "en": "That's a generous way of looking at it. Thank you for joining us.",
+     "level": "C1"
+    },
+    {
+     "en": "Do come back when the next album is out.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "To some extent, yes. We wanted to challenge ourselves rather than repeat a formula that had worked before.",
+     "level": "C1"
+    },
+    {
+     "en": "Undoubtedly, but playing it safe tends to produce music that feels hollow.",
+     "level": "C1"
+    },
+    {
+     "en": "A difficult year, honestly. Writing was how I made sense of it.",
+     "level": "C1"
+    },
+    {
+     "en": "Occasionally, but I've found that specificity often resonates more than generalities.",
+     "level": "C1"
+    },
+    {
+     "en": "Whatever they need. A song stops being mine once it's out in the world.",
+     "level": "C1"
+    },
+    {
+     "en": "It was my pleasure.",
+     "level": "C1"
+    },
+    {
+     "en": "I'd be glad to.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "A day job and a band",
+   "context": "A friend asks Zoe how she copes with a full-time job and the band.",
+   "speakerA": [
+    {
+     "en": "How on earth do you manage a full-time job and a band?",
+     "level": "C1"
+    },
+    {
+     "en": "Isn't it unsustainable in the long run?",
+     "level": "C1"
+    },
+    {
+     "en": "Would the band earn enough to compensate?",
+     "level": "C1"
+    },
+    {
+     "en": "So you'd be gambling on future success.",
+     "level": "C1"
+    },
+    {
+     "en": "Have you discussed it with your employer?",
+     "level": "C1"
+    },
+    {
+     "en": "That would be an ideal compromise, wouldn't it?",
+     "level": "C1"
+    },
+    {
+     "en": "Put it in writing, then, before anyone forgets what was agreed.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Not particularly well, to be honest. I rely on strict routines and very little sleep.",
+     "level": "C1"
+    },
+    {
+     "en": "Probably. I've been considering whether to go part-time, though the financial implications worry me.",
+     "level": "C1"
+    },
+    {
+     "en": "Not yet. We break even on tours, and the royalties are modest.",
+     "level": "C1"
+    },
+    {
+     "en": "In a sense, although I'd frame it as investing in something I care about.",
+     "level": "C1"
+    },
+    {
+     "en": "I raised it informally, and they seemed open to a four-day week.",
+     "level": "C1"
+    },
+    {
+     "en": "It would, provided that they don't expect five days' work in four.",
+     "level": "C1"
+    },
+    {
+     "en": "I will. Thank you for the advice.",
+     "level": "C1"
+    }
+   ]
+  }
+ ]
+}

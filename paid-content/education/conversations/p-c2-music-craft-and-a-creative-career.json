@@ -1,0 +1,285 @@
+{
+ "topic": "Music, Craft and a Creative Career",
+ "scenarios": [
+  {
+   "scenario": "Integrity or income?",
+   "context": "A brand offers Zoe a large sum to use one of her songs in an advertisement.",
+   "speakerA": [
+    {
+     "en": "A major sponsor has offered us a substantial sum to use one of your songs in an advertisement.",
+     "level": "C2"
+    },
+    {
+     "en": "But?",
+     "level": "C2"
+    },
+    {
+     "en": "I understand the sentiment, though one might argue that a song, once released, belongs to its listeners.",
+     "level": "C2"
+    },
+    {
+     "en": "That said, many respected artists have licensed their work without compromising their integrity.",
+     "level": "C2"
+    },
+    {
+     "en": "Then perhaps you could offer them a different track, one with fewer personal associations?",
+     "level": "C2"
+    },
+    {
+     "en": "A creative-control clause is entirely reasonable, and most brands will accept it.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm torn, frankly. The money would underwrite an entire year of work.",
+     "level": "C2"
+    },
+    {
+     "en": "But the song is about my grandfather's death. Using it to sell yoghurt feels like a betrayal.",
+     "level": "C2"
+    },
+    {
+     "en": "In principle, yes. In practice, context shapes meaning, and I'd be lending my credibility to a brand.",
+     "level": "C2"
+    },
+    {
+     "en": "They have, and I don't judge them. The line is personal, and mine happens to fall here.",
+     "level": "C2"
+    },
+    {
+     "en": "That's a thought. I'd rather negotiate than refuse outright, provided I retain approval over how it's used.",
+     "level": "C2"
+    },
+    {
+     "en": "Then let's explore that before I make a final decision.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Streaming and fair pay",
+   "context": "Zoe and a journalist debate how streaming treats musicians.",
+   "speakerA": [
+    {
+     "en": "Streaming has democratised access to music, but has it done so at the expense of those who make it?",
+     "level": "C2"
+    },
+    {
+     "en": "Defenders of the model argue that exposure compensates for the low payouts.",
+     "level": "C2"
+    },
+    {
+     "en": "Surely some artists have benefited, though? Those who might never have been signed in the past?",
+     "level": "C2"
+    },
+    {
+     "en": "What would a fairer model look like, in your view?",
+     "level": "C2"
+    },
+    {
+     "en": "That would be more transparent, although it might disadvantage niche genres with small audiences.",
+     "level": "C2"
+    },
+    {
+     "en": "At the very least, the conversation is finally being taken seriously.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "That's the heart of the matter. Listeners enjoy unprecedented choice, while the average musician earns a fraction of a penny per play.",
+     "level": "C2"
+    },
+    {
+     "en": "Exposure doesn't pay the rent. It's an argument that has been used to justify underpaying creative workers for generations.",
+     "level": "C2"
+    },
+    {
+     "en": "A fortunate few, certainly, but the system tends to reward those already at the top.",
+     "level": "C2"
+    },
+    {
+     "en": "One in which payments flow to the artists listeners actually play, rather than being pooled and distributed by market share.",
+     "level": "C2"
+    },
+    {
+     "en": "A valid objection, and one for which I have no tidy answer. Any reform will involve trade-offs.",
+     "level": "C2"
+    },
+    {
+     "en": "Agreed, though I'd be more convinced if legislation followed the rhetoric.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Mentoring a young musician",
+   "context": "Zoe advises a young songwriter who feels her work is derivative.",
+   "speakerA": [
+    {
+     "en": "I've been writing for two years now, and I can't shake the feeling that everything I produce is derivative.",
+     "level": "C2"
+    },
+    {
+     "en": "How long did that take you?",
+     "level": "C2"
+    },
+    {
+     "en": "Doesn't that discourage you from showing your work to others?",
+     "level": "C2"
+    },
+    {
+     "en": "And what about the fear that no one will care?",
+     "level": "C2"
+    },
+    {
+     "en": "That's a refreshing perspective. I'd assumed ambition was everything.",
+     "level": "C2"
+    },
+    {
+     "en": "I'll try to keep that in mind the next time I'm tempted to give up.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Every artist begins by imitating those they admire. The trick is to keep going until your own voice emerges.",
+     "level": "C2"
+    },
+    {
+     "en": "Longer than I'd like to admit. I was well into my twenties before a song sounded unmistakably like mine.",
+     "level": "C2"
+    },
+    {
+     "en": "It shouldn't. Feedback is invaluable, provided you choose people who are honest without being cruel.",
+     "level": "C2"
+    },
+    {
+     "en": "It's well founded, to be candid, but caring about the craft matters more than caring about the audience, at least initially.",
+     "level": "C2"
+    },
+    {
+     "en": "Ambition without craft is hollow, whereas craft without ambition can still be deeply fulfilling.",
+     "level": "C2"
+    },
+    {
+     "en": "Do, and send me a recording whenever you finish something. I'd genuinely like to hear it.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Collaborating across genres",
+   "context": "Zoe and a cellist reflect on blending folk with electronic music.",
+   "speakerA": [
+    {
+     "en": "When we first discussed fusing folk with electronic textures, I confess I was sceptical.",
+     "level": "C2"
+    },
+    {
+     "en": "Yet, somehow, the contrast seems to illuminate both.",
+     "level": "C2"
+    },
+    {
+     "en": "Which brings up a point about collaboration: it demands humility as much as talent.",
+     "level": "C2"
+    },
+    {
+     "en": "Were there moments when you doubted it would come together?",
+     "level": "C2"
+    },
+    {
+     "en": "And what resolved it?",
+     "level": "C2"
+    },
+    {
+     "en": "A lesson I should apply more often.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Understandably. The two idioms have such different sensibilities that the result could easily have sounded forced.",
+     "level": "C2"
+    },
+    {
+     "en": "I think it works because we resisted the temptation to dilute either side. The electronics aren't a gloss on the folk melody.",
+     "level": "C2"
+    },
+    {
+     "en": "Absolutely. You have to be willing to be wrong, and to let someone else's idea improve your own.",
+     "level": "C2"
+    },
+    {
+     "en": "Frequently, usually at about two in the morning, when a section refused to cooperate.",
+     "level": "C2"
+    },
+    {
+     "en": "Leaving it alone for a day. Distance has a way of revealing what the music wants.",
+     "level": "C2"
+    },
+    {
+     "en": "We all should. Patience is the most undervalued tool in any craft.",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "scenario": "Looking back",
+   "context": "Zoe and Max reflect on twenty years since they first played in a garage.",
+   "speakerA": [
+    {
+     "en": "It's hard to believe it's been twenty years since we played in your garage.",
+     "level": "C2"
+    },
+    {
+     "en": "If you could advise your younger self, what would you say?",
+     "level": "C2"
+    },
+    {
+     "en": "That's a lesson it took me decades to learn as well.",
+     "level": "C2"
+    },
+    {
+     "en": "Do you ever miss the uncertainty of those early days?",
+     "level": "C2"
+    },
+    {
+     "en": "And what remains, after all these years, that you still love about it?",
+     "level": "C2"
+    },
+    {
+     "en": "That, I suspect, is why we never stopped.",
+     "level": "C2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "In some ways, it feels like yesterday. In others, like another lifetime.",
+     "level": "C2"
+    },
+    {
+     "en": "Probably to worry less about being perfect and more about being honest.",
+     "level": "C2"
+    },
+    {
+     "en": "Though I wouldn't change much. The mistakes shaped the music as surely as the successes did.",
+     "level": "C2"
+    },
+    {
+     "en": "Occasionally, in a nostalgic sort of way, but I wouldn't swap what I've learned for it.",
+     "level": "C2"
+    },
+    {
+     "en": "The moment when a song stops being an idea and becomes something that exists, something real.",
+     "level": "C2"
+    },
+    {
+     "en": "Nor shall we, so long as there's a guitar within reach.",
+     "level": "C2"
+    }
+   ]
+  }
+ ]
+}

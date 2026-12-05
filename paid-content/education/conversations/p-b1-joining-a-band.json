@@ -1,0 +1,285 @@
+{
+ "topic": "Joining a Band",
+ "scenarios": [
+  {
+   "scenario": "Answering an advert",
+   "context": "Zoe, now sixteen, phones Max about his advert for a guitarist.",
+   "speakerA": [
+    {
+     "en": "Hello, Max speaking.",
+     "level": "B1"
+    },
+    {
+     "en": "That's right. Have you played in a band before?",
+     "level": "B1"
+    },
+    {
+     "en": "That's a good start. What kind of music do you like?",
+     "level": "B1"
+    },
+    {
+     "en": "Great! That's exactly what we need. Can you come to a rehearsal on Friday?",
+     "level": "B1"
+    },
+    {
+     "en": "In my garage. It's number twelve, Park Road.",
+     "level": "B1"
+    },
+    {
+     "en": "No, we've got one. Just bring your guitar.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Hi, Max. It's Zoe. I saw your advert at school. You're looking for a guitarist?",
+     "level": "B1"
+    },
+    {
+     "en": "No, but I've been playing the guitar for six years.",
+     "level": "B1"
+    },
+    {
+     "en": "Mostly rock and a bit of pop. I also write my own songs.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, I'd love to. Where do you practise?",
+     "level": "B1"
+    },
+    {
+     "en": "Perfect. Should I bring my own amplifier?",
+     "level": "B1"
+    },
+    {
+     "en": "OK. See you on Friday. I'm really looking forward to it.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "The first rehearsal",
+   "context": "Zoe plays with the band for the first time.",
+   "speakerA": [
+    {
+     "en": "Welcome, Zoe. This is Ben, our drummer, and Priya, our singer.",
+     "level": "B1"
+    },
+    {
+     "en": "Don't worry. We'll start with an easy song. Have you played it before?",
+     "level": "B1"
+    },
+    {
+     "en": "Yes. We'll count to four, and then you come in.",
+     "level": "B1"
+    },
+    {
+     "en": "It doesn't matter. Let's try it again, slowly.",
+     "level": "B1"
+    },
+    {
+     "en": "You sound good. Ben and Priya think so too.",
+     "level": "B1"
+    },
+    {
+     "en": "Welcome to the band!",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Nice to meet you both. I hope I won't be too nervous.",
+     "level": "B1"
+    },
+    {
+     "en": "I think so. Is it the one in G major?",
+     "level": "B1"
+    },
+    {
+     "en": "Sorry, I came in too early.",
+     "level": "B1"
+    },
+    {
+     "en": "That was much better. I felt more relaxed.",
+     "level": "B1"
+    },
+    {
+     "en": "Really? That makes me feel much better.",
+     "level": "B1"
+    },
+    {
+     "en": "Thank you. I've never enjoyed a rehearsal so much.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Choosing a name",
+   "context": "The band needs a name before its first gig.",
+   "speakerA": [
+    {
+     "en": "We need a name for the band before we play at the café.",
+     "level": "B1"
+    },
+    {
+     "en": "It's quite nice, but it sounds like a shop.",
+     "level": "B1"
+    },
+    {
+     "en": "I like that more. It's more exciting and easier to remember.",
+     "level": "B1"
+    },
+    {
+     "en": "It's funny, but nobody would take us seriously.",
+     "level": "B1"
+    },
+    {
+     "en": "Good idea. I'll make a list on my phone.",
+     "level": "B1"
+    },
+    {
+     "en": "I'll search online tonight.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I've written a few ideas down. What do you think of \"Blue Window\"?",
+     "level": "B1"
+    },
+    {
+     "en": "What about \"Paper Tigers\"?",
+     "level": "B1"
+    },
+    {
+     "en": "Ben suggested \"The Loud Cats\". He thinks it's funny.",
+     "level": "B1"
+    },
+    {
+     "en": "True. Let's vote at the next rehearsal.",
+     "level": "B1"
+    },
+    {
+     "en": "And we should check that nobody else already uses the name.",
+     "level": "B1"
+    },
+    {
+     "en": "Thanks, Max. I'm sure we'll find a good one.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Disagreeing about a song",
+   "context": "Max thinks Zoe's favourite song is too slow for a live show.",
+   "speakerA": [
+    {
+     "en": "I don't think we should play this song. It's too slow.",
+     "level": "B1"
+    },
+    {
+     "en": "I know, and the words are lovely. It's just that people want to dance.",
+     "level": "B1"
+    },
+    {
+     "en": "That would change the whole mood. Why not put it at the end of the concert?",
+     "level": "B1"
+    },
+    {
+     "en": "Exactly. They'll listen carefully.",
+     "level": "B1"
+    },
+    {
+     "en": "Agreed. I'm sorry if I sounded negative.",
+     "level": "B1"
+    },
+    {
+     "en": "Thanks for understanding, Zoe.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "But it's my best song. I wrote it last summer.",
+     "level": "B1"
+    },
+    {
+     "en": "Maybe we could play it faster.",
+     "level": "B1"
+    },
+    {
+     "en": "That's a compromise, I suppose. People are usually tired and quiet by then.",
+     "level": "B1"
+    },
+    {
+     "en": "OK, but if it doesn't work, we'll change it.",
+     "level": "B1"
+    },
+    {
+     "en": "Don't worry. It's better to be honest than to say nothing.",
+     "level": "B1"
+    },
+    {
+     "en": "That's what a band is for.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Our first gig",
+   "context": "The band arrives at the café for its first concert.",
+   "speakerA": [
+    {
+     "en": "Hello, you must be the band. I'm Karen, the owner.",
+     "level": "B1"
+    },
+    {
+     "en": "Over there, next to the window. Do you need extra plugs?",
+     "level": "B1"
+    },
+    {
+     "en": "I'll get an extension lead. How long is your set?",
+     "level": "B1"
+    },
+    {
+     "en": "Perfect. People will be arriving at seven.",
+     "level": "B1"
+    },
+    {
+     "en": "The room echoes a little, so don't play too loud.",
+     "level": "B1"
+    },
+    {
+     "en": "And I'll give you free drinks afterwards.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Nice to meet you. Where should we set up?",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, please. We'll need three for the amplifiers.",
+     "level": "B1"
+    },
+    {
+     "en": "About forty minutes. We have eight songs.",
+     "level": "B1"
+    },
+    {
+     "en": "Is there anything we should know about the sound?",
+     "level": "B1"
+    },
+    {
+     "en": "Understood. We'll check the volume first.",
+     "level": "B1"
+    },
+    {
+     "en": "That's very kind. Thank you!",
+     "level": "B1"
+    }
+   ]
+  }
+ ]
+}

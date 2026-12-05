@@ -1,0 +1,285 @@
+{
+ "topic": "Learning the Guitar",
+ "scenarios": [
+  {
+   "scenario": "Choosing a guitar",
+   "context": "Zoe is ten and wants to learn the guitar. She visits a music shop.",
+   "speakerA": [
+    {
+     "en": "Good afternoon. Can I help you?",
+     "level": "A2"
+    },
+    {
+     "en": "Great! How old are you?",
+     "level": "A2"
+    },
+    {
+     "en": "Then a small guitar is better. Try this one.",
+     "level": "A2"
+    },
+    {
+     "en": "This one is cheaper. It costs eighty pounds.",
+     "level": "A2"
+    },
+    {
+     "en": "Of course. How does it sound?",
+     "level": "A2"
+    },
+    {
+     "en": "Good choice. Do you need a bag?",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Hello. I want to learn the guitar.",
+     "level": "A2"
+    },
+    {
+     "en": "I'm ten.",
+     "level": "A2"
+    },
+    {
+     "en": "It's nice, but it's a bit expensive.",
+     "level": "A2"
+    },
+    {
+     "en": "Can I play it for a minute?",
+     "level": "A2"
+    },
+    {
+     "en": "It sounds lovely. I'll take it, please.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, please.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "The first lesson",
+   "context": "Zoe has her first guitar lesson with Mrs Clarke.",
+   "speakerA": [
+    {
+     "en": "Welcome, Zoe. Are you ready for your first lesson?",
+     "level": "A2"
+    },
+    {
+     "en": "Don't worry. First, hold the guitar like this.",
+     "level": "A2"
+    },
+    {
+     "en": "That's fine. Now put your finger here and press.",
+     "level": "A2"
+    },
+    {
+     "en": "That's normal at the beginning. Try again.",
+     "level": "A2"
+    },
+    {
+     "en": "Well done. Practise this note every day.",
+     "level": "A2"
+    },
+    {
+     "en": "Fifteen minutes is enough for now.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, but I'm a little nervous.",
+     "level": "A2"
+    },
+    {
+     "en": "Like this? It feels strange.",
+     "level": "A2"
+    },
+    {
+     "en": "Ouch! It hurts a bit.",
+     "level": "A2"
+    },
+    {
+     "en": "I can hear a note now!",
+     "level": "A2"
+    },
+    {
+     "en": "How long should I practise?",
+     "level": "A2"
+    },
+    {
+     "en": "OK. I'll start tonight.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "Practising every day",
+   "context": "Mum asks Zoe about her guitar practice.",
+   "speakerA": [
+    {
+     "en": "Zoe, have you practised today?",
+     "level": "A2"
+    },
+    {
+     "en": "Fifteen minutes only. Then you can watch TV.",
+     "level": "A2"
+    },
+    {
+     "en": "OK, but don't forget.",
+     "level": "A2"
+    },
+    {
+     "en": "What's the song?",
+     "level": "A2"
+    },
+    {
+     "en": "That sounds great. Play it for me later.",
+     "level": "A2"
+    },
+    {
+     "en": "Nobody is good at the beginning.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Not yet, Mum. I'm tired after school.",
+     "level": "A2"
+    },
+    {
+     "en": "Can I practise after dinner instead?",
+     "level": "A2"
+    },
+    {
+     "en": "I won't. I want to learn the new song.",
+     "level": "A2"
+    },
+    {
+     "en": "It's an easy one with three chords.",
+     "level": "A2"
+    },
+    {
+     "en": "I will, but I'm not very good yet.",
+     "level": "A2"
+    },
+    {
+     "en": "Thanks, Mum. I'll try my best.",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "A sore finger",
+   "context": "Zoe practised too much, and her friend Max notices.",
+   "speakerA": [
+    {
+     "en": "Why are you holding your hand, Zoe?",
+     "level": "A2"
+    },
+    {
+     "en": "An hour! That's too long.",
+     "level": "A2"
+    },
+    {
+     "en": "Did you learn it?",
+     "level": "A2"
+    },
+    {
+     "en": "Show me your fingers. They're red!",
+     "level": "A2"
+    },
+    {
+     "en": "Then rest today, and play tomorrow.",
+     "level": "A2"
+    },
+    {
+     "en": "Of course. I'll bring my drum.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "My fingers hurt. I practised for an hour yesterday.",
+     "level": "A2"
+    },
+    {
+     "en": "I know. I wanted to learn the whole song.",
+     "level": "A2"
+    },
+    {
+     "en": "Almost. I made two mistakes at the end.",
+     "level": "A2"
+    },
+    {
+     "en": "Mrs Clarke said they'll get harder soon.",
+     "level": "A2"
+    },
+    {
+     "en": "Good idea. Can you come and listen on Saturday?",
+     "level": "A2"
+    },
+    {
+     "en": "Perfect!",
+     "level": "A2"
+    }
+   ]
+  },
+  {
+   "scenario": "The school concert",
+   "context": "Zoe is nervous before her first concert.",
+   "speakerA": [
+    {
+     "en": "Are you excited about the concert, Zoe?",
+     "level": "A2"
+    },
+    {
+     "en": "That's normal. Take a deep breath.",
+     "level": "A2"
+    },
+    {
+     "en": "You won't. You've played it fifty times.",
+     "level": "A2"
+    },
+    {
+     "en": "Just keep going. Nobody will notice.",
+     "level": "A2"
+    },
+    {
+     "en": "Yes, I'll be right there.",
+     "level": "A2"
+    },
+    {
+     "en": "Now go and enjoy it. You're ready.",
+     "level": "A2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Yes, but my hands are shaking.",
+     "level": "A2"
+    },
+    {
+     "en": "What if I forget the song?",
+     "level": "A2"
+    },
+    {
+     "en": "What should I do if I make a mistake?",
+     "level": "A2"
+    },
+    {
+     "en": "OK. Will you be in the front row?",
+     "level": "A2"
+    },
+    {
+     "en": "Thank you, Mrs Clarke.",
+     "level": "A2"
+    },
+    {
+     "en": "I'll do my best.",
+     "level": "A2"
+    }
+   ]
+  }
+ ]
+}

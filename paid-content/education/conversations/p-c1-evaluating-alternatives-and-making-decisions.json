@@ -1,0 +1,341 @@
+{
+ "topic": "Evaluating Alternatives and Making Decisions",
+ "scenarios": [
+  {
+   "scenario": "Repair or replace?",
+   "context": "Emma weighs up whether to repair her ageing laptop or buy a new one.",
+   "speakerA": [
+    {
+     "en": "My laptop is on its last legs, and I'm weighing up whether to repair it or replace it altogether.",
+     "level": "C1"
+    },
+    {
+     "en": "About a hundred and eighty pounds, which is roughly a third of what a comparable new model would cost.",
+     "level": "C1"
+    },
+    {
+     "en": "Five years, so the battery and the screen could fail soon after the repair.",
+     "level": "C1"
+    },
+    {
+     "en": "Then there's the environmental argument. Manufacturing a new laptop has a considerable carbon footprint.",
+     "level": "C1"
+    },
+    {
+     "en": "Whereas the repaired one might be obsolete by then, since the software will stop supporting it.",
+     "level": "C1"
+    },
+    {
+     "en": "I suppose I'd be content with three more years, which tips the balance towards repairing.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "What's the estimate for the repair?",
+     "level": "C1"
+    },
+    {
+     "en": "On paper that makes repair the obvious choice, but how old is it?",
+     "level": "C1"
+    },
+    {
+     "en": "That's the risk. You might end up spending more in total than you would have by replacing it.",
+     "level": "C1"
+    },
+    {
+     "en": "Fair enough, though a newer machine would be more energy-efficient and could last another six or seven years.",
+     "level": "C1"
+    },
+    {
+     "en": "So the question is really how long you expect to keep either of them.",
+     "level": "C1"
+    },
+    {
+     "en": "Then I'd repair it, while setting aside some money for the inevitable replacement.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Office or remote working?",
+   "context": "Emma's company proposes three days a week in the office, and she talks it over with Tom.",
+   "speakerA": [
+    {
+     "en": "Our company is proposing three days in the office, and I'm trying to assess how that would affect me.",
+     "level": "C1"
+    },
+    {
+     "en": "Management claims that collaboration and mentoring suffer when everyone works remotely.",
+     "level": "C1"
+    },
+    {
+     "en": "On the other hand, I'm far more productive at home, and I'd save a fortune on travel.",
+     "level": "C1"
+    },
+    {
+     "en": "That's a legitimate concern, though I'd like to think my results speak for themselves.",
+     "level": "C1"
+    },
+    {
+     "en": "So the trade-off is between autonomy and visibility.",
+     "level": "C1"
+    },
+    {
+     "en": "It's worth a try. If they refuse, I'll have to decide whether the flexibility is worth the career risk.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "What are the arguments in favour?",
+     "level": "C1"
+    },
+    {
+     "en": "There's some truth in that, particularly for junior staff, although it's difficult to measure.",
+     "level": "C1"
+    },
+    {
+     "en": "But there's the question of visibility. People who are in the office tend to be noticed for promotion.",
+     "level": "C1"
+    },
+    {
+     "en": "In an ideal world, they would. In practice, proximity bias is well documented.",
+     "level": "C1"
+    },
+    {
+     "en": "Precisely. Might you propose a compromise, say two days in the office, timed to coincide with key meetings?",
+     "level": "C1"
+    },
+    {
+     "en": "Either way, you'll have made an informed choice.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Choosing a neighbourhood",
+   "context": "Emma and her partner shortlist two areas to live in.",
+   "speakerA": [
+    {
+     "en": "We've shortlisted two neighbourhoods, and each has its merits, which makes the decision harder.",
+     "level": "C1"
+    },
+    {
+     "en": "One is lively and well connected, with plenty of cafés, but it's noisy, and prices are steep.",
+     "level": "C1"
+    },
+    {
+     "en": "It's leafier and quieter, with good schools, albeit with a longer commute and fewer amenities.",
+     "level": "C1"
+    },
+    {
+     "en": "Possibly, though we aren't certain about that yet, and we'd hate to compromise our social life for a hypothetical future.",
+     "level": "C1"
+    },
+    {
+     "en": "Honestly, living somewhere that felt isolated. I need a sense of community.",
+     "level": "C1"
+    },
+    {
+     "en": "Quite. We'll go back on a weekday evening to judge the noise for ourselves.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Go on. What are they?",
+     "level": "C1"
+    },
+    {
+     "en": "And the other?",
+     "level": "C1"
+    },
+    {
+     "en": "I assume the second would suit you better in the long run, if you're thinking of starting a family.",
+     "level": "C1"
+    },
+    {
+     "en": "Fair point. But which would you be more likely to regret in five years?",
+     "level": "C1"
+    },
+    {
+     "en": "Then perhaps the livelier area, provided you can find a flat that isn't directly above a bar.",
+     "level": "C1"
+    },
+    {
+     "en": "A shrewd move. Brochures never convey that.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Relaxing or adventurous?",
+   "context": "Emma wants a trek, her friend Lucy wants a beach, and Tom helps her find a compromise.",
+   "speakerA": [
+    {
+     "en": "Lucy wants a week by the sea, whereas I'd rather do something more adventurous, like trekking.",
+     "level": "C1"
+    },
+    {
+     "en": "That's what I've been wondering. A coastal path would give us both walking and sea views.",
+     "level": "C1"
+    },
+    {
+     "en": "She did say that she'd find a gentle hike enjoyable, as long as there's a beach at the end.",
+     "level": "C1"
+    },
+    {
+     "en": "A guesthouse in a fishing village would be cheaper than a resort and rather more atmospheric.",
+     "level": "C1"
+    },
+    {
+     "en": "We can live without those. What matters is that neither of us ends up resentful.",
+     "level": "C1"
+    },
+    {
+     "en": "Exactly. I'll draft an itinerary and let her veto anything she dislikes.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Is there any way of combining the two?",
+     "level": "C1"
+    },
+    {
+     "en": "The trouble is that coastal walks can be strenuous, and Lucy might feel she's been dragged along.",
+     "level": "C1"
+    },
+    {
+     "en": "Then you've more common ground than you realised. What about accommodation?",
+     "level": "C1"
+    },
+    {
+     "en": "Atmospheric, certainly, but you may sacrifice comfort, such as air conditioning and a swimming pool.",
+     "level": "C1"
+    },
+    {
+     "en": "A wise priority. Holidays that satisfy one person tend to leave the other nursing a grievance.",
+     "level": "C1"
+    },
+    {
+     "en": "That seems an eminently fair arrangement.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Promotion or specialist role?",
+   "context": "Emma has been offered a promotion and isn't sure she wants it.",
+   "speakerA": [
+    {
+     "en": "I've been offered a promotion to team leader, but I'm not convinced that it's the right move.",
+     "level": "C1"
+    },
+    {
+     "en": "In status and salary, yes. But I'd be managing people rather than doing the work I enjoy.",
+     "level": "C1"
+    },
+    {
+     "en": "The alternative is a lateral move to a specialist role, which pays less but lets me deepen my expertise.",
+     "level": "C1"
+    },
+    {
+     "en": "That's what I'm afraid of, although I'd rather be excellent at something than average at managing.",
+     "level": "C1"
+    },
+    {
+     "en": "I haven't, but it's a thought. If it doesn't suit me, I could revert without losing face.",
+     "level": "C1"
+    },
+    {
+     "en": "Good advice. I'll request a six-month trial and a clear review date.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Why the hesitation? It's a step up, isn't it?",
+     "level": "C1"
+    },
+    {
+     "en": "That's a common dilemma. Some people discover they're natural managers, while others find it frustrating.",
+     "level": "C1"
+    },
+    {
+     "en": "In the short term, perhaps. But specialists can hit a ceiling in terms of salary and influence.",
+     "level": "C1"
+    },
+    {
+     "en": "Have you spoken to your manager about trying the leadership role for a probationary period?",
+     "level": "C1"
+    },
+    {
+     "en": "Then the risk is manageable. Whichever you choose, you ought to negotiate the terms in writing.",
+     "level": "C1"
+    },
+    {
+     "en": "That way, you're not committing to an irreversible decision.",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "scenario": "Stay in Berlin or return to London?",
+   "context": "After two years abroad, Emma tells Tom she can't decide where to live.",
+   "speakerA": [
+    {
+     "en": "Tom, I've been in Berlin for two years now, and my contract is up for renewal. I can't decide between staying and returning.",
+     "level": "C1"
+    },
+    {
+     "en": "It's conflicted. Professionally, I've flourished here, but I miss my family and the sense of belonging.",
+     "level": "C1"
+    },
+    {
+     "en": "A bit of both. London feels familiar, almost too familiar, whereas Berlin keeps challenging me.",
+     "level": "C1"
+    },
+    {
+     "en": "Exactly. And I'm conscious that my parents aren't getting any younger.",
+     "level": "C1"
+    },
+    {
+     "en": "Could I realistically work remotely from London for a Berlin-based employer?",
+     "level": "C1"
+    },
+    {
+     "en": "I'll raise it with HR. If it's feasible, I may get the best of both worlds.",
+     "level": "C1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "What does your gut tell you?",
+     "level": "C1"
+    },
+    {
+     "en": "Is it homesickness, or do you genuinely feel you've outgrown London?",
+     "level": "C1"
+    },
+    {
+     "en": "Growth often comes from discomfort, though too much of it can wear you down.",
+     "level": "C1"
+    },
+    {
+     "en": "That's a weighty consideration, and one you can't easily reverse if you delay it for years.",
+     "level": "C1"
+    },
+    {
+     "en": "Some companies permit it, though you'd need to check the tax and legal implications of working across borders.",
+     "level": "C1"
+    },
+    {
+     "en": "Then it's worth asking before you make a final choice.",
+     "level": "C1"
+    }
+   ]
+  }
+ ]
+}

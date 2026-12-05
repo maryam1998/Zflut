@@ -1,0 +1,341 @@
+{
+ "topic": "Choosing Between Options",
+ "scenarios": [
+  {
+   "scenario": "Which phone should I buy?",
+   "context": "Emma and Tom compare two phones in a shop.",
+   "speakerA": [
+    {
+     "en": "I need a new phone, but I can't decide between these two.",
+     "level": "B1"
+    },
+    {
+     "en": "It is, and the camera is better. But it costs two hundred pounds more.",
+     "level": "B1"
+    },
+    {
+     "en": "Not quite. The old model lasts almost two days, and the new one lasts about a day and a half.",
+     "level": "B1"
+    },
+    {
+     "en": "That's true. I mostly send messages and listen to music.",
+     "level": "B1"
+    },
+    {
+     "en": "You're right. And the screen is almost as big as the other one.",
+     "level": "B1"
+    },
+    {
+     "en": "Good idea. I'll do that.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "What's the difference? This one looks newer.",
+     "level": "B1"
+    },
+    {
+     "en": "Is the battery as good as the cheaper one?",
+     "level": "B1"
+    },
+    {
+     "en": "In that case, I'd choose the cheaper one. You don't use the camera much.",
+     "level": "B1"
+    },
+    {
+     "en": "Then the cheaper phone is the better choice for you. Why pay more for something you won't use?",
+     "level": "B1"
+    },
+    {
+     "en": "Exactly. Ask the shop assistant if they can include a case for free.",
+     "level": "B1"
+    },
+    {
+     "en": "And you could use the money you save to buy headphones.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Bike or bus?",
+   "context": "Emma has a part-time job and is deciding how to get there.",
+   "speakerA": [
+    {
+     "en": "How are you getting to your new job, Emma? By bus?",
+     "level": "B1"
+    },
+    {
+     "en": "How long does each one take?",
+     "level": "B1"
+    },
+    {
+     "en": "That's quite a difference. What about the weather?",
+     "level": "B1"
+    },
+    {
+     "en": "On the other hand, cycling keeps you fit, and you never wait at a bus stop.",
+     "level": "B1"
+    },
+    {
+     "en": "Why don't you cycle when it's dry and take the bus when it's wet?",
+     "level": "B1"
+    },
+    {
+     "en": "And you'd get some exercise, too.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I'm not sure yet. The bus is faster, but the bike is cheaper in the long run.",
+     "level": "B1"
+    },
+    {
+     "en": "The bus takes about twenty minutes, and cycling takes thirty-five.",
+     "level": "B1"
+    },
+    {
+     "en": "That's the problem. When it rains, the bus is much more comfortable.",
+     "level": "B1"
+    },
+    {
+     "en": "True. And a monthly bus pass is more expensive than I thought.",
+     "level": "B1"
+    },
+    {
+     "en": "That's a clever idea. I'd spend less than I would with a bus pass.",
+     "level": "B1"
+    },
+    {
+     "en": "Right. I'll try it for a month and then decide.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "A flat or a room in a shared house?",
+   "context": "Tom asks Emma which place she is going to rent.",
+   "speakerA": [
+    {
+     "en": "I heard you're looking for a place to live. Have you found anything?",
+     "level": "B1"
+    },
+    {
+     "en": "Which one is cheaper?",
+     "level": "B1"
+    },
+    {
+     "en": "But I suppose you'd have less privacy.",
+     "level": "B1"
+    },
+    {
+     "en": "Closer to the centre means more noise, doesn't it?",
+     "level": "B1"
+    },
+    {
+     "en": "How do you feel about living with strangers?",
+     "level": "B1"
+    },
+    {
+     "en": "If I were you, I'd visit both again before deciding.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Two possibilities. A small flat on my own, or a room in a shared house.",
+     "level": "B1"
+    },
+    {
+     "en": "The room, by far. It's about half the price of the flat.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, and the kitchen is smaller than the one in the flat. But the house is closer to the centre.",
+     "level": "B1"
+    },
+    {
+     "en": "Probably. The flat is on a quiet street, which would be better for sleeping.",
+     "level": "B1"
+    },
+    {
+     "en": "A bit nervous, but it might be the best way to make new friends.",
+     "level": "B1"
+    },
+    {
+     "en": "Good advice. I'm seeing the house on Saturday and the flat on Sunday.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Summer or winter holiday?",
+   "context": "Emma and Tom plan a holiday together.",
+   "speakerA": [
+    {
+     "en": "Tom, do you prefer summer holidays or winter holidays?",
+     "level": "B1"
+    },
+    {
+     "en": "Me too, but I've never been skiing, and my friends say it's the most exciting holiday.",
+     "level": "B1"
+    },
+    {
+     "en": "That's a good point. A beach holiday is cheaper than a ski trip.",
+     "level": "B1"
+    },
+    {
+     "en": "So maybe the cheapest option is a spring holiday.",
+     "level": "B1"
+    },
+    {
+     "en": "Where could we go?",
+     "level": "B1"
+    },
+    {
+     "en": "Then Spain it is. I'll look at flights tonight.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "I think I like summer ones better, because I love swimming.",
+     "level": "B1"
+    },
+    {
+     "en": "It's also more expensive. You have to rent equipment and buy a lift pass.",
+     "level": "B1"
+    },
+    {
+     "en": "But beaches are more crowded in summer, and hotels cost more in July than in May.",
+     "level": "B1"
+    },
+    {
+     "en": "Exactly. The weather is warm enough, and there are fewer tourists.",
+     "level": "B1"
+    },
+    {
+     "en": "Spain is cheaper than France, and the flights are shorter than the flights to Greece.",
+     "level": "B1"
+    },
+    {
+     "en": "Great. I'll check hotels.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "Two job offers",
+   "context": "Emma has been offered two part-time jobs and asks Tom for advice.",
+   "speakerA": [
+    {
+     "en": "You got two job offers? Congratulations!",
+     "level": "B1"
+    },
+    {
+     "en": "Which one pays more?",
+     "level": "B1"
+    },
+    {
+     "en": "Flexible hours are very important. Which one is closer to your home?",
+     "level": "B1"
+    },
+    {
+     "en": "And which job is more interesting?",
+     "level": "B1"
+    },
+    {
+     "en": "Then I'd take the bookshop job. Money isn't everything.",
+     "level": "B1"
+    },
+    {
+     "en": "It's usually less stressful than a busy clothes shop at the weekend.",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Thanks. One is in a bookshop and the other is in a clothes shop.",
+     "level": "B1"
+    },
+    {
+     "en": "The clothes shop pays a little more, but the bookshop has more flexible hours.",
+     "level": "B1"
+    },
+    {
+     "en": "The bookshop is only ten minutes away, but the clothes shop is a bus ride away.",
+     "level": "B1"
+    },
+    {
+     "en": "I love books, so the bookshop would be more enjoyable, I think.",
+     "level": "B1"
+    },
+    {
+     "en": "That's what my mum said. But I'm worried the work might be boring on quiet days.",
+     "level": "B1"
+    },
+    {
+     "en": "Good point. I'll phone them tomorrow and say yes.",
+     "level": "B1"
+    }
+   ]
+  },
+  {
+   "scenario": "London or a small town?",
+   "context": "Tom wonders whether Emma would ever leave the city.",
+   "speakerA": [
+    {
+     "en": "Do you ever think about leaving London, Emma?",
+     "level": "B1"
+    },
+    {
+     "en": "In a small town, everything is cheaper, and people are friendlier.",
+     "level": "B1"
+    },
+    {
+     "en": "That's true. My town is much quieter than London, which I like.",
+     "level": "B1"
+    },
+    {
+     "en": "Maybe not. You'd have more time and more space than you have now.",
+     "level": "B1"
+    },
+    {
+     "en": "Yes, and a car is a big expense. The London underground is better than any bus in my town.",
+     "level": "B1"
+    },
+    {
+     "en": "Why don't you visit for a week and see what it's like?",
+     "level": "B1"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Sometimes. Life here is exciting, but it's expensive and it's getting more stressful.",
+     "level": "B1"
+    },
+    {
+     "en": "But there are fewer jobs and less to do in the evenings, aren't there?",
+     "level": "B1"
+    },
+    {
+     "en": "Quiet is nice for a weekend, but would I be bored after a month?",
+     "level": "B1"
+    },
+    {
+     "en": "What about transport? I'd probably need a car.",
+     "level": "B1"
+    },
+    {
+     "en": "So there are advantages and disadvantages on both sides.",
+     "level": "B1"
+    },
+    {
+     "en": "That's a great idea. I'll come in the summer.",
+     "level": "B1"
+    }
+   ]
+  }
+ ]
+}

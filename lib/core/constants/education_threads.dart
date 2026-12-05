@@ -15,9 +15,14 @@ class EducationThreads {
     'p-b1-banking-and-everyday-money': 'money',
     'p-b2-everyday-banking-and-money': 'money',
     'p-c1-opening-a-bank-account-and-managing-money': 'money',
+    'p-c2-managing-money-and-big-financial-decisions': 'money',
     // ⚖️ مقایسه: Emma و Tom
     'p-a1-big-and-small': 'compare',
     'p-a2-comparing-things': 'compare',
+    'p-b1-choosing-between-options': 'compare',
+    'p-b2-weighing-up-options-and-trade-offs': 'compare',
+    'p-c1-evaluating-alternatives-and-making-decisions': 'compare',
+    'p-c2-comparing-perspectives-and-making-the-call': 'compare',
     // 🩺 سلامت: Leo از سرماخوردگیِ کودکی تا تصمیم‌های درمانی
     'p-a1-my-body-hurts': 'health',
     'p-a2-a-visit-to-the-doctor': 'health',
@@ -60,6 +65,13 @@ class EducationThreads {
     'p-b2-exams-revision-and-study-skills': 'school',
     'p-c1-group-project-at-university': 'school',
     'p-c2-collaborating-on-research-and-defending-findings': 'school',
+    // 🎸 موسیقی: Zoe از طبلِ کودکی تا زندگیِ هنری
+    'p-a1-music-at-home': 'music',
+    'p-a2-learning-the-guitar': 'music',
+    'p-b1-joining-a-band': 'music',
+    'p-b2-recording-and-performing': 'music',
+    'p-c1-managing-a-band-and-a-career': 'music',
+    'p-c2-music-craft-and-a-creative-career': 'music',
   };
 
   /// نامِ رشته‌ی یک موضوع؛ null = موضوعِ مستقل

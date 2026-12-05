@@ -1,0 +1,285 @@
+{
+ "topic": "Recording and Performing",
+ "scenarios": [
+  {
+   "scenario": "Booking a studio",
+   "context": "Zoe books a recording studio for the band's first EP.",
+   "speakerA": [
+    {
+     "en": "Good morning. Paper Tigers, isn't it? You wanted to book a day in the studio?",
+     "level": "B2"
+    },
+    {
+     "en": "Four songs in a day is ambitious, though not impossible. Have you rehearsed them thoroughly?",
+     "level": "B2"
+    },
+    {
+     "en": "Good. The price is two hundred and fifty pounds for eight hours, including an engineer.",
+     "level": "B2"
+    },
+    {
+     "en": "Mixing is extra. It would cost another hundred pounds per song.",
+     "level": "B2"
+    },
+    {
+     "en": "Certainly, provided you have the software. I can send you the files afterwards.",
+     "level": "B2"
+    },
+    {
+     "en": "It is. I'll need a deposit of fifty pounds to confirm the slot.",
+     "level": "B2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "That's right. We'd like to record four songs for our first EP.",
+     "level": "B2"
+    },
+    {
+     "en": "We've played them dozens of times, so we should be well prepared.",
+     "level": "B2"
+    },
+    {
+     "en": "Does that include mixing, or would that be charged separately?",
+     "level": "B2"
+    },
+    {
+     "en": "That's more than we expected. Could we mix two songs ourselves?",
+     "level": "B2"
+    },
+    {
+     "en": "In that case, we'll book the Saturday after next, if it's available.",
+     "level": "B2"
+    },
+    {
+     "en": "No problem. I'll transfer it this afternoon.",
+     "level": "B2"
+    }
+   ]
+  },
+  {
+   "scenario": "Stage fright",
+   "context": "Zoe is terrified before a much bigger concert, and Max tries to calm her.",
+   "speakerA": [
+    {
+     "en": "You look pale. Are you all right?",
+     "level": "B2"
+    },
+    {
+     "en": "It's natural to feel nervous. I was sick before our first gig, remember?",
+     "level": "B2"
+    },
+    {
+     "en": "What helps me is focusing on the first song, nothing else.",
+     "level": "B2"
+    },
+    {
+     "en": "Then do something physical. Shake your hands, take a few deep breaths.",
+     "level": "B2"
+    },
+    {
+     "en": "You look a bit more relaxed. And remember, the audience wants us to succeed.",
+     "level": "B2"
+    },
+    {
+     "en": "Exactly. Once the first chord rings out, the nerves will disappear.",
+     "level": "B2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Honestly, I'm terrified. There must be three hundred people out there.",
+     "level": "B2"
+    },
+    {
+     "en": "I do, but it doesn't make me feel any better.",
+     "level": "B2"
+    },
+    {
+     "en": "I've been trying to, but my mind keeps racing ahead to what might go wrong.",
+     "level": "B2"
+    },
+    {
+     "en": "All right. Let me try. Is it working?",
+     "level": "B2"
+    },
+    {
+     "en": "That's true. Nobody pays to watch us fail.",
+     "level": "B2"
+    },
+    {
+     "en": "Let's go before I change my mind.",
+     "level": "B2"
+    }
+   ]
+  },
+  {
+   "scenario": "Negotiating a fee",
+   "context": "Zoe negotiates the terms of a concert with a venue manager.",
+   "speakerA": [
+    {
+     "en": "We'd like to play at your venue in March. What are your terms?",
+     "level": "B2"
+    },
+    {
+     "en": "How much would that be?",
+     "level": "B2"
+    },
+    {
+     "en": "That seems rather harsh for a new band. We've sold out our last two shows.",
+     "level": "B2"
+    },
+    {
+     "en": "A hundred is a bit low. Could we say one hundred and fifty plus the ticket share?",
+     "level": "B2"
+    },
+    {
+     "en": "That would be fair. We'd also like to sell our CDs at the back.",
+     "level": "B2"
+    },
+    {
+     "en": "I'd rather not give a cut of merchandise, but I'll discuss it with the band.",
+     "level": "B2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Usually, bands receive a share of the ticket sales rather than a fixed fee.",
+     "level": "B2"
+    },
+    {
+     "en": "Seventy per cent of the door money after costs, but only once we've sold fifty tickets.",
+     "level": "B2"
+    },
+    {
+     "en": "Have you? In that case, I might be able to guarantee you a minimum of a hundred pounds.",
+     "level": "B2"
+    },
+    {
+     "en": "I'd need to talk to the owner, but I think we could meet in the middle.",
+     "level": "B2"
+    },
+    {
+     "en": "That's fine as long as we get ten per cent of the sales.",
+     "level": "B2"
+    },
+    {
+     "en": "Fair enough. Let me know by Friday, and I'll draw up the contract.",
+     "level": "B2"
+    }
+   ]
+  },
+  {
+   "scenario": "A bad review",
+   "context": "Max shows Zoe a critical review of their EP.",
+   "speakerA": [
+    {
+     "en": "Have you seen the review in the local paper?",
+     "level": "B2"
+    },
+    {
+     "en": "Not entirely. The writer says that our lyrics are \"predictable\".",
+     "level": "B2"
+    },
+    {
+     "en": "Try not to take it personally. He did praise your guitar playing.",
+     "level": "B2"
+    },
+    {
+     "en": "Perhaps a little. We could make the second verse more original.",
+     "level": "B2"
+    },
+    {
+     "en": "Exactly. Besides, a review is just one person's opinion.",
+     "level": "B2"
+    },
+    {
+     "en": "Definitely. I'd rather improve than feel offended.",
+     "level": "B2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "Not yet. Is it good?",
+     "level": "B2"
+    },
+    {
+     "en": "Ouch. That stings, especially since I wrote most of them.",
+     "level": "B2"
+    },
+    {
+     "en": "I suppose that's something. But does he have a point?",
+     "level": "B2"
+    },
+    {
+     "en": "You're right. Criticism is only useful if you learn from it.",
+     "level": "B2"
+    },
+    {
+     "en": "I'll keep that in mind. Shall we rewrite the verse on Thursday?",
+     "level": "B2"
+    },
+    {
+     "en": "Me too. Let's make the next review a better one.",
+     "level": "B2"
+    }
+   ]
+  },
+  {
+   "scenario": "Planning a mini tour",
+   "context": "Zoe and a bandmate plan five concerts in ten days.",
+   "speakerA": [
+    {
+     "en": "I've worked out the route for the tour. We'd play in five towns over ten days.",
+     "level": "B2"
+    },
+    {
+     "en": "We'll take turns, and I've borrowed a van from my uncle.",
+     "level": "B2"
+    },
+    {
+     "en": "I've arranged for us to stay with friends in three of the towns.",
+     "level": "B2"
+    },
+    {
+     "en": "We'll find a cheap hostel. It should cost about twenty pounds each.",
+     "level": "B2"
+    },
+    {
+     "en": "Not yet. Could you look into that, please?",
+     "level": "B2"
+    },
+    {
+     "en": "Thanks. If everything goes to plan, we might even make a small profit.",
+     "level": "B2"
+    }
+   ],
+   "speakerB": [
+    {
+     "en": "That sounds exhausting. Who's going to drive?",
+     "level": "B2"
+    },
+    {
+     "en": "What about accommodation? Hotels would eat up all our earnings.",
+     "level": "B2"
+    },
+    {
+     "en": "And the other two?",
+     "level": "B2"
+    },
+    {
+     "en": "Have you thought about insurance for the equipment?",
+     "level": "B2"
+    },
+    {
+     "en": "Of course. I'll get a few quotes by tomorrow.",
+     "level": "B2"
+    },
+    {
+     "en": "Let's not count on it, but I'm excited anyway.",
+     "level": "B2"
+    }
+   ]
+  }
+ ]
+}
