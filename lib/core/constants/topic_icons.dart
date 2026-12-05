@@ -19,6 +19,46 @@ const _brown = Color(0xFF8B5E3C);
 TopicVisual visualForTopic(String topic) {
   final t = topic.toLowerCase();
 
+  // ═══ Upper Secondary ▸ B2 (آیکونِ اختصاصیِ هر موضوع؛ قبل از قاعده‌های عمومی) ═══
+  if (t.contains('exams, revision and study skills')) return const TopicVisual(Icons.fact_check_rounded, _purple);
+  if (t.contains('university applications and careers')) return const TopicVisual(Icons.workspace_premium_rounded, _blue);
+  if (t.contains('media, social networks and critical thinking')) return const TopicVisual(Icons.share_rounded, _rose);
+  if (t.contains('global issues and debates')) return const TopicVisual(Icons.public_rounded, _teal);
+  if (t.contains('science lessons and lab work')) return const TopicVisual(Icons.science_rounded, _green);
+  if (t.contains('maths, data and graphs')) return const TopicVisual(Icons.bar_chart_rounded, _gold);
+  if (t.contains('literature, history and academic writing')) return const TopicVisual(Icons.history_edu_rounded, _brown);
+  if (t.contains('presentations, seminars and english exams')) return const TopicVisual(Icons.slideshow_rounded, _orange);
+  if (t.contains('settling into a new country')) return const TopicVisual(Icons.flight_land_rounded, _blue);
+  if (t.contains('work and everyday responsibilities abroad')) return const TopicVisual(Icons.business_center_rounded, _teal);
+  if (t.contains('ai and the future of work')) return const TopicVisual(Icons.smart_toy_rounded, _purple);
+  if (t.contains('big-city life')) return const TopicVisual(Icons.location_city_rounded, _blue);
+  if (t.contains('business negotiations')) return const TopicVisual(Icons.handshake_rounded, _green);
+  if (t.contains('news and current events analysis')) return const TopicVisual(Icons.newspaper_rounded, _rose);
+  if (t.contains('migration, culture and identity')) return const TopicVisual(Icons.diversity_3_rounded, _orange);
+  if (t.contains('environmental policy and the green economy')) return const TopicVisual(Icons.eco_rounded, _green);
+  if (t.contains('presenting and defending an idea')) return const TopicVisual(Icons.campaign_rounded, _gold);
+  if (t.contains('economic and social issues')) return const TopicVisual(Icons.show_chart_rounded, _teal);
+  if (t.contains('phrasal verbs for work')) return const TopicVisual(Icons.sync_alt_rounded, _blue);
+  if (t.contains('idioms for opinions')) return const TopicVisual(Icons.format_quote_rounded, _purple);
+  if (t.contains('advanced collocations')) return const TopicVisual(Icons.link_rounded, _teal);
+  if (t.contains('work and study (ielts')) return const TopicVisual(Icons.cast_for_education_rounded, _blue);
+  if (t.contains('technology and the environment (ielts')) return const TopicVisual(Icons.eco_rounded, _green);
+  if (t.contains('health and lifestyle (ielts')) return const TopicVisual(Icons.self_improvement_rounded, _rose);
+  if (t.contains('free time and media (ielts')) return const TopicVisual(Icons.movie_rounded, _purple);
+  if (t.contains('people and community (ielts')) return const TopicVisual(Icons.groups_rounded, _orange);
+  if (t.contains('third conditional and regrets')) return const TopicVisual(Icons.replay_rounded, _brown);
+  if (t.contains('wishes and hypothesising')) return const TopicVisual(Icons.auto_awesome_rounded, _gold);
+  if (t.contains('reported speech and reporting verbs')) return const TopicVisual(Icons.speaker_notes_rounded, _blue);
+  if (t.contains('inversion and emphasis')) return const TopicVisual(Icons.priority_high_rounded, _rose);
+  if (t.contains('modal perfects')) return const TopicVisual(Icons.psychology_alt_rounded, _purple);
+  if (t.contains('future perfect and planning ahead')) return const TopicVisual(Icons.event_available_rounded, _teal);
+  if (t.contains('relative and participle clauses')) return const TopicVisual(Icons.account_tree_rounded, _green);
+  if (t.contains('getting services done')) return const TopicVisual(Icons.handyman_rounded, _orange);
+  if (t.contains('agreeing and disagreeing politely')) return const TopicVisual(Icons.thumbs_up_down_rounded, _teal);
+  if (t.contains('summarising and paraphrasing')) return const TopicVisual(Icons.notes_rounded, _gold);
+  if (t.contains('persuading and convincing')) return const TopicVisual(Icons.lightbulb_rounded, _orange);
+  if (t.contains('formal complaints and formal emails')) return const TopicVisual(Icons.mark_email_unread_rounded, _rose);
+
   // 🎤 موضوع‌های «(IELTS style)» (قبل از قاعده‌های عمومی)
   if (t.contains('ielts')) return const TopicVisual(Icons.record_voice_over_rounded, _purple);
 

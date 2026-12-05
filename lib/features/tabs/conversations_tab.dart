@@ -22,6 +22,8 @@ import '../../core/player_sync/player_track.dart';
 import '../../core/player_sync/sync_widgets.dart';
 import '../../core/providers/conversation_provider.dart';
 import '../../core/providers/language_selection_provider.dart';
+import '../../core/providers/translation_provider.dart' show translationServiceProvider;
+import '../../core/translate/known_translations.dart';
 import '../../core/providers/read_ids_provider.dart';
 import '../../core/router/back_handlers.dart';
 import '../../core/storage/local_storage.dart'
@@ -319,6 +321,10 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
   // پس برای جستجو، متنِ همه‌ی موضوع‌ها (جمله‌های انگلیسی + فارسی، سناریوها و
   // عنوان‌ها) یک‌بار در پس‌زمینه خوانده و به یک متنِ نرمال‌شده تبدیل می‌شود.
   final Map<String, String> _blob = {}; // شناسه‌ی موضوع → متنِ قابلِ جستجو
+  // ترجمه‌ها در حینِ استفاده ساخته می‌شوند؛ با هر جستجوی تازه متنِ جستجو دوباره
+  // ساخته می‌شود تا ترجمه‌های جدید هم پیدا شوند.
+  int _blobGen = 0;
+  final Map<String, int> _blobGenOf = {};
   String _blobKey = '';
   bool _indexing = false;
 
@@ -350,16 +356,45 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
     return b.toString().replaceAll(RegExp(r'\s+'), ' ').trim();
   }
 
+  /// زبان‌هایی که ترجمه‌شان در کارت‌ها نشان داده می‌شود (همان منطقِ _LineRow) —
+  /// جستجو باید در همین ترجمه‌ها هم بگردد، نه فقط در متنِ انگلیسی.
+  List<String> _searchLangs() {
+    final sel = ref.read(languageSelectionProvider);
+    return <String>{
+      if (sel.native != _mainLang) sel.native,
+      ...sel.targets.where((l) => l != _mainLang),
+      'fa', // ترجمه‌ی فارسیِ داخلِ داده‌ها
+    }.where((l) => l.trim().isNotEmpty).toList();
+  }
+
+  /// ترجمه‌ی یک جمله از هر جایی که در دسترس است: داده‌ی خودِ مکالمه ← ترجمه‌های
+  /// آماده‌ی اپ ← کشِ ترجمه‌های ساخته‌شده (همانی که در کارت‌ها دیده‌اید).
+  void _addLineTr(StringBuffer b, ConversationLine l, List<String> langs) {
+    b.write('${l.en}\n');
+    if (l.fa.isNotEmpty) b.write('${l.fa}\n');
+    final svc = ref.read(translationServiceProvider);
+    for (final lang in langs) {
+      String? tr = KnownTranslations.get(l.en, _mainLang, lang);
+      if (tr == null || tr.isEmpty) {
+        try {
+          tr = svc.peekCached(l.en, _mainLang, lang);
+        } catch (_) {}
+      }
+      if (tr != null && tr.isNotEmpty) b.write('$tr\n');
+    }
+  }
+
   String _buildBlob(ConversationTopic t) {
+    final langs = _searchLangs();
     final b = StringBuffer()
       ..write('${t.topic}\n${topicTitle(t.topic, 'fa')}\n${topicTitle(t.topic, 'en')}\n');
     for (final s in t.scenarios) {
       b.write('${s.scenario}\n${s.context ?? ''}\n');
       for (final l in s.speakerA) {
-        b.write('${l.en}\n${l.fa}\n');
+        _addLineTr(b, l, langs);
       }
       for (final l in s.speakerB) {
-        b.write('${l.en}\n${l.fa}\n');
+        _addLineTr(b, l, langs);
       }
     }
     return _nz(b.toString());
@@ -373,12 +408,15 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
     final key = '${ProStatus.isPro}-${PaidContent.revision.value}';
     if (key != _blobKey) {
       _blob.clear();
+      _blobGenOf.clear();
       _blobKey = key;
     }
     final repo = ref.read(conversationRepoProvider);
     final todo = [
       for (final t in repo.all)
-        if (t.id.isNotEmpty && !_blob.containsKey(t.id)) t
+        if (t.id.isNotEmpty &&
+            (!_blob.containsKey(t.id) || _blobGenOf[t.id] != _blobGen))
+          t
     ];
     if (todo.isEmpty) return;
     _indexing = true;
@@ -391,6 +429,7 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
             full = await repo.loadTopic(t);
           } catch (_) {}
           _blob[t.id] = full == null ? '' : _buildBlob(full);
+          _blobGenOf[t.id] = _blobGen;
         }));
         if (!mounted) return;
         setState(() {}); // نتیجه‌ها همین‌طور که ایندکس می‌شوند پر می‌شوند
@@ -744,6 +783,8 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
       child: TextField(
         controller: _searchCtrl,
         onChanged: (v) {
+          // شروعِ یک جستجوی تازه → ترجمه‌هایی که تازه ساخته شده‌اند هم در ایندکس بیایند
+          if (_query.trim().isEmpty && v.trim().isNotEmpty) _blobGen++;
           setState(() {
             _query = v;
             _rangeFrom = 1;
