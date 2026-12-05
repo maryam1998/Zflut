@@ -19,6 +19,18 @@ const _brown = Color(0xFF8B5E3C);
 TopicVisual visualForTopic(String topic) {
   final t = topic.toLowerCase();
 
+  // ❄️ مکالمه‌های هم‌موضوعِ زمستان/جاده (A1 → B2) و موضوع‌های روزمره‌ی B2
+  if (t.contains('snow day')) return const TopicVisual(Icons.ac_unit_rounded, _blue);
+  if (t.contains('winter roads and snow fun')) return const TopicVisual(Icons.snowing, _teal);
+  if (t.contains('winter driving and road safety')) return const TopicVisual(Icons.directions_car_rounded, _orange);
+  if (t.contains('driving in winter and icy roads')) return const TopicVisual(Icons.directions_car_filled_rounded, _teal);
+  if (t.contains('road accidents, insurance and the garage')) return const TopicVisual(Icons.car_crash_rounded, _rose);
+  if (t.contains('neighbours, noise and everyday disputes')) return const TopicVisual(Icons.volume_up_rounded, _brown);
+  if (t.contains('changing plans and making arrangements')) return const TopicVisual(Icons.edit_calendar_rounded, _blue);
+  if (t.contains('online shopping, deliveries and refunds')) return const TopicVisual(Icons.local_shipping_rounded, _orange);
+  if (t.contains('visits and pharmacy advice')) return const TopicVisual(Icons.medication_rounded, _rose);
+  if (t.contains('friendships, misunderstandings and making up')) return const TopicVisual(Icons.diversity_1_rounded, _purple);
+
   // ═══ Upper Secondary ▸ B2 (آیکونِ اختصاصیِ هر موضوع؛ قبل از قاعده‌های عمومی) ═══
   if (t.contains('exams, revision and study skills')) return const TopicVisual(Icons.fact_check_rounded, _purple);
   if (t.contains('university applications and careers')) return const TopicVisual(Icons.workspace_premium_rounded, _blue);
