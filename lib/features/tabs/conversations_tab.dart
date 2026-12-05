@@ -288,6 +288,55 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
     return i < 0 ? _kStageOrder.length : i;
   }
 
+  /// 🏫 موضوع‌های «درس و مدرسه و دانشگاه»؛ در هر مقطع بعد از موضوع‌های روزمره می‌آیند
+  /// (روزمرگی بیشتر استفاده می‌شود). موضوع‌های دیگر ترتیبِ اصلیِ خود را نگه می‌دارند.
+  static const Set<String> _kSchoolTopicIds = {
+    'p-a1-in-the-classroom',
+    'p-a1-lunch-at-school',
+    'p-a1-on-the-school-bus',
+    'p-a1-alphabet-and-sounds',
+    'p-a1-art-time',
+    'p-a2-at-school',
+    'p-a2-school-subjects-and-timetable',
+    'p-a2-homework-help',
+    'p-a2-at-the-school-library',
+    'p-a2-playground-games',
+    'p-a2-a-school-trip',
+    'p-a2-sports-day',
+    'p-a2-my-best-friend-at-school',
+    'p-a2-what-happened-today',
+    'p-b1-school-life-and-studies',
+    'p-b2-exams-revision-and-study-skills',
+    'p-b2-university-applications-and-careers',
+    'p-b2-science-lessons-and-lab-work',
+    'p-b2-maths-data-and-graphs',
+    'p-b2-literature-history-and-academic-writing',
+    'p-b2-presentations-seminars-and-english-exams',
+    'p-c1-academic-and-university-presentations',
+    'p-c1-defending-a-thesis',
+    'p-c1-analysing-and-critiquing-a-paper',
+    'p-c1-attending-a-conference',
+    'p-c1-presenting-a-research-proposal',
+    'p-c1-explaining-a-complex-theory',
+    'p-c1-discussing-abstract-concepts',
+    'p-c1-meeting-with-a-supervisor',
+    'p-c1-leading-a-seminar-discussion',
+    'p-c1-master-s-admission-interview',
+    'p-c1-academic-writing-tutorial',
+    'p-c1-discussing-research-ethics',
+    'p-c1-group-project-at-university',
+    'p-c1-discussing-statistics-and-data',
+    'p-c1-applying-for-a-scholarship',
+    'p-c1-enrolment-visa-and-registration',
+    'p-c1-asking-for-an-extension',
+    'p-c1-university-counselling-and-wellbeing-services',
+    'p-c1-campus-canteen-coffee-shops-and-societies',
+    'p-c1-appealing-a-grade',
+    'p-c2-doctoral-supervision-and-research-funding',
+    'p-c2-peer-review-and-academic-publishing',
+    'p-c2-collaborating-on-research-and-defending-findings',
+  };
+
   /// لمسِ چیپِ مقطع: در نمای مقطعِ تحصیلی افزودن/برداشتن (آخرین چیپ برداشته نمی‌شود)؛
   /// از نمای CEFR فقط همان یک چیپ انتخاب می‌شود.
   void _toggleStage(String lv) {
@@ -629,6 +678,20 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
                     .any((lv) => t.id.startsWith('p-${lv.toLowerCase()}-'))))
           t,
     ];
+    if (_primary) {
+      // 🏫 در هر مقطع: موضوع‌های روزمره بالاتر، درس/مدرسه/دانشگاه پایین‌تر (ترتیبِ اصلی حفظ می‌شود)
+      final pos0 = <String, int>{
+        for (var i = 0; i < topics.length; i++) topics[i].id: i,
+      };
+      topics = [...topics]..sort((a, b) {
+          final r = _stageRank(a).compareTo(_stageRank(b));
+          if (r != 0) return r;
+          final sa = _kSchoolTopicIds.contains(a.id) ? 1 : 0;
+          final sb = _kSchoolTopicIds.contains(b.id) ? 1 : 0;
+          if (sa != sb) return sa.compareTo(sb);
+          return pos0[a.id]!.compareTo(pos0[b.id]!);
+        });
+    }
     if (_primary && _primaryLevels.length > 1) {
       // ترکیبِ چند مقطع: به ترتیبِ مقطع (A1 → C1) و در هر مقطع به ترتیبِ اصلی
       final order = <String, int>{
