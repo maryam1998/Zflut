@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../auth/worker_auth.dart';
+import 'plans_page.dart';
 import 'pro_status.dart';
 import '../tts/tts_config.dart';
 
@@ -51,6 +52,10 @@ class FreeLimit {
 
   /// هر بار که زیاد شود، پنجره‌ی «سقف تمام شد» نشان داده می‌شود (FreeLimitHost).
   static final ValueNotifier<int> tick = ValueNotifier<int>(0);
+
+  /// 💎 هر بار که زیاد شود، صفحه‌ی «پلن‌های اشتراک» باز می‌شود (از هر جای اپ: FreeLimit.openPlans()).
+  static final ValueNotifier<int> plansTick = ValueNotifier<int>(0);
+  static void openPlans() => plansTick.value++;
   static String lastFeature = '';
 
   static void report(String feature) {
@@ -138,18 +143,28 @@ class FreeLimitHost extends StatefulWidget {
 
 class _FreeLimitHostState extends State<FreeLimitHost> {
   bool _show = false;
+  bool _plans = false;
   int _seen = FreeLimit.tick.value;
+  int _seenPlans = FreeLimit.plansTick.value;
 
   @override
   void initState() {
     super.initState();
     FreeLimit.tick.addListener(_onTick);
+    FreeLimit.plansTick.addListener(_onPlansTick);
   }
 
   @override
   void dispose() {
     FreeLimit.tick.removeListener(_onTick);
+    FreeLimit.plansTick.removeListener(_onPlansTick);
     super.dispose();
+  }
+
+  void _onPlansTick() {
+    if (FreeLimit.plansTick.value == _seenPlans) return;
+    _seenPlans = FreeLimit.plansTick.value;
+    if (mounted) setState(() => _plans = true);
   }
 
   void _onTick() {
@@ -160,6 +175,21 @@ class _FreeLimitHostState extends State<FreeLimitHost> {
 
   @override
   Widget build(BuildContext context) {
+    if (_plans) {
+      return Stack(
+        children: [
+          widget.child,
+          Positioned.fill(
+            child: PlansPage(
+              onClose: () => setState(() {
+                _plans = false;
+                _show = false;
+              }),
+            ),
+          ),
+        ],
+      );
+    }
     if (!_show) return widget.child;
     final lastLocked = FreeLimit.lastFeature == 'locked';
     final lang = Localizations.maybeLocaleOf(context)?.languageCode ?? 'fa';
@@ -209,8 +239,12 @@ class _FreeLimitHostState extends State<FreeLimitHost> {
                             ),
                             const SizedBox(height: 14),
                             FilledButton(
+                              onPressed: () => setState(() => _plans = true),
+                              child: Text(fa ? 'مشاهده‌ی پلن‌ها' : 'View plans'),
+                            ),
+                            TextButton(
                               onPressed: close,
-                              child: Text(fa ? 'باشه' : 'OK'),
+                              child: Text(fa ? 'بعداً' : 'Not now'),
                             ),
                           ],
                         ),
