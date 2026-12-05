@@ -366,7 +366,7 @@ const List<PStep> _zhSteps = [
         '۱) هر کاراکتر رو با شکل، صدا، معنی و توضیحِ ساده‌اش بخون و بشنو.\n۲) بعد بگو «حالا دو کاراکتر را کنار هم بگذار» و دو کاشی بچین.\n۳) اگه کلمهٔ واقعی باشه، معنی و دلیلِ ترکیب نشون داده می‌شه. اگه نباشه، می‌نویسه «این ترکیب معنی ندارد. دوباره امتحان کن.»\n\nیادت باشه: یک کاراکتر می‌تونه تو چند کلمه بیاد. مثلاً 电 (برق) تو چهار کلمهٔ این قدم هست.',
         '1) Read and hear each character with its shape, sound, meaning and simple explanation.\n2) Now put two characters side by side.\n3) A real word shows its meaning and why the parts combine. If it is not a word, it says the combination has no meaning. Try again.\n\nRemember: one character can appear in many words. For example 电 (electricity) appears in four words of this step.',
       ),
-      PBlock.audio(
+      PBlock.table(
         '۱) کاراکترها',
         '1) The characters',
         [
@@ -384,6 +384,7 @@ const List<PStep> _zhSteps = [
           PItem('吃', 'chī', 'خوردن', 'to eat', 'این شکل از «دهان» + «چیزی» آمده. یعنی خوردن.', 'This shape comes from \"mouth\" + \"something\". It means to eat.'),
           PItem('饭', 'fàn', 'غذا', 'meal', 'این شکل از «غذا» + «برگشتن» آمده. یعنی غذا/برنج.', 'This shape comes from \"food\" + \"to return\". It means meal/rice.'),
         ],
+        ref: 'char',
       ),
       PBlock.build(
         '۲) کلمه بساز (۸ کلمه پیدا کن)',
@@ -416,7 +417,7 @@ const List<PStep> _zhSteps = [
           PWord('吃饭', 'chīfàn', 'غذا خوردن', 'to eat a meal', '«خوردن» + «غذا» = غذا خوردن.', '\"to eat\" + \"meal\" = to eat a meal.'),
         ],
       ),
-      PBlock.audio(
+      PBlock.table(
         '۳) کلمه‌ها رو بشنو',
         '3) Hear the words',
         [
@@ -429,6 +430,7 @@ const List<PStep> _zhSteps = [
           PItem('大门', 'dàmén', 'درِ بزرگ', 'main gate', '«بزرگ» + «در» = در بزرگ.', '\"big\" + \"door\" = a big door.'),
           PItem('吃饭', 'chīfàn', 'غذا خوردن', 'to eat a meal', '«خوردن» + «غذا» = غذا خوردن.', '\"to eat\" + \"meal\" = to eat a meal.'),
         ],
+        ref: 'word',
       ),
     ],
   ),
@@ -440,7 +442,7 @@ const List<PStep> _zhSteps = [
     'همین کار با کاراکترهای تازه. اینجا می‌بینی یک کاراکتر (مثلِ 机) تو چند کلمه برمی‌گرده.',
     'The same thing with new characters. You will see one character (like 机) return in several words.',
     [
-      PBlock.audio(
+      PBlock.table(
         '۱) کاراکترها',
         '1) The characters',
         [
@@ -458,6 +460,7 @@ const List<PStep> _zhSteps = [
           PItem('包', 'bāo', 'کیف', 'bag', 'این شکل، چیزی پیچیده‌شده است. یعنی کیف/بسته.', 'This shape is something wrapped up. It means bag/package.'),
           PItem('手', 'shǒu', 'دست', 'hand', 'این شکل، پنج انگشت است. یعنی دست.', 'This shape is five fingers. It means hand.'),
         ],
+        ref: 'char',
       ),
       PBlock.build(
         '۲) کلمه بساز (۷ کلمه پیدا کن)',
@@ -489,7 +492,7 @@ const List<PStep> _zhSteps = [
           PWord('手机', 'shǒujī', 'تلفن همراه', 'mobile phone', '«دست» + «دستگاه» = دستگاه دستی = تلفن همراه.', '\"hand\" + \"machine\" = a handheld machine = mobile phone.'),
         ],
       ),
-      PBlock.audio(
+      PBlock.table(
         '۳) کلمه‌ها رو بشنو',
         '3) Hear the words',
         [
@@ -501,6 +504,7 @@ const List<PStep> _zhSteps = [
           PItem('书包', 'shūbāo', 'کوله‌پشتی', 'backpack', '«کتاب» + «کیف» = کیف کتاب = کوله‌پشتی.', '\"book\" + \"bag\" = a book bag = backpack.'),
           PItem('手机', 'shǒujī', 'تلفن همراه', 'mobile phone', '«دست» + «دستگاه» = دستگاه دستی = تلفن همراه.', '\"hand\" + \"machine\" = a handheld machine = mobile phone.'),
         ],
+        ref: 'word',
       ),
     ],
   ),

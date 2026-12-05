@@ -27,7 +27,7 @@ class PWord {
       [this.noteFa = '', this.noteEn = '']);
 }
 
-enum PKind { text, audio, tones, toneQuiz, script, rules, build }
+enum PKind { text, audio, tones, toneQuiz, script, rules, build, table }
 
 /// یک بلوکِ محتوا داخلِ صفحه‌ی قدم.
 class PBlock {
@@ -84,6 +84,13 @@ class PBlock {
             bodyEn: bodyEn,
             items: units,
             words: words);
+
+  /// جدولِ «شکل | پین‌یین | معنی | توضیح ساده»؛ [ref] = 'char' (کاراکتر) یا 'word' (کلمه).
+  /// توضیحِ ساده از tipFa/tipEn هر [PItem] می‌آید. لمسِ یک ردیف صدایش را پخش می‌کند.
+  const PBlock.table(String headFa, String headEn, List<PItem> items,
+      {String ref = 'char'})
+      : this._(PKind.table,
+            headFa: headFa, headEn: headEn, items: items, ref: ref);
 
   String head(String ui) => ui == 'fa' ? headFa : headEn;
   String body(String ui) => ui == 'fa' ? bodyFa : bodyEn;

@@ -6,6 +6,7 @@ import '../../core/providers/language_selection_provider.dart';
 import '../../core/theme/app_theme_colors.dart';
 import '../tabs/_hope_panel.dart' show HopeCard, uiContentDirection;
 import 'alphabet_i18n.dart';
+import 'alphabet_table.dart';
 import 'alphabet_widgets.dart';
 import 'pronunciation_data.dart';
 import 'pronunciation_table_data.dart';
@@ -162,117 +163,62 @@ class PronunciationLangPage extends ConsumerWidget {
           ),
         );
 
-    // 📋 جدولِ قواعدِ تلفظ (حرف | شرط | صدا | مثال) + توضیحِ ساده زیرِ هر ردیف
+    // 📋 جدولِ قواعدِ تلفظ: حرف | شرط | صدا | مثال | معنی | توضیح ساده برای کاربر
     Widget table(List<PTRow> rows) {
       final note = kPronTableNotes[lang.lang];
-      TextStyle head() => TextStyle(
-          color: c.inkSoft, fontSize: 11.5, fontWeight: FontWeight.w800);
-      Widget cell(int flex, Widget w) => Expanded(flex: flex, child: w);
+      final fa = ui == 'fa';
       return HopeCard(
         padding: const EdgeInsets.all(12),
         borderColor: c.gold,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(ui == 'fa' ? 'جدولِ قواعدِ تلفظ' : 'Pronunciation table',
+            Text(fa ? 'جدولِ قواعدِ تلفظ' : 'Pronunciation table',
                 style: TextStyle(
                     color: c.ink, fontSize: 15, fontWeight: FontWeight.w800)),
-            const SizedBox(height: 10),
-            Row(children: [
-              cell(2, Text(ui == 'fa' ? 'حرف' : 'Letter', style: head())),
-              cell(4, Text(ui == 'fa' ? 'شرط' : 'Condition', style: head())),
-              cell(2, Text(ui == 'fa' ? 'صدا' : 'Sound', style: head())),
-              cell(4, Text(ui == 'fa' ? 'مثال' : 'Example', style: head())),
-            ]),
-            Divider(color: c.cardBorder, height: 14),
-            for (final r in rows) ...[
-              InkWell(
-                borderRadius: BorderRadius.circular(8),
-                onTap: () => alphaSpeak(ref, r.example, lang.lang),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 4),
-                  child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        cell(
-                            2,
-                            Directionality(
-                              textDirection: TextDirection.ltr,
-                              child: Text(r.letter,
-                                  style: TextStyle(
-                                      color: c.ink,
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.w800)),
-                            )),
-                        cell(
-                            4,
-                            Padding(
-                              padding: const EdgeInsets.only(left: 4, right: 4),
-                              child: Text(r.cond(ui),
-                                  style: TextStyle(
-                                      color: c.ink, fontSize: 12.5, height: 1.5)),
-                            )),
-                        cell(
-                            2,
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(r.sound,
-                                    textDirection: TextDirection.ltr,
-                                    style: TextStyle(
-                                        color: c.gold,
-                                        fontSize: 15,
-                                        fontWeight: FontWeight.w800)),
-                                if (r.soundNote(ui).isNotEmpty)
-                                  Text(r.soundNote(ui),
-                                      style: TextStyle(
-                                          color: c.inkSoft, fontSize: 11)),
-                              ],
-                            )),
-                        cell(
-                            4,
-                            Row(children: [
-                              Icon(Icons.volume_up_rounded,
-                                  color: c.teal, size: 18),
-                              const SizedBox(width: 4),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Directionality(
-                                      textDirection: TextDirection.ltr,
-                                      child: Text(r.example,
-                                          style: TextStyle(
-                                              color: c.ink,
-                                              fontSize: 16,
-                                              fontWeight: FontWeight.w700)),
-                                    ),
-                                    Text(r.meaning(ui),
-                                        style: TextStyle(
-                                            color: c.inkSoft, fontSize: 11.5)),
-                                  ],
-                                ),
-                              ),
-                            ])),
-                      ]),
-                ),
-              ),
-              Container(
-                width: double.infinity,
-                margin: const EdgeInsets.only(top: 2, bottom: 2),
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                decoration: BoxDecoration(
-                  color: c.teal.withOpacity(0.08),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Text(r.expl(ui),
-                    style: TextStyle(color: c.ink, fontSize: 13, height: 1.7)),
-              ),
-              Divider(color: c.cardBorder, height: 14),
+            const SizedBox(height: 2),
+            Text(AlphaI18n.t(ui, 'pronHint'),
+                style: TextStyle(color: c.inkSoft, fontSize: 12)),
+            const SizedBox(height: 8),
+            AlphaTable(
+              headers: [
+                fa ? 'حرف' : 'Letter',
+                fa ? 'شرط' : 'Condition',
+                fa ? 'صدا' : 'Sound',
+                fa ? 'مثال' : 'Example',
+                fa ? 'معنی' : 'Meaning',
+                fa ? 'توضیح ساده برای کاربر' : 'Simple explanation',
+              ],
+              flex: const [1.1, 2.4, 1.6, 1.7, 1.7, 4],
+              minWidth: 640,
+              rows: [
+                for (final r in rows)
+                  [
+                    ATCell(r.letter, ltr: true, size: 17, bold: true),
+                    ATCell(r.cond(ui), size: 12.5),
+                    ATCell(r.sound,
+                        ltr: true,
+                        size: 15,
+                        bold: true,
+                        color: c.gold,
+                        sub: r.soundNote(ui)),
+                    ATCell(r.example,
+                        ltr: true,
+                        size: 16,
+                        bold: true,
+                        speaker: true,
+                        onTap: () => alphaSpeak(ref, r.example, lang.lang)),
+                    ATCell(r.meaning(ui), size: 12.5),
+                    ATCell(r.expl(ui), size: 12.5),
+                  ],
+              ],
+            ),
+            if (note != null) ...[
+              const SizedBox(height: 10),
+              Text(fa ? note.$1 : note.$2,
+                  style: TextStyle(
+                      color: c.inkSoft, fontSize: 12.5, height: 1.7)),
             ],
-            if (note != null)
-              Text(ui == 'fa' ? note.$1 : note.$2,
-                  style: TextStyle(color: c.inkSoft, fontSize: 12.5, height: 1.7)),
           ],
         ),
       );

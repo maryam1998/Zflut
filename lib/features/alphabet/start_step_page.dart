@@ -8,6 +8,7 @@ import '../tabs/_hope_panel.dart' show HopeCard, uiContentDirection;
 import 'alphabet_data.dart';
 import 'alphabet_i18n.dart';
 import 'alphabet_script_page.dart';
+import 'alphabet_table.dart';
 import 'alphabet_widgets.dart';
 import 'pronunciation_data.dart';
 import 'pronunciation_page.dart';
@@ -169,6 +170,8 @@ class _Block extends ConsumerWidget {
         return const _ToneQuiz();
       case PKind.build:
         return _WordBuilder(block: block, ui: ui);
+      case PKind.table:
+        return _ItemTable(block: block, ui: ui);
       case PKind.script:
         AScript? s;
         for (final x in kAlphabetScripts) {
@@ -577,6 +580,64 @@ class _WordBuilderState extends ConsumerState<_WordBuilder> {
                       color: c.teal, fontSize: 13, fontWeight: FontWeight.w800)),
             ],
           ],
+        ],
+      ),
+    );
+  }
+}
+
+
+// ───────────────────────── جدولِ کاراکترها / کلمه‌ها ─────────────────────────
+
+class _ItemTable extends ConsumerWidget {
+  final PBlock block;
+  final String ui;
+  const _ItemTable({required this.block, required this.ui});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final c = context.appColors;
+    final lang = StartLangScope.of(context);
+    final isWord = block.ref == 'word';
+    final fa = ui == 'fa';
+    final headers = [
+      fa ? (isWord ? 'کلمه' : 'کاراکتر') : (isWord ? 'Word' : 'Character'),
+      fa ? 'پین‌یین' : 'Pinyin',
+      fa ? 'معنی' : 'Meaning',
+      fa ? 'توضیح ساده برای کاربر' : 'Simple explanation',
+    ];
+    return HopeCard(
+      padding: const EdgeInsets.all(12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(block.head(ui),
+              style: TextStyle(
+                  color: c.ink, fontSize: 15, fontWeight: FontWeight.w800)),
+          const SizedBox(height: 2),
+          Text(AlphaI18n.t(ui, 'tapToHear'),
+              style: TextStyle(color: c.inkSoft, fontSize: 12)),
+          const SizedBox(height: 8),
+          AlphaTable(
+            headers: headers,
+            flex: const [1.5, 1.4, 1.6, 4],
+            minWidth: 470,
+            rows: [
+              for (final it in block.items)
+                [
+                  ATCell(it.text,
+                      ltr: true,
+                      size: isWord ? 20 : 24,
+                      bold: true,
+                      speaker: true,
+                      onTap: () => alphaSpeak(ref, it.text, lang)),
+                  ATCell(it.roman,
+                      ltr: true, size: 14, bold: true, color: c.gold),
+                  ATCell(fa ? it.fa : it.en, size: 13),
+                  ATCell(fa ? it.tipFa : it.tipEn, size: 12.5),
+                ],
+            ],
+          ),
         ],
       ),
     );
