@@ -76,7 +76,7 @@ class PronunciationHomePage extends ConsumerWidget {
   }
 }
 
-/// قاعده‌های تلفظِ یک زبان: هر قاعده با کلمه‌های نمونه؛ لمسِ کلمه صدایش را پخش می‌کند.
+/// قاعده‌های تلفظِ یک زبان: همه‌چیز در جدول؛ لمسِ کلمه صدایش را پخش می‌کند.
 class PronunciationLangPage extends ConsumerWidget {
   final PLang lang;
   const PronunciationLangPage({super.key, required this.lang});
@@ -85,88 +85,49 @@ class PronunciationLangPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.appColors;
     final ui = Localizations.localeOf(context).languageCode;
+    return Scaffold(
+      backgroundColor: c.paper,
+      appBar: AppBar(
+        backgroundColor: c.headerFrom,
+        foregroundColor: c.headerText,
+        title: Text(langDisplayName(context, lang.lang)),
+      ),
+      body: Directionality(
+        textDirection: uiContentDirection(context),
+        child: ListView(
+          padding: EdgeInsets.fromLTRB(
+              16, 16, 16, 32 + MediaQuery.of(context).padding.bottom),
+          children: [
+            Text(AlphaI18n.t(ui, 'pronHint'),
+                style: TextStyle(color: c.inkSoft, fontSize: 13, height: 1.7)),
+            const SizedBox(height: 12),
+            PronLangTables(lang: lang),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// جدول‌های تلفظِ یک زبان (برای همه‌ی زبان‌ها):
+///  ۱) جدولِ «حرف | شرط | صدا | مثال ...» (فقط زبان‌هایی که داده‌اش را دارند)
+///  ۲) جدولِ «همه‌ی قاعده‌ها» که خودکار از قاعده‌های هر زبان ساخته می‌شود.
+/// هم در صفحه‌ی «تلفظ و قاعده‌ها» و هم داخلِ صفحه‌ی یک‌جای هر زبان استفاده می‌شود.
+class PronLangTables extends ConsumerWidget {
+  final PLang lang;
+  const PronLangTables({super.key, required this.lang});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final c = context.appColors;
+    final ui = Localizations.localeOf(context).languageCode;
     final native = ref.watch(languageSelectionProvider).native;
     final textDir = dirOf(lang.lang);
-
-    Widget rule(PRule r) => HopeCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                decoration: BoxDecoration(
-                  color: c.gold.withOpacity(0.15),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Directionality(
-                  textDirection: textDir,
-                  child: Text(r.letters,
-                      style: TextStyle(
-                          color: c.ink, fontSize: 20, fontWeight: FontWeight.w800)),
-                ),
-              ),
-              const SizedBox(height: 10),
-              if (ui == 'fa' && r.fa != null)
-                Text(r.fa!,
-                    style: TextStyle(color: c.ink, fontSize: 14, height: 1.8))
-              else
-                TrText(r.en,
-                    to: native,
-                    style: TextStyle(color: c.ink, fontSize: 14, height: 1.6)),
-              const SizedBox(height: 8),
-              for (final e in r.ex)
-                InkWell(
-                  borderRadius: BorderRadius.circular(10),
-                  onTap: () => alphaSpeak(ref, e.w, lang.lang),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 6),
-                    child: Row(children: [
-                      Icon(Icons.volume_up_rounded, color: c.teal, size: 22),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Directionality(
-                              textDirection: textDir,
-                              child: Text(e.w,
-                                  style: TextStyle(
-                                      color: c.ink,
-                                      fontSize: 17,
-                                      fontWeight: FontWeight.w700)),
-                            ),
-                            for (final b in [wordBreakdown(lang.lang, e.w, e.ipa)]
-                                .whereType<String>())
-                              Directionality(
-                                textDirection: textDir,
-                                child: Padding(
-                                  padding: const EdgeInsets.only(top: 2, bottom: 2),
-                                  child: Text(b,
-                                      style: TextStyle(
-                                          color: c.teal, fontSize: 14, height: 1.5)),
-                                ),
-                              ),
-                            Text(e.ipa,
-                                textDirection: TextDirection.ltr,
-                                style: TextStyle(color: c.inkSoft, fontSize: 13)),
-                            if (e.gloss.isNotEmpty)
-                              TrText(e.gloss,
-                                  to: native,
-                                  style: TextStyle(color: c.inkSoft, fontSize: 12)),
-                          ],
-                        ),
-                      ),
-                    ]),
-                  ),
-                ),
-            ],
-          ),
-        );
+    final fa = ui == 'fa';
 
     // 📋 جدولِ قواعدِ تلفظ: حرف | شرط | صدا | مثال | معنی | توضیح ساده برای کاربر
     Widget table(List<PTRow> rows) {
       final note = kPronTableNotes[lang.lang];
-      final fa = ui == 'fa';
       return HopeCard(
         padding: const EdgeInsets.all(12),
         borderColor: c.gold,
@@ -224,32 +185,116 @@ class PronunciationLangPage extends ConsumerWidget {
       );
     }
 
-    return Scaffold(
-      backgroundColor: c.paper,
-      appBar: AppBar(
-        backgroundColor: c.headerFrom,
-        foregroundColor: c.headerText,
-        title: Text(langDisplayName(context, lang.lang)),
-      ),
-      body: Directionality(
-        textDirection: uiContentDirection(context),
-        child: ListView(
-          padding: EdgeInsets.fromLTRB(
-              16, 16, 16, 32 + MediaQuery.of(context).padding.bottom),
+    // 📋 جدولِ همه‌ی قاعده‌ها: حرف | قاعده | مثال‌ها (کلمه + تلفظ + معنی)
+    Widget examples(PRule r) => Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Text(AlphaI18n.t(ui, 'pronHint'),
-                style: TextStyle(color: c.inkSoft, fontSize: 13, height: 1.7)),
-            if (kPronTables[lang.lang] != null) ...[
-              const SizedBox(height: 12),
-              table(kPronTables[lang.lang]!),
-            ],
-            for (final r in lang.rules) ...[
-              const SizedBox(height: 12),
-              rule(r),
-            ],
+            for (final e in r.ex)
+              InkWell(
+                borderRadius: BorderRadius.circular(8),
+                onTap: () => alphaSpeak(ref, e.w, lang.lang),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(Icons.volume_up_rounded, color: c.teal, size: 18),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Directionality(
+                              textDirection: textDir,
+                              child: Text(e.w,
+                                  style: TextStyle(
+                                      color: c.ink,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w800)),
+                            ),
+                            for (final b in [wordBreakdown(lang.lang, e.w, e.ipa)]
+                                .whereType<String>())
+                              Directionality(
+                                textDirection: textDir,
+                                child: Text(b,
+                                    style: TextStyle(
+                                        color: c.teal,
+                                        fontSize: 12.5,
+                                        height: 1.4)),
+                              ),
+                            Text(e.ipa,
+                                textDirection: TextDirection.ltr,
+                                style: TextStyle(
+                                    color: c.gold,
+                                    fontSize: 12.5,
+                                    fontWeight: FontWeight.w700)),
+                            if (e.gloss.isNotEmpty)
+                              TrText(e.gloss,
+                                  to: native,
+                                  style: TextStyle(
+                                      color: c.inkSoft, fontSize: 12)),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
           ],
-        ),
-      ),
+        );
+
+    Widget rulesTable() => HopeCard(
+          padding: const EdgeInsets.all(12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(fa ? 'همه‌ی قاعده‌های تلفظ' : 'All pronunciation rules',
+                  style: TextStyle(
+                      color: c.ink, fontSize: 15, fontWeight: FontWeight.w800)),
+              const SizedBox(height: 2),
+              Text(AlphaI18n.t(ui, 'pronHint'),
+                  style: TextStyle(color: c.inkSoft, fontSize: 12)),
+              const SizedBox(height: 8),
+              AlphaTable(
+                headers: [
+                  fa ? 'حرف' : 'Letters',
+                  fa ? 'قاعده' : 'Rule',
+                  fa ? 'مثال‌ها (بزن تا بشنوی)' : 'Examples (tap to hear)',
+                ],
+                flex: const [1.3, 3.2, 4.4],
+                minWidth: 540,
+                rows: [
+                  for (final r in lang.rules)
+                    [
+                      ATCell(r.letters,
+                          ltr: true, size: 15, bold: true, color: c.gold),
+                      ATCell('',
+                          widget: (fa && r.fa != null)
+                              ? Text(r.fa!,
+                                  style: TextStyle(
+                                      color: c.ink, fontSize: 12.5, height: 1.7))
+                              : TrText(r.en,
+                                  to: native,
+                                  style: TextStyle(
+                                      color: c.ink, fontSize: 12.5, height: 1.6))),
+                      ATCell('', widget: examples(r)),
+                    ],
+                ],
+              ),
+            ],
+          ),
+        );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (kPronTables[lang.lang] != null) ...[
+          table(kPronTables[lang.lang]!),
+          const SizedBox(height: 12),
+        ],
+        if (lang.rules.isNotEmpty) rulesTable(),
+      ],
     );
   }
 }

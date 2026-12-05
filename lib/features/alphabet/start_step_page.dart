@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/providers/language_selection_provider.dart';
 import '../../core/theme/app_theme_colors.dart';
 import '../tabs/_hope_panel.dart' show HopeCard, uiContentDirection;
 import 'alphabet_data.dart';
@@ -143,27 +144,7 @@ class _Block extends ConsumerWidget {
           ),
         );
       case PKind.audio:
-        return HopeCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(block.head(ui),
-                  style: TextStyle(
-                      color: c.ink, fontSize: 15, fontWeight: FontWeight.w800)),
-              const SizedBox(height: 2),
-              Text(AlphaI18n.t(ui, 'tapToHear'),
-                  style: TextStyle(color: c.inkSoft, fontSize: 12)),
-              if (block.body(ui).isNotEmpty) ...[
-                const SizedBox(height: 6),
-                Text(block.body(ui),
-                    style:
-                        TextStyle(color: c.inkSoft, fontSize: 12.5, height: 1.7)),
-              ],
-              const SizedBox(height: 6),
-              for (final it in block.items) _AudioRow(item: it, ui: ui),
-            ],
-          ),
-        );
+        return _AudioTable(block: block, ui: ui);
       case PKind.tones:
         return const _ToneDiagram();
       case PKind.toneQuiz:
@@ -178,30 +159,14 @@ class _Block extends ConsumerWidget {
           if (x.id == block.ref) s = x;
         }
         if (s == null) return const SizedBox.shrink();
-        final script = s;
-        return _LinkButton(
-          icon: Icons.translate_rounded,
-          text: block.body(ui),
-          onTap: () => Navigator.of(context, rootNavigator: true).push(
-            MaterialPageRoute<void>(
-                builder: (_) => AlphabetScriptPage(script: script)),
-          ),
-        );
+        return _ScriptTable(script: s, ui: ui);
       case PKind.rules:
         PLang? p;
         for (final x in kPronLangs) {
           if (x.lang == block.ref) p = x;
         }
         if (p == null) return const SizedBox.shrink();
-        final pl = p;
-        return _LinkButton(
-          icon: Icons.record_voice_over_rounded,
-          text: block.body(ui),
-          onTap: () => Navigator.of(context, rootNavigator: true).push(
-            MaterialPageRoute<void>(
-                builder: (_) => PronunciationLangPage(lang: pl)),
-          ),
-        );
+        return PronLangTables(lang: p);
     }
   }
 }
@@ -241,63 +206,188 @@ class _LinkButton extends StatelessWidget {
   }
 }
 
-class _AudioRow extends ConsumerWidget {
-  final PItem item;
+/// سلولِ «نماد/کلمه» با آیکنِ بلندگو؛ برای زبان‌های راست‌به‌چپ جهتِ متن درست می‌ماند.
+ATCell _symbolCell(
+    WidgetRef ref, Color ink, String text, String lang, double size,
+    {String sub = '', String? say}) {
+  void speak() => alphaSpeak(ref, say ?? text, lang);
+  if (dirOf(lang) == TextDirection.rtl) {
+    return ATCell('',
+        speaker: true,
+        sub: sub,
+        onTap: speak,
+        widget: Directionality(
+          textDirection: TextDirection.rtl,
+          child: Text(text,
+              style: TextStyle(
+                  color: ink,
+                  fontSize: size,
+                  height: 1.5,
+                  fontWeight: FontWeight.w800)),
+        ));
+  }
+  return ATCell(text,
+      ltr: true,
+      size: size,
+      bold: true,
+      speaker: true,
+      sub: sub,
+      onTap: speak);
+}
+
+// ───────────────────────── جدولِ بلوکِ «بشنو» ─────────────────────────
+// ستون‌ها: متن | خوانش | معنی | توضیح. ستونی که در همه‌ی ردیف‌ها خالی است نمایش داده نمی‌شود.
+
+class _AudioTable extends ConsumerWidget {
+  final PBlock block;
   final String ui;
-  const _AudioRow({required this.item, required this.ui});
+  const _AudioTable({required this.block, required this.ui});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.appColors;
-    // زبانِ TTS از روی نمونه‌ها تعیین نمی‌شود؛ صفحه‌ی قدم زبانِ مسیر را از StartLangScope می‌گیرد
     final lang = StartLangScope.of(context);
-    final tip = ui == 'fa' ? item.tipFa : item.tipEn;
-    final meaning = ui == 'fa' ? item.fa : item.en;
-    return InkWell(
-      borderRadius: BorderRadius.circular(10),
-      onTap: () => alphaSpeak(ref, item.text, lang),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 7),
-        child: Row(children: [
-          Icon(Icons.volume_up_rounded, color: c.teal, size: 24),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(children: [
-                  Directionality(
-                    textDirection: dirOf(lang),
-                    child: Text(item.text,
-                        style: TextStyle(
-                            color: c.ink,
-                            fontSize: 22,
-                            fontWeight: FontWeight.w700)),
-                  ),
-                  const SizedBox(width: 10),
-                  Flexible(
-                    child: Text(item.roman,
-                        textDirection: TextDirection.ltr,
-                        style: TextStyle(
-                            color: c.gold,
-                            fontSize: 15,
-                            fontWeight: FontWeight.w700)),
-                  ),
-                ]),
-                if (meaning.isNotEmpty)
-                  Text(meaning,
-                      style: TextStyle(color: c.inkSoft, fontSize: 12.5)),
-                if (tip.isNotEmpty)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 2),
-                    child: Text(tip,
-                        style: TextStyle(
-                            color: c.teal, fontSize: 13, height: 1.5)),
-                  ),
-              ],
+    final fa = ui == 'fa';
+    final items = block.items;
+    String meaning(PItem e) => fa ? e.fa : e.en;
+    String tip(PItem e) => fa ? e.tipFa : e.tipEn;
+    final hasRoman = items.any((e) => e.roman.isNotEmpty);
+    final hasMeaning = items.any((e) => meaning(e).isNotEmpty);
+    final hasTip = items.any((e) => tip(e).isNotEmpty);
+
+    final headers = <String>[
+      fa ? 'متن' : 'Text',
+      if (hasRoman) fa ? 'خوانش' : 'Reading',
+      if (hasMeaning) fa ? 'معنی' : 'Meaning',
+      if (hasTip) fa ? 'توضیح ساده برای کاربر' : 'Simple explanation',
+    ];
+    final flex = <double>[
+      1.8,
+      if (hasRoman) 1.8,
+      if (hasMeaning) 1.8,
+      if (hasTip) 4,
+    ];
+    final minWidth = 150.0 + (headers.length - 1) * 120.0;
+
+    return HopeCard(
+      padding: const EdgeInsets.all(12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(block.head(ui),
+              style: TextStyle(
+                  color: c.ink, fontSize: 15, fontWeight: FontWeight.w800)),
+          const SizedBox(height: 2),
+          Text(AlphaI18n.t(ui, 'tapToHear'),
+              style: TextStyle(color: c.inkSoft, fontSize: 12)),
+          if (block.body(ui).isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Text(block.body(ui),
+                style: TextStyle(color: c.inkSoft, fontSize: 12.5, height: 1.7)),
+          ],
+          const SizedBox(height: 8),
+          AlphaTable(
+            headers: headers,
+            flex: flex,
+            minWidth: minWidth,
+            rows: [
+              for (final it in items)
+                [
+                  _symbolCell(ref, c.ink, it.text, lang, 20),
+                  if (hasRoman)
+                    ATCell(it.roman,
+                        ltr: true, size: 14, bold: true, color: c.gold),
+                  if (hasMeaning) ATCell(meaning(it), size: 13),
+                  if (hasTip) ATCell(tip(it), size: 12.5),
+                ],
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ───────────────────────── جدولِ حرف‌های یک خط ─────────────────────────
+// برای هر گروهِ حرف‌ها یک جدول: حرف | خوانش | کلمه‌ی نمونه | معنی. پایینش دکمه‌ی تمرین‌ها.
+
+class _ScriptTable extends ConsumerWidget {
+  final AScript script;
+  final String ui;
+  const _ScriptTable({required this.script, required this.ui});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final c = context.appColors;
+    final fa = ui == 'fa';
+    final native = ref.watch(languageSelectionProvider).native;
+
+    Widget group(AGroup g) {
+      final hasWord = g.chars.any((x) => x.hasWord);
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(top: 12, bottom: 6),
+            child: Text(g.title(ui),
+                style: TextStyle(
+                    color: c.inkSoft, fontSize: 13, fontWeight: FontWeight.w700)),
+          ),
+          AlphaTable(
+            headers: [
+              fa ? 'حرف' : 'Letter',
+              fa ? 'خوانش' : 'Sound',
+              if (hasWord) fa ? 'کلمه‌ی نمونه' : 'Example word',
+              if (hasWord) fa ? 'معنی' : 'Meaning',
+            ],
+            flex: [1.4, 1.4, if (hasWord) 2.4, if (hasWord) 2],
+            minWidth: hasWord ? 440 : 260,
+            rows: [
+              for (final ch in g.chars)
+                [
+                  _symbolCell(ref, c.ink, ch.g, script.lang, 24, say: ch.say),
+                  ATCell(ch.r, ltr: true, size: 14, bold: true, color: c.gold),
+                  if (hasWord)
+                    ch.hasWord
+                        ? _symbolCell(ref, c.ink, ch.w!, script.lang, 17,
+                            sub: ch.wr ?? '')
+                        : const ATCell(''),
+                  if (hasWord)
+                    ch.hasWord && (ch.we ?? '').isNotEmpty
+                        ? ATCell('',
+                            widget: TrText(ch.we!,
+                                to: native,
+                                style: TextStyle(color: c.ink, fontSize: 12.5)))
+                        : const ATCell(''),
+                ],
+            ],
+          ),
+        ],
+      );
+    }
+
+    return HopeCard(
+      padding: const EdgeInsets.all(12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(script.name(ui),
+              style: TextStyle(
+                  color: c.ink, fontSize: 15, fontWeight: FontWeight.w800)),
+          const SizedBox(height: 2),
+          Text(AlphaI18n.t(ui, 'tapToHear'),
+              style: TextStyle(color: c.inkSoft, fontSize: 12)),
+          for (final g in script.groups) group(g),
+          const SizedBox(height: 12),
+          _LinkButton(
+            icon: Icons.translate_rounded,
+            text: '${AlphaI18n.t(ui, 'practice')}: ${script.name(ui)}',
+            onTap: () => Navigator.of(context, rootNavigator: true).push(
+              MaterialPageRoute<void>(
+                  builder: (_) => AlphabetScriptPage(script: script)),
             ),
           ),
-        ]),
+        ],
       ),
     );
   }
@@ -594,16 +684,52 @@ class _ItemTable extends ConsumerWidget {
   final String ui;
   const _ItemTable({required this.block, required this.ui});
 
+  /// فهرستِ کاراکترهای تک‌حرفیِ یک مسیر (برای ستونِ «ساختار» در جدولِ کلمه‌ها).
+  static final Map<String, Map<String, PItem>> _charCache = {};
+  static Map<String, PItem> _chars(String lang) {
+    return _charCache.putIfAbsent(lang, () {
+      final out = <String, PItem>{};
+      for (final st in pathFor(lang)) {
+        for (final b in st.blocks) {
+          for (final it in b.items) {
+            if (it.text.runes.length == 1 && !out.containsKey(it.text)) {
+              out[it.text] = it;
+            }
+          }
+        }
+      }
+      return out;
+    });
+  }
+
+  /// «火 (آتش) + 车 (وسیله)»؛ اگر یکی از کاراکترها پیدا نشد، خالی برمی‌گردد.
+  static String _structure(String lang, PItem w, bool fa) {
+    final idx = _chars(lang);
+    final parts = <String>[];
+    for (final r in w.text.runes) {
+      final ch = String.fromCharCode(r);
+      final it = idx[ch];
+      if (it == null) return '';
+      parts.add('$ch (${fa ? it.fa : it.en})');
+    }
+    return parts.length < 2 ? '' : parts.join(' + ');
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.appColors;
     final lang = StartLangScope.of(context);
     final isWord = block.ref == 'word';
     final fa = ui == 'fa';
+    final structure = <String>[
+      if (isWord) for (final it in block.items) _structure(lang, it, fa),
+    ];
+    final hasStructure = structure.any((e) => e.isNotEmpty);
     final headers = [
       fa ? (isWord ? 'کلمه' : 'کاراکتر') : (isWord ? 'Word' : 'Character'),
       fa ? 'پین‌یین' : 'Pinyin',
       fa ? 'معنی' : 'Meaning',
+      if (hasStructure) fa ? 'ساختار (کاراکتر ۱ + کاراکتر ۲)' : 'Structure (char 1 + char 2)',
       fa ? 'توضیح ساده برای کاربر' : 'Simple explanation',
     ];
     return HopeCard(
@@ -620,21 +746,23 @@ class _ItemTable extends ConsumerWidget {
           const SizedBox(height: 8),
           AlphaTable(
             headers: headers,
-            flex: const [1.5, 1.4, 1.6, 4],
-            minWidth: 470,
+            flex: [1.5, 1.4, 1.6, if (hasStructure) 2.4, 4],
+            minWidth: hasStructure ? 600 : 470,
             rows: [
-              for (final it in block.items)
+              for (var i = 0; i < block.items.length; i++)
                 [
-                  ATCell(it.text,
+                  ATCell(block.items[i].text,
                       ltr: true,
                       size: isWord ? 20 : 24,
                       bold: true,
                       speaker: true,
-                      onTap: () => alphaSpeak(ref, it.text, lang)),
-                  ATCell(it.roman,
+                      onTap: () => alphaSpeak(ref, block.items[i].text, lang)),
+                  ATCell(block.items[i].roman,
                       ltr: true, size: 14, bold: true, color: c.gold),
-                  ATCell(fa ? it.fa : it.en, size: 13),
-                  ATCell(fa ? it.tipFa : it.tipEn, size: 12.5),
+                  ATCell(fa ? block.items[i].fa : block.items[i].en, size: 13),
+                  if (hasStructure) ATCell(structure[i], size: 12.5),
+                  ATCell(fa ? block.items[i].tipFa : block.items[i].tipEn,
+                      size: 12.5),
                 ],
             ],
           ),
@@ -644,6 +772,50 @@ class _ItemTable extends ConsumerWidget {
   }
 }
 
+// ───────────────────────── صفحه‌ی یک‌جای هر زبان ─────────────────────────
+// همه‌ی قدم‌های یک زبان پشتِ هم، بدونِ قدم‌به‌قدم و بدونِ «انجام شد»؛ هر چیز که جدول می‌شود، جدول است.
+
+/// عنوان‌هایی از متن‌های راهنما که فقط به «قدم‌ها» اشاره می‌کنند و در صفحه‌ی یک‌جا معنی ندارند.
+const Set<String> _kStepOnlyTexts = {'The 8-step map', 'The order', 'What next'};
+
+class StartPathContent extends ConsumerWidget {
+  final String lang;
+  const StartPathContent({super.key, required this.lang});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final c = context.appColors;
+    final ui = Localizations.localeOf(context).languageCode;
+    final seenScripts = <String>{};
+    final seenRules = <String>{};
+    final children = <Widget>[];
+
+    for (final step in pathFor(lang)) {
+      final blocks = <Widget>[];
+      for (final b in step.blocks) {
+        if (b.kind == PKind.text && _kStepOnlyTexts.contains(b.headEn)) continue;
+        if (b.kind == PKind.script && !seenScripts.add(b.ref)) continue;
+        if (b.kind == PKind.rules && !seenRules.add(b.ref)) continue;
+        blocks.add(const SizedBox(height: 12));
+        blocks.add(_Block(block: b, ui: ui));
+      }
+      if (blocks.isEmpty) continue;
+      children.add(const SizedBox(height: 22));
+      children.add(Text(step.title(ui),
+          style: TextStyle(
+              color: c.ink, fontSize: 18, fontWeight: FontWeight.w800)));
+      children.addAll(blocks);
+    }
+
+    return StartLangScope(
+      lang: lang,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: children,
+      ),
+    );
+  }
+}
 
 /// کدِ زبانِ مسیر را به ویجت‌های داخلِ قدم می‌رساند (برای پخشِ صدا با زبانِ درست).
 class StartLangScope extends InheritedWidget {

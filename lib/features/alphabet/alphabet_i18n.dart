@@ -57,12 +57,12 @@ class AlphaI18n {
     'hubTab': {'fa': 'الفبا، خط و تلفظ', 'en': 'Script & Sounds'},
     'hubTitle': {'fa': 'الفبا، خط و تلفظ', 'en': 'Script & Sounds'},
     'hubIntro': {
-      'fa': 'از صفر شروع کن. زبانت رو انتخاب کن؛ هر زبان یک مسیرِ قدم‌به‌قدم داره که خط، صداها و قاعده‌های تلفظ رو به‌ترتیب یادت می‌ده.',
-      'en': 'Start from zero. Pick a language; each one has a step-by-step path that teaches the script, sounds and pronunciation rules in order.',
+      'fa': 'زبانت رو انتخاب کن؛ خط، صداها و همه‌ی قاعده‌های تلفظِ هر زبان یک‌جا و در جدول آماده‌ست.',
+      'en': 'Pick a language; its script, sounds and all pronunciation rules are on one page, in tables.',
     },
     'pathIntro': {
-      'fa': 'قدم‌ها رو از بالا به پایین برو. هر قدم کوتاهه و آخرش «انجام شد» رو می‌زنی.',
-      'en': 'Go through the steps from top to bottom. Each step is short; tap "Done" at the end.',
+      'fa': 'همه‌چیزِ این زبان یک‌جا و در جدول. روی هر ردیف بزن تا صداش رو بشنوی.',
+      'en': 'Everything for this language on one page, in tables. Tap a row to hear it.',
     },
     'stepOf': {'fa': 'قدم {i} از {n}', 'en': 'Step {i} of {n}'},
     'stepsDone': {'fa': '{i} از {n} قدم انجام شده', 'en': '{i} of {n} steps done'},

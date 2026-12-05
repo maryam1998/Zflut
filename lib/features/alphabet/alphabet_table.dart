@@ -12,6 +12,9 @@ class ATCell {
   final String sub; // خطِ کوچکِ زیرِ متن (اختیاری)
   final bool speaker; // آیکنِ بلندگو کنارِ متن
   final VoidCallback? onTap;
+
+  /// ویجتِ دلخواه به‌جای متن (مثلاً متنِ ترجمه‌شونده یا چند مثال زیرِ هم)
+  final Widget? widget;
   const ATCell(
     this.text, {
     this.ltr = false,
@@ -21,6 +24,7 @@ class ATCell {
     this.sub = '',
     this.speaker = false,
     this.onTap,
+    this.widget,
   });
 }
 
@@ -48,13 +52,14 @@ class AlphaTable extends StatelessWidget {
         child: w);
 
     Widget cell(ATCell x) {
-      Widget text = Text(x.text,
-          style: TextStyle(
-              color: x.color ?? c.ink,
-              fontSize: x.size,
-              height: 1.6,
-              fontWeight: x.bold ? FontWeight.w800 : FontWeight.w500));
-      if (x.ltr) {
+      Widget text = x.widget ??
+          Text(x.text,
+              style: TextStyle(
+                  color: x.color ?? c.ink,
+                  fontSize: x.size,
+                  height: 1.6,
+                  fontWeight: x.bold ? FontWeight.w800 : FontWeight.w500));
+      if (x.ltr && x.widget == null) {
         text = Directionality(textDirection: TextDirection.ltr, child: text);
       }
       Widget body = Column(
