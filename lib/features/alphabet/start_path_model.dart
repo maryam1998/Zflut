@@ -12,7 +12,22 @@ class PItem {
       [this.tipFa = '', this.tipEn = '']);
 }
 
-enum PKind { text, audio, tones, toneQuiz, script, rules }
+/// یک کلمهٔ قابل‌ساخت در «موتور ساخت کلمه». واحدها همان کاراکترهای [text] هستند (چپ ← راست).
+/// قاعده برای همهٔ زبان‌ها یکی است: اگر ترکیبِ واحدها در لیستِ کلمه‌ها بود ← درست؛ وگرنه ← «این ترکیب معنی ندارد».
+class PWord {
+  final String text; // مثلاً 火车
+  final String roman; // huǒchē
+  final String fa;
+  final String en;
+
+  /// «توضیح ساده برای کاربر»: چرا این ترکیب این معنی را می‌دهد
+  final String noteFa;
+  final String noteEn;
+  const PWord(this.text, this.roman, this.fa, this.en,
+      [this.noteFa = '', this.noteEn = '']);
+}
+
+enum PKind { text, audio, tones, toneQuiz, script, rules, build }
 
 /// یک بلوکِ محتوا داخلِ صفحه‌ی قدم.
 class PBlock {
@@ -25,13 +40,17 @@ class PBlock {
 
   /// script: شناسه‌ی خط (مثلاً 'hanzi')؛ rules: کدِ زبان (مثلاً 'zh')
   final String ref;
+
+  /// build: کلمه‌های درست (واحدهای سازنده در [items] هستند)
+  final List<PWord> words;
   const PBlock._(this.kind,
       {this.headFa = '',
       this.headEn = '',
       this.bodyFa = '',
       this.bodyEn = '',
       this.items = const [],
-      this.ref = ''});
+      this.ref = '',
+      this.words = const []});
 
   const PBlock.text(String headFa, String headEn, String bodyFa, String bodyEn)
       : this._(PKind.text,
@@ -54,6 +73,17 @@ class PBlock {
 
   const PBlock.rules(String lang, String bodyFa, String bodyEn)
       : this._(PKind.rules, ref: lang, bodyFa: bodyFa, bodyEn: bodyEn);
+
+  /// موتورِ ساخت کلمه: [units] کاشی‌های قابل‌انتخاب (شکل + صدا + معنی)، [words] کلمه‌های درست.
+  const PBlock.build(String headFa, String headEn, String bodyFa, String bodyEn,
+      List<PItem> units, List<PWord> words)
+      : this._(PKind.build,
+            headFa: headFa,
+            headEn: headEn,
+            bodyFa: bodyFa,
+            bodyEn: bodyEn,
+            items: units,
+            words: words);
 
   String head(String ui) => ui == 'fa' ? headFa : headEn;
   String body(String ui) => ui == 'fa' ? bodyFa : bodyEn;

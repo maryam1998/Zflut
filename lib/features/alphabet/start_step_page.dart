@@ -167,6 +167,8 @@ class _Block extends ConsumerWidget {
         return const _ToneDiagram();
       case PKind.toneQuiz:
         return const _ToneQuiz();
+      case PKind.build:
+        return _WordBuilder(block: block, ui: ui);
       case PKind.script:
         AScript? s;
         for (final x in kAlphabetScripts) {
@@ -297,6 +299,290 @@ class _AudioRow extends ConsumerWidget {
     );
   }
 }
+
+// ───────────────────────── موتورِ ساخت کلمه ─────────────────────────
+// قاعده (برای همه‌ی زبان‌ها یکی است): کاربر واحدها را از چپ به راست می‌چیند.
+// اگر ترکیب در لیستِ کلمه‌ها بود ← درست (صدا پخش می‌شود)؛ وگرنه ← «این ترکیب معنی ندارد».
+
+const Map<String, Map<String, String>> _kBuildI18n = {
+  'hint': {
+    'fa': 'حالا دو کاراکتر را کنار هم بگذار. کاشی‌ها را از چپ به راست بزن.',
+    'en': 'Tap the tiles in order, left to right, to build a word.',
+  },
+  'one': {
+    'fa': 'یک کاراکتر. کاراکترِ بعدی را اضافه کن.',
+    'en': 'One character. Add the next one.',
+  },
+  'ok': {
+    'fa': 'درسته! این یک کلمه است',
+    'en': 'Correct! This is a word',
+  },
+  'no': {
+    'fa': 'این ترکیب معنی ندارد. دوباره امتحان کن.',
+    'en': 'This combination has no meaning. Try again.',
+  },
+  'found': {
+    'fa': 'کلمه‌های پیدا‌شده',
+    'en': 'Words found',
+  },
+  'undo': {'fa': 'پاک کردنِ آخری', 'en': 'Undo'},
+  'clear': {'fa': 'همه را پاک کن', 'en': 'Clear'},
+  'listen': {'fa': 'بشنو', 'en': 'Listen'},
+  'done': {
+    'fa': 'آفرین! همه‌ی کلمه‌ها را پیدا کردی.',
+    'en': 'Well done! You found every word.',
+  },
+};
+
+String _bt(String ui, String k) =>
+    (_kBuildI18n[k]?[ui] ?? _kBuildI18n[k]?['en'] ?? k);
+
+class _WordBuilder extends ConsumerStatefulWidget {
+  final PBlock block;
+  final String ui;
+  const _WordBuilder({required this.block, required this.ui});
+
+  @override
+  ConsumerState<_WordBuilder> createState() => _WordBuilderState();
+}
+
+class _WordBuilderState extends ConsumerState<_WordBuilder> {
+  final List<PItem> _picked = <PItem>[];
+  final Set<String> _found = <String>{};
+
+  String get _joined => _picked.map((e) => e.text).join();
+
+  PWord? get _hit {
+    if (_picked.length < 2) return null;
+    final t = _joined;
+    for (final w in widget.block.words) {
+      if (w.text == t) return w;
+    }
+    return null;
+  }
+
+  void _add(PItem it) {
+    final lang = StartLangScope.of(context);
+    setState(() => _picked.add(it));
+    final w = _hit;
+    if (w != null) {
+      setState(() => _found.add(w.text));
+      alphaSpeak(ref, w.text, lang);
+    } else if (_picked.length == 1) {
+      alphaSpeak(ref, it.text, lang);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.appColors;
+    final ui = widget.ui;
+    final b = widget.block;
+    final lang = StartLangScope.of(context);
+    final hit = _hit;
+    final bad = _picked.length >= 2 && hit == null;
+    final allDone = b.words.isNotEmpty && _found.length >= b.words.length;
+
+    final Color border = hit != null ? c.teal : (bad ? c.rose : c.cardBorder);
+    final Color fill = hit != null
+        ? c.teal.withOpacity(0.12)
+        : (bad ? c.rose.withOpacity(0.10) : c.surface);
+
+    String status;
+    Color statusColor = c.inkSoft;
+    if (hit != null) {
+      final m = ui == 'fa' ? hit.fa : hit.en;
+      final n = ui == 'fa' ? hit.noteFa : hit.noteEn;
+      status = '${_bt(ui, 'ok')}: ${hit.roman} = $m' + (n.isEmpty ? '' : '\n$n');
+      statusColor = c.teal;
+    } else if (bad) {
+      status = _bt(ui, 'no');
+      statusColor = c.rose;
+    } else if (_picked.length == 1) {
+      final it = _picked.first;
+      final m = ui == 'fa' ? it.fa : it.en;
+      final tp = ui == 'fa' ? it.tipFa : it.tipEn;
+      status = '${it.roman} = $m' +
+          (tp.isEmpty ? '' : '\n$tp') +
+          '\n${_bt(ui, 'one')}';
+    } else {
+      status = _bt(ui, 'hint');
+    }
+
+    return HopeCard(
+      borderColor: c.gold,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(children: [
+            Icon(Icons.extension_rounded, color: c.gold, size: 22),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(b.head(ui),
+                  style: TextStyle(
+                      color: c.ink, fontSize: 15, fontWeight: FontWeight.w800)),
+            ),
+          ]),
+          if (b.body(ui).isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Text(b.body(ui),
+                style: TextStyle(color: c.inkSoft, fontSize: 13, height: 1.8)),
+          ],
+          const SizedBox(height: 12),
+          // جای چیدنِ کلمه (همیشه چپ ← راست)
+          Directionality(
+            textDirection: TextDirection.ltr,
+            child: Container(
+              width: double.infinity,
+              constraints: const BoxConstraints(minHeight: 72),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              decoration: BoxDecoration(
+                color: fill,
+                border: Border.all(color: border, width: 1.5),
+                borderRadius: BorderRadius.circular(14),
+              ),
+              alignment: Alignment.center,
+              child: _picked.isEmpty
+                  ? Icon(Icons.touch_app_rounded,
+                      color: c.inkSoft.withOpacity(0.5), size: 28)
+                  : Text(_joined,
+                      style: TextStyle(
+                          color: c.ink,
+                          fontSize: 38,
+                          fontWeight: FontWeight.w700)),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(status,
+              style: TextStyle(
+                  color: statusColor,
+                  fontSize: 13.5,
+                  height: 1.6,
+                  fontWeight: hit != null || bad
+                      ? FontWeight.w800
+                      : FontWeight.w500)),
+          const SizedBox(height: 10),
+          Directionality(
+            textDirection: TextDirection.ltr,
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final it in b.items)
+                  InkWell(
+                    borderRadius: BorderRadius.circular(12),
+                    onTap: () => _add(it),
+                    child: Container(
+                      width: 72,
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      decoration: BoxDecoration(
+                        color: c.surface,
+                        border: Border.all(color: c.cardBorder),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Column(children: [
+                        Text(it.text,
+                            style: TextStyle(
+                                color: c.ink,
+                                fontSize: 26,
+                                fontWeight: FontWeight.w700)),
+                        Text(it.roman,
+                            style: TextStyle(
+                                color: c.gold,
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w700)),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 4),
+                          child: Text(ui == 'fa' ? it.fa : it.en,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              textAlign: TextAlign.center,
+                              style:
+                                  TextStyle(color: c.inkSoft, fontSize: 11)),
+                        ),
+                      ]),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 10),
+          Row(children: [
+            Expanded(
+              child: OutlinedButton.icon(
+                onPressed: _picked.isEmpty
+                    ? null
+                    : () => setState(() => _picked.removeLast()),
+                icon: const Icon(Icons.backspace_outlined, size: 18),
+                label: Text(_bt(ui, 'undo'),
+                    maxLines: 1, overflow: TextOverflow.ellipsis),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: OutlinedButton.icon(
+                onPressed:
+                    _picked.isEmpty ? null : () => setState(_picked.clear),
+                icon: const Icon(Icons.delete_outline_rounded, size: 18),
+                label: Text(_bt(ui, 'clear'),
+                    maxLines: 1, overflow: TextOverflow.ellipsis),
+              ),
+            ),
+          ]),
+          if (b.words.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Text('${_bt(ui, 'found')}: ${_found.length} / ${b.words.length}',
+                style: TextStyle(
+                    color: c.ink, fontSize: 13, fontWeight: FontWeight.w800)),
+            const SizedBox(height: 6),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final w in b.words)
+                  if (_found.contains(w.text))
+                    InkWell(
+                      borderRadius: BorderRadius.circular(10),
+                      onTap: () => alphaSpeak(ref, w.text, lang),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 6),
+                        decoration: BoxDecoration(
+                          color: c.teal.withOpacity(0.12),
+                          border: Border.all(color: c.teal),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Row(mainAxisSize: MainAxisSize.min, children: [
+                          Icon(Icons.volume_up_rounded,
+                              color: c.teal, size: 16),
+                          const SizedBox(width: 6),
+                          Text(w.text,
+                              style: TextStyle(
+                                  color: c.ink,
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w700)),
+                          const SizedBox(width: 6),
+                          Text(ui == 'fa' ? w.fa : w.en,
+                              style:
+                                  TextStyle(color: c.inkSoft, fontSize: 12)),
+                        ]),
+                      ),
+                    ),
+              ],
+            ),
+            if (allDone) ...[
+              const SizedBox(height: 8),
+              Text(_bt(ui, 'done'),
+                  style: TextStyle(
+                      color: c.teal, fontSize: 13, fontWeight: FontWeight.w800)),
+            ],
+          ],
+        ],
+      ),
+    );
+  }
+}
+
 
 /// کدِ زبانِ مسیر را به ویجت‌های داخلِ قدم می‌رساند (برای پخشِ صدا با زبانِ درست).
 class StartLangScope extends InheritedWidget {
