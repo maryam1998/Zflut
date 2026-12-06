@@ -38,6 +38,7 @@ import '../../core/tts/voice_slots.dart';
 import '../shell/widgets/spotlight_tour.dart' show SpotlightTour, TourTarget;
 import 'persona_face_detect.dart';
 import 'photo_talking_face.dart';
+import 'hologram_page.dart';
 import 'self_camera_view.dart';
 
 // ═══════════════════════════════════════════════════════════════════
@@ -5659,6 +5660,16 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                       : const SizedBox.shrink(),
                 ),
               ),
+              // 🔮 هولوگرام (هرمِ شیشه‌ای)
+              _circleBtn(
+                icon: Icons.view_in_ar_rounded,
+                tip: _tr(context, 'هولوگرام', 'Hologram'),
+                size: 38,
+                bg: c.gold.withOpacity(0.18),
+                fg: c.gold,
+                onTap: _openHologram,
+              ),
+              const SizedBox(width: 6),
               // 🌐 تغییرِ زبان (فقط در تمرین)
               if (widget.onChangeLang != null) ...[
                 Opacity(
@@ -6540,6 +6551,34 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     });
   }
 
+  /// 🔮 حالتِ هولوگرام (هرمِ شیشه‌ای): چهار نسخه‌ی شخصیت روی صفحه‌ی سیاه؛ تماس/صدا قطع نمی‌شود.
+  void _openHologram() {
+    if (_closed || _ended || !mounted) return;
+    final p = widget.persona;
+    final photo = p.photoFace;
+    Navigator.of(context, rootNavigator: true).push<void>(
+      MaterialPageRoute<void>(
+        fullscreenDialog: true,
+        builder: (_) => HologramPage(
+          fa: _tr(context, 'f', 'e') == 'f',
+          faceBuilder: () => photo != null
+              ? RepaintBoundary(child: _photoFace(photo))
+              : FittedBox(
+                  fit: BoxFit.contain,
+                  child: SizedBox(width: 200, height: 200, child: _avatar()),
+                ),
+          isAlive: () => mounted && !_closed && !_ended,
+          isMuted: () => _muted,
+          onToggleMute: () {
+            if (!mounted) return;
+            setState(() => _muted = !_muted);
+            if (_muted) _stopSpeaking();
+          },
+        ),
+      ),
+    );
+  }
+
   void _openPFull({bool listen = false}) {
     if (_pFull || _closed || _ended || !mounted) return;
     final nav = Navigator.of(context);
@@ -6955,6 +6994,8 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
   List<Widget> _fullExtraBtns() {
     final busy = _phase == _Phase.ringing || _hintLoading;
     return [
+      _fullBtn(Icons.view_in_ar_rounded, _openHologram,
+          tip: _tr(context, 'هولوگرام', 'Hologram')),
       if (widget.onSwapRoles != null)
         _fullBtn(Icons.swap_horiz_rounded, busy ? null : _swapRoles,
             tip: _tr(context, 'جابجایی نقش‌ها', 'Swap roles')),
