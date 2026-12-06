@@ -58,6 +58,8 @@ class _HologramPageState extends State<HologramPage> {
   double _size = 1.0; // ۰٫۴ … ۱٫۰ (اندازه‌ی کلِ چیدمان)
   double _gap = 0.28; // فاصله‌ی وسط (جای هرم) نسبت به ضلعِ کوتاهِ صفحه
   bool _tint = true; // رنگِ آبی-سفیدِ هولوگرافیک
+  double _cut = 0.5; // سطحِ سیاه: پس‌زمینه‌ی تیره‌ی عکس تا این حد → سیاهِ مطلق
+  double _edge = 0.8; // شعاعِ برشِ لبه (۱ = تمامِ کادر)
   bool _panel = false;
   bool _subs = true; // زیرنویسِ زنده
   HologramMode _mode = HologramMode.pyramid;
@@ -112,28 +114,38 @@ class _HologramPageState extends State<HologramPage> {
     super.dispose();
   }
 
-  static const List<double> _gray = <double>[
-    // خاکستری ← آبیِ روشن (R×0.55، G×0.92، B×1.0)
-    0.164, 0.323, 0.063, 0, 0,
-    0.275, 0.540, 0.105, 0, 0,
-    0.299, 0.587, 0.114, 0, 0,
-    0, 0, 0, 1, 0,
-  ];
+  // رنگِ آبی-سفیدِ هولوگرافیک (ضریبِ R/G/B) + «سطحِ سیاه»:
+  // هرچه روشنایی زیرِ _cut باشد دقیقاً 000000 می‌شود (پس‌زمینه‌ی تیره‌ی عکس محو می‌شود)،
+  // و بالاتر از آن کشیده می‌شود تا چهره روشن بماند.
+  List<double> _matrix() {
+    final k = 1.0 / (1.0 - _cut);
+    final o = -_cut * k * 255.0;
+    if (_tint) {
+      const tr = 0.55, tg = 0.92, tb = 1.0;
+      List<double> row(double t) =>
+          [0.299 * t * k, 0.587 * t * k, 0.114 * t * k, 0, t * o];
+      return <double>[...row(tr), ...row(tg), ...row(tb), 0, 0, 0, 1, 0];
+    }
+    return <double>[
+      k, 0, 0, 0, o, //
+      0, k, 0, 0, o,
+      0, 0, k, 0, o,
+      0, 0, 0, 1, 0,
+    ];
+  }
 
   Widget _copy(double s, int quarterTurns, {double? angle}) {
     Widget f = SizedBox(width: s, height: s, child: widget.faceBuilder());
     // لبه‌ها نرم محو می‌شوند تا پس‌زمینه‌ی عکس با سیاهیِ صفحه یکی شود
     f = ShaderMask(
       blendMode: BlendMode.dstIn,
-      shaderCallback: (r) => const RadialGradient(
-        colors: [Colors.white, Colors.white, Color(0x00FFFFFF)],
-        stops: [0.0, 0.58, 0.98],
+      shaderCallback: (r) => RadialGradient(
+        colors: const [Colors.white, Colors.white, Color(0x00FFFFFF)],
+        stops: [0.0, _edge * 0.82, _edge],
       ).createShader(r),
       child: f,
     );
-    if (_tint) {
-      f = ColorFiltered(colorFilter: const ColorFilter.matrix(_gray), child: f);
-    }
+    f = ColorFiltered(colorFilter: ColorFilter.matrix(_matrix()), child: f);
     return RepaintBoundary(
       child: angle != null
           ? Transform.rotate(angle: angle, child: f)
@@ -362,6 +374,10 @@ class _HologramPageState extends State<HologramPage> {
                 0.1,
                 0.6,
                 (x) => _gap = x),
+            row(fa ? 'سیاهیِ پس‌زمینه' : 'Black level', _cut, 0.0, 0.85,
+                (x) => _cut = x),
+            row(fa ? 'برشِ لبه' : 'Edge crop', _edge, 0.5, 1.0,
+                (x) => _edge = x),
             if (_mode == HologramMode.cylinder)
               Row(
                 children: [
