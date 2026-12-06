@@ -42,6 +42,7 @@ class StartHubPage extends ConsumerWidget {
               const SizedBox(height: 12),
               _LangRow(
                 lang: l,
+                ui: ui,
                 mine: targets.contains(l),
               ),
             ],
@@ -54,9 +55,11 @@ class StartHubPage extends ConsumerWidget {
 
 class _LangRow extends StatelessWidget {
   final String lang;
+  final String ui;
   final bool mine;
   const _LangRow({
     required this.lang,
+    required this.ui,
     required this.mine,
   });
 
@@ -78,10 +81,24 @@ class _LangRow extends StatelessWidget {
                 Text(langDisplayName(context, lang),
                     style: TextStyle(
                         color: c.ink, fontSize: 16, fontWeight: FontWeight.w800)),
+                const SizedBox(height: 3),
+                Text(AlphaI18n.t(ui, 'hubRowDesc'),
+                    style: TextStyle(color: c.inkSoft, fontSize: 12.5)),
               ],
             ),
           ),
-          Icon(Icons.chevron_right_rounded, color: c.inkSoft),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+            decoration: BoxDecoration(
+              color: c.gold,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Text(AlphaI18n.t(ui, 'startBtn'),
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800)),
+          ),
         ]),
       ),
     );

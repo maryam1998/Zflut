@@ -134,7 +134,7 @@ class PronLangTables extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(fa ? 'جدولِ قواعدِ تلفظ' : 'Pronunciation table',
+            Text(fa ? 'جدولِ تلفظ' : 'Pronunciation table',
                 style: TextStyle(
                     color: c.ink, fontSize: 15, fontWeight: FontWeight.w800)),
             const SizedBox(height: 2),
@@ -144,11 +144,11 @@ class PronLangTables extends ConsumerWidget {
             AlphaTable(
               headers: [
                 fa ? 'حرف' : 'Letter',
-                fa ? 'شرط' : 'Condition',
-                fa ? 'صدا' : 'Sound',
+                AlphaI18n.t(ui, 'ruleWhen'),
+                AlphaI18n.t(ui, 'ruleSound'),
                 fa ? 'مثال' : 'Example',
-                fa ? 'معنی' : 'Meaning',
-                fa ? 'توضیح ساده برای کاربر' : 'Simple explanation',
+                AlphaI18n.t(ui, 'ruleMeaning'),
+                AlphaI18n.t(ui, 'ruleWhy'),
               ],
               flex: const [1.1, 2.4, 1.6, 1.7, 1.7, 4],
               minWidth: 640,
@@ -249,7 +249,7 @@ class PronLangTables extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(fa ? 'همه‌ی قاعده‌های تلفظ' : 'All pronunciation rules',
+              Text(fa ? 'جدولِ قانون‌های صدا' : 'Sound rules table',
                   style: TextStyle(
                       color: c.ink, fontSize: 15, fontWeight: FontWeight.w800)),
               const SizedBox(height: 2),
@@ -259,7 +259,7 @@ class PronLangTables extends ConsumerWidget {
               AlphaTable(
                 headers: [
                   fa ? 'حرف' : 'Letters',
-                  fa ? 'قاعده' : 'Rule',
+                  fa ? 'قانون صدا' : 'Sound rule',
                   fa ? 'مثال‌ها (بزن تا بشنوی)' : 'Examples (tap to hear)',
                 ],
                 flex: const [1.3, 3.2, 4.4],
@@ -274,7 +274,7 @@ class PronLangTables extends ConsumerWidget {
                               ? Text(r.fa!,
                                   style: TextStyle(
                                       color: c.ink, fontSize: 12.5, height: 1.7))
-                              : TrText(r.en,
+                              : TrText(protectLetters(r.en),
                                   to: native,
                                   style: TextStyle(
                                       color: c.ink, fontSize: 12.5, height: 1.6))),
@@ -286,15 +286,60 @@ class PronLangTables extends ConsumerWidget {
           ),
         );
 
+    final intro = kPronIntro[lang.lang];
+    final introText = intro != null
+        ? (fa ? intro.$1 : intro.$2)
+        : (fa
+            ? 'در این زبان، بعضی حروف بسته به جایشان در کلمه صدای متفاوتی می‌دهند. در جدولِ پایین ببین چرا.'
+            : 'In this language, some letters make different sounds depending on where they are in a word. See why in the table below.');
+
+    Widget knowCard() => HopeCard(
+          borderColor: c.gold,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(children: [
+                Icon(Icons.lightbulb_outline_rounded, color: c.gold, size: 20),
+                const SizedBox(width: 8),
+                Text(AlphaI18n.t(ui, 'knowTitle'),
+                    style: TextStyle(
+                        color: c.ink, fontSize: 14, fontWeight: FontWeight.w800)),
+              ]),
+              const SizedBox(height: 6),
+              for (var i = 1; i <= 4; i++)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 2),
+                  child: Text('${fa ? ['۱', '۲', '۳', '۴'][i - 1] : '$i'}. ${AlphaI18n.t(ui, 'know$i')}',
+                      style: TextStyle(
+                          color: c.inkSoft, fontSize: 13, height: 1.7)),
+                ),
+            ],
+          ),
+        );
+
+    // فقط یک جدول: اگر جدولِ دستیِ زبان هست همان؛ وگرنه جدولِ خودکارِ قانون‌های صدا.
+    final Widget? main = kPronTables[lang.lang] != null
+        ? table(kPronTables[lang.lang]!)
+        : (lang.rules.isNotEmpty ? rulesTable() : null);
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (kPronTables[lang.lang] != null) ...[
-          table(kPronTables[lang.lang]!),
+        Text(introText,
+            style: TextStyle(color: c.ink, fontSize: 14, height: 1.9)),
+        const SizedBox(height: 10),
+        knowCard(),
+        if (main != null) ...[
           const SizedBox(height: 12),
+          main,
         ],
-        if (lang.rules.isNotEmpty) rulesTable(),
       ],
     );
   }
 }
+
+/// حرف‌های تکِ داخلِ متنِ انگلیسیِ قانون (مثل i در «e, i, y») را در گیومه می‌گذارد
+/// تا سیستمِ ترجمه آن‌ها را کلمه حساب نکند (مثلاً i ← «من»).
+String protectLetters(String en) => en.replaceAllMapped(
+    RegExp("(?<![A-Za-z_\u2019'\"/])([a-z])(?![A-Za-z_\u2019'\"/])"),
+    (m) => m[1] == 'a' ? m[0]! : '"${m[1]}"');

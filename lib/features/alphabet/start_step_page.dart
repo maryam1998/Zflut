@@ -13,6 +13,7 @@ import 'alphabet_table.dart';
 import 'alphabet_widgets.dart';
 import 'pronunciation_data.dart';
 import 'pronunciation_page.dart';
+import 'start_five_steps.dart';
 import 'start_path_data.dart';
 import 'start_path_progress.dart';
 
@@ -778,6 +779,12 @@ class _ItemTable extends ConsumerWidget {
 /// عنوان‌هایی از متن‌های راهنما که فقط به «قدم‌ها» اشاره می‌کنند و در صفحه‌ی یک‌جا معنی ندارند.
 const Set<String> _kStepOnlyTexts = {'The 8-step map', 'The order', 'What next'};
 
+String _num(String ui, int n) {
+  if (ui != 'fa') return '$n';
+  const d = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+  return '$n'.split('').map((e) => d[int.parse(e)]).join();
+}
+
 class StartPathContent extends ConsumerWidget {
   final String lang;
   const StartPathContent({super.key, required this.lang});
@@ -789,22 +796,39 @@ class StartPathContent extends ConsumerWidget {
     final seenScripts = <String>{};
     final seenRules = <String>{};
     final children = <Widget>[];
+    var n = 0;
 
-    for (final step in pathFor(lang)) {
+    for (final step in fiveSteps(lang)) {
       final blocks = <Widget>[];
+      final pool = <PItem>[];
       for (final b in step.blocks) {
         if (b.kind == PKind.text && _kStepOnlyTexts.contains(b.headEn)) continue;
         if (b.kind == PKind.script && !seenScripts.add(b.ref)) continue;
         if (b.kind == PKind.rules && !seenRules.add(b.ref)) continue;
+        if (b.kind == PKind.audio || b.kind == PKind.table) pool.addAll(b.items);
         blocks.add(const SizedBox(height: 12));
         blocks.add(_Block(block: b, ui: ui));
       }
       if (blocks.isEmpty) continue;
-      children.add(const SizedBox(height: 22));
+      n++;
+      children.add(const SizedBox(height: 26));
+      children.add(Text(AlphaI18n.t(ui, 'stepLabel').replaceAll('{n}', _num(ui, n)),
+          style: TextStyle(
+              color: c.gold, fontSize: 13, fontWeight: FontWeight.w800)));
+      children.add(const SizedBox(height: 2));
       children.add(Text(step.title(ui),
           style: TextStyle(
-              color: c.ink, fontSize: 18, fontWeight: FontWeight.w800)));
+              color: c.ink, fontSize: 20, fontWeight: FontWeight.w800)));
+      children.add(const SizedBox(height: 4));
+      children.add(Text(step.why(ui),
+          style: TextStyle(color: c.inkSoft, fontSize: 13, height: 1.8)));
       children.addAll(blocks);
+      final quiz = _StepQuiz.pool(pool);
+      if (quiz.length >= 3) {
+        children.add(const SizedBox(height: 12));
+        children.add(_StepQuiz(
+            key: ValueKey('quiz|$lang|$n'), items: quiz, listen: n == 1));
+      }
     }
 
     return StartLangScope(
@@ -812,6 +836,227 @@ class StartPathContent extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: children,
+      ),
+    );
+  }
+}
+
+// ───────────────────────── تمرینِ سه‌گزینه‌ای بعد از هر قدم ─────────────────────────
+// از خودِ ردیف‌های جدولِ همان قدم ساخته می‌شود؛ پس برای همه‌ی زبان‌ها کار می‌کند.
+// قدم ۱: صدا را می‌شنوی و یکی از سه متن را انتخاب می‌کنی. قدم‌های دیگر: متن را می‌بینی و
+// معنی (یا اگر معنی نبود، خوانش) را انتخاب می‌کنی.
+
+class _StepQuiz extends ConsumerStatefulWidget {
+  final List<PItem> items;
+  final bool listen;
+  const _StepQuiz({super.key, required this.items, required this.listen});
+
+  /// ردیف‌های یکتا (بر اساس متن) با حداقلِ اطلاعاتِ لازم برای ساختنِ سؤال.
+  static List<PItem> pool(List<PItem> all) {
+    final seen = <String>{};
+    final out = <PItem>[];
+    for (final it in all) {
+      if (it.text.isEmpty || !seen.add(it.text)) continue;
+      out.add(it);
+    }
+    return out;
+  }
+
+  @override
+  ConsumerState<_StepQuiz> createState() => _StepQuizState();
+}
+
+class _StepQuizState extends ConsumerState<_StepQuiz> {
+  final math.Random _rnd = math.Random();
+  late PItem _target;
+  late List<String> _options;
+  late String _answer;
+  late String _kind; // hear | mean | read
+  int? _picked;
+  bool _started = false;
+
+  String _meaning(PItem e, String ui) => ui == 'fa' ? e.fa : e.en;
+
+  void _next(String ui, String lang) {
+    final items = widget.items;
+    String kind;
+    if (widget.listen) {
+      kind = 'hear';
+    } else {
+      final withMeaning = items.where((e) => _meaning(e, ui).isNotEmpty).toList();
+      final distinct = withMeaning.map((e) => _meaning(e, ui)).toSet();
+      kind = distinct.length >= 3 ? 'mean' : 'read';
+    }
+    String valueOf(PItem e) => kind == 'hear'
+        ? e.text
+        : kind == 'mean'
+            ? _meaning(e, ui)
+            : e.roman;
+    final candidates = items.where((e) => valueOf(e).isNotEmpty).toList();
+    final distinctVals = candidates.map(valueOf).toSet();
+    if (distinctVals.length < 3) {
+      setState(() => _started = false);
+      return;
+    }
+    final target = candidates[_rnd.nextInt(candidates.length)];
+    final answer = valueOf(target);
+    final opts = <String>{answer};
+    var guard = 0;
+    while (opts.length < 3 && guard++ < 200) {
+      opts.add(valueOf(candidates[_rnd.nextInt(candidates.length)]));
+    }
+    final list = opts.toList()..shuffle(_rnd);
+    setState(() {
+      _target = target;
+      _answer = answer;
+      _options = list;
+      _kind = kind;
+      _picked = null;
+      _started = true;
+    });
+    if (kind == 'hear') alphaSpeak(ref, target.text, lang);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.appColors;
+    final ui = Localizations.localeOf(context).languageCode;
+    final lang = StartLangScope.of(context);
+    final rtl = dirOf(lang) == TextDirection.rtl;
+
+    Widget bigButton(IconData icon, String label, VoidCallback f) => SizedBox(
+          height: 44,
+          child: ElevatedButton.icon(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: c.gold,
+              foregroundColor: Colors.white,
+              shape:
+                  RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            ),
+            icon: Icon(icon),
+            label: Text(label,
+                style:
+                    const TextStyle(fontSize: 14, fontWeight: FontWeight.w800)),
+            onPressed: f,
+          ),
+        );
+
+    Widget body;
+    if (!_started) {
+      body = bigButton(Icons.play_arrow_rounded, AlphaI18n.t(ui, 'quizStart').replaceAll(RegExp(r'\s*\(.*\)'), ''),
+          () => _next(ui, lang));
+    } else {
+      final String q = AlphaI18n.t(
+          ui, _kind == 'hear' ? 'quizHear' : (_kind == 'mean' ? 'quizMean' : 'quizRead'));
+      Widget option(int i) {
+        final o = _options[i];
+        Color border = c.cardBorder;
+        Color fill = c.surface;
+        if (_picked != null) {
+          if (o == _answer) {
+            border = c.teal;
+            fill = c.teal.withOpacity(0.14);
+          } else if (i == _picked) {
+            border = c.rose;
+            fill = c.rose.withOpacity(0.12);
+          }
+        }
+        final isText = _kind == 'hear';
+        return InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: () {
+            if (_picked != null) return;
+            setState(() => _picked = i);
+          },
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+            decoration: BoxDecoration(
+              color: fill,
+              border: Border.all(color: border, width: 1.5),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            alignment: Alignment.center,
+            child: Directionality(
+              textDirection: (isText && rtl) ? TextDirection.rtl : TextDirection.ltr,
+              child: Text(o,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                      color: c.ink,
+                      fontSize: isText ? 22 : 15,
+                      fontWeight: FontWeight.w800)),
+            ),
+          ),
+        );
+      }
+
+      body = Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (_kind == 'hear')
+            bigButton(Icons.volume_up_rounded, AlphaI18n.t(ui, 'again'),
+                () => alphaSpeak(ref, _target.text, lang))
+          else
+            InkWell(
+              onTap: () => alphaSpeak(ref, _target.text, lang),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                  Icon(Icons.volume_up_rounded, color: c.teal, size: 22),
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Directionality(
+                      textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
+                      child: Text(_target.text,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                              color: c.ink,
+                              fontSize: 28,
+                              fontWeight: FontWeight.w800)),
+                    ),
+                  ),
+                ]),
+              ),
+            ),
+          const SizedBox(height: 8),
+          Text(q,
+              textAlign: TextAlign.center,
+              style: TextStyle(color: c.ink, fontSize: 14)),
+          const SizedBox(height: 8),
+          for (var i = 0; i < _options.length; i++) ...[
+            if (i > 0) const SizedBox(height: 8),
+            option(i),
+          ],
+          if (_picked != null) ...[
+            const SizedBox(height: 10),
+            Text(
+              _options[_picked!] == _answer
+                  ? AlphaI18n.t(ui, 'ok')
+                  : '${AlphaI18n.t(ui, 'no')} $_answer',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                  color: _options[_picked!] == _answer ? c.teal : c.rose,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 8),
+            bigButton(Icons.arrow_forward_rounded, AlphaI18n.t(ui, 'quizNext'),
+                () => _next(ui, lang)),
+          ],
+        ],
+      );
+    }
+
+    return HopeCard(
+      borderColor: c.gold,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(AlphaI18n.t(ui, 'practice'),
+              style: TextStyle(
+                  color: c.ink, fontSize: 15, fontWeight: FontWeight.w800)),
+          const SizedBox(height: 10),
+          body,
+        ],
       ),
     );
   }
