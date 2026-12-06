@@ -120,21 +120,48 @@ class _Step {
 
 const List<_Step> _steps = [
   _Step(
-    'account',
-    Icons.menu_rounded,
-    {'en': 'Menu and settings', 'fa': 'منو و تنظیمات'},
-    {
-      'en': 'Themes, fonts, offline voices, your account and the help center are all here.',
-      'fa': 'تم، فونت، صداهای آفلاین، حساب کاربری و مرکز راهنما اینجاست.',
-    },
-  ),
-  _Step(
     'lang',
     Icons.translate_rounded,
     {'en': 'Your languages', 'fa': 'زبان‌های تو'},
     {
       'en': 'Pick your native language, then tap the circles to choose one or more languages to learn. Translations appear in all of them, side by side.',
       'fa': 'زبان مادری‌ات را انتخاب کن، بعد روی دایره‌ها بزن و یک یا چند زبان برای یادگیری انتخاب کن. ترجمه‌ها به همه‌ی آن زبان‌ها، کنار هم نشان داده می‌شود.',
+    },
+  ),
+  _Step(
+    'dock_live',
+    Icons.translate_rounded,
+    {'en': 'Live translation', 'fa': 'ترجمه‌ی زنده'},
+    {
+      'en': 'Follow the sound of any video, podcast or clip playing on your phone, with translated subtitles in real time. It works on top of any app.\nIn the translation panel:\n🎥 Talk about this video with AI\n💾 Save this session\n↺ Repeat each sentence\n🌓 Panel transparency\n⌄ Minimize the panel',
+      'fa': 'صدای هر ویدیو، پادکست یا کلیپی که روی گوشی پخش می‌شود را همزمان با زیرنویسِ ترجمه‌شده دنبال کن؛ روی هر برنامه‌ای کار می‌کند.\nدر کادرِ ترجمه:\n🎥 بحث درباره‌ی این ویدیو با هوش مصنوعی\n💾 ذخیره‌ی همین جلسه\n↺ تکرارِ هر جمله\n🌓 کم و زیاد کردنِ شفافیتِ کادر\n⌄ کوچک‌کردنِ کادر',
+    },
+  ),
+  _Step(
+    'dock_yt',
+    Icons.smart_display_rounded,
+    {'en': 'YouTube subtitles', 'fa': 'زیرنویس یوتیوب'},
+    {
+      'en': 'Watch YouTube with subtitles in your language and tap any word to save it.\nIn the YouTube panel:\n🎥 Talk about this video with AI\n⏸ Pause / resume the video\n⏮ Play from the start\n🎬🔁 Loop the whole video\n↺ Repeat each sentence\n💾 Save',
+      'fa': 'یوتیوب را با زیرنویس به زبانِ خودت ببین و هر کلمه را بزن و ذخیره کن.\nدر کادرِ یوتیوب:\n🎥 بحث درباره‌ی این ویدیو با هوش مصنوعی\n⏸ مکث و ادامه‌ی ویدیو\n⏮ پخش از اول\n🎬🔁 تکرارِ کلِ ویدیو\n↺ تکرارِ هر جمله\n💾 ذخیره',
+    },
+  ),
+  _Step(
+    'dock_mag',
+    Icons.search_rounded,
+    {'en': 'Magnifier', 'fa': 'ذره‌بین'},
+    {
+      'en': 'Drag the magnifier over anything on your screen: text in any app, a photo, a video or a sign. Its translation and pronunciation appear right away.',
+      'fa': 'ذره‌بین را روی هر چیزِ صفحه‌ی گوشی بکش: متنِ هر برنامه، عکس، ویدیو یا تابلو. ترجمه و تلفظش همان لحظه می‌آید.',
+    },
+  ),
+  _Step(
+    'account',
+    Icons.menu_rounded,
+    {'en': 'Menu and settings', 'fa': 'منو و تنظیمات'},
+    {
+      'en': 'Themes, fonts, offline voices, your account and the help center are all here.',
+      'fa': 'تم، فونت، صداهای آفلاین، حساب کاربری و مرکز راهنما اینجاست.',
     },
   ),
   _Step(
@@ -644,6 +671,13 @@ class SpotlightTour extends ConsumerStatefulWidget {
   /// مرحله‌ی «ابزارهای شناور»: به داک (FeatureDock) می‌گوید باز شود.
   static final ValueNotifier<int> dockExpand = ValueNotifier<int>(0);
 
+  /// true = تور همین الان روی یکی از آیکون‌های داک است؛ داک باز می‌ماند و کارتِ
+  /// معرفیِ خودش کنار می‌رود (تا با کادرِ توضیحاتِ تور روی هم نیفتند).
+  static final ValueNotifier<bool> dockHold = ValueNotifier<bool>(false);
+
+  /// true = یکی از تورها روی صفحه است.
+  static final ValueNotifier<bool> tourActive = ValueNotifier<bool>(false);
+
   /// true = تورِ کارتِ ترجمه در حال نمایش است (کارت در این مدت خودکار بسته نمی‌شود).
   static final ValueNotifier<bool> cardTourActive = ValueNotifier<bool>(false);
   static bool _cardTourRunning = false;
@@ -933,6 +967,7 @@ class _SpotlightTourState extends ConsumerState<SpotlightTour>
     _stepTimer?.cancel();
     _busy = false;
     _demoRunning = false;
+    SpotlightTour.tourActive.value = true;
     _group = group;
     _prev = null;
     _last = null;
@@ -943,6 +978,7 @@ class _SpotlightTourState extends ConsumerState<SpotlightTour>
       // هیچ هدفی روی صفحه نبود (مثلاً هنوز بارگذاری نشده): بی‌سروصدا بسته می‌شود
       // و «دیده شد» ثبت نمی‌شود تا دفعه‌ی بعد دوباره امتحان شود.
       _pulse.stop();
+      SpotlightTour.tourActive.value = false;
       setState(() => _active = false);
     }
   }
@@ -968,7 +1004,7 @@ class _SpotlightTourState extends ConsumerState<SpotlightTour>
       _i = j;
     });
     _move.forward(from: 0);
-    if (_list[j].id == 'dock') SpotlightTour.dockExpand.value++;
+    if (_list[j].id.startsWith('dock')) SpotlightTour.dockExpand.value++;
     _stepEnter();
   }
 
@@ -1031,12 +1067,14 @@ class _SpotlightTourState extends ConsumerState<SpotlightTour>
 
   void _stepEnter() {
     final id = _list[_i].id;
+    SpotlightTour.dockHold.value = _group == 'main' && id.startsWith('dock_');
     if (_group == 'main' && id == 'lang') _langDemoStart();
     if (_group == 'conv' && id == 'cv_word') _selectDemoStart(false);
     if (_group == 'conv' && id == 'cv_phrase') _selectDemoStart(true);
   }
 
   void _stepLeave() {
+    SpotlightTour.dockHold.value = false;
     _langDemoStop();
     _selectDemoCancel();
   }
@@ -1188,6 +1226,7 @@ class _SpotlightTourState extends ConsumerState<SpotlightTour>
     _pulse.stop();
     _busy = false;
     _demoRunning = false;
+    SpotlightTour.tourActive.value = false;
     if (mounted) setState(() => _active = false);
     if (markSeen && wasMain) _maybeConvAfterMain();
   }
@@ -1254,7 +1293,8 @@ class _SpotlightTourState extends ConsumerState<SpotlightTour>
               final k = Curves.easeOutCubic.transform(_move.value);
               final r = Rect.lerp(_prev ?? cur, cur, k)!;
               final hole = r.inflate(6);
-              final below = hole.center.dy < size.height * 0.5;
+              final place = _placeCard(hole, size, MediaQuery.of(context).padding,
+                  _estCardH(step, t, size.width));
 
               return Stack(
                 children: [
@@ -1272,12 +1312,12 @@ class _SpotlightTourState extends ConsumerState<SpotlightTour>
                   Positioned(
                     left: 16,
                     right: 16,
-                    top: below ? math.max(hole.bottom + 16, 8.0) : null,
-                    bottom:
-                        below ? null : math.max(size.height - hole.top + 16, 8.0),
+                    top: place.top,
+                    bottom: place.bottom,
                     child: Center(
                       child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 420),
+                        constraints:
+                            BoxConstraints(maxWidth: 420, maxHeight: place.maxH),
                         child: AnimatedSwitcher(
                           duration: const Duration(milliseconds: 220),
                           child: _card(c, step, t, lastStep, canBack, key: ValueKey(_i)),
@@ -1326,6 +1366,12 @@ class _SpotlightTourState extends ConsumerState<SpotlightTour>
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+         Flexible(
+          child: SingleChildScrollView(
+           child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
           Row(
             children: [
               Container(
@@ -1385,6 +1431,10 @@ class _SpotlightTourState extends ConsumerState<SpotlightTour>
               ),
             ),
           ],
+            ],
+           ),
+          ),
+         ),
           const SizedBox(height: 10),
           Row(
             children: [
@@ -1424,6 +1474,49 @@ class _SpotlightTourState extends ConsumerState<SpotlightTour>
       ),
     );
   }
+}
+
+/// جایگاهِ کادرِ توضیحات: هرگز روی هدفِ روشن‌شده نمی‌افتد، از صفحه بیرون نمی‌زند و
+/// اگر جا کم بود متنش اسکرول می‌شود. اول سمتی را که جای کافی دارد انتخاب می‌کند.
+class _CardPlace {
+  final double? top;
+  final double? bottom;
+  final double maxH;
+  const _CardPlace(this.top, this.bottom, this.maxH);
+}
+
+_CardPlace _placeCard(Rect hole, Size size, EdgeInsets pad, double needH) {
+  const gap = 26.0; // فاصله از حلقه‌های چشمک‌زن
+  final topLimit = pad.top + 8;
+  final botLimit = pad.bottom + 8;
+  final below = size.height - hole.bottom - gap - botLimit;
+  final above = hole.top - gap - topLimit;
+  var useBelow = hole.center.dy < size.height * 0.5;
+  if (useBelow && below < needH && above > below) useBelow = false;
+  if (!useBelow && above < needH && below > above) useBelow = true;
+  final space = math.max(120.0, useBelow ? below : above);
+  if (useBelow) {
+    return _CardPlace(math.max(hole.bottom + gap, topLimit), null, space);
+  }
+  return _CardPlace(
+      null, math.max(size.height - hole.top + gap, botLimit), space);
+}
+
+/// برآوردِ ارتفاعِ کادرِ توضیحات (برای انتخابِ بالا/پایینِ هدف).
+double _estCardH(_Step step, String Function(Map<String, String>) t, double screenW) {
+  final w = math.min(420.0, screenW - 32) - 32;
+  int lines(String s, double fs) {
+    final cpl = math.max(10, (w / (fs * 0.52)).floor());
+    var n = 0;
+    for (final ln in s.split('\n')) {
+      n += math.max(1, (ln.length / cpl).ceil());
+    }
+    return n;
+  }
+
+  var h = 14 + 38 + 8 + lines(t(step.body), 14) * 14 * 1.65 + 10 + 48 + 10;
+  if (step.hold != null) h += 16 + lines(t(step.hold!), 13.5) * 13.5 * 1.6;
+  return h + 8;
 }
 
 /// مستطیلِ قابل‌دیدنِ یک هدف (برای تورِ کارت).
@@ -1533,7 +1626,6 @@ class _CardTourOverlayState extends ConsumerState<_CardTourOverlay>
       return const SizedBox.shrink();
     }
     final hole = r.inflate(6);
-    final below = hole.center.dy < size.height * 0.5;
     final last = !_hasLater(size);
     final canBack = _canBack(size);
     final shown = widget.steps.indexOf(step) + 1;
@@ -1547,6 +1639,8 @@ class _CardTourOverlayState extends ConsumerState<_CardTourOverlay>
           builder: (context, _) {
             final cur = _rectForId(step.id, size) ?? r;
             final h = cur.inflate(6);
+            final place = _placeCard(h, size, MediaQuery.of(context).padding,
+                _estCardH(step, t, size.width));
             return Stack(
               children: [
                 Positioned.fill(
@@ -1562,11 +1656,12 @@ class _CardTourOverlayState extends ConsumerState<_CardTourOverlay>
                 Positioned(
                   left: 16,
                   right: 16,
-                  top: below ? math.max(h.bottom + 16, 8.0) : null,
-                  bottom: below ? null : math.max(size.height - h.top + 16, 8.0),
+                  top: place.top,
+                  bottom: place.bottom,
                   child: Center(
                     child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 420),
+                      constraints:
+                          BoxConstraints(maxWidth: 420, maxHeight: place.maxH),
                       child: Container(
                         padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
                         decoration: BoxDecoration(
@@ -1584,6 +1679,12 @@ class _CardTourOverlayState extends ConsumerState<_CardTourOverlay>
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
+                           Flexible(
+                            child: SingleChildScrollView(
+                             child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
                             Row(
                               children: [
                                 Container(
@@ -1614,6 +1715,10 @@ class _CardTourOverlayState extends ConsumerState<_CardTourOverlay>
                               style: TextStyle(
                                   color: c.ink, fontSize: 14, height: 1.65),
                             ),
+                              ],
+                             ),
+                            ),
+                           ),
                             const SizedBox(height: 10),
                             Row(
                               children: [

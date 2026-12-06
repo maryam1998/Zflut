@@ -212,6 +212,8 @@ class _FeatureDockState extends ConsumerState<FeatureDock>
     } catch (_) {}
     FeatureDock.hidden.addListener(_onHidden);
     SpotlightTour.dockExpand.addListener(_onTourExpand);
+    SpotlightTour.dockHold.addListener(_onTourHold);
+    SpotlightTour.tourActive.addListener(_onTourActive);
     // کمی بعد از بالا آمدنِ صفحه، تا ورودِ اسلایدی کاملاً دیده شود
     Future<void>.delayed(const Duration(milliseconds: 1200), () {
       if (!mounted) return;
@@ -239,9 +241,40 @@ class _FeatureDockState extends ConsumerState<FeatureDock>
     if (mounted && _supported && _ready && !_expanded) _expand();
   }
 
+  /// تورِ معرفی روی یکی از آیکون‌های داک است: داک باز می‌ماند (خودکار جمع نشود)
+  /// و کارتِ معرفیِ بار اول کنار می‌رود تا با کادرِ توضیحاتِ تور روی هم نیفتند.
+  void _onTourHold() {
+    if (!mounted || !_supported || !_ready) return;
+    if (SpotlightTour.dockHold.value) {
+      _collapseTimer?.cancel();
+      _pulse.stop();
+      _pulse.reset();
+      _markSeen();
+      setState(() {
+        _tip = false;
+        _expanded = true;
+      });
+    } else if (_expanded && !_busy) {
+      _armCollapse(1);
+    }
+  }
+
+  /// با شروعِ هر تور، کارتِ معرفیِ بار اولِ داک بسته می‌شود (زیرِ کادرِ تور نماند).
+  void _onTourActive() {
+    if (!mounted || !_supported || !_ready) return;
+    if (SpotlightTour.tourActive.value &&
+        !SpotlightTour.dockHold.value &&
+        (_tip || _expanded)) {
+      _markSeen();
+      _collapse();
+    }
+  }
+
   @override
   void dispose() {
     if (_supported) {
+      SpotlightTour.dockHold.removeListener(_onTourHold);
+      SpotlightTour.tourActive.removeListener(_onTourActive);
       WidgetsBinding.instance.removeObserver(this);
       FeatureDock.hidden.removeListener(_onHidden);
       SpotlightTour.dockExpand.removeListener(_onTourExpand);
@@ -287,6 +320,7 @@ class _FeatureDockState extends ConsumerState<FeatureDock>
     _collapseTimer?.cancel();
     _collapseTimer = Timer(Duration(seconds: seconds), () {
       if (!mounted || _busy) return;
+      if (SpotlightTour.dockHold.value) return; // تور روی داک است
       _collapse();
     });
   }
@@ -733,13 +767,16 @@ class _FeatureDockState extends ConsumerState<FeatureDock>
                   size: 20, color: c.inkSoft),
             ),
           ),
-          _dockIcon(c, 0, Icons.search_rounded, _s('mag'), _mag, _toggleMag),
+          _dockIcon(c, 0, Icons.search_rounded, _s('mag'), _mag, _toggleMag,
+              tid: 'dock_mag'),
           const SizedBox(height: 6),
           _dockIcon(
-              c, 1, Icons.translate_rounded, _s('live'), _live, _toggleLive),
+              c, 1, Icons.translate_rounded, _s('live'), _live, _toggleLive,
+              tid: 'dock_live'),
           const SizedBox(height: 6),
           _dockIcon(
-              c, 2, Icons.smart_display_rounded, _s('yt'), _yt, _toggleYt),
+              c, 2, Icons.smart_display_rounded, _s('yt'), _yt, _toggleYt,
+              tid: 'dock_yt'),
           const SizedBox(height: 4),
         ],
       ),
@@ -762,13 +799,14 @@ class _FeatureDockState extends ConsumerState<FeatureDock>
   }
 
   Widget _dockIcon(AppThemeColorsExt c, int i, IconData icon, String label,
-      bool on, Future<void> Function() onTap) {
+      bool on, Future<void> Function() onTap,
+      {String? tid}) {
     final pop = CurvedAnimation(
       parent: _in,
       curve: Interval(0.35 + i * 0.15, (0.8 + i * 0.1).clamp(0.0, 1.0).toDouble(),
           curve: Curves.elasticOut),
     );
-    return ScaleTransition(
+    final icon0 = ScaleTransition(
       scale: pop,
       child: Tooltip(
         message: label,
@@ -827,6 +865,7 @@ class _FeatureDockState extends ConsumerState<FeatureDock>
         ),
       ),
     );
+    return tid == null ? icon0 : TourTarget(id: tid, child: icon0);
   }
 }
 
