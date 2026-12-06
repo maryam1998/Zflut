@@ -516,7 +516,7 @@ class PaidContent {
   /// آیا این بلاب قبلاً روی گوشی دانلود و کش شده؟ (بدونِ هیچ کارِ شبکه‌ای)
   static Future<bool> hasBlobCache(String key) => _blobCached(key);
 
-  static Future<File> _blobFile(String key) async =
+  static Future<File> _blobFile(String key) async =>
       File('${(await _dir()).path}/${_fileName('blob:$key')}');
 
   static Future<bool> _blobCached(String key) async {
