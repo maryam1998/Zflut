@@ -4,6 +4,7 @@
 // محتوا همان محتوای موجودِ هر زبان است (start_path_data / start_path_langs)؛ اینجا فقط
 // در پنج قدم چیده می‌شود. هیچ داده‌ای در فایل‌های دیگر عوض نشده است.
 import 'start_doc_steps.dart';
+import 'start_doc_steps_ruarfa.dart';
 import 'start_path_data.dart';
 import 'start_path_model.dart';
 
@@ -165,12 +166,15 @@ const Map<int, (String, String, String, String)> _zhTexts = {
 // ───────────────────────── ساختنِ پنج قدم ─────────────────────────
 
 List<PStep> fiveSteps(String lang) {
-  // ژاپنی (۶ قدم)، اسپانیایی (۵ قدم) و کره‌ای (۷ قدم) ، هندی (۸ قدم) و ترکی (۵ قدم): مسیرِ جداگانه طبق فایل‌های متنیِ درس
+  // ژاپنی (۶ قدم)، اسپانیایی (۵ قدم) و کره‌ای (۷ قدم) ، هندی (۸ قدم) و ترکی (۵ قدم)، روسی (۷ قدم)، عربی (۷ قدم) و فارسی (۸ قدم): مسیرِ جداگانه طبق فایل‌های متنیِ درس
   if (lang == 'ja') return jaDocSteps();
   if (lang == 'es') return esDocSteps();
   if (lang == 'ko') return koDocSteps();
   if (lang == 'hi') return hiDocSteps();
   if (lang == 'tr') return trDocSteps();
+  if (lang == 'ru') return ruDocSteps();
+  if (lang == 'ar') return arDocSteps();
+  if (lang == 'fa') return faDocSteps();
   final src = pathFor(lang);
   List<PBlock> t(String id, [_F f = _F.all]) => _take(src, id, f);
   final rules = _firstRules(src);
