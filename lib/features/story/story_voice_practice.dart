@@ -9,6 +9,7 @@ import '../../core/providers/speech_provider.dart' show speechControllerProvider
 import '../../core/storage/local_storage.dart';
 import '../../core/theme/app_theme_colors.dart';
 import '../tabs/speaking_call.dart';
+import 'dialogue_detect.dart';
 
 // ═══════════════════════════════════════════════════════════════════
 // 🎙️ «حالتِ تمرین» برای داستان‌ها (داستان‌ساز + داستان‌های ذخیره‌شده)
@@ -127,6 +128,30 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
     final out = <_It>[];
     // شناسه‌ی جمله‌ها/پاراگراف‌ها مثلِ StoryReaderPanel: '<id>-s<gi>' و '<id>-p<pi>'
     var gi = 0;
+
+    // 🎭 متنِ مکالمه‌ایِ برچسب‌دار («نام: جمله»؛ مثلاً متنِ کپی‌پیست‌شده) خودکار تشخیص داده می‌شود:
+    // نفرِ اول = AI، نفرِ دوم = کاربر (با «جابجایی نقش‌ها» برعکس). نامِ گوینده خوانده نمی‌شود.
+    final labeled = parseLabeledDialogue(widget.text);
+    if (labeled != null) {
+      for (var k = 0; k < labeled.length; k++) {
+        final t = labeled[k];
+        final aIsAi = speakerIndex(labeled, t).isEven != swap;
+        List<String> ss;
+        try {
+          ss = widget.splitSentences('${t.name}: ${t.text}');
+        } catch (_) {
+          ss = [t.text];
+        }
+        final n = ss.isEmpty ? 1 : ss.length;
+        final ids = <String>[
+          for (var s = 0; s < n; s++) '${widget.storyId}-s${gi + s}',
+          '${widget.storyId}-p$k',
+        ];
+        gi += n;
+        out.add(_It(aIsAi ? 'ai' : 'user', _clean(t.text), ids: ids));
+      }
+      return out;
+    }
     List<String> sentsOf(String p) {
       List<String> ss;
       try {

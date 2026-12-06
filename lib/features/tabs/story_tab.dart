@@ -52,6 +52,7 @@ import '../../core/web/ocr_block.dart';
 import '../../core/widgets/feature_coach.dart';
 import '../../core/widgets/feature_switch_cards.dart';
 import '../story/story_i18n.dart';
+import '../story/dialogue_detect.dart';
 import '../story/book_translate_bar.dart';
 import '../story/page_translate_render.dart';
 import '../story/pdf_combined_image.dart';
@@ -953,11 +954,20 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     final lang = _detectLang(
         raw, _activeLang(ref.read(languageSelectionProvider).targets));
     final paras = <String>[];
-    for (var i = 0; i < sentences.length; i += _kSentencesPerParagraph) {
-      final end = i + _kSentencesPerParagraph > sentences.length
-          ? sentences.length
-          : i + _kSentencesPerParagraph;
-      paras.add(sentences.sublist(i, end).join(' '));
+    // 🎭 متنِ مکالمه‌ایِ برچسب‌دار («نام: جمله»): هر نوبت یک پاراگراف + حالتِ «مکالمه‌ای»
+    // (تمرینِ ویدیو کال: یکی AI، یکی کاربر؛ و دو صدا در خوانش)
+    final dlg = parseLabeledDialogue(raw);
+    if (dlg != null) {
+      for (final t in dlg.take(_kMaxImportSentences)) {
+        paras.add('${t.name}: ${t.text}');
+      }
+    } else {
+      for (var i = 0; i < sentences.length; i += _kSentencesPerParagraph) {
+        final end = i + _kSentencesPerParagraph > sentences.length
+            ? sentences.length
+            : i + _kSentencesPerParagraph;
+        paras.add(sentences.sublist(i, end).join(' '));
+      }
     }
     final story = SavedStory(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
@@ -965,7 +975,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
       text: paras.join('\n\n'),
       langCode: lang,
       level: _detectCefr(raw),
-      contentType: 'reading',
+      contentType: dlg != null ? 'conversational' : 'reading',
       words: const [],
       createdAt: DateTime.now(),
     );
