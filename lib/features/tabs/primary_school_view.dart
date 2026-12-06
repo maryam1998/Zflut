@@ -47,7 +47,19 @@ class PrimarySchoolView extends ConsumerWidget {
     final readIds = ref.watch(readIdsProvider(primaryReadListId(levels)));
     final topicReadKeys = ref.watch(readIdsProvider('primary-topics'));
     // 🔒 کاربرِ رایگان همیشه فقط شبکه‌ی قفل‌شده را می‌بیند (لیستِ لغات/جستجو ندارد)
-    final loadFailed = isPro && async.hasError && topics.isEmpty;
+    // ⚠️ اگر Pro باشی ولی دانلودِ لغات شکست خورده باشد، Riverpod دیتای قبلی (موضوع‌های
+    // بدونِ لغتِ نسخه‌ی رایگان) را نگه می‌دارد؛ آن‌ها را «بارگذاری‌شده» حساب نمی‌کنیم تا
+    // به‌جای صفحه‌ی خالیِ «داده‌ای بارگذاری نشد» دکمه‌ی «تلاش دوباره» نشان داده شود.
+    final staleWithoutWords =
+        isPro && topics.isNotEmpty && topics.every((t) => t.words.isEmpty);
+    final loadFailed = isPro &&
+        !async.isLoading &&
+        ((async.hasError && topics.isEmpty) || staleWithoutWords);
+    if (loadFailed) {
+      // دانلودِ پس‌زمینه (خودش محافظ دارد و چندبار با فاصله تلاش می‌کند)
+      WidgetsBinding.instance
+          .addPostFrameCallback((_) => PaidContent.prefetchEducation());
+    }
     final gridMode = !isPro ||
         loadFailed ||
         practice ||

@@ -5,9 +5,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/constants/supported_languages.dart';
 import '../../core/practice/practice_follow.dart';
+import '../../core/providers/ai_settings_provider.dart';
+import '../../core/providers/language_selection_provider.dart';
 import '../../core/providers/speech_provider.dart' show speechControllerProvider;
+import '../../core/providers/translation_provider.dart';
 import '../../core/storage/local_storage.dart';
 import '../../core/theme/app_theme_colors.dart';
+import '../../core/translate/in_text_translation.dart';
 import '../tabs/speaking_call.dart';
 import 'dialogue_detect.dart';
 
@@ -20,6 +24,11 @@ import 'dialogue_detect.dart';
 //    چک می‌کند. درست = جمله‌ی بعدی خودکار؛ غلط = AI همان جمله را درست می‌خواند و می‌رود جلو.
 //  • «حالتِ گوش‌دادن» (swap): AI کلِ داستان را می‌خواند؛ بعد می‌پرسد «چند درصدش را فهمیدی؟»؛
 //    عددِ کاربر ذخیره می‌شود و مبنای سنجش برای انتخابِ سطح است. رفتن به هر سطحی آزاد است.
+//
+//  دکمه‌های داخلِ ویدیو کال دقیقاً مثلِ تمرینِ تبِ Talk و تمرینِ لغات‌اند (بدونِ قطعِ تماس):
+//    ⇄  جابجایی نقش‌ها (داستانِ مکالمه‌ای) / «من می‌خوانم ⇄ AI می‌خواند» (داستانِ معمولی)
+//    🎧 فقط گوش بده (AI کلِ داستان را می‌خواند)
+//    🌐 تغییرِ زبانِ تمرین (جمله‌ها همان لحظه ترجمه می‌شوند)
 // ═══════════════════════════════════════════════════════════════════
 
 const String _kUnderstandKey = 'zflut-story-understanding-v1';
@@ -74,6 +83,10 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
   bool _mode = false;
   int _nonce = 0;
   bool _swap = false;
+  bool _listen = false; // 🎧 فقط گوش بده
+  int _lp = 0; // 🎧 اندیسِ جمله‌ی بعدی که در «فقط گوش بده» گفته می‌شود
+  String? _lang; // 🌐 null = زبانِ اصلیِ داستان
+  final Map<String, String> _tr = {}; // جمله‌ی اصلی → ترجمه به زبانِ تمرین
   late AiPersona _persona;
 
   List<_It> _items = const [];
@@ -114,6 +127,15 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
     }
     return code;
   }
+
+  String get _srcLang => widget.langCode;
+
+  /// داستان دو گوینده دارد؟ (مکالمه‌ای یا متنِ «نام: جمله»)
+  bool get _twoSpeakers =>
+      widget.dialogue || parseLabeledDialogue(widget.text) != null;
+
+  /// متنِ جمله به زبانِ تمرینِ فعلی (🌐). سؤالِ «چند درصد فهمیدی؟» همیشه انگلیسی می‌ماند.
+  String _show(_It it) => it.ask ? it.text : (_lang == null ? it.text : (_tr[it.text] ?? it.text));
 
   // ───────────── ساختنِ نوبت‌ها ─────────────
   String _clean(String s) =>
@@ -366,6 +388,7 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
       _persona = p;
       if (_mode) {
         // تماس با آواتارِ جدید از همان نوبتی که بودیم ادامه می‌یابد
+        if (_listen && _lp > 0) _lp--; // 🎧 همان جمله دوباره گفته شود
         _i = _resumeI;
         _asking = false;
         _lastTurn = null;
@@ -384,6 +407,10 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
     } catch (_) {}
     setState(() {
       _swap = swap;
+      _listen = false;
+      _lp = 0;
+      _lang = null;
+      _tr.clear();
       _items = _build(swap);
       _i = 0;
       _resumeI = 0;
@@ -396,6 +423,136 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
     });
   }
 
+  /// ⇄ دکمه‌ی کنارِ میکروفونِ ویدیو کال: همان لحظه و بدونِ قطعِ تماس.
+  /// داستانِ مکالمه‌ای: نقش‌ها عوض می‌شود. داستانِ معمولی: «من می‌خوانم» ⇄ «AI می‌خواند، من گوش می‌دهم».
+  void _swapRoles() {
+    if (!mounted || !_mode) return;
+    _follow.clear();
+    setState(() {
+      _swap = !_swap;
+      _items = _build(_swap);
+      _i = 0;
+      _resumeI = 0;
+      _lp = 0; // 🎧 در «فقط گوش بده» هم از اول و با نقش‌های جابجا‌شده پخش می‌شود
+      _asking = false;
+      _spoke = false;
+      _lastTurn = null;
+      _pct = null;
+    });
+  }
+
+  /// 🎧 رفتن به/برگشت از «فقط گوش بده» (پنل بعد از ساخته‌شدنِ فریمِ جدید خودش از اول وصل می‌شود).
+  void _toggleListen() {
+    if (!mounted || !_mode) return;
+    _follow.clear();
+    setState(() {
+      _listen = !_listen;
+      _swap = false;
+      _items = _build(false);
+      _i = 0;
+      _resumeI = 0;
+      _lp = 0;
+      _asking = false;
+      _spoke = false;
+      _lastTurn = null;
+      _pct = null;
+    });
+  }
+
+  // ───────────── ترجمه برای 🌐 ─────────────
+  Future<String> _translateLine(String t, String to) async {
+    final src = t.trim();
+    if (src.isEmpty) return src;
+    var r = '';
+    try {
+      r = (await inTextTranslate(
+        svc: ref.read(translationServiceProvider),
+        ai: ref.read(aiSettingsProvider),
+        text: src,
+        from: _srcLang,
+        to: to,
+      ))
+          .trim();
+    } catch (_) {}
+    return r.isEmpty ? src : r;
+  }
+
+  /// ترجمه‌ی همه‌ی جمله‌های داستان (هشت‌تا هشت‌تا؛ null = ترجمه نشد).
+  Future<Map<String, String>?> _buildTr(String to) async {
+    final src = <String>{
+      for (final it in _items)
+        if (!it.ask) it.text
+    }.toList();
+    final res = <String>[];
+    for (var i = 0; i < src.length; i += 8) {
+      final end = i + 8 > src.length ? src.length : i + 8;
+      res.addAll(await Future.wait(
+          [for (final t in src.sublist(i, end)) _translateLine(t, to)]));
+    }
+    final out = <String, String>{};
+    var changed = 0;
+    for (var i = 0; i < src.length; i++) {
+      out[src[i]] = res[i];
+      if (res[i].trim() != src[i].trim()) changed++;
+    }
+    return (src.isEmpty || changed > 0) ? out : null;
+  }
+
+  /// 🌐 کنارِ ⇄: لیستِ زبان‌ها در Bottom Sheet؛ زبانِ تمرین بدونِ قطعِ تماس عوض می‌شود.
+  /// true = زبان عوض شد (پنل همان لحظه با ترجمه و صدای جدید ادامه می‌دهد).
+  Future<bool> _changeLang() async {
+    if (!mounted || !_mode) return false;
+    final sel = ref.read(languageSelectionProvider);
+    final codes = <String>[_srcLang];
+    for (final x in [...sel.targets, sel.native]) {
+      if (x.isNotEmpty && !codes.contains(x)) codes.add(x);
+    }
+    for (final l in kSupportedLanguages) {
+      if (!codes.contains(l.code)) codes.add(l.code);
+    }
+    final cur = _lang ?? _srcLang;
+    final code = await showCallLangSheet(
+      context,
+      codes: codes,
+      current: cur,
+      originalCode: _srcLang,
+      labelOf: (x) => langDisplayName(context, x),
+    );
+    if (code == null || !mounted || !_mode || code == cur) return false;
+    final lang = code == _srcLang ? null : code;
+    Map<String, String>? fresh;
+    if (lang != null) {
+      try {
+        fresh = await _buildTr(lang);
+      } catch (_) {
+        fresh = null;
+      }
+      if (!mounted || !_mode) return false;
+      if (fresh == null) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(_fa
+              ? 'ترجمه انجام نشد؛ اینترنت را بررسی کن و دوباره امتحان کن.'
+              : 'Translation failed. Check your connection and try again.'),
+        ));
+        return false;
+      }
+    }
+    _follow.clear();
+    setState(() {
+      _tr.clear();
+      if (fresh != null) _tr.addAll(fresh);
+      _lang = lang;
+      if (_listen) {
+        if (_lp > 0) _lp--; // 🎧 همان جمله‌ی جاری به زبانِ جدید دوباره گفته شود
+      } else {
+        _i = _resumeI; // همان نوبت به زبانِ جدید دوباره می‌آید
+        _asking = false;
+        _lastTurn = null;
+      }
+    });
+    return true;
+  }
+
   void _end() {
     _follow.clear();
     if (_mode && mounted) setState(() => _mode = false);
@@ -406,6 +563,7 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
     if (!mounted) return;
     _follow.clear();
     setState(() {
+      if (_listen && _lp > 0) _lp--; // 🎧 آخرین جمله دوباره گفته شود
       _i = _resumeI;
       _asking = false;
       _lastTurn = null;
@@ -416,7 +574,7 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
 
   /// 🔁 داستان تمام شد → خودکار از اول (بدونِ زنگ و بدونِ اینکه کاربر قطع کند). نتیجه‌ی «درصدِ فهم» می‌ماند.
   bool _finished() =>
-      _mode && _spoke && _items.isNotEmpty && !_asking && _i >= _items.length;
+      _mode && !_listen && _spoke && _items.isNotEmpty && !_asking && _i >= _items.length;
 
   void _autoRestart() {
     if (!mounted || !_mode) return;
@@ -440,6 +598,7 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
       _items = _build(_swap);
       _i = 0;
       _resumeI = 0;
+      _lp = 0;
       _asking = false;
       _spoke = false;
       _lastTurn = null;
@@ -515,14 +674,31 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
 
   // ───────────── کال‌بک‌های پنلِ تماس ─────────────
   Future<String?> _greeting() async {
+    // 🎧 در «فقط گوش بده» همه‌چیز از _listenNext می‌آید
+    if (_listen) return null;
     if (_i < _items.length && _items[_i].role == 'ai') {
       _resumeI = _i;
       final it = _items[_i++];
       if (it.ask) _asking = true;
       _hl(it);
-      return it.text;
+      return _show(it);
     }
     return null;
+  }
+
+  /// 🎧 فقط گوش بده: جمله‌ی بعدیِ داستان به ترتیب؛ تمام شد = null.
+  /// در داستانِ مکالمه‌ای نفرِ دوم با صدا و حبابِ دوم می‌آید.
+  Future<CallTurn?> _listenNext() async {
+    final its = [
+      for (final e in _items)
+        if (!e.ask) e
+    ];
+    if (_lp >= its.length) return null;
+    final it = its[_lp++];
+    final twoSpeakers = its.any((e) => e.role == 'ai') &&
+        its.any((e) => e.role == 'user');
+    return CallTurn(_show(it), <CallFix>[],
+        asUser: twoSpeakers && it.role == 'user');
   }
 
   /// نوبتِ بعدیِ AI بدونِ منتظر ماندن برای کاربر (جمله‌ی بعدیِ داستان).
@@ -533,7 +709,7 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
       final it = _items[_i++];
       if (it.ask) _asking = true;
       _hl(it);
-      return CallTurn(it.text, <CallFix>[], lang: it.ask ? 'en' : null);
+      return CallTurn(_show(it), <CallFix>[], lang: it.ask ? 'en' : null);
     }
     return null;
   }
@@ -543,7 +719,7 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
     if (_i < _items.length && _items[_i].role == 'user') {
       _resumeI = _i;
       _hl(_items[_i]);
-      return _items[_i].text;
+      return _show(_items[_i]);
     }
     return null;
   }
@@ -574,7 +750,7 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
       _resumeI = _i;
       final it = _items[_i++];
       _hl(it);
-      t = CallTurn(it.text, <CallFix>[]);
+      t = CallTurn(_show(it), <CallFix>[]);
     } else if (_i >= _items.length) {
       t = CallTurn('Great job! You finished the story.', <CallFix>[],
           lang: 'en');
@@ -730,6 +906,7 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
   }
 
   Widget _panel() {
+    final lang = _lang ?? widget.langCode;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -739,8 +916,8 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
         SpeakingCallPanel(
           key: ValueKey('story-practice-${widget.storyId}-$_nonce'),
           persona: _persona,
-          langCode: widget.langCode,
-          langName: _enName(widget.langCode),
+          langCode: lang,
+          langName: _enName(lang),
           onConnected: _greeting,
           onUserSaid: _reply,
           onEnd: _end,
@@ -750,9 +927,13 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
           onAutoRestart: _autoRestart,
           onContinue: _resumeCall,
           resume: _resumeNonce == _nonce,
-          onAiContinue: _continue,
+          onAiContinue: _listen ? _listenNext : _continue,
           autoHint: true,
           onPickPersona: _pickPersona, // ✎ روی اسمِ بالای ویدیو
+          onSwapRoles: (_listen && !_twoSpeakers) ? null : _swapRoles, // ⇄ جابجایی نقش‌ها / من می‌خوانم ⇄ AI می‌خواند
+          listenMode: _listen,
+          onToggleListen: _toggleListen, // 🎧 کنارِ ⇄: رفتن به/برگشت از «فقط گوش بده» بدونِ قطعِ تماس
+          onChangeLang: _changeLang, // 🌐 تغییرِ زبانِ تمرین (مثلِ تمرینِ Talk)
           practiceMatchRatio: 0.7, // نه خیلی سخت‌گیر، نه خیلی شل
         ),
       ],

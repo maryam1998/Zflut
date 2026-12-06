@@ -64,7 +64,6 @@ class _T {
   String get soon => fa
       ? 'پرداخت به‌زودی فعال می‌شود.'
       : 'Payment will be available soon.';
-  String get note => fa ? 'قیمت‌ها به تومان است.' : 'Prices are in Toman.';
   String get close => fa ? 'بستن' : 'Close';
 
   String name(PlanId id) {
@@ -92,34 +91,33 @@ class _T {
       : 'That is about $amount Toman a day — less than a cup of coffee ☕';
 
   /// ردیف‌های جدول مقایسه: (قابلیت، رایگان، Pro). '✓' و '✗' آیکون می‌شوند؛ بقیه متن‌اند.
+  /// ⚠️ عددهای رایگان با wrangler.toml یکی‌اند: ترجمه‌ی زنده/ذره‌بین ۲ بارِ آزمایشی، ایمپورت ۲ بار.
   List<(String, String, String)> get rows => fa
       ? const [
-          ('مکالمه (Talk)', '۱ موضوع (A1)', '۶۶ موضوع، +۲٬۳۰۰ مکالمه (A1 تا C2)'),
+          ('مکالمه', '۱ موضوع (A1)', '+۳٬۷۰۰ مکالمه (A1 تا C2)'),
           ('لغات و دیکشنری', '۳۰ لغت', '+۱۷٬۰۰۰ لغت و اصطلاح'),
-          ('مقاطع تحصیلی (Education)', '✗', '✓'),
-          ('تماس تصویری با AI', '✗', '✓'),
-          ('چت هوشمند', '✗', '✓'),
-          ('داستان‌ساز و گرامر هوشمند', '✗', '✓'),
           ('مثال‌ساز هوشمند', '✗', '✓'),
-          ('ترجمه‌ی زنده و ذره‌بین', '✗', '✓'),
-          ('زیرنویس یوتیوب و بحث درباره‌ی ویدیو', '✗', '✓'),
+          ('تمرین مکالمه‌محور', '۱ موضوع', '✓'),
+          ('تمرین شنیداری، ساخت سؤال و نوشتن پیام و ایمیل', '✗', '✓'),
+          ('ترجمه‌ی زنده‌ی صدا و تصویر (یوتیوب، فیلم و هر اپ)', '۲ بار آزمایشی', '✓'),
+          ('گفتگو و بحث با AI درباره‌ی ویدیوی یوتیوب، ویدیوهای زنده و جمله‌های انتخاب‌شده', '✗', '✓'),
+          ('چت و تماس تصویری با AI، همراه تصحیح خطا', '✗', '✓'),
+          ('داستان‌ساز و گرامر AI', '✗', '✓'),
           ('ایمپورت PDF، عکس، لینک و متن', '۲ بار', '✓'),
-          ('جستجو در کل کتابخانه', '✗', '✓'),
-          ('ترجمه‌ی دقیق و طبیعی', 'پایه', '✓'),
+          ('ترجمه‌ی زیرنویس (SRT)', '✓', '✓'),
         ]
       : const [
-          ('Conversations (Talk)', '1 topic (A1)', '66 topics, 2,300+ dialogues (A1–C2)'),
+          ('Conversations', '1 topic (A1)', '3,700+ dialogues (A1–C2)'),
           ('Words and dictionary', '30 words', '17,000+ words and phrases'),
-          ('Education stages', '✗', '✓'),
-          ('AI video call', '✗', '✓'),
-          ('Smart chat', '✗', '✓'),
-          ('Story maker and smart grammar', '✗', '✓'),
           ('Smart example maker', '✗', '✓'),
-          ('Live translation and magnifier', '✗', '✓'),
-          ('YouTube subtitles and talk about the video', '✗', '✓'),
+          ('Conversation practice', '1 topic', '✓'),
+          ('Listening, question-building and message/email writing practice', '✗', '✓'),
+          ('Live translation of audio and screen (YouTube, films, any app)', '2 trial uses', '✓'),
+          ('AI discussion about YouTube videos, live videos and selected sentences', '✗', '✓'),
+          ('AI chat and video call, with corrections', '✗', '✓'),
+          ('Story maker and AI grammar', '✗', '✓'),
           ('Import PDF, photo, link and text', '2 times', '✓'),
-          ('Search the whole library', '✗', '✓'),
-          ('Accurate, natural translation', 'Basic', '✓'),
+          ('Subtitle translation (SRT)', '✓', '✓'),
         ];
 
   List<(IconData, String)> get perks => [
@@ -289,9 +287,6 @@ class _PlansPageState extends State<PlansPage> {
                         ),
                       ),
                     const SizedBox(height: 2),
-                    Text(t.note,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(color: c.inkSoft, fontSize: 11.5)),
                   ],
                 ),
               ),
@@ -446,9 +441,12 @@ class _PlanCard extends StatelessWidget {
                       Text(
                         _money(plan.listPrice, fa),
                         style: TextStyle(
-                          color: c.inkSoft,
-                          fontSize: 12,
+                          color: c.ink.withOpacity(0.75),
+                          fontSize: 14.5,
+                          fontWeight: FontWeight.w700,
                           decoration: TextDecoration.lineThrough,
+                          decorationColor: const Color(0xFFD64545),
+                          decorationThickness: 2.2,
                         ),
                       ),
                     Text(_money(plan.price, fa),
