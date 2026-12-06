@@ -80,6 +80,7 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
   int _resumeNonce = -1; // == _nonce → پنلِ «ادامه‌ی تماس»: بدونِ زنگ و از همان نوبت
   int _resumeI = 0; // آخرین نوبتی که شروع شد (برای ادامه بعد از تغییرِ آواتار)
   bool _asking = false;
+  bool _spoke = false; // کاربر در این دور حرف زده (برای شروعِ دوباره‌ی خودکار؛ حلقه‌ی بی‌پایان نشود)
   CallTurn? _lastTurn;
   int? _pct;
 
@@ -362,6 +363,7 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
       _i = 0;
       _resumeI = 0;
       _asking = false;
+      _spoke = false;
       _lastTurn = null;
       _pct = null;
       _mode = true;
@@ -387,6 +389,25 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
     });
   }
 
+  /// 🔁 داستان تمام شد → خودکار از اول (بدونِ زنگ و بدونِ اینکه کاربر قطع کند). نتیجه‌ی «درصدِ فهم» می‌ماند.
+  bool _finished() =>
+      _mode && _spoke && _items.isNotEmpty && !_asking && _i >= _items.length;
+
+  void _autoRestart() {
+    if (!mounted || !_mode) return;
+    _follow.clear();
+    setState(() {
+      _items = _build(_swap);
+      _i = 0;
+      _resumeI = 0;
+      _asking = false;
+      _spoke = false;
+      _lastTurn = null;
+      _nonce++;
+      _resumeNonce = _nonce; // بدونِ زنگ، همان لحظه وصل شود
+    });
+  }
+
   void _redial() {
     if (!mounted) return;
     _follow.clear();
@@ -395,6 +416,7 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
       _i = 0;
       _resumeI = 0;
       _asking = false;
+      _spoke = false;
       _lastTurn = null;
       _pct = null;
       _nonce++;
@@ -502,6 +524,7 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
   }
 
   Future<CallTurn?> _reply(String text, bool retry) async {
+    _spoke = true;
     // پاسخِ «چند درصد فهمیدی؟»
     if (_asking) {
       final n = _parsePct(text);
@@ -698,6 +721,8 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
           onEnd: _end,
           onHint: _hint,
           onRedial: _redial,
+          isFinished: _finished,
+          onAutoRestart: _autoRestart,
           onContinue: _resumeCall,
           resume: _resumeNonce == _nonce,
           onAiContinue: _continue,

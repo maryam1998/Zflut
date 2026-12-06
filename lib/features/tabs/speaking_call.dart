@@ -2757,6 +2757,13 @@ class SpeakingCallPanel extends ConsumerStatefulWidget {
   /// میزبان باید با setState حالتش را عوض کند؛ پنل بعد از آن خودش دوباره وصل می‌شود.
   final VoidCallback? onToggleListen;
 
+  /// 🔁 «آخرِ داستان»: بعد از هر نوبتِ AI پرسیده می‌شود؛ true = متن تمام شده و چیزی برای گفتن/خواندن
+  /// نمانده. همراهِ [onAutoRestart] پنل بعد از مکثِ کوتاه خودکار از اول شروع می‌کند (بدونِ قطعِ دستیِ کاربر).
+  final bool Function()? isFinished;
+
+  /// 🔁 شروعِ دوباره‌ی خودکار از اول (فقط وقتی [isFinished] true شد و کاربر قطع نکرده است).
+  final VoidCallback? onAutoRestart;
+
   const SpeakingCallPanel({
     super.key,
     required this.persona,
@@ -2783,6 +2790,8 @@ class SpeakingCallPanel extends ConsumerStatefulWidget {
     this.isExample,
     this.listenMode = false,
     this.onToggleListen,
+    this.isFinished,
+    this.onAutoRestart,
   });
 
   @override
@@ -3432,6 +3441,21 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
       }
       _endCallHere();
       return;
+    }
+    // 🔁 داستان تمام شد: بعد از مکثِ کوتاه خودکار از اول (کاربر لازم نیست قطع کند و دوباره بزند)
+    final fin = widget.isFinished;
+    final restart = widget.onAutoRestart;
+    if (fin != null && restart != null && !_closed && !_ended) {
+      var finished = false;
+      try {
+        finished = fin();
+      } catch (_) {}
+      if (finished) {
+        await Future<void>.delayed(const Duration(milliseconds: 1800));
+        if (!mounted || _closed || _ended || token != _turn) return;
+        restart();
+        return;
+      }
     }
     final fn = widget.onHint;
     if (!widget.autoHint || fn == null || !_sttSupported) {
