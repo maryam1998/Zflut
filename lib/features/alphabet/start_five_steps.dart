@@ -165,9 +165,12 @@ const Map<int, (String, String, String, String)> _zhTexts = {
 // ───────────────────────── ساختنِ پنج قدم ─────────────────────────
 
 List<PStep> fiveSteps(String lang) {
-  // ژاپنی (۶ قدم) و اسپانیایی (۵ قدم): مسیرِ جداگانه طبق فایل‌های متنیِ درس
+  // ژاپنی (۶ قدم)، اسپانیایی (۵ قدم) و کره‌ای (۷ قدم) ، هندی (۸ قدم) و ترکی (۵ قدم): مسیرِ جداگانه طبق فایل‌های متنیِ درس
   if (lang == 'ja') return jaDocSteps();
   if (lang == 'es') return esDocSteps();
+  if (lang == 'ko') return koDocSteps();
+  if (lang == 'hi') return hiDocSteps();
+  if (lang == 'tr') return trDocSteps();
   final src = pathFor(lang);
   List<PBlock> t(String id, [_F f = _F.all]) => _take(src, id, f);
   final rules = _firstRules(src);

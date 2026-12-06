@@ -727,7 +727,8 @@ class _SignTable extends ConsumerWidget {
                 () {
                   final p = parts(it);
                   return [
-                    _symbolCell(ref, c.ink, it.text, lang, 24),
+                    _symbolCell(ref, c.ink, it.text, lang, 24,
+                        say: lang == 'ja' ? null : p[0]),
                     ATCell(p[3].isNotEmpty ? p[3] : it.roman,
                         size: 14, bold: true, color: c.gold),
                     ATCell(p[0],
