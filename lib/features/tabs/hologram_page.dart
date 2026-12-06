@@ -1,7 +1,9 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 // ═══════════════════════════════════════════════════════════════════
 // 🔮 حالتِ هولوگرام (هرمِ شیشه‌ای / Pepper's ghost)
@@ -13,8 +15,15 @@ import 'package:flutter/services.dart';
 // (فقط چرخش، بدونِ آینه). پس‌زمینه سیاهِ خالص است (روی OLED نامرئی می‌شود).
 // صدا/لب/انیمیشن همان پنلِ تماس است؛ این صفحه فقط چهار بار آن را نشان می‌دهد.
 //
-// کنترل‌ها: ✕ (گوشه‌ی بالا-چپ) خروج، ⚙ (گوشه‌ی بالا-راست) تنظیمات. دو بار لمسِ گوشه‌ها هم خارج می‌شود.
+// دو حالتِ نمایش:
+//   ۱) هرم (Pyramid): ۴ نسخه (بالا/پایین/چپ/راست) برای ۴ طلقِ هرمی.
+//   ۲) استوانه (Cylinder): چند نسخه (۳ تا ۱۲) دورِ یک دایره؛ برای طلقِ استوانه‌ای.
+//
+// کنترل‌ها: ✕ (گوشه‌ی بالا-چپ) خروج، ⚙ (گوشه‌ی بالا-راست) تنظیمات، دکمه‌ی کنارِ ⚙ = تعویضِ سریعِ حالت.
+// دو بار لمسِ گوشه‌ی پایین-چپ هم خارج می‌شود.
 // ═══════════════════════════════════════════════════════════════════
+enum HologramMode { pyramid, cylinder }
+
 class HologramPage extends StatefulWidget {
   /// هر بار یک نمونه‌ی تازه از چهره‌ی شخصیت می‌سازد (همان ویجتِ پنلِ تماس).
   final Widget Function() faceBuilder;
@@ -46,12 +55,45 @@ class _HologramPageState extends State<HologramPage> {
   double _gap = 0.28; // فاصله‌ی وسط (جای هرم) نسبت به ضلعِ کوتاهِ صفحه
   bool _tint = true; // رنگِ آبی-سفیدِ هولوگرافیک
   bool _panel = false;
+  HologramMode _mode = HologramMode.pyramid;
+  int _count = 8; // تعدادِ نسخه‌ها در حالتِ استوانه (۳ … ۱۲)
   Timer? _alive;
+
+  static const String _kMode = 'holo_mode';
+  static const String _kCount = 'holo_count';
+
+  Future<void> _loadPrefs() async {
+    try {
+      final sp = await SharedPreferences.getInstance();
+      final m = sp.getString(_kMode);
+      final c = sp.getInt(_kCount);
+      if (!mounted) return;
+      setState(() {
+        if (m == 'cylinder') _mode = HologramMode.cylinder;
+        if (c != null) _count = c.clamp(3, 12);
+      });
+    } catch (_) {}
+  }
+
+  Future<void> _savePrefs() async {
+    try {
+      final sp = await SharedPreferences.getInstance();
+      await sp.setString(
+          _kMode, _mode == HologramMode.cylinder ? 'cylinder' : 'pyramid');
+      await sp.setInt(_kCount, _count);
+    } catch (_) {}
+  }
+
+  void _setMode(HologramMode m) {
+    setState(() => _mode = m);
+    _savePrefs();
+  }
 
   @override
   void initState() {
     super.initState();
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+    _loadPrefs();
     _alive = Timer.periodic(const Duration(milliseconds: 500), (_) {
       if (!mounted) return;
       if (!widget.isAlive()) Navigator.of(context).maybePop();
@@ -73,7 +115,7 @@ class _HologramPageState extends State<HologramPage> {
     0, 0, 0, 1, 0,
   ];
 
-  Widget _copy(double s, int quarterTurns) {
+  Widget _copy(double s, int quarterTurns, {double? angle}) {
     Widget f = SizedBox(width: s, height: s, child: widget.faceBuilder());
     // لبه‌ها نرم محو می‌شوند تا پس‌زمینه‌ی عکس با سیاهیِ صفحه یکی شود
     f = ShaderMask(
@@ -88,8 +130,31 @@ class _HologramPageState extends State<HologramPage> {
       f = ColorFiltered(colorFilter: const ColorFilter.matrix(_gray), child: f);
     }
     return RepaintBoundary(
-      child: RotatedBox(quarterTurns: quarterTurns, child: f),
+      child: angle != null
+          ? Transform.rotate(angle: angle, child: f)
+          : RotatedBox(quarterTurns: quarterTurns, child: f),
     );
+  }
+
+  // حالتِ استوانه: n نسخه دورِ دایره؛ پای هر نسخه به سمتِ مرکز (فقط چرخش، بدونِ آینه)
+  List<Widget> _cylinderCopies(double w, double h, double m) {
+    final n = _count;
+    final g = m * _gap / 2; // شعاعِ فضای خالیِ وسط (جای استوانه)
+    final sinA = math.sin(math.pi / n);
+    // ضلعِ هر نسخه: هم داخلِ کادر بماند، هم نسخه‌های کناری زیادی روی هم نیفتند
+    final sFit = m / 2 - g;
+    final sChord = (2 * 1.1 * g * sinA) / (1 - 1.1 * sinA);
+    final s = math.max(24.0, math.min(sFit, sChord));
+    final d = g + s / 2; // فاصله‌ی مرکزِ هر نسخه تا مرکزِ صفحه
+    final cx = w / 2, cy = h / 2;
+    return List<Widget>.generate(n, (i) {
+      final a = 2 * math.pi * i / n; // i=0 بالا، ساعت‌گرد
+      return Positioned(
+        left: cx + d * math.sin(a) - s / 2,
+        top: cy - d * math.cos(a) - s / 2,
+        child: _copy(s, 0, angle: a),
+      );
+    });
   }
 
   @override
@@ -107,30 +172,34 @@ class _HologramPageState extends State<HologramPage> {
         return Stack(
           children: [
             const Positioned.fill(child: ColoredBox(color: Colors.black)),
-            // بالا: سر بالا، پا به مرکز
-            Positioned(
-              left: cx - s / 2,
-              top: cy - gap / 2 - s,
-              child: _copy(s, 0),
-            ),
-            // پایین: ۱۸۰°
-            Positioned(
-              left: cx - s / 2,
-              top: cy + gap / 2,
-              child: _copy(s, 2),
-            ),
-            // چپ: پا به سمتِ راست (مرکز)
-            Positioned(
-              left: cx - gap / 2 - s,
-              top: cy - s / 2,
-              child: _copy(s, 3),
-            ),
-            // راست: پا به سمتِ چپ (مرکز)
-            Positioned(
-              left: cx + gap / 2,
-              top: cy - s / 2,
-              child: _copy(s, 1),
-            ),
+            if (_mode == HologramMode.cylinder)
+              ..._cylinderCopies(w, h, m)
+            else ...[
+              // بالا: سر بالا، پا به مرکز
+              Positioned(
+                left: cx - s / 2,
+                top: cy - gap / 2 - s,
+                child: _copy(s, 0),
+              ),
+              // پایین: ۱۸۰°
+              Positioned(
+                left: cx - s / 2,
+                top: cy + gap / 2,
+                child: _copy(s, 2),
+              ),
+              // چپ: پا به سمتِ راست (مرکز)
+              Positioned(
+                left: cx - gap / 2 - s,
+                top: cy - s / 2,
+                child: _copy(s, 3),
+              ),
+              // راست: پا به سمتِ چپ (مرکز)
+              Positioned(
+                left: cx + gap / 2,
+                top: cy - s / 2,
+                child: _copy(s, 1),
+              ),
+            ],
             // لمسِ دوباره‌ی گوشه‌ی پایین-چپ = خروج (وقتی دستت به دکمه‌ها نمی‌رسد)
             Positioned(
               left: 0,
@@ -147,6 +216,17 @@ class _HologramPageState extends State<HologramPage> {
               left: 8,
               top: mq.padding.top + 8,
               child: _btn(Icons.close_rounded, () => Navigator.of(context).pop()),
+            ),
+            Positioned(
+              right: 56,
+              top: mq.padding.top + 8,
+              child: _btn(
+                  _mode == HologramMode.pyramid
+                      ? Icons.change_history_rounded
+                      : Icons.circle_outlined,
+                  () => _setMode(_mode == HologramMode.pyramid
+                      ? HologramMode.cylinder
+                      : HologramMode.pyramid)),
             ),
             Positioned(
               right: 8,
@@ -199,6 +279,37 @@ class _HologramPageState extends State<HologramPage> {
             ),
           ],
         );
+    Widget modeChip(String label, IconData ic, HologramMode m) {
+      final on = _mode == m;
+      return GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => _setMode(m),
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          decoration: BoxDecoration(
+            color: on ? const Color(0x3300B7FF) : const Color(0x14FFFFFF),
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(
+                color: on ? const Color(0xFF4FC3F7) : Colors.white12),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(ic, size: 16, color: on ? Colors.white : Colors.white54),
+              const SizedBox(width: 6),
+              Flexible(
+                child: Text(label,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                        color: on ? Colors.white : Colors.white60,
+                        fontSize: 12.5)),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
     return Directionality(
       textDirection: fa ? TextDirection.rtl : TextDirection.ltr,
       child: Container(
@@ -211,9 +322,53 @@ class _HologramPageState extends State<HologramPage> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: modeChip(fa ? 'هرم (۴ تصویر)' : 'Pyramid (4)',
+                        Icons.change_history_rounded, HologramMode.pyramid),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: modeChip(fa ? 'استوانه (دایره‌ای)' : 'Cylinder',
+                        Icons.circle_outlined, HologramMode.cylinder),
+                  ),
+                ],
+              ),
+            ),
             row(fa ? 'اندازه' : 'Size', _size, 0.4, 1.0, (x) => _size = x),
-            row(fa ? 'جای هرم' : 'Pyramid gap', _gap, 0.1, 0.6,
+            row(
+                _mode == HologramMode.pyramid
+                    ? (fa ? 'جای هرم' : 'Pyramid gap')
+                    : (fa ? 'جای استوانه' : 'Cylinder gap'),
+                _gap,
+                0.1,
+                0.6,
                 (x) => _gap = x),
+            if (_mode == HologramMode.cylinder)
+              Row(
+                children: [
+                  SizedBox(
+                    width: 92,
+                    child: Text(
+                        (fa ? 'تعداد تصویر: ' : 'Copies: ') + '$_count',
+                        style: const TextStyle(
+                            color: Colors.white70, fontSize: 12.5)),
+                  ),
+                  Expanded(
+                    child: Slider(
+                      value: _count.toDouble(),
+                      min: 3,
+                      max: 12,
+                      divisions: 9,
+                      onChanged: (x) => setState(() => _count = x.round()),
+                      onChangeEnd: (_) => _savePrefs(),
+                    ),
+                  ),
+                ],
+              ),
             Row(
               children: [
                 Expanded(
