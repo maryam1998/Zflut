@@ -1,4 +1,8 @@
+import 'dart:async';
 import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:flutter/foundation.dart' show compute, debugPrint;
 
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -84,9 +88,51 @@ class PrimaryUnavailable implements Exception {
   String toString() => 'PrimaryUnavailable';
 }
 
+// ───────────── 💎 بسته‌ی آفلاینِ لغاتِ مقاطع تحصیلی ─────────────
+// assets/data/pro_edu_bundle.bin (ساخته‌شده با scripts/build-pro-edu-bundle.mjs).
+const String _eduBundleKey = 'lingova-pro-edu-v1';
+Future<Map<String, dynamic>?>? _eduBundleLoad;
+
+Map<String, dynamic>? _decodeEduBundle(Uint8List b) {
+  final k = utf8.encode(_eduBundleKey);
+  for (var i = 0; i < b.length; i++) {
+    b[i] ^= k[i % k.length];
+  }
+  final m = jsonDecode(utf8.decode(b));
+  return m is Map<String, dynamic> ? m : null;
+}
+
+Future<Map<String, dynamic>?> _bundledEdu(String key) async {
+  try {
+    _eduBundleLoad ??= () async {
+      final data = await rootBundle.load('assets/data/pro_edu_bundle.bin');
+      final b = Uint8List.fromList(
+          data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes));
+      return compute(_decodeEduBundle, b);
+    }();
+    final all = await _eduBundleLoad;
+    final d = all?[key];
+    return d is Map<String, dynamic> ? d : null;
+  } catch (e) {
+    debugPrint('primary edu bundle $key: $e');
+    _eduBundleLoad = null; // دفعه‌ی بعد دوباره تلاش شود
+    return null;
+  }
+}
+
 Future<List<PrimaryTopic>> _loadPrimaryTopics(String level) async {
   if (ProStatus.isPro) {
-    final j = await PaidContent.blob('primary-${level.toLowerCase()}');
+    final key = 'primary-${level.toLowerCase()}';
+    Map<String, dynamic>? j;
+    // ⚡ مثلِ تبِ Talk: اگر نسخه‌ی کاملِ دانلودشده روی گوشی هست همان؛ وگرنه فوراً نسخه‌ی
+    // داخلِ اپ (آفلاین) و دانلودِ نسخه‌ی کامل در پس‌زمینه (بعد از تمام‌شدن لیست خودکار تازه می‌شود).
+    if (await PaidContent.hasBlobCache(key)) j = await PaidContent.blob(key);
+    if (j == null) {
+      j = await _bundledEdu(key);
+      if (j != null) unawaited(PaidContent.prefetchEducation());
+    }
+    // آخرین راه: دانلودِ مستقیم (اگر نسخه‌ی داخلِ اپ هم نبود)
+    j ??= await PaidContent.blob(key);
     final list = j?['topics'];
     if (list is! List) throw const PrimaryUnavailable();
     final out = <PrimaryTopic>[];

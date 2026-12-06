@@ -1,5 +1,6 @@
 import '../usage/pro_status.dart';
 import 'paid_content.dart';
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart' show compute;
@@ -28,7 +29,18 @@ Future<List<DailyWord>> loadWordsAsset(String asset, {String? paidList}) async {
   List<DailyWord> toWords(List<Map<String, dynamic>> l) =>
       [for (final m in l) DailyWord.fromJson(m)];
   if (paidList == null || !ProStatus.isPro) return toWords(free);
-  final paid = await PaidContent.words(paidList);
+  // ⚡ مثلِ تبِ Talk: اگر نسخه‌ی کامل روی گوشی کش است فوری می‌آید؛ اگر نه و اینترنت کند بود،
+  // بیش از ۴ ثانیه منتظر نمی‌مانیم — لغاتِ داخلِ اپ همان لحظه نشان داده می‌شود و دانلود در
+  // پس‌زمینه ادامه دارد؛ تمام که شد لیست خودکار با لغاتِ کامل تازه می‌شود.
+  final fetch = PaidContent.words(paidList);
+  final paid = await fetch.timeout(const Duration(seconds: 4), onTimeout: () {
+    unawaited(fetch.then((v) {
+      if (v != null && v.isNotEmpty && ProStatus.isPro) {
+        PaidContent.revision.value++;
+      }
+    }));
+    return null;
+  });
   if (paid == null || paid.isEmpty) return toWords(free);
   final all = <Map<String, dynamic>>[
     ...free,
