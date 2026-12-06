@@ -37,6 +37,9 @@ class HologramPage extends StatefulWidget {
 
   final bool fa;
 
+  /// زیرنویسِ زنده‌ی تماس (متنِ جمله‌ی فعلی + ترجمه). null = بدونِ زیرنویس.
+  final Widget Function()? subtitleBuilder;
+
   const HologramPage({
     super.key,
     required this.faceBuilder,
@@ -44,6 +47,7 @@ class HologramPage extends StatefulWidget {
     required this.onToggleMute,
     required this.isMuted,
     required this.fa,
+    this.subtitleBuilder,
   });
 
   @override
@@ -55,6 +59,7 @@ class _HologramPageState extends State<HologramPage> {
   double _gap = 0.28; // فاصله‌ی وسط (جای هرم) نسبت به ضلعِ کوتاهِ صفحه
   bool _tint = true; // رنگِ آبی-سفیدِ هولوگرافیک
   bool _panel = false;
+  bool _subs = true; // زیرنویسِ زنده
   HologramMode _mode = HologramMode.pyramid;
   int _count = 8; // تعدادِ نسخه‌ها در حالتِ استوانه (۳ … ۱۲)
   Timer? _alive;
@@ -200,6 +205,16 @@ class _HologramPageState extends State<HologramPage> {
                 child: _copy(s, 1),
               ),
             ],
+            // 💬 زیرنویسِ زنده (پایینِ صفحه، بیرون از ناحیه‌ی هولوگرام)
+            if (widget.subtitleBuilder != null && _subs && !_panel)
+              Positioned(
+                left: 16,
+                right: 16,
+                bottom: mq.padding.bottom + 14,
+                child: IgnorePointer(
+                  child: _LiveSubtitle(builder: widget.subtitleBuilder!),
+                ),
+              ),
             // لمسِ دوباره‌ی گوشه‌ی پایین-چپ = خروج (وقتی دستت به دکمه‌ها نمی‌رسد)
             Positioned(
               left: 0,
@@ -369,6 +384,18 @@ class _HologramPageState extends State<HologramPage> {
                   ),
                 ],
               ),
+            if (widget.subtitleBuilder != null)
+              Row(
+                children: [
+                  Switch(
+                    value: _subs,
+                    onChanged: (x) => setState(() => _subs = x),
+                  ),
+                  Text(fa ? 'زیرنویس' : 'Subtitles',
+                      style: const TextStyle(
+                          color: Colors.white70, fontSize: 12.5)),
+                ],
+              ),
             Row(
               children: [
                 Expanded(
@@ -401,4 +428,34 @@ class _HologramPageState extends State<HologramPage> {
       ),
     );
   }
+}
+
+/// زیرنویسِ زنده: فقط خودش هر ~۲۵۰ms دوباره ساخته می‌شود (نسخه‌های چهره دوباره‌سازی نمی‌شوند).
+class _LiveSubtitle extends StatefulWidget {
+  final Widget Function() builder;
+  const _LiveSubtitle({required this.builder});
+
+  @override
+  State<_LiveSubtitle> createState() => _LiveSubtitleState();
+}
+
+class _LiveSubtitleState extends State<_LiveSubtitle> {
+  Timer? _t;
+
+  @override
+  void initState() {
+    super.initState();
+    _t = Timer.periodic(const Duration(milliseconds: 250), (_) {
+      if (mounted) setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    _t?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.builder();
 }
