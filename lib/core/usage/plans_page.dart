@@ -83,6 +83,45 @@ class _T {
   String buy(String plan, String price) =>
       fa ? 'خرید اشتراک $plan — $price تومان' : 'Get $plan — $price Toman';
 
+  String get cmpTitle =>
+      fa ? 'با Pro چه چیزهایی باز می‌شود؟' : 'What you unlock with Pro';
+  String get cmpFeature => fa ? 'قابلیت' : 'Feature';
+  String get cmpFree => fa ? 'رایگان' : 'Free';
+  String perDay(String amount) => fa
+      ? 'یعنی روزی حدود $amount تومان؛ کمتر از یک فنجان قهوه ☕'
+      : 'That is about $amount Toman a day — less than a cup of coffee ☕';
+
+  /// ردیف‌های جدول مقایسه: (قابلیت، رایگان، Pro). '✓' و '✗' آیکون می‌شوند؛ بقیه متن‌اند.
+  List<(String, String, String)> get rows => fa
+      ? const [
+          ('مکالمه (Talk)', '۱ موضوع (A1)', '۶۶ موضوع، +۲٬۳۰۰ مکالمه (A1 تا C2)'),
+          ('لغات و دیکشنری', '۳۰ لغت', '+۱۷٬۰۰۰ لغت و اصطلاح'),
+          ('مقاطع تحصیلی (Education)', '✗', '✓'),
+          ('تماس تصویری با AI', '✗', '✓'),
+          ('چت هوشمند', '✗', '✓'),
+          ('داستان‌ساز و گرامر هوشمند', '✗', '✓'),
+          ('مثال‌ساز هوشمند', '✗', '✓'),
+          ('ترجمه‌ی زنده و ذره‌بین', '✗', '✓'),
+          ('زیرنویس یوتیوب و بحث درباره‌ی ویدیو', '✗', '✓'),
+          ('ایمپورت PDF، عکس، لینک و متن', '۲ بار', '✓'),
+          ('جستجو در کل کتابخانه', '✗', '✓'),
+          ('ترجمه‌ی دقیق و طبیعی', 'پایه', '✓'),
+        ]
+      : const [
+          ('Conversations (Talk)', '1 topic (A1)', '66 topics, 2,300+ dialogues (A1–C2)'),
+          ('Words and dictionary', '30 words', '17,000+ words and phrases'),
+          ('Education stages', '✗', '✓'),
+          ('AI video call', '✗', '✓'),
+          ('Smart chat', '✗', '✓'),
+          ('Story maker and smart grammar', '✗', '✓'),
+          ('Smart example maker', '✗', '✓'),
+          ('Live translation and magnifier', '✗', '✓'),
+          ('YouTube subtitles and talk about the video', '✗', '✓'),
+          ('Import PDF, photo, link and text', '2 times', '✓'),
+          ('Search the whole library', '✗', '✓'),
+          ('Accurate, natural translation', 'Basic', '✓'),
+        ];
+
   List<(IconData, String)> get perks => [
         (
           Icons.menu_book_rounded,
@@ -221,35 +260,18 @@ class _PlansPageState extends State<PlansPage> {
                         textAlign: TextAlign.center,
                         style: TextStyle(color: c.inkSoft, fontSize: 13.5)),
                     const SizedBox(height: 16),
-                    Container(
-                      padding: const EdgeInsets.all(14),
-                      decoration: BoxDecoration(
-                        color: c.surface,
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: c.cardBorder),
-                      ),
-                      child: Column(
-                        children: [
-                          for (final p in t.perks)
-                            Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(vertical: 5),
-                              child: Row(
-                                children: [
-                                  Icon(p.$1, size: 20, color: c.gold),
-                                  const SizedBox(width: 10),
-                                  Expanded(
-                                    child: Text(p.$2,
-                                        style: TextStyle(
-                                            color: c.ink,
-                                            fontSize: 13,
-                                            height: 1.5)),
-                                  ),
-                                ],
-                              ),
-                            ),
-                        ],
-                      ),
+                    _CompareTable(t: t),
+                    const SizedBox(height: 10),
+                    Text(
+                      t.perDay(_money(
+                          ((plan.price / (plan.months * 30)) / 100).round() *
+                              100,
+                          fa)),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                          color: c.gold,
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w800),
                     ),
                     const SizedBox(height: 16),
                     for (final p in PlansConfig.plans.reversed)
@@ -457,6 +479,151 @@ class _PlanCard extends StatelessWidget {
                         color: Colors.white,
                         fontSize: 11.5,
                         fontWeight: FontWeight.w800)),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+
+/// جدولِ مقایسه‌ی رایگان و Pro (ستونِ Pro پررنگ و طلایی).
+class _CompareTable extends StatelessWidget {
+  final _T t;
+  const _CompareTable({required this.t});
+
+  Widget _cell(AppThemeColorsExt c, String v, {required bool pro}) {
+    if (v == '✓') {
+      return Icon(Icons.check_circle_rounded, size: 21, color: c.gold);
+    }
+    if (v == '✗') {
+      return Icon(Icons.remove_rounded,
+          size: 20, color: c.inkSoft.withOpacity(0.55));
+    }
+    return Text(
+      v,
+      textAlign: TextAlign.center,
+      style: TextStyle(
+          color: pro ? c.ink : c.inkSoft,
+          fontSize: 11.5,
+          height: 1.4,
+          fontWeight: pro ? FontWeight.w800 : FontWeight.w600),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.appColors;
+    final rows = t.rows;
+    const fFeature = 11, fFree = 7, fPro = 9;
+    return Container(
+      decoration: BoxDecoration(
+        color: c.surface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: c.cardBorder),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 12, 14, 8),
+            child: Text(t.cmpTitle,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                    color: c.ink, fontSize: 14, fontWeight: FontWeight.w900)),
+          ),
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  flex: fFeature,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 12, vertical: 8),
+                    child: Text(t.cmpFeature,
+                        style: TextStyle(
+                            color: c.inkSoft,
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w700)),
+                  ),
+                ),
+                Expanded(
+                  flex: fFree,
+                  child: Center(
+                    child: Text(t.cmpFree,
+                        style: TextStyle(
+                            color: c.inkSoft,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w800)),
+                  ),
+                ),
+                Expanded(
+                  flex: fPro,
+                  child: Container(
+                    color: c.gold,
+                    alignment: Alignment.center,
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    child: const Text('💎 Pro',
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w900)),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          for (var i = 0; i < rows.length; i++)
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    flex: fFeature,
+                    child: Container(
+                      decoration: BoxDecoration(
+                          border: Border(
+                              top: BorderSide(color: c.cardBorder, width: 0.7))),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 10),
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Text(rows[i].$1,
+                          style: TextStyle(
+                              color: c.ink,
+                              fontSize: 12.5,
+                              height: 1.4,
+                              fontWeight: FontWeight.w700)),
+                    ),
+                  ),
+                  Expanded(
+                    flex: fFree,
+                    child: Container(
+                      decoration: BoxDecoration(
+                          border: Border(
+                              top: BorderSide(color: c.cardBorder, width: 0.7))),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 4, vertical: 8),
+                      alignment: Alignment.center,
+                      child: _cell(c, rows[i].$2, pro: false),
+                    ),
+                  ),
+                  Expanded(
+                    flex: fPro,
+                    child: Container(
+                      decoration: BoxDecoration(
+                          color: c.goldSoft,
+                          border: Border(
+                              top: BorderSide(
+                                  color: c.gold.withOpacity(0.25), width: 0.7))),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 4, vertical: 8),
+                      alignment: Alignment.center,
+                      child: _cell(c, rows[i].$3, pro: true),
+                    ),
+                  ),
+                ],
               ),
             ),
         ],
