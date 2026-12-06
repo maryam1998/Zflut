@@ -3,6 +3,7 @@
 //  ۴) از واحدها کلمه بساز   ۵) اولین جمله را بساز
 // محتوا همان محتوای موجودِ هر زبان است (start_path_data / start_path_langs)؛ اینجا فقط
 // در پنج قدم چیده می‌شود. هیچ داده‌ای در فایل‌های دیگر عوض نشده است.
+import 'start_doc_steps.dart';
 import 'start_path_data.dart';
 import 'start_path_model.dart';
 
@@ -164,6 +165,9 @@ const Map<int, (String, String, String, String)> _zhTexts = {
 // ───────────────────────── ساختنِ پنج قدم ─────────────────────────
 
 List<PStep> fiveSteps(String lang) {
+  // ژاپنی (۶ قدم) و اسپانیایی (۵ قدم): مسیرِ جداگانه طبق فایل‌های متنیِ درس
+  if (lang == 'ja') return jaDocSteps();
+  if (lang == 'es') return esDocSteps();
   final src = pathFor(lang);
   List<PBlock> t(String id, [_F f = _F.all]) => _take(src, id, f);
   final rules = _firstRules(src);

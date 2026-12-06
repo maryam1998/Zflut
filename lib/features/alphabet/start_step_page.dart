@@ -680,6 +680,74 @@ class _WordBuilderState extends ConsumerState<_WordBuilder> {
 
 // ───────────────────────── جدولِ کاراکترها / کلمه‌ها ─────────────────────────
 
+// ───────────────────────── جدولِ نشانه‌ها (ژاپنی / اسپانیایی) ─────────────────────────
+// ستون‌ها: نشانه | صدا | مثال (لمس = شنیدن) | معنی. مثال در tipFa/tipEn: «مثال|خوانش|معنی|صدا».
+
+class _SignTable extends ConsumerWidget {
+  final PBlock block;
+  final String ui;
+  const _SignTable({required this.block, required this.ui});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final c = context.appColors;
+    final lang = StartLangScope.of(context);
+    final fa = ui == 'fa';
+    List<String> parts(PItem it) {
+      final p = (fa ? it.tipFa : it.tipEn).split('|');
+      while (p.length < 4) {
+        p.add('');
+      }
+      return p;
+    }
+
+    return HopeCard(
+      padding: const EdgeInsets.all(12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(block.head(ui),
+              style: TextStyle(
+                  color: c.ink, fontSize: 15, fontWeight: FontWeight.w800)),
+          const SizedBox(height: 2),
+          Text(AlphaI18n.t(ui, 'tapToHear'),
+              style: TextStyle(color: c.inkSoft, fontSize: 12)),
+          const SizedBox(height: 8),
+          AlphaTable(
+            headers: [
+              fa ? 'نشانه' : 'Sign',
+              fa ? 'صدا' : 'Sound',
+              fa ? 'مثال' : 'Example',
+              fa ? 'معنی' : 'Meaning',
+            ],
+            flex: const [1.3, 1.6, 2.4, 2],
+            minWidth: 460,
+            rows: [
+              for (final it in block.items)
+                () {
+                  final p = parts(it);
+                  return [
+                    _symbolCell(ref, c.ink, it.text, lang, 24),
+                    ATCell(p[3].isNotEmpty ? p[3] : it.roman,
+                        size: 14, bold: true, color: c.gold),
+                    ATCell(p[0],
+                        ltr: true,
+                        size: 17,
+                        bold: true,
+                        speaker: true,
+                        sub: p[1],
+                        onTap: () => alphaSpeak(ref, p[0], lang)),
+                    ATCell(p[2], size: 13),
+                  ];
+                }(),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _ItemTable extends ConsumerWidget {
   final PBlock block;
   final String ui;
@@ -718,6 +786,7 @@ class _ItemTable extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (block.ref == 'sign') return _SignTable(block: block, ui: ui);
     final c = context.appColors;
     final lang = StartLangScope.of(context);
     final isWord = block.ref == 'word';
