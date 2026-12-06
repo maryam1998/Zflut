@@ -131,8 +131,8 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
   String get _srcLang => widget.langCode;
 
   /// داستان دو گوینده دارد؟ (مکالمه‌ای یا متنِ «نام: جمله»)
-  bool get _twoSpeakers =>
-      widget.dialogue || parseLabeledDialogue(widget.text) != null;
+  // (حذف شد: تشخیصِ A/B دقیق نبود؛ حالتِ تمرین همیشه فقط «من می‌خوانم» یا «AI می‌خواند» است)
+  bool get _twoSpeakers => false;
 
   /// متنِ جمله به زبانِ تمرینِ فعلی (🌐). سؤالِ «چند درصد فهمیدی؟» همیشه انگلیسی می‌ماند.
   String _show(_It it) => it.ask ? it.text : (_lang == null ? it.text : (_tr[it.text] ?? it.text));
@@ -151,26 +151,34 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
     // شناسه‌ی جمله‌ها/پاراگراف‌ها مثلِ StoryReaderPanel: '<id>-s<gi>' و '<id>-p<pi>'
     var gi = 0;
 
-    // 🎭 متنِ مکالمه‌ایِ برچسب‌دار («نام: جمله»؛ مثلاً متنِ کپی‌پیست‌شده) خودکار تشخیص داده می‌شود:
-    // نفرِ اول = AI، نفرِ دوم = کاربر (با «جابجایی نقش‌ها» برعکس). نامِ گوینده خوانده نمی‌شود.
+    // 🎭 متنِ مکالمه‌ایِ برچسب‌دار («A: …» / «B: …»): دیگر نقشِ A/B جدا نمی‌شود؛
+    // همه‌ی جمله‌ها پشتِ سرِ هم می‌آیند (کاربر یا AI می‌خواند) و فقط برچسبِ گوینده حذف می‌شود.
     final labeled = parseLabeledDialogue(widget.text);
     if (labeled != null) {
       for (var k = 0; k < labeled.length; k++) {
         final t = labeled[k];
-        final aIsAi = speakerIndex(labeled, t).isEven != swap;
         List<String> ss;
         try {
           ss = widget.splitSentences('${t.name}: ${t.text}');
         } catch (_) {
           ss = [t.text];
         }
-        final n = ss.isEmpty ? 1 : ss.length;
-        final ids = <String>[
-          for (var s = 0; s < n; s++) '${widget.storyId}-s${gi + s}',
-          '${widget.storyId}-p$k',
-        ];
-        gi += n;
-        out.add(_It(aIsAi ? 'ai' : 'user', _clean(t.text), ids: ids));
+        if (ss.isEmpty) ss = [t.text];
+        final label = RegExp('^\\s*${RegExp.escape(t.name)}\\s*[:：]\\s*');
+        for (var si = 0; si < ss.length; si++) {
+          final line = _clean(si == 0 ? ss[si].replaceFirst(label, '') : ss[si]);
+          if (RegExp(r'[\p{L}\p{N}]', unicode: true).hasMatch(line)) {
+            out.add(_It(swap ? 'ai' : 'user', line,
+                ids: ['${widget.storyId}-s${gi + si}', '${widget.storyId}-p$k']));
+          }
+        }
+        gi += ss.length;
+      }
+      if (swap && out.isNotEmpty) {
+        out.add(const _It(
+            'ai',
+            'What percentage of the story do you think you understood? Say or type a number from 0 to 100.',
+            ask: true));
       }
       return out;
     }
@@ -184,36 +192,23 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
       return ss.isEmpty ? [p] : ss;
     }
 
-    if (widget.dialogue) {
-      for (var k = 0; k < paras.length; k++) {
-        final aIsAi = (k % 2 == 0) != swap; // بدونِ swap: نفرِ اول = AI
-        final n = sentsOf(paras[k]).length;
-        final ids = <String>[
-          for (var s = 0; s < n; s++) '${widget.storyId}-s${gi + s}',
-          '${widget.storyId}-p$k',
-        ];
-        gi += n;
-        out.add(_It(aIsAi ? 'ai' : 'user', paras[k], ids: ids));
-      }
-    } else {
-      for (var pi = 0; pi < paras.length; pi++) {
-        final p = paras[pi];
-        for (final x in sentsOf(p)) {
-          final t = _clean(x);
-          // جمله‌ی بدونِ هیچ حرفی (فقط نشانه‌گذاری) خوانده نمی‌شود
-          if (RegExp(r'[\p{L}\p{N}]', unicode: true).hasMatch(t)) {
-            out.add(_It(swap ? 'ai' : 'user', t,
-                ids: ['${widget.storyId}-s$gi', '${widget.storyId}-p$pi']));
-          }
-          gi++;
+    for (var pi = 0; pi < paras.length; pi++) {
+      final p = paras[pi];
+      for (final x in sentsOf(p)) {
+        final t = _clean(x);
+        // جمله‌ی بدونِ هیچ حرفی (فقط نشانه‌گذاری) خوانده نمی‌شود
+        if (RegExp(r'[\p{L}\p{N}]', unicode: true).hasMatch(t)) {
+          out.add(_It(swap ? 'ai' : 'user', t,
+              ids: ['${widget.storyId}-s$gi', '${widget.storyId}-p$pi']));
         }
+        gi++;
       }
-      if (swap && out.isNotEmpty) {
-        out.add(const _It(
-            'ai',
-            'What percentage of the story do you think you understood? Say or type a number from 0 to 100.',
-            ask: true));
-      }
+    }
+    if (swap && out.isNotEmpty) {
+      out.add(const _It(
+          'ai',
+          'What percentage of the story do you think you understood? Say or type a number from 0 to 100.',
+          ask: true));
     }
     return out;
   }
@@ -225,7 +220,7 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
     final c = context.appColors;
     final fa = _fa;
     var swap = false;
-    final dialogue = widget.dialogue;
+    const dialogue = false; // نقشِ A/B حذف شد: فقط «من می‌خوانم» / «AI می‌خواند»
     return showModalBottomSheet<bool>(
       context: context,
       backgroundColor: c.paper,
