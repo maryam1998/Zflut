@@ -333,6 +333,12 @@ export async function aiMissGate(env, userId, cors, email = "") {
   return dailyResponse("translate", d.limit, cors);
 }
 
+// 🙈 کاربرِ Pro که به سقفِ روزانه‌ی یک بخش (مثلاً ۳ داستان) رسیده: پیامِ «محدودیت» نمی‌بیند.
+const MSG_PRO_BUSY = "سرور موقتاً شلوغ است. لطفاً کمی بعد دوباره تلاش کنید.";
+function proBusyResponse(cors) {
+  return jsonResp({ error: MSG_PRO_BUSY, code: "server_busy" }, 503, cors);
+}
+
 function dailyResponse(feature, limit, cors) {
   return jsonResp({ error: "daily limit reached, try again tomorrow", code: "daily_feature_limit", feature, limit }, 429, cors);
 }
@@ -525,7 +531,8 @@ export async function featureGate(request, env, url, session, cors) {
       const d = await consumeDaily(env, session.sub, feature, useId, ph, pl);
       if (!d.ok) {
         console.warn(`[LIMIT] pro_daily_feature_limit user=${session.sub} feature=${feature} limit=${d.limit}`);
-        return dailyResponse(feature, d.limit, cors);
+        // 🙈 به کاربرِ Pro هرگز «سقف/محدودیت» نگو؛ شبیهِ شلوغیِ موقتِ سرور (۵۰۳) جواب بده
+        return proBusyResponse(cors);
       }
     }
   }

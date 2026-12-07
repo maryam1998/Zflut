@@ -36,7 +36,12 @@ import '../../core/providers/text_prefs_provider.dart';
 import '../../core/providers/translation_provider.dart';
 import '../../core/theme/app_theme_colors.dart';
 import '../../core/translate/translation_service.dart'
-    show runWithConcurrencyLimit, kLastAiError, looksLikelyMistranslated, RetryFlag;
+    show
+        runWithConcurrencyLimit,
+        kLastAiError,
+        looksLikelyMistranslated,
+        RetryFlag,
+        ServerBusyException;
 import '../../core/translate/ai_first_translator.dart' show AiFirstTranslator;
 import '../../core/translate/story_ai_first.dart';
 import '../../core/translate/reviewed_translate.dart'
@@ -747,6 +752,10 @@ class _StoryTabState extends ConsumerState<StoryTab> {
       if (e is FreeLimitException) {
         setState(() => _error =
             FreeLimit.message(Localizations.localeOf(context).languageCode));
+        return;
+      }
+      if (e is ServerBusyException) {
+        setState(() => _error = e.message);
         return;
       }
       setState(() => _error =

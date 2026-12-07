@@ -490,6 +490,15 @@ class AiSettings {
 /// آخرین دلیلِ فنیِ خطای AI (برای نمایش زیرِ پیامِ خطا و عیب‌یابی).
 String kLastAiError = '';
 
+/// 🙈 سرور «موقتاً شلوغ» است (۵۰۳ با کدِ server_busy) — پیام برای نمایش مستقیم به کاربر.
+class ServerBusyException implements Exception {
+  final String message;
+  const ServerBusyException(
+      [this.message = 'سرور موقتاً شلوغ است. لطفاً کمی بعد دوباره تلاش کنید.']);
+  @override
+  String toString() => 'server-busy: $message';
+}
+
 class _AiBackendError implements Exception {
   final String message;
   _AiBackendError(this.message);
@@ -1431,6 +1440,11 @@ class TranslationService {
           }
           // سقفِ روزانه‌ی سرور پر شده → بدونِ صبر و تلاشِ دوباره، فوراً پیامِ روشن
           final errCode = errBody is Map ? errBody['code']?.toString() : null;
+          if (status == 503 && errCode == 'server_busy') {
+            // بدونِ تلاشِ دوباره و بدونِ نشان‌دادنِ کدِ خطا؛ پیامِ آماده به کاربر
+            kLastAiError = '';
+            throw const ServerBusyException();
+          }
           if (isRateLimited &&
               (errCode == 'daily_feature_limit' || errCode == 'daily_limit')) {
             kLastAiError = 'HTTP 429 — $errCode';
@@ -1470,6 +1484,8 @@ class TranslationService {
         }
         return text;
       } on FreeLimitException {
+        rethrow;
+      } on ServerBusyException {
         rethrow;
       } on _AiBackendError {
         rethrow;

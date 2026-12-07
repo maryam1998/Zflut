@@ -347,6 +347,17 @@ const List<_Step> _importSteps = [
     },
   ),
   _Step(
+    'imp_practice',
+    Icons.record_voice_over_rounded,
+    {'en': 'Paste a story, then practise it', 'fa': 'متنِ داستان را بگذار و تمرینش کن'},
+    {
+      'en': 'Paste the text of any story or dialogue here. It is split into sentences and translated line by line. Then open Practice to read it aloud or listen to it in a video call; the translations you see there are the very same ones from your text.',
+      'fa': 'متنِ هر داستان یا مکالمه‌ای را اینجا Paste کن. متن به جمله‌ها تقسیم و خط‌به‌خط ترجمه می‌شود. بعد وارد «تمرین» شو و همان داستان را در ویدیوکال بلند بخوان یا فقط گوش بده؛ ترجمه‌هایی که آنجا می‌بینی دقیقاً همان ترجمه‌های متنِ خودت است.',
+    },
+    null,
+    'imp_paste',
+  ),
+  _Step(
     'imp_srt',
     Icons.subtitles_rounded,
     {'en': 'Subtitle translation (SRT)', 'fa': 'ترجمه‌ی زیرنویس (SRT)'},
