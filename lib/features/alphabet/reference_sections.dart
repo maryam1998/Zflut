@@ -128,8 +128,8 @@ List<_Q> _pool(String lang, _Kind kind) {
             out[r[w]] = _Q(r[w], r[m]);
           case _Kind.combine:
             if (x >= 0 && r[x].contains('+')) out[r[w]] = _Q(r[x], r[w]);
-            // آلمانی و ایتالیایی: توضیحِ «+» ندارد؛ از حروفِ خودِ کلمه ساخته می‌شود
-            if (lang == 'de' || lang == 'it') {
+            // آلمانی، ایتالیایی، فرانسوی و اسپانیایی: توضیحِ «+» ندارد؛ از حروفِ خودِ کلمه ساخته می‌شود
+            if (const ['de', 'it', 'fr', 'es'].contains(lang)) {
               out[r[w]] = _Q(r[w].split('').join(' + '), r[w]);
             }
         }
@@ -218,7 +218,7 @@ class _QuizState extends ConsumerState<_Quiz> {
           else
             Text(_q.prompt,
                 textAlign: TextAlign.center,
-                textDirection: widget.lang == 'fa'
+                textDirection: const ['fa', 'ar'].contains(widget.lang)
                     ? TextDirection.rtl
                     : TextDirection.ltr,
                 style: TextStyle(color: c.ink, fontSize: 24)),
