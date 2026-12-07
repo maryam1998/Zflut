@@ -84,6 +84,7 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
   int _nonce = 0;
   bool _swap = false;
   bool _listen = false; // 🎧 فقط گوش بده
+  bool _listenFlip = false; // 🎧 true = در «فقط گوش بده» کادرِ پایین می‌خواند (نه بالا)
   int _lp = 0; // 🎧 اندیسِ جمله‌ی بعدی که در «فقط گوش بده» گفته می‌شود
   String? _lang; // 🌐 null = زبانِ اصلیِ داستان
   final Map<String, String> _tr = {}; // جمله‌ی اصلی → ترجمه به زبانِ تمرین
@@ -403,6 +404,7 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
     setState(() {
       _swap = swap;
       _listen = false;
+      _listenFlip = false;
       _lp = 0;
       _lang = null;
       _tr.clear();
@@ -423,6 +425,18 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
   void _swapRoles() {
     if (!mounted || !_mode) return;
     _follow.clear();
+    if (_listen) {
+      // 🎧 فقط گوش بده: خواننده بین کادرِ بالا و پایین عوض می‌شود؛ از اولِ داستان
+      setState(() {
+        _listenFlip = !_listenFlip;
+        _lp = 0;
+        _asking = false;
+        _spoke = false;
+        _lastTurn = null;
+        _pct = null;
+      });
+      return;
+    }
     setState(() {
       _swap = !_swap;
       _items = _build(_swap);
@@ -442,6 +456,7 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
     _follow.clear();
     setState(() {
       _listen = !_listen;
+      _listenFlip = false;
       _swap = false;
       _items = _build(false);
       _i = 0;
@@ -693,7 +708,7 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
     final twoSpeakers = its.any((e) => e.role == 'ai') &&
         its.any((e) => e.role == 'user');
     return CallTurn(_show(it), <CallFix>[],
-        asUser: twoSpeakers && it.role == 'user');
+        asUser: twoSpeakers ? it.role == 'user' : _listenFlip);
   }
 
   /// نوبتِ بعدیِ AI بدونِ منتظر ماندن برای کاربر (جمله‌ی بعدیِ داستان).
@@ -925,7 +940,8 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
           onAiContinue: _listen ? _listenNext : _continue,
           autoHint: true,
           onPickPersona: _pickPersona, // ✎ روی اسمِ بالای ویدیو
-          onSwapRoles: (_listen && !_twoSpeakers) ? null : _swapRoles, // ⇄ جابجایی نقش‌ها / من می‌خوانم ⇄ AI می‌خواند
+          onSwapRoles: _swapRoles, // ⇄ جابجایی نقش‌ها / من می‌خوانم ⇄ AI می‌خواند؛ در «فقط گوش بده»: ↕ جابجایی بالا/پایین
+          swapMovesMe: true,
           listenMode: _listen,
           onToggleListen: _toggleListen, // 🎧 کنارِ ⇄: رفتن به/برگشت از «فقط گوش بده» بدونِ قطعِ تماس
           onChangeLang: _changeLang, // 🌐 تغییرِ زبانِ تمرین (مثلِ تمرینِ Talk)

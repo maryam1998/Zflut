@@ -2734,6 +2734,10 @@ class SpeakingCallPanel extends ConsumerStatefulWidget {
   /// null = دکمه نمایش داده نمی‌شود.
   final VoidCallback? onSwapRoles;
 
+  /// 🎧 فقط داستان‌ساز: وقتی در «فقط گوش بده» دوربینِ خودم روشن است، ⇄ ردیفِ دکمه‌ها
+  /// جای «من» را بین کادرِ بالا و پایین عوض می‌کند (به‌جای [onSwapRoles]).
+  final bool swapMovesMe;
+
   /// 🌐 «تغییر زبان» (فقط حالتِ تمرین): میزبان لیستِ زبان‌ها را در Bottom Sheet نشان می‌دهد،
   /// ترجمه‌ها را آماده و زبانِ تمرین را عوض می‌کند و اگر زبان عوض شد true برمی‌گرداند.
   /// پنل بدونِ قطعِ تماس، همان لحظه جمله‌ی جاری را با ترجمه و صدای زبانِ جدید ادامه می‌دهد.
@@ -2785,6 +2789,7 @@ class SpeakingCallPanel extends ConsumerStatefulWidget {
     this.onCcChanged,
     this.nativeTr,
     this.onSwapRoles,
+    this.swapMovesMe = false,
     this.onChangeLang,
     this.onPickPersona,
     this.isExample,
@@ -3177,6 +3182,12 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
   void _swapRoles() {
     final fn = widget.onSwapRoles;
     if (fn == null) return;
+    // 🎥 داستان‌ساز / فقط گوش بده / دوربینِ من روشن: فقط جای من (بالا ↔ پایین) عوض می‌شود؛
+    // دوربین و حالتِ ویدیویی دست‌نخورده می‌ماند.
+    if (widget.swapMovesMe && widget.listenMode && _selfCam) {
+      _flipSelfSide();
+      return;
+    }
     _restartPractice(fn);
   }
 
@@ -5663,8 +5674,13 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                 Opacity(
                   opacity: (_phase == _Phase.ringing || _hintLoading) ? 0.45 : 1,
                   child: _circleBtn(
-                    icon: Icons.swap_horiz_rounded,
-                    tip: _tr(context, 'جابجایی نقش‌ها', 'Swap roles'),
+                    icon: widget.swapMovesMe && widget.listenMode
+                        ? Icons.swap_vert_rounded
+                        : Icons.swap_horiz_rounded,
+                    tip: widget.swapMovesMe && widget.listenMode
+                        ? _tr(context, 'جابجایی بالا/پایین (چه کسی بخواند)',
+                            'Swap top/bottom (who reads)')
+                        : _tr(context, 'جابجایی نقش‌ها', 'Swap roles'),
                     size: 38,
                     bg: c.gold.withOpacity(0.18),
                     fg: c.gold,
@@ -5776,15 +5792,20 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
   // ───────────── 🎧 کادرِ دو اواتار (فقط گوش بده) ─────────────
   /// بالا: شخصیت، پایین: نفرِ دوم. هر کدام زیرنویسِ مخصوصِ خودش را در محدوده‌ی خودش دارد.
   Widget _listenStage(bool showTr, bool nativeRtl) {
+    // کلیدها: با جابجاییِ بالا/پایین، کادرِ دوربین جابجا می‌شود (نه اینکه بسته و دوباره باز شود)
+    final selfTop = _selfCam && !_selfIsSecond;
+    final selfBottom = _selfCam && _selfIsSecond;
     return Column(
       children: [
         Expanded(
-            child: _selfCam && !_selfIsSecond
+            key: ValueKey<String>(selfTop ? 'ls-self' : 'ls-a'),
+            child: selfTop
                 ? _selfPane(false, showTr, nativeRtl)
                 : _listenPane(widget.persona, false, showTr, nativeRtl)),
         Container(height: 2, color: Colors.black),
         Expanded(
-            child: _selfCam && _selfIsSecond
+            key: ValueKey<String>(selfBottom ? 'ls-self' : 'ls-b'),
+            child: selfBottom
                 ? _selfPane(true, showTr, nativeRtl)
                 : _listenPane(_secondP, true, showTr, nativeRtl)),
       ],
@@ -5826,14 +5847,13 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
             onUnavailable: () {
               WidgetsBinding.instance.addPostFrameCallback((_) {
                 if (!mounted || !_selfCam) return;
+                // ‼️ از حالتِ ویدیویی خودکار خارج نمی‌شویم؛ فقط خودِ کاربر با دکمه خارج می‌شود
                 setState(() {
-                  _selfCam = false;
                   _info = _tr(
                       context,
-                      'دوربین در دسترس نیست؛ به اواتار برگشتیم.',
-                      'Camera unavailable; back to the avatar.');
+                      'دوربین باز نشد؛ روی کادر بزن تا دوباره امتحان شود.',
+                      'Camera did not open; tap the frame to retry.');
                 });
-                _myTurnDone();
               });
             },
           ),

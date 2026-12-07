@@ -134,12 +134,21 @@ class _SelfCameraViewState extends State<SelfCameraView>
   Widget build(BuildContext context) {
     final c = _c;
     if (_failed) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Text(widget.errorText,
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: Colors.white70, fontSize: 13)),
+      // روی کادر بزن = دوباره امتحان کن (بدونِ خارج شدن از حالتِ ویدیویی)
+      return GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          if (_busy) return;
+          setState(() => _failed = false);
+          unawaited(_open());
+        },
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Text(widget.errorText,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Colors.white70, fontSize: 13)),
+          ),
         ),
       );
     }
