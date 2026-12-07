@@ -2890,12 +2890,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _neutralizeRepeat();
-    if (widget.listenMode && _carrySelfCam) {
-      _selfCam = true;
-      _selfIsSecond = _carrySelfSecond;
-    }
-    _carrySelfCam = false;
-    _carrySelfSecond = false;
+    _restoreCamChoice();
     _showTyping = !_sttSupported;
     // CC پیش‌فرض روشن است؛ میزبان (مثلاً تمرینِ لغات) هم باید خبردار شود
     if (_cc && widget.onCcChanged != null) {
@@ -2951,6 +2946,46 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
       } else {
         widget.onEnd();
       }
+    }
+  }
+
+  @override
+  void deactivate() {
+    _keepCamChoice();
+    super.deactivate();
+  }
+
+  /// 🎥 پنل دارد با یک پنلِ تازه عوض می‌شود (پایان و شروعِ دوباره): انتخابِ دوربین نگه داشته شود.
+  /// فقط تا آخرِ همین فریم معتبر است؛ پس بستنِ تمرین، دوربین را برای دفعه‌ی بعد روشن نمی‌گذارد.
+  void _keepCamChoice() {
+    final choice = (
+      selfCam: _selfCam,
+      selfSecond: _selfIsSecond,
+      pCam: _pCam,
+      pBig: _pSelfBig,
+      full: _pFull,
+    );
+    _carry = choice;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (identical(_carry, choice)) _carry = null;
+    });
+  }
+
+  void _restoreCamChoice() {
+    final k = _carry;
+    _carry = null;
+    if (k == null || widget.startEnded) return;
+    if (widget.listenMode) {
+      _selfCam = k.selfCam;
+      _selfIsSecond = k.selfSecond;
+    } else {
+      _pCam = k.pCam;
+      _pSelfBig = k.pCam && k.pBig;
+    }
+    if (k.full) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _openPFull(listen: widget.listenMode);
+      });
     }
   }
 
@@ -3154,8 +3189,13 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
   // فقط در «فقط گوش بده». نوبتِ من: AI حرف نمی‌زند؛ جمله روی کادرِ من می‌آید و خودم می‌خوانم.
   // پیش‌نمایشِ دوربین هیچ‌جا ذخیره/ارسال نمی‌شود.
   // 🔁 وقتی مکالمه تمام می‌شود و پنل دوباره ساخته می‌شود (redial)، «من جای اواتار» حفظ می‌شود
-  static bool _carrySelfCam = false;
-  static bool _carrySelfSecond = false;
+  static ({
+    bool selfCam,
+    bool selfSecond,
+    bool pCam,
+    bool pBig,
+    bool full
+  })? _carry;
   bool _selfCam = false;
   bool _selfIsSecond = false; // false = کادرِ بالا (نفرِ A)، true = کادرِ پایین
   Completer<void>? _selfTurn;
@@ -3434,8 +3474,6 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
       if (!mounted || _closed || token != _turn) return;
       final redial = widget.onRedial;
       if (_lHist.isNotEmpty && redial != null) {
-        _carrySelfCam = _selfCam;
-        _carrySelfSecond = _selfIsSecond;
         redial();
         return;
       }
