@@ -38,6 +38,7 @@ import '../../core/theme/app_theme_colors.dart';
 import '../../core/translate/translation_service.dart'
     show runWithConcurrencyLimit, kLastAiError, looksLikelyMistranslated, RetryFlag;
 import '../../core/translate/ai_first_translator.dart' show AiFirstTranslator;
+import '../../core/translate/story_ai_first.dart';
 import '../../core/translate/reviewed_translate.dart'
     show isSuspiciousTranslation, reviewedTranslate;
 import '../../core/web/reading_io_stub.dart'
@@ -296,6 +297,8 @@ class _StoryTabState extends ConsumerState<StoryTab> {
   int _visibleParas = _kParaPage;
   final Map<String, List<String>> _readTrans = {};
   bool _readTranslating = false;
+  // 🧠 متنِ واردشده از «کپی‌پیست/لینک» → ترجمه‌ی اولِ AI (دسته‌ای + کش)؛ PDF/عکس مثل قبل
+  bool _readAiFirst = false;
   bool _readSaved = false;
   String _readNotes = '';
 
@@ -791,7 +794,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     unawaited(_translateStory(story));
   }
 
-  Future<void> _translateStory(SavedStory story) async {
+  Future<void> _translateStory(SavedStory story, {bool aiFirst = true}) async {
     final langs =
         _effectiveTransLangs().where((l) => l != story.langCode).toList();
     if (langs.isEmpty) return;
@@ -842,12 +845,39 @@ class _StoryTabState extends ConsumerState<StoryTab> {
       final svc = ref.read(translationServiceProvider);
       final ai = ref.read(aiSettingsProvider);
       for (final code in langs) {
-        // ۱) ترجمه‌ی رایگان (کش ← ML Kit ← مترجم‌های آنلاین) — بدونِ AI؛ هر پاراگراف که تمام شد ذخیره می‌شود
+        // ۰) 🧠 اولِ AI (DeepSeek): تکراری‌ها یک‌بار، کشِ گوشی رایگان، بقیه دسته‌ای در کمترین درخواست
+        final aiDone = <int>{};
+        final aiAsked = <int>{};
+        if (aiFirst && ai.baseUrl.isNotEmpty) {
+          final r0 = await StoryAiFirst.run(
+            svc: svc,
+            base: ai.baseUrl,
+            from: story.langCode,
+            to: code,
+            paras: paras,
+            accept: (s, o) => _okTr(s, o, code, story.langCode),
+            onResult: (i, t) {
+              result[code]![i] = t;
+              dirty = true;
+              flush();
+            },
+            cancelled: () => !mounted,
+          );
+          aiDone.addAll(r0.resolved);
+          aiAsked.addAll(r0.aiAnswered);
+          flush(force: true);
+        }
+        // ۱) ترجمه‌ی رایگان (کش ← ML Kit ← مترجم‌های آنلاین) برای باقی‌مانده؛ هر پاراگراف که تمام شد ذخیره می‌شود
         final suspects = <int>[];
-        await runWithConcurrencyLimit<String, String>(
-          paras,
+        final todo = <int>[
+          for (var i = 0; i < paras.length; i++)
+            if (!aiDone.contains(i)) i,
+        ];
+        await runWithConcurrencyLimit<int, String>(
+          todo,
           3,
-          (p, i) async {
+          (i, _) async {
+            final p = paras[i];
             var raw = '';
             var r = '';
             try {
@@ -876,6 +906,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
         flush(force: true);
 
         // ۲) فقط مشکوک‌ها → AI، دسته‌ای (چند پاراگراف در «یک» درخواست)؛ نتیجه‌ی هر گروه فوری ذخیره می‌شود
+        suspects.removeWhere(aiAsked.contains); // AI همین‌ها را همین الان جواب داده؛ دوباره پولی نمی‌شود
         if (suspects.isEmpty || !mounted) continue;
         suspects.sort();
         const group = 6; // هر بار حداکثر ۶ پاراگراف → نتیجه زود می‌رسد و ذخیره می‌شود
@@ -935,7 +966,8 @@ class _StoryTabState extends ConsumerState<StoryTab> {
   }
 
   void _importForReading(String raw,
-      {bool progressive = false, String preNote = ''}) {
+      {bool progressive = false, String preNote = '', bool? aiFirst}) {
+    if (aiFirst != null) _readAiFirst = aiFirst; // null = ویرایشِ متنِ فعلی؛ همان حالتِ قبلی
     // متنِ بلند (مثلاً کتابِ ۴۰۰ صفحه‌ای) در isolateِ جدا آماده می‌شود تا UI قفل نشود
     if (!progressive && raw.length >= _kLongTextChars) {
       unawaited(_importLongForReading(raw, preNote: preNote));
@@ -1091,16 +1123,41 @@ class _StoryTabState extends ConsumerState<StoryTab> {
         final list = _readTrans.putIfAbsent(code, () => <String>[]);
         final start = list.length;
         if (start >= upto) continue;
-        final out = await runWithConcurrencyLimit<String, String>(
-          paras.sublist(start, upto),
+        final slice = paras.sublist(start, upto);
+        final out = List<String>.filled(slice.length, '');
+        // 🧠 متنِ کپی‌پیست/لینک: اولِ AI (DeepSeek) — تکراری‌ها یک‌بار، کشِ گوشی رایگان، بقیه دسته‌ای
+        final aiDone = <int>{};
+        final aiAsked = <int>{};
+        if (_readAiFirst && ai.baseUrl.isNotEmpty) {
+          final r0 = await StoryAiFirst.run(
+            svc: svc,
+            base: ai.baseUrl,
+            from: s.langCode,
+            to: code,
+            paras: slice,
+            accept: (a, o) => _okTr(a, o, code, s.langCode),
+            onResult: (i, t) => out[i] = t,
+            cancelled: () => !mounted || _reading?.id != s.id,
+          );
+          aiDone.addAll(r0.resolved);
+          aiAsked.addAll(r0.aiAnswered);
+        }
+        // باقی‌مانده (یا PDF/عکس) با مسیرِ قبلی؛ مواردی که AI همین الان جواب داده دوباره AI نمی‌خورند
+        final todo = <int>[
+          for (var i = 0; i < slice.length; i++)
+            if (!aiDone.contains(i)) i,
+        ];
+        final freeOut = await runWithConcurrencyLimit<int, String>(
+          todo,
           3,
-          (p, _) async {
+          (i, _) async {
+            final p = slice[i];
             try {
               final r = await svc.translate(
                 text: p,
                 targetLang: code,
                 sourceLang: s.langCode,
-                aiSettings: ai,
+                aiSettings: aiAsked.contains(i) ? null : ai,
               );
               return _okTr(p, r, code, s.langCode);
             } catch (_) {
@@ -1108,6 +1165,9 @@ class _StoryTabState extends ConsumerState<StoryTab> {
             }
           },
         );
+        for (var k = 0; k < todo.length; k++) {
+          out[todo[k]] = freeOut[k];
+        }
         if (!mounted || _reading?.id != s.id) return;
         // اگر در این فاصله لیست تغییر کرده (OCR تدریجی)، نتیجه کنار گذاشته می‌شه
         if (list.length == start) setState(() => list.addAll(out));
@@ -1249,7 +1309,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     if (!await FreeLimit.useOrBlock(Feature.storyImport)) return; // 📥 ۲ بارِ رایگان
     if (!mounted) return;
     setState(() => _importError = '');
-    _importForReading(raw);
+    _importForReading(raw, aiFirst: true);
     _pasteCtrl.clear();
     setState(() => _showPaste = false);
   }
@@ -1356,6 +1416,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
       }
       _importForReading(
         all,
+        aiFirst: false,
         preNote: truncated
             ? 'توجه: چون فایل بزرگ بود، فقط بخشی از متنش خونده و آماده‌ی خوانش شد'
             : '',
@@ -1407,7 +1468,8 @@ class _StoryTabState extends ConsumerState<StoryTab> {
         if (text.isNotEmpty && mounted) {
           texts.add(text);
           // هر عکس همین‌که آماده شد نشون داده می‌شه (مثلِ Hope)
-          _importForReading(texts.join(' '), progressive: texts.length > 1);
+          _importForReading(texts.join(' '),
+              progressive: texts.length > 1, aiFirst: false);
         }
       }
       if (!mounted) return;
@@ -1798,7 +1860,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
         return;
       }
       if (!mounted) return;
-      _importForReading(body);
+      _importForReading(body, aiFirst: true);
       _linkCtrl.clear();
       setState(() => _showLink = false);
     } catch (_) {
@@ -2856,7 +2918,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
       images: images,
     );
     ref.read(storyLibraryProvider.notifier).add(story);
-    if (translate) unawaited(_translateStory(story));
+    if (translate) unawaited(_translateStory(story, aiFirst: false)); // PDF/عکس: سیستمِ قبلی
     return true;
   }
 
