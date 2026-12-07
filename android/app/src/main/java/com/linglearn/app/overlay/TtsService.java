@@ -271,6 +271,8 @@ public class TtsService extends Service {
                 } catch (Throwable ignored) {}
             }
             engine.playStartCb = () -> { if (mySeq == speakSeq.get()) replyPlay(reqLang, id, true); };
+            // 👄 مکث‌های وسطِ جمله/افتِ بافر: لب بسته؛ ادامه‌ی صدا: لب باز
+            engine.playStateCb = on -> { if (mySeq == speakSeq.get()) replyPlay(reqLang, id, on); };
             engine.speakAsync(s.text, speed, sidFor(s.lang, reqLang, voice), s.lang, ok -> {
                 if (!ok) { replyFail(reqLang, id, segs, i, null); return; }
                 if (i + 1 >= segs.size()) { replyDone(reqLang, id, true, null); return; }

@@ -82,6 +82,12 @@ final class TtsEngine {
      *  TtsService درست قبل از speakAsync ست می‌کند؛ speakAsync همان لحظه برش می‌دارد و null می‌کند. */
     volatile Runnable playStartCb = null;
 
+    /** 🔊 وضعیتِ «الان واقعاً صدا شنیده می‌شود؟» در طولِ پخش (با تحلیلِ انرژیِ نمونه‌ها نسبت به موقعیتِ پخش).
+     *  مکث‌های وسطِ جمله (بعد از ویرگول/نقطه)، سکوتِ آخرِ جمله و افتِ بافر → on=false؛ ادامه‌ی صدا → on=true.
+     *  TtsService درست قبل از speakAsync ست می‌کند؛ speakAsync همان لحظه برش می‌دارد و null می‌کند. */
+    interface PlayStateCb { void onState(boolean on); }
+    volatile PlayStateCb playStateCb = null;
+
     private static void firePlayStart(Runnable r) {
         if (r == null) return;
         try { r.run(); } catch (Throwable ignored) {}
@@ -1293,6 +1299,8 @@ final class TtsEngine {
     void speakAsync(String text, float speed, final int reqSid, final String reqLang, final DoneCallback cb) {
         final Runnable psCb = playStartCb;
         playStartCb = null;
+        final PlayStateCb pstCb = playStateCb;
+        playStateCb = null;
         if (text == null || text.trim().isEmpty()) {
             if (cb != null) cb.onDone(true);
             return;
@@ -1326,7 +1334,7 @@ final class TtsEngine {
 
         final float rateF = Math.max(0.25f, Math.min(2.0f, sp));
         // پلیر اول شروع می‌شه: ساختنِ AudioTrack هم‌زمان با تولیدِ صدا انجام می‌شه
-        Thread player = new Thread(() -> runPlayer(q, myEpoch, rateF, genFailed, gotAudio, once, psCb), "tts-play");
+        Thread player = new Thread(() -> runPlayer(q, myEpoch, rateF, genFailed, gotAudio, once, psCb, pstCb), "tts-play");
         player.setDaemon(true);
         player.start();
 
@@ -1510,7 +1518,8 @@ final class TtsEngine {
     }
 
     private void runPlayer(LinkedBlockingQueue<short[]> q, int myEpoch, final float rateNow,
-                           AtomicBoolean genFailed, AtomicBoolean gotAudio, DoneCallback once, final Runnable psCb) {
+                           AtomicBoolean genFailed, AtomicBoolean gotAudio, DoneCallback once, final Runnable psCb,
+                           final PlayStateCb pstCb) {
         try { Process.setThreadPriority(Process.THREAD_PRIORITY_AUDIO); } catch (Throwable ignored) {}
         AudioTrack track = null;
         boolean ok = true;
@@ -1518,6 +1527,17 @@ final class TtsEngine {
         boolean started = false;
         long frames = 0;
         long headBase = 0;
+        // 👄 پنجره‌های ۱۰ms: «صدادار بود یا سکوت؟» (برای لبِ آواتار؛ فقط وقتی pstCb هست)
+        final int vWin = Math.max(1, sampleRate / 100);
+        final Object vLock = new Object();
+        final boolean[][] vFlags = { new boolean[1024] };
+        final int[] vCount = { 0 };
+        double vAcc = 0;
+        int vAccN = 0;
+        int vPeak = 0;
+        final AtomicBoolean pollStop = new AtomicBoolean(false);
+        final AtomicBoolean playingFlag = new AtomicBoolean(false);
+        final Runnable startHook = () -> { playingFlag.set(true); firePlayStart(psCb); };
         try {
             track = takeTrack();
             headBase = track.getPlaybackHeadPosition() & 0xFFFFFFFFL;
@@ -1525,6 +1545,37 @@ final class TtsEngine {
                 cancelled = true;
             } else {
                 currentTrack = track;
+            }
+            if (pstCb != null && !cancelled) {
+                final AudioTrack pTrack = track;
+                final long pBase = headBase;
+                Thread poller = new Thread(() -> {
+                    boolean last = true; // رویدادِ شروعِ پخش قبلاً on=true فرستاده
+                    while (!pollStop.get()) {
+                        try { Thread.sleep(15); } catch (InterruptedException ie) { return; }
+                        if (!playingFlag.get() || pollStop.get()) continue;
+                        if (epoch.get() != myEpoch || released) return;
+                        long head;
+                        try { head = (pTrack.getPlaybackHeadPosition() & 0xFFFFFFFFL) - pBase; }
+                        catch (Throwable t) { return; }
+                        if (head < 0) head = 0;
+                        final long idx = head / vWin;
+                        boolean voiced = false;
+                        synchronized (vLock) {
+                            // ~۸۰ms اخیر تا پنجره‌ی فعلی؛ جلوتر از این هنوز نوشته نشده (افتِ بافر = سکوت)
+                            for (long w = Math.max(0, idx - 8); w <= idx && w < vCount[0]; w++) {
+                                if (vFlags[0][(int) w]) { voiced = true; break; }
+                            }
+                        }
+                        if (voiced != last) {
+                            last = voiced;
+                            if (pollStop.get()) return;
+                            try { pstCb.onState(voiced); } catch (Throwable ignored) {}
+                        }
+                    }
+                }, "tts-lipsync");
+                poller.setDaemon(true);
+                poller.start();
             }
             // ⚠️ نوشتنِ تکه‌ی بلند (مثلاً جمله‌ی کش‌شده‌ی چندثانیه‌ای) یک‌جا قبل از play() در حالتِ STREAM
             // وقتی از بافرِ ~۱ثانیه‌ای بزرگ‌تر بود می‌توانست write() را برای همیشه بلاک کند (جمله «خوانده نمی‌شد»).
@@ -1544,9 +1595,30 @@ final class TtsEngine {
                     if (n < 0) { ok = false; break loop; }
                     if (n == 0) {
                         // بافر پر است: اگر هنوز play نشده، همین حالا شروع کن تا خالی شود
-                        if (!started) { applyRate(track, rateNow); track.play(); started = true; firePlayStart(psCb); }
+                        if (!started) { applyRate(track, rateNow); track.play(); started = true; firePlayStart(startHook); }
                         else Thread.sleep(5);
                         continue;
+                    }
+                    if (pstCb != null) {
+                        // انرژیِ همین تکه‌ی نوشته‌شده را در پنجره‌های ۱۰ms ثبت کن
+                        synchronized (vLock) {
+                            for (int k = off; k < off + n; k++) {
+                                int sv = c[k];
+                                int av = sv < 0 ? -sv : sv;
+                                if (av > vPeak) vPeak = av;
+                                vAcc += (double) sv * sv;
+                                vAccN++;
+                                if (vAccN >= vWin) {
+                                    double rms = Math.sqrt(vAcc / vAccN);
+                                    // آستانه نسبت به بلندیِ خودِ صدا (مثلِ trimSilence)، با کفِ ثابت برای نویزِ مدل
+                                    double th = Math.max(110.0, Math.min(500.0, vPeak * 0.03));
+                                    if (vCount[0] >= vFlags[0].length) vFlags[0] = java.util.Arrays.copyOf(vFlags[0], vFlags[0].length * 2);
+                                    vFlags[0][vCount[0]++] = rms > th;
+                                    vAcc = 0;
+                                    vAccN = 0;
+                                }
+                            }
+                        }
                     }
                     off += n;
                     frames += n;
@@ -1554,7 +1626,7 @@ final class TtsEngine {
                         applyRate(track, rateNow);
                         track.play();
                         started = true;
-                        firePlayStart(psCb);
+                        firePlayStart(startHook);
                     }
                 }
             }
@@ -1562,7 +1634,7 @@ final class TtsEngine {
                 applyRate(track, rateNow);
                 track.play();
                 started = true;
-                firePlayStart(psCb);
+                firePlayStart(startHook);
             }
             // رفعِ باگِ «لغات و جمله‌های کوتاه خونده نمی‌شن»:
             // توی AudioTrack حالتِ MODE_STREAM، پخش تا وقتی بافر کاملاً پر نشده شروع نمی‌شه
@@ -1601,6 +1673,7 @@ final class TtsEngine {
                 if (currentTrack == track) currentTrack = null;
                 giveBackTrack(track, ok && !cancelled);   // خطا/لغو → آزاد؛ پخشِ سالم → برای جمله‌ی بعد نگه دار
             }
+            pollStop.set(true);
             once.onDone(cancelled || ok);
         }
     }
