@@ -4,6 +4,7 @@
 // محتوا همان محتوای موجودِ هر زبان است (start_path_data / start_path_langs)؛ اینجا فقط
 // در پنج قدم چیده می‌شود. هیچ داده‌ای در فایل‌های دیگر عوض نشده است.
 import 'start_doc_steps.dart';
+import 'start_doc_steps_latin.dart';
 import 'start_doc_steps_ruarfa.dart';
 import 'start_path_data.dart';
 import 'start_path_model.dart';
@@ -169,6 +170,10 @@ List<PStep> fiveSteps(String lang) {
   // ژاپنی (۶ قدم)، اسپانیایی (۵ قدم) و کره‌ای (۷ قدم) ، هندی (۸ قدم) و ترکی (۵ قدم)، روسی (۷ قدم)، عربی (۷ قدم) و فارسی (۸ قدم): مسیرِ جداگانه طبق فایل‌های متنیِ درس
   if (lang == 'ja') return jaDocSteps();
   if (lang == 'es') return esDocSteps();
+  if (lang == 'en') return enDocSteps();
+  if (lang == 'fr') return frDocSteps();
+  if (lang == 'de') return deDocSteps();
+  if (lang == 'it') return itDocSteps();
   if (lang == 'ko') return koDocSteps();
   if (lang == 'hi') return hiDocSteps();
   if (lang == 'tr') return trDocSteps();
