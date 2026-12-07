@@ -35,6 +35,20 @@ class _SelfCameraViewState extends State<SelfCameraView>
   bool _failed = false;
   bool _busy = false;
 
+  // 🔁 وقتی مکالمه تمام می‌شود و پنل از اول ساخته می‌شود، کادرِ دوربینِ جدید باید
+  // صبر کند تا دوربینِ قبلی کامل بسته شود؛ وگرنه باز نمی‌شود و به اواتار برمی‌گشت.
+  static Future<void> _closing = Future<void>.value();
+
+  static Future<void> _close(CameraController c) {
+    final prev = _closing;
+    return _closing = () async {
+      await prev;
+      try {
+        await c.dispose().timeout(const Duration(seconds: 3));
+      } catch (_) {}
+    }();
+  }
+
   @override
   void initState() {
     super.initState();
@@ -46,26 +60,43 @@ class _SelfCameraViewState extends State<SelfCameraView>
     if (_busy) return;
     _busy = true;
     try {
-      final cams = await availableCameras();
-      if (cams.isEmpty) throw StateError('no camera');
-      final cam = cams.firstWhere(
-        (c) => c.lensDirection == CameraLensDirection.front,
-        orElse: () => cams.first,
-      );
-      final ctl = CameraController(
-        cam,
-        ResolutionPreset.medium,
-        enableAudio: false,
-      );
-      await ctl.initialize();
-      if (!mounted) {
-        await ctl.dispose();
-        return;
+      // چند بار تلاش: ممکن است دوربین هنوز در حالِ آزاد شدن باشد
+      for (var attempt = 1;; attempt++) {
+        CameraController? ctl;
+        try {
+          final cams = await availableCameras();
+          if (cams.isEmpty) throw StateError('no camera');
+          final cam = cams.firstWhere(
+            (c) => c.lensDirection == CameraLensDirection.front,
+            orElse: () => cams.first,
+          );
+          await _closing;
+          if (!mounted) return;
+          ctl = CameraController(
+            cam,
+            ResolutionPreset.medium,
+            enableAudio: false,
+          );
+          await ctl.initialize();
+          if (!mounted) {
+            await _close(ctl);
+            return;
+          }
+          setState(() {
+            _c = ctl;
+            _failed = false;
+          });
+          return;
+        } catch (e) {
+          if (ctl != null) await _close(ctl);
+          if (!mounted) return;
+          // اجازه داده نشده = تلاشِ دوباره فایده ندارد
+          final denied = e is CameraException && e.code.contains('Access');
+          if (denied || attempt >= 3) rethrow;
+          await Future<void>.delayed(Duration(milliseconds: 400 * attempt));
+          if (!mounted) return;
+        }
       }
-      setState(() {
-        _c = ctl;
-        _failed = false;
-      });
     } catch (_) {
       if (!mounted) return;
       setState(() => _failed = true);
@@ -84,7 +115,7 @@ class _SelfCameraViewState extends State<SelfCameraView>
       // دوربین در پس‌زمینه بسته شود (حریم خصوصی + باتری)
       _c = null;
       if (mounted) setState(() {});
-      unawaited(c.dispose());
+      unawaited(_close(c));
     } else if (state == AppLifecycleState.resumed) {
       unawaited(_open());
     }
@@ -95,7 +126,7 @@ class _SelfCameraViewState extends State<SelfCameraView>
     WidgetsBinding.instance.removeObserver(this);
     final c = _c;
     _c = null;
-    if (c != null) unawaited(c.dispose());
+    if (c != null) unawaited(_close(c));
     super.dispose();
   }
 
