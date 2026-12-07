@@ -626,6 +626,37 @@ class _StoryReaderPanelState extends ConsumerState<StoryReaderPanel> {
   List<String> get _langs =>
       widget.targetLangs.where((l) => l != widget.langCode).toList();
 
+  /// 🔗 تمرینِ ویدیو کال (practice): همان ترجمه‌ای که همین‌جا زیرِ جمله/پاراگراف نشان داده می‌شود
+  /// (ترجمه‌ی ذخیره‌شده‌ی داستان + ↻ی کاربر). null = اینجا ترجمه‌ای برایش نیست.
+  String? _practiceTr(String lang, String src) {
+    String norm(String x) =>
+        x.replaceAll('*', '').replaceAll(RegExp(r'\s+'), ' ').trim();
+    final want = norm(src);
+    if (want.isEmpty) return null;
+    String? hit(String key) {
+      final t = _tr[key]?.trim() ?? '';
+      if (t.isEmpty) return null;
+      if (norm(t).toLowerCase() == want.toLowerCase()) return null;
+      return t;
+    }
+
+    final label = RegExp(r'^\s*[^\s:：]{1,24}\s*[:：]\s*');
+    for (final p in _structure()) {
+      for (final s in p.sents) {
+        final ns = norm(s);
+        if (ns == want || norm(s.replaceFirst(label, '')) == want) {
+          final r = hit(_k(lang, s));
+          if (r != null) return r;
+        }
+      }
+      if (norm(p.text) == want) {
+        final r = hit(_k(lang, p.text));
+        if (r != null) return r;
+      }
+    }
+    return null;
+  }
+
   // ───────────── ترجمه ─────────────
   /// ترجمه‌های آماده‌ی پاراگراف را (و اگر تعدادِ جمله‌ها برابر بود، جمله‌به‌جمله) در کش می‌گذارد
   void _seed() {
@@ -1305,6 +1336,7 @@ class _StoryReaderPanelState extends ConsumerState<StoryReaderPanel> {
                   dialogue: widget.dialogue,
                   splitSentences: widget.splitSentences,
                   onLevelUp: widget.onLevelUp,
+                  readerTr: _practiceTr,
                 ),
               ],
               if (widget.audioBar != null) ...[

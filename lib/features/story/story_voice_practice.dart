@@ -62,6 +62,10 @@ class StoryVoicePractice extends ConsumerStatefulWidget {
   /// انتخابِ سطح (بدونِ هیچ محدودیتی). null = انتخابِ سطح نشان داده نمی‌شود.
   final ValueChanged<String>? onLevelUp;
 
+  /// 🔗 ترجمه‌ی «متنِ اصلی» (همان که زیرِ جمله‌ها در خوانشِ داستان نشان داده می‌شود).
+  /// (زبانِ مقصد، جمله‌ی اصلی) → ترجمه؛ null = آنجا ترجمه‌ای نیست.
+  final String? Function(String lang, String src)? readerTr;
+
   const StoryVoicePractice({
     super.key,
     required this.storyId,
@@ -72,6 +76,7 @@ class StoryVoicePractice extends ConsumerStatefulWidget {
     this.level = 'B1',
     this.dialogue = false,
     this.onLevelUp,
+    this.readerTr,
   });
 
   @override
@@ -480,6 +485,9 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
   Future<String> _translateLine(String t, String to) async {
     final src = t.trim();
     if (src.isEmpty) return src;
+    // 🔗 اول همان ترجمه‌ی متنِ اصلیِ داستان
+    final own = widget.readerTr?.call(to, src)?.trim() ?? '';
+    if (own.isNotEmpty) return own;
     var r = '';
     try {
       r = (await inTextTranslate(
@@ -492,6 +500,26 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
           .trim();
     } catch (_) {}
     return r.isEmpty ? src : r;
+  }
+
+  /// زیرنویسِ زبانِ مادری در ویدیو کال = ترجمه‌ی همان جمله‌ی «متنِ اصلی» (نه ترجمه‌ی دوباره‌ی جمله‌ی تمرین).
+  Future<String?> _nativeTr(String shown, String native) async {
+    final s = shown.trim();
+    if (s.isEmpty) return null;
+    String? orig;
+    if (_lang == null) {
+      orig = s;
+    } else {
+      for (final e in _tr.entries) {
+        if (e.value.trim() == s) {
+          orig = e.key;
+          break;
+        }
+      }
+    }
+    if (orig == null) return null;
+    final r = (await _translateLine(orig, native)).trim();
+    return (r.isEmpty || r == orig.trim()) ? null : r;
   }
 
   /// ترجمه‌ی همه‌ی جمله‌های داستان (هشت‌تا هشت‌تا؛ null = ترجمه نشد).
@@ -952,6 +980,7 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
           listenMode: _listen,
           onToggleListen: _toggleListen, // 🎧 کنارِ ⇄: رفتن به/برگشت از «فقط گوش بده» بدونِ قطعِ تماس
           onChangeLang: _changeLang, // 🌐 تغییرِ زبانِ تمرین (مثلِ تمرینِ Talk)
+          nativeTr: _nativeTr, // 🔗 زیرنویسِ زبانِ مادری = ترجمه‌ی متنِ اصلی
           practiceMatchRatio: 0.7, // نه خیلی سخت‌گیر، نه خیلی شل
         ),
       ],

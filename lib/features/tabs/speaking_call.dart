@@ -4090,28 +4090,16 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
         final h = (await host(txt, native))?.trim() ?? '';
         if (h.isNotEmpty) return h;
       }
-      if (widget.autoHint) {
-        // 🔗 حالتِ تمرین: همان ترجمه‌ی داخلِ متن (کشِ ترجمه‌های اصلی/اصلاح‌شده)
-        r = (await inTextTranslate(
-          svc: ref.read(translationServiceProvider),
-          ai: ref.read(aiSettingsProvider),
-          text: txt,
-          from: widget.langCode,
-          to: native,
-        ))
-            .trim();
-      } else {
-        r = decodeHtmlEntities((await ref
-                .read(translationServiceProvider)
-                .translate(
-                  text: txt,
-                  targetLang: native,
-                  sourceLang: widget.langCode,
-                  aiSettings: ref.read(aiSettingsProvider),
-                  aiOnlyIfSuspicious: true,
-                ))
-            .trim());
-      }
+      // 🔗 هم تمرین (practice) هم لایو با AI: همان ترجمه‌ی داخلِ متن (کشِ ترجمه‌های اصلی/اصلاح‌شده/قفل‌شده با ↻)؛
+      // ویدیو کال مترجمِ جداگانه ندارد.
+      r = decodeHtmlEntities((await inTextTranslate(
+        svc: ref.read(translationServiceProvider),
+        ai: ref.read(aiSettingsProvider),
+        text: txt,
+        from: widget.langCode,
+        to: native,
+      ))
+          .trim());
     } catch (_) {}
     return r;
   }
