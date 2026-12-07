@@ -2898,9 +2898,9 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     _restoreCamChoice();
     _showTyping = !_sttSupported;
     // CC پیش‌فرض روشن است؛ میزبان (مثلاً تمرینِ لغات) هم باید خبردار شود
-    if (_cc && widget.onCcChanged != null) {
+    if (widget.onCcChanged != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) widget.onCcChanged?.call(true);
+        if (mounted) widget.onCcChanged?.call(_cc);
       });
     }
     _clock = Timer.periodic(const Duration(seconds: 1), (_) {
@@ -2969,6 +2969,11 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
       pCam: _pCam,
       pBig: _pSelfBig,
       full: _pFull,
+      cc: _cc,
+      checkPron: _checkPron,
+      handsFree: _handsFree,
+      muted: _muted,
+      corner: _pCorner,
     );
     _carry = choice;
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -2979,7 +2984,14 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
   void _restoreCamChoice() {
     final k = _carry;
     _carry = null;
-    if (k == null || widget.startEnded) return;
+    if (k == null) return;
+    // 🔁 انتخاب‌های کاربر (CC، چکِ تلفظ، دست‌آزاد، بی‌صدا، گوشه‌ی کادرِ کوچک) با شروعِ دوباره ریست نشود
+    _cc = k.cc;
+    _checkPron = k.checkPron;
+    _handsFree = k.handsFree;
+    _muted = k.muted;
+    _pCorner = k.corner;
+    if (widget.startEnded) return;
     if (widget.listenMode) {
       _selfCam = k.selfCam;
       _selfIsSecond = k.selfSecond;
@@ -3205,7 +3217,12 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     bool selfSecond,
     bool pCam,
     bool pBig,
-    bool full
+    bool full,
+    bool cc,
+    bool checkPron,
+    bool handsFree,
+    bool muted,
+    int corner
   })? _carry;
   bool _selfCam = false;
   bool _selfIsSecond = false; // false = کادرِ بالا (نفرِ A)، true = کادرِ پایین
