@@ -882,9 +882,26 @@ class StartPathContent extends ConsumerWidget {
       if (blocks.isEmpty) continue;
       n++;
       children.add(const SizedBox(height: 26));
-      children.add(Text(AlphaI18n.t(ui, 'stepLabel').replaceAll('{n}', _num(ui, n)),
-          style: TextStyle(
-              color: c.gold, fontSize: 13, fontWeight: FontWeight.w800)));
+      final done =
+          ref.watch(startPathDoneProvider).contains('$lang|${step.id}');
+      children.add(Row(children: [
+        Expanded(
+          child: Text(
+              AlphaI18n.t(ui, 'stepLabel').replaceAll('{n}', _num(ui, n)),
+              style: TextStyle(
+                  color: c.gold, fontSize: 13, fontWeight: FontWeight.w800)),
+        ),
+        // ✓ وضعیتِ قدم (اختیاری؛ هیچ قدمی قفل نیست)
+        IconButton(
+          visualDensity: VisualDensity.compact,
+          icon: Icon(
+              done ? Icons.check_circle_rounded : Icons.circle_outlined,
+              color: done ? c.teal : c.inkSoft),
+          onPressed: () => ref
+              .read(startPathDoneProvider.notifier)
+              .set(lang, step.id, !done),
+        ),
+      ]));
       children.add(const SizedBox(height: 2));
       children.add(Text(step.title(ui),
           style: TextStyle(

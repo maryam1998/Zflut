@@ -6,6 +6,8 @@ import '../../core/providers/language_selection_provider.dart';
 import '../../core/theme/app_theme_colors.dart';
 import '../tabs/_hope_panel.dart' show HopeCard, uiContentDirection;
 import 'alphabet_i18n.dart';
+import 'reference_data.dart';
+import 'reference_sections.dart';
 import 'start_path_data.dart';
 import 'start_step_page.dart';
 
@@ -52,6 +54,13 @@ class StartHubPage extends ConsumerWidget {
     );
   }
 }
+
+Widget _header(AppThemeColorsExt c, String text) => Padding(
+      padding: const EdgeInsets.only(top: 30),
+      child: Text(text,
+          style: TextStyle(
+              color: c.ink, fontSize: 22, fontWeight: FontWeight.w900)),
+    );
 
 class _LangRow extends StatelessWidget {
   final String lang;
@@ -130,7 +139,14 @@ class StartPathPage extends ConsumerWidget {
           children: [
             Text(AlphaI18n.t(ui, 'pathIntro'),
                 style: TextStyle(color: c.inkSoft, fontSize: 13, height: 1.8)),
+            if (kReference.containsKey(lang)) _header(c, 'بخش ۱: پایه'),
             StartPathContent(lang: lang),
+            if (kReference.containsKey(lang)) ...[
+              _header(c, 'بخش ۲: کامل (مرجع)'),
+              ReferenceSection(lang: lang),
+              _header(c, 'بخش ۳: تمرین'),
+              ReferenceExercises(lang: lang),
+            ],
           ],
         ),
       ),
