@@ -429,7 +429,8 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
       // 🎧 فقط گوش بده: خواننده بین کادرِ بالا و پایین عوض می‌شود؛ از اولِ داستان
       setState(() {
         _listenFlip = !_listenFlip;
-        _lp = 0;
+        // ادامه از همان جمله‌ای که الان خوانده می‌شد (نه از اول)؛ _lp = اندیسِ جمله‌ی «بعدی»
+        _lp = _lp > 0 ? _lp - 1 : 0;
         _asking = false;
         _spoke = false;
         _lastTurn = null;
@@ -438,11 +439,17 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
       return;
     }
     setState(() {
+      // ادامه از همان جمله‌ای که الان در جریان بود (نه از اول)، با نقش‌های جابجا‌شده
       _swap = !_swap;
       _items = _build(_swap);
-      _i = 0;
-      _resumeI = 0;
-      _lp = 0; // 🎧 در «فقط گوش بده» هم از اول و با نقش‌های جابجا‌شده پخش می‌شود
+      final at = _resumeI < 0
+          ? 0
+          : (_resumeI >= _items.length
+              ? (_items.isEmpty ? 0 : _items.length - 1)
+              : _resumeI);
+      _i = at;
+      _resumeI = at;
+      _lp = 0;
       _asking = false;
       _spoke = false;
       _lastTurn = null;
