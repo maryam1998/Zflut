@@ -11,6 +11,7 @@
 //   FREE_LIMIT            = "2"            سقفِ پیش‌فرضِ هر بخش
 //   FREE_LIMIT_<FEATURE>  = "5"            سقفِ اختصاصیِ یک بخش (مثلاً FREE_LIMIT_STORY)
 //   VIP_EMAILS            = "a@gmail.com, b@gmail.com"
+//   PRO_EMAILS            = "c@gmail.com"   (Secret) Pro معمولی با محدودیت‌های Pro؛ VIP معاف از همه‌چیز است
 //   DAILY_<FEATURE>       = "30"           سقفِ روزانه‌ی هر بخش — پیش‌فرض فقط برای کاربرِ رایگان
 //   DAILY_APPLY_TO_PRO    = "1"            (اختیاری) سقفِ روزانه‌ی بالا برای Pro هم اعمال شود (VIP همیشه معاف)
 //   PRO_DAILY_TRANSLATE   = "600"          سقفِ روزانه‌ی ترجمه‌ی کش‌نشده برای Pro (رایگان: DAILY_TRANSLATE؛ VIP: نامحدود)
@@ -92,6 +93,19 @@ export function isVipEmail(env, email) {
     .includes(want);
 }
 
+/** 💎 ایمیل‌های «Pro معمولی» (با همه‌ی محدودیت‌های Pro، بدونِ معافیتِ VIP). Secret: PRO_EMAILS = "a@gmail.com, b@gmail.com".
+ *  فقط ادمینِ Cloudflare می‌تواند این لیست را عوض کند؛ هیچ مسیری در Worker برایش وجود ندارد (با curl قابلِ افزودن نیست).
+ *  اگر ایمیلی هم در VIP_EMAILS باشد VIP مقدم است. */
+export function isProEmail(env, email) {
+  if (!email) return false;
+  const want = normEmail(email);
+  return String(env.PRO_EMAILS || "")
+    .split(/[,\s;]+/)
+    .map(normEmail)
+    .filter(Boolean)
+    .includes(want);
+}
+
 // ───────────── جدول‌ها ─────────────
 let tablesReady = false;
 async function ensureTables(env) {
@@ -135,6 +149,7 @@ async function ensureTables(env) {
 const proCache = new Map(); // userId → {pro, t}
 export async function isPro(env, userId, email) {
   if (isVipEmail(env, email)) return true;
+  if (isProEmail(env, email)) return true;
   if (!env.TR_DB) return false;
   const hit = proCache.get(userId);
   if (hit && Date.now() - hit.t < 60000) return hit.pro;
