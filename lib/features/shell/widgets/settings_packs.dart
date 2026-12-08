@@ -657,11 +657,40 @@ class _TtsPackRowState extends State<TtsPackRow> {
   }
 
   Future<void> _voiceSelect(String id) async {
+    var ok = true;
     try {
       await NativeBridge.instance.setTtsVoice(lang: widget.code, voice: id);
-    } catch (_) {}
+    } catch (_) {
+      ok = false;
+    }
+    // 🎭 انتخابِ کاربر همین‌جا (بدونِ وابستگی به حالتِ تست/دانلود) برای جنسیتِ همان صدا ثبت می‌شود
+    // تا آواتارهای تمرین/لایو (و تب مکالمات) همین صدا را بخوانند.
+    if (ok) _recordGenderFor(id);
     await _loadVoices();
     await _refresh();
+  }
+
+  /// صدای [id] را (طبق برچسبِ «· F» / «· M») برای جنسیتِ خودش در VoiceSlots ثبت می‌کند.
+  void _recordGenderFor(String id) {
+    try {
+      for (final v in _voices) {
+        if ('${v['id']}' != id) continue;
+        final l = '${v['label']}';
+        final g = RegExp(r'·\s*F(\s*·|\s*$)').hasMatch(l)
+            ? 'female'
+            : RegExp(r'·\s*M(\s*·|\s*$)').hasMatch(l)
+                ? 'male'
+                : null;
+        if (g == null) return;
+        VoiceSlots.record(
+            ProviderScope.containerOf(context, listen: false)
+                .read(localStorageProvider),
+            widget.code,
+            g,
+            id);
+        return;
+      }
+    } catch (_) {}
   }
 
   Future<void> _voiceDelete(String id) async {

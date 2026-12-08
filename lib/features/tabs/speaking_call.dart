@@ -296,6 +296,17 @@ class PersonaVoice {
         return 2;
       }
 
+      // 🎭 اگر صدای فعالِ کاربر (انتخابِ او از تنظیمات) هم‌جنسِ شخصیت است، همان خوانده شود؛
+      // قبلاً اگر انتخاب ثبت نشده بود همیشه اولین صدای «low» برمی‌گشت و صدا ثابت می‌ماند.
+      for (final e in raw) {
+        if (e is Map &&
+            e['downloaded'] == true &&
+            e['active'] == true &&
+            '${e['id']}'.isNotEmpty &&
+            re.hasMatch('${e['label']}')) {
+          return '${e['id']}';
+        }
+      }
       Map? best;
       var bestRank = 99;
       for (final e in raw) {
