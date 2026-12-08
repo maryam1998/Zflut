@@ -121,16 +121,10 @@ export default {
       });
     }
 
-    // ⭐ NEW: تبدیل صدا به متن با Whisper (Cloudflare Workers AI)
+    // 🔇 تبدیل صدا به متن روی Cloudflare (Workers AI Whisper) حذف شد (هزینه).
+    //    تشخیص گفتار فقط روی گوشی و با مدل‌های داخل اپ (Whisper/Vosk آفلاین) انجام می‌شود.
     if (url.pathname === "/api/transcribe" && request.method === "POST") {
-      // ⚖️ همزمانیِ Pro + سقفِ سراسریِ روزانه‌ی Whisper
-      const gate = await beginAi(request, env, "whisper", CORS_HEADERS);
-      if (gate.deny) return gate.deny;
-      try {
-        return await handleTranscribe(request, env);
-      } finally {
-        await gate.release();
-      }
+      return json({ error: "cloud STT removed; use on-device speech recognition", code: "stt_removed" }, 410);
     }
 
     // 🔇 TTS آنلاین حذف شد (هزینه + مجوز). صدا فقط آفلاین: بسته‌ی صوتی اپ یا TTS خودِ گوشی.
