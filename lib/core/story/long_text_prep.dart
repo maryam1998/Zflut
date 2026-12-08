@@ -10,7 +10,7 @@ const int kMaxWordsPerSentence = 40;
 const int kSentencesPerParagraph = 5;
 
 final RegExp _reDigitDot = RegExp(r'(\d)\.(?=\d)');
-final RegExp _reSentence = RegExp(r'[^.!?؟。！]+[.!?؟。！]*');
+final RegExp _reSentence = RegExp(r"""[^.!?؟。！]+(?:[.!?؟。！]+(?:["'”’»)\]]+(?=\s|$))?)*""");
 final RegExp _reSpaces = RegExp(r'\s+');
 final RegExp _reNonAlnum = RegExp(r'[^\p{L}\p{N}]', unicode: true);
 final RegExp _reLatinWord = RegExp(r'[a-zàâäçèéêëîïôöùûüÿñßışğî]+');

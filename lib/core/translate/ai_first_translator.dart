@@ -297,12 +297,26 @@ class AiFirstTranslator {
 
   static bool _eligible(String text, String from, String to) {
     final t = text.trim();
-    if (t.isEmpty || t.length > _kMaxChars) return false;
+    if (t.isEmpty) return false;
     if (!_kWorkerLangs.contains(to)) return false;
     if (from.isNotEmpty && from != 'auto' && !_kWorkerLangs.contains(from)) {
       return false;
     }
     return true;
+  }
+
+  /// ترجمه‌ی کش‌شده‌ی این متن از AI/کشِ مشترک آمده (یا کاربر قفلش کرده)؟
+  static bool isAiFinal(
+          TranslationService svc, String text, String from, String to) =>
+      TranslationCacheDb.instance.isReady &&
+      (svc.pinned(text, to) != null ||
+          TranslationCacheDb.instance.peek(_marker(from, to, text)) != null);
+
+  /// ذخیره‌ی ترجمه‌ی AI همراهِ نشانه‌ی نهایی
+  static Future<void> putAiFinal(TranslationService svc, String text,
+      String from, String to, String out) async {
+    await svc.cachePut(text, from, to, out);
+    await TranslationCacheDb.instance.put(_marker(from, to, text), '1');
   }
 
   /// خواندنِ همگام (برای نمایشِ فوریِ ردیف). null = هنوز چیزی نیست.
@@ -685,6 +699,12 @@ class AiFirstTranslator {
 
   static Future<String?> _askAi(_Job j, {Duration window = _kBatchWindow}) {
     if (_paused()) return Future<String?>.value(null);
+    // متنِ بلند: تکه‌تکه از مسیرِ دسته‌ای (بدونِ سقفِ طول)
+    if (j.text.trim().length > _kMaxChars) {
+      return translateStoryBatch(
+              base: j.base, from: j.from, to: j.to, texts: [j.text])
+          .then((r) => _acceptAi(j, r.first));
+    }
     if (_batchOff) return _askSingle(j);
     final key = '${j.base}|${j.from.isEmpty ? 'auto' : j.from}|${j.to}';
     final g = _groups.putIfAbsent(key, () => _BatchGroup(j.base, j.from, j.to));
@@ -842,7 +862,7 @@ class AiFirstTranslator {
     Duration window = const Duration(milliseconds: 400),
   }) async {
     final t = text.trim();
-    if (t.isEmpty || t.length > _kStoryItemMax || _paused()) return null;
+    if (t.isEmpty || _paused()) return null;
     if (!_kWorkerLangs.contains(to)) return null;
     if (from.isNotEmpty && from != 'auto' && !_kWorkerLangs.contains(from)) {
       return null;

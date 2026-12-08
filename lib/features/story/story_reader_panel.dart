@@ -23,8 +23,10 @@ import '../../core/storage/local_storage.dart' show sharedPrefsProvider;
 import '../../core/theme/app_theme_colors.dart';
 import '../../core/translate/known_translations.dart';
 import '../../core/translate/shared_translations.dart';
+import '../../core/translate/ai_first_translator.dart' show AiFirstTranslator;
+import '../../core/translate/story_ai_first.dart';
 import '../../core/translate/translation_service.dart'
-    show TranslationService;
+    show TranslationService, looksLikelyMistranslated;
 import '../../core/widgets/selection_card.dart'
     show SelectableRun, SelectableSyncText;
 import '../../core/widgets/sync_item_card.dart' show NeuralPathButton;
@@ -680,27 +682,9 @@ class _StoryReaderPanelState extends ConsumerState<StoryReaderPanel> {
         } else {
           _tr.putIfAbsent(pk, () => t);
         }
+        // ترجمه‌ی پاراگراف هرگز با شماره بین جمله‌ها تقسیم نمی‌شود (جابه‌جا می‌شد)
         final sents = paras[i].sents;
-        if (sents.length > 1) {
-          final ts = widget.splitSentences(t);
-          if (ts.length == sents.length) {
-            _paraOnly.remove(pk);
-            for (var k = 0; k < ts.length; k++) {
-              final sk = _k(lang, sents[k]);
-              if (changed) {
-                _tr[sk] = ts[k];
-                _failed.remove(sk);
-              } else {
-                _tr.putIfAbsent(sk, () => ts[k]);
-              }
-            }
-          } else {
-            // تعدادِ جمله‌ها نمی‌خواند → قبلاً کلِ ترجمه‌ی پاراگراف زیرِ آخرین جمله می‌آمد (دسته‌ای).
-            // حالا ترجمه‌ی پاراگراف فقط برای حالتِ «پاراگراف» می‌ماند و در حالتِ جمله‌به‌جمله
-            // هر جمله جداگانه ترجمه می‌شود.
-            _paraOnly.remove(pk);
-          }
-        } else if (sents.length == 1) {
+        if (sents.length == 1) {
           final sk = _k(lang, sents[0]);
           if (changed) {
             _tr[sk] = t;
@@ -739,7 +723,9 @@ class _StoryReaderPanelState extends ConsumerState<StoryReaderPanel> {
         }
         // ترجمه‌ی درستِ ذخیره‌شده روی گوشی (مثلاً از ↻ در حالتِ جمله‌به‌جمله) → فوری، بدونِ فلیکر
         final hit = svc.peekCached(src, widget.langCode, lang)?.trim() ?? '';
-        if (hit.isNotEmpty && hit != src.trim()) {
+        if (hit.isNotEmpty &&
+            hit != src.trim() &&
+            AiFirstTranslator.isAiFinal(svc, src, widget.langCode, lang)) {
           _tr[key] = hit;
           fromCache = true;
           continue;
@@ -777,7 +763,8 @@ class _StoryReaderPanelState extends ConsumerState<StoryReaderPanel> {
       }
       if (hits.isEmpty) continue;
       for (final h in hits.entries) {
-        unawaited(svc.cachePut(h.key.src, widget.langCode, e.key, h.value));
+        unawaited(AiFirstTranslator.putAiFinal(
+            svc, h.key.src, widget.langCode, e.key, h.value));
       }
       setState(() {
         for (final h in hits.entries) {
@@ -827,6 +814,41 @@ class _StoryReaderPanelState extends ConsumerState<StoryReaderPanel> {
       });
     }
 
+    // 🧠 اول AI (DeepSeek)، دسته‌ای؛ فقط حل‌نشده‌ها به مسیرِ رایگان می‌روند
+    final byLang = <String, List<_Job>>{};
+    for (final j in jobs) {
+      byLang.putIfAbsent(j.lang, () => []).add(j);
+    }
+    final rest = <_Job>[];
+    for (final e in byLang.entries) {
+      final list = e.value;
+      var done = <int>{};
+      try {
+        final res = await StoryAiFirst.run(
+          svc: svc,
+          base: ai.baseUrl,
+          from: widget.langCode,
+          to: e.key,
+          paras: [for (final j in list) j.src],
+          accept: (s, o) => looksLikelyMistranslated(s, o, e.key,
+                  sourceLang: widget.langCode)
+              ? ''
+              : o.trim(),
+          onResult: (i, t) {
+            buf.add(MapEntry(list[i], t));
+            flushT ??= Timer(const Duration(milliseconds: 250), flush);
+          },
+          cancelled: () => !mounted,
+        );
+        done = res.resolved;
+      } catch (_) {}
+      if (!mounted) return;
+      for (var i = 0; i < list.length; i++) {
+        if (!done.contains(i)) rest.add(list[i]);
+      }
+    }
+    jobs = rest;
+
     var next = 0;
     Future<void> worker() async {
       while (mounted) {
@@ -835,8 +857,7 @@ class _StoryReaderPanelState extends ConsumerState<StoryReaderPanel> {
         final j = jobs[i];
         var r = '';
         try {
-          // 🚫 باز کردنِ داستان هیچ‌وقت AI صدا نمی‌زند (کش ← ML Kit ← مترجم‌های رایگان).
-          // بازبینی/ترجمه‌ی AI فقط با دکمه‌ی ↻ (خودِ کاربر) انجام می‌شود.
+          // پشتیبان: AI جواب نداد → کش ← ML Kit ← مترجم‌های رایگان
           r = (await svc.translate(
             text: j.src,
             targetLang: j.lang,
@@ -896,19 +917,6 @@ class _StoryReaderPanelState extends ConsumerState<StoryReaderPanel> {
         _failed.remove(pk);
         unawaited(svc.cachePut(p.text, widget.langCode, lang, joined));
         if (overwrite) updates.add(_ParaUpdate(lang, pi, joined));
-      } else if (p.text == src) {
-        // پاراگراف → جمله‌ها (فقط اگر تعدادِ جمله‌ها برابر باشد)
-        final ts = widget.splitSentences(tr);
-        if (ts.length != p.sents.length) continue;
-        for (var k = 0; k < ts.length; k++) {
-          final sk = _k(lang, p.sents[k]);
-          final t = ts[k].trim();
-          if (t.isEmpty) continue;
-          if (!overwrite && _tr.containsKey(sk)) continue;
-          _tr[sk] = t;
-          _failed.remove(sk);
-          unawaited(svc.cachePut(p.sents[k], widget.langCode, lang, t));
-        }
       }
     }
     return updates;

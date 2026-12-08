@@ -89,7 +89,10 @@ class StoryAiFirst {
       final src = text[k]!;
       String? hit;
       try {
-        hit = svc.peekCached(src, from, to);
+        // کشِ رایگانِ قدیمی (ML Kit) جلوی AI را نمی‌گیرد
+        if (AiFirstTranslator.isAiFinal(svc, src, from, to)) {
+          hit = svc.peekCached(src, from, to);
+        }
       } catch (_) {
         hit = null;
       }
@@ -154,7 +157,7 @@ class StoryAiFirst {
         }
         if (good.isEmpty) continue;
         // ۵) کش‌گذاری (یک بار برای هر متنِ یکتا)
-        unawaited(svc.cachePut(src, from, to, good));
+        unawaited(AiFirstTranslator.putAiFinal(svc, src, from, to, good));
         give(k, good);
       }
       if (any) {
