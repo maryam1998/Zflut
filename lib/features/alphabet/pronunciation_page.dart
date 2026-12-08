@@ -168,7 +168,7 @@ class PronLangTables extends ConsumerWidget {
                         size: 16,
                         bold: true,
                         speaker: true,
-                        onTap: () => alphaSpeak(ref, r.example, lang.lang)),
+                        onTap: () => alphaSpeak(ref, r.example, lang.lang, card: true)),
                     ATCell(r.meaning(ui), size: 12.5),
                     ATCell(r.expl(ui), size: 12.5),
                   ],
@@ -193,7 +193,7 @@ class PronLangTables extends ConsumerWidget {
             for (final e in r.ex)
               InkWell(
                 borderRadius: BorderRadius.circular(8),
-                onTap: () => alphaSpeak(ref, e.w, lang.lang),
+                onTap: () => alphaSpeak(ref, e.w, lang.lang, card: true),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 4),
                   child: Row(

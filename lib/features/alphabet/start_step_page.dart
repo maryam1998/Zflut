@@ -211,7 +211,7 @@ class _LinkButton extends StatelessWidget {
 ATCell _symbolCell(
     WidgetRef ref, Color ink, String text, String lang, double size,
     {String sub = '', String? say}) {
-  void speak() => alphaSpeak(ref, say ?? text, lang);
+  void speak() => alphaSpeak(ref, say ?? text, lang, card: true);
   if (dirOf(lang) == TextDirection.rtl) {
     return ATCell('',
         speaker: true,
@@ -637,7 +637,7 @@ class _WordBuilderState extends ConsumerState<_WordBuilder> {
                   if (_found.contains(w.text))
                     InkWell(
                       borderRadius: BorderRadius.circular(10),
-                      onTap: () => alphaSpeak(ref, w.text, lang),
+                      onTap: () => alphaSpeak(ref, w.text, lang, card: true),
                       child: Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 10, vertical: 6),
@@ -737,7 +737,7 @@ class _SignTable extends ConsumerWidget {
                         bold: true,
                         speaker: true,
                         sub: p[1],
-                        onTap: () => alphaSpeak(ref, p[0], lang)),
+                        onTap: () => alphaSpeak(ref, p[0], lang, card: true)),
                     ATCell(p[2], size: 13),
                   ];
                 }(),
@@ -827,7 +827,7 @@ class _ItemTable extends ConsumerWidget {
                       size: isWord ? 20 : 24,
                       bold: true,
                       speaker: true,
-                      onTap: () => alphaSpeak(ref, block.items[i].text, lang)),
+                      onTap: () => alphaSpeak(ref, block.items[i].text, lang, card: true)),
                   ATCell(block.items[i].roman,
                       ltr: true, size: 14, bold: true, color: c.gold),
                   ATCell(fa ? block.items[i].fa : block.items[i].en, size: 13),

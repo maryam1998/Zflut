@@ -171,7 +171,11 @@ class PrimarySchoolView extends ConsumerWidget {
               onToggleRead: (k) =>
                   ref.read(readIdsProvider('primary-topics').notifier).toggle(k),
               onTap: (k) {
-                // 🔤 دسته‌ی «الفبا و خط»: محتوای داخلِ اپ است و قفلِ Pro ندارد
+                // 💎 «الفبا و خط» هم مخصوص Pro است
+                if (k == _kScriptsKey && !isPro) {
+                  FreeLimit.reportLocked();
+                  return;
+                }
                 if (k == _kScriptsKey) {
                   Navigator.of(context, rootNavigator: true).push(
                     MaterialPageRoute<void>(

@@ -77,7 +77,7 @@ class ReferenceSection extends ConsumerWidget {
       AppThemeColorsExt c, WidgetRef ref, RefTable t, List<String> r) {
     final say = _sayOf(t.head, r);
     return InkWell(
-      onTap: say.isEmpty ? null : () => alphaSpeak(ref, say, lang),
+      onTap: say.isEmpty ? null : () => alphaSpeak(ref, say, lang, card: true),
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 8),
         decoration: BoxDecoration(

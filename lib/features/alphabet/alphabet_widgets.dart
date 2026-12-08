@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -6,12 +8,18 @@ import '../../core/providers/language_selection_provider.dart';
 import '../../core/providers/speech_provider.dart';
 import '../../core/providers/translation_provider.dart';
 import '../../core/theme/app_theme_colors.dart';
+import '../../core/widgets/selection_card.dart' show showSelectionCard;
 import '../shell/widgets/my_voice_recorder.dart';
 import 'alphabet_data.dart';
 import 'alphabet_i18n.dart';
 
 /// پخشِ صدای یک حرف/کلمه (همیشه از اول).
-Future<void> alphaSpeak(WidgetRef ref, String text, String lang) async {
+/// [card]: برای کلمه (نه تک‌حرف) کادرِ ترجمه هم باز می‌شود.
+Future<void> alphaSpeak(WidgetRef ref, String text, String lang,
+    {bool card = false}) async {
+  if (card && text.trim().runes.length > 1) {
+    unawaited(showSelectionCard(ref.context, text: text, langCode: lang));
+  }
   final ctl = ref.read(speechControllerProvider.notifier);
   try {
     await ctl.stop();
@@ -178,7 +186,7 @@ class _CharSheet extends ConsumerWidget {
                       ),
                       IconButton(
                         icon: Icon(Icons.volume_up_outlined, color: c.teal),
-                        onPressed: () => alphaSpeak(ref, ch.w!, script.lang),
+                        onPressed: () => alphaSpeak(ref, ch.w!, script.lang, card: true),
                       ),
                     ],
                   ),

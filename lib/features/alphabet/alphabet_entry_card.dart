@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../core/constants/category_icons.dart' show categoryVisual;
 import '../../core/constants/topic_icons.dart' show badgeBgColor;
 import '../../core/theme/app_theme_colors.dart';
+import '../../core/usage/free_limit.dart';
+import '../../core/usage/pro_status.dart';
 import 'alphabet_i18n.dart';
 import 'start_hub_page.dart';
 import 'start_path_data.dart' show startHubLangs;
@@ -19,9 +21,16 @@ class AlphabetEntryCard extends StatelessWidget {
     final v = categoryVisual('daily', 'world_scripts');
     final n = startHubLangs().length;
     return GestureDetector(
-      onTap: () => Navigator.of(context, rootNavigator: true).push(
-        MaterialPageRoute<void>(builder: (_) => const StartHubPage()),
-      ),
+      // 💎 الفبا مخصوص Pro
+      onTap: () {
+        if (!ProStatus.isPro) {
+          FreeLimit.reportLocked();
+          return;
+        }
+        Navigator.of(context, rootNavigator: true).push(
+          MaterialPageRoute<void>(builder: (_) => const StartHubPage()),
+        );
+      },
       child: Container(
         padding: const EdgeInsets.fromLTRB(6, 16, 6, 8),
         decoration: BoxDecoration(
