@@ -3,4 +3,7 @@
      نتیجه: بعد از حذف و نصبِ دوباره، اگر بکاپ بازیابی شود کاربر مستقیم وارد اپ می‌شود و دوباره وارد نمی‌شود. -->
 <full-backup-content>
     <include domain="sharedpref" path="." />
+    <!-- ترجمه‌های ذخیره‌شده (از جمله AI) -->
+    <include domain="file" path="phrasebook-translations.db" />
+    <include domain="file" path="lingolearn_tr_cache.json" />
 </full-backup-content>

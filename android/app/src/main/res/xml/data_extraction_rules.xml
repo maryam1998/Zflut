@@ -2,5 +2,8 @@
 <data-extraction-rules>
     <cloud-backup>
         <include domain="sharedpref" path="." />
+        <!-- ترجمه‌های ذخیره‌شده (از جمله AI) -->
+        <include domain="file" path="phrasebook-translations.db" />
+        <include domain="file" path="lingolearn_tr_cache.json" />
     </cloud-backup>
 </data-extraction-rules>

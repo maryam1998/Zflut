@@ -29,6 +29,8 @@ import '../../core/widgets/roman_line.dart' show romanLangFor;
 import '../../core/translate/romanization.dart' show Romanization;
 import '../../core/translate/translation_service.dart' show TranslationService;
 import '../../core/utils/html_entities.dart';
+import '../../core/widgets/selection_card.dart'
+    show SelectableSyncText, SelectableRun;
 import '../../core/storage/local_storage.dart';
 import '../../core/theme/app_theme_colors.dart';
 import '../../core/tts/speech_controller.dart';
@@ -4001,10 +4003,13 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                               shadows: _ccShadow),
                         ),
                       if (showTarget)
-                        Text(
+                        _tapText(
                           _practiceTarget ?? '',
-                          textAlign: TextAlign.center,
-                          textDirection: (wordMode
+                          lang: wordMode
+                              ? _listenLcFor(_practiceTarget)
+                              : widget.langCode,
+                          align: TextAlign.center,
+                          dir: (wordMode
                                   ? const {'ar', 'fa', 'he', 'ur'}
                                       .contains(_listenLcFor(_practiceTarget))
                                   : rtl)
@@ -4219,6 +4224,41 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     );
   }
 
+  /// 👆 متنِ داخلِ کادرِ ویدیو: لمسِ لغت / انتخابِ محدوده → همان کارتِ ترجمه‌ی متنِ اصلی.
+  Widget _tapText(
+    String text, {
+    required TextStyle style,
+    String? lang,
+    String prefix = '',
+    TextStyle? prefixStyle,
+    TextAlign? align,
+    TextDirection? dir,
+    int? maxLines,
+  }) {
+    if (text.isEmpty) return const SizedBox.shrink();
+    final Widget w = SelectableSyncText(
+      key: ValueKey('call-tap:$prefix$text'),
+      code: lang ?? widget.langCode,
+      id: 'call:${text.hashCode}',
+      text: '$prefix$text',
+      sentence: text,
+      runs: prefix.isEmpty
+          ? null
+          : [SelectableRun(prefix, prefixStyle), SelectableRun(text)],
+      autoLang: true,
+      style: style,
+      textAlign: align,
+      textDirection: dir,
+    );
+    if (maxLines == null) return w;
+    final lineH = MediaQuery.textScalerOf(context).scale(style.fontSize ?? 14) *
+        (style.height ?? 1.4);
+    return ConstrainedBox(
+      constraints: BoxConstraints(maxHeight: lineH * maxLines + 2),
+      child: SingleChildScrollView(child: w),
+    );
+  }
+
   /// محتوای کادر شیشه‌ای زیرنویس: تاریخچه‌ی اسکرول‌پذیر؛ آخرین خط پررنگ.
   Widget _ccGlassBody(bool showTr, bool nativeRtl) {
     if (_practiceTarget != null) {
@@ -4267,17 +4307,13 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text.rich(
-              TextSpan(children: [
-                TextSpan(
-                  text: e.user
-                      ? '${_tr(context, 'تو', 'You')}: '
-                      : '${widget.persona.name}: ',
-                  style: TextStyle(
-                      color: nameColor, fontWeight: FontWeight.w800),
-                ),
-                TextSpan(text: e.text),
-              ]),
+            _tapText(
+              e.text,
+              prefix: e.user
+                  ? '${_tr(context, 'تو', 'You')}: '
+                  : '${widget.persona.name}: ',
+              prefixStyle:
+                  TextStyle(color: nameColor, fontWeight: FontWeight.w800),
               style: TextStyle(
                 color: Colors.white.withOpacity(op),
                 fontSize: (cur ? 14 : 12.5) * _tp.scaleFactor,
@@ -4366,26 +4402,31 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
       _tp.bold == TargetBoldMode.both ||
       _tp.bold == TargetBoldMode.translation;
 
-  Widget _fixLine(CallFix f, double op) => Text.rich(
-        TextSpan(children: [
-          TextSpan(
-            text: f.original,
-            style: TextStyle(
+  Widget _fixLine(CallFix f, double op) => SelectableSyncText(
+        key: ValueKey('call-fix:${f.original}|${f.corrected}'),
+        code: widget.langCode,
+        id: 'call-fix:${f.corrected.hashCode}',
+        text: '${f.original}  →  ${f.corrected}',
+        sentence: f.corrected,
+        autoLang: true,
+        runs: [
+          SelectableRun(
+            f.original,
+            TextStyle(
               color: const Color(0xFFFCA5A5).withOpacity(op),
               decoration: TextDecoration.lineThrough,
             ),
           ),
-          TextSpan(
-              text: '  →  ',
-              style: TextStyle(color: Colors.white.withOpacity(0.7 * op))),
-          TextSpan(
-            text: f.corrected,
-            style: TextStyle(
+          SelectableRun(
+              '  →  ', TextStyle(color: Colors.white.withOpacity(0.7 * op))),
+          SelectableRun(
+            f.corrected,
+            TextStyle(
               color: const Color(0xFF86EFAC).withOpacity(op),
               fontWeight: FontWeight.w700,
             ),
           ),
-        ]),
+        ],
         style: TextStyle(
           fontSize: 12 * _tp.scaleFactor,
           fontFamily: _ccFontFamily,
@@ -4569,9 +4610,8 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    Text(t,
+                                    _tapText(t,
                                         maxLines: 3,
-                                        overflow: TextOverflow.ellipsis,
                                         style: TextStyle(
                                             color: Colors.white,
                                             fontSize: live ? 15 : 12.5,
@@ -5988,10 +6028,9 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(line,
-                    textAlign: TextAlign.left,
+                _tapText(line,
+                    align: TextAlign.left,
                     maxLines: 4,
-                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                         color: Colors.white,
                         fontSize: 14 * _tp.scaleFactor,
@@ -6276,7 +6315,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
+              _tapText(
                 e.text,
                 style: TextStyle(
                   color: Colors.white,
