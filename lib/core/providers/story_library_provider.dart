@@ -1,6 +1,8 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../storage/big_story_store.dart';
@@ -148,8 +150,25 @@ class SavedStory {
       );
 }
 
-class StoryLibraryNotifier extends StateNotifier<List<SavedStory>> {
+/// JSONِ بزرگ (چند ده داستان با متن و ترجمه) در isolateِ جدا ساخته می‌شود تا UI قفل نشود.
+String _encodeJson(Map<String, dynamic> v) => jsonEncode(v);
+
+/// بالاتر از این اندازه (تقریبی، حرف) کدگذاریِ JSON در isolateِ جدا انجام می‌شود.
+const int _kIsolateEncodeChars = 60000;
+
+/// تأخیرِ تجمیعِ نوشتن روی دیسک: چند تغییرِ پشتِ‌سرِهم (ستاره، یادداشت، ترجمه‌ی پاراگراف‌ها،
+/// ذخیره‌ی خودکار) فقط یک‌بار نوشته می‌شوند. فهرستِ داخلِ برنامه همان لحظه عوض می‌شود.
+const Duration _kPersistDelay = Duration(milliseconds: 700);
+
+class StoryLibraryNotifier extends StateNotifier<List<SavedStory>>
+    with WidgetsBindingObserver {
   final LocalStorage _storage;
+
+  Timer? _persistTimer;
+  bool _dirty = false;
+
+  /// آخرین رشته‌ی نوشته‌شده برای هر کلید (برای ننوشتنِ دوباره‌ی بی‌تغییرها).
+  final Map<String, String> _lastWritten = <String, String>{};
 
   /// شناسه‌ی داستان‌های بلندی که هنوز بدنه‌شان از دیتابیس نیامده (فعلاً فقط پیش‌نمایش دارند).
   /// تا آن موقع بدنه‌ی آن‌ها هرگز بازنویسی نمی‌شود.
@@ -174,6 +193,28 @@ class StoryLibraryNotifier extends StateNotifier<List<SavedStory>> {
         .map((e) => (e['id'] ?? '').toString())
         .toSet();
     if (state.any((e) => !mainIds.contains(e.id))) _set(state);
+    try {
+      WidgetsBinding.instance.addObserver(this);
+    } catch (_) {}
+  }
+
+  /// برنامه به پس‌زمینه رفت/بسته شد → تغییرهای در صف همان لحظه نوشته شوند.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState s) {
+    if (s == AppLifecycleState.paused ||
+        s == AppLifecycleState.inactive ||
+        s == AppLifecycleState.detached) {
+      _flushNow();
+    }
+  }
+
+  @override
+  void dispose() {
+    try {
+      WidgetsBinding.instance.removeObserver(this);
+    } catch (_) {}
+    _flushNow();
+    super.dispose();
   }
 
   static List<Map<String, dynamic>> _rawItems(LocalStorage s, String key) {
@@ -245,22 +286,54 @@ class StoryLibraryNotifier extends StateNotifier<List<SavedStory>> {
   void _set(List<SavedStory> next) {
     _deleted.removeAll(next.map((e) => e.id)); // دوباره ذخیره شد → دیگر «حذف‌شده» نیست
     state = next;
-    final snapshot = next;
+    _dirty = true;
+    _persistTimer?.cancel();
+    _persistTimer = Timer(_kPersistDelay, _flushNow);
+  }
+
+  /// نوشتنِ آخرین وضعیت (فقط یک‌بار برای چند تغییرِ پشتِ‌سرِهم) — به‌ترتیب و پشتِ نوشتنِ قبلی.
+  void _flushNow() {
+    _persistTimer?.cancel();
+    _persistTimer = null;
+    if (!_dirty) return;
+    _dirty = false;
+    final snapshot = state;
     _chain = _chain.then((_) => _persist(snapshot)).catchError((_) {});
+  }
+
+  /// مثلِ LocalStorage.writeJson، ولی JSONِ بزرگ در isolate ساخته می‌شود و اگر چیزی
+  /// عوض نشده باشد اصلاً نوشته نمی‌شود.
+  Future<void> _write(String key, Map<String, dynamic> value, int approxChars) async {
+    String enc;
+    if (!kIsWeb && approxChars > _kIsolateEncodeChars) {
+      try {
+        enc = await compute(_encodeJson, value);
+      } catch (_) {
+        enc = jsonEncode(value);
+      }
+    } else {
+      enc = jsonEncode(value);
+    }
+    if (_lastWritten[key] == enc) return;
+    await _storage.writeString(key, enc);
+    _lastWritten[key] = enc;
   }
 
   /// ذخیره‌ی پیاپی و به‌ترتیب. داستانِ بلند اول در BigStoryStore نوشته می‌شود و
   /// فقط اگر نوشتن موفق بود نسخه‌ی سبک در prefs می‌ماند؛ وگرنه همان روشِ قدیمی (امن).
   Future<void> _persist(List<SavedStory> list) async {
     final items = <Map<String, dynamic>>[];
+    var mainChars = 0;
     for (final s in list) {
       final offload = s.big || s.text.length > _kBigTextChars;
       if (!offload) {
         items.add(s.toJson());
+        mainChars += _approxChars(s);
         continue;
       }
       if (_pending.contains(s.id)) {
         items.add(s.toLeanJson()); // بدنه دست‌نخورده می‌ماند
+        mainChars += _kPreviewChars;
         continue;
       }
       final sig = _sigOf(s);
@@ -270,18 +343,29 @@ class StoryLibraryNotifier extends StateNotifier<List<SavedStory>> {
         if (ok) _bodySig[s.id] = sig;
       }
       items.add(ok ? s.toLeanJson() : s.toJson());
+      mainChars += ok ? _kPreviewChars : _approxChars(s);
     }
-    await _storage.writeJson(_kStoriesKey, {'items': items});
+    await _write(_kStoriesKey, {'items': items}, mainChars);
     // نسخه‌ی پشتیبانِ سبک
-    final bak = <Map<String, dynamic>>[
-      for (final s in list)
-        (s.text.length <= _kBackupFullLimit && !_pending.contains(s.id))
-            ? s.toJson()
-            : s.toLeanJson(),
-    ];
-    await _storage.writeJson(_kStoriesBackupKey, {'items': bak});
-    await _storage.writeJson(
-        _kStoriesDeletedKey, {'ids': _deleted.toList()});
+    var bakChars = 0;
+    final bak = <Map<String, dynamic>>[];
+    for (final s in list) {
+      final full = s.text.length <= _kBackupFullLimit && !_pending.contains(s.id);
+      bak.add(full ? s.toJson() : s.toLeanJson());
+      bakChars += full ? _approxChars(s) : _kPreviewChars;
+    }
+    await _write(_kStoriesBackupKey, {'items': bak}, bakChars);
+    await _write(_kStoriesDeletedKey, {'ids': _deleted.toList()}, 0);
+  }
+
+  static int _approxChars(SavedStory s) {
+    var n = s.text.length + s.notes.length + 200;
+    for (final l in s.translations.values) {
+      for (final t in l) {
+        n += t.length;
+      }
+    }
+    return n;
   }
 
   /// جدیدترین اول.

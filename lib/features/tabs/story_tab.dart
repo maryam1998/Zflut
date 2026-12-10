@@ -296,7 +296,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
   bool _showPaste = false;
   bool _linkBusy = false;
   String _importError = '';
-  // متنِ واردشده برای خوانش (مثلِ Hope: ذخیره‌ی خودکار نداره، تدریجی ترجمه می‌شه)
+  // متنِ واردشده برای خوانش (تدریجی ترجمه می‌شه؛ کپی/پیست و لینک خودکار ذخیره می‌شن)
   static const int _kParaPage = 15;
   SavedStory? _reading;
   int _visibleParas = _kParaPage;
@@ -975,11 +975,15 @@ class _StoryTabState extends ConsumerState<StoryTab> {
   }
 
   void _importForReading(String raw,
-      {bool progressive = false, String preNote = '', bool? aiFirst}) {
+      {bool progressive = false,
+      String preNote = '',
+      bool? aiFirst,
+      bool autoSave = false}) {
     if (aiFirst != null) _readAiFirst = aiFirst; // null = ویرایشِ متنِ فعلی؛ همان حالتِ قبلی
     // متنِ بلند (مثلاً کتابِ ۴۰۰ صفحه‌ای) در isolateِ جدا آماده می‌شود تا UI قفل نشود
     if (!progressive && raw.length >= _kLongTextChars) {
-      unawaited(_importLongForReading(raw, preNote: preNote));
+      unawaited(
+          _importLongForReading(raw, preNote: preNote, autoSave: autoSave));
       return;
     }
     var sentences = _splitSentences(raw);
@@ -1021,12 +1025,13 @@ class _StoryTabState extends ConsumerState<StoryTab> {
       createdAt: DateTime.now(),
     );
     _beginReading(story, note.isEmpty ? preNote : note,
-        progressive: progressive);
+        progressive: progressive, autoSave: autoSave);
   }
 
   /// نسخه‌ی ناهمگامِ متنِ بلند: شکستن به جمله/پاراگراف، تشخیصِ زبان و سطح
   /// همه در یک isolate انجام می‌شود؛ ترد اصلی فقط نتیجه را می‌گیرد.
-  Future<void> _importLongForReading(String raw, {String preNote = ''}) async {
+  Future<void> _importLongForReading(String raw,
+      {String preNote = '', bool autoSave = false}) async {
     final fallback = _activeLang(ref.read(languageSelectionProvider).targets);
     if (mounted) {
       setState(() {
@@ -1074,10 +1079,39 @@ class _StoryTabState extends ConsumerState<StoryTab> {
           ? 'توجه: چون متن زیاد بود، فقط بخشی از اون آماده‌ی خوانش شد'
           : preNote,
       progressive: false,
+      autoSave: autoSave,
     );
   }
 
-  void _beginReading(SavedStory story, String note, {required bool progressive}) {
+  void _beginReading(SavedStory story, String note,
+      {required bool progressive, bool autoSave = false}) {
+    // 💾 کپی/پیست و لینک: متن خودکار در «ذخیره‌شده‌ها» (روی گوشی) ذخیره می‌شود.
+    // اگر همین متن قبلاً ذخیره شده بود، ردیفِ تکراری ساخته نمی‌شود و ترجمه‌ها/یادداشتِ قبلی
+    // دوباره استفاده می‌شوند (ترجمه‌ی دوباره لازم نیست).
+    SavedStory? dup;
+    if (autoSave && !progressive) {
+      for (final e in ref.read(storyLibraryProvider)) {
+        if (e.text.length == story.text.length &&
+            e.langCode == story.langCode &&
+            e.text == story.text) {
+          dup = e;
+          break;
+        }
+      }
+      if (dup != null) {
+        story = SavedStory(
+          id: dup.id,
+          title: story.title,
+          text: story.text,
+          langCode: story.langCode,
+          level: story.level,
+          contentType: story.contentType,
+          words: story.words,
+          createdAt: dup.createdAt,
+        );
+      }
+    }
+    final dupF = dup;
     final paras = _paras(story);
     // در حالتِ تدریجی (OCRِ چند عکس) ترجمه‌های پاراگراف‌های بدونِ تغییر حفظ می‌شن
     var keep = 0;
@@ -1104,8 +1138,39 @@ class _StoryTabState extends ConsumerState<StoryTab> {
         _readTrans.clear();
         _visibleParas = _kParaPage;
       }
+      if (dupF != null) {
+        for (final e in dupF.translations.entries) {
+          _readTrans[e.key] = List<String>.from(e.value);
+        }
+        _readNotes = dupF.notes;
+        _readSaved = true;
+      } else if (autoSave) {
+        _readNotes = ''; // متنِ تازه → یادداشتِ متنِ قبلی همراهش ذخیره نشود
+      }
     });
+    if (autoSave && dupF == null) _readingSave();
     unawaited(_translateReading());
+  }
+
+  /// ترجمه‌هایی که بعد از ذخیره‌ی (خودکار یا دستیِ) متنِ واردشده می‌رسند، در نسخه‌ی
+  /// ذخیره‌شده هم نوشته می‌شوند تا دفعه‌ی بعد دوباره ترجمه لازم نباشد.
+  void _syncReadingSaved() {
+    final s = _reading;
+    if (s == null || !_readSaved) return;
+    final cur = _libGet(s.id);
+    if (cur == null) return;
+    final map = <String, List<String>>{
+      for (final e in cur.translations.entries) e.key: e.value,
+    };
+    var changed = false;
+    for (final e in _readTrans.entries) {
+      final old = map[e.key];
+      if (old == null || old.length <= e.value.length) {
+        map[e.key] = List<String>.from(e.value);
+        changed = true;
+      }
+    }
+    if (changed) _libPut(cur.copyWith(translations: map));
   }
 
   bool _readingNeedsMore(SavedStory s, List<String> langs, int upto) {
@@ -1179,7 +1244,10 @@ class _StoryTabState extends ConsumerState<StoryTab> {
         }
         if (!mounted || _reading?.id != s.id) return;
         // اگر در این فاصله لیست تغییر کرده (OCR تدریجی)، نتیجه کنار گذاشته می‌شه
-        if (list.length == start) setState(() => list.addAll(out));
+        if (list.length == start) {
+          setState(() => list.addAll(out));
+          _syncReadingSaved();
+        }
       }
     } finally {
       if (mounted) {
@@ -1283,6 +1351,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
             final list = _readTrans[lang];
             if (list != null && idx < list.length) {
               setState(() => list[idx] = t);
+              _syncReadingSaved();
             }
           },
         ),
@@ -1318,7 +1387,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     if (!await FreeLimit.useOrBlock(Feature.storyImport)) return; // 📥 ۲ بارِ رایگان
     if (!mounted) return;
     setState(() => _importError = '');
-    _importForReading(raw, aiFirst: true);
+    _importForReading(raw, aiFirst: true, autoSave: true);
     _pasteCtrl.clear();
     setState(() => _showPaste = false);
   }
@@ -1869,7 +1938,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
         return;
       }
       if (!mounted) return;
-      _importForReading(body, aiFirst: true);
+      _importForReading(body, aiFirst: true, autoSave: true);
       _linkCtrl.clear();
       setState(() => _showLink = false);
     } catch (_) {
@@ -3723,7 +3792,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
       if (_libLevels.isNotEmpty && !_libLevels.contains(s.level)) return false;
       if (q.isEmpty) return true;
       return s.title.toLowerCase().contains(q) ||
-          s.text.toLowerCase().contains(q) ||
+          _lowerText(s).contains(q) ||
           s.words.any((w) => w.toLowerCase().contains(q));
     }).toList();
 
@@ -3802,17 +3871,25 @@ class _StoryTabState extends ConsumerState<StoryTab> {
       else if (shown.isEmpty)
         HopeEmptyText(context.l10n.reader_nothing_found)
       else
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            for (final s in shown)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: _storyCard(c, s),
-              ),
-          ],
-        ),
+        // ⚡ هر کارت یک فرزندِ جدا در لیستِ اسکرول است و فقط وقتی روی صفحه می‌آید ساخته
+        // می‌شود (قبلاً همه‌ی کارت‌ها یک‌جا در یک Column ساخته می‌شدند → کندی با ۴۰+ متن).
+        for (final s in shown)
+          RepaintBoundary(
+            key: ValueKey('lib-card-${s.id}'),
+            child: Builder(builder: (_) => _storyCard(c, s)),
+          ),
     ];
+  }
+
+  /// متنِ کوچک‌شده برای جستجو — برای هر داستان یک‌بار حساب و نگه‌داری می‌شود
+  /// (قبلاً با هر حرفِ جستجو متنِ کاملِ همه‌ی داستان‌ها دوباره کوچک می‌شد).
+  final Map<String, (String, String)> _lowerCache = {};
+  String _lowerText(SavedStory s) {
+    final hit = _lowerCache[s.id];
+    if (hit != null && identical(hit.$1, s.text)) return hit.$2;
+    final low = s.text.toLowerCase();
+    _lowerCache[s.id] = (s.text, low);
+    return low;
   }
 
   /// لینکِ ذخیره‌شده (اینستاگرام/یوتیوب/…) — خط اولِ متنِ داستان‌های لینکی.
