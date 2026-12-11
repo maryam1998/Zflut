@@ -22,6 +22,8 @@ import '../../../core/translate/in_text_translation.dart';
 import '../../../core/translate/translation_service.dart' show TranslationService;
 import '../../../core/utils/html_entities.dart';
 import '../../tabs/speaking_call.dart';
+import '../../../core/practice/video_practice.dart'
+    show LiveDiscussButton, VideoPracticeRequest;
 
 // ═══════════════════════════════════════════════════════════════════
 // 🎙️ «تمرین صوتی لغات» (تب‌های لغات / Vocabulary in Use / Slang)
@@ -1087,7 +1089,29 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
           listenLang: _listenLang,
           onCcChanged: _onCc,
         ),
+        // 💬 بحثِ آزاد با AI که این لغت‌ها در آن طبیعی به کار می‌روند (نه تکرارِ لغت‌ها)
+        LiveDiscussButton(request: _discussRequest, onBefore: _end),
       ],
+    );
+  }
+
+  /// لغتِ فعلی و چند لغتِ بعدیِ همین بازه (حداکثر ۱۲) به‌عنوانِ زمینه‌ی بحث.
+  VideoPracticeRequest? _discussRequest() {
+    if (_ws.isEmpty) return null;
+    final from = _wi.clamp(0, _ws.length - 1).toInt();
+    final picked = <String>[];
+    for (var k = 0; k < _ws.length && picked.length < 12; k++) {
+      final w = decodeHtmlEntities(_ws[(from + k) % _ws.length].en).trim();
+      if (w.isNotEmpty && !picked.contains(w)) picked.add(w);
+    }
+    if (picked.isEmpty) return null;
+    final first = _ws[from];
+    return VideoPracticeRequest(
+      kind: 'topic',
+      source: 'words',
+      title: first.category.isNotEmpty ? first.category : picked.first,
+      lang: first.lang,
+      content: picked.join(', '),
     );
   }
 

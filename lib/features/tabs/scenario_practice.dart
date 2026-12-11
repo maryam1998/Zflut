@@ -16,6 +16,8 @@ import '../../core/translate/translation_service.dart' show TranslationService;
 import '../../core/theme/app_theme_colors.dart';
 import '../../core/utils/html_entities.dart';
 import 'speaking_call.dart';
+import '../../core/practice/video_practice.dart'
+    show LiveDiscussButton, VideoPracticeRequest;
 
 // ═══════════════════════════════════════════════════════════════════
 // 🎯 «تمرینِ این مکالمه» برای سناریوهای تبِ Talk
@@ -802,7 +804,42 @@ class _ScenarioPracticeSectionState
     // 🎥 ویدیو کال سنجاق نیست؛ کامل داخلِ همین کارت می‌آید
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
-      child: _mode ? KeepAliveCall(child: _panel()) : _button(c),
+      child: _mode
+          ? Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                KeepAliveCall(child: _panel()),
+                // 💬 بحثِ آزاد با AI درباره‌ی همین موقعیت (نه تکرارِ همین خط‌ها)
+                LiveDiscussButton(request: _discussRequest, onBefore: _end),
+              ],
+            )
+          : _button(c),
+    );
+  }
+
+  /// متنِ سناریو (به‌ترتیبِ نوبت‌ها) فقط به‌عنوانِ زمینه‌ی بحثِ آزاد.
+  VideoPracticeRequest? _discussRequest() {
+    final sc = widget.scenario;
+    final b = StringBuffer();
+    final n = sc.speakerA.length > sc.speakerB.length
+        ? sc.speakerA.length
+        : sc.speakerB.length;
+    for (var i = 0; i < n && b.length < 2500; i++) {
+      if (i < sc.speakerA.length && sc.speakerA[i].en.trim().isNotEmpty) {
+        b.write('A: ${sc.speakerA[i].en.trim()} | ');
+      }
+      if (i < sc.speakerB.length && sc.speakerB[i].en.trim().isNotEmpty) {
+        b.write('B: ${sc.speakerB[i].en.trim()} | ');
+      }
+    }
+    final ctx = (sc.context ?? '').trim();
+    return VideoPracticeRequest(
+      kind: 'topic',
+      source: 'talk',
+      title: sc.scenario,
+      lang: _lang ?? _srcLang,
+      content: ctx.isEmpty ? b.toString() : 'Situation: $ctx | $b',
     );
   }
 }

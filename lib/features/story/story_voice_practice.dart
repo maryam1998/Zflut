@@ -13,6 +13,8 @@ import '../../core/storage/local_storage.dart';
 import '../../core/theme/app_theme_colors.dart';
 import '../../core/translate/in_text_translation.dart';
 import '../tabs/speaking_call.dart';
+import '../../core/practice/video_practice.dart'
+    show LiveDiscussButton, VideoPracticeRequest;
 import 'dialogue_detect.dart';
 
 // ═══════════════════════════════════════════════════════════════════
@@ -983,7 +985,41 @@ class _StoryVoicePracticeState extends ConsumerState<StoryVoicePractice> {
           nativeTr: _nativeTr, // 🔗 زیرنویسِ زبانِ مادری = ترجمه‌ی متنِ اصلی
           practiceMatchRatio: 0.7, // نه خیلی سخت‌گیر، نه خیلی شل
         ),
+        // 💬 بحثِ آزاد با AI درباره‌ی همین داستان (نه خواندنِ دوباره‌ی جمله‌ها)
+        LiveDiscussButton(request: _discussRequest, onBefore: _end),
       ],
+    );
+  }
+
+  /// فقط تکه‌ای از متن که کاربر الان در آن است (حدودِ ۲۵۰۰ حرف) به‌عنوانِ زمینه‌ی بحث.
+  VideoPracticeRequest? _discussRequest() {
+    final text = widget.text.trim();
+    if (text.isEmpty) return null;
+    var part = text;
+    const max = 2500;
+    if (text.length > max) {
+      var pos = 0;
+      if (_items.isNotEmpty) {
+        final i = _i.clamp(0, _items.length - 1).toInt();
+        final cur = _items[i].text.trim();
+        final at = cur.isEmpty ? -1 : text.indexOf(cur);
+        if (at >= 0) pos = at;
+      }
+      var start = pos - 800;
+      if (start < 0) start = 0;
+      var end = start + max;
+      if (end > text.length) {
+        end = text.length;
+        start = end - max;
+      }
+      part = text.substring(start, end);
+    }
+    return VideoPracticeRequest(
+      kind: 'topic',
+      source: 'story',
+      title: widget.title,
+      lang: _lang ?? widget.langCode,
+      content: part,
     );
   }
 
