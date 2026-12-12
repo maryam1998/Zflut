@@ -449,14 +449,22 @@ _Reply _extractCorrections(String reply) {
       .replaceAll(RegExp(r'[^a-z0-9\u0080-\uffff ]'), '')
       .replaceAll(RegExp(r'\s+'), ' ')
       .trim();
+  // مدل گاهی برای جمله‌ی درست هم می‌نویسد «(no fix needed)» یا «Your sentence is correct.»
+  final noFixNote = RegExp(
+      r'\(\s*(?:no\s+(?:fix|change|correction|mistake)s?[^)]*|(?:already\s+)?(?:correct|perfect|fine)[^)]*)\)',
+      caseSensitive: false);
+  final okLine = RegExp(
+      r'^\s*(?:(?:your|the)\s+(?:sentence|message|answer)\s+(?:is|was|looks)\s+(?:already\s+|perfectly\s+)?(?:correct|perfect|fine|good|right)|no\s+(?:fix|fixes|corrections?|mistakes?)\s+(?:needed|required))\b[^\n]*$',
+      caseSensitive: false);
   final raw = <List<String>>[];
   final bodyLines = <String>[];
   for (final line in lines) {
     final t = line.trim();
+    if (okLine.hasMatch(t)) continue;
     final m = fixRe.firstMatch(t);
     if (m != null) {
       final o = m.group(1)!.trim();
-      final c = m.group(2)!.trim();
+      final c = m.group(2)!.replaceAll(noFixNote, '').trim();
       // «اشتباهِ ساختگی»: اصلاح با اصلِ جمله یکی است → نادیده
       if (o.isNotEmpty && c.isNotEmpty && norm(o) != norm(c)) {
         raw.add([o, c]);
@@ -2282,6 +2290,7 @@ ${_levelPrompt()}They wrote${writtenInNative ? ' (in $nativeLabel, not $langLabe
 Rules:
 - Mistakes in $langLabel: one line per mistake at the very top, EXACTLY: FIX: <what they wrote> => <correct version> (use their exact wording; keep "FIX" and "=>" in English, never translate the tag).
 - If they wrote in $nativeLabel instead of $langLabel (not a mistake): ONE line: FIX: <what they wrote> => <$langLabel equivalent>.
+- If their sentence is already correct and natural, write NO FIX line at all, do NOT change or rephrase it, and do NOT say it is correct, fine or needs no fix. Just reply naturally to what they said. Only write a FIX line for a REAL grammar, word-choice or spelling error; never for style preferences.
 - Then a blank line and your chat reply ENTIRELY in $langLabel: plain text, no markdown, brief and natural; react and/or ask a follow-up like a real conversation, not a report. Never explain the mistakes in prose.
 
 ${_callMode ? kCallRules + kCallFixExamples : ''}
