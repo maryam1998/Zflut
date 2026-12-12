@@ -98,7 +98,6 @@ class _T {
           ('لغات و دیکشنری', '۳۰ لغت', '+۱۷٬۰۰۰ لغت و اصطلاح'),
           ('مثال‌ساز هوشمند', '✗', '✓'),
           ('تمرین مکالمه‌محور', '۱ موضوع', '✓'),
-          ('تمرین شنیداری، ساخت سؤال و نوشتن پیام و ایمیل', '✗', '✓'),
           ('ترجمه‌ی زنده‌ی صدا و تصویر (یوتیوب، فیلم و هر اپ)', '۲ بار آزمایشی', '✓'),
           ('گفتگو و بحث با AI درباره‌ی ویدیوی یوتیوب، ویدیوهای زنده و جمله‌های انتخاب‌شده', '✗', '✓'),
           ('چت و تماس تصویری با AI، همراه تصحیح خطا', '✗', '✓'),
@@ -111,7 +110,6 @@ class _T {
           ('Words and dictionary', '30 words', '17,000+ words and phrases'),
           ('Smart example maker', '✗', '✓'),
           ('Conversation practice', '1 topic', '✓'),
-          ('Listening, question-building and message/email writing practice', '✗', '✓'),
           ('Live translation of audio and screen (YouTube, films, any app)', '2 trial uses', '✓'),
           ('AI discussion about YouTube videos, live videos and selected sentences', '✗', '✓'),
           ('AI chat and video call, with corrections', '✗', '✓'),
@@ -253,24 +251,8 @@ class _PlansPageState extends State<PlansPage> {
                             color: c.ink,
                             fontSize: 21,
                             fontWeight: FontWeight.w900)),
-                    const SizedBox(height: 4),
-                    Text(t.subtitle,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(color: c.inkSoft, fontSize: 13.5)),
                     const SizedBox(height: 16),
                     _CompareTable(t: t),
-                    const SizedBox(height: 10),
-                    Text(
-                      t.perDay(_money(
-                          ((plan.price / (plan.months * 30)) / 100).round() *
-                              100,
-                          fa)),
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                          color: c.gold,
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.w800),
-                    ),
                     const SizedBox(height: 16),
                     for (final p in PlansConfig.plans.reversed)
                       Padding(
