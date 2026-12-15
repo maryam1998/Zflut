@@ -18,7 +18,7 @@
 // ---------------------------------------------------------------------------
 
 import { featureGate, isPro, isVipEmail } from "./usage.js";
-import { cleanDeviceId, deviceActive, deviceMode, legacyAllowed, registerDevice, handleDevicesList, handleLogoutAll } from "./devices.js";
+import { cleanDeviceId, deviceActive, deviceMode, legacyAllowed, registerDevice, handleDevicesList, handleLogoutAll, handleLogoutThis } from "./devices.js";
 
 const enc = new TextEncoder();
 const SESSION_TTL_SEC = 14 * 24 * 3600;
@@ -180,6 +180,10 @@ export async function handleSession(request, env, cors) {
       // این دستگاه قبلاً خارج شده؛ باید دوباره لاگین کند (با شناسه‌ی تازه)
       return jsonResp({ error: "device signed out", code: "device_revoked" }, 401, cors);
     }
+    if (reg.blocked) {
+      // 🔒 حسابِ Pro روی دستگاهِ دیگری فعال است: ورودِ دستگاهِ جدید رد می‌شود
+      return jsonResp({ error: "sign out of your other device first", code: "device_limit" }, 409, cors);
+    }
     evicted = reg.evicted;
     suspicious = reg.suspicious;
   } else if (deviceMode(env) === "on" && !legacyAllowed(env)) {
@@ -228,6 +232,13 @@ export async function handleDevices(request, env, cors) {
   const p = await verifySessionToken(env, request.headers.get("X-App-Token"));
   if (!p) return jsonResp({ error: "login required" }, 401, cors);
   return handleDevicesList(env, cors, p);
+}
+
+/** POST /api/devices/logout — خروجِ همین دستگاه (آزادکردنِ جا) */
+export async function handleDevicesLogout(request, env, cors) {
+  const p = await verifySessionToken(env, request.headers.get("X-App-Token"));
+  if (!p) return jsonResp({ error: "login required" }, 401, cors);
+  return handleLogoutThis(env, cors, p);
 }
 
 /** POST /api/devices/logout-all (با کدِ ایمیل) */

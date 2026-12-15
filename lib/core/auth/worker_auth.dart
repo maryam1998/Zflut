@@ -42,6 +42,10 @@ class WorkerAuth {
   static String _deviceType = '';
   static String _deviceModel = '';
 
+  /// 🔒 ورود از این دستگاه رد شد چون حسابِ Pro روی دستگاهِ دیگری فعال است
+  /// (صفحه‌ی ورود پیام را نشان می‌دهد و مقدار را false می‌کند).
+  static final ValueNotifier<bool> deviceBlocked = ValueNotifier<bool>(false);
+
   static void init(SharedPreferences prefs) {
     _prefs = prefs;
     _token = prefs.getString(_kToken) ?? '';
@@ -95,6 +99,35 @@ class WorkerAuth {
       await Supabase.instance.client.auth.signOut();
     } catch (_) {}
     await clear();
+  }
+
+  /// 🔒 ورودِ دستگاهِ جدید به حسابِ Pro مسدود شد: همین دستگاه فقط محلی خارج می‌شود
+  /// (scope: local تا نشستِ دستگاهِ قبلی دست نخورد).
+  static Future<void> _deviceBlocked() async {
+    deviceBlocked.value = true;
+    try {
+      await Supabase.instance.client.auth.signOut(scope: SignOutScope.local);
+    } catch (_) {}
+    await clear();
+  }
+
+  /// 🔒 هنگامِ «خروج از حساب»: این دستگاه در سرور آزاد شود تا دستگاهِ بعدی بتواند وارد شود.
+  /// باید قبل از signOut صدا زده شود؛ هر خطایی نادیده گرفته می‌شود.
+  static Future<void> releaseThisDevice() async {
+    if (_token.isEmpty) return;
+    try {
+      await Dio().post<dynamic>(
+        '${TtsConfig.backendUrl}/api/devices/logout',
+        options: Options(
+          headers: headers,
+          sendTimeout: const Duration(seconds: 6),
+          receiveTimeout: const Duration(seconds: 6),
+          validateStatus: (_) => true,
+        ),
+      );
+    } catch (e) {
+      debugPrint('WorkerAuth.releaseThisDevice: $e');
+    }
   }
 
   /// وضعیتِ اکانت + دستگاه‌های متصل (GET /api/devices) — null = خطا.
@@ -196,6 +229,10 @@ class WorkerAuth {
           data is Map &&
           data['code'] == 'device_revoked') {
         await _deviceRevoked();
+      } else if (res.statusCode == 409 &&
+          data is Map &&
+          data['code'] == 'device_limit') {
+        await _deviceBlocked();
       } else {
         debugPrint('WorkerAuth: HTTP ${res.statusCode}');
       }

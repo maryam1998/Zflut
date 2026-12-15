@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../app.dart';
+import '../../../core/auth/worker_auth.dart';
 import '../../../core/theme/app_theme_colors.dart';
 import '../providers/auth_provider.dart';
 
@@ -32,9 +33,24 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   String? _errorMsg;
   String? _infoMsg;
 
+  /// 🔒 ورود رد شد چون حسابِ Pro روی دستگاهِ دیگری فعال است
+  void _onDeviceBlocked() {
+    if (!WorkerAuth.deviceBlocked.value || !mounted) return;
+    WorkerAuth.deviceBlocked.value = false;
+    final fa = Localizations.localeOf(context).languageCode == 'fa';
+    setState(() {
+      _infoMsg = null;
+      _errorMsg = fa
+          ? 'این حساب Pro روی دستگاهِ دیگری وارد شده است. ابتدا دستگاهِ قبلی را خارج کنید (تنظیمات ← خروج از حساب) و دوباره وارد شوید.'
+          : 'This Pro account is signed in on another device. Sign out of the previous device first (Settings → Log out), then try again.';
+    });
+  }
+
   @override
   void initState() {
     super.initState();
+    WorkerAuth.deviceBlocked.addListener(_onDeviceBlocked);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _onDeviceBlocked());
     // ⚡ گوگل را از قبل آماده کن تا بعد از لمسِ دکمه تأخیر نداشته باشد
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
@@ -47,6 +63,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   @override
   void dispose() {
+    WorkerAuth.deviceBlocked.removeListener(_onDeviceBlocked);
     _emailCtrl.dispose();
     _passCtrl.dispose();
     _nameCtrl.dispose();

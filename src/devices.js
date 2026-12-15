@@ -2,7 +2,9 @@
 // 🔒 جلوگیری از اشتراکِ اکانت (بدونِ بلاک کردنِ ورود)
 //
 //  • سهمیه‌ی دستگاه: رایگان ۱ / Pro ۱ (DEVICE_LIMIT_FREE / DEVICE_LIMIT_PRO)
-//  • دستگاهِ جدید همیشه وارد می‌شود؛ اگر سهمیه پر باشد، قدیمی‌ترین دستگاه خودکار خارج می‌شود.
+//  • Pro: «مسدود کردنِ جدید» — اگر سهمیه پر باشد، ورود از دستگاهِ جدید رد می‌شود (device_limit)
+//    تا کاربر ابتدا دستگاهِ قبلی را خارج کند (خروج از حساب / «خروج از همه‌ی دستگاه‌ها» با کدِ ایمیل).
+//  • رایگان: دستگاهِ جدید وارد می‌شود و قدیمی‌ترین دستگاه خودکار خارج می‌شود.
 //  • شرط‌های «۴ دستگاه در ۲۴ ساعت» و «۳ تعویض در ۳۰ روز» فقط لاگ می‌شوند (هیچ‌وقت ورود را رد نمی‌کنند).
 //  • «خروج از همه‌ی دستگاه‌ها» فقط با کدِ ایمیل (OTPِ Supabase) انجام می‌شود.
 //  • ممنوع (پیاده نشده): بلاکِ ورود، سقفِ تعویض، IP، دست‌زدن به سهمیه‌ی AI.
@@ -76,10 +78,11 @@ async function logEvent(env, userId, deviceId, kind, detail) {
 /**
  * ثبتِ دستگاه هنگامِ ساختنِ نشست. هیچ‌وقت ورود را رد نمی‌کند، مگر دستگاهی که قبلاً
  * خارج شده (revoked) و دوباره با همان شناسه می‌آید → {revoked:true} (اپ باید خارج شود و شناسه‌ی تازه بسازد).
- * → { revoked, evicted: [deviceId...], suspicious: [...] }
+ * حسابِ Pro با سهمیه‌ی پر: دستگاهِ جدید ثبت نمی‌شود → {blocked:true} (ورود رد می‌شود).
+ * → { revoked, blocked, evicted: [deviceId...], suspicious: [...] }
  */
 export async function registerDevice(env, userId, email, deviceId, info) {
-  const out = { revoked: false, evicted: [], suspicious: [] };
+  const out = { revoked: false, blocked: false, evicted: [], suspicious: [] };
   const mode = deviceMode(env);
   if (mode === "off" || !env.TR_DB || !deviceId) return out;
   try {
@@ -100,12 +103,6 @@ export async function registerDevice(env, userId, email, deviceId, info) {
       return out;
     }
     // دستگاهِ جدید
-    await env.TR_DB.prepare(
-      "INSERT INTO devices (user_id, device_id, type, model, created, last_seen, revoked) VALUES (?1, ?2, ?3, ?4, ?5, ?5, 0) " +
-        "ON CONFLICT(user_id, device_id) DO UPDATE SET revoked = 0, last_seen = ?5, type = ?3, model = ?4"
-    ).bind(userId, deviceId, type, model, now).run();
-    await logEvent(env, userId, deviceId, "new_device", `${type} ${model}`);
-
     let pro = false;
     try { pro = await isPro(env, userId, email); } catch { /* ignore */ }
     const limit = limitFor(env, pro);
@@ -113,8 +110,25 @@ export async function registerDevice(env, userId, email, deviceId, info) {
       "SELECT device_id FROM devices WHERE user_id = ?1 AND revoked = 0 AND device_id != ?2 ORDER BY last_seen ASC"
     ).bind(userId, deviceId).all();
     const others = (act && act.results) || [];
-    // دستگاهِ جدید یک جا می‌گیرد؛ قدیمی‌ترین‌ها تا رسیدن به سهمیه خارج می‌شوند
-    const over = others.length + 1 - limit;
+
+    // 🔒 حسابِ Pro: سهمیه پر است → دستگاهِ جدید مسدود (قدیمی‌ها دست نمی‌خورند)
+    if (pro && others.length + 1 > limit) {
+      if (mode === "on") {
+        await logEvent(env, userId, deviceId, "blocked_new", `${clean(info && info.type, 20)} active=${others.length}`);
+        out.blocked = true;
+        return out;
+      }
+      await logEvent(env, userId, deviceId, "would_block", `active=${others.length}`);
+    }
+
+    await env.TR_DB.prepare(
+      "INSERT INTO devices (user_id, device_id, type, model, created, last_seen, revoked) VALUES (?1, ?2, ?3, ?4, ?5, ?5, 0) " +
+        "ON CONFLICT(user_id, device_id) DO UPDATE SET revoked = 0, last_seen = ?5, type = ?3, model = ?4"
+    ).bind(userId, deviceId, type, model, now).run();
+    await logEvent(env, userId, deviceId, "new_device", `${type} ${model}`);
+
+    // رایگان: دستگاهِ جدید یک جا می‌گیرد؛ قدیمی‌ترین‌ها تا رسیدن به سهمیه خارج می‌شوند
+    const over = pro ? 0 : others.length + 1 - limit;
     if (over > 0) {
       for (const d of others.slice(0, over)) {
         if (mode === "on") {
@@ -211,6 +225,23 @@ export async function handleDevicesList(env, cors, sess) {
     }
   }
   return jsonResp(out, 200, cors);
+}
+
+/** POST /api/devices/logout — خروجِ همین دستگاه (با X-App-Token)؛ جایش برای دستگاهِ بعدی آزاد می‌شود. */
+export async function handleLogoutThis(env, cors, sess) {
+  if (deviceMode(env) !== "on" || !env.TR_DB || !sess.did) return jsonResp({ ok: true }, 200, cors);
+  try {
+    await ensureTables(env);
+    await env.TR_DB.prepare(
+      "UPDATE devices SET revoked = 1 WHERE user_id = ?1 AND device_id = ?2"
+    ).bind(sess.sub, sess.did).run();
+    await logEvent(env, sess.sub, sess.did, "logout", "");
+    activeCache.delete(`${sess.sub}:${sess.did}`);
+  } catch (e) {
+    console.error("[device] logout failed", String(e));
+    return jsonResp({ error: "failed" }, 500, cors);
+  }
+  return jsonResp({ ok: true }, 200, cors);
 }
 
 function jwtClaims(token) {

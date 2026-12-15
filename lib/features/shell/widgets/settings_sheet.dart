@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app.dart';
+import '../../../core/auth/worker_auth.dart';
 import '../../../core/book/book_disk.dart';
 import '../../../core/bridge/linlearn_bridge.dart';
 import '../../../core/constants/app_font_sizes.dart';
@@ -373,6 +374,9 @@ class _AccountSection extends ConsumerWidget {
                     .read(cloudSyncProvider)
                     .push()
                     .timeout(const Duration(seconds: 8));
+              } catch (_) {}
+              try {
+                await WorkerAuth.releaseThisDevice(); // 🔒 جای این دستگاه آزاد شود
               } catch (_) {}
               try {
                 await ref.read(authRepositoryProvider).signOut();
