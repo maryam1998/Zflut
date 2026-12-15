@@ -575,7 +575,6 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
     final title = note.word.trim().isEmpty
         ? context.l10n.grammar_conversation_correction
         : note.word;
-    final canAsk = _ctrl.text.trim().isNotEmpty && !_loading;
 
     return Container(
       padding: const EdgeInsets.all(12),
@@ -692,7 +691,9 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
 
                   // ═══ پرسش‌وپاسخ‌های ذخیره‌شده‌ی همین یادداشت ═══
                   for (var ti = 0; ti < note.thread.length; ti++)
-                    Padding(
+                    RepaintBoundary(
+                      key: ValueKey('gq-${note.id}-$ti-${note.thread[ti].question.hashCode}'),
+                      child: Padding(
                       padding: const EdgeInsets.only(top: 10),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -709,7 +710,6 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
                                     autofocus: true,
                                     minLines: 1,
                                     maxLines: 6,
-                                    onChanged: (_) => setState(() {}),
                                     style: TextStyle(
                                         color: c.ink, fontSize: 12.5),
                                     decoration: InputDecoration(
@@ -751,20 +751,22 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
                                             style: const TextStyle(
                                                 fontSize: 12)),
                                       ),
-                                      FilledButton(
-                                        onPressed:
-                                            _editCtrl.text.trim().isEmpty
-                                                ? null
-                                                : _saveEdit,
-                                        style: FilledButton.styleFrom(
-                                          backgroundColor: c.teal,
-                                          visualDensity:
-                                              VisualDensity.compact,
+                                      ValueListenableBuilder<TextEditingValue>(
+                                        valueListenable: _editCtrl,
+                                        builder: (_, v, __) => FilledButton(
+                                          onPressed: v.text.trim().isEmpty
+                                              ? null
+                                              : _saveEdit,
+                                          style: FilledButton.styleFrom(
+                                            backgroundColor: c.teal,
+                                            visualDensity:
+                                                VisualDensity.compact,
+                                          ),
+                                          child: Text(
+                                              context.l10n.speaking_save_resend,
+                                              style: const TextStyle(
+                                                  fontSize: 12)),
                                         ),
-                                        child: Text(
-                                            context.l10n.speaking_save_resend,
-                                            style: const TextStyle(
-                                                fontSize: 12)),
                                       ),
                                     ],
                                   ),
@@ -855,6 +857,7 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
                         ],
                       ),
                     ),
+                    ),
 
                   // ═══ کادرِ پرسش از همین یادداشت ═══
                   Container(
@@ -873,7 +876,6 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
                             maxLines: 5,
                             keyboardType: TextInputType.multiline,
                             textInputAction: TextInputAction.newline,
-                            onChanged: (_) => setState(() {}),
                             style: TextStyle(color: c.ink, fontSize: 12.5),
                             decoration: InputDecoration(
                               isDense: true,
@@ -895,7 +897,12 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
                           ),
                         ),
                         const SizedBox(width: 8),
-                        Opacity(
+                        ValueListenableBuilder<TextEditingValue>(
+                          valueListenable: _ctrl,
+                          builder: (_, v, __) {
+                            final canAsk =
+                                v.text.trim().isNotEmpty && !_loading;
+                            return Opacity(
                           opacity: canAsk || _loading ? 1 : 0.6,
                           child: Material(
                             color: c.gold,
@@ -928,6 +935,8 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
                               ),
                             ),
                           ),
+                        );
+                          },
                         ),
                       ],
                     ),
