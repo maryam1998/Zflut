@@ -46,6 +46,12 @@ class WorkerAuth {
   /// (صفحه‌ی ورود پیام را نشان می‌دهد و مقدار را false می‌کند).
   static final ValueNotifier<bool> deviceBlocked = ValueNotifier<bool>(false);
 
+  /// ایمیلِ حسابی که ورودش رد شد (برای «خروج از همه‌ی دستگاه‌ها» از صفحه‌ی ورود).
+  static String blockedEmail = '';
+
+  /// true = در حینِ بازیابی با کدِ ایمیل، گرفتنِ نشست از Worker موقتاً متوقف است.
+  static bool holdSession = false;
+
   static void init(SharedPreferences prefs) {
     _prefs = prefs;
     _token = prefs.getString(_kToken) ?? '';
@@ -104,6 +110,7 @@ class WorkerAuth {
   /// 🔒 ورودِ دستگاهِ جدید به حسابِ Pro مسدود شد: همین دستگاه فقط محلی خارج می‌شود
   /// (scope: local تا نشستِ دستگاهِ قبلی دست نخورد).
   static Future<void> _deviceBlocked() async {
+    blockedEmail = Supabase.instance.client.auth.currentUser?.email ?? '';
     deviceBlocked.value = true;
     try {
       await Supabase.instance.client.auth.signOut(scope: SignOutScope.local);
@@ -127,6 +134,32 @@ class WorkerAuth {
       );
     } catch (e) {
       debugPrint('WorkerAuth.releaseThisDevice: $e');
+    }
+  }
+
+  /// 🆘 راهِ نجاتِ گوشیِ گم‌شده / اپِ پاک‌شده، از خودِ صفحه‌ی ورود:
+  /// با کدِ ایمیل وارد می‌شود، همه‌ی دستگاه‌های قبلی را در سرور آزاد می‌کند و این دستگاه را ثبت می‌کند.
+  static Future<bool> recoverWithEmailCode(String email, String code) async {
+    holdSession = true;
+    try {
+      final auth = Supabase.instance.client.auth;
+      final res = await auth.verifyOTP(email: email, token: code, type: OtpType.email);
+      final token = res.session?.accessToken;
+      if (token == null) return false;
+      if (!await logoutAllDevices(token)) {
+        try {
+          await auth.signOut(scope: SignOutScope.local);
+        } catch (_) {}
+        return false;
+      }
+      holdSession = false;
+      await refresh(); // این دستگاه به‌عنوانِ تنها دستگاهِ فعال ثبت می‌شود
+      return true;
+    } catch (e) {
+      debugPrint('WorkerAuth.recoverWithEmailCode: $e');
+      return false;
+    } finally {
+      holdSession = false;
     }
   }
 
@@ -191,6 +224,7 @@ class WorkerAuth {
   }
 
   static Future<void> refresh() {
+    if (holdSession) return Future.value();
     return _inflight ??= _doRefresh().whenComplete(() => _inflight = null);
   }
 

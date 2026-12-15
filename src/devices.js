@@ -20,6 +20,12 @@ import { isPro } from "./usage.js";
 const DAY = 86400000;
 const OTP_MAX_AGE_SEC = 10 * 60;
 
+// دستگاهی که این‌قدر روز هیچ درخواستی نفرستاده آزاد می‌شود (DEVICE_STALE_DAYS؛ پیش‌فرض ۳۰) — راهِ نجاتِ گوشیِ گم‌شده
+function staleMs(env) {
+  const v = Number(env.DEVICE_STALE_DAYS);
+  return (Number.isFinite(v) && v >= 1 ? v : 30) * DAY;
+}
+
 export function deviceMode(env) {
   const m = String(env.DEVICE_MODE || "log").toLowerCase();
   return m === "on" || m === "off" ? m : "log";
@@ -103,6 +109,12 @@ export async function registerDevice(env, userId, email, deviceId, info) {
       return out;
     }
     // دستگاهِ جدید
+    // 🕓 دستگاه‌های بی‌فعالیت (گوشیِ گم‌شده / اپِ پاک‌شده) آزاد می‌شوند تا کاربر گیر نکند
+    if (mode === "on") {
+      await env.TR_DB.prepare(
+        "UPDATE devices SET revoked = 1 WHERE user_id = ?1 AND revoked = 0 AND device_id != ?2 AND last_seen < ?3"
+      ).bind(userId, deviceId, now - staleMs(env)).run();
+    }
     let pro = false;
     try { pro = await isPro(env, userId, email); } catch { /* ignore */ }
     const limit = limitFor(env, pro);

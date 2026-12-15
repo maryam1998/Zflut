@@ -2,3 +2,4 @@
 Worker → npx wrangler deploy : src/devices.js src/auth.js src/index.js
 اپ → بیلد مجدد            : lib/core/auth/worker_auth.dart lib/features/auth/ui/login_screen.dart lib/features/shell/widgets/settings_sheet.dart
 رایگان: رفتارِ قبلی (بیرون راندنِ قدیمی). DEVICE_MODE="on" لازم است.
+راهِ نجات: دکمه‌ی «خروج از همه‌ی دستگاه‌ها (با کدِ ایمیل)» در صفحه‌ی ورود + آزادشدنِ خودکارِ دستگاهِ بی‌فعالیتِ ۳۰ روزه (DEVICE_STALE_DAYS).

@@ -32,6 +32,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   bool _googleBusy = false;
   String? _errorMsg;
   String? _infoMsg;
+  bool _blocked = false; // 🔒 ورود به‌خاطرِ دستگاهِ دیگر رد شده → دکمه‌ی «خروج از همه‌ی دستگاه‌ها»
 
   /// 🔒 ورود رد شد چون حسابِ Pro روی دستگاهِ دیگری فعال است
   void _onDeviceBlocked() {
@@ -39,11 +40,82 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     WorkerAuth.deviceBlocked.value = false;
     final fa = Localizations.localeOf(context).languageCode == 'fa';
     setState(() {
+      _blocked = true;
       _infoMsg = null;
       _errorMsg = fa
           ? 'این حساب Pro روی دستگاهِ دیگری وارد شده است. ابتدا دستگاهِ قبلی را خارج کنید (تنظیمات ← خروج از حساب) و دوباره وارد شوید.'
           : 'This Pro account is signed in on another device. Sign out of the previous device first (Settings → Log out), then try again.';
     });
+  }
+
+  /// 🆘 گوشیِ گم‌شده / اپِ پاک‌شده: کدِ ایمیل → خروج از همه‌ی دستگاه‌ها → ورودِ همین دستگاه
+  Future<void> _recoverAllDevices() async {
+    final fa = Localizations.localeOf(context).languageCode == 'fa';
+    final email = (WorkerAuth.blockedEmail.isNotEmpty
+            ? WorkerAuth.blockedEmail
+            : _emailCtrl.text)
+        .trim();
+    if (email.isEmpty) {
+      setState(() => _errorMsg = fa
+          ? 'ایمیلِ حساب را در کادرِ بالا بنویسید.'
+          : 'Enter your account email above.');
+      return;
+    }
+    setState(() => _busy = true);
+    try {
+      await Supabase.instance.client.auth
+          .signInWithOtp(email: email, shouldCreateUser: false);
+      if (!mounted) return;
+      final ctl = TextEditingController();
+      final code = await showDialog<String>(
+        context: context,
+        builder: (ctx) => Directionality(
+          textDirection: fa ? TextDirection.rtl : TextDirection.ltr,
+          child: AlertDialog(
+            title: Text(fa ? 'خروج از همه‌ی دستگاه‌ها' : 'Log out of all devices'),
+            content: Column(mainAxisSize: MainAxisSize.min, children: [
+              Text(fa
+                  ? 'کدی که به $email فرستادیم را وارد کنید. بعد از تأیید، همه‌ی دستگاه‌های قبلی خارج می‌شوند.'
+                  : 'Enter the code we sent to $email. All previous devices will be signed out.'),
+              const SizedBox(height: 10),
+              TextField(
+                controller: ctl,
+                autofocus: true,
+                keyboardType: TextInputType.number,
+                textDirection: TextDirection.ltr,
+                maxLength: 8,
+                decoration: const InputDecoration(counterText: ''),
+              ),
+            ]),
+            actions: [
+              TextButton(
+                  onPressed: () => Navigator.pop(ctx),
+                  child: Text(fa ? 'انصراف' : 'Cancel')),
+              TextButton(
+                  onPressed: () => Navigator.pop(ctx, ctl.text.trim()),
+                  child: Text(fa ? 'تأیید' : 'Confirm')),
+            ],
+          ),
+        ),
+      );
+      if (code == null || code.isEmpty || !mounted) return;
+      final ok = await WorkerAuth.recoverWithEmailCode(email, code);
+      if (!mounted) return;
+      setState(() {
+        _blocked = !ok;
+        _errorMsg = ok
+            ? null
+            : (fa ? 'کد نادرست است یا انجام نشد.' : 'Wrong code or it failed.');
+      });
+    } catch (_) {
+      if (mounted) {
+        setState(() => _errorMsg = fa
+            ? 'ارسال کد انجام نشد؛ دوباره امتحان کنید.'
+            : 'Could not send the code — try again.');
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
   }
 
   @override
@@ -453,6 +525,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       Text(_errorMsg!,
                           style: TextStyle(color: c.rose, fontSize: 13),
                           textAlign: TextAlign.center),
+                      if (_blocked)
+                        TextButton(
+                          onPressed: _busy ? null : _recoverAllDevices,
+                          child: Text(
+                              Localizations.localeOf(context).languageCode == 'fa'
+                                  ? 'دستگاهِ قبلی را ندارم — خروج از همه‌ی دستگاه‌ها (با کدِ ایمیل)'
+                                  : "I don't have the old device — log out of all devices (email code)",
+                              style: const TextStyle(fontSize: 12.5),
+                              textAlign: TextAlign.center),
+                        ),
                       const SizedBox(height: 8),
                     ],
                     if (_infoMsg != null) ...[
