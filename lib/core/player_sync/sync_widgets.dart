@@ -511,7 +511,8 @@ class _SyncPlayScopeState extends ConsumerState<SyncPlayScope> {
   }
 
   void _startTransTrackQueue(PlayerTrack track, String id,
-      List<String> langs, String? resumeId) {
+      List<String> langs, String? resumeId,
+      {int? from}) {
     _bgCancel();
     _resumeFromHook = true;
     _resumeCode = track.code;
@@ -538,8 +539,7 @@ class _SyncPlayScopeState extends ConsumerState<SyncPlayScope> {
     _bgTrackCode = track.code;
     _bgActive = true;
     ExamplesRegistry.bgDriving = true;
-    final token = ++_bgToken;
-    unawaited(_runBgQueue(steps, token, track.key));
+    _launchQueue(steps, track.key, from);
   }
 
   void _playExample(String code, String text) {
@@ -899,7 +899,8 @@ class _SyncPlayScopeState extends ConsumerState<SyncPlayScope> {
 
   /// داخل برنامه: لغت ← ترجمه‌ی هر زبان ← (مثال ← ترجمه‌ی هر زبان) ← لغتِ بعد
   bool _startFgQueue(PlayerTrack track, TrackSpan cur, TrackSpan? nxt,
-      bool loops, String word, List<String> texts) {
+      bool loops, String word, List<String> texts,
+      {int? from}) {
     final langs = _fgLangs(track.code);
     if (langs.isEmpty) return false;
     debugPrint('🌐 صفِ ترجمه: زبان‌ها=$langs (متن=${track.code})');
@@ -933,9 +934,22 @@ class _SyncPlayScopeState extends ConsumerState<SyncPlayScope> {
     _bgTrackCode = track.code;
     _bgActive = true;
     ExamplesRegistry.bgDriving = true;
-    final token = ++_bgToken;
-    unawaited(_runBgQueue(steps, token, track.key));
+    _launchQueue(steps, track.key, from);
     return true;
+  }
+
+  // مرحله‌های صفِ فعلی و مرحله‌ی در حال خواندن (برای «قبلی/بعدی»)
+  List<_BgStep> _bgSteps = const [];
+  int _bgIndex = 0;
+
+  /// [from]: null = شروعِ عادی؛ عدد = پرشِ دستیِ کاربر به همان مرحله (-1 = آخرین مرحله)
+  void _launchQueue(List<_BgStep> steps, String firstKey, int? from) {
+    _bgSteps = steps;
+    final start = from == null ? 0 : (from < 0 ? steps.length - 1 : from);
+    _bgIndex = start;
+    final token = ++_bgToken;
+    unawaited(_runBgQueue(steps, token, firstKey,
+        from: start, jump: from != null));
   }
 
   String? _prewarmFgId;
@@ -969,13 +983,21 @@ class _SyncPlayScopeState extends ConsumerState<SyncPlayScope> {
     }
   }
 
-  Future<void> _runBgQueue(
-      List<_BgStep> steps, int token, String firstKey) async {
+  Future<void> _runBgQueue(List<_BgStep> steps, int token, String firstKey,
+      {int from = 0, bool jump = false}) async {
     var expectKey = firstKey;
     var first = true;
     var completed = false;
     try {
-      for (final st in steps) {
+      // پرشِ دستی: صدای فعلی همین حالا مکث می‌شود (منتظرِ تمام‌شدنش نمی‌مانیم)
+      if (jump &&
+          ref.read(speechControllerProvider).status == SpeechStatus.playing) {
+        await _ctrl.togglePlayPause();
+        if (!mounted || token != _bgToken) return;
+      }
+      for (var si = from; si < steps.length; si++) {
+        final st = steps[si];
+        _bgIndex = si;
         // ⏱ منتظرِ ترجمه‌ی طولانی نمی‌مانیم: اگر آماده نشد، رد می‌شویم و خوانش به آیتمِ بعد می‌رود
         // (ترجمه در پس‌زمینه ادامه پیدا می‌کند و برای دفعه‌ی بعد کش می‌شود).
         var timedOut = false;
@@ -998,7 +1020,10 @@ class _SyncPlayScopeState extends ConsumerState<SyncPlayScope> {
         }
         debugPrint('🌐 خوانش ${st.code} (${steps.indexOf(st) + 1}/${steps.length})');
         // مکثِ کاربر بین مرحله‌ها فقط تأخیر می‌اندازد؛ توقفِ کامل صف را تمام می‌کند
-        if (!await _bgWaitFree(token, first ? expectKey : null)) return;
+        if (!(jump && first) &&
+            !await _bgWaitFree(token, first ? expectKey : null)) {
+          return;
+        }
         final key = PlayerTrack.keyFor(st.code, text);
         _bgKey = key;
         _bgSeen = false;
@@ -1134,9 +1159,13 @@ class _SyncPlayScopeState extends ConsumerState<SyncPlayScope> {
     if (_bgSeen) w.complete(true);
   }
 
-  /// ⏭/⏮ نوتیفیکیشن وسطِ خوانشِ ترجمه‌ها: به لغتِ بعدی/قبلیِ همین فهرست می‌رود (نه زبانِ بعدیِ همین لغت).
-  bool _skipWord(int dir) {
-    if (!_bgActive) return false;
+  /// ⏭/⏮ پلیر و نوتیفیکیشن: یک قدم در ترتیبِ
+  /// «متنِ اصلی ← ترجمه‌ی هر زبان (← مثال‌ها) ← آیتمِ بعد».
+  /// false = ربطی به ترجمه‌ها ندارد؛ رفتارِ عادیِ پلیر اجرا شود.
+  bool _skipWord(int dir) => _bgActive ? _stepInQueue(dir) : _stepFromText(dir);
+
+  /// الان یکی از ترجمه‌ها/مثال‌ها خوانده می‌شود
+  bool _stepInQueue(int dir) {
     final id = _bgItemId;
     if (id == null) return false;
     final sync = ref.read(playerSyncProvider);
@@ -1144,14 +1173,88 @@ class _SyncPlayScopeState extends ConsumerState<SyncPlayScope> {
     if (track == null || track.spans.isEmpty) return false;
     final i = track.spans.indexWhere((x) => x.id == id);
     if (i < 0) return false;
+    final k = _bgIndex + dir;
+    if (k >= 0 && k < _bgSteps.length) {
+      final steps = _bgSteps;
+      _bgCancel();
+      _bgActive = true;
+      ExamplesRegistry.bgDriving = true;
+      _launchQueue(steps, track.key, k);
+      return true;
+    }
+    // بعد از آخرین ترجمه = متنِ آیتمِ بعد؛ قبل از اولین ترجمه = متنِ همین آیتم
     final n = track.spans.length;
-    final span = track.spans[((i + dir) % n + n) % n];
+    final span = track.spans[dir > 0 ? (i + 1) % n : i];
     _bgCancel();
     SpeechController.translationReadKey = null;
     _resumeSpanId = span.id;
     _resumeCode = track.code;
     _resumeFromHook = true;
     _resumeMain();
+    return true;
+  }
+
+  /// الان متنِ اصلی (یا ردیفی که کاربر 🔊 زده) خوانده می‌شود
+  bool _stepFromText(int dir) {
+    final sp = ref.read(speechControllerProvider);
+    final sync = ref.read(playerSyncProvider);
+    if (sp.key == null ||
+        sp.status == SpeechStatus.idle ||
+        sync.scopeId != _scopeId) {
+      return false;
+    }
+    if (_inBackground() ? !_readTransBg() : !_readTransFg()) return false;
+    var track = _notifier.mainTrackForKey(sp.key);
+    final isMain = track != null;
+    if (track == null) {
+      for (final t in sync.tracks.values) {
+        if (t.key == sp.key && t.code != sync.mainCode) track = t;
+      }
+    }
+    if (track == null || track.spans.isEmpty) return false;
+    final tr = track;
+    final meta = _ctrl.chunksMeta;
+    final ci = sp.chunkIndex;
+    if (ci < 0 || ci >= meta.length) return false;
+
+    TrackSpan? spanOfChunk(int c) {
+      final text = tr.fullText;
+      var o = meta[c].start;
+      while (o >= 0 && o < text.length && text.codeUnitAt(o) <= 32) {
+        o++;
+      }
+      return _spanAt(tr, o);
+    }
+
+    final cur = spanOfChunk(ci);
+    if (cur == null) return false;
+    // آیتمِ چندجمله‌ای: اول جمله‌های خودِ همان آیتم
+    final other = ci + dir;
+    if (other >= 0 &&
+        other < meta.length &&
+        spanOfChunk(other)?.id == cur.id) {
+      return false;
+    }
+    final n = tr.spans.length;
+    final i = tr.spans.indexWhere((x) => x.id == cur.id);
+    if (i < 0) return false;
+    // بعدی ← اولین ترجمه‌ی همین آیتم | قبلی ← آخرین ترجمه‌ی آیتمِ قبل
+    final at = dir > 0 ? i : (i - 1 + n) % n;
+    final item = tr.spans[at];
+    final next = tr.spans[(at + 1) % n];
+    final from = dir > 0 ? 0 : -1;
+    if (isMain) {
+      final word = _notifier.itemText(item.id);
+      if (word == null || _notifier.isForeignItem(item.id)) return false;
+      if (_fgLangs(tr.code).isEmpty) return false;
+      _resumeCode = tr.code;
+      return _startFgQueue(tr, item, next, true, word,
+          _readExamples() ? _examplesOf(word, tr.code) : const <String>[],
+          from: from);
+    }
+    final langs = _transTrackLangs(tr.code);
+    if (langs.isEmpty) return false;
+    _startTransTrackQueue(tr, item.id, langs, next.id, from: from);
     return true;
   }
 
@@ -1239,6 +1342,11 @@ class _SyncPlayScopeState extends ConsumerState<SyncPlayScope> {
     final track = sync.tracks[rc ?? sync.mainCode];
     final span = track?.byId[id];
     if (track == null || span == null) return;
+    final now = ref.read(speechControllerProvider);
+    if (now.key == track.key && now.status != SpeechStatus.idle) {
+      unawaited(_ctrl.seekToChunk(_ctrl.chunkIndexForOffset(span.start)));
+      return;
+    }
     unawaited(_ctrl.toggle(
       track.fullText,
       track.code,
@@ -1880,10 +1988,15 @@ class _DetachedReader {
   /// [pendingKey]: مرحله‌ای که هنگامِ ترکِ تب در حال پخش بود (اول تمام می‌شود).
   /// [afterLang]: فقط زبان‌های بعد از این زبان؛ [skipLangs]: هیچ زبانی نماند (فقط ادامه‌ی متن).
   Future<void> runItem(String itemId, String? resumeId,
-      {String? pendingKey, String? afterLang, bool skipLangs = false}) async {
+      {String? pendingKey,
+      String? afterLang,
+      bool skipLangs = false,
+      int? from}) async {
     final token = ++_token;
     _busy = true;
     _curItem = itemId;
+    _resumeId = resumeId;
+    _trLang = afterLang;
     try {
       if (pendingKey != null) {
         _own.add(pendingKey);
@@ -1894,8 +2007,19 @@ class _DetachedReader {
         final i = langs.indexOf(afterLang);
         if (i >= 0) langs = langs.sublist(i + 1);
       }
+      if (from != null && langs.isNotEmpty) {
+        // پرشِ دستی (-1 = آخرین زبان): صدای فعلی همین حالا مکث می‌شود
+        final s = from < 0 ? langs.length - 1 : from.clamp(0, langs.length - 1);
+        _trLang = langs[s];
+        langs = langs.sublist(s);
+        if (_c.read(speechControllerProvider).status == SpeechStatus.playing) {
+          await _ctrl.togglePlayPause();
+          if (_dead || token != _token) return;
+        }
+      }
       var first = pendingKey == null;
       for (final l in langs) {
+        _trLang = l;
         // ⏱ ترجمه‌ی دیرآماده نمی‌ماند: رد می‌شویم (در پس‌زمینه کش می‌شود)
         var timedOut = false;
         var text = (await _text(itemId, l).timeout(const Duration(seconds: 5),
@@ -1912,7 +2036,10 @@ class _DetachedReader {
           if (_dead || token != _token) return;
         }
         if (text == null || text.isEmpty) continue;
-        if (!await _waitFree(token, first ? _main.key : null)) return;
+        if (!(from != null && first) &&
+            !await _waitFree(token, first ? _main.key : null)) {
+          return;
+        }
         final key = PlayerTrack.keyFor(l, text);
         _own.add(key);
         _trKey = key;
@@ -1935,19 +2062,61 @@ class _DetachedReader {
     }
   }
 
-  /// ⏭/⏮ نوتیفیکیشن وسطِ خوانشِ ترجمه‌ها: لغتِ بعدی/قبلی (نه زبانِ بعدیِ همین لغت)
+  String? _resumeId;
+
+  /// ⏭/⏮: یک قدم در «متنِ اصلی ← ترجمه‌ی هر زبان ← آیتمِ بعد» (مثل `_skipWord` ویجتِ اسکوپ)
   bool skipWord(int dir) {
-    final id = _curItem;
-    if (_dead || !_busy || id == null) return false;
-    final i = _main.spans.indexWhere((x) => x.id == id);
+    if (_dead || _liveScopeOwnsMain()) return false;
+    final spans = _main.spans;
+    final n = spans.length;
+    if (n == 0) return false;
+    final langs = _langs();
+    if (_busy) {
+      final id = _curItem;
+      final i = spans.indexWhere((x) => x.id == id);
+      if (id == null || i < 0) return false;
+      final k = (_trLang == null ? -1 : langs.indexOf(_trLang!)) + dir;
+      if (k >= 0 && k < langs.length) {
+        unawaited(runItem(id, _resumeId, from: k));
+        return true;
+      }
+      _token++;
+      _busy = false;
+      _trKey = null;
+      SpeechController.translationReadKey = null;
+      _resumeMain(spans[dir > 0 ? (i + 1) % n : i].id);
+      return true;
+    }
+    final sp = _c.read(speechControllerProvider);
+    if (sp.key != _main.key || sp.status == SpeechStatus.idle) return false;
+    if (!_enabled() || langs.isEmpty) return false;
+    final meta = _ctrl.chunksMeta;
+    final ci = sp.chunkIndex;
+    if (ci < 0 || ci >= meta.length) return false;
+    TrackSpan? spanOfChunk(int c) {
+      var o = meta[c].start;
+      while (o >= 0 &&
+          o < _main.fullText.length &&
+          _main.fullText.codeUnitAt(o) <= 32) {
+        o++;
+      }
+      return _main.spanAt(o);
+    }
+
+    final cur = spanOfChunk(ci);
+    if (cur == null) return false;
+    final other = ci + dir;
+    if (other >= 0 &&
+        other < meta.length &&
+        spanOfChunk(other)?.id == cur.id) {
+      return false;
+    }
+    final i = spans.indexWhere((x) => x.id == cur.id);
     if (i < 0) return false;
-    final n = _main.spans.length;
-    final span = _main.spans[((i + dir) % n + n) % n];
-    _token++;
-    _busy = false;
-    _trKey = null;
-    SpeechController.translationReadKey = null;
-    _resumeMain(span.id);
+    final at = dir > 0 ? i : (i - 1 + n) % n;
+    if (_foreign.contains(spans[at].id)) return false;
+    unawaited(runItem(spans[at].id, spans[(at + 1) % n].id,
+        from: dir > 0 ? 0 : -1));
     return true;
   }
 
