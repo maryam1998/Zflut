@@ -10,6 +10,7 @@ import 'word_voice_practice.dart';
 import '../../../app.dart';
 import '../../../core/widgets/level_chips.dart';
 import '../../../core/models/daily_word.dart';
+import '../../../core/player_sync/card_translation.dart';
 import '../../../core/player_sync/player_track.dart';
 import '../../../core/player_sync/sync_widgets.dart';
 import '../../../core/providers/language_selection_provider.dart';
@@ -423,9 +424,19 @@ class _WordListViewState extends ConsumerState<WordListView> {
       // فقط بازه‌ی نمایش‌داده‌شده خوانده/ردیابی می‌شود (مثل Hope)
       revision: visible,
       mode: TrackMode.words,
-      itemsBuilder: () => [
-        for (final w in visible) SyncItem(w.sid, w.en, lang: w.lang),
-      ],
+      itemsBuilder: () {
+        // ترجمه‌ی همه‌ی لغت‌ها برای پلیر/نوتیفیکیشن ثبت می‌شود (نه فقط کارت‌های دیده‌شده)
+        for (final w in visible) {
+          CardTranslations.register(w.en, w.lang, <String, String>{
+            ...w.translations,
+            if (w.fa.isNotEmpty && !w.translations.containsKey('fa'))
+              'fa': w.fa,
+          });
+        }
+        return [
+          for (final w in visible) SyncItem(w.sid, w.en, lang: w.lang),
+        ];
+      },
       // محتوا طبقِ زبانِ رابط (فارسی/عربی RTL، بقیه LTR)؛ ShellHeader خودش RTL می‌ماند
       child: Directionality(
         textDirection: uiContentDirection(context),

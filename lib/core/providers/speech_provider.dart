@@ -1,4 +1,5 @@
 import '../translate/known_translations.dart';
+import '../player_sync/card_translation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../neural/neural_store.dart';
@@ -41,10 +42,24 @@ final speechControllerProvider =
     ctl,
     targets: targetsFor,
     // مثلِ کارت‌های برنامه: اول ترجمه‌ی ذخیره‌شده/رفرش‌شده، بعد ترجمه‌ی آماده‌ی داده‌های خودِ اپ
-    peek: (text, from, to) =>
-        ref.read(translationServiceProvider).peekCached(text, from, to) ??
-        KnownTranslations.get(text, from, to),
+    peek: (text, from, to) {
+      final svc = ref.read(translationServiceProvider);
+      if (CardTranslations.has(text, from)) {
+        return CardTranslations.peek(svc, text, from, to);
+      }
+      return svc.peekCached(text, from, to) ??
+          KnownTranslations.get(text, from, to);
+    },
     translate: (text, from, to) async {
+      if (CardTranslations.has(text, from)) {
+        return await CardTranslations.resolve(
+                ref.read(translationServiceProvider),
+                ref.read(aiSettingsProvider),
+                text,
+                from,
+                to) ??
+            '';
+      }
       final known = KnownTranslations.get(text, from, to);
       if (known != null && known.trim().isNotEmpty) return known;
       return ref.read(translationServiceProvider).translate(

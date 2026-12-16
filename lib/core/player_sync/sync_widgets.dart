@@ -20,6 +20,7 @@ import '../tts/native_tts_bridge.dart';
 import '../tts/sentence_splitter.dart';
 import '../tts/speech_controller.dart' show SpeechController;
 import '../tts/speech_state.dart';
+import 'card_translation.dart';
 import 'examples_registry.dart';
 import 'playback_origin.dart';
 import 'player_sync_provider.dart';
@@ -705,10 +706,20 @@ class _SyncPlayScopeState extends ConsumerState<SyncPlayScope> {
   Future<String?> _translationText(String id, String from, String to,
       {Duration timeout = const Duration(seconds: 25)}) async {
     final local = _notifier.translationFor(id, to);
-    if (local != null) return local;
     final src = _notifier.itemText(id)?.trim();
-    if (src == null || src.isEmpty) return null;
+    if (src == null || src.isEmpty) return local;
     try {
+      // 🟰 کارت‌های لغت/مکالمه: دقیقاً همان ترجمه‌ی داخلِ اپ (نه ترجمه‌ی جداگانه)
+      if (CardTranslations.has(src, from)) {
+        return await CardTranslations.resolve(
+            ref.read(translationServiceProvider),
+            ref.read(aiSettingsProvider),
+            src,
+            from,
+            to,
+            screen: local);
+      }
+      if (local != null) return local;
       final svc = ref.read(translationServiceProvider);
       final hit =
           svc.peekCached(src, from, to) ?? KnownTranslations.get(src, from, to);
@@ -1958,10 +1969,19 @@ class _DetachedReader {
   Future<String?> _text(String id, String lang,
       {Duration timeout = const Duration(seconds: 25)}) async {
     final r0 = _ready[id]?[lang];
-    if (r0 != null && r0.trim().isNotEmpty) return r0.trim();
     final src = _texts[id]?.trim();
-    if (src == null || src.isEmpty) return null;
+    if (src == null || src.isEmpty) return r0?.trim();
     try {
+      if (CardTranslations.has(src, _main.code)) {
+        return await CardTranslations.resolve(
+            _c.read(translationServiceProvider),
+            _c.read(aiSettingsProvider),
+            src,
+            _main.code,
+            lang,
+            screen: r0);
+      }
+      if (r0 != null && r0.trim().isNotEmpty) return r0.trim();
       final svc = _c.read(translationServiceProvider);
       final hit = svc.peekCached(src, _main.code, lang) ??
           KnownTranslations.get(src, _main.code, lang);

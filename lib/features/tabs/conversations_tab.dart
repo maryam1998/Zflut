@@ -19,6 +19,7 @@ import '../../core/constants/topic_titles.dart';
 import '../../core/models/conversation.dart';
 import '../../core/native/native_bridge.dart';
 import '../../core/player_sync/playback_origin.dart';
+import '../../core/player_sync/card_translation.dart';
 import '../../core/player_sync/player_track.dart';
 import '../../core/player_sync/sync_widgets.dart';
 import '../../core/providers/conversation_provider.dart';
@@ -1157,19 +1158,31 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
       mode: TrackMode.lines,
       voiceForItem: _voiceForItem,
       voiceForTrans: _voiceForTrans,
-      itemsBuilder: () => openSc == null
-          ? const <SyncItem>[]
-          : [
-              // ترتیبِ خوانش = ترتیبِ نمایش: هر جمله‌ی «می‌شنوی» و بلافاصله جوابش «می‌گی»
-              for (var i = 0;
-                  i < math.max(openSc.speakerA.length, openSc.speakerB.length);
-                  i++) ...[
-                if (i < openSc.speakerA.length && _lvOk(openSc.speakerA[i].level))
-                  SyncItem('a$i', openSc.speakerA[i].en),
-                if (i < openSc.speakerB.length && _lvOk(openSc.speakerB[i].level))
-                  SyncItem('b$i', openSc.speakerB[i].en),
-              ],
-            ],
+      itemsBuilder: () {
+        if (openSc == null) return const <SyncItem>[];
+        // ترتیبِ خوانش = ترتیبِ نمایش: هر جمله‌ی «می‌شنوی» و بلافاصله جوابش «می‌گی»
+        final lines = <({String id, ConversationLine line})>[
+          for (var i = 0;
+              i < math.max(openSc.speakerA.length, openSc.speakerB.length);
+              i++) ...[
+            if (i < openSc.speakerA.length && _lvOk(openSc.speakerA[i].level))
+              (id: 'a$i', line: openSc.speakerA[i]),
+            if (i < openSc.speakerB.length && _lvOk(openSc.speakerB[i].level))
+              (id: 'b$i', line: openSc.speakerB[i]),
+          ],
+        ];
+        // ترجمه‌ی همه‌ی خط‌ها برای پلیر/نوتیفیکیشن ثبت می‌شود (نه فقط کارت‌های دیده‌شده)
+        for (var k = 0; k < lines.length; k++) {
+          final l = lines[k].line;
+          TranslateHints.put(l.en,
+              level: l.level,
+              context: k > 0 ? lines[k - 1].line.en : '',
+              next: k + 1 < lines.length ? lines[k + 1].line.en : '');
+          CardTranslations.register(l.en, 'en',
+              <String, String>{if (l.fa.isNotEmpty) 'fa': l.fa});
+        }
+        return [for (final x in lines) SyncItem(x.id, x.line.en)];
+      },
       child: SingleChildScrollView(
       padding: const EdgeInsets.only(bottom: 90),
       child: Column(
