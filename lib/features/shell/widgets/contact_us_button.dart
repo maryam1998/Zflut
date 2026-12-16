@@ -11,7 +11,7 @@ import '../../../core/native/native_bridge.dart';
 import '../../../core/providers/app_prefs_provider.dart';
 import '../../../core/theme/app_theme_colors.dart';
 
-const String kSupportEmail = 'Lingolearn.support@gmail.com';
+const String kSupportEmail = 'AllLingOne@gmail.com';
 
 const Map<String, String> _label = {
   'fa': 'ارتباط با ما',
