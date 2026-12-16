@@ -6,6 +6,7 @@ import '../../../app.dart';
 import '../../../core/constants/supported_languages.dart';
 import '../../../core/providers/language_selection_provider.dart';
 import '../../../core/theme/app_theme_colors.dart';
+import '../../../core/widgets/lang_flag.dart';
 
 class LanguagePicker extends ConsumerWidget {
   const LanguagePicker({super.key});
@@ -165,7 +166,7 @@ class _DragRow extends StatelessWidget {
     final c = context.appColors;
 
     return SizedBox(
-      height: 52,
+      height: 40,
       child: ReorderableListView.builder(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 11),
@@ -181,7 +182,7 @@ class _DragRow extends StatelessWidget {
                 child: Material(
                   color: Colors.transparent,
                   elevation: 8,
-                  shape: const CircleBorder(),
+                  shape: const StadiumBorder(),
                   child: child,
                 ),
               );
@@ -194,12 +195,15 @@ class _DragRow extends StatelessWidget {
           return Padding(
             key: ValueKey('circle-${lang.code}'),
             padding: const EdgeInsetsDirectional.only(end: 8),
-            child: _CircleItem(
+            child: Center(
+              child: _CircleItem(
               index: i,
+              code: lang.code,
               abbr: lang.abbr,
               active: active,
               c: c,
               onTap: () => onTap(lang.code),
+              ),
             ),
           );
         },
@@ -211,6 +215,7 @@ class _DragRow extends StatelessWidget {
 // ═══════════════════════════════════════════════════════════════════
 class _CircleItem extends StatelessWidget {
   final int index;
+  final String code;
   final String abbr;
   final bool active;
   final dynamic c;
@@ -218,6 +223,7 @@ class _CircleItem extends StatelessWidget {
 
   const _CircleItem({
     required this.index,
+    required this.code,
     required this.abbr,
     required this.active,
     required this.c,
@@ -232,34 +238,49 @@ class _CircleItem extends StatelessWidget {
         onTap: onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 180),
-          width: 44,
-          height: 44,
+          height: 32,
+          padding: const EdgeInsetsDirectional.only(start: 10, end: 4),
           decoration: BoxDecoration(
-            shape: BoxShape.circle,
+            borderRadius: BorderRadius.circular(999),
             color: active ? c.gold : c.headerText.withOpacity(0.04),
             border: Border.all(
               color: active ? c.gold : c.headerText.withOpacity(0.35),
-              width: active ? 2 : 1,
+              width: active ? 1.5 : 1,
             ),
             boxShadow: active
                 ? [
                     BoxShadow(
-                      color: c.gold.withOpacity(0.45),
-                      blurRadius: 9,
+                      color: c.gold.withOpacity(0.4),
+                      blurRadius: 7,
                       spreadRadius: 0.5,
                     ),
                   ]
                 : null,
           ),
           alignment: Alignment.center,
-          child: Text(
-            abbr,
-            style: TextStyle(
-              color: active ? c.headerTo : c.headerText,
-              fontSize: 12.5,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.4,
-            ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            textDirection: TextDirection.ltr,
+            children: [
+              Text(
+                abbr,
+                style: TextStyle(
+                  color: active ? c.headerTo : c.headerText,
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 0.3,
+                ),
+              ),
+              const SizedBox(width: 6),
+              LangFlag(
+                code: code,
+                size: 22,
+                ringColor: active
+                    ? Colors.white.withOpacity(0.9)
+                    : const Color(0x2E000000),
+                ringWidth: active ? 1.0 : 0.8,
+              ),
+            ],
           ),
         ),
       ),
