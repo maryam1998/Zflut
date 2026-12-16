@@ -40,7 +40,7 @@ class ContactUsButton extends ConsumerWidget {
     if (NativeBridge.instance.isSupported) {
       try {
         await NativeBridge.instance.openExternal(
-            url: 'mailto:$kSupportEmail?subject=Lingolearn%20Support');
+            url: 'mailto:$kSupportEmail?subject=All%20Ling%20One%20Support');
         ok = true;
       } catch (_) {}
     }
