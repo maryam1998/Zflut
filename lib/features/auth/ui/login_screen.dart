@@ -470,12 +470,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                       ),
                       const SizedBox(height: 8),
                     ],
-                    Text(
-                      L.auth_login_subtitle,
-                      style: text.bodyMedium?.copyWith(color: c.inkSoft),
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 14),
 
                     // ═══ Google ═══
                     _GoogleButton(
