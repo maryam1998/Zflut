@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../storage/big_story_store.dart';
+import '../story/long_text_prep.dart';
 import '../storage/local_storage.dart';
 import '../storage/story_page_store.dart';
 
@@ -160,6 +161,38 @@ const int _kIsolateEncodeChars = 60000;
 /// ذخیره‌ی خودکار) فقط یک‌بار نوشته می‌شوند. فهرستِ داخلِ برنامه همان لحظه عوض می‌شود.
 const Duration _kPersistDelay = Duration(milliseconds: 700);
 
+/// 🎁 متنِ آموزشیِ پیش‌فرض در «ذخیره‌شده‌ها» (برای همه‌ی کاربران: رایگان و Pro).
+/// دقیقاً همان خروجیِ کپی/پیستِ این متن در داستان‌ساز ساخته می‌شود
+/// (همان تابعِ جمله‌بندی و همان گروه‌بندیِ پاراگراف‌ها).
+const String _kDefaultStoryId = 'zflut-default-pronouns-be-v1';
+const String _kDefaultStoryRaw =
+    '🙋 I, I am. 👉 You, You are. 👨 He, He is. 👩 She, She is. 👤 It, It is. '
+    '👥 We, We are. 🫵 You, You are. 👨\u200D👩\u200D👧\u200D👦 They, They are.\n'
+    '😊 Good. 🙋 I am good. 👉 You are good. 👨 He is good. 👩 She is good. '
+    '👤 It is good. 👥 We are good. 🫵 You are good. '
+    '👨\u200D👩\u200D👧\u200D👦 They are good.';
+
+SavedStory _buildDefaultStory() {
+  final sentences = splitSentencesText(_kDefaultStoryRaw);
+  final paras = <String>[];
+  for (var i = 0; i < sentences.length; i += kSentencesPerParagraph) {
+    final end = i + kSentencesPerParagraph > sentences.length
+        ? sentences.length
+        : i + kSentencesPerParagraph;
+    paras.add(sentences.sublist(i, end).join(' '));
+  }
+  return SavedStory(
+    id: _kDefaultStoryId,
+    title: 'I am · You are · He is · She is',
+    text: paras.join('\n\n'),
+    langCode: 'en',
+    level: 'A1',
+    contentType: 'reading',
+    words: const [],
+    createdAt: DateTime.now(),
+  );
+}
+
 class StoryLibraryNotifier extends StateNotifier<List<SavedStory>>
     with WidgetsBindingObserver {
   final LocalStorage _storage;
@@ -187,6 +220,12 @@ class StoryLibraryNotifier extends StateNotifier<List<SavedStory>>
       if (s.big) _pending.add(s.id);
     }
     _deleted.addAll(_readDeleted(_storage));
+    // 🎁 متنِ پیش‌فرض: یک‌بار اضافه می‌شود؛ اگر کاربر حذفش کند دیگر برنمی‌گردد.
+    if (!_deleted.contains(_kDefaultStoryId) &&
+        !state.any((e) => e.id == _kDefaultStoryId)) {
+      final d = _buildDefaultStory();
+      _set(state.isEmpty ? [d] : [...state, d]);
+    }
     if (_pending.isNotEmpty) unawaited(_hydrate());
     // داستانی از نسخه‌ی پشتیبان برگشته که در فهرست اصلی نبود → دوباره در اصلی نوشته شود
     final mainIds = _rawItems(_storage, _kStoriesKey)
