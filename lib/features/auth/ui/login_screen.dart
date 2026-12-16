@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show PlatformException;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -22,7 +24,8 @@ class LoginScreen extends ConsumerStatefulWidget {
   ConsumerState<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _LoginScreenState extends ConsumerState<LoginScreen> {
+class _LoginScreenState extends ConsumerState<LoginScreen>
+    with SingleTickerProviderStateMixin {
   final _emailCtrl = TextEditingController();
   final _passCtrl = TextEditingController();
   final _nameCtrl = TextEditingController();
@@ -32,6 +35,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   bool _googleBusy = false;
   String? _errorMsg;
   String? _infoMsg;
+  // ✨ چشمک/نئونِ دورِ کره‌ی لوگو (لمسِ کره = ورود)
+  late final AnimationController _glow = AnimationController(
+      vsync: this, duration: const Duration(milliseconds: 2200))
+    ..repeat();
   bool _blocked = false; // 🔒 ورود به‌خاطرِ دستگاهِ دیگر رد شده → دکمه‌ی «خروج از همه‌ی دستگاه‌ها»
 
   /// 🔒 ورود رد شد چون حسابِ Pro روی دستگاهِ دیگری فعال است
@@ -139,6 +146,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     _emailCtrl.dispose();
     _passCtrl.dispose();
     _nameCtrl.dispose();
+    _glow.dispose();
     super.dispose();
   }
 
@@ -352,6 +360,66 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     );
   }
 
+  /// لوگوی کامل (نماد + متن). کره‌ی پلی‌دار نئونِ چشمک‌زن دارد و لمسِ آن مثلِ دکمه‌ی «ورود» عمل می‌کند.
+  Widget _logoHero(bool dark) {
+    const double w = 200;
+    const double h = w * 587 / 720;
+    const Offset gc = Offset(w * 0.503, h * 0.597); // مرکزِ کره
+    const double gr = w * 0.124; // شعاعِ کره
+    final stack = SizedBox(
+      width: w,
+      height: h,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Positioned.fill(
+            child: Image.asset(
+              'assets/mascot/all_ling_one_logo.png',
+              fit: BoxFit.contain,
+              filterQuality: FilterQuality.high,
+            ),
+          ),
+          Positioned.fill(
+            child: IgnorePointer(
+              child: AnimatedBuilder(
+                animation: _glow,
+                builder: (_, __) => CustomPaint(
+                  painter: _GlobeGlowPainter(
+                      center: gc, radius: gr, t: _glow.value, active: !_busy),
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            left: gc.dx - gr * 1.25,
+            top: gc.dy - gr * 1.25,
+            width: gr * 2.5,
+            height: gr * 2.5,
+            child: Semantics(
+              button: true,
+              label: _isSignup ? 'Sign up' : 'Log in',
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: _busy ? null : _submit,
+                child: const SizedBox.expand(),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+    if (!dark) return stack;
+    // حالتِ تیره: متنِ سبزِ لوگو روی زمینه‌ی تیره دیده نمی‌شد → پس‌زمینه‌ی روشنِ ملایم
+    return Container(
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF7F3E3),
+        borderRadius: BorderRadius.circular(24),
+      ),
+      child: stack,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final L = context.l10n;
@@ -390,38 +458,18 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // آیکن
-                    Center(
-                      child: Container(
-                        width: 64,
-                        height: 64,
-                        decoration: BoxDecoration(
-                            // سبزِ تیره + آیکنِ طلایی (هماهنگ با پالتِ برند، نه سرمه‌ای)
-                            color: dark
-                                ? const Color(0xFF14532D)
-                                : _kDarkGreen,
-                            shape: BoxShape.circle),
-                        child: Icon(
-                          _isSignup ? Icons.person_add_alt_1 : Icons.login,
-                          color: dark ? const Color(0xFFE6B422) : const Color(0xFFF2C94C),
-                          size: 30,
-                        ),
+                    // 🌍 لوگوی کامل؛ لمسِ کره (دکمه‌ی پلی) = همان «ورود»
+                    Center(child: _logoHero(dark)),
+                    const SizedBox(height: 14),
+                    if (_isSignup) ...[
+                      Text(
+                        L.auth_signup_title,
+                        style: text.headlineSmall?.copyWith(
+                            color: c.ink, fontWeight: FontWeight.w800),
+                        textAlign: TextAlign.center,
                       ),
-                    ),
-                    const SizedBox(height: 18),
-                    _isSignup
-                        ? Text(
-                            L.auth_signup_title,
-                            style: text.headlineSmall?.copyWith(
-                                color: c.ink, fontWeight: FontWeight.w800),
-                            textAlign: TextAlign.center,
-                          )
-                        : _brandTitle(
-                            L.auth_login_title,
-                            text.headlineSmall?.copyWith(
-                                color: c.ink, fontWeight: FontWeight.w800),
-                            dark),
-                    const SizedBox(height: 8),
+                      const SizedBox(height: 8),
+                    ],
                     Text(
                       L.auth_login_subtitle,
                       style: text.bodyMedium?.copyWith(color: c.inkSoft),
@@ -691,4 +739,62 @@ class _GoogleButton extends StatelessWidget {
       ),
     );
   }
+}
+
+/// ✨ نئونِ طلاییِ چشمک‌زن دورِ کره‌ی لوگو: حلقه‌ی نورانی که نفس می‌کشد + موجِ بازشونده.
+class _GlobeGlowPainter extends CustomPainter {
+  final Offset center;
+  final double radius;
+  final double t; // 0..1 (تکرارشونده)
+  final bool active;
+  const _GlobeGlowPainter({
+    required this.center,
+    required this.radius,
+    required this.t,
+    required this.active,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    // 0 → 1 → 0 نرم
+    final p = 0.5 - 0.5 * math.cos(2 * math.pi * t);
+    final k = active ? 1.0 : 0.35;
+
+    // هاله‌ی بیرونی
+    canvas.drawCircle(
+      center,
+      radius + 2,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 7
+        ..color = const Color(0xFFFFB300).withOpacity((0.25 + 0.45 * p) * k)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, 7 + 5 * p),
+    );
+    // هسته‌ی روشنِ نئون
+    canvas.drawCircle(
+      center,
+      radius + 1.5,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.2
+        ..color = const Color(0xFFFFEE58).withOpacity((0.55 + 0.45 * p) * k)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.2),
+    );
+    // موجِ بازشونده
+    if (active) {
+      canvas.drawCircle(
+        center,
+        radius + 2 + radius * 0.45 * t,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.5
+          ..color = const Color(0xFFFFCA28).withOpacity((1 - t) * 0.6)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2),
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _GlobeGlowPainter old) =>
+      old.t != t || old.active != active;
 }
