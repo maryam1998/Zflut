@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../constants/category_icons.dart';
+import '../providers/card_view_provider.dart';
+import '../utils/num_format.dart';
+import 'topic_row_card.dart';
 import '../constants/topic_icons.dart' show TopicVisual, badgeBgColor;
 import '../theme/app_theme_colors.dart';
 import '../usage/pro_i18n.dart';
@@ -41,9 +44,8 @@ class CategoryItem {
   });
 }
 
-/// 6342 → 6,342 (جداکننده‌ی هزارگان)
-String _fmtNum(int n) => n.toString().replaceAllMapped(
-    RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => ',');
+/// 6342 → 6,342 (جداکننده‌ی هزارگان؛ در زبانِ فارسی با رقمِ فارسی: ۶,۳۴۲)
+String _fmtNum(BuildContext context, int n) => fmtCount(context, n);
 
 String _wordsUnit(BuildContext context) {
   switch (Localizations.localeOf(context).languageCode) {
@@ -104,21 +106,30 @@ class CategoryGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (items.isEmpty) return const SizedBox.shrink();
+    return Consumer(builder: (context, ref, _) {
+    final listMode = ref.watch(cardViewProvider) == CardViewMode.list;
     return Padding(
       padding: EdgeInsets.fromLTRB(12, 6, 12, bottomPadding),
       child: GridView.builder(
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 3,
-          crossAxisSpacing: 10,
-          mainAxisSpacing: 10,
-          childAspectRatio: readKeys != null ? 0.68 : 0.72,
-        ),
+        gridDelegate: listMode
+            ? const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 1,
+                mainAxisSpacing: 10,
+                mainAxisExtent: kTopicRowExtent,
+              )
+            : SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 3,
+                crossAxisSpacing: 10,
+                mainAxisSpacing: 10,
+                childAspectRatio: readKeys != null ? 0.68 : 0.72,
+              ),
         itemCount: items.length,
         itemBuilder: (_, i) {
           final it = items[i];
           return _CategoryCard(
+            listMode: listMode,
             item: it,
             visual: it.key == null
                 ? kAllCategoriesVisual
@@ -133,10 +144,12 @@ class CategoryGrid extends StatelessWidget {
         },
       ),
     );
+    });
   }
 }
 
 class _CategoryCard extends StatelessWidget {
+  final bool listMode;
   final CategoryItem item;
   final TopicVisual visual;
   final VoidCallback onTap;
@@ -144,6 +157,7 @@ class _CategoryCard extends StatelessWidget {
   final bool isRead;
   final VoidCallback? onToggleRead;
   const _CategoryCard({
+    this.listMode = false,
     required this.item,
     required this.visual,
     required this.onTap,
@@ -164,20 +178,20 @@ class _CategoryCard extends StatelessWidget {
     Widget footer;
     if (item.footerText != null) {
       footer = Text(
-        item.footerText!,
+        localizeDigits(context, item.footerText!),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
             color: c.inkSoft, fontSize: 11, fontWeight: FontWeight.w600),
       );
     } else if (fullyLocked) {
-      footer = _pill(c, c.gold, Icons.lock, _fmtNum(item.total));
+      footer = _pill(c, c.gold, Icons.lock, _fmtNum(context, item.total));
     } else if (partial) {
       footer = _pill(c, c.teal, Icons.lock_open,
-          ProI18n.t(context, 'free_of', {'free': _fmtNum(free!), 'n': _fmtNum(item.total)}));
+          ProI18n.t(context, 'free_of', {'free': _fmtNum(context, free!), 'n': _fmtNum(context, item.total)}));
     } else {
       footer = Text(
-        '${_fmtNum(item.total)} ${_wordsUnit(context)}',
+        '${_fmtNum(context, item.total)} ${_wordsUnit(context)}',
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
@@ -218,6 +232,53 @@ class _CategoryCard extends StatelessWidget {
                     : c.cardBorder,
                 width: 1),
           );
+
+    if (listMode) {
+      return TopicRowCard(
+        decoration: deco,
+        icon: icon,
+        iconColor: fullyLocked ? color.withOpacity(0.8) : color,
+        iconBg: fullyLocked ? c.gold.withOpacity(0.14) : badgeBgColor(color),
+        title: item.label,
+        footer: footer,
+        progress: progress?.$1,
+        progressPct: progress?.$2 ?? 0,
+        progressColor:
+            (progress != null && progress.$1 >= 1.0) ? const Color(0xFF3F9B72) : c.teal,
+        badge: fullyLocked
+            ? Container(
+                width: 22,
+                height: 22,
+                decoration: BoxDecoration(shape: BoxShape.circle, color: c.gold),
+                alignment: Alignment.center,
+                child: const Icon(Icons.lock, size: 12, color: Colors.white),
+              )
+            : (showRead
+                ? GestureDetector(
+                    onTap: onToggleRead,
+                    child: Container(
+                      width: 22,
+                      height: 22,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: isRead ? const Color(0xFF3F9B72) : Colors.white,
+                        border: Border.all(
+                          color: isRead
+                              ? const Color(0xFF276E4F)
+                              : const Color(0xFFC8BE95),
+                          width: 1.5,
+                        ),
+                      ),
+                      alignment: Alignment.center,
+                      child: isRead
+                          ? const Icon(Icons.check, size: 12, color: Colors.white)
+                          : null,
+                    ),
+                  )
+                : null),
+        onTap: onTap,
+      );
+    }
 
     return GestureDetector(
       onTap: onTap,
@@ -386,7 +447,7 @@ class _ProgressRow extends StatelessWidget {
           ),
           const SizedBox(width: 5),
           Text(
-            '$percent%',
+            '${fmtCount(context, percent)}%',
             maxLines: 1,
             style: TextStyle(
               color: fill,

@@ -1,3 +1,4 @@
+import '../utils/num_format.dart';
 import 'package:flutter/material.dart';
 
 import '../constants/level_colors.dart';
@@ -39,11 +40,14 @@ Widget _chipsWrap(AppThemeColorsExt c, List<LockedChipData> chips) {
             children: [
               Icon(Icons.lock, size: 11, color: ch.color ?? c.gold),
               const SizedBox(width: 5),
-              Text('${ch.label} · ${_n(ch.count)}',
-                  style: TextStyle(
-                      color: c.ink,
-                      fontSize: 11.5,
-                      fontWeight: FontWeight.w700)),
+              Builder(
+                builder: (context) => Text(
+                    localizeDigits(context, '${ch.label} · ${_n(ch.count)}'),
+                    style: TextStyle(
+                        color: c.ink,
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w700)),
+              ),
             ],
           ),
         ),

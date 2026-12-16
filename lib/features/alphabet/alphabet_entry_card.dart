@@ -3,7 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/constants/category_icons.dart' show categoryVisual;
 import '../../core/constants/topic_icons.dart' show badgeBgColor;
+import '../../core/providers/card_view_provider.dart';
 import '../../core/theme/app_theme_colors.dart';
+import '../../core/utils/num_format.dart';
+import '../../core/widgets/topic_row_card.dart';
 import '../../core/usage/free_limit.dart';
 import '../../core/usage/pro_status.dart';
 import 'alphabet_i18n.dart';
@@ -23,6 +26,54 @@ class AlphabetEntryCard extends ConsumerWidget {
     final ui = Localizations.localeOf(context).languageCode;
     final v = categoryVisual('daily', 'world_scripts');
     final n = startHubLangs().length;
+    final listMode = ref.watch(cardViewProvider) == CardViewMode.list;
+    final countText =
+        localizeDigits(context, AlphaI18n.t(ui, 'langsCount').replaceAll('{n}', '$n'));
+    if (listMode) {
+      return TopicRowCard(
+        decoration: BoxDecoration(
+          color: locked ? null : c.surface,
+          gradient: locked
+              ? LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [c.goldSoft.withOpacity(0.55), c.surface],
+                )
+              : null,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(
+              color: locked ? c.gold.withOpacity(0.55) : c.cardBorder,
+              width: locked ? 1.1 : 1),
+        ),
+        icon: v.icon,
+        iconColor: v.color,
+        iconBg: locked ? c.gold.withOpacity(0.14) : badgeBgColor(v.color),
+        title: AlphaI18n.t(ui, 'hubTab'),
+        footer: Text(
+          countText,
+          style: TextStyle(
+              color: c.inkSoft, fontSize: 11, fontWeight: FontWeight.w600),
+        ),
+        badge: locked
+            ? Container(
+                width: 22,
+                height: 22,
+                decoration: BoxDecoration(shape: BoxShape.circle, color: c.gold),
+                alignment: Alignment.center,
+                child: const Icon(Icons.lock, size: 12, color: Colors.white),
+              )
+            : null,
+        onTap: () {
+          if (!ProStatus.isPro) {
+            FreeLimit.reportLocked();
+            return;
+          }
+          Navigator.of(context, rootNavigator: true).push(
+            MaterialPageRoute<void>(builder: (_) => const StartHubPage()),
+          );
+        },
+      );
+    }
     return GestureDetector(
       // 💎 الفبا مخصوص Pro
       onTap: () {
@@ -89,8 +140,7 @@ class AlphabetEntryCard extends ConsumerWidget {
                     height: 20,
                     child: Center(
                       child: Text(
-                        AlphaI18n.t(ui, 'langsCount')
-                            .replaceAll('{n}', '$n'),
+                        countText,
                         style: TextStyle(
                             color: c.inkSoft, fontSize: 11, fontWeight: FontWeight.w600),
                       ),

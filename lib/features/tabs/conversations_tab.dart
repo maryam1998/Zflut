@@ -23,6 +23,9 @@ import '../../core/player_sync/card_translation.dart';
 import '../../core/player_sync/player_track.dart';
 import '../../core/player_sync/sync_widgets.dart';
 import '../../core/providers/conversation_provider.dart';
+import '../../core/providers/card_view_provider.dart';
+import '../../core/utils/num_format.dart';
+import '../../core/widgets/topic_row_card.dart';
 import '../../core/providers/language_selection_provider.dart';
 import '../../core/providers/translation_provider.dart' show translationServiceProvider;
 import '../../core/translate/known_translations.dart';
@@ -944,6 +947,8 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
     final showScripts =
         _primary && _primaryLevels.contains('A1') && _query.trim().isEmpty;
 
+    final listMode = ref.watch(cardViewProvider) == CardViewMode.list;
+
     return ListView(
       controller: _gridScroll,
       padding: const EdgeInsets.only(bottom: 90),
@@ -986,12 +991,18 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
         GridView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 3,
-            crossAxisSpacing: 10,
-            mainAxisSpacing: 10,
-            childAspectRatio: 0.58,
-          ),
+          gridDelegate: listMode
+              ? const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 1,
+                  mainAxisSpacing: 10,
+                  mainAxisExtent: kTopicRowExtent,
+                )
+              : const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 3,
+                  crossAxisSpacing: 10,
+                  mainAxisSpacing: 10,
+                  childAspectRatio: 0.58,
+                ),
           itemCount: visible.length + (showScripts ? 1 : 0),
           itemBuilder: (_, gi) {
             // 🔤 اولین کارتِ شبکه‌ی Preschool: دسته‌ی «الفبا و خط»
@@ -1002,6 +1013,7 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
             final e = index?.of(topic.topic);
             final locked = _lockedFor(topic.topic);
             final card = _TopicCard(
+              listMode: listMode,
               topic: topic,
               visual: visual,
               badgeColor: kTopicBadgeColors[i % kTopicBadgeColors.length],
@@ -1284,6 +1296,8 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
 enum _CardMode { open, free, locked }
 
 class _TopicCard extends StatelessWidget {
+  /// true = نمای ردیفی (یک کارت در هر ردیف)
+  final bool listMode;
   final ConversationTopic topic;
   final TopicVisual visual;
   final Color badgeColor;
@@ -1305,6 +1319,7 @@ class _TopicCard extends StatelessWidget {
   final int scenariosTotal;
 
   const _TopicCard({
+    this.listMode = false,
     required this.topic,
     required this.visual,
     required this.badgeColor,
@@ -1356,12 +1371,12 @@ class _TopicCard extends StatelessWidget {
     if (n != null && n > 0) {
       final unit = ProI18n.t(context, 'lines_unit');
       if (locked) {
-        footer = _pill(c, c.gold, Icons.lock, '$n $unit');
+        footer = _pill(c, c.gold, Icons.lock, '${fmtCount(context, n)} $unit');
       } else if (mode == _CardMode.free) {
         footer = _pill(c, c.teal, Icons.lock_open,
             ProI18n.t(context, 'free_of', {'free': freeCount, 'n': n}));
       } else {
-        footer = Text('$n $unit',
+        footer = Text('${fmtCount(context, n)} $unit',
             style: TextStyle(
                 color: c.inkSoft, fontSize: 11, fontWeight: FontWeight.w600));
       }
@@ -1397,6 +1412,55 @@ class _TopicCard extends StatelessWidget {
               width: 1,
             ),
           );
+
+    if (listMode) {
+      return TopicRowCard(
+        decoration: deco,
+        icon: visual.icon,
+        iconColor: locked
+            ? visual.color.withOpacity(0.8)
+            : (isRead ? const Color(0xFF2E7D6C) : visual.color),
+        iconBg: locked
+            ? c.gold.withOpacity(0.14)
+            : (isRead ? c.surface.withOpacity(0.7) : badgeBgColor(visual.color)),
+        title: topicTitle(topic.topic, Localizations.localeOf(context).languageCode),
+        footer: footer,
+        dots: [for (final lv in levels) levelColor(lv)],
+        progress: progFrac,
+        progressPct: progPct,
+        progressColor: progColor,
+        badge: locked
+            ? Container(
+                width: 22,
+                height: 22,
+                decoration: BoxDecoration(shape: BoxShape.circle, color: c.gold),
+                alignment: Alignment.center,
+                child: const Icon(Icons.lock, size: 12, color: Colors.white),
+              )
+            : GestureDetector(
+                onTap: onToggleRead,
+                child: Container(
+                  width: 22,
+                  height: 22,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: isRead ? const Color(0xFF3F9B72) : Colors.white,
+                    border: Border.all(
+                      color: isRead
+                          ? const Color(0xFF276E4F)
+                          : const Color(0xFFC8BE95),
+                      width: 1.5,
+                    ),
+                  ),
+                  alignment: Alignment.center,
+                  child: isRead
+                      ? const Icon(Icons.check, size: 12, color: Colors.white)
+                      : null,
+                ),
+              ),
+        onTap: onTap,
+      );
+    }
 
     return GestureDetector(
       onTap: onTap,
@@ -1494,7 +1558,7 @@ class _TopicCard extends StatelessWidget {
                           ),
                           const SizedBox(width: 5),
                           Text(
-                            '$progPct%',
+                            '${fmtCount(context, progPct)}%',
                             maxLines: 1,
                             style: TextStyle(
                               color: progColor,

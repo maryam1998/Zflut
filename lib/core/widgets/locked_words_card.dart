@@ -1,3 +1,4 @@
+import '../utils/num_format.dart';
 import 'package:flutter/material.dart';
 
 import '../constants/level_colors.dart';
@@ -357,7 +358,7 @@ class LockedWordsCard extends StatelessWidget {
                             Icon(Icons.lock,
                                 size: 11, color: ch.color ?? c.gold),
                             const SizedBox(width: 5),
-                            Text('${ch.label} · ${_n(ch.count)}',
+                            Text(localizeDigits(context, '${ch.label} · ${_n(ch.count)}'),
                                 style: TextStyle(
                                     color: c.ink,
                                     fontSize: 11.5,

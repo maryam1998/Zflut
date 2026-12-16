@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 
+import '../utils/num_format.dart';
+
 // ═══════════════════════════════════════════════════════════════════
 // 🌍 متن‌های کارت‌ها/بنرهای «قفل Pro» به ۶ زبانِ اپ (en, fa, ar, de, es, fr)
 //
@@ -184,8 +186,10 @@ class ProI18n {
     final lang = Localizations.maybeLocaleOf(context)?.languageCode ?? 'en';
     var s = (_all[lang] ?? _en)[key] ?? _en[key] ?? key;
     for (final e in args.entries) {
-      s = s.replaceAll('{${e.key}}', '${e.value}');
+      final v = e.value;
+      s = s.replaceAll('{${e.key}}', v is int ? groupThousands(v) : '$v');
     }
-    return s;
+    // 🔢 زبانِ فارسی → رقم‌های فارسی (A1/C2 دست‌نخورده می‌مانند)
+    return lang == 'fa' ? toFaDigits(s) : s;
   }
 }

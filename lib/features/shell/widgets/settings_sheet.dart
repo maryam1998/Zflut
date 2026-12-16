@@ -17,6 +17,7 @@ import '../../../core/mascot/mascot_pin_provider.dart';
 import '../../../core/models/text_prefs.dart';
 import '../../../core/native/native_bridge.dart';
 import '../../../core/providers/app_prefs_provider.dart';
+import '../../../core/providers/card_view_provider.dart';
 import '../../../core/providers/language_selection_provider.dart';
 import '../../../core/providers/linlearn_provider.dart';
 import '../../../core/providers/native_sync_provider.dart';
@@ -109,6 +110,8 @@ class _SettingsSheetState extends ConsumerState<SettingsSheet> {
                   const _FontSection(),
                   gap(),
                   const _FontSizeSection(),
+                  gap(),
+                  const _CardViewSection(),
                   gap(),
                   const _TargetTextSection(),
                   gap(),
@@ -550,6 +553,54 @@ class _FontSizeSection extends ConsumerWidget {
               onTap: () => notifier.setFontSize(s.key),
             );
           }).toList(),
+        ),
+      ],
+    );
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// نمای کارت‌ها: سه‌تایی (شبکه) یا ردیفی
+// ═══════════════════════════════════════════════════════════════════
+class _CardViewSection extends ConsumerWidget {
+  const _CardViewSection();
+
+  static const Map<String, List<String>> _labels = {
+    'fa': ['نمای کارت‌ها', 'سه‌تایی', 'ردیفی'],
+    'en': ['Card layout', 'Grid (3 per row)', 'List (1 per row)'],
+    'ar': ['عرض البطاقات', 'شبكة (٣ في الصف)', 'قائمة (١ في الصف)'],
+    'de': ['Kartenansicht', 'Raster (3 pro Zeile)', 'Liste (1 pro Zeile)'],
+    'es': ['Vista de tarjetas', 'Cuadrícula (3 por fila)', 'Lista (1 por fila)'],
+    'fr': ['Affichage des cartes', 'Grille (3 par ligne)', 'Liste (1 par ligne)'],
+  };
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final ui = ref.watch(appPrefsProvider.select((p) => p.uiLang));
+    final mode = ref.watch(cardViewProvider);
+    final notifier = ref.read(cardViewProvider.notifier);
+    final t = _labels[ui] ?? _labels['en']!;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _SectionTitle(label: t[0]),
+        const SizedBox(height: _kGapAfterTitle),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            _ChoiceChip(
+              label: t[1],
+              selected: mode == CardViewMode.grid,
+              onTap: () => notifier.set(CardViewMode.grid),
+            ),
+            _ChoiceChip(
+              label: t[2],
+              selected: mode == CardViewMode.list,
+              onTap: () => notifier.set(CardViewMode.list),
+            ),
+          ],
         ),
       ],
     );
