@@ -6,7 +6,7 @@
    لاگ: kind=reinstall_replace در جدول device_events.
    اپ → نیازی به بیلد مجدد نیست.
 
-۲) ایمیلِ کد (بدونِ تغییرِ کدِ اپ) — فقط تنظیماتِ Supabase:
+۲) ایمیلِ کد (قالب‌ها انگلیسی‌اند؛ بدونِ تغییرِ کدِ اپ) — فقط تنظیماتِ Supabase:
    Dashboard → Authentication → Email Templates
      • Magic Link   ← محتوای supabase/email_templates/magic_link.html
      • Confirm signup ← محتوای supabase/email_templates/confirm_signup.html
