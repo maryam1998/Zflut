@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/constants/category_icons.dart' show categoryVisual;
 import '../../core/constants/topic_icons.dart' show badgeBgColor;
@@ -11,11 +12,13 @@ import 'start_path_data.dart' show startHubLangs;
 
 /// تنها کارتِ «الفبا، خط و تلفظ» داخلِ شبکه‌ی موضوع‌های Preschool در تبِ مکالمه
 /// (الفبا/خط و تلفظ/قاعده‌ها ادغام شده‌اند). هم‌شکلِ کارت‌های موضوع؛ آیکون = دسته‌ی `world_scripts`.
-class AlphabetEntryCard extends StatelessWidget {
+class AlphabetEntryCard extends ConsumerWidget {
   const AlphabetEntryCard({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    // 🔒 کاربرِ رایگان: هم‌ظاهرِ بقیه‌ی کارت‌های قفل (زمینه‌ی طلایی + قفل)
+    final locked = !ref.watch(isProProvider);
     final c = context.appColors;
     final ui = Localizations.localeOf(context).languageCode;
     final v = categoryVisual('daily', 'world_scripts');
@@ -31,55 +34,86 @@ class AlphabetEntryCard extends StatelessWidget {
           MaterialPageRoute<void>(builder: (_) => const StartHubPage()),
         );
       },
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(6, 16, 6, 8),
-        decoration: BoxDecoration(
-          color: c.surface,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: c.cardBorder, width: 1),
-        ),
-        child: Column(
-          children: [
-            Container(
-              width: 46,
-              height: 46,
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(6, 16, 6, 8),
               decoration: BoxDecoration(
-                  shape: BoxShape.circle, color: badgeBgColor(v.color)),
-              alignment: Alignment.center,
-              child: Icon(v.icon, size: 24, color: v.color),
-            ),
-            const SizedBox(height: 15),
-            Expanded(
-              child: Align(
-                alignment: Alignment.topCenter,
-                child: Text(
-                  AlphaI18n.t(ui, 'hubTab'),
-                  textAlign: TextAlign.center,
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: c.ink,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                    height: 1.22,
+                color: locked ? null : c.surface,
+                gradient: locked
+                    ? LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [c.goldSoft.withOpacity(0.55), c.surface],
+                      )
+                    : null,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(
+                    color: locked ? c.gold.withOpacity(0.55) : c.cardBorder,
+                    width: locked ? 1.1 : 1),
+              ),
+              child: Column(
+                children: [
+                  Container(
+                    width: 46,
+                    height: 46,
+                    decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: locked
+                            ? c.gold.withOpacity(0.14)
+                            : badgeBgColor(v.color)),
+                    alignment: Alignment.center,
+                    child: Icon(v.icon, size: 24, color: v.color),
                   ),
-                ),
+                  const SizedBox(height: 15),
+                  Expanded(
+                    child: Align(
+                      alignment: Alignment.topCenter,
+                      child: Text(
+                        AlphaI18n.t(ui, 'hubTab'),
+                        textAlign: TextAlign.center,
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: c.ink,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          height: 1.22,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  SizedBox(
+                    height: 20,
+                    child: Center(
+                      child: Text(
+                        AlphaI18n.t(ui, 'langsCount')
+                            .replaceAll('{n}', '$n'),
+                        style: TextStyle(
+                            color: c.inkSoft, fontSize: 11, fontWeight: FontWeight.w600),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
-            const SizedBox(height: 4),
-            SizedBox(
-              height: 20,
-              child: Center(
-                child: Text(
-                  AlphaI18n.t(ui, 'langsCount')
-                      .replaceAll('{n}', '$n'),
-                  style: TextStyle(
-                      color: c.inkSoft, fontSize: 11, fontWeight: FontWeight.w600),
-                ),
+          ),
+          if (locked)
+            Positioned(
+              top: 4,
+              right: 4,
+              child: Container(
+                width: 22,
+                height: 22,
+                decoration:
+                    BoxDecoration(shape: BoxShape.circle, color: c.gold),
+                alignment: Alignment.center,
+                child: const Icon(Icons.lock, size: 12, color: Colors.white),
               ),
             ),
-          ],
-        ),
+        ],
       ),
     );
   }

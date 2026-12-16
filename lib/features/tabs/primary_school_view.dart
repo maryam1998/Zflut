@@ -304,6 +304,7 @@ List<Widget> _gridSections({
             key: _kScriptsKey,
             label: AlphaI18n.t(ui, 'hubTab'),
             total: startHubLangs().length,
+            free: locked ? 0 : null, // 🔒 مثلِ بقیه‌ی کارت‌ها برای کاربرِ رایگان
             canRead: false,
             footerText: AlphaI18n.t(ui, 'langsCount')
                 .replaceAll('{n}', '${startHubLangs().length}'),
