@@ -671,6 +671,8 @@ final class TtsEngine {
             case "es": w = "Hola."; break;
             case "it": w = "Ciao."; break;
             case "tr": w = "Merhaba."; break;
+            case "pt": w = "Olá."; break;
+            case "da": w = "Hej."; break;
             default:   w = "Hello."; break;
         }
         // ⚡ اگه تا نوبتِ این گرم‌کردن، خوانشِ واقعی (یا stop) رسید، گرم‌کردن رد می‌شود؛ خودِ خوانش موتور را گرم می‌کند

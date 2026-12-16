@@ -184,7 +184,7 @@ final class SherpaModelManager {
         m.put("zh", new TtsSpec(PKG_KOKORO, ENG_KOKORO));
 
         // ده زبانِ دیگر: Supertonic 3 (مجوز OpenRAIL-M)
-        for (String lg : new String[]{"de", "fr", "es", "it", "ru", "tr", "ar", "hi", "ko", "ja"}) {
+        for (String lg : new String[]{"de", "fr", "es", "it", "ru", "tr", "ar", "hi", "ko", "ja", "pt", "da"}) {
             m.put(lg, new TtsSpec(PKG_SUPERTONIC, ENG_SUPERTONIC));
         }
 
