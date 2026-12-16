@@ -5,6 +5,7 @@
 //  • Pro: «مسدود کردنِ جدید» — اگر سهمیه پر باشد، ورود از دستگاهِ جدید رد می‌شود (device_limit)
 //    تا کاربر ابتدا دستگاهِ قبلی را خارج کند (خروج از حساب / «خروج از همه‌ی دستگاه‌ها» با کدِ ایمیل).
 //  • رایگان: دستگاهِ جدید وارد می‌شود و قدیمی‌ترین دستگاه خودکار خارج می‌شود.
+//  • حذف و نصبِ دوباره روی همان گوشی (همان نوع+مدل) دستگاهِ قبلیِ همان گوشی را جایگزین می‌کند و بلاک نمی‌شود.
 //  • شرط‌های «۴ دستگاه در ۲۴ ساعت» و «۳ تعویض در ۳۰ روز» فقط لاگ می‌شوند (هیچ‌وقت ورود را رد نمی‌کنند).
 //  • «خروج از همه‌ی دستگاه‌ها» فقط با کدِ ایمیل (OTPِ Supabase) انجام می‌شود.
 //  • ممنوع (پیاده نشده): بلاکِ ورود، سقفِ تعویض، IP، دست‌زدن به سهمیه‌ی AI.
@@ -119,12 +120,36 @@ export async function registerDevice(env, userId, email, deviceId, info) {
     try { pro = await isPro(env, userId, email); } catch { /* ignore */ }
     const limit = limitFor(env, pro);
     const act = await env.TR_DB.prepare(
-      "SELECT device_id FROM devices WHERE user_id = ?1 AND revoked = 0 AND device_id != ?2 ORDER BY last_seen ASC"
+      "SELECT device_id, type, model FROM devices WHERE user_id = ?1 AND revoked = 0 AND device_id != ?2 ORDER BY last_seen ASC"
     ).bind(userId, deviceId).all();
     const others = (act && act.results) || [];
 
+    // 🔁 حذف و نصبِ دوباره روی «همان گوشی» (شناسه‌ی اپ با پاک شدنِ اپ عوض می‌شود):
+    // اگر سهمیه پر است و دستگاهِ فعالِ قبلی همان نوع و همان مدل است، همان را جایگزین می‌کنیم
+    // و کاربر را بلاک نمی‌کنیم. (بدونِ IP؛ فقط نوع+مدلِ گوشی.)
+    let replacedSameHw = false;
+    if (pro && others.length + 1 > limit && type && model) {
+      const need = others.length + 1 - limit;
+      const sameHw = others.filter((d) => d.type === type && d.model === model);
+      if (sameHw.length >= need) {
+        for (const d of sameHw.slice(0, need)) {
+          if (mode === "on") {
+            await env.TR_DB.prepare(
+              "UPDATE devices SET revoked = 1 WHERE user_id = ?1 AND device_id = ?2"
+            ).bind(userId, d.device_id).run();
+            activeCache.delete(`${userId}:${d.device_id}`);
+            await logEvent(env, userId, d.device_id, "reinstall_replace", `by ${deviceId} ${type} ${model}`);
+            out.evicted.push(d.device_id);
+          } else {
+            await logEvent(env, userId, d.device_id, "would_reinstall_replace", `by ${deviceId} ${type} ${model}`);
+          }
+        }
+        replacedSameHw = true;
+      }
+    }
+
     // 🔒 حسابِ Pro: سهمیه پر است → دستگاهِ جدید مسدود (قدیمی‌ها دست نمی‌خورند)
-    if (pro && others.length + 1 > limit) {
+    if (pro && !replacedSameHw && others.length + 1 > limit) {
       if (mode === "on") {
         await logEvent(env, userId, deviceId, "blocked_new", `${clean(info && info.type, 20)} active=${others.length}`);
         out.blocked = true;

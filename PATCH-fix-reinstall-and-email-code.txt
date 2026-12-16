@@ -1,0 +1,15 @@
+پچ: حذف/نصبِ دوباره روی همان گوشی دیگر «دستگاهِ جدید» حساب نمی‌شود + ایمیلِ «کد» به‌جای «لینک»
+
+۱) Worker  → npx wrangler deploy  (فقط src/devices.js تغییر کرده)
+   حذف و نصبِ دوباره روی همان گوشی (همان نوع + همان مدل) → دستگاهِ قبلیِ همان گوشی جایگزین می‌شود و ورود رد نمی‌شود.
+   گوشیِ دیگر با مدلِ متفاوت همچنان برای Pro مسدود است (و راهِ نجاتِ «خروج از همه‌ی دستگاه‌ها» سر جایش است).
+   لاگ: kind=reinstall_replace در جدول device_events.
+   اپ → نیازی به بیلد مجدد نیست.
+
+۲) ایمیلِ کد (بدونِ تغییرِ کدِ اپ) — فقط تنظیماتِ Supabase:
+   Dashboard → Authentication → Email Templates
+     • Magic Link   ← محتوای supabase/email_templates/magic_link.html
+     • Confirm signup ← محتوای supabase/email_templates/confirm_signup.html
+   نکته: ایمیلِ «Your sign-in link» به این خاطر لینک بود که قالبِ پیش‌فرضِ Supabase از {{ .ConfirmationURL }} استفاده می‌کند؛
+   اپ همین الان کد را با verifyOTP می‌گیرد، فقط قالب باید {{ .Token }} داشته باشد.
+   (اگر طولِ کد را در Auth → Providers → Email عوض کرده‌اید، کادرِ اپ تا ۸ رقم را می‌پذیرد.)
