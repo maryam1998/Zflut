@@ -31,7 +31,7 @@ final class TtsSegmenter {
 
     private static final Set<String> LATIN = new HashSet<>(Arrays.asList(
             "en", "de", "fr", "es", "it", "pt", "nl", "tr", "pl", "sv", "no", "da", "fi", "cs", "ro", "hu", "id", "vi"));
-    private static final Set<String> ARABIC = new HashSet<>(Arrays.asList("fa", "ar", "ur"));
+    private static final Set<String> ARABIC = new HashSet<>(Arrays.asList("fa", "ar", "ur", "ckb"));
 
     /** زبانِ یک حرف یا null اگه خنثی باشه. */
     private static String langOf(int cp, String req) {

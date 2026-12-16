@@ -179,6 +179,13 @@ final class SherpaModelManager {
                 "MahtaFetrat/Mana-Persian-Piper",
                 "fa_IR-mana-medium.onnx", "tokens.txt", "espeak-ng-data", true, false));   // سارا: دوباره با espeak-ng (تلفظِ دقیق‌تر)
 
+        // کوردیِ سورانی: Vekol (Piper/VITS، phoneme_type=text → بدون espeak-ng؛ هر حرف یک token).
+        // فایل خام Piper است (rawPiper) و متن را KurdishText به نمادهای مدل تبدیل می‌کند (charFrontend).
+        // ⚠️ مجوز CC-BY-NC 4.0 (غیرتجاری) — نگاه کنید به NOTICE ی مخزن.
+        m.put("ckb", new TtsSpec(
+                "RevgeAI/vekol-tts-ckb-edge",
+                "model.onnx", "tokens.txt", "espeak-ng-data", true, true));
+
         // انگلیسی و چینی: Kokoro multi-lang v1.0 (Apache-2.0)
         m.put("en", new TtsSpec(PKG_KOKORO, ENG_KOKORO));
         m.put("zh", new TtsSpec(PKG_KOKORO, ENG_KOKORO));
@@ -254,6 +261,7 @@ final class SherpaModelManager {
     private static final Map<String, String> FA_LABELS = new LinkedHashMap<>();
     static {
         FA_LABELS.put("fa_IR-mana-medium", "Sara · F");
+        FA_LABELS.put("model", "Berfin · F");   // کوردیِ سورانی (Vekol) — نامِ فایلِ مدل «model.onnx» است
         FA_LABELS.put("fa_IR-amir-medium", "Arman · M");
         FA_LABELS.put("fa_IR-ganji-medium", "Kamran · M");
         FA_LABELS.put("fa_IR-ganji_adabi-medium", "Bahram · M");
@@ -1244,6 +1252,8 @@ final class SherpaModelManager {
                 String sym = it.next();
                 JSONArray ids = map.getJSONArray(sym);
                 if (ids.length() == 0) continue;
+                // «\n» و مشابه‌اش (مثلاً در مدل‌های phoneme_type=text) خطِ tokens.txt را می‌شکند و فاصله را خراب می‌کند
+                if (sym.length() == 1 && sym.charAt(0) != ' ' && Character.isWhitespace(sym.charAt(0))) continue;
                 w.write(sym + " " + ids.getInt(0) + "\n");
             }
         }

@@ -148,7 +148,8 @@ final class TtsEngine {
     // true = فارسیِ بدون espeak: متن قبل از Sherpa با PersianG2P به نمادهای مدل تبدیل می‌شود
     volatile boolean charFrontend = false;
     private String feed(String t) {
-        return charFrontend ? PersianG2P.toModelInput(t) : t;
+        if (!charFrontend) return t;
+        return "ckb".equals(SherpaModelManager.normalize(lang)) ? KurdishText.toModelInput(t) : PersianG2P.toModelInput(t);
     }
 
     private final OfflineTts tts;
@@ -606,8 +607,12 @@ final class TtsEngine {
                 vitsConfig.setModel(new File(dir, "model.onnx").getAbsolutePath());
                 vitsConfig.setTokens(new File(dir, "tokens.txt").getAbsolutePath());
                 if (voice.spec.charFrontend) {
-                    // فارسیِ Mana بدون espeak-ng: نیازی به dataDir نیست
-                    PersianG2P.configure(ctx, new File(dir, "tokens.txt"));
+                    // بدون espeak-ng: نیازی به dataDir نیست (فارسیِ Mana → PersianG2P، کوردیِ Vekol → KurdishText)
+                    if ("ckb".equals(SherpaModelManager.normalize(lang))) {
+                        KurdishText.configure(new File(dir, "tokens.txt"));
+                    } else {
+                        PersianG2P.configure(ctx, new File(dir, "tokens.txt"));
+                    }
                 } else {
                     // espeak-ng-dataِ مشترک (یک بار دانلود می‌شه)
                     vitsConfig.setDataDir(SherpaModelManager.getEspeakDataDir(ctx).getAbsolutePath());
@@ -660,6 +665,7 @@ final class TtsEngine {
         final String w;
         switch (lang == null ? "" : lang) {
             case "fa": w = "سلام"; break;
+            case "ckb": w = "سڵاو."; break;
             case "ar": w = "مرحبا"; break;
             case "ru": w = "привет"; break;
             case "zh": w = "你好"; break;

@@ -2292,7 +2292,7 @@ class _OfflineTtsSectionState extends State<_OfflineTtsSection> {
   /// زبان‌هایی که بسته‌ی صدای آفلاین دارند (ترتیب مثل Hope).
   static const List<String> _downloadable = [
     'en', 'es', 'de', 'fa', 'fr', 'it', 'hi', 'tr', 'ar', 'zh', 'ko', 'ja',
-    'pt', 'da',
+    'pt', 'da', 'ckb',
   ];
   static const List<String> _extraDownloadable = ['ru'];
   static const List<String> _phoneOnly = <String>[];

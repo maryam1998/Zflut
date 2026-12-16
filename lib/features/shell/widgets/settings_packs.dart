@@ -314,6 +314,7 @@ const Map<String, String> _kVoiceSample = {
   'zh': '你好！这个声音朗读你的文字时就是这样的。',
   'pt': 'Olá! É assim que esta voz soa quando lê o seu texto.',
   'da': 'Hej! Sådan lyder denne stemme, når den læser din tekst.',
+  'ckb': 'سڵاو! دەنگی من بەم شێوەیە دەبیسترێت کاتێک دەقەکەت دەخوێنمەوە.',
 };
 
 /// متن‌های ردیفِ صداها (پیش‌فرض / انتخاب / فعال / صف / توقف) به زبانِ نرم‌افزار

@@ -93,6 +93,11 @@ const List<_Credit> _credits = [
     asset: 'assets/licenses/kokoro-apache-2.0.txt',
   ),
   _Credit(
+    'Vekol Piper (Kurdish Sorani TTS)',
+    'CC BY-NC 4.0',
+    author: 'Revge / Vekol',
+  ),
+  _Credit(
     'sherpa-onnx',
     'Apache 2.0',
     author: 'k2-fsa (Next-gen Kaldi)',
