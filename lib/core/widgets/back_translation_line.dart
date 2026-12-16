@@ -56,7 +56,7 @@ class _BackTranslationLineState extends ConsumerState<BackTranslationLine> {
   int _gen = 0;
   String _firedFor = '';
 
-  static const Set<String> _rtlLangs = {'fa', 'ar', 'he', 'ur'};
+  static const Set<String> _rtlLangs = {'fa', 'ar', 'he', 'ur', 'ckb'};
 
   @override
   void didUpdateWidget(covariant BackTranslationLine old) {

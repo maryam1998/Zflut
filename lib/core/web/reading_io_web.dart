@@ -96,6 +96,8 @@ const Map<String, String> _tessLang = {
   'zh': 'chi_sim',
   'ja': 'jpn',
   'ko': 'kor',
+  'pt': 'por',
+  'da': 'dan',
 };
 
 /// حداقلِ اطمینانِ هر کلمه و حداقلِ نسبتِ حروف (مثلِ Hope) تا آشغال‌های

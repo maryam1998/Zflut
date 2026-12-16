@@ -732,7 +732,9 @@ class _ExampleTranslationState extends ConsumerState<_ExampleTranslation> {
   Widget build(BuildContext context) {
     final c = context.appColors;
     String abbr = widget.target.toUpperCase();
-    bool rtl = widget.target == 'fa' || widget.target == 'ar';
+    bool rtl = widget.target == 'fa' ||
+        widget.target == 'ar' ||
+        widget.target == 'ckb';
     for (final l in kSupportedLanguages) {
       if (l.code == widget.target) {
         abbr = l.abbr;

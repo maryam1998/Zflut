@@ -69,7 +69,7 @@ Future<String> reviewedTranslate({
 
 const Set<String> _nonLatinTargets = {
   'fa', 'ar', 'ur', 'he', 'ru', 'uk', 'bg', 'el', 'hi', 'bn', 'th', 'zh',
-  'ja', 'ko',
+  'ja', 'ko', 'ckb',
 };
 const Set<String> _cjkLike = {'zh', 'ja', 'ko', 'th'};
 

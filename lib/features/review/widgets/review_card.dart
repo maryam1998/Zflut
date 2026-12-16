@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import '../../../core/constants/app_languages.dart';
+import '../../../core/constants/supported_languages.dart' show dirFor;
 import '../../../core/constants/level_colors.dart';
 import '../../../core/theme/app_theme_colors.dart';
 import '../../../core/widgets/word_translations.dart';
@@ -122,7 +122,7 @@ class _ReviewCardState extends State<ReviewCard>
     final it = widget.item;
     final len = it.word.length;
     final size = len > 22 ? 26.0 : (len > 12 ? 36.0 : 48.0);
-    final langDir = kAppLanguages[it.langCode]?.dir ?? TextDirection.ltr;
+    final langDir = dirFor(it.langCode);
 
     return Column(
       children: [
@@ -173,7 +173,7 @@ class _ReviewCardState extends State<ReviewCard>
   // ───────────────────────── پشت کارت ─────────────────────────
   Widget _backContent(AppThemeColorsExt c) {
     final it = widget.item;
-    final langDir = kAppLanguages[it.langCode]?.dir ?? TextDirection.ltr;
+    final langDir = dirFor(it.langCode);
     final example = widget.example;
 
     return Column(

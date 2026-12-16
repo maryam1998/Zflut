@@ -36,7 +36,7 @@ final class SharedTr {
     private static final MediaType JSON_MT = MediaType.get("application/json; charset=utf-8");
     private static final int MAX_CHARS = 300;
     private static final Set<String> LANGS = new HashSet<>(Arrays.asList(
-            "fa", "en", "it", "hi", "tr", "ar", "es", "de", "fr", "zh", "ko", "ru", "ja"));
+            "fa", "en", "it", "hi", "tr", "ar", "es", "de", "fr", "zh", "ko", "ru", "ja", "ckb", "pt", "da"));
 
     private static final OkHttpClient HTTP = new OkHttpClient.Builder()
             .connectTimeout(3, TimeUnit.SECONDS)

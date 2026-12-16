@@ -301,6 +301,7 @@ async function missGate(request, env) {
 const TT_LANGS = {
   fa: "Persian", en: "English", it: "Italian", hi: "Hindi", tr: "Turkish", ar: "Arabic",
   es: "Spanish", de: "German", fr: "French", zh: "Chinese", ko: "Korean", ru: "Russian", ja: "Japanese",
+  ckb: "Central Kurdish (Sorani, Arabic script)", pt: "Portuguese", da: "Danish",
 };
 
 // 🔌 قطع‌کننده‌ی مدار (per-isolate): پرووایدری که پشتِ‌هم خطا بدهد چند ثانیه کنار گذاشته می‌شود تا صف پشتِ یک سرویسِ خراب نماند.

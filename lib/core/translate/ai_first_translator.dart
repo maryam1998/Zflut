@@ -87,7 +87,7 @@ String _tidy(String s) =>
     _decodeEntities(s).replaceAll(RegExp(r'\s+'), ' ').trim();
 
 const Set<String> _kNonLatinTargets = {
-  'fa', 'ar', 'hi', 'zh', 'ko', 'ru', 'ja',
+  'fa', 'ar', 'hi', 'zh', 'ko', 'ru', 'ja', 'ckb',
 };
 
 // واژه‌های بزرگ‌حرفی که نامِ شخص نیستند و در زبانِ مقصد عوض می‌شوند
@@ -140,6 +140,7 @@ bool _namesKept(String src, String out, String to) {
 
 const Set<String> _kWorkerLangs = {
   'fa', 'en', 'it', 'hi', 'tr', 'ar', 'es', 'de', 'fr', 'zh', 'ko', 'ru', 'ja',
+  'ckb', 'pt', 'da',
 };
 
 /// صفِ ساده با سقفِ هم‌زمانی (به ترتیبِ ورود)

@@ -7,6 +7,7 @@ class TtsConfig {
     'fr': 'fr-FR', 'ar': 'ar-SA', 'tr': 'tr-TR', 'zh': 'zh-CN',
     'ru': 'ru-RU', 'it': 'it-IT', 'ko': 'ko-KR', 'ja': 'ja-JP',
     'hi': 'hi-IN', 'ga': 'ga-IE', 'uk': 'uk-UA',
+    'pt': 'pt-BR', 'da': 'da-DK', 'ckb': 'ckb-IQ',
   };
 
   static const Map<String, String> edgeVoice = {
@@ -18,6 +19,7 @@ class TtsConfig {
     'ko': 'ko-KR-SunHiNeural', 'ja': 'ja-JP-NanamiNeural',
     'hi': 'hi-IN-SwaraNeural', 'ga': 'ga-IE-OrlaNeural',
     'uk': 'uk-UA-PolinaNeural',
+    'pt': 'pt-BR-FranciscaNeural', 'da': 'da-DK-ChristelNeural',
   };
 
   /// 🎭 صدای مردِ Edge برای هر زبان (مکالمه: «می‌شنوی» = مرد)
@@ -30,6 +32,7 @@ class TtsConfig {
     'ko': 'ko-KR-InJoonNeural', 'ja': 'ja-JP-KeitaNeural',
     'hi': 'hi-IN-MadhurNeural', 'ga': 'ga-IE-ColmNeural',
     'uk': 'uk-UA-OstapNeural',
+    'pt': 'pt-BR-AntonioNeural', 'da': 'da-DK-JeppeNeural',
   };
 
   /// این دو زبان همیشه از مسیر آنلاین خونده می‌شن

@@ -737,7 +737,7 @@ class _SyncPlayScopeState extends ConsumerState<SyncPlayScope> {
           // همان متن: برای زبان‌های لاتین (مثلاً hotel ← es/de) ترجمه‌ی درست است و باید خوانده شود؛
           // برای فارسی/عربی یعنی ترجمه شکست خورده.
           if (r.toLowerCase() == src.toLowerCase() &&
-              (to == 'fa' || to == 'ar')) {
+              (to == 'fa' || to == 'ar' || to == 'ckb')) {
             return null;
           }
           return r;
@@ -891,7 +891,7 @@ class _SyncPlayScopeState extends ConsumerState<SyncPlayScope> {
               .timeout(timeout))
           .trim();
       if (r.isEmpty) return null;
-      if (r.toLowerCase() == src.toLowerCase() && (to == 'fa' || to == 'ar')) {
+      if (r.toLowerCase() == src.toLowerCase() && (to == 'fa' || to == 'ar' || to == 'ckb')) {
         return null;
       }
       return r;
@@ -1995,7 +1995,7 @@ class _DetachedReader {
               .timeout(timeout))
           .trim();
       if (r.isEmpty) return null;
-      if (r.toLowerCase() == src.toLowerCase() && (lang == 'fa' || lang == 'ar')) {
+      if (r.toLowerCase() == src.toLowerCase() && (lang == 'fa' || lang == 'ar' || lang == 'ckb')) {
         return null;
       }
       return r;

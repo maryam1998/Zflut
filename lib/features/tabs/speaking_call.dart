@@ -3956,7 +3956,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
 
   /// جمله‌ی تمرین: بدونِ کادر و دکمه‌ی اضافه، فقط خودِ جمله پایینِ ویدیو (تورِ برنامه توضیح می‌دهد).
   Widget _practiceLine(bool showTr, bool nativeRtl) {
-    final rtl = const {'ar', 'fa', 'he', 'ur'}.contains(widget.langCode);
+    final rtl = const {'ar', 'fa', 'he', 'ur', 'ckb'}.contains(widget.langCode);
     // اگر CC روشن است، ترجمه‌ی جمله‌ی راهنما هم زیرش نشان داده می‌شود
     final tr = (_cc &&
             showTr &&
@@ -4010,7 +4010,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                               : widget.langCode,
                           align: TextAlign.center,
                           dir: (wordMode
-                                  ? const {'ar', 'fa', 'he', 'ur'}
+                                  ? const {'ar', 'fa', 'he', 'ur', 'ckb'}
                                       .contains(_listenLcFor(_practiceTarget))
                                   : rtl)
                               ? TextDirection.rtl
@@ -4445,7 +4445,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
 
   Widget _endedView(AppThemeColorsExt c) {
     final native = _nativeCode;
-    final nativeRtl = const ['fa', 'ar', 'he', 'ur'].contains(native);
+    final nativeRtl = const ['fa', 'ar', 'he', 'ur', 'ckb'].contains(native);
     final canTr = native.isNotEmpty && native != widget.langCode;
     final showEndTr = canTr && _endCc;
     if (showEndTr) {
@@ -7105,7 +7105,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
         }
         final base = widget.persona.colorValue;
         final native = _nativeCode;
-        final nativeRtl = const ['fa', 'ar', 'he', 'ur'].contains(native);
+        final nativeRtl = const ['fa', 'ar', 'he', 'ur', 'ckb'].contains(native);
         final showTr = native.isNotEmpty &&
             (native != widget.langCode || widget.isExample != null);
         final canPlay = _phase == _Phase.speaking ||
@@ -7206,7 +7206,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
           return const ColoredBox(color: Colors.black);
         }
         final native = _nativeCode;
-        final nativeRtl = const ['fa', 'ar', 'he', 'ur'].contains(native);
+        final nativeRtl = const ['fa', 'ar', 'he', 'ur', 'ckb'].contains(native);
         final showTr = native.isNotEmpty &&
             (native != widget.langCode || widget.isExample != null);
         final rec = _phase == _Phase.recording;
@@ -7387,7 +7387,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     }
     if (_cc) WidgetsBinding.instance.addPostFrameCallback((_) => _prefetchTr());
     final native = _nativeCode;
-    final nativeRtl = const ['fa', 'ar', 'he', 'ur'].contains(native);
+    final nativeRtl = const ['fa', 'ar', 'he', 'ur', 'ckb'].contains(native);
     // 📝 تمرینِ لغات (⇄): زبانِ پنل می‌تواند با زبانِ مادری یکی باشد ولی جمله‌ی مثال انگلیسی است
     final showTr = native.isNotEmpty &&
         (native != widget.langCode || widget.isExample != null);

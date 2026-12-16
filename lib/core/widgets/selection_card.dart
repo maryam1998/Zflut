@@ -191,7 +191,7 @@ String _abbr(String code) {
 }
 
 bool _isLatinLang(String code) =>
-    !const {'fa', 'ar', 'ru', 'hi', 'zh', 'ja', 'ko'}.contains(code);
+    !const {'fa', 'ar', 'ckb', 'ru', 'hi', 'zh', 'ja', 'ko'}.contains(code);
 
 // ═══════════════════════════════════════════════════════════════════
 // باز کردن کارت (Overlay) — فقط یک کارت در هر لحظه
@@ -1383,7 +1383,7 @@ String guessTextLang(String text, String fallback) {
   }
   final best = [ar, lat, cyr, han, dev].fold<int>(0, (a, b) => b > a ? b : a);
   if (best == 0) return fallback;
-  if (ar == best) return const {'fa', 'ar', 'ur'}.contains(fallback) ? fallback : 'fa';
+  if (ar == best) return const {'fa', 'ar', 'ur', 'ckb'}.contains(fallback) ? fallback : 'fa';
   if (cyr == best) return 'ru';
   if (han == best) return 'zh';
   if (dev == best) return 'hi';

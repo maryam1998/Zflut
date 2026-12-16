@@ -33,9 +33,12 @@ const List<SupportedLanguage> kSupportedLanguages = [
   SupportedLanguage(code: 'zh', abbr: 'ZH', faLabel: 'چینی',      enLabel: 'Chinese',   dir: TextDirection.ltr),
   SupportedLanguage(code: 'ja', abbr: 'JA', faLabel: 'ژاپنی',     enLabel: 'Japanese',  dir: TextDirection.ltr),
   SupportedLanguage(code: 'ko', abbr: 'KO', faLabel: 'کره‌ای',    enLabel: 'Korean',    dir: TextDirection.ltr),
+  SupportedLanguage(code: 'ckb', abbr: 'KU', faLabel: 'کردی سورانی', enLabel: 'Kurdish (Sorani)', dir: TextDirection.rtl),
+  SupportedLanguage(code: 'pt', abbr: 'PT', faLabel: 'پرتغالی',   enLabel: 'Portuguese', dir: TextDirection.ltr),
+  SupportedLanguage(code: 'da', abbr: 'DA', faLabel: 'دانمارکی',  enLabel: 'Danish',    dir: TextDirection.ltr),
 ];
 
-const List<String> kRtlLangCodes = ['fa', 'ar'];
+const List<String> kRtlLangCodes = ['fa', 'ar', 'ckb'];
 
 TextDirection dirFor(String code) =>
     kRtlLangCodes.contains(code) ? TextDirection.rtl : TextDirection.ltr;

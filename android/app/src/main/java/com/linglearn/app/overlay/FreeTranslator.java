@@ -259,7 +259,7 @@ final class FreeTranslator {
 
     private static Pattern scriptOf(String lang) {
         switch (lang) {
-            case "fa": case "ar": return Pattern.compile("[\\u0600-\\u06FF]");
+            case "fa": case "ar": case "ckb": return Pattern.compile("[\\u0600-\\u06FF]");
             case "ru": return Pattern.compile("[\\u0400-\\u04FF]");
             case "zh": return Pattern.compile("[\\u4E00-\\u9FFF]");
             case "ja": return Pattern.compile("[\\u3040-\\u30FF\\u4E00-\\u9FFF]");

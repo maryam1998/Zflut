@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app.dart';
+import '../../../core/constants/supported_languages.dart' show langDisplayName;
 import '../../../core/providers/language_selection_provider.dart';
 import '../../../core/theme/app_theme_colors.dart';
 
@@ -38,6 +39,10 @@ class AccountHeader extends ConsumerWidget {
         case 'ru': return L.lang_name_ru;
         case 'tr': return L.lang_name_tr;
         case 'zh': return L.lang_name_zh;
+        case 'ckb':
+        case 'pt':
+        case 'da':
+          return langDisplayName(context, code);
       }
       return code.toUpperCase();
     }

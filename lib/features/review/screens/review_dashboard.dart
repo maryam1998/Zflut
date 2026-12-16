@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/constants/app_languages.dart';
+import '../../../core/constants/supported_languages.dart' show dirFor;
 import '../../../core/constants/level_colors.dart';
 import '../../../core/providers/speech_provider.dart';
 import '../../../core/stats/listening_tracker.dart';
@@ -438,7 +438,7 @@ class _WordBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.appColors;
-    final langDir = kAppLanguages[item.langCode]?.dir ?? TextDirection.ltr;
+    final langDir = dirFor(item.langCode);
     final accent = level != null ? levelColor(level!) : c.teal;
 
     return GestureDetector(

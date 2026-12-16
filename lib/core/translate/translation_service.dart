@@ -47,7 +47,8 @@ const Map<String, String> _englishNames = {
   'fa': 'Persian', 'en': 'English', 'it': 'Italian', 'hi': 'Hindi',
   'tr': 'Turkish', 'ar': 'Arabic', 'es': 'Spanish', 'de': 'German',
   'fr': 'French', 'zh': 'Chinese', 'ko': 'Korean', 'ru': 'Russian',
-  'ja': 'Japanese',
+  'ja': 'Japanese', 'ckb': 'Central Kurdish (Sorani, Arabic script)',
+  'pt': 'Portuguese', 'da': 'Danish',
 };
 
 String englishLangName(String code) => _englishNames[code] ?? code;
@@ -56,6 +57,7 @@ String englishLangName(String code) => _englishNames[code] ?? code;
 final Map<String, RegExp> _scriptRegex = {
   'fa': RegExp(r'[\u0600-\u06FF]'),
   'ar': RegExp(r'[\u0600-\u06FF]'),
+  'ckb': RegExp(r'[\u0600-\u06FF]'),
   'ru': RegExp(r'[\u0400-\u04FF]'),
   'zh': RegExp(r'[\u4E00-\u9FFF]'),
   'ja': RegExp(r'[\u3040-\u30FF\u4E00-\u9FFF]'),
@@ -82,7 +84,7 @@ bool textMatchesScript(String text, String lang) {
   return re.hasMatch(text);
 }
 
-const Set<String> _latinLangs = {'en', 'es', 'de', 'fr', 'it', 'tr'};
+const Set<String> _latinLangs = {'en', 'es', 'de', 'fr', 'it', 'tr', 'pt', 'da'};
 
 final RegExp _foreignScriptRe = RegExp(
     r'[\u0400-\u04FF\u0590-\u05FF\u0600-\u06FF\u0900-\u097F\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]');
@@ -272,7 +274,7 @@ bool looksLikelyMistranslated(
 // ═══════════════════════════════════════════════════════════════════
 const Set<String> _deepNonLatin = {
   'fa', 'ar', 'ur', 'he', 'ru', 'uk', 'bg', 'el', 'hi', 'bn', 'th', 'zh',
-  'ja', 'ko',
+  'ja', 'ko', 'ckb',
 };
 const Set<String> _deepCjk = {'zh', 'ja', 'ko', 'th'};
 

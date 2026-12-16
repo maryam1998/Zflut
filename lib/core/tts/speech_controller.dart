@@ -322,6 +322,7 @@ class SpeechController extends StateNotifier<SpeechState> {
     if (bestN / total < 0.6) return code;
     switch (best) {
       case 'arabic':
+        if (code == 'ckb') return 'ckb';
         return persian > 0 ? 'fa' : 'ar';
       case 'latin':
         return 'en';

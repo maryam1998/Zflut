@@ -28,7 +28,7 @@ const String _zw = '\uE000';
 
 const Set<String> _spaceless = {'zh', 'ja', 'ko', 'th'};
 const Set<String> _romance = {'es', 'pt', 'it', 'fr', 'ca', 'gl', 'ro'};
-const Set<String> _rtlScript = {'fa', 'ur', 'ar'};
+const Set<String> _rtlScript = {'fa', 'ur', 'ar', 'ckb'};
 
 const Map<String, String> _acc = {
   'á': 'a', 'à': 'a', 'â': 'a', 'ä': 'a', 'ã': 'a', 'å': 'a',

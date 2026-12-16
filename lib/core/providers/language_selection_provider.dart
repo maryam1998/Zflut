@@ -144,6 +144,9 @@ String langFaName(String code) {
     case 'zh': return 'چینی';
     case 'ja': return 'ژاپنی';
     case 'ko': return 'کره‌ای';
+    case 'ckb': return 'کردی سورانی';
+    case 'pt': return 'پرتغالی';
+    case 'da': return 'دانمارکی';
     default:   return code.toUpperCase();
   }
 }

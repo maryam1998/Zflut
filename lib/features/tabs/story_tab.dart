@@ -512,7 +512,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
       // محاوره‌ای فارسی گاهی همان متن را برمی‌گرداند.
       final hasArabicScript = RegExp(r'[\u0600-\u06FF]').hasMatch(raw);
       final guessedSrc =
-          (hasArabicScript && lang != 'ar' && lang != 'fa') ? 'fa' : 'auto';
+          (hasArabicScript && lang != 'ar' && lang != 'fa' && lang != 'ckb') ? 'fa' : 'auto';
       // ✅ فقط سرویس‌های ترجمه (آفلاین ML Kit + مترجم‌های آنلاین)؛ بدونِ بازبین/AI
       // (aiSettings عمداً null است تا هیچ مرحله‌ی AI اجرا نشود).
       var t = (await svc.translate(
@@ -569,7 +569,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     final lang = _noteLang;
     setState(() => _noteBusy = true);
     final hasArabicScript = RegExp(r'[\u0600-\u06FF]').hasMatch(raw);
-    final from = (hasArabicScript && lang != 'ar' && lang != 'fa') ? 'fa' : 'auto';
+    final from = (hasArabicScript && lang != 'ar' && lang != 'fa' && lang != 'ckb') ? 'fa' : 'auto';
     var nw = old;
     try {
       nw = (await reviewedTranslate(
@@ -699,7 +699,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
       final raw = await ref.read(translationServiceProvider).callAI(
             prompt: prompt,
             // زبان‌های غیرلاتین (فارسی/عربی/چینی/…) توکنِ بیشتری لازم دارند
-            maxTokens: ((const {'fa', 'ar', 'ru', 'hi', 'zh', 'ja', 'ko'}
+            maxTokens: ((const {'fa', 'ar', 'ckb', 'ru', 'hi', 'zh', 'ja', 'ko'}
                             .contains(lang))
                         ? ln.tokens * 1.6
                         : ln.tokens.toDouble())
@@ -1769,10 +1769,10 @@ class _StoryTabState extends ConsumerState<StoryTab> {
       pageImage: base,
       blocks: blocks,
       translations: trs,
-      rtl: const {'fa', 'ar', 'ur', 'he'}.contains(target),
+      rtl: const {'fa', 'ar', 'ur', 'he', 'ckb'}.contains(target),
       // جهتِ مبدأ و مقصد فرق دارد (مثلاً انگلیسی ← فارسی): ستون‌ها هم آینه می‌شوند
-      mirror: const {'fa', 'ar', 'ur', 'he'}.contains(target) !=
-          const {'fa', 'ar', 'ur', 'he'}.contains(pageLang),
+      mirror: const {'fa', 'ar', 'ur', 'he', 'ckb'}.contains(target) !=
+          const {'fa', 'ar', 'ur', 'he', 'ckb'}.contains(pageLang),
       baseStyle: style,
     );
   }
@@ -2849,7 +2849,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
           : ((_pdfViewLang != null && targets.contains(_pdfViewLang))
               ? _pdfViewLang!
               : targets.first);
-      const rtlLangs = {'fa', 'ar', 'ur', 'he'};
+      const rtlLangs = {'fa', 'ar', 'ur', 'he', 'ckb'};
       final paras = _chunkParas(text)
           .split(RegExp(r'\n\s*\n'))
           .map((e) => e.trim())

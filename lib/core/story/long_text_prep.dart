@@ -82,7 +82,10 @@ String detectTextLang(String text, String fallback) {
   final mx = [arabic, cyr, deva, kana, hangul, cjk, latin]
       .reduce((a, b) => a > b ? a : b);
   if (mx == 0) return fallback;
-  if (mx == arabic) return persian > 0 ? 'fa' : 'ar';
+  if (mx == arabic) {
+    if (RegExp(r'[ڵڕێ]').hasMatch(text)) return 'ckb'; // حروفِ ویژه‌ی سورانی
+    return persian > 0 ? 'fa' : 'ar';
+  }
   if (mx == cyr) return 'ru';
   if (mx == deva) return 'hi';
   if (mx == kana) return 'ja';

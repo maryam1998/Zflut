@@ -188,6 +188,8 @@ public class BubbleService extends Service {
         LANG_NAMES.put("pt", "Portuguese");
         LANG_NAMES.put("ur", "Urdu");
         LANG_NAMES.put("nl", "Dutch");
+        LANG_NAMES.put("da", "Danish");
+        LANG_NAMES.put("ckb", "Central Kurdish (Sorani, Arabic script)");
 
         LOCALE_TAGS.put("fa", "fa-IR");
         LOCALE_TAGS.put("en", "en-US");
@@ -205,6 +207,8 @@ public class BubbleService extends Service {
         LOCALE_TAGS.put("pt", "pt-BR");
         LOCALE_TAGS.put("ur", "ur-PK");
         LOCALE_TAGS.put("nl", "nl-NL");
+        LOCALE_TAGS.put("da", "da-DK");
+        LOCALE_TAGS.put("ckb", "ckb-IQ");
     }
 
     public static void saveLangs(Context ctx, String target, String source) {
@@ -2358,9 +2362,9 @@ public class BubbleService extends Service {
     }
 
     // ───────── 🌐 انتخابِ زبانِ ترجمه از داخلِ خودِ کادر (بدونِ رفتن به اپ) ─────────
-    private static final String[] PICK_LANGS = {"en", "es", "de", "fr", "fa", "it", "ar", "tr", "ru", "hi", "zh", "ja", "ko"};
-    private static final String[] PICK_LANGS_FA = {"انگلیسی", "اسپانیایی", "آلمانی", "فرانسوی", "فارسی", "ایتالیایی", "عربی", "ترکی", "روسی", "هندی", "چینی", "ژاپنی", "کره‌ای"};
-    private static final String[] PICK_LANGS_EN = {"English", "Spanish", "German", "French", "Persian", "Italian", "Arabic", "Turkish", "Russian", "Hindi", "Chinese", "Japanese", "Korean"};
+    private static final String[] PICK_LANGS = {"en", "es", "de", "fr", "fa", "it", "ar", "tr", "ru", "hi", "zh", "ja", "ko", "ckb", "pt", "da"};
+    private static final String[] PICK_LANGS_FA = {"انگلیسی", "اسپانیایی", "آلمانی", "فرانسوی", "فارسی", "ایتالیایی", "عربی", "ترکی", "روسی", "هندی", "چینی", "ژاپنی", "کره‌ای", "کردی سورانی", "پرتغالی", "دانمارکی"};
+    private static final String[] PICK_LANGS_EN = {"English", "Spanish", "German", "French", "Persian", "Italian", "Arabic", "Turkish", "Russian", "Hindi", "Chinese", "Japanese", "Korean", "Kurdish", "Portuguese", "Danish"};
     private LinearLayout langRow;
     private final ArrayList<TextView> langChips = new ArrayList<>();
 

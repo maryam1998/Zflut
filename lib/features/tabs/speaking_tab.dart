@@ -204,6 +204,36 @@ const Map<String, List<String>> _kLocalOpeners = {
     '오늘 재미있는 일 있었어요?',
     '안녕하세요! 잘 지냈어요?',
   ],
+  'ckb': [
+    'سڵاو! چۆنیت؟',
+    'چ هەواڵێک هەیە؟',
+    'ئێستا خەریکی چیت؟',
+    'ڕۆژەکەت چۆن بوو؟',
+    'ئەم ماوەیە خەریکی چی بوویت؟',
+    'هەفتەکەت چۆن دەڕوات؟',
+    'ئەمڕۆ شتێکی خۆشت کرد؟',
+    'سڵاو! هەموو شتێک باشە؟',
+  ],
+  'pt': [
+    'Olá! Como você está?',
+    'Quais são as novidades?',
+    'O que você está fazendo agora?',
+    'Como foi o seu dia?',
+    'O que você tem feito ultimamente?',
+    'Como está sendo a sua semana?',
+    'Fez alguma coisa divertida hoje?',
+    'Oi! Tudo bem?',
+  ],
+  'da': [
+    'Hej! Hvordan har du det?',
+    'Er der noget nyt?',
+    'Hvad laver du lige nu?',
+    'Hvordan har din dag været?',
+    'Hvad har du lavet på det seneste?',
+    'Hvordan går din uge?',
+    'Har du lavet noget sjovt i dag?',
+    'Hej! Går det godt?',
+  ],
 };
 
 /// 💬 جمله‌های آماده‌ی شروعِ چت برای هر شخصیت (انگلیسی؛ به زبانِ تمرین ترجمه و کش می‌شوند).
@@ -2328,10 +2358,11 @@ Now respond to: "$sentence"
   Future<_Reply> _coachReply(
       String text, List<_Msg> history, String lang) async {
     final native = ref.read(languageSelectionProvider).native;
-    final writtenInNative = (native == 'fa' || native == 'ar') &&
+    final writtenInNative = (native == 'fa' || native == 'ar' || native == 'ckb') &&
         native != lang &&
         lang != 'fa' &&
         lang != 'ar' &&
+        lang != 'ckb' &&
         isMostlyArabicScript(text);
 
     if (writtenInNative) {
@@ -2850,7 +2881,8 @@ Now respond to: "$sentence"
     final ai = ref.read(aiSettingsProvider);
     final from = (isMostlyArabicScript(src) &&
             _chatLang != 'fa' &&
-            _chatLang != 'ar')
+            _chatLang != 'ar' &&
+            _chatLang != 'ckb')
         ? 'auto'
         : _chatLang;
     // 🔗 همان ترجمه‌ی زیرِ پیام (کشِ ترجمه‌های اصلی/اصلاح‌شده؛ خط‌به‌خط مثلِ چیپِ ترجمه)

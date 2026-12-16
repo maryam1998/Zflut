@@ -17,7 +17,7 @@
 import { verifySessionToken } from "./auth.js";
 import { isPro } from "./usage.js";
 
-const LANGS = new Set(["fa", "en", "it", "hi", "tr", "ar", "es", "de", "fr", "zh", "ko", "ru", "ja"]);
+const LANGS = new Set(["fa", "en", "it", "hi", "tr", "ar", "es", "de", "fr", "zh", "ko", "ru", "ja", "ckb", "pt", "da"]);
 const MAX_TEXT = 300;      // مثلِ سقفِ /api/translate-text: متنِ بلندِ کاربر وارد کشِ مشترک نمی‌شود
 const MAX_TRANSLATION = 1200;
 const MAX_BATCH = 40;
