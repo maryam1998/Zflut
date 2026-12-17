@@ -34,6 +34,9 @@ import '../../core/router/back_handlers.dart';
 import '../../core/storage/local_storage.dart'
     show sharedPrefsProvider, localStorageProvider;
 import '../../core/tts/voice_slots.dart';
+import '../../core/tts/speech_state.dart';
+import '../../core/providers/speech_provider.dart';
+import '../../core/player_sync/player_sync_provider.dart';
 import '../../core/theme/app_theme_colors.dart';
 import '../../core/widgets/level_chips.dart';
 import '../../core/widgets/range_card.dart';
@@ -142,10 +145,24 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
               return null;
             }
 
-            next[lang] = (
-              male: prefOf('male') ?? def.male,
-              female: prefOf('female') ?? def.female,
-            );
+            // انتخابِ مخصوصِ هر بخش مقدم است؛ بعد صدای مرد/زن
+            final roleA = prefOf('a'), roleB = prefOf('b');
+            var a = roleA ?? prefOf('male') ?? def.male;
+            var b = roleB ?? prefOf('female') ?? def.female;
+            // بخشی که انتخابِ مستقل ندارد نباید هم‌صدای بخشِ دیگر شود
+            String? otherThan(String id) {
+              for (final v in nextIds[lang]!) {
+                if (v != id) return v;
+              }
+              return id;
+            }
+
+            if (a != null && a == b) {
+              if (roleA != null && roleB == null) b = otherThan(a);
+              if (roleB != null && roleA == null) a = otherThan(a);
+            }
+            next[lang] = (male: a, female: b);
+            VoiceSlots.current[lang] = (a: a, b: b);
           } catch (_) {}
         }
         if (!mounted) return;
@@ -267,6 +284,28 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
     // جنسیتِ هیچ‌کدام معلوم نیست: زن = صدای فعال، مرد = صدای بعدی
     if (male) return ids.length > 1 ? ids[1] : null;
     return ids.first;
+  }
+
+  void _onVoiceChoice() => unawaited(_loadVoices());
+
+  /// 🎭 بخشِ در حالِ پخش ('a' / 'b') — برای پخشِ کلی (دکمه‌ی ▶ پلیر)
+  void _trackRole(SpeechState s) {
+    if (VoiceSlots.rolePinned || s.key == null) return;
+    String? id;
+    final adhoc = ref.read(adhocSyncProvider);
+    if (adhoc != null && adhoc.key == s.key) {
+      id = adhoc.active.id;
+    } else {
+      for (final t in ref.read(playerSyncProvider).tracks.values) {
+        if (t.key != s.key) continue;
+        for (final sp in t.spans) {
+          if (s.charOffset >= sp.start) id = sp.id;
+        }
+      }
+    }
+    if (id != null && RegExp(r'^[ab]\d+$').hasMatch(id)) {
+      VoiceSlots.lastRole = id[0];
+    }
   }
 
   String? _voiceForTrans(String itemId, String lang) => _voiceFor(itemId, lang);
@@ -585,6 +624,7 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
     // دکمه‌ی «بازگشت» گوشی: اول از موضوعِ بازشده به لیستِ موضوع‌ها برمی‌گردد؛
     // اگر لیست باز بود، کار را به AppShell می‌سپارد (خروج از برنامه).
     BackHandlers.add(_onSystemBack);
+    VoiceSlots.changes.addListener(_onVoiceChoice);
     unawaited(_loadVoices()); // 🎭 صدای مرد/زن برای متنِ اصلی و زبان‌های هدر
     if (NativeBridge.instance.isSupported) {
       _dlSub = NativeBridge.instance
@@ -622,6 +662,7 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
     SpotlightTour.convCloseTopic.removeListener(_onTourClose);
     BackHandlers.remove(_onSystemBack);
     _dlSub?.cancel();
+    VoiceSlots.changes.removeListener(_onVoiceChoice);
     _gridScroll.dispose();
     _searchCtrl.dispose();
     super.dispose();
@@ -661,6 +702,7 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
   @override
   Widget build(BuildContext context) {
     ref.listen(languageSelectionProvider, (_, __) => unawaited(_loadVoices()));
+    ref.listen<SpeechState>(speechControllerProvider, (_, s) => _trackRole(s));
     ref.listen<PlaybackOrigin?>(tabRestoreProvider, (prev, next) {
       if (next != null) _applyRestore(next);
     });

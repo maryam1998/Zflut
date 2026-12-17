@@ -668,7 +668,17 @@ class _TtsPackRowState extends State<TtsPackRow> {
     }
     // 🎭 انتخابِ کاربر همین‌جا (بدونِ وابستگی به حالتِ تست/دانلود) برای جنسیتِ همان صدا ثبت می‌شود
     // تا آواتارهای تمرین/لایو (و تب مکالمات) همین صدا را بخوانند.
-    if (ok) _recordGenderFor(id);
+    if (ok) {
+      _recordGenderFor(id);
+      // 🎭 و برای همان بخشی که کاربر آخر شنیده («می‌شنوی» / «می‌گی»)
+      if (mounted) {
+        VoiceSlots.recordRole(
+            ProviderScope.containerOf(context, listen: false)
+                .read(localStorageProvider),
+            widget.code,
+            id);
+      }
+    }
     await _loadVoices();
     await _refresh();
   }

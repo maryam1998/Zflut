@@ -20,6 +20,7 @@ import '../tts/native_tts_bridge.dart';
 import '../tts/sentence_splitter.dart';
 import '../tts/speech_controller.dart' show SpeechController;
 import '../tts/speech_state.dart';
+import '../tts/voice_slots.dart';
 import 'card_translation.dart';
 import 'examples_registry.dart';
 import 'playback_origin.dart';
@@ -422,9 +423,22 @@ class _SyncPlayScopeState extends ConsumerState<SyncPlayScope> {
         _trVoiceLang != null) {
       return vt(_trVoiceItem!, _trVoiceLang!);
     }
-    if (vf == null) return null;
     final track = _notifier.mainTrackForKey(key);
-    if (track == null) return null;
+    if (track == null) {
+      // 🎭 🔊 یا ▶ روی ترجمه: همان صدای بخشِ آن آیتم، با مدلِ زبانِ ترجمه
+      if (vt == null || key == null) return null;
+      for (final t in sync.tracks.values) {
+        if (t.key != key) continue;
+        final s = t.spanAt(start);
+        return s == null ? null : vt(s.id, t.code);
+      }
+      final adhoc = ref.read(adhocSyncProvider);
+      if (adhoc != null && adhoc.key == key) {
+        return vt(adhoc.active.id, adhoc.active.code);
+      }
+      return null;
+    }
+    if (vf == null) return null;
     final sp = track.spanAt(start);
     return sp == null ? null : vf(sp.id);
   }
@@ -1656,6 +1670,12 @@ Future<void> syncSpeak(WidgetRef ref, String code, String id, String text) async
   final track = ref.read(playerSyncProvider).tracks[code];
   final span = track?.byId[id];
 
+  // 🎭 کاربر 🔊 این خط را زد → انتخابِ صدای بعدی در تنظیمات مالِ همین بخش است
+  if (RegExp(r'^[ab]\d+$').hasMatch(id)) {
+    VoiceSlots.lastRole = id[0];
+    VoiceSlots.rolePinned = true;
+  }
+
   if (track == null || span == null) {
     await ctrl.toggle(text, code);
     return;
@@ -1727,6 +1747,7 @@ Future<bool> syncPlayMainTrack(WidgetRef ref) async {
 ///  • وگرنه → کلِ متنِ صفحه‌ی فعلی از اول
 /// false = در این صفحه متنی برای خواندن نیست.
 Future<bool> syncPlayPause(WidgetRef ref) async {
+  VoiceSlots.rolePinned = false; // ▶ کلی: بخش = همان خطی که در حالِ پخش است
   final st = ref.read(speechControllerProvider);
   final ctrl = ref.read(speechControllerProvider.notifier);
   final tracks = ref.read(playerSyncProvider).tracks;
