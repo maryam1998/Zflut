@@ -1,26 +1,31 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/auth/worker_auth.dart';
+import '../../../core/sync/cloud_sync.dart';
+import '../../auth/providers/auth_provider.dart';
+import '../../../core/book/book_disk.dart';
 import '../../../core/theme/app_theme_colors.dart';
 
 // ═══════════════════════════════════════════════════════════════════
 // 🔒 وضعیتِ اکانت + دستگاه‌های متصل + «خروج از همه‌ی دستگاه‌ها» (با کدِ ایمیل)
 // فقط وقتی کاربر واردِ حساب شده در تنظیمات نمایش داده می‌شود.
 // ═══════════════════════════════════════════════════════════════════
-class DevicesSection extends StatefulWidget {
+class DevicesSection extends ConsumerStatefulWidget {
   const DevicesSection({super.key});
 
   @override
-  State<DevicesSection> createState() => _DevicesSectionState();
+  ConsumerState<DevicesSection> createState() => _DevicesSectionState();
 }
 
-class _DevicesSectionState extends State<DevicesSection> {
+class _DevicesSectionState extends ConsumerState<DevicesSection> {
   Map<String, dynamic>? _data;
   bool _loading = true;
   bool _busy = false;
+  String _leaving = ''; // شناسه‌ی دستگاهی که در حالِ خروج است
 
   bool get _fa => Localizations.localeOf(context).languageCode == 'fa';
   String _t(String fa, String en) => _fa ? fa : en;
@@ -171,6 +176,151 @@ class _DevicesSectionState extends State<DevicesSection> {
     }
   }
 
+  Future<bool> _confirm(String title, String body) async {
+    final rose = context.appColors.rose;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => Directionality(
+        textDirection: _fa ? TextDirection.rtl : TextDirection.ltr,
+        child: AlertDialog(
+          title: Text(title),
+          content: Text(body),
+          actions: [
+            TextButton(
+                onPressed: () => Navigator.pop(ctx, false),
+                child: Text(_t('انصراف', 'Cancel'))),
+            TextButton(
+                onPressed: () => Navigator.pop(ctx, true),
+                child: Text(_t('خروج', 'Log out'),
+                    style: TextStyle(color: rose))),
+          ],
+        ),
+      ),
+    );
+    return ok == true;
+  }
+
+  Future<void> _logoutDevice(Map d) async {
+    final id = '${d['id'] ?? ''}';
+    if (id.isEmpty || _busy || _leaving.isNotEmpty) return;
+    final current = d['current'] == true;
+    final yes = await _confirm(
+        _t('خروج دستگاه', 'Log out device'),
+        current
+            ? _t('از حساب روی همین دستگاه خارج می‌شوی؟',
+                'Log out of your account on this device?')
+            : _t('«${_name(d)}» از حساب خارج شود؟',
+                'Log out "${_name(d)}"?'));
+    if (!yes || !mounted) return;
+    setState(() => _leaving = id);
+    if (current) {
+      // همان مراحلِ «خروج از حساب»
+      try {
+        await ref
+            .read(cloudSyncProvider)
+            .push()
+            .timeout(const Duration(seconds: 8));
+      } catch (_) {}
+      try {
+        await WorkerAuth.releaseThisDevice();
+      } catch (_) {}
+      try {
+        await ref.read(authRepositoryProvider).signOut();
+      } catch (_) {}
+      try {
+        await createBookDisk().clearAll();
+      } catch (_) {}
+      if (mounted) Navigator.pop(context);
+      return;
+    }
+    final ok = await WorkerAuth.revokeDevice(id);
+    if (!mounted) return;
+    if (ok) {
+      await _load();
+    } else {
+      _snack(_t('انجام نشد؛ دوباره امتحان کن.', 'Failed — please try again.'));
+    }
+    if (mounted) setState(() => _leaving = '');
+  }
+
+  Widget _deviceTile(Map x, bool canLogout) {
+    final c = context.appColors;
+    final current = x['current'] == true;
+    final seen = x['last_seen'] is num ? _ago(x['last_seen'] as num) : '—';
+    return Container(
+      margin: const EdgeInsets.only(top: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
+      decoration: BoxDecoration(
+        color: current ? c.goldSoft : Colors.transparent,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: c.cardBorder),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 32,
+            height: 32,
+            decoration: BoxDecoration(
+              color: c.teal.withOpacity(0.12),
+              shape: BoxShape.circle,
+            ),
+            child:
+                Icon(_icon('${x['type'] ?? ''}'), size: 17, color: c.teal),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(_name(x),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                        color: c.ink,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700)),
+                Text(
+                  current
+                      ? _t('این دستگاه • فعال', 'This device • active')
+                      : '${_t('آخرین فعالیت', 'Last active')}: $seen',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                      color: current ? c.teal : c.inkSoft, fontSize: 10.5),
+                ),
+              ],
+            ),
+          ),
+          if (canLogout) ...[
+            const SizedBox(width: 6),
+            OutlinedButton(
+              onPressed: _busy || _leaving.isNotEmpty
+                  ? null
+                  : () => _logoutDevice(x),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: c.rose,
+                side: BorderSide(color: c.rose.withOpacity(0.45)),
+                shape: const StadiumBorder(),
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                minimumSize: const Size(0, 28),
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              ),
+              child: _leaving == '${x['id']}'
+                  ? SizedBox(
+                      width: 12,
+                      height: 12,
+                      child: CircularProgressIndicator(
+                          strokeWidth: 1.6, color: c.rose))
+                  : Text(_t('خروج', 'Log out'),
+                      style: const TextStyle(
+                          fontSize: 11, fontWeight: FontWeight.w700)),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = context.appColors;
@@ -213,9 +363,29 @@ class _DevicesSectionState extends State<DevicesSection> {
             ],
           ),
           const SizedBox(height: 8),
-          Text(_t('دستگاه‌های متصل', 'Connected devices'),
-              style: TextStyle(color: c.inkSoft, fontSize: 11.5)),
-          const SizedBox(height: 4),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                    '${_t('نشست‌های فعال', 'Active sessions')}${devices.isEmpty ? '' : ' (${devices.length})'}',
+                    style: TextStyle(color: c.inkSoft, fontSize: 11.5)),
+              ),
+              InkWell(
+                borderRadius: BorderRadius.circular(20),
+                onTap: _loading
+                    ? null
+                    : () {
+                        setState(() => _loading = true);
+                        unawaited(_load());
+                      },
+                child: Padding(
+                  padding: const EdgeInsets.all(4),
+                  child:
+                      Icon(Icons.refresh_rounded, size: 16, color: c.inkSoft),
+                ),
+              ),
+            ],
+          ),
           if (_loading)
             const Padding(
               padding: EdgeInsets.symmetric(vertical: 8),
@@ -232,39 +402,7 @@ class _DevicesSectionState extends State<DevicesSection> {
             Text(_t('—', '—'), style: TextStyle(color: c.inkSoft, fontSize: 11.5))
           else
             for (final x in devices)
-              if (x is Map)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 3),
-                  child: Row(
-                    children: [
-                      Icon(_icon('${x['type'] ?? ''}'), size: 18, color: c.teal),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              _name(x) +
-                                  (x['current'] == true
-                                      ? ' · ${_t('این دستگاه', 'this device')}'
-                                      : ''),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                  color: c.ink,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w700),
-                            ),
-                            Text(
-                              '${_t('آخرین بازدید', 'Last seen')}: ${x['last_seen'] is num ? _ago(x['last_seen'] as num) : '—'}',
-                              style: TextStyle(color: c.inkSoft, fontSize: 10.5),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+              if (x is Map) _deviceTile(x, modeOn),
           if (modeOn) ...[
             const SizedBox(height: 8),
             GestureDetector(

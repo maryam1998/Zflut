@@ -5,7 +5,7 @@
 
 import { handleTranscribe } from "./transcribe.js";
 import { handleWordExample } from "./examples.js";
-import { authGate, handleSession, verifySessionToken, handleDevices, handleDevicesLogoutAll, handleDevicesLogout } from "./auth.js";
+import { authGate, handleSession, verifySessionToken, handleDevices, handleDevicesLogoutAll, handleDevicesLogout, handleDevicesRevoke } from "./auth.js";
 import { handleUsage, featureOf, aiMissGate } from "./usage.js";
 import { handleContent } from "./content.js";
 import { recordUsage, handleAdminReport, handleAdminCredits } from "./metrics.js";
@@ -78,6 +78,9 @@ export default {
     }
     if (url.pathname === "/api/devices/logout" && request.method === "POST") {
       return handleDevicesLogout(request, env, CORS_HEADERS);
+    }
+    if (url.pathname === "/api/devices/revoke" && request.method === "POST") {
+      return handleDevicesRevoke(request, env, CORS_HEADERS);
     }
     if (url.pathname === "/api/devices/logout-all" && request.method === "POST") {
       return handleDevicesLogoutAll(request, env, CORS_HEADERS);

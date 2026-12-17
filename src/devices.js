@@ -281,6 +281,28 @@ export async function handleLogoutThis(env, cors, sess) {
   return jsonResp({ ok: true }, 200, cors);
 }
 
+/** POST /api/devices/revoke { device_id } — خروجِ یک دستگاهِ دیگرِ همین حساب (با X-App-Token) */
+export async function handleRevokeDevice(request, env, cors, sess) {
+  if (deviceMode(env) !== "on" || !env.TR_DB) return jsonResp({ error: "not enabled" }, 403, cors);
+  let body = {};
+  try { body = await request.json(); } catch { /* ignore */ }
+  const did = cleanDeviceId(body && body.device_id);
+  if (!did) return jsonResp({ error: "bad device" }, 400, cors);
+  try {
+    await ensureTables(env);
+    // فقط دستگاه‌های خودِ همین کاربر (user_id از توکنِ امضاشده)
+    await env.TR_DB.prepare(
+      "UPDATE devices SET revoked = 1 WHERE user_id = ?1 AND device_id = ?2"
+    ).bind(sess.sub, did).run();
+    await logEvent(env, sess.sub, did, "revoke", `by ${sess.did || "-"}`);
+    activeCache.delete(`${sess.sub}:${did}`);
+  } catch (e) {
+    console.error("[device] revoke failed", String(e));
+    return jsonResp({ error: "failed" }, 500, cors);
+  }
+  return jsonResp({ ok: true }, 200, cors);
+}
+
 function jwtClaims(token) {
   try {
     const b = String(token).split(".")[1].replace(/-/g, "+").replace(/_/g, "/");

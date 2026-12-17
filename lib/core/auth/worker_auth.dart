@@ -184,6 +184,27 @@ class WorkerAuth {
     return null;
   }
 
+  /// خروجِ یک دستگاهِ دیگرِ همین حساب (POST /api/devices/revoke).
+  static Future<bool> revokeDevice(String deviceId) async {
+    try {
+      await ensureFresh();
+      final res = await Dio().post<dynamic>(
+        '${TtsConfig.backendUrl}/api/devices/revoke',
+        data: {'device_id': deviceId},
+        options: Options(
+          headers: headers,
+          sendTimeout: const Duration(seconds: 10),
+          receiveTimeout: const Duration(seconds: 10),
+          validateStatus: (_) => true,
+        ),
+      );
+      return res.statusCode == 200;
+    } catch (e) {
+      debugPrint('WorkerAuth.revokeDevice: $e');
+      return false;
+    }
+  }
+
   /// «خروج از همه‌ی دستگاه‌ها» — [accessToken] باید تازه با کدِ ایمیل گرفته شده باشد.
   static Future<bool> logoutAllDevices(String accessToken) async {
     try {

@@ -18,7 +18,7 @@
 // ---------------------------------------------------------------------------
 
 import { featureGate, isPro, isVipEmail } from "./usage.js";
-import { cleanDeviceId, deviceActive, deviceMode, legacyAllowed, registerDevice, handleDevicesList, handleLogoutAll, handleLogoutThis } from "./devices.js";
+import { cleanDeviceId, deviceActive, deviceMode, legacyAllowed, registerDevice, handleDevicesList, handleLogoutAll, handleLogoutThis, handleRevokeDevice } from "./devices.js";
 
 const enc = new TextEncoder();
 const SESSION_TTL_SEC = 14 * 24 * 3600;
@@ -239,6 +239,13 @@ export async function handleDevicesLogout(request, env, cors) {
   const p = await verifySessionToken(env, request.headers.get("X-App-Token"));
   if (!p) return jsonResp({ error: "login required" }, 401, cors);
   return handleLogoutThis(env, cors, p);
+}
+
+/** POST /api/devices/revoke — خروجِ یک دستگاهِ دیگر */
+export async function handleDevicesRevoke(request, env, cors) {
+  const p = await verifySessionToken(env, request.headers.get("X-App-Token"));
+  if (!p) return jsonResp({ error: "login required" }, 401, cors);
+  return handleRevokeDevice(request, env, cors, p);
 }
 
 /** POST /api/devices/logout-all (با کدِ ایمیل) */
