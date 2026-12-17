@@ -27,6 +27,10 @@ import '../../core/neural/neural_dates.dart'
     show faDigits, gregorianToJalali, kPersianMonths, kPersianMonthsLatin;
 import '../../core/providers/app_prefs_provider.dart';
 import '_hope_panel.dart';
+import '../../core/router/back_handlers.dart';
+import '../story/story_topic.dart' show StoryCardInfo;
+import '../story/story_topic_cards.dart';
+import 'grammar_topic.dart';
 
 /// تب «گرامر» — هم‌شکل GrammarPanel در Hope.
 /// حالتِ خالی: عنوان + توضیح + «هنوز نکته‌ی گرامری‌ای ذخیره نکردی...»
@@ -41,13 +45,56 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
   String? _expanded;
   bool _selectMode = false;
   final Set<String> _selected = {};
+  // 🗂 مسیرِ کارت‌ها: اول زبان، بعد موضوع (null = هنوز انتخاب نشده)
+  String? _lang;
+  String? _topic;
 
   static const String _kSampleSeedKey = 'zflut_free_grammar_samples_v1';
 
   @override
   void initState() {
     super.initState();
+    BackHandlers.add(_handleBack);
     WidgetsBinding.instance.addPostFrameCallback((_) => _seedFreeSamples());
+  }
+
+  @override
+  void dispose() {
+    BackHandlers.remove(_handleBack);
+    super.dispose();
+  }
+
+  bool _handleBack() {
+    if (!mounted) return false;
+    if (_selectMode) {
+      _exitSelect();
+      return true;
+    }
+    if (_lang == null) return false;
+    _up();
+    return true;
+  }
+
+  void _up() => setState(() {
+        if (_topic != null) {
+          _topic = null;
+        } else {
+          _lang = null;
+        }
+        _expanded = null;
+        _selectMode = false;
+        _selected.clear();
+      });
+
+  Future<void> _changeTopic(GrammarNote note) async {
+    final custom = {
+      for (final n in ref.read(grammarNotesProvider))
+        if (n.topic.startsWith('c:')) n.topic,
+    };
+    final picked = await pickStoryTopic(context, custom,
+        keys: kGrammarCards.keys, info: grammarCardInfo);
+    if (picked == null || !mounted) return;
+    ref.read(grammarNotesProvider.notifier).setTopic(note.id, picked);
   }
 
   /// 🎁 کاربر رایگان (و فقط یک‌بار، وقتی هنوز هیچ یادداشتی ندارد): دو نمونه پرسش‌وپاسخ
@@ -190,9 +237,33 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
     final notes = ref.watch(grammarNotesProvider);
     final savedWords = ref.watch(savedWordsProvider);
 
+    // 🗂 زبان → موضوع → یادداشت‌ها (اگر کارتِ باز خالی شد، یک مرحله برمی‌گردیم)
+    final ui = Localizations.localeOf(context).languageCode;
+    final langCounts = <String, int>{};
+    for (final n in notes) {
+      langCounts[n.langCode] = (langCounts[n.langCode] ?? 0) + 1;
+    }
+    final lang = langCounts.containsKey(_lang) ? _lang : null;
+    final keys = {
+      for (final n in notes)
+        if (n.langCode == lang) n.id: grammarCardKey(n),
+    };
+    final topicCounts = <String, int>{};
+    for (final k in keys.values) {
+      topicCounts[k] = (topicCounts[k] ?? 0) + 1;
+    }
+    final topic = topicCounts.containsKey(_topic) ? _topic : null;
+    final listed = topic == null
+        ? const <GrammarNote>[]
+        : [for (final n in notes) if (keys[n.id] == topic) n];
+    StoryCardInfo langInfo(String code) {
+      final name = langDisplayName(context, code);
+      return StoryCardInfo('🌐', name, name, 0xFF1B8578);
+    }
+
     // گروه‌بندی بر اساس روز (جدیدترین اول)
     final groups = <String, List<GrammarNote>>{};
-    for (final n in notes) {
+    for (final n in listed) {
       groups.putIfAbsent(_dayKey(n.savedAt), () => []).add(n);
     }
     final labels = groups.keys.toList()..sort((a, b) => b.compareTo(a));
@@ -204,7 +275,32 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
       children: [
         if (notes.isEmpty)
           HopeEmptyText(context.l10n.grammar_empty_notes),
-        if (notes.isNotEmpty && !_selectMode)
+        if (lang != null)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              onPressed: _up,
+              icon: const Icon(Icons.arrow_back, size: 18),
+              label: Text(topic == null
+                  ? langDisplayName(context, lang)
+                  : '${langDisplayName(context, lang)} › ${grammarCardInfo(topic).label(ui)}'),
+            ),
+          ),
+        if (notes.isNotEmpty && lang == null)
+          StoryTopicGrid(
+            counts: langCounts,
+            info: langInfo,
+            order: (k) => langCounts.keys.toList().indexOf(k),
+            onOpen: (k) => setState(() => _lang = k),
+          ),
+        if (lang != null && topic == null)
+          StoryTopicGrid(
+            counts: topicCounts,
+            info: grammarCardInfo,
+            order: grammarCardOrder,
+            onOpen: (k) => setState(() => _topic = k),
+          ),
+        if (topic != null && !_selectMode)
           Align(
             alignment: AlignmentDirectional.centerEnd,
             child: HopeTextAction(
@@ -214,7 +310,7 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
               onTap: () => setState(() => _selectMode = true),
             ),
           ),
-        if (notes.isNotEmpty && _selectMode)
+        if (topic != null && _selectMode)
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
             decoration: BoxDecoration(
@@ -247,7 +343,7 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
                       onTap: () => setState(() {
                         _selected
                           ..clear()
-                          ..addAll(notes.map((n) => n.id));
+                          ..addAll(listed.map((n) => n.id));
                       }),
                     ),
                     const SizedBox(width: 12),
@@ -319,6 +415,8 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: _NoteCard(
+                    key: ValueKey(n.id),
+                    onTopic: () => _changeTopic(n),
                     note: n,
                     timeLabel: _timeLabel(n.savedAt),
                     open: _expanded == n.id && !_selectMode,
@@ -367,8 +465,11 @@ class _NoteCard extends ConsumerStatefulWidget {
   final VoidCallback onTap;
   final VoidCallback onToggleSaved;
   final VoidCallback onDelete;
+  final VoidCallback onTopic;
 
   const _NoteCard({
+    super.key,
+    required this.onTopic,
     required this.note,
     required this.timeLabel,
     required this.open,
@@ -634,6 +735,14 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
                         ),
                       ),
                     ),
+                  GestureDetector(
+                    onTap: widget.onTopic,
+                    child: Padding(
+                      padding: const EdgeInsets.all(4),
+                      child: Icon(Icons.sell_outlined,
+                          size: 18, color: c.inkSoft),
+                    ),
+                  ),
                   GestureDetector(
                     onTap: widget.onDelete,
                     child: Padding(

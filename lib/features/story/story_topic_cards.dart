@@ -7,14 +7,22 @@ import 'story_topic.dart';
 class StoryTopicGrid extends StatelessWidget {
   final Map<String, int> counts;
   final ValueChanged<String> onOpen;
-  const StoryTopicGrid({super.key, required this.counts, required this.onOpen});
+  final StoryCardInfo Function(String) info;
+  final int Function(String) order;
+  const StoryTopicGrid({
+    super.key,
+    required this.counts,
+    required this.onOpen,
+    this.info = storyCardInfo,
+    this.order = storyCardOrder,
+  });
 
   @override
   Widget build(BuildContext context) {
     final c = context.appColors;
     final ui = Localizations.localeOf(context).languageCode;
     final keys = counts.keys.toList()
-      ..sort((a, b) => storyCardOrder(a).compareTo(storyCardOrder(b)));
+      ..sort((a, b) => order(a).compareTo(order(b)));
     return LayoutBuilder(builder: (_, box) {
       final w = (box.maxWidth - 10) / 2;
       return Wrap(
@@ -41,13 +49,13 @@ class StoryTopicGrid extends StatelessWidget {
                         CircleAvatar(
                           radius: 24,
                           backgroundColor:
-                              Color(storyCardInfo(k).color).withOpacity(0.14),
-                          child: Text(storyCardInfo(k).emoji,
+                              Color(info(k).color).withOpacity(0.14),
+                          child: Text(info(k).emoji,
                               style: const TextStyle(fontSize: 24)),
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          storyCardInfo(k).label(ui),
+                          info(k).label(ui),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
@@ -73,7 +81,11 @@ class StoryTopicGrid extends StatelessWidget {
 /// انتخابِ موضوعِ یک داستان یا ساختنِ موضوعِ تازه.
 /// خروجی: کلیدِ کارت، '' = تشخیصِ خودکار، null = انصراف.
 Future<String?> pickStoryTopic(
-    BuildContext context, Set<String> customKeys) async {
+  BuildContext context,
+  Set<String> customKeys, {
+  Iterable<String>? keys,
+  StoryCardInfo Function(String) info = storyCardInfo,
+}) async {
   final ui = Localizations.localeOf(context).languageCode;
   final rtl = ui == 'fa' || ui == 'ar';
   final name = TextEditingController();
@@ -97,10 +109,10 @@ Future<String?> pickStoryTopic(
                     label: Text(rtl ? '✨ خودکار' : '✨ Auto'),
                     onPressed: () => Navigator.pop(ctx, ''),
                   ),
-                  for (final k in [...customKeys, ...kStoryTopicCards.keys])
+                  for (final k in [...customKeys, ...keys ?? kStoryTopicCards.keys])
                     ActionChip(
                       label: Text(
-                          '${storyCardInfo(k).emoji} ${storyCardInfo(k).label(ui)}'),
+                          '${info(k).emoji} ${info(k).label(ui)}'),
                       onPressed: () => Navigator.pop(ctx, k),
                     ),
                 ],

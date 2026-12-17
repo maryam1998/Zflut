@@ -29,6 +29,9 @@ class GrammarNote {
   /// پرسش‌وپاسخ‌های همین یادداشت (مثل `thread` در Hope)
   final List<GrammarThreadItem> thread;
 
+  /// موضوعی که کاربر خودش برای کارتِ موضوعی انتخاب کرده (خالی = خودکار)
+  final String topic;
+
   const GrammarNote({
     required this.id,
     required this.word,
@@ -37,9 +40,11 @@ class GrammarNote {
     required this.langCode,
     required this.savedAt,
     this.thread = const <GrammarThreadItem>[],
+    this.topic = '',
   });
 
-  GrammarNote copyWith({List<GrammarThreadItem>? thread}) => GrammarNote(
+  GrammarNote copyWith({List<GrammarThreadItem>? thread, String? topic}) =>
+      GrammarNote(
         id: id,
         word: word,
         sentence: sentence,
@@ -47,6 +52,7 @@ class GrammarNote {
         langCode: langCode,
         savedAt: savedAt,
         thread: thread ?? this.thread,
+        topic: topic ?? this.topic,
       );
 
   Map<String, dynamic> toJson() => {
@@ -57,6 +63,7 @@ class GrammarNote {
         'langCode': langCode,
         'savedAt': savedAt.toIso8601String(),
         'thread': thread.map((t) => t.toJson()).toList(),
+        if (topic.isNotEmpty) 'topic': topic,
       };
 
   factory GrammarNote.fromJson(Map<String, dynamic> json) => GrammarNote(
@@ -66,6 +73,7 @@ class GrammarNote {
         markdown: json['markdown'],
         langCode: json['langCode'],
         savedAt: DateTime.parse(json['savedAt']),
+        topic: (json['topic'] ?? '').toString(),
         thread: (json['thread'] is List)
             ? (json['thread'] as List)
                 .whereType<Map>()

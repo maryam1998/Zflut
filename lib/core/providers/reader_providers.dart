@@ -158,6 +158,10 @@ class GrammarNotesNotifier extends StateNotifier<List<GrammarNote>> {
 
   void removeNote(String id) => _set(state.where((n) => n.id != id).toList());
 
+  void setTopic(String id, String topic) => _set([
+        for (final n in state) n.id == id ? n.copyWith(topic: topic) : n,
+      ]);
+
   /// یک پرسش‌وپاسخ را به رشته‌ی همان یادداشت اضافه می‌کند (فوراً ذخیره می‌شود).
   /// ویرایش/رفرشِ یک پرسش: از ایندکسِ [index] به بعد حذف و با [item] جایگزین می‌شود.
   void replaceThreadFrom(String id, int index, GrammarThreadItem item) {
