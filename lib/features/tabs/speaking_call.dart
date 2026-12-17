@@ -23,6 +23,7 @@ import '../../core/models/text_prefs.dart';
 import '../../core/constants/app_fonts.dart';
 import '../../core/providers/language_selection_provider.dart';
 import '../../core/providers/translation_provider.dart';
+import '../../core/translate/direct_ai_translate.dart';
 import '../../core/translate/in_text_translation.dart';
 import '../../core/translate/local_romanizer.dart' show LocalRomanizer;
 import '../../core/widgets/roman_line.dart' show romanLangFor;
@@ -4123,8 +4124,18 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
         final h = (await host(txt, native))?.trim() ?? '';
         if (h.isNotEmpty) return h;
       }
-      // 🔗 هم تمرین (practice) هم لایو با AI: همان ترجمه‌ی داخلِ متن (کشِ ترجمه‌های اصلی/اصلاح‌شده/قفل‌شده با ↻)؛
-      // ویدیو کال مترجمِ جداگانه ندارد.
+      // 🎯 تماسِ زنده با AI: مثلِ تب مکالمه «AI مستقیم» (کشِ نهایی/قفل‌شده ← کشِ مشترک ← DeepSeek).
+      // جواب با نشانه‌ی نهایی کش می‌شود تا تاریخچه همین را بخواند و دوباره هزینه نشود.
+      r = (await directAiTranslate(
+        svc: ref.read(translationServiceProvider),
+        ai: ref.read(aiSettingsProvider),
+        text: txt,
+        from: widget.langCode,
+        to: native,
+      ))
+          .trim();
+      if (r.isNotEmpty) return r;
+      // AI جواب نداد (مثلاً آفلاین): مسیرِ قبلیِ رایگان
       r = decodeHtmlEntities((await inTextTranslate(
         svc: ref.read(translationServiceProvider),
         ai: ref.read(aiSettingsProvider),

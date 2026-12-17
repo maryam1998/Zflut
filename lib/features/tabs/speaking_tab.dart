@@ -3524,6 +3524,7 @@ Now respond to: "$sentence"
           lang: src,
           langsToShow: langs,
           compact: true,
+          aiFirst: true, // 🎯 ترجمه‌ی نهایی‌شده‌ی تماسِ زنده را از کش می‌خواند (بدونِ هزینه‌ی دوباره‌ی AI)
         ),
         indent: isAi ? 0 : 16,
       ));
