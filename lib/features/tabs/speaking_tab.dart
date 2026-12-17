@@ -41,6 +41,7 @@ import '../../core/practice/video_practice.dart' show VideoPractice;
 import '../../core/widgets/roman_line.dart' show RomanLine;
 import '../../core/widgets/sync_item_card.dart' show SyncItemCard;
 import 'speaking_call.dart';
+import 'history_dialogue_scope.dart';
 
 // ═══════════════════════════════════════════════════════════════════
 // تب «تمرین مکالمه» — هم‌شکل SpeakingPractice.jsx در Hope
@@ -3431,9 +3432,22 @@ Now respond to: "$sentence"
         indent: isAi ? 0 : 16,
       ));
     }
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: kids,
+    // 🎭 🔊 و ▶ پلیر: کلِ مکالمه دو صدایی خوانده شود
+    return HistoryDialogueScope(
+      lines: [
+        for (var i = 0; i < groups.length; i++)
+          (
+            id: 'ptb-$_sessionId-$i',
+            text: groups[i].value,
+            isAi: groups[i].key != 'user',
+          ),
+      ],
+      lang: src,
+      aiGender: _persona.voiceGender,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: kids,
+      ),
     );
   }
 
