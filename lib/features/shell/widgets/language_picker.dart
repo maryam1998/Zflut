@@ -166,7 +166,8 @@ class _DragRow extends StatelessWidget {
     final c = context.appColors;
 
     return SizedBox(
-      height: 40,
+      // دایره‌ی ۴۰ (با کادر) + فاصله + کدِ زبان + جا برای هاله
+      height: 66,
       child: ReorderableListView.builder(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 11),
@@ -181,8 +182,6 @@ class _DragRow extends StatelessWidget {
                 scale: 1.0 + (animation.value * 0.12),
                 child: Material(
                   color: Colors.transparent,
-                  elevation: 8,
-                  shape: const StadiumBorder(),
                   child: child,
                 ),
               );
@@ -194,7 +193,8 @@ class _DragRow extends StatelessWidget {
           final active = selectedCodes.contains(lang.code);
           return Padding(
             key: ValueKey('circle-${lang.code}'),
-            padding: const EdgeInsetsDirectional.only(end: 8),
+            // ۱۱ + دو حاشیه‌ی ۲ پیکسلی = ۱۵ پیکسل فاصله بین پرچم‌ها
+            padding: const EdgeInsetsDirectional.only(end: 11),
             child: Center(
               child: _CircleItem(
               index: i,
@@ -218,7 +218,7 @@ class _CircleItem extends StatelessWidget {
   final String code;
   final String abbr;
   final bool active;
-  final dynamic c;
+  final AppThemeColorsExt c;
   final VoidCallback onTap;
 
   const _CircleItem({
@@ -230,55 +230,98 @@ class _CircleItem extends StatelessWidget {
     required this.onTap,
   });
 
+  static const double _flagSize = 36;
+  static const double _ringWidth = 2;
+  static const double _outerSize = _flagSize + _ringWidth * 2;
+  static const Duration _duration = Duration(milliseconds: 180);
+
   @override
   Widget build(BuildContext context) {
     return _QuickDragStartListener(
       index: index,
-      child: GestureDetector(
-        onTap: onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          height: 32,
-          padding: const EdgeInsetsDirectional.only(start: 10, end: 4),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(999),
-            color: active ? c.gold : c.headerText.withOpacity(0.04),
-            border: Border.all(
-              color: active ? c.gold : c.headerText.withOpacity(0.35),
-              width: active ? 1.5 : 1,
-            ),
-            boxShadow: active
-                ? [
-                    BoxShadow(
-                      color: c.gold.withOpacity(0.4),
-                      blurRadius: 7,
-                      spreadRadius: 0.5,
-                    ),
-                  ]
-                : null,
-          ),
-          alignment: Alignment.center,
-          child: Row(
+      child: Semantics(
+        button: true,
+        selected: active,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: Column(
             mainAxisSize: MainAxisSize.min,
-            textDirection: TextDirection.ltr,
             children: [
-              Text(
-                abbr,
-                style: TextStyle(
-                  color: active ? c.headerTo : c.headerText,
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.3,
+              SizedBox(
+                width: _outerSize,
+                height: _outerSize,
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    // کادرِ طلایی + هاله (جای آن همیشه رزرو است تا ردیف تکان نخورد)
+                    Positioned.fill(
+                      child: AnimatedContainer(
+                        duration: _duration,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: active ? c.gold : Colors.transparent,
+                            width: _ringWidth,
+                          ),
+                          boxShadow: active
+                              ? [
+                                  BoxShadow(
+                                    color: c.gold.withOpacity(0.4),
+                                    blurRadius: 8,
+                                    offset: const Offset(0, 2),
+                                  ),
+                                ]
+                              : null,
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      left: _ringWidth,
+                      top: _ringWidth,
+                      child: LangFlag(code: code, size: _flagSize),
+                    ),
+                    // تیک: نسبت به لبه‌ی پرچم top: -2 و right: -2
+                    if (active)
+                      Positioned(
+                        top: _ringWidth - 2,
+                        right: _ringWidth - 2,
+                        child: Container(
+                          width: 14,
+                          height: 14,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: c.gold,
+                          ),
+                          // حاشیه روی پس‌زمینه کشیده می‌شود تا آیکون ۱۰ پیکسلی جا شود
+                          foregroundDecoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            border: Border.all(color: c.headerFrom, width: 1.5),
+                          ),
+                          alignment: Alignment.center,
+                          child: Icon(
+                            Icons.check_rounded,
+                            size: 10,
+                            color: c.headerTo,
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
               ),
-              const SizedBox(width: 6),
-              LangFlag(
-                code: code,
-                size: 22,
-                ringColor: active
-                    ? Colors.white.withOpacity(0.9)
-                    : const Color(0x2E000000),
-                ringWidth: active ? 1.0 : 0.8,
+              // ۳ + حاشیه‌ی ۲ پیکسلی = ۵ پیکسل فاصله از پرچم
+              const SizedBox(height: 3),
+              MediaQuery.withClampedTextScaling(
+                maxScaleFactor: 1.2,
+                child: Text(
+                  abbr,
+                  style: TextStyle(
+                    color: active ? c.gold : c.headerText,
+                    fontSize: 11,
+                    height: 1.2,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
               ),
             ],
           ),
