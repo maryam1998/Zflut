@@ -661,7 +661,20 @@ class _Session {
 final ValueNotifier<int> _histTick = ValueNotifier<int>(0);
 
 class _HistoryStore {
+  static String? _cacheRaw;
+  static List<_Session> _cache = const [];
+
+  /// فقط وقتی داده‌ی ذخیره‌شده عوض شده باشد دوباره تجزیه می‌شود.
   static List<_Session> load(LocalStorage ls) {
+    final str = ls.readString(_kHistKey);
+    if (str == null || str != _cacheRaw) {
+      _cache = _parse(ls);
+      _cacheRaw = str;
+    }
+    return List.of(_cache);
+  }
+
+  static List<_Session> _parse(LocalStorage ls) {
     final raw = ls.readJson(_kHistKey)['sessions'];
     final out = <_Session>[];
     if (raw is List) {
@@ -679,7 +692,7 @@ class _HistoryStore {
   }
 
   static _Session? find(LocalStorage ls, String id) {
-    for (final x in load(ls)) {
+    for (final x in _parse(ls)) {
       if (x.id == id) return x;
     }
     return null;
@@ -817,6 +830,62 @@ class _SpeakingTabState extends ConsumerState<SpeakingTab> {
   }
 }
 
+/// ⚡ انتهای بخشِ ساخته‌شده؛ وقتی نزدیکِ صفحه شد [onNear] بخشِ بعدی را می‌خواهد.
+class _NearEnd extends StatefulWidget {
+  final VoidCallback onNear;
+  const _NearEnd({required this.onNear});
+
+  @override
+  State<_NearEnd> createState() => _NearEndState();
+}
+
+class _NearEndState extends State<_NearEnd> {
+  ScrollPosition? _pos;
+  bool _queued = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _pos?.removeListener(_check);
+    _pos = Scrollable.maybeOf(context)?.position;
+    _pos?.addListener(_check);
+    _check();
+  }
+
+  @override
+  void didUpdateWidget(covariant _NearEnd old) {
+    super.didUpdateWidget(old);
+    _check();
+  }
+
+  @override
+  void dispose() {
+    _pos?.removeListener(_check);
+    super.dispose();
+  }
+
+  void _check() {
+    if (_queued) return;
+    _queued = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _queued = false;
+      if (!mounted || !TickerMode.of(context)) return;
+      final box = context.findRenderObject();
+      if (box is! RenderBox || !box.attached) return;
+      final top = box.localToGlobal(Offset.zero).dy;
+      if (top < MediaQuery.of(context).size.height + 500) widget.onNear();
+    });
+    WidgetsBinding.instance.scheduleFrame();
+  }
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Icon(Icons.more_horiz,
+            size: 20, color: context.appColors.inkSoft),
+      );
+}
+
 // ═══════════════════════════════════════════════════════════════════
 // لیستِ تاریخچه — گروه‌بندی بر اساس روز (مثل گرامر)، جدیدترین اول.
 // باز کردنِ هر مکالمه = همان چتِ کامل (ادامه، ویرایش، حذفِ پیام).
@@ -833,6 +902,8 @@ class _HistoryListState extends ConsumerState<_HistoryList> {
   bool _selectMode = false;
   final Set<String> _selected = {};
   String? _topic; // کارتِ بازشده (null = صفحه‌ی کارت‌ها)
+  static const int _kCardPage = 12;
+  int _shownCards = _kCardPage; // ⚡ کارت‌ها با اسکرول اضافه می‌شوند
 
   @override
   void initState() {
@@ -859,6 +930,7 @@ class _HistoryListState extends ConsumerState<_HistoryList> {
 
   void _closeTopic() => setState(() {
         _topic = null;
+        _shownCards = _kCardPage;
         _expanded = null;
         _selectMode = false;
         _selected.clear();
@@ -974,6 +1046,16 @@ class _HistoryListState extends ConsumerState<_HistoryList> {
         }
         final labels = groups.keys.toList()..sort((a, b) => b.compareTo(a));
 
+        // فقط [_shownCards] کارتِ اول ساخته می‌شود
+        var room = _shownCards;
+        final visible = <String, List<_Session>>{};
+        for (final label in labels) {
+          if (room <= 0) break;
+          final part = groups[label]!.take(room).toList();
+          visible[label] = part;
+          room -= part.length;
+        }
+
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -1000,7 +1082,10 @@ class _HistoryListState extends ConsumerState<_HistoryList> {
                 },
                 info: _chatCardInfo,
                 order: _chatCardOrder,
-                onOpen: (k) => setState(() => _topic = k),
+                onOpen: (k) => setState(() {
+                  _topic = k;
+                  _shownCards = _kCardPage;
+                }),
               ),
             if (topic != null)
               Align(
@@ -1080,7 +1165,7 @@ class _HistoryListState extends ConsumerState<_HistoryList> {
                   ],
                 ),
               ),
-            for (final label in labels)
+            for (final label in visible.keys)
               Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -1125,13 +1210,17 @@ class _HistoryListState extends ConsumerState<_HistoryList> {
                       ],
                     ),
                   ),
-                  for (final x in groups[label]!)
+                  for (final x in visible[label]!)
                     Padding(
                       key: ValueKey('hist-card-${x.id}'),
                       padding: const EdgeInsets.only(bottom: 8),
                       child: _card(c, x),
                     ),
                 ],
+              ),
+            if (listed.length > _shownCards)
+              _NearEnd(
+                onNear: () => setState(() => _shownCards += _kCardPage),
               ),
           ],
         );
@@ -1295,6 +1384,9 @@ class _ChatPane extends ConsumerStatefulWidget {
 }
 
 class _ChatPaneState extends ConsumerState<_ChatPane> {
+  static const int _kMsgPage = 10;
+  int _shownMsgs = _kMsgPage; // ⚡ فقط در چتِ باز‌شده‌ی تاریخچه
+
   final _input = TextEditingController();
   final _scroll = ScrollController();
   final _editCtrl = TextEditingController();
@@ -1819,6 +1911,10 @@ class _ChatPaneState extends ConsumerState<_ChatPane> {
   void _scrollDown() {
     // ویدیو کال: صفحه باید ثابت بماند (اسکرولِ خودکار نداریم)
     if (_callMode && !_embedded) return;
+    // رفتن به آخرِ گفتگو → همه‌ی پیام‌ها باید ساخته شوند
+    if (_embedded && _shownMsgs < _messages.length && mounted) {
+      setState(() => _shownMsgs = _messages.length);
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final ctx = _lastMsgKey.currentContext;
@@ -4091,13 +4187,22 @@ Now respond to: "$sentence"
             child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              for (var i = 0; i < _messages.length; i++) ...[
+              for (var i = 0;
+                  i < _messages.length && (!_embedded || i < _shownMsgs);
+                  i++) ...[
                 if (i == _messages.length - 1)
                   SizedBox.shrink(key: _lastMsgKey),
                 Padding(
                   key: ValueKey('chat-msg-$i'),
                   padding: const EdgeInsets.only(bottom: 10),
                   child: _messageRow(i, _messages[i], maxW, c),
+                ),
+              ],
+              if (_embedded && _messages.length > _shownMsgs) ...[
+                // دکمه‌ی «برو به آخرین پیام» تا وقتی همه ساخته نشده‌اند هم کار کند
+                SizedBox.shrink(key: _lastMsgKey),
+                _NearEnd(
+                  onNear: () => setState(() => _shownMsgs += _kMsgPage),
                 ),
               ],
               if (_loading)
