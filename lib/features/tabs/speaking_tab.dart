@@ -32,6 +32,9 @@ import '../../core/neural/neural_dates.dart'
     show faDigits, gregorianToJalali, kPersianMonths, kPersianMonthsLatin;
 import '../../core/providers/app_prefs_provider.dart';
 import '_hope_panel.dart';
+import '../../core/router/back_handlers.dart';
+import '../story/story_topic.dart';
+import '../story/story_topic_cards.dart';
 import 'ai_demo_sheet.dart';
 import '../../core/practice/practice_follow.dart' show KeepAliveCall;
 import '../../core/practice/video_practice.dart' show VideoPractice;
@@ -596,6 +599,9 @@ class _Session {
   /// عنوانِ نمایشی (برای جلسه‌های برچسب‌دار = عنوانِ ویدیو).
   final String title;
 
+  /// موضوعی که کاربر خودش برای کارتِ موضوعی انتخاب کرده (خالی = خودکار)
+  final String topic;
+
   const _Session({
     required this.id,
     required this.lang,
@@ -603,7 +609,18 @@ class _Session {
     required this.messages,
     this.tag = '',
     this.title = '',
+    this.topic = '',
   });
+
+  _Session withTopic(String t) => _Session(
+        id: id,
+        lang: lang,
+        updatedAt: updatedAt,
+        messages: messages,
+        tag: tag,
+        title: title,
+        topic: t,
+      );
 
   Map<String, dynamic> toJson() => {
         'id': id,
@@ -612,6 +629,7 @@ class _Session {
         'messages': messages.map((m) => m.toJson()).toList(),
         if (tag.isNotEmpty) 'tag': tag,
         if (title.isNotEmpty) 'title': title,
+        if (topic.isNotEmpty) 'topic': topic,
       };
 
   static _Session? fromJson(Map<String, dynamic> j) {
@@ -633,6 +651,7 @@ class _Session {
       messages: msgs,
       tag: (j['tag'] ?? '').toString(),
       title: (j['title'] ?? '').toString(),
+      topic: (j['topic'] ?? '').toString(),
     );
   }
 }
@@ -672,9 +691,19 @@ class _HistoryStore {
   }
 
   static void upsert(LocalStorage ls, _Session s) {
-    final list = load(ls).where((x) => x.id != s.id).toList()..add(s);
+    final all = load(ls);
+    // ادامه‌دادنِ گفتگو موضوعِ دستیِ کاربر را پاک نکند
+    var next = s;
+    for (final x in all) {
+      if (x.id == s.id && next.topic.isEmpty) next = next.withTopic(x.topic);
+    }
+    final list = all.where((x) => x.id != s.id).toList()..add(next);
     _save(ls, list);
   }
+
+  static void setTopic(LocalStorage ls, String id, String topic) => _save(ls, [
+        for (final x in load(ls)) x.id == id ? x.withTopic(topic) : x,
+      ]);
 
   static void remove(LocalStorage ls, Iterable<String> ids) {
     final drop = ids.toSet();
@@ -692,6 +721,43 @@ String _sessionTitle(_Session s) {
     }
   }
   return '';
+}
+
+// 🗂 کارت‌های موضوعیِ تاریخچه — آفلاین و بدونِ AI
+const Map<String, StoryCardInfo> _kChatCards = {
+  'discuss': StoryCardInfo('🎬', 'بحثِ ویدیو', 'Video discussions', 0xFF7A5FA8),
+  'intro': StoryCardInfo('👋', 'آشنایی و احوال‌پرسی', 'Greetings', 0xFFD9752E),
+};
+
+StoryCardInfo _chatCardInfo(String key) => _kChatCards[key] ?? storyCardInfo(key);
+
+int _chatCardOrder(String key) =>
+    key == 'discuss' ? 5 : (key == 'intro' ? 6 : storyCardOrder(key));
+
+final Map<String, (DateTime, String)> _chatKeyCache = {};
+
+final RegExp _kGreetingRe = RegExp(
+    r'\b(hello|hi|hey|how are you|my name is|nice to meet|introduc\w*|hola|me llamo|cómo estás|hallo|wie geht|ich heiße|bonjour|je m.appelle|ciao|merhaba)\b|سلام|اسم من',
+    caseSensitive: false,
+    unicode: true);
+
+String _chatCardKey(_Session s) {
+  if (s.topic.isNotEmpty) return s.topic;
+  if (s.tag == 'discuss') return 'discuss';
+  final hit = _chatKeyCache[s.id];
+  if (hit != null && hit.$1 == s.updatedAt) return hit.$2;
+  String cut(String t) => t.length > 8000 ? t.substring(0, 8000) : t;
+  final mine =
+      cut(s.messages.where((m) => m.role == 'user').map((m) => m.text).join(' '));
+  final all = cut(s.messages.map((m) => m.text).join(' '));
+  var key = detectTopicFromText(
+    strong: s.lang == 'en' ? mine : '',
+    en: s.lang == 'en' ? all : '',
+    fa: all,
+  );
+  if (key == 'other' && _kGreetingRe.hasMatch(all)) key = 'intro';
+  _chatKeyCache[s.id] = (s.updatedAt, key);
+  return key;
 }
 
 // ═══════════════════════════════════════════════════════════════════
@@ -765,6 +831,50 @@ class _HistoryListState extends ConsumerState<_HistoryList> {
   String? _expanded;
   bool _selectMode = false;
   final Set<String> _selected = {};
+  String? _topic; // کارتِ بازشده (null = صفحه‌ی کارت‌ها)
+
+  @override
+  void initState() {
+    super.initState();
+    BackHandlers.add(_handleBack);
+  }
+
+  @override
+  void dispose() {
+    BackHandlers.remove(_handleBack);
+    super.dispose();
+  }
+
+  bool _handleBack() {
+    if (!mounted) return false;
+    if (_selectMode) {
+      _exitSelect();
+      return true;
+    }
+    if (_topic == null) return false;
+    _closeTopic();
+    return true;
+  }
+
+  void _closeTopic() => setState(() {
+        _topic = null;
+        _expanded = null;
+        _selectMode = false;
+        _selected.clear();
+      });
+
+  Future<void> _changeTopic(_Session x) async {
+    final ls = ref.read(localStorageProvider);
+    final custom = {
+      for (final s in _HistoryStore.load(ls))
+        if (s.topic.startsWith('c:')) s.topic,
+    };
+    final picked = await pickStoryTopic(context, custom,
+        keys: [..._kChatCards.keys, ...kStoryTopicCards.keys],
+        info: _chatCardInfo);
+    if (picked == null || !mounted) return;
+    _HistoryStore.setTopic(ls, x.id, picked);
+  }
 
   static String _two(int n) => n.toString().padLeft(2, '0');
   static String _dayKey(DateTime d) =>
@@ -847,8 +957,18 @@ class _HistoryListState extends ConsumerState<_HistoryList> {
       builder: (context, _, __) {
         final ls = ref.read(localStorageProvider);
         final sessions = _HistoryStore.load(ls);
+        final keys = {for (final x in sessions) x.id: _chatCardKey(x)};
+        final counts = <String, int>{};
+        for (final k in keys.values) {
+          counts[k] = (counts[k] ?? 0) + 1;
+        }
+        final topic = counts.containsKey(_topic) ? _topic : null;
+        final listed = topic == null
+            ? const <_Session>[]
+            : [for (final x in sessions) if (keys[x.id] == topic) x];
+        final ui = Localizations.localeOf(context).languageCode;
         final groups = <String, List<_Session>>{};
-        for (final x in sessions) {
+        for (final x in listed) {
           groups.putIfAbsent(_dayKey(x.updatedAt), () => []).add(x);
         }
         final labels = groups.keys.toList()..sort((a, b) => b.compareTo(a));
@@ -858,7 +978,24 @@ class _HistoryListState extends ConsumerState<_HistoryList> {
           children: [
             if (sessions.isEmpty)
               HopeEmptyText(context.l10n.speaking_history_empty),
-            if (sessions.isNotEmpty && !_selectMode)
+            if (sessions.isNotEmpty && topic == null)
+              StoryTopicGrid(
+                counts: counts,
+                info: _chatCardInfo,
+                order: _chatCardOrder,
+                onOpen: (k) => setState(() => _topic = k),
+              ),
+            if (topic != null)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton.icon(
+                  onPressed: _closeTopic,
+                  icon: const Icon(Icons.arrow_back, size: 18),
+                  label: Text(
+                      '${_chatCardInfo(topic).emoji} ${_chatCardInfo(topic).label(ui)} (${listed.length})'),
+                ),
+              ),
+            if (topic != null && !_selectMode)
               Align(
                 alignment: AlignmentDirectional.centerEnd,
                 child: HopeTextAction(
@@ -868,7 +1005,7 @@ class _HistoryListState extends ConsumerState<_HistoryList> {
                   onTap: () => setState(() => _selectMode = true),
                 ),
               ),
-            if (sessions.isNotEmpty && _selectMode)
+            if (topic != null && _selectMode)
               Container(
                 margin: const EdgeInsets.only(bottom: 8),
                 padding:
@@ -903,7 +1040,7 @@ class _HistoryListState extends ConsumerState<_HistoryList> {
                           onTap: () => setState(() {
                             _selected
                               ..clear()
-                              ..addAll(sessions.map((x) => x.id));
+                              ..addAll(listed.map((x) => x.id));
                           }),
                         ),
                         const SizedBox(width: 12),
@@ -1071,6 +1208,14 @@ class _HistoryListState extends ConsumerState<_HistoryList> {
                   ),
                 ),
                 if (!_selectMode) ...[
+                  GestureDetector(
+                    onTap: () => _changeTopic(x),
+                    child: Padding(
+                      padding: const EdgeInsets.all(4),
+                      child: Icon(Icons.sell_outlined,
+                          size: 18, color: c.inkSoft),
+                    ),
+                  ),
                   GestureDetector(
                     onTap: () {
                       if (_expanded == x.id) _expanded = null;

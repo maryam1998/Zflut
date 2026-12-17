@@ -147,7 +147,17 @@ String _detectTopic(SavedStory s) {
   en.write(cut((s.translations['en'] ?? const []).join(' ')));
   fa.write(cut((s.translations['fa'] ?? const []).join(' ')));
 
-  // هر کلمه‌ی متمایز یک امتیاز؛ کلمه‌های عنوان و کلمه‌های انتخابیِ کاربر سه امتیاز
+  return detectTopicFromText(
+    strong: '${s.title} ${s.words.join(' ')}',
+    en: en.toString(),
+    fa: '${s.title} $fa',
+  );
+}
+
+/// موضوعِ یک متن از روی کلمه‌ها. [strong] (عنوان، حرف‌های خودِ کاربر) سه برابر وزن دارد.
+String detectTopicFromText(
+    {required String strong, required String en, required String fa}) {
+  // هر کلمه‌ی متمایز یک امتیاز
   final score = <String, int>{};
   void add(String? t, int n) {
     if (t != null && t != 'other' && kStoryTopicCards.containsKey(t)) {
@@ -157,17 +167,16 @@ String _detectTopic(SavedStory s) {
 
   Iterable<String> tokens(String t) =>
       t.toLowerCase().split(RegExp(r"[^a-z']+")).where((w) => w.length > 2);
-  final strong = tokens('${s.title} ${s.words.join(' ')}').toSet();
-  for (final w in strong) {
+  final heavy = tokens(strong).toSet();
+  for (final w in heavy) {
     add(_enTopic(w), 3);
   }
-  for (final w in tokens(en.toString()).toSet().difference(strong)) {
+  for (final w in tokens(en).toSet().difference(heavy)) {
     add(_enTopic(w), 1);
   }
-  final faText = '${s.title} $fa';
   for (final e in _kFaWords.entries) {
     for (final w in e.value) {
-      if (faText.contains(w)) add(e.key, 2);
+      if (fa.contains(w)) add(e.key, 2);
     }
   }
 
