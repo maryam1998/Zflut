@@ -90,6 +90,7 @@ class PrimarySchoolView extends ConsumerWidget {
       listId: 'words_primary_${levels.join('_').toLowerCase()}',
       words: shown,
       gridMode: gridMode,
+      showViewToggle: !practice,
       hasAnyData: all.isNotEmpty,
       loading: async.isLoading,
       topSlot: const StageChipsBar(),

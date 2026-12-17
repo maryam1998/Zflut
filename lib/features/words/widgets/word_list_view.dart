@@ -20,6 +20,7 @@ import '../../../core/providers/words_filter_provider.dart';
 import '../../../core/theme/app_theme_colors.dart';
 import '../../../core/widgets/locked_words_card.dart';
 import '../../../core/widgets/range_card.dart';
+import '../../../core/widgets/card_view_toggle.dart';
 import '../../shell/widgets/shell_header.dart';
 import 'word_card.dart';
 
@@ -83,7 +84,11 @@ class WordListView extends ConsumerStatefulWidget {
   /// true = چیپ‌های سطحِ A1…C2 پنهان می‌شوند (مثلاً در نمای Primary School)
   final bool hideLevelChips;
 
+  /// false = زیرِ کادرِ جستجو دکمه‌ی نمای کارت‌ها نیاید
+  final bool showViewToggle;
+
   const WordListView({
+    this.showViewToggle = true,
     super.key,
     required this.listId,
     required this.words,
@@ -416,6 +421,14 @@ class _WordListViewState extends ConsumerState<WordListView> {
                       ),
                     ),
                   ),
+                  // 🗂️ نمای کارت‌ها (فقط وقتی شبکه‌ی دسته‌ها دیده می‌شود)
+                  if (widget.gridMode && widget.showViewToggle) ...[
+                    const SizedBox(height: 8),
+                    const Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: CardViewToggle(),
+                    ),
+                  ],
                 ],
               ),
             );

@@ -40,6 +40,7 @@ import '../../core/player_sync/player_sync_provider.dart';
 import '../../core/theme/app_theme_colors.dart';
 import '../../core/widgets/level_chips.dart';
 import '../../core/widgets/range_card.dart';
+import '../../core/widgets/card_view_toggle.dart';
 import '../../core/widgets/sync_item_card.dart';
 import '../alphabet/alphabet_entry_card.dart';
 import '../shell/widgets/shell_header.dart';
@@ -1019,6 +1020,7 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
               topicReadN.setMany(visible.map((t) => t.topic), true),
           onClear: () =>
               topicReadN.setMany(visible.map((t) => t.topic), false),
+          extraAction: const CardViewToggle(),
         ),
         const SizedBox(height: 14),
         if (lockSum != null && lockSum.locked > 0) ...[
