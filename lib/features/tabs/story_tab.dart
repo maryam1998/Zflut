@@ -4074,9 +4074,18 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     final link = _linkOf(s);
     final open = link == null && _openStoryId == s.id;
     final dateTime = _savedAtLabel(s.createdAt);
-    return HopeCard(
-      padding: const EdgeInsets.all(12),
-      radius: 14,
+    // ✅ خوانده‌شده → همان رنگِ کارت‌های موضوعیِ خوانده‌شده
+    return Consumer(
+      builder: (_, r, child) {
+        final read = watchTopicItemRead(r, 'story', s.id);
+        return HopeCard(
+          padding: const EdgeInsets.all(12),
+          radius: 14,
+          background: read ? c.surfaceRead : null,
+          borderColor: read ? const Color(0xFFE3D2A2) : null,
+          child: child!,
+        );
+      },
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

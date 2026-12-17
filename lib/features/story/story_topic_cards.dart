@@ -62,6 +62,10 @@ class _Tick extends StatelessWidget {
       );
 }
 
+/// آیا این آیتم «خوانده‌شده» (تیک‌خورده) است؟ با تغییرِ تیک دوباره ساخته می‌شود.
+bool watchTopicItemRead(WidgetRef ref, String scope, String id) =>
+    ref.watch(readIdsProvider(_seenList(scope)).select((s) => s.contains(id)));
+
 /// تیکِ هر آیتمِ داخلِ کارت (با لمس روشن/خاموش می‌شود)
 class TopicItemTick extends ConsumerWidget {
   final String scope;
