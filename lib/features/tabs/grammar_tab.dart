@@ -1,5 +1,4 @@
 import 'dart:async';
-import '../../core/widgets/near_end.dart';
 import '../../core/usage/free_limit.dart';
 import '../../core/usage/pro_status.dart';
 import '../../core/storage/local_storage.dart' show sharedPrefsProvider;
@@ -49,8 +48,6 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
   // 🗂 مسیرِ کارت‌ها: اول زبان، بعد موضوع (null = هنوز انتخاب نشده)
   String? _lang;
   String? _topic;
-  static const int _kCardPage = 12;
-  int _shownCards = _kCardPage; // ⚡ کارت‌ها با اسکرول اضافه می‌شوند
 
   static const String _kSampleSeedKey = 'zflut_free_grammar_samples_v1';
 
@@ -79,7 +76,6 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
   }
 
   void _up() => setState(() {
-        _shownCards = _kCardPage;
         if (_topic != null) {
           _topic = null;
         } else {
@@ -272,16 +268,6 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
     }
     final labels = groups.keys.toList()..sort((a, b) => b.compareTo(a));
 
-    // فقط [_shownCards] کارتِ اول ساخته می‌شود
-    var room = _shownCards;
-    final visible = <String, List<GrammarNote>>{};
-    for (final label in labels) {
-      if (room <= 0) break;
-      final part = groups[label]!.take(room).toList();
-      visible[label] = part;
-      room -= part.length;
-    }
-
     return HopePanel(
       contentDirection: uiContentDirection(context),
       title: context.l10n.grammar_title,
@@ -328,10 +314,7 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
             },
             info: grammarCardInfo,
             order: grammarCardOrder,
-            onOpen: (k) => setState(() {
-              _topic = k;
-              _shownCards = _kCardPage;
-            }),
+            onOpen: (k) => setState(() => _topic = k),
           ),
         if (topic != null && !_selectMode)
           Align(
@@ -399,7 +382,7 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
               ],
             ),
           ),
-        for (final label in visible.keys)
+        for (final label in labels)
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -444,7 +427,7 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
                   ],
                 ),
               ),
-              for (final n in visible[label]!)
+              for (final n in groups[label]!)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: _NoteCard(
@@ -489,8 +472,6 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
                 ),
             ],
           ),
-        if (listed.length > _shownCards)
-          NearEnd(onNear: () => setState(() => _shownCards += _kCardPage)),
       ],
     );
   }
@@ -533,8 +514,6 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
   String _failedQ = ''; // آخرین پرسشی که جوابش نیامد (برای «تلاش دوباره»)
   int? _failedIndex;
   int? _editIndex; // اگر null نباشد، ارسال = ویرایشِ همان پرسش
-  static const int _kTurnPage = 3;
-  int _shownTurns = _kTurnPage; // ⚡ پرسش‌وپاسخ‌ها هم دسته‌دسته ساخته می‌شوند
 
 
   final _editCtrl = TextEditingController();
@@ -563,12 +542,6 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
     if (i == null || q.isEmpty || _loading) return;
     setState(() => _editIndex = null);
     _ask(q, i);
-  }
-
-  @override
-  void didUpdateWidget(covariant _NoteCard old) {
-    super.didUpdateWidget(old);
-    if (!widget.open) _shownTurns = _kTurnPage;
   }
 
   @override
@@ -646,7 +619,6 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
     setState(() {
       _loading = true;
       _error = '';
-      _shownTurns = widget.note.thread.length + 10; // جوابِ تازه دیده شود
     });
     final noteId = widget.note.id;
     final notifier = ref.read(grammarNotesProvider.notifier);
@@ -850,9 +822,7 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
                   ),
 
                   // ═══ پرسش‌وپاسخ‌های ذخیره‌شده‌ی همین یادداشت ═══
-                  for (var ti = 0;
-                      ti < note.thread.length && ti < _shownTurns;
-                      ti++)
+                  for (var ti = 0; ti < note.thread.length; ti++)
                     RepaintBoundary(
                       key: ValueKey('gq-${note.id}-$ti-${note.thread[ti].question.hashCode}'),
                       child: Padding(
@@ -1019,12 +989,6 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
                         ],
                       ),
                     ),
-                    ),
-
-                  if (note.thread.length > _shownTurns)
-                    NearEnd(
-                      onNear: () =>
-                          setState(() => _shownTurns += _kTurnPage),
                     ),
 
                   // ═══ کادرِ پرسش از همین یادداشت ═══

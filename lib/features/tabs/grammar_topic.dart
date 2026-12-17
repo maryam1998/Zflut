@@ -165,12 +165,7 @@ String? _byPattern(List<(String, String)> list, String text) {
   return null;
 }
 
-// ⚡ تشخیصِ موضوع با چند عبارتِ منظم است → برای هر یادداشت فقط یک‌بار حساب می‌شود.
-final Expando<String> _keyCache = Expando<String>();
-
-String grammarCardKey(GrammarNote n) => _keyCache[n] ??= _computeCardKey(n);
-
-String _computeCardKey(GrammarNote n) {
+String grammarCardKey(GrammarNote n) {
   if (n.topic.isNotEmpty) return n.topic;
   final word = n.word.trim();
   if (word.isEmpty) return 'correction';
