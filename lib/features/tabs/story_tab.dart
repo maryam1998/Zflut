@@ -3961,8 +3961,18 @@ class _StoryTabState extends ConsumerState<StoryTab> {
   }
 
   /// لینکِ ذخیره‌شده (اینستاگرام/یوتیوب/…) — خط اولِ متنِ داستان‌های لینکی.
+  // ⚡ لینک و نامِ منبع برای هر متن یک‌بار حساب می‌شود (نه با هر ساختِ کارت هنگامِ اسکرول).
+  final Map<String, (String, String?)> _linkCache = {};
   String? _linkOf(SavedStory s) {
     if (s.contentType != 'youtube') return null;
+    final hit = _linkCache[s.id];
+    if (hit != null && identical(hit.$1, s.text)) return hit.$2;
+    final link = _findLink(s);
+    _linkCache[s.id] = (s.text, link);
+    return link;
+  }
+
+  String? _findLink(SavedStory s) {
     for (final line in s.text.split('\n')) {
       final t = line.trim();
       if (RegExp(r'^https?://', caseSensitive: false).hasMatch(t)) return t;
@@ -3997,7 +4007,9 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     final link = _linkOf(s);
     final byUrl = link == null ? null : _appFromUrl(link);
     if (byUrl != null) return byUrl;
-    final ls = s.text.split('\n').map((e) => e.trim()).where((e) => e.isNotEmpty).toList();
+    // فقط اولِ متن لازم است (خطِ دوم)، نه کلِ آن
+    final head = s.text.length > 600 ? s.text.substring(0, 600) : s.text;
+    final ls = head.split('\n').map((e) => e.trim()).where((e) => e.isNotEmpty).toList();
     return ls.length > 1 && !RegExp(r'^https?://', caseSensitive: false).hasMatch(ls[1])
         ? ls[1]
         : _contentLabel(context.l10n, s.contentType);

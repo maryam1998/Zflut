@@ -192,21 +192,40 @@ class _StoryReaderPanelState extends ConsumerState<StoryReaderPanel> {
   final Set<String> _retrying = {};
   final Map<int, GlobalKey> _pk = {};
 
-  // ⚡ نمایشِ تدریجیِ پاراگراف‌ها: داستان با چند پاراگرافِ اول باز می‌شود و بقیه
-  // دسته‌دسته (هر ~۸۰ms) اضافه می‌شوند تا باز شدنِ داستان‌های بلند قفل نکند.
-  static const int _kFirstParas = 6;
-  static const int _kGrowParas = 8;
-  int _shownParas = _kFirstParas;
-  int _totalParas = 0;
-  Timer? _growTimer;
+  // ⚡ فقط جمله‌های نزدیکِ صفحه ساخته می‌شوند (مثل تبِ مکالمه که هر بار بخشِ کوچکی را
+  // می‌سازد). بقیه وقتی کاربر به ته متن نزدیک می‌شود اضافه می‌شوند.
+  static const int _kFirstSents = 12;
+  static const int _kGrowSents = 10;
+  static const double _kGrowAhead = 500;
+  int _shownSents = _kFirstSents;
+  bool _hasMore = false;
+  bool _growQueued = false;
+  final GlobalKey _moreKey = GlobalKey();
+  ScrollPosition? _scrollPos;
 
-  void _scheduleGrow() {
-    if (_growTimer != null || _shownParas >= _totalParas) return;
-    _growTimer = Timer(const Duration(milliseconds: 80), () {
-      _growTimer = null;
-      if (!mounted || _shownParas >= _totalParas) return;
-      setState(() => _shownParas += _kGrowParas);
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final pos = Scrollable.maybeOf(context)?.position;
+    if (identical(pos, _scrollPos)) return;
+    _scrollPos?.removeListener(_queueGrow);
+    _scrollPos = pos?..addListener(_queueGrow);
+  }
+
+  /// بعد از همین فریم بررسی می‌کند که انتهای متنِ ساخته‌شده نزدیکِ صفحه است یا نه.
+  void _queueGrow() {
+    if (_growQueued || !_hasMore) return;
+    _growQueued = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _growQueued = false;
+      if (!mounted || !_hasMore) return;
+      final box = _moreKey.currentContext?.findRenderObject();
+      if (box is! RenderBox || !box.attached) return;
+      final top = box.localToGlobal(Offset.zero).dy;
+      if (top > MediaQuery.of(context).size.height + _kGrowAhead) return;
+      setState(() => _shownSents += _kGrowSents);
     });
+    WidgetsBinding.instance.scheduleFrame();
   }
 
   /// اسکرول به پاراگراف؛ اگر هنوز ساخته نشده، اول تا آنجا نشان داده می‌شود.
@@ -221,8 +240,11 @@ class _StoryReaderPanelState extends ConsumerState<StoryReaderPanel> {
       }
     }
 
-    if (pi >= _shownParas && mounted) {
-      setState(() => _shownParas = pi + 4);
+    final paras = _structure();
+    if (pi >= paras.length) return;
+    final need = paras[pi].firstGi + paras[pi].sents.length;
+    if (need > _shownSents && mounted) {
+      setState(() => _shownSents = need + _kGrowSents);
       WidgetsBinding.instance.addPostFrameCallback((_) => go());
     } else {
       go();
@@ -594,7 +616,7 @@ class _StoryReaderPanelState extends ConsumerState<StoryReaderPanel> {
     _flashTimer?.cancel();
     _searchCtrl.dispose();
     _editCtrl.dispose();
-    _growTimer?.cancel();
+    _scrollPos?.removeListener(_queueGrow);
     _notesCtrl.dispose();
     super.dispose();
   }
@@ -611,7 +633,12 @@ class _StoryReaderPanelState extends ConsumerState<StoryReaderPanel> {
   }
 
   // ───────────── ساختارِ متن ─────────────
+  // ⚡ جمله‌بندیِ متن فقط وقتی متن عوض شود (قبلاً با هر بازسازی دوباره حساب می‌شد).
+  String? _structText;
+  List<_P> _structCache = const [];
+
   List<_P> _structure() {
+    if (_structText == widget.text) return _structCache;
     final out = <_P>[];
     var gi = 0;
     for (final raw in widget.text.split(RegExp(r'\n\s*\n'))) {
@@ -622,6 +649,8 @@ class _StoryReaderPanelState extends ConsumerState<StoryReaderPanel> {
       out.add(_P(p, ss, gi));
       gi += ss.length;
     }
+    _structText = widget.text;
+    _structCache = out;
     return out;
   }
 
@@ -1466,10 +1495,12 @@ class _StoryReaderPanelState extends ConsumerState<StoryReaderPanel> {
     final boldText =
         tp.bold == TargetBoldMode.both || tp.bold == TargetBoldMode.text;
     final out = <Widget>[];
-    _totalParas = paras.length;
-    final limit = paras.length < _shownParas ? paras.length : _shownParas;
-    for (var pi = 0; pi < limit; pi++) {
+    final total =
+        paras.isEmpty ? 0 : paras.last.firstGi + paras.last.sents.length;
+    _hasMore = total > _shownSents;
+    for (var pi = 0; pi < paras.length; pi++) {
       final p = paras[pi];
+      if (p.firstGi >= _shownSents) break;
       final key = _pk.putIfAbsent(pi, () => GlobalKey());
       final rows = <Widget>[];
 
@@ -1484,6 +1515,7 @@ class _StoryReaderPanelState extends ConsumerState<StoryReaderPanel> {
         };
         for (var si = 0; si < p.sents.length; si++) {
           final gi = p.firstGi + si;
+          if (gi >= _shownSents) break;
           rows.add(_unit(
             c, tp,
             skipLangs: poLangs,
@@ -1531,17 +1563,13 @@ class _StoryReaderPanelState extends ConsumerState<StoryReaderPanel> {
         ),
       ));
     }
-    if (limit < paras.length) {
-      _scheduleGrow();
-      out.add(const Padding(
-        padding: EdgeInsets.symmetric(vertical: 10),
-        child: Center(
-          child: SizedBox(
-            width: 18,
-            height: 18,
-            child: CircularProgressIndicator(strokeWidth: 2),
-          ),
-        ),
+    if (_hasMore) {
+      _queueGrow();
+      // آیکونِ ثابت (نه چرخنده) تا وقتی کاربر آن‌جا نیست فریمِ بی‌جهت کشیده نشود
+      out.add(Padding(
+        key: _moreKey,
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        child: Icon(Icons.more_horiz, size: 20, color: c.inkSoft),
       ));
     }
     return out;
