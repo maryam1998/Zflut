@@ -979,8 +979,24 @@ class _HistoryListState extends ConsumerState<_HistoryList> {
             if (sessions.isEmpty)
               HopeEmptyText(context.l10n.speaking_history_empty),
             if (sessions.isNotEmpty && topic == null)
-              StoryTopicGrid(
-                counts: counts,
+              TopicCardGrid(
+                scope: 'chat',
+                groups: {
+                  for (final k in counts.keys)
+                    k: [
+                      for (final x in sessions)
+                        if (keys[x.id] == k)
+                          (
+                            id: x.id,
+                            sentences: sentenceCount(
+                                x.id,
+                                x.updatedAt,
+                                () => x.messages
+                                    .map((m) => m.text)
+                                    .join('\n')),
+                          ),
+                    ],
+                },
                 info: _chatCardInfo,
                 order: _chatCardOrder,
                 onOpen: (k) => setState(() => _topic = k),
@@ -1142,6 +1158,9 @@ class _HistoryListState extends ConsumerState<_HistoryList> {
               if (_selectMode) {
                 if (!_selected.add(x.id)) _selected.remove(x.id);
               } else {
+                if (_expanded != x.id) {
+                  markTopicItemRead(ref, 'chat', x.id, [_chatCardKey(x)]);
+                }
                 _expanded = _expanded == x.id ? null : x.id;
               }
             }),
@@ -1208,6 +1227,7 @@ class _HistoryListState extends ConsumerState<_HistoryList> {
                   ),
                 ),
                 if (!_selectMode) ...[
+                  TopicItemTick(scope: 'chat', id: x.id),
                   GestureDetector(
                     onTap: () => _changeTopic(x),
                     child: Padding(

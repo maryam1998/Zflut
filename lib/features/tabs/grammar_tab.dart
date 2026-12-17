@@ -287,15 +287,31 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
             ),
           ),
         if (notes.isNotEmpty && lang == null)
-          StoryTopicGrid(
-            counts: langCounts,
+          TopicCardGrid(
+            scope: 'grammar',
+            fallbackIcon: Icons.translate_rounded,
+            groups: {
+              for (final k in langCounts.keys)
+                k: [
+                  for (final n in notes)
+                    if (n.langCode == k) (id: n.id, sentences: 1),
+                ],
+            },
             info: langInfo,
             order: (k) => langCounts.keys.toList().indexOf(k),
             onOpen: (k) => setState(() => _lang = k),
           ),
         if (lang != null && topic == null)
-          StoryTopicGrid(
-            counts: topicCounts,
+          TopicCardGrid(
+            scope: 'grammar',
+            cardId: (k) => '$lang/$k',
+            groups: {
+              for (final k in topicCounts.keys)
+                k: [
+                  for (final n in notes)
+                    if (keys[n.id] == k) (id: n.id, sentences: 1),
+                ],
+            },
             info: grammarCardInfo,
             order: grammarCardOrder,
             onOpen: (k) => setState(() => _topic = k),
@@ -426,13 +442,19 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
                         savedWords.any((w) =>
                             w.langCode == n.langCode &&
                             normWord(w.word) == normWord(n.word)),
-                    onTap: () => setState(() {
-                      if (_selectMode) {
-                        if (!_selected.add(n.id)) _selected.remove(n.id);
-                      } else {
-                        _expanded = _expanded == n.id ? null : n.id;
+                    onTap: () {
+                      if (!_selectMode && _expanded != n.id) {
+                        markTopicItemRead(ref, 'grammar', n.id,
+                            [n.langCode, '${n.langCode}/$topic']);
                       }
-                    }),
+                      setState(() {
+                        if (_selectMode) {
+                          if (!_selected.add(n.id)) _selected.remove(n.id);
+                        } else {
+                          _expanded = _expanded == n.id ? null : n.id;
+                        }
+                      });
+                    },
                     onToggleSaved: () {
                       if (n.word.trim().isEmpty) return;
                       ref.read(savedWordsProvider.notifier).toggleSave(
@@ -735,6 +757,7 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
                         ),
                       ),
                     ),
+                  TopicItemTick(scope: 'grammar', id: note.id),
                   GestureDetector(
                     onTap: widget.onTopic,
                     child: Padding(

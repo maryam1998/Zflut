@@ -3908,8 +3908,20 @@ class _StoryTabState extends ConsumerState<StoryTab> {
       else if (shown.isEmpty)
         HopeEmptyText(context.l10n.reader_nothing_found)
       else if (!flat && openTopic == null)
-        StoryTopicGrid(
-          counts: counts,
+        TopicCardGrid(
+          scope: 'story',
+          groups: {
+            for (final k in counts.keys)
+              k: [
+                for (final s in shown)
+                  if (keys[s.id] == k)
+                    (
+                      id: s.id,
+                      sentences:
+                          sentenceCount(s.id, s.text.length, () => s.text),
+                    ),
+              ],
+          },
           onOpen: (k) => setState(() => _libTopic = k),
         )
       else ...[
@@ -4073,8 +4085,14 @@ class _StoryTabState extends ConsumerState<StoryTab> {
           ),
           InkWell(
             onTap: link != null
-                ? () => _openLink(link)
+                ? () {
+                    markTopicItemRead(ref, 'story', s.id, [storyCardKey(s)]);
+                    _openLink(link);
+                  }
                 : () {
+                    if (!open) {
+                      markTopicItemRead(ref, 'story', s.id, [storyCardKey(s)]);
+                    }
                     setState(() => _openStoryId = open ? null : s.id);
                     if (!open) unawaited(_retryEmptyParas(s.id));
                   },
@@ -4108,6 +4126,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
                     ],
                   ),
                 ),
+                TopicItemTick(scope: 'story', id: s.id),
                 GestureDetector(
                   onTap: () => _changeTopic(s.id),
                   child: Padding(
