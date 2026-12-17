@@ -53,6 +53,12 @@ class SavedStory {
   /// خودِ عکس‌ها روی دیسک‌اند (StoryPageStore)، نه در prefs.
   final List<String> images;
 
+  /// منبعِ متن: ai / pdf / photo / link / text (خالی = داستان‌های قدیمی)
+  final String source;
+
+  /// موضوعی که کاربر خودش برای کارتِ موضوعی انتخاب کرده (خالی = خودکار)
+  final String topic;
+
   const SavedStory({
     required this.id,
     required this.title,
@@ -67,6 +73,8 @@ class SavedStory {
     this.favorite = false,
     this.big = false,
     this.images = const [],
+    this.source = '',
+    this.topic = '',
   });
 
   SavedStory copyWith({
@@ -78,6 +86,8 @@ class SavedStory {
     bool? favorite,
     bool? big,
     List<String>? images,
+    String? source,
+    String? topic,
   }) =>
       SavedStory(
         id: id,
@@ -93,6 +103,8 @@ class SavedStory {
         favorite: favorite ?? this.favorite,
         big: big ?? this.big,
         images: images ?? this.images,
+        source: source ?? this.source,
+        topic: topic ?? this.topic,
       );
 
   /// نسخه‌ی سبک برای prefs: بدونِ متنِ کامل و ترجمه‌ها (آن‌ها در BigStoryStore‌اند).
@@ -112,6 +124,8 @@ class SavedStory {
         'favorite': favorite,
         'big': true,
         if (images.isNotEmpty) 'images': images,
+        if (source.isNotEmpty) 'source': source,
+        if (topic.isNotEmpty) 'topic': topic,
       };
 
   Map<String, dynamic> toJson() => {
@@ -127,6 +141,8 @@ class SavedStory {
         'notes': notes,
         'favorite': favorite,
         if (images.isNotEmpty) 'images': images,
+        if (source.isNotEmpty) 'source': source,
+        if (topic.isNotEmpty) 'topic': topic,
       };
 
   factory SavedStory.fromJson(Map<String, dynamic> j) => SavedStory(
@@ -143,6 +159,8 @@ class SavedStory {
         favorite: j['favorite'] == true,
         big: j['big'] == true,
         images: _strList(j['images']),
+        source: (j['source'] ?? '').toString(),
+        topic: (j['topic'] ?? '').toString(),
         translations: {
           if (j['translations'] is Map)
             for (final e in (j['translations'] as Map).entries)

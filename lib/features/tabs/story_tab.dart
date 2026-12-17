@@ -70,6 +70,8 @@ import '../story/story_page_images.dart';
 import '../../core/storage/story_page_store.dart';
 import '../story/srt_translator_tool.dart';
 import '../story/story_audio_bar.dart';
+import '../story/story_topic.dart';
+import '../story/story_topic_cards.dart';
 import '../story/story_reader_panel.dart';
 import '_hope_panel.dart';
 import 'saved_tab.dart';
@@ -354,6 +356,10 @@ class _StoryTabState extends ConsumerState<StoryTab> {
   final _libSearch = TextEditingController();
   bool _libFavOnly = false;
   String? _openStoryId;
+  // 🗂 کارتِ موضوعیِ بازشده (null = صفحه‌ی کارت‌ها)
+  String? _libTopic;
+  // منبعِ متنِ واردشده (pdf / photo / link / text)
+  String _importSource = 'text';
   // کتابِ بلندِ کتابخانه: تعدادِ پاراگرافِ نمایان (برای جلوگیری از ساختنِ کلِ متن یک‌جا)
   static const int _kLibParaPage = 20;
   final Map<String, int> _libVisible = {};
@@ -421,6 +427,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
         _libVisible[id] = paras;
       }
       _openStoryId = id;
+      _libTopic = storyCardKey(_libGet(id)!);
     });
     unawaited(_retryEmptyParas(id));
   }
@@ -434,6 +441,13 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     }
     if (_reading != null) {
       _readingClose();
+      return true;
+    }
+    if (_showLibrary && _libTopic != null) {
+      setState(() {
+        _libTopic = null;
+        _openStoryId = null;
+      });
       return true;
     }
     if (_showLibrary || _showSaved || _showImport) {
@@ -744,6 +758,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
         contentType: _contentType,
         words: List<String>.from(_words),
         createdAt: DateTime.now(),
+        source: 'ai',
       );
       if (!mounted) return;
       _finishStory(story);
@@ -1085,6 +1100,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
 
   void _beginReading(SavedStory story, String note,
       {required bool progressive, bool autoSave = false}) {
+    story = story.copyWith(source: _importSource);
     // 💾 کپی/پیست و لینک: متن خودکار در «ذخیره‌شده‌ها» (روی گوشی) ذخیره می‌شود.
     // اگر همین متن قبلاً ذخیره شده بود، ردیفِ تکراری ساخته نمی‌شود و ترجمه‌ها/یادداشتِ قبلی
     // دوباره استفاده می‌شوند (ترجمه‌ی دوباره لازم نیست).
@@ -1108,6 +1124,8 @@ class _StoryTabState extends ConsumerState<StoryTab> {
           contentType: story.contentType,
           words: story.words,
           createdAt: dup.createdAt,
+          source: story.source,
+          topic: dup.topic,
         );
       }
     }
@@ -1387,6 +1405,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     if (!await FreeLimit.useOrBlock(Feature.storyImport)) return; // 📥 ۲ بارِ رایگان
     if (!mounted) return;
     setState(() => _importError = '');
+    _importSource = 'text';
     _importForReading(raw, aiFirst: true, autoSave: true);
     _pasteCtrl.clear();
     setState(() => _showPaste = false);
@@ -1492,6 +1511,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
             'متنی از این PDF استخراج نشد — شاید این فایل اسکن/عکسه، نه متنِ واقعی');
         return;
       }
+      _importSource = 'pdf';
       _importForReading(
         all,
         aiFirst: false,
@@ -1546,6 +1566,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
         if (text.isNotEmpty && mounted) {
           texts.add(text);
           // هر عکس همین‌که آماده شد نشون داده می‌شه (مثلِ Hope)
+          _importSource = 'photo';
           _importForReading(texts.join(' '),
               progressive: texts.length > 1, aiFirst: false);
         }
@@ -1938,6 +1959,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
         return;
       }
       if (!mounted) return;
+      _importSource = 'link';
       _importForReading(body, aiFirst: true, autoSave: true);
       _linkCtrl.clear();
       setState(() => _showLink = false);
@@ -2994,6 +3016,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
       words: const [],
       createdAt: DateTime.now(),
       images: images,
+      source: 'pdf',
     );
     ref.read(storyLibraryProvider.notifier).add(story);
     if (translate) unawaited(_translateStory(story, aiFirst: false)); // PDF/عکس: سیستمِ قبلی
@@ -3796,6 +3819,20 @@ class _StoryTabState extends ConsumerState<StoryTab> {
           s.words.any((w) => w.toLowerCase().contains(q));
     }).toList();
 
+    // 🗂 کارت‌های موضوعی؛ هنگامِ جستجو یا «علاقه‌مندی‌ها» فهرستِ ساده نشان داده می‌شود
+    final flat = q.isNotEmpty || _libFavOnly;
+    final keys = {for (final s in shown) s.id: storyCardKey(s)};
+    final counts = <String, int>{};
+    for (final k in keys.values) {
+      counts[k] = (counts[k] ?? 0) + 1;
+    }
+    final openTopic =
+        !flat && counts.containsKey(_libTopic) ? _libTopic : null;
+    final listed = flat
+        ? shown
+        : [for (final s in shown) if (keys[s.id] == openTopic) s];
+    final ui = Localizations.localeOf(context).languageCode;
+
     return [
       if (stories.length > 1)
         Row(
@@ -3870,14 +3907,33 @@ class _StoryTabState extends ConsumerState<StoryTab> {
         HopeEmptyText(context.l10n.library_empty)
       else if (shown.isEmpty)
         HopeEmptyText(context.l10n.reader_nothing_found)
-      else
+      else if (!flat && openTopic == null)
+        StoryTopicGrid(
+          counts: counts,
+          onOpen: (k) => setState(() => _libTopic = k),
+        )
+      else ...[
+        if (openTopic != null)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              onPressed: () => setState(() {
+                _libTopic = null;
+                _openStoryId = null;
+              }),
+              icon: const Icon(Icons.arrow_back, size: 18),
+              label: Text(
+                  '${storyCardInfo(openTopic).emoji} ${storyCardInfo(openTopic).label(ui)} (${listed.length})'),
+            ),
+          ),
         // ⚡ هر کارت یک فرزندِ جدا در لیستِ اسکرول است و فقط وقتی روی صفحه می‌آید ساخته
         // می‌شود (قبلاً همه‌ی کارت‌ها یک‌جا در یک Column ساخته می‌شدند → کندی با ۴۰+ متن).
-        for (final s in shown)
+        for (final s in listed)
           RepaintBoundary(
             key: ValueKey('lib-card-${s.id}'),
             child: Builder(builder: (_) => _storyCard(c, s)),
           ),
+      ],
     ];
   }
 
@@ -3972,6 +4028,24 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     } catch (_) {}
   }
 
+  /// تغییرِ دستیِ موضوعِ داستان (یا ساختنِ موضوعِ تازه)
+  Future<void> _changeTopic(String id) async {
+    final custom = {
+      for (final e in ref.read(storyLibraryProvider))
+        if (e.topic.startsWith('c:')) e.topic,
+    };
+    final picked = await pickStoryTopic(context, custom);
+    if (picked == null || !mounted) return;
+    final cur = _libGet(id);
+    if (cur == null) return;
+    final next = cur.copyWith(topic: picked);
+    _libPut(next);
+    // داستان همراهِ کارتِ تازه‌اش باز می‌ماند
+    setState(() {
+      if (_libTopic != null) _libTopic = storyCardKey(next);
+    });
+  }
+
   Widget _storyCard(AppThemeColorsExt c, SavedStory s) {
     final link = _linkOf(s);
     final open = link == null && _openStoryId == s.id;
@@ -4032,6 +4106,14 @@ class _StoryTabState extends ConsumerState<StoryTab> {
                         ),
                       ),
                     ],
+                  ),
+                ),
+                GestureDetector(
+                  onTap: () => _changeTopic(s.id),
+                  child: Padding(
+                    padding: const EdgeInsets.all(4),
+                    child: Icon(Icons.sell_outlined,
+                        size: 18, color: c.inkSoft.withOpacity(0.6)),
                   ),
                 ),
                 GestureDetector(
