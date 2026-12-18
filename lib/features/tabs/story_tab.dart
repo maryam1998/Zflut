@@ -71,6 +71,8 @@ import '../../core/storage/story_page_store.dart';
 import '../story/srt_translator_tool.dart';
 import '../story/story_audio_bar.dart';
 import '../story/story_topic.dart';
+import '../story/share_guard.dart';
+import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import '../story/story_topic_cards.dart';
 import '../story/story_reader_panel.dart';
 import '_hope_panel.dart';
@@ -708,7 +710,8 @@ class _StoryTabState extends ConsumerState<StoryTab> {
         '${_words.join(', ')}.\n'
         'Start directly with the text — no title. Plain text only: paragraphs '
         'separated by a blank line, no markdown, no translations, no notes, no word '
-        'lists. Do not add a moral, summary, or explanation after the ending.';
+        'lists. Do not add a moral, summary, or explanation after the ending.'
+        '$kNoShareAiHint';
     try {
       final raw = await ref.read(translationServiceProvider).callAI(
             prompt: prompt,
@@ -726,6 +729,9 @@ class _StoryTabState extends ConsumerState<StoryTab> {
             feature: Feature.story, // 💎 سقفِ «کل عمر» نسخه‌ی رایگان
           );
       var text = _stripThink(raw);
+      // 🛡 برچسبِ AI برای محتوای حساس (جنسی/سیاسی/بدگویی) → غیرقابل اشتراک‌گذاری
+      final aiNoShare = kNoShareMarker.hasMatch(text);
+      text = text.replaceAll(kNoShareMarker, '').trim();
       if (text.isEmpty) throw Exception('empty');
       var title = '';
       final m = RegExp(r'^\s*TITLE:\s*(.+)$',
@@ -761,6 +767,10 @@ class _StoryTabState extends ConsumerState<StoryTab> {
         source: 'ai',
       );
       if (!mounted) return;
+      if (aiNoShare) {
+        unawaited(
+            ShareGuard.markAiBlocked(ref.read(sharedPrefsProvider), story.id));
+      }
       _finishStory(story);
     } catch (e) {
       if (!mounted) return;
@@ -4098,6 +4108,36 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     });
   }
 
+  /// 📤 دکمه‌ی اشتراک‌گذاری (فقط ذخیره‌شده‌ها) — اگر محتوا حساس باشد غیرفعال/خاکستری است.
+  Widget _shareButton(AppThemeColorsExt c, SavedStory s) {
+    final ok = ShareGuard.check(ref.read(sharedPrefsProvider), s).ok;
+    return GestureDetector(
+      onTap: () => _shareStory(s),
+      child: Padding(
+        padding: const EdgeInsets.all(4),
+        child: Icon(
+          ok ? Icons.ios_share : Icons.block,
+          size: 18,
+          color: ok ? c.gold : c.inkSoft.withOpacity(0.35),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _shareStory(SavedStory s) async {
+    final ui = Localizations.localeOf(context).languageCode;
+    final v = ShareGuard.check(ref.read(sharedPrefsProvider), s);
+    if (!v.ok) {
+      _pdfSnack(v.label(ui));
+      return;
+    }
+    final body = '${s.title}\n\n${s.text}'.trim();
+    await Clipboard.setData(ClipboardData(text: body));
+    _pdfSnack(ui == 'fa' || ui == 'ar'
+        ? 'متنِ داستان کپی شد؛ هر جا خواستی بچسبان.'
+        : 'Story copied — paste it anywhere to share.');
+  }
+
   Widget _storyCard(AppThemeColorsExt c, SavedStory s) {
     final link = _linkOf(s);
     final open = link == null && _openStoryId == s.id;
@@ -4198,6 +4238,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
                     ),
                   ),
                 ),
+                if (link == null) _shareButton(c, s),
                 GestureDetector(
                   onTap: () => _confirmDelete(s),
                   child: Padding(
