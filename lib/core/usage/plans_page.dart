@@ -2,153 +2,362 @@
 //
 // 💎 صفحه‌ی «پلن‌های اشتراک Pro» (روی کلِ اپ، بدونِ نیاز به Navigator؛ توسط FreeLimitHost نشان داده می‌شود).
 //
-//  • قیمت‌ها فقط در [PlansConfig] هستند؛ ماهیانه/صرفه‌جویی/قیمتِ خط‌خورده خودکار حساب می‌شوند.
-//  • اتصال به درگاه پرداخت: [PlansConfig.onPurchase] را بعداً مقدار بده. تا وقتی null است،
-//    دکمه‌ی خرید فقط پیامِ «پرداخت به‌زودی فعال می‌شود» نشان می‌دهد.
+//  • ⚠️ هیچ قیمتی در اپ هاردکد نیست. همه‌چیز (قیمت، درصدِ صرفه‌جویی، ماهانه، قیمتِ خط‌خورده و
+//    وضعیتِ Early Bird) از `GET /api/plans` خوانده می‌شود؛ کشِ حافظه‌ای ۵ دقیقه.
+//  • Early Bird: فقط وقتی `early_bird.active == true` باشد روی پلنِ ۱۲ماهه اعمال می‌شود.
+//    شمارنده سمتِ سرور (D1) است و هیچ‌وقت به کاربر نشان داده نمی‌شود.
+//  • اتصال به پرداخت: [PlansConfig.onPurchase] را مقدار بده (بازار/مایکت). قبل از صدا زدنِ آن،
+//    صفحه خودش `/api/iap/start` را می‌زند (برای Early Bird همین‌جا یک جا رزرو می‌شود) و payload را می‌دهد.
 //  • متن‌ها فارسی و انگلیسی‌اند؛ زبان‌های دیگر انگلیسی می‌گیرند.
 
+import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import '../auth/worker_auth.dart';
 import '../theme/app_theme_colors.dart';
+import '../tts/tts_config.dart';
 
-enum PlanId { monthly, quarterly, semiannual, annual }
+// ═══════════════════════════════════════════════════════════════════
+// مدل‌ها
+// ═══════════════════════════════════════════════════════════════════
 
 class SubscriptionPlan {
-  final PlanId id;
+  /// شناسه‌ی سرور: '1m' | '3m' | '6m' | '12m'
+  final String id;
+
+  /// SKU برای مارکت (مثلاً pro_12m یا pro_12m_eb)
+  final String sku;
   final int months;
-  final int price; // تومان
 
-  const SubscriptionPlan(this.id, this.months, this.price);
+  /// قیمتِ نهایی (تومان) — اگر Early Bird فعال باشد همان قیمتِ ویژه
+  final int price;
+  final int perMonth;
+  final int savePercent;
 
-  /// قیمتِ ماهیانه‌ی معادل (گردشده)
-  int get perMonth => (price / months).round();
+  /// قیمتِ خط‌خورده (null = بدون خط‌خوردگی)
+  final int? originalPrice;
+  final bool earlyBird;
 
-  /// قیمتِ همین مدت اگر ماه‌به‌ماه خریده شود
-  int get listPrice => PlansConfig.monthlyPrice * months;
+  /// برچسبِ کوچکِ سرور برای Early Bird (مثلاً «فقط ۵۰ نفر اول»)
+  final String earlyLabel;
+  final int earlyCapacity;
 
-  /// درصدِ صرفه‌جویی نسبت به خریدِ ماهانه (۰ برای پلنِ ماهانه)
-  int get savePercent =>
-      months == 1 ? 0 : ((1 - price / listPrice) * 100).round();
+  const SubscriptionPlan({
+    required this.id,
+    required this.sku,
+    required this.months,
+    required this.price,
+    required this.perMonth,
+    required this.savePercent,
+    this.originalPrice,
+    this.earlyBird = false,
+    this.earlyLabel = '',
+    this.earlyCapacity = 0,
+  });
+}
+
+class PlansData {
+  final List<SubscriptionPlan> plans; // از کوتاه به بلند
+  final bool earlyBirdActive;
+  const PlansData(this.plans, this.earlyBirdActive);
+
+  static int _int(dynamic v) =>
+      v is num ? v.round() : int.tryParse('$v'.replaceAll(RegExp(r'[^\d]'), '')) ?? 0;
+
+  static PlansData parse(Map<String, dynamic> j) {
+    final raw = (j['plans'] as List? ?? const [])
+        .whereType<Map>()
+        .map((e) => Map<String, dynamic>.from(e))
+        .toList();
+    final eb = j['early_bird'] is Map
+        ? Map<String, dynamic>.from(j['early_bird'] as Map)
+        : const <String, dynamic>{};
+    final ebOn = eb['active'] == true && _int(eb['price']) > 0;
+
+    int monthsOf(String id) =>
+        int.tryParse(RegExp(r'^(\d+)m$').firstMatch(id)?.group(1) ?? '') ?? 0;
+
+    // قیمتِ پایه‌ی یک‌ماهه: مبنای «خط‌خورده» و درصدِ صرفه‌جویی
+    var base = 0;
+    for (final p in raw) {
+      if (monthsOf('${p['id']}') == 1) base = _int(p['price']);
+    }
+
+    final out = <SubscriptionPlan>[];
+    for (final p in raw) {
+      final id = '${p['id']}';
+      final months = monthsOf(id);
+      var price = _int(p['price']);
+      if (months <= 0 || price <= 0) continue;
+
+      var sku = 'pro_$id';
+      var orig = _int(p['original_price']);
+      if (orig <= 0 && months > 1 && base > 0) orig = base * months;
+      var per = _int(p['monthly']);
+      if (per <= 0) per = (price / months).round();
+      var save = _int(p['discount']);
+      if (save <= 0 && months > 1 && orig > price) {
+        save = ((1 - price / orig) * 100).round();
+      }
+
+      var isEb = false;
+      var ebLabel = '';
+      var ebCap = 0;
+      if (ebOn && id == '12m') {
+        isEb = true;
+        price = _int(eb['price']);
+        final ebOrig = _int(eb['original_price']);
+        orig = ebOrig > price ? ebOrig : orig;
+        per = (price / months).round();
+        final sk = '${eb['sku'] ?? ''}';
+        sku = sk.isNotEmpty ? sk : 'pro_12m_eb';
+        ebLabel = '${eb['label'] ?? ''}';
+        ebCap = _int(eb['capacity']);
+      }
+
+      out.add(SubscriptionPlan(
+        id: id,
+        sku: sku,
+        months: months,
+        price: price,
+        perMonth: per,
+        savePercent: save,
+        originalPrice: orig > price ? orig : null,
+        earlyBird: isEb,
+        earlyLabel: ebLabel,
+        earlyCapacity: ebCap,
+      ));
+    }
+    out.sort((a, b) => a.months.compareTo(b.months));
+    return PlansData(out, ebOn);
+  }
+}
+
+/// سرور گفت Early Bird دیگر در دسترس نیست (پر شده یا قبلاً استفاده شده).
+class PlansEarlyBirdGone implements Exception {
+  const PlansEarlyBirdGone();
+}
+
+class PlansApi {
+  PlansApi._();
+
+  static const Duration ttl = Duration(minutes: 5);
+  static PlansData? _cache;
+  static DateTime? _at;
+  static Future<PlansData>? _inflight;
+
+  static bool get _fresh =>
+      _cache != null && _at != null && DateTime.now().difference(_at!) < ttl;
+
+  static void invalidate() => _at = null;
+
+  /// پلن‌ها را از سرور می‌خواند (کش ۵ دقیقه‌ای). اگر شبکه خطا داد و کشِ قدیمی هست، همان را برمی‌گرداند.
+  static Future<PlansData> load({bool force = false}) {
+    if (!force && _fresh) return Future.value(_cache!);
+    return _inflight ??= _fetch().whenComplete(() => _inflight = null);
+  }
+
+  static Future<Response<dynamic>> _get() => Dio().get<dynamic>(
+        '${TtsConfig.backendUrl}/api/plans',
+        options: Options(
+          headers: WorkerAuth.headers,
+          sendTimeout: const Duration(seconds: 10),
+          receiveTimeout: const Duration(seconds: 10),
+          validateStatus: (_) => true,
+        ),
+      );
+
+  static Future<PlansData> _fetch() async {
+    try {
+      await WorkerAuth.ensureFresh();
+      var res = await _get();
+      if (res.statusCode == 401) {
+        await WorkerAuth.refresh();
+        res = await _get();
+      }
+      final d = res.data;
+      if (res.statusCode == 200 && d is Map) {
+        final data = PlansData.parse(Map<String, dynamic>.from(d));
+        if (data.plans.isNotEmpty) {
+          _cache = data;
+          _at = DateTime.now();
+          return data;
+        }
+      }
+      throw Exception('plans: HTTP ${res.statusCode}');
+    } catch (e) {
+      debugPrint('PlansApi.load: $e');
+      if (_cache != null) return _cache!; // کشِ قدیمی بهتر از هیچ
+      rethrow;
+    }
+  }
+
+  /// شروعِ خرید: payload می‌دهد. برای Early Bird همین‌جا یک جا (رزرو) برای کاربر نگه داشته می‌شود.
+  static Future<String> startPurchase(SubscriptionPlan plan) async {
+    Future<Response<dynamic>> once() => Dio().post<dynamic>(
+          '${TtsConfig.backendUrl}/api/iap/start',
+          data: {'sku': plan.sku},
+          options: Options(
+            headers: WorkerAuth.headers,
+            contentType: 'application/json',
+            sendTimeout: const Duration(seconds: 10),
+            receiveTimeout: const Duration(seconds: 10),
+            validateStatus: (_) => true,
+          ),
+        );
+    await WorkerAuth.ensureFresh();
+    var res = await once();
+    if (res.statusCode == 401) {
+      await WorkerAuth.refresh();
+      res = await once();
+    }
+    final d = res.data;
+    if (res.statusCode == 200 && d is Map && d['payload'] is String) {
+      return d['payload'] as String;
+    }
+    final code = d is Map ? '${d['code']}' : '';
+    if (code == 'early_bird_full' || code == 'early_bird_used') {
+      invalidate();
+      throw const PlansEarlyBirdGone();
+    }
+    throw Exception('iap/start: HTTP ${res.statusCode} $code');
+  }
 }
 
 class PlansConfig {
   PlansConfig._();
 
-  static const int monthlyPrice = 299000;
-
-  static const List<SubscriptionPlan> plans = [
-    SubscriptionPlan(PlanId.monthly, 1, 299000),
-    SubscriptionPlan(PlanId.quarterly, 3, 829000),
-    SubscriptionPlan(PlanId.semiannual, 6, 1590000),
-    SubscriptionPlan(PlanId.annual, 12, 2900000),
-  ];
-
-  /// 🔌 نقطه‌ی اتصال به پرداخت (درگاه / بازار / مایکت …). بعد از پرداختِ موفق،
-  /// وضعیتِ Pro باید از سمتِ Worker عوض شود (ProStatus.pro).
-  static Future<void> Function(SubscriptionPlan plan)? onPurchase;
+  /// 🔌 نقطه‌ی اتصال به پرداخت (بازار / مایکت). [payload] را باید به خریدِ مارکت بدهی
+  /// (developerPayload) و بعدِ خرید، /api/iap/verify را صدا بزنی. بعدِ موفقیت وضعیتِ Pro از Worker عوض می‌شود.
+  static Future<void> Function(SubscriptionPlan plan, String payload)?
+      onPurchase;
 }
+
+// ═══════════════════════════════════════════════════════════════════
+// متن‌ها
+// ═══════════════════════════════════════════════════════════════════
 
 class _T {
   final bool fa;
   const _T(this.fa);
 
-  String get title => fa ? 'Pro؛ یادگیری بدونِ سقف' : 'Pro — learn without limits';
+  String get title => fa
+      ? 'Pro؛ پلتفرم جامع یادگیری و مکالمه AI'
+      : 'Pro — the complete learning and AI conversation platform';
   String get subtitle => fa
-      ? 'همه‌ی محتوا و ابزارهای هوشمند، یک‌جا'
-      : 'All content and smart tools in one place';
-  String get best => fa ? 'بیشترین صرفه‌جویی' : 'Best value';
-  String get popular => fa ? 'پرفروش‌ترین' : 'Best seller';
-  String get perMonth => fa ? 'ماهی' : 'per month';
+      ? 'پشتیبانی از ۱۶ زبان • سناریوهای واقعی، مکالمه تصویری و ترجمه'
+      : 'Supports 16 languages • real scenarios, video calls and translation';
+  String get best => fa ? 'محبوب‌ترین' : 'Most popular';
   String get toman => fa ? 'تومان' : 'Toman';
-  String get save => fa ? 'صرفه‌جویی' : 'Save';
-  String get soon => fa
-      ? 'پرداخت به‌زودی فعال می‌شود.'
-      : 'Payment will be available soon.';
+  String get perMonthSuffix => fa ? 'تومان / ماه' : 'Toman / month';
   String get close => fa ? 'بستن' : 'Close';
+  String get soon =>
+      fa ? 'پرداخت به‌زودی فعال می‌شود.' : 'Payment will be available soon.';
+  String get failed => fa
+      ? 'خطا در شروع پرداخت. دوباره تلاش کنید.'
+      : 'Could not start the payment. Please try again.';
+  String get priceUpdated => fa
+      ? 'قیمت‌ها به‌روز شد. دوباره روی خرید بزنید.'
+      : 'Prices were updated. Tap buy again.';
+  String get loadFailed => fa
+      ? 'دریافت قیمت‌ها ممکن نشد. اینترنت را بررسی کنید.'
+      : 'Could not load prices. Check your connection.';
+  String get retry => fa ? 'تلاش دوباره' : 'Retry';
 
-  String name(PlanId id) {
-    switch (id) {
-      case PlanId.monthly:
+  String save(int pct) => fa
+      ? '${_digits('$pct', true)}٪ صرفه‌جویی'
+      : 'Save $pct%';
+  String earlyBadge(int cap) => fa
+      ? 'پیشنهاد ویژه ${_digits('${cap > 0 ? cap : 50}', true)} نفر اول'
+      : 'Special offer — first ${cap > 0 ? cap : 50} people';
+
+  String cardName(int months) {
+    switch (months) {
+      case 1:
+        return fa ? 'اشتراک یک ماهه' : '1-month plan';
+      case 3:
+        return fa ? 'اشتراک سه ماهه' : '3-month plan';
+      case 6:
+        return fa ? 'اشتراک شش ماهه' : '6-month plan';
+      case 12:
+        return fa ? 'اشتراک یک ساله (پرفروش)' : '1-year plan (best seller)';
+      default:
+        return fa
+            ? 'اشتراک ${_digits('$months', true)} ماهه'
+            : '$months-month plan';
+    }
+  }
+
+  String shortName(int months) {
+    switch (months) {
+      case 1:
         return fa ? 'یک ماهه' : '1 month';
-      case PlanId.quarterly:
+      case 3:
         return fa ? 'سه ماهه' : '3 months';
-      case PlanId.semiannual:
+      case 6:
         return fa ? 'شش ماهه' : '6 months';
-      case PlanId.annual:
+      case 12:
         return fa ? 'یک ساله' : '1 year';
+      default:
+        return fa ? '${_digits('$months', true)} ماهه' : '$months months';
     }
   }
 
   String buy(String plan, String price) =>
-      fa ? 'خرید اشتراک $plan — $price تومان' : 'Get $plan — $price Toman';
+      fa ? 'خرید اشتراک $plan – $price تومان' : 'Get $plan – $price Toman';
 
-  String get cmpTitle =>
-      fa ? 'با Pro چه چیزهایی باز می‌شود؟' : 'What you unlock with Pro';
-  String get cmpFeature => fa ? 'قابلیت' : 'Feature';
-  String get cmpFree => fa ? 'رایگان' : 'Free';
-  String perDay(String amount) => fa
-      ? 'یعنی روزی حدود $amount تومان؛ کمتر از یک فنجان قهوه ☕'
-      : 'That is about $amount Toman a day — less than a cup of coffee ☕';
-
-  /// ردیف‌های جدول مقایسه: (قابلیت، رایگان، Pro). '✓' و '✗' آیکون می‌شوند؛ بقیه متن‌اند.
-  /// ⚠️ عددهای رایگان با wrangler.toml یکی‌اند: ترجمه‌ی زنده/ذره‌بین ۲ بارِ آزمایشی، ایمپورت ۲ بار.
-  List<(String, String, String)> get rows => fa
-      ? const [
-          ('مکالمه', '۱ موضوع (A1)', '+۳٬۷۰۰ مکالمه (A1 تا C2)'),
-          ('لغات و دیکشنری', '۳۰ لغت', '+۱۷٬۰۰۰ لغت و اصطلاح'),
-          ('مثال‌ساز هوشمند', '✗', '✓'),
-          ('تمرین مکالمه‌محور', '۱ موضوع', '✓'),
-          ('ترجمه‌ی زنده‌ی صدا و تصویر (یوتیوب، فیلم و هر اپ)', '۲ بار آزمایشی', '✓'),
-          ('گفتگو و بحث با AI درباره‌ی ویدیوی یوتیوب، ویدیوهای زنده و جمله‌های انتخاب‌شده', '✗', '✓'),
-          ('چت و تماس تصویری با AI، همراه تصحیح خطا', '✗', '✓'),
-          ('داستان‌ساز و گرامر AI', '✗', '✓'),
-          ('ایمپورت PDF، عکس، لینک و متن', '۲ بار', '✓'),
-          ('ترجمه‌ی زیرنویس (SRT)', '✓', '✓'),
-        ]
-      : const [
-          ('Conversations', '1 topic (A1)', '3,700+ dialogues (A1–C2)'),
-          ('Words and dictionary', '30 words', '17,000+ words and phrases'),
-          ('Smart example maker', '✗', '✓'),
-          ('Conversation practice', '1 topic', '✓'),
-          ('Live translation of audio and screen (YouTube, films, any app)', '2 trial uses', '✓'),
-          ('AI discussion about YouTube videos, live videos and selected sentences', '✗', '✓'),
-          ('AI chat and video call, with corrections', '✗', '✓'),
-          ('Story maker and AI grammar', '✗', '✓'),
-          ('Import PDF, photo, link and text', '2 times', '✓'),
-          ('Subtitle translation (SRT)', '✓', '✓'),
-        ];
-
-  List<(IconData, String)> get perks => [
+  /// کارت‌های ویژگی: (آیکون، عنوان، توضیح).
+  /// «+» داخلِ ایزوله‌ی LTR است تا بعد از عدد بیاید (۳٬۷۰۰+) نه قبلش.
+  List<(IconData, String, String)> get features => [
         (
-          Icons.menu_book_rounded,
+          Icons.forum_outlined,
           fa
-              ? 'همه‌ی لغات: دیکشنری من، Slang و Vocabulary in use'
-              : 'All words: My Dictionary, Slang and Vocabulary in use'
+              ? '${_ltr('${_money(3700, true)}+')} مکالمه در سناریوهای مختلف و تمرین تعاملی'
+              : '${_ltr('${_money(3700, false)}+')} conversations across scenarios, with interactive practice',
+          fa
+              ? 'بر اساس استاندارد CEFR (A1 تا C2) و مقطع تحصیلی'
+              : 'Based on the CEFR standard (A1–C2) and school stages',
         ),
         (
-          Icons.forum_rounded,
+          Icons.menu_book_outlined,
           fa
-              ? 'همه‌ی موضوع‌ها و سطح‌های مکالمه، از A1 تا C2'
-              : 'Every conversation topic and level, A1 to C2'
+              ? 'دیکشنری هوشمند ${_ltr('${_money(17000, true)}+')} لغت دسته‌بندی‌شده بر اساس سطح و موضوع'
+              : 'Smart dictionary: ${_ltr('${_money(17000, false)}+')} words organized by level and topic',
+          fa
+              ? 'گرامر، لایتر، دیکشنری شخصی + مثال‌های متنوع و کاربردی'
+              : 'Grammar, Leitner, personal dictionary + varied, practical examples',
         ),
         (
-          Icons.school_rounded,
+          Icons.translate_rounded,
           fa
-              ? 'محتوای کاملِ مقطع‌های تحصیلی (Education stage)'
-              : 'Full Education stage content'
+              ? 'مترجم همه‌کاره: PDF، عکس، ویدیو، متن، صدا، یوتیوب و SRT'
+              : 'All-in-one translator: PDF, photo, video, text, audio, YouTube and SRT',
+          fa
+              ? 'ترجمه‌ی فوری و لحظه‌ای + تحلیل و ذخیره لغات'
+              : 'Instant live translation + analysis and word saving',
         ),
         (
-          Icons.auto_awesome_rounded,
+          Icons.smart_toy_outlined,
           fa
-              ? 'داستان‌ساز، گرامر هوشمند، مثال‌ساز و تماس تصویری با AI'
-              : 'Story maker, smart grammar, example maker and AI video call'
+              ? 'مکالمه و تمرین زنده با AI درباره هر محتوا'
+              : 'Live conversation and practice with AI about any content',
+          fa
+              ? 'تصحیح خطا و تلفظ، شخصیت‌سازی، ترجمه‌ی زنده، تحلیل و استخراج لغات'
+              : 'Error and pronunciation correction, personas, live translation, word analysis and extraction',
         ),
         (
-          Icons.search_rounded,
-          fa ? 'جستجو در کلِ کتابخانه' : 'Search the whole library'
+          Icons.auto_stories_outlined,
+          fa ? 'ساخت داستان اختصاصی با AI' : 'Custom story creation with AI',
+          fa
+              ? 'بر اساس لغات انتخابی شما و لایتر شخصی'
+              : 'Based on your chosen words and personal Leitner',
         ),
       ];
 }
+
+/// ایزوله‌ی LTR (LRI … PDI)
+String _ltr(String s) => '\u2066$s\u2069';
 
 String _digits(String s, bool fa) {
   if (!fa) return s;
@@ -166,6 +375,10 @@ String _money(int v, bool fa) {
   return _digits(b.toString(), fa);
 }
 
+// ═══════════════════════════════════════════════════════════════════
+// صفحه
+// ═══════════════════════════════════════════════════════════════════
+
 /// صفحه‌ی تمام‌صفحه‌ی پلن‌ها. [onClose] برای بستن.
 class PlansPage extends StatefulWidget {
   final VoidCallback onClose;
@@ -176,25 +389,72 @@ class PlansPage extends StatefulWidget {
 }
 
 class _PlansPageState extends State<PlansPage> {
-  PlanId _sel = PlanId.annual;
+  PlansData? _data;
+  bool _loading = true;
+  bool _failed = false;
+  String _sel = '12m';
   bool _busy = false;
-  bool _soon = false;
+  String? _msg; // پیامِ کوتاه بالای دکمه‌ی خرید
 
-  SubscriptionPlan get _plan =>
-      PlansConfig.plans.firstWhere((p) => p.id == _sel);
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
 
-  Future<void> _buy() async {
+  Future<void> _load({bool force = false}) async {
+    setState(() {
+      _loading = _data == null;
+      _failed = false;
+    });
+    try {
+      final d = await PlansApi.load(force: force);
+      if (!mounted) return;
+      setState(() {
+        _data = d;
+        _loading = false;
+        if (!d.plans.any((p) => p.id == _sel)) _sel = d.plans.last.id;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _failed = _data == null;
+      });
+    }
+  }
+
+  SubscriptionPlan? get _plan {
+    final d = _data;
+    if (d == null) return null;
+    for (final p in d.plans) {
+      if (p.id == _sel) return p;
+    }
+    return d.plans.isEmpty ? null : d.plans.last;
+  }
+
+  Future<void> _buy(_T t) async {
+    final plan = _plan;
+    if (plan == null) return;
     final hook = PlansConfig.onPurchase;
     if (hook == null) {
-      setState(() => _soon = true);
+      setState(() => _msg = t.soon);
       return;
     }
     setState(() {
       _busy = true;
-      _soon = false;
+      _msg = null;
     });
     try {
-      await hook(_plan);
+      final payload = await PlansApi.startPurchase(plan);
+      await hook(plan, payload);
+      PlansApi.invalidate();
+    } on PlansEarlyBirdGone {
+      await _load(force: true);
+      if (mounted) setState(() => _msg = t.priceUpdated);
+    } catch (e) {
+      debugPrint('PlansPage._buy: $e');
+      if (mounted) setState(() => _msg = t.failed);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -207,6 +467,7 @@ class _PlansPageState extends State<PlansPage> {
     final fa = lang == 'fa';
     final t = _T(fa);
     final plan = _plan;
+    final plans = _data?.plans.reversed.toList() ?? const <SubscriptionPlan>[];
 
     return Directionality(
       textDirection: fa ? TextDirection.rtl : TextDirection.ltr,
@@ -228,20 +489,12 @@ class _PlansPageState extends State<PlansPage> {
                       ),
                     ),
                     Center(
-                      child: Container(
-                        width: 64,
-                        height: 64,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          gradient: LinearGradient(
-                            colors: [c.gold, c.goldSoft],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          ),
-                        ),
-                        child: const Center(
-                          child: Text('💎', style: TextStyle(fontSize: 30)),
-                        ),
+                      child: Image.asset(
+                        'assets/mascot/all_ling_one_logo.png',
+                        height: 110,
+                        fit: BoxFit.contain,
+                        errorBuilder: (_, __, ___) =>
+                            const Text('💎', style: TextStyle(fontSize: 44)),
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -249,26 +502,57 @@ class _PlansPageState extends State<PlansPage> {
                         textAlign: TextAlign.center,
                         style: TextStyle(
                             color: c.ink,
-                            fontSize: 21,
+                            fontSize: 20,
+                            height: 1.4,
                             fontWeight: FontWeight.w900)),
+                    const SizedBox(height: 6),
+                    Text(t.subtitle,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                            color: c.inkSoft, fontSize: 12.5, height: 1.5)),
                     const SizedBox(height: 16),
-                    _CompareTable(t: t),
-                    const SizedBox(height: 16),
-                    for (final p in PlansConfig.plans.reversed)
+                    for (final f in t.features)
                       Padding(
                         padding: const EdgeInsets.only(bottom: 10),
-                        child: _PlanCard(
-                          plan: p,
-                          t: t,
-                          fa: fa,
-                          selected: p.id == _sel,
-                          onTap: () => setState(() {
-                            _sel = p.id;
-                            _soon = false;
-                          }),
-                        ),
+                        child: _FeatureCard(icon: f.$1, title: f.$2, sub: f.$3),
                       ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: 14),
+                    if (_loading)
+                      const Padding(
+                        padding: EdgeInsets.symmetric(vertical: 32),
+                        child: Center(child: CircularProgressIndicator()),
+                      )
+                    else if (_failed)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 24),
+                        child: Column(
+                          children: [
+                            Text(t.loadFailed,
+                                textAlign: TextAlign.center,
+                                style: TextStyle(color: c.inkSoft)),
+                            const SizedBox(height: 10),
+                            OutlinedButton(
+                                onPressed: () => _load(force: true),
+                                child: Text(t.retry)),
+                          ],
+                        ),
+                      )
+                    else
+                      for (final p in plans)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 14),
+                          child: _PlanCard(
+                            plan: p,
+                            t: t,
+                            fa: fa,
+                            selected: p.id == _sel,
+                            isTop: p.id == plans.first.id,
+                            onTap: () => setState(() {
+                              _sel = p.id;
+                              _msg = null;
+                            }),
+                          ),
+                        ),
                   ],
                 ),
               ),
@@ -282,10 +566,10 @@ class _PlansPageState extends State<PlansPage> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    if (_soon)
+                    if (_msg != null)
                       Padding(
                         padding: const EdgeInsets.only(bottom: 8),
-                        child: Text(t.soon,
+                        child: Text(_msg!,
                             textAlign: TextAlign.center,
                             style: TextStyle(
                                 color: c.rose,
@@ -301,7 +585,7 @@ class _PlansPageState extends State<PlansPage> {
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(14)),
                         ),
-                        onPressed: _busy ? null : _buy,
+                        onPressed: (_busy || plan == null) ? null : () => _buy(t),
                         child: _busy
                             ? const SizedBox(
                                 width: 22,
@@ -310,8 +594,10 @@ class _PlansPageState extends State<PlansPage> {
                                     strokeWidth: 2.4, color: Colors.white),
                               )
                             : Text(
-                                t.buy(t.name(plan.id),
-                                    _money(plan.price, fa)),
+                                plan == null
+                                    ? '…'
+                                    : t.buy(t.shortName(plan.months),
+                                        _money(plan.price, fa)),
                                 textAlign: TextAlign.center,
                                 style: const TextStyle(
                                     fontSize: 15,
@@ -330,11 +616,56 @@ class _PlansPageState extends State<PlansPage> {
   }
 }
 
+class _FeatureCard extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String sub;
+  const _FeatureCard(
+      {required this.icon, required this.title, required this.sub});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.appColors;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      decoration: BoxDecoration(
+        color: c.surface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: c.cardBorder),
+      ),
+      child: Row(
+        children: [
+          Icon(icon, size: 30, color: c.gold),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title,
+                    style: TextStyle(
+                        color: c.ink,
+                        fontSize: 14,
+                        height: 1.5,
+                        fontWeight: FontWeight.w800)),
+                const SizedBox(height: 3),
+                Text(sub,
+                    style: TextStyle(
+                        color: c.inkSoft, fontSize: 12, height: 1.5)),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _PlanCard extends StatelessWidget {
   final SubscriptionPlan plan;
   final _T t;
   final bool fa;
   final bool selected;
+  final bool isTop; // یک‌ساله (بالای لیست)
   final VoidCallback onTap;
 
   const _PlanCard({
@@ -342,18 +673,27 @@ class _PlanCard extends StatelessWidget {
     required this.t,
     required this.fa,
     required this.selected,
+    required this.isTop,
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     final c = context.appColors;
-    final badge = plan.id == PlanId.annual
-        ? t.best
-        : plan.id == PlanId.semiannual
-            ? t.popular
-            : null;
-    final badgeColor = plan.id == PlanId.annual ? c.gold : c.teal;
+
+    String? badge;
+    Color badgeColor = c.gold;
+    if (plan.earlyBird) {
+      badge = t.earlyBadge(plan.earlyCapacity);
+      badgeColor = const Color(0xFFD64545);
+    } else if (isTop && plan.savePercent > 0) {
+      badge = '${t.best} — ${t.save(plan.savePercent)}';
+    } else if (plan.savePercent > 0) {
+      badge = t.save(plan.savePercent);
+      badgeColor = c.gold;
+    }
+
+    final perMonthColor = plan.earlyBird || isTop ? c.gold : c.ink;
 
     return InkWell(
       borderRadius: BorderRadius.circular(16),
@@ -363,7 +703,7 @@ class _PlanCard extends StatelessWidget {
         children: [
           AnimatedContainer(
             duration: const Duration(milliseconds: 180),
-            padding: const EdgeInsets.fromLTRB(14, 16, 14, 14),
+            padding: const EdgeInsets.fromLTRB(14, 18, 14, 14),
             decoration: BoxDecoration(
               color: selected ? c.surfaceRead : c.surface,
               borderRadius: BorderRadius.circular(16),
@@ -384,34 +724,33 @@ class _PlanCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(t.name(plan.id),
+                      Text(t.cardName(plan.months),
                           style: TextStyle(
                               color: c.ink,
-                              fontSize: 15.5,
+                              fontSize: 15,
                               fontWeight: FontWeight.w800)),
-                      const SizedBox(height: 3),
-                      if (plan.months > 1)
-                        Text(
-                          '${t.perMonth} ${_money(plan.perMonth, fa)} ${t.toman}',
-                          style: TextStyle(color: c.inkSoft, fontSize: 12.5),
-                        ),
-                      if (plan.savePercent > 0) ...[
-                        const SizedBox(height: 6),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 2),
-                          decoration: BoxDecoration(
-                            color: c.teal.withOpacity(0.14),
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Text(
-                            '${t.save} ${_digits('${plan.savePercent}', fa)}${fa ? '٪' : '%'}',
-                            style: TextStyle(
-                                color: c.teal,
+                      if (plan.months > 1) ...[
+                        const SizedBox(height: 3),
+                        Text.rich(TextSpan(children: [
+                          TextSpan(
+                              text: _money(plan.perMonth, fa),
+                              style: TextStyle(
+                                  color: perMonthColor,
+                                  fontSize: 14.5,
+                                  fontWeight: FontWeight.w900)),
+                          TextSpan(
+                              text: ' ${t.perMonthSuffix}',
+                              style:
+                                  TextStyle(color: c.inkSoft, fontSize: 12.5)),
+                        ])),
+                      ],
+                      if (plan.earlyBird && plan.earlyLabel.isNotEmpty) ...[
+                        const SizedBox(height: 3),
+                        Text(plan.earlyLabel,
+                            style: const TextStyle(
+                                color: Color(0xFFD64545),
                                 fontSize: 11.5,
-                                fontWeight: FontWeight.w800),
-                          ),
-                        ),
+                                fontWeight: FontWeight.w800)),
                       ],
                     ],
                   ),
@@ -419,25 +758,31 @@ class _PlanCard extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    if (plan.savePercent > 0)
-                      Text(
-                        _money(plan.listPrice, fa),
-                        style: TextStyle(
-                          color: c.ink.withOpacity(0.75),
-                          fontSize: 14.5,
-                          fontWeight: FontWeight.w700,
-                          decoration: TextDecoration.lineThrough,
-                          decorationColor: const Color(0xFFD64545),
-                          decorationThickness: 2.2,
+                    Text.rich(TextSpan(children: [
+                      TextSpan(
+                          text: _money(plan.price, fa),
+                          style: TextStyle(
+                              color: c.ink,
+                              fontSize: 17,
+                              fontWeight: FontWeight.w900)),
+                      TextSpan(
+                          text: ' ${t.toman}',
+                          style: TextStyle(color: c.ink, fontSize: 12.5)),
+                    ])),
+                    if (plan.originalPrice != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 2),
+                        child: Text(
+                          '${_money(plan.originalPrice!, fa)} ${t.toman}',
+                          style: TextStyle(
+                            color: c.inkSoft,
+                            fontSize: 12.5,
+                            decoration: TextDecoration.lineThrough,
+                            decorationColor: const Color(0xFFD64545),
+                            decorationThickness: 2,
+                          ),
                         ),
                       ),
-                    Text(_money(plan.price, fa),
-                        style: TextStyle(
-                            color: c.ink,
-                            fontSize: 17,
-                            fontWeight: FontWeight.w900)),
-                    Text(t.toman,
-                        style: TextStyle(color: c.inkSoft, fontSize: 11.5)),
                   ],
                 ),
               ],
@@ -445,7 +790,7 @@ class _PlanCard extends StatelessWidget {
           ),
           if (badge != null)
             PositionedDirectional(
-              top: -10,
+              top: -11,
               start: 16,
               child: Container(
                 padding:
@@ -459,151 +804,6 @@ class _PlanCard extends StatelessWidget {
                         color: Colors.white,
                         fontSize: 11.5,
                         fontWeight: FontWeight.w800)),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-
-/// جدولِ مقایسه‌ی رایگان و Pro (ستونِ Pro پررنگ و طلایی).
-class _CompareTable extends StatelessWidget {
-  final _T t;
-  const _CompareTable({required this.t});
-
-  Widget _cell(AppThemeColorsExt c, String v, {required bool pro}) {
-    if (v == '✓') {
-      return Icon(Icons.check_circle_rounded, size: 21, color: c.gold);
-    }
-    if (v == '✗') {
-      return Icon(Icons.remove_rounded,
-          size: 20, color: c.inkSoft.withOpacity(0.55));
-    }
-    return Text(
-      v,
-      textAlign: TextAlign.center,
-      style: TextStyle(
-          color: pro ? c.ink : c.inkSoft,
-          fontSize: 11.5,
-          height: 1.4,
-          fontWeight: pro ? FontWeight.w800 : FontWeight.w600),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.appColors;
-    final rows = t.rows;
-    const fFeature = 11, fFree = 7, fPro = 9;
-    return Container(
-      decoration: BoxDecoration(
-        color: c.surface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: c.cardBorder),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(14, 12, 14, 8),
-            child: Text(t.cmpTitle,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                    color: c.ink, fontSize: 14, fontWeight: FontWeight.w900)),
-          ),
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(
-                  flex: fFeature,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 12, vertical: 8),
-                    child: Text(t.cmpFeature,
-                        style: TextStyle(
-                            color: c.inkSoft,
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w700)),
-                  ),
-                ),
-                Expanded(
-                  flex: fFree,
-                  child: Center(
-                    child: Text(t.cmpFree,
-                        style: TextStyle(
-                            color: c.inkSoft,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w800)),
-                  ),
-                ),
-                Expanded(
-                  flex: fPro,
-                  child: Container(
-                    color: c.gold,
-                    alignment: Alignment.center,
-                    padding: const EdgeInsets.symmetric(vertical: 8),
-                    child: const Text('💎 Pro',
-                        style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 13,
-                            fontWeight: FontWeight.w900)),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          for (var i = 0; i < rows.length; i++)
-            IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Expanded(
-                    flex: fFeature,
-                    child: Container(
-                      decoration: BoxDecoration(
-                          border: Border(
-                              top: BorderSide(color: c.cardBorder, width: 0.7))),
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 12, vertical: 10),
-                      alignment: AlignmentDirectional.centerStart,
-                      child: Text(rows[i].$1,
-                          style: TextStyle(
-                              color: c.ink,
-                              fontSize: 12.5,
-                              height: 1.4,
-                              fontWeight: FontWeight.w700)),
-                    ),
-                  ),
-                  Expanded(
-                    flex: fFree,
-                    child: Container(
-                      decoration: BoxDecoration(
-                          border: Border(
-                              top: BorderSide(color: c.cardBorder, width: 0.7))),
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 4, vertical: 8),
-                      alignment: Alignment.center,
-                      child: _cell(c, rows[i].$2, pro: false),
-                    ),
-                  ),
-                  Expanded(
-                    flex: fPro,
-                    child: Container(
-                      decoration: BoxDecoration(
-                          color: c.goldSoft,
-                          border: Border(
-                              top: BorderSide(
-                                  color: c.gold.withOpacity(0.25), width: 0.7))),
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 4, vertical: 8),
-                      alignment: Alignment.center,
-                      child: _cell(c, rows[i].$3, pro: true),
-                    ),
-                  ),
-                ],
               ),
             ),
         ],

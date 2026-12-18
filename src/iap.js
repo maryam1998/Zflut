@@ -16,8 +16,9 @@
 // ---------------------------------------------------------------------------
 
 import { ensureTables, forgetPro } from "./usage.js";
+import { isEarlyBirdSku, reserveEarlyBird, markEarlyBirdPaid } from "./plans.js";
 
-const DEFAULT_SKUS = { pro_1m: 1, pro_3m: 3, pro_6m: 6, pro_12m: 12 };
+const DEFAULT_SKUS = { pro_1m: 1, pro_3m: 3, pro_6m: 6, pro_12m: 12 }; // pro_12m_eb: در plans.js (Early Bird)
 const enc = new TextEncoder();
 
 function jsonResp(data, status, cors) {
@@ -32,7 +33,9 @@ export function skuMonths(env, sku) {
   if (env.IAP_SKUS) {
     try { map = JSON.parse(env.IAP_SKUS); } catch { /* پیش‌فرض */ }
   }
-  const m = Number(map[sku]);
+  let m = Number(map[sku]);
+  // 🐦 SKUِ Early Bird (۱۲ ماهه با قیمتِ ویژه) حتی اگر IAP_SKUS دستی ست شده باشد معتبر است
+  if (!m && isEarlyBirdSku(env, sku)) m = 12;
   return Number.isInteger(m) && m > 0 && m <= 60 ? m : 0;
 }
 
@@ -179,6 +182,11 @@ export async function handleIap(request, env, url, cors, sess) {
   if (url.pathname === "/api/iap/start") {
     const sku = String(body.sku || "");
     if (!skuMonths(env, sku)) return jsonResp({ error: "unknown sku", code: "bad_sku" }, 400, cors);
+    // 🐦 Early Bird: قبل از باز شدنِ صفحه‌ی پرداخت یک «جا» برای این کاربر رزرو می‌شود (شمارنده سمتِ سرور)
+    if (isEarlyBirdSku(env, sku)) {
+      const r = await reserveEarlyBird(env, userId);
+      if (!r.ok) return jsonResp({ error: "early bird unavailable", code: r.code }, 409, cors);
+    }
     return jsonResp({ payload: await makePayload(env, userId, sku) }, 200, cors);
   }
 
@@ -248,6 +256,9 @@ export async function handleIap(request, env, url, cors, sess) {
   }
   stmts.push(env.TR_DB.prepare("UPDATE iap_purchases SET granted = 1, pro_until = ?2 WHERE k = ?1 AND granted = 0").bind(k, until));
   await env.TR_DB.batch(stmts);
+  if (isEarlyBirdSku(env, sku)) {
+    try { await markEarlyBirdPaid(env, userId); } catch (e) { console.error("[early_bird paid]", e && e.message); }
+  }
   console.log("[IAP] granted", market, sku, "user", userId);
   return done(false);
 }

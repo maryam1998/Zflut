@@ -9,6 +9,7 @@ import { authGate, handleSession, verifySessionToken, handleDevices, handleDevic
 import { handleUsage, featureOf, aiMissGate } from "./usage.js";
 import { handleContent } from "./content.js";
 import { handleIap } from "./iap.js";
+import { handlePlans } from "./plans.js";
 import { recordUsage, handleAdminReport, handleAdminCredits } from "./metrics.js";
 import { beginAi } from "./load.js";
 import { handleTrShare } from "./trshare.js";
@@ -94,6 +95,14 @@ export default {
       if (!sess) return new Response(JSON.stringify({ error: "login required" }), {
         status: 401, headers: { "Content-Type": "application/json", ...CORS_HEADERS } });
       return handleUsage(request, env, url, CORS_HEADERS, sess);
+    }
+
+    // 💎 قیمتِ پلن‌ها + وضعیتِ Early Bird (سمتِ سرور؛ اپ هیچ قیمتی هاردکد ندارد) — توکنِ نشست لازم است
+    if (url.pathname === "/api/plans" && request.method === "GET") {
+      const sess = await verifySessionToken(env, request.headers.get("X-App-Token"));
+      if (!sess) return new Response(JSON.stringify({ error: "login required" }), {
+        status: 401, headers: { "Content-Type": "application/json", ...CORS_HEADERS } });
+      return handlePlans(request, env, url, CORS_HEADERS);
     }
 
     // 🛒 پرداخت درون‌برنامه‌ای بازار/مایکت (خریدِ تکیِ مصرفی) — توکنِ نشست لازم است
