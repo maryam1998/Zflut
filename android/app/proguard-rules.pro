@@ -42,3 +42,6 @@
 # 🛒 کافه‌بازار (Poolakey)
 -keep class ir.cafebazaar.poolakey.** { *; }
 -dontwarn ir.cafebazaar.poolakey.**
+# هر flavor فقط یکی از دو کتابخانه را دارد؛ ارجاعِ پلاگینِ دیگر نباید R8 را بشکند
+-dontwarn ir.myket.billingclient.**
+-dontwarn com.android.vending.billing.**

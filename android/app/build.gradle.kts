@@ -155,3 +155,15 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20231013")   // org.json واقعی (نسخه‌ی stub اندروید در JVM کار نمی‌کند)
 }
+
+// 🛒 مایکت (ir.myket:billing) و Poolakey هر دو کلاسِ com.android.vending.billing.IInAppBillingService را دارند
+//    → «Duplicate class» در R8. هر flavor فقط کتابخانه‌ی مارکتِ خودش را نگه می‌دارد:
+//    bazaar = Poolakey | myket و store = مایکت (پیش‌فرض)
+configurations.configureEach {
+    val n = name.lowercase()
+    if (n.startsWith("bazaar")) {
+        exclude(group = "ir.myket", module = "billing")
+    } else if (n.startsWith("myket") || n.startsWith("store")) {
+        exclude(group = "com.github.cafebazaar.Poolakey", module = "poolakey")
+    }
+}
