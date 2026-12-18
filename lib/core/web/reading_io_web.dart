@@ -260,8 +260,13 @@ class OcrSession {
 // ───────────────────────── PDF ─────────────────────────
 class PdfDocHandle {
   final dynamic _doc;
-  final int pageCount;
-  PdfDocHandle._(this._doc, this.pageCount);
+  final int _total;
+  PdfDocHandle._(this._doc, this._total);
+
+  /// نسخه‌ی رایگان: فقط N صفحه‌ی اول دیده/خوانده شود (null = همه)
+  int? pageLimit;
+
+  int get pageCount => pageLimit == null ? _total : math.min(_total, pageLimit!);
 
   static Future<PdfDocHandle> open(Uint8List bytes) async {
     await _loadScript(_pdfJsUrl, 'pdfjsLib');

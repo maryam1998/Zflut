@@ -268,7 +268,29 @@ async function acquireSlot(env, userId) {
 // GLOBAL_DAILY_AI = سقفِ کل. PRO_RESERVE_PCT (پیش‌فرض ۲۰) درصدی از سقف که فقط Pro/VIP می‌تواند مصرف کند:
 //   رایگان‌ها فقط تا (۱۰۰ − PRO_RESERVE_PCT)٪ سقف، Pro تا ۱۰۰٪. هر دو در «یک» کوئریِ اتمیکِ D1.
 // REVIEW_OFF_PCT (پیش‌فرض ۷۰): از این درصدِ مصرفِ سراسری به بعد، بازبینیِ ترجمه خاموش می‌شود (در index.js).
-/** {ok, n, cap, pct}. kind = "ai" | "whisper". pro=true → سقفِ کامل. D1 خراب → ok. */
+// 📧 هشدارِ ایمیلی (Resend). Secretها: ALERT_EMAIL + RESEND_API_KEY؛ نبودند → فقط لاگ. هر خطایی بی‌صدا لاگ می‌شود.
+async function alertEmail(env, subject, text) {
+  const to = String(env.ALERT_EMAIL || "").trim();
+  const key = String(env.RESEND_API_KEY || "").trim();
+  if (!to || !key) {
+    console.warn("[ALERT] ایمیل تنظیم نشده (ALERT_EMAIL / RESEND_API_KEY)؛ فقط لاگ:", subject);
+    return;
+  }
+  try {
+    const r = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: String(env.ALERT_FROM || "onboarding@resend.dev"), to: [to], subject, text }),
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!r.ok) console.error("[ALERT] ارسالِ ایمیل شکست خورد", r.status, (await r.text().catch(() => "")).slice(0, 200));
+  } catch (e) {
+    console.error("[ALERT] خطای ارسالِ ایمیل", String(e));
+  }
+}
+
+/** {ok, n, cap, pct}. kind = "ai" | "whisper". pro=true → سقفِ کامل. D1 خراب → ok.
+ *  AI: هرگز بلاک نمی‌کند؛ ۸۰٪ → لاگ، ۱۰۰٪ → لاگ + ایمیل (هرکدام یک‌بار در روز). Whisper: مثل قبل سقفِ سخت. */
 export async function takeGlobal(env, kind, pro = false) {
   const isAi = kind !== "whisper";
   const cap = intVar(env, isAi ? "GLOBAL_DAILY_AI" : "GLOBAL_DAILY_WHISPER", isAi ? 30000 : 3000);
@@ -279,6 +301,27 @@ export async function takeGlobal(env, kind, pro = false) {
     await ensure(env);
     const day = new Date().toISOString().slice(0, 10);
     const col = isAi ? "ai_count" : "whisper_count";
+    if (isAi) {
+      const a = await env.TR_DB.prepare(
+        `INSERT INTO global_daily (day, ai_count, whisper_count) VALUES (?1, 1, 0) ` +
+          `ON CONFLICT(day) DO UPDATE SET ai_count = ai_count + 1 RETURNING ai_count AS n`
+      ).bind(day).first();
+      const n = a ? Number(a.n) : 0;
+      // شمارنده اتمیک است → هر عدد فقط یک‌بار برمی‌گردد؛ پس هر هشدار دقیقاً یک‌بار در روز می‌رود
+      if (n === Math.ceil(cap * 0.8)) {
+        console.warn(`[GLOBAL-80] مصرفِ سراسریِ AI امروز به ۸۰٪ سقف رسید: ${n} از ${cap} (day=${day})`);
+      }
+      if (n === cap) {
+        console.error(`[GLOBAL-CAP] مصرفِ سراسریِ AI امروز به ۱۰۰٪ سقف رسید: ${n} از ${cap} (day=${day}) — بلاک نمی‌شود`);
+        await alertEmail(env, `⚠️ سقفِ سراسریِ AI امروز پر شد (${cap})`,
+          `مصرفِ سراسریِ AI در روزِ ${day} (UTC) به ${n} از ${cap} رسید.\nکسی بلاک نشده؛ فقط هشدار است. اگر این مصرف عادی نیست، /admin/usage-report را ببین.`);
+      }
+      if (Math.random() < 0.01) {
+        const old = new Date(Date.now() - 14 * 86400000).toISOString().slice(0, 10);
+        await env.TR_DB.prepare("DELETE FROM global_daily WHERE day < ?1").bind(old).run();
+      }
+      return { ok: true, n, cap, pct: Math.round((n / cap) * 100) };
+    }
     const r = await env.TR_DB.prepare(
       `INSERT INTO global_daily (day, ai_count, whisper_count) VALUES (?1, ?2, ?3) ` +
         `ON CONFLICT(day) DO UPDATE SET ${col} = ${col} + 1 WHERE ${col} < ?4 RETURNING ${col} AS n`

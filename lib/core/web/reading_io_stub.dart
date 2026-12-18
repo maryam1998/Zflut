@@ -477,7 +477,12 @@ class PdfDocHandle {
   final pdfx.PdfDocument _img;
   PdfDocHandle._(this._text, this._img);
 
-  int get pageCount => _img.pagesCount;
+  /// نسخه‌ی رایگان: فقط N صفحه‌ی اول دیده/خوانده شود (null = همه)
+  int? pageLimit;
+
+  int get pageCount => pageLimit == null
+      ? _img.pagesCount
+      : math.min(_img.pagesCount, pageLimit!);
 
   static Future<PdfDocHandle> open(Uint8List bytes) async {
     final i = await pdfx.PdfDocument.openData(bytes);

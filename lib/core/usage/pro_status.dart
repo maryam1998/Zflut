@@ -30,6 +30,12 @@ const Set<String> kFreeConversationTopics = {
 /// … و فقط جمله‌های همین سطح داخلشان.
 const String kFreeConversationLevel = 'A1';
 
+/// 📥 ایمپورتِ تبِ داستان‌ساز برای کاربرِ رایگان (Pro بدونِ این سقف‌ها):
+/// فقط N صفحه‌ی اولِ PDF، فقط ۱ عکس، و حداکثر N کاراکتر از متنِ چسبانده‌شده یا محتوای لینکِ سایت.
+const int kFreeImportPdfPages = 3;
+const int kFreeImportImages = 1;
+const int kFreeImportChars = 1500;
+
 class ProStatus {
   ProStatus._();
 

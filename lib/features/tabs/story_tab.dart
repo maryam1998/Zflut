@@ -1406,13 +1406,28 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     if (!mounted) return;
     setState(() => _importError = '');
     _importSource = 'text';
-    _importForReading(raw, aiFirst: true, autoSave: true);
+    final capped = !ProStatus.isPro && raw.length > kFreeImportChars;
+    if (capped) raw = _freeCut(raw);
+    _importForReading(raw,
+        aiFirst: true, autoSave: true, preNote: capped ? _freeCutNote : '');
     _pasteCtrl.clear();
     setState(() => _showPaste = false);
   }
 
 
   // ───────────── PDF / عکس ─────────────
+
+  /// 📥 رایگان: متنِ ایمپورتی (چسباندن/لینک) به [kFreeImportChars] کاراکتر بریده می‌شود (سرِ مرزِ کلمه).
+  String _freeCut(String s) {
+    if (s.length <= kFreeImportChars) return s;
+    var cut = s.substring(0, kFreeImportChars);
+    final sp = cut.lastIndexOf(RegExp(r'\s'));
+    if (sp > kFreeImportChars ~/ 2) cut = cut.substring(0, sp);
+    return cut.trimRight();
+  }
+
+  String get _freeCutNote =>
+      'نسخه‌ی رایگان: فقط $kFreeImportChars کاراکترِ اولِ متن وارد شد؛ برای متنِ کامل Pro بگیر';
 
   String _ioError(Object e, String fallback) {
     if (e is UnsupportedError) {
@@ -1484,6 +1499,9 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     PdfDocHandle? doc;
     try {
       doc = await PdfDocHandle.open(f.bytes);
+      final totalPages = doc.pageCount;
+      if (!ProStatus.isPro) doc.pageLimit = kFreeImportPdfPages; // 📥 رایگان: ۳ صفحه‌ی اول
+      final pdfLimited = doc.pageCount < totalPages;
       // متنِ هر صفحه از isolateِ جدا می‌آید؛ اینجا فقط جمع می‌کنیم (شکستن به جمله
       // بعداً یک‌جا و در isolate انجام می‌شود).
       final buf = StringBuffer();
@@ -1517,7 +1535,9 @@ class _StoryTabState extends ConsumerState<StoryTab> {
         aiFirst: false,
         preNote: truncated
             ? 'توجه: چون فایل بزرگ بود، فقط بخشی از متنش خونده و آماده‌ی خوانش شد'
-            : '',
+            : pdfLimited
+                ? 'نسخه‌ی رایگان: فقط $kFreeImportPdfPages صفحه‌ی اولِ PDF خوانده شد؛ برای کلِ فایل Pro بگیر'
+                : '',
       );
     } catch (e) {
       if (mounted) {
@@ -1540,12 +1560,16 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     if (FreeLimit.blockIfExhausted(Feature.storyImport)) return; // 📥
     List<PickedFile> files;
     try {
-      files = await pickFiles(accept: 'image/*', multiple: true);
+      // 📥 رایگان: فقط ۱ عکس
+      files = await pickFiles(accept: 'image/*', multiple: ProStatus.isPro);
     } catch (e) {
       setState(() => _importError = _ioError(e, 'انتخابِ فایل انجام نشد'));
       return;
     }
     if (files.isEmpty) return;
+    if (!ProStatus.isPro && files.length > kFreeImportImages) {
+      files = files.sublist(0, kFreeImportImages);
+    }
     if (!await FreeLimit.useOrBlock(Feature.storyImport)) return; // 📥 ۲ بارِ رایگان
     if (!mounted) return;
     setState(() {
@@ -1644,6 +1668,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     });
     try {
       final doc = await PdfDocHandle.open(f.bytes);
+      if (!ProStatus.isPro) doc.pageLimit = kFreeImportPdfPages; // 📥 رایگان: ۳ صفحه‌ی اول
       if (!mounted) {
         doc.dispose();
         return;
@@ -1950,7 +1975,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
             options: Options(headers: WorkerAuth.headers));
         html = r.data ?? '';
       }
-      final body = _extractMainBodyText(html);
+      var body = _extractMainBodyText(html);
       if (body.isEmpty) {
         if (mounted) {
           setState(() => _importError =
@@ -1960,7 +1985,10 @@ class _StoryTabState extends ConsumerState<StoryTab> {
       }
       if (!mounted) return;
       _importSource = 'link';
-      _importForReading(body, aiFirst: true, autoSave: true);
+      final linkCapped = !ProStatus.isPro && body.length > kFreeImportChars;
+      if (linkCapped) body = _freeCut(body);
+      _importForReading(body,
+          aiFirst: true, autoSave: true, preNote: linkCapped ? _freeCutNote : '');
       _linkCtrl.clear();
       setState(() => _showLink = false);
     } catch (_) {
