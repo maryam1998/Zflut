@@ -1,8 +1,8 @@
 {
   "@@locale": "en",
   "app_title": "LingoLearn",
-  "group_talk": "Talk",
-  "group_story": "Story",
+  "group_talk": "Interactive Lessons",
+  "group_story": "Files & Media",
   "group_words": "Words",
   "group_practice": "Practice",
   "tab_conversations": "Conversations",

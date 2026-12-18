@@ -81,5 +81,6 @@ flutter:
     - assets/data/conversations/
     - assets/licenses/
     - assets/mascot/
+    - assets/icons/
     - assets/personas/
     - assets/tessdata_config.json

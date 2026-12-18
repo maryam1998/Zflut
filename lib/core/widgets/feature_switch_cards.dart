@@ -10,12 +10,14 @@ import '../theme/app_theme_colors.dart';
 
 class FeatureCardItem {
   final IconData icon;
+  final String? imageAsset; // آیکونِ تصویریِ جدید؛ اگر باشد به‌جای [icon] نشان داده می‌شود
   final String title;
   final String subtitle;
   final int? count; // نشانِ تعداد (مثلاً تعداد داستان‌های ذخیره‌شده)
   final bool ai;
   const FeatureCardItem({
     required this.icon,
+    this.imageAsset,
     required this.title,
     required this.subtitle,
     this.count,
@@ -111,6 +113,18 @@ class _FeatureCard extends StatelessWidget {
                 Stack(
                   clipBehavior: Clip.none,
                   children: [
+                    if (item.imageAsset != null)
+                      SizedBox(
+                        width: 52,
+                        height: 52,
+                        child: Image.asset(
+                          item.imageAsset!,
+                          fit: BoxFit.contain,
+                          filterQuality: FilterQuality.medium,
+                          cacheWidth: 208,
+                        ),
+                      )
+                    else
                     Container(
                       width: 44,
                       height: 44,

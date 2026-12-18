@@ -8,6 +8,27 @@ import '../../../core/theme/app_theme_colors.dart';
 import '../../../core/widgets/category_grid.dart' show categoryAllOpenProvider;
 import '../../../core/widgets/level_chips.dart' show LevelChip;
 
+/// آیکونِ تصویریِ هر مقطع (کلیدِ سطح یا مقطع → فایل در assets/icons)
+String? stageIconAsset(String key) {
+  switch (key) {
+    case 'A1':
+      return 'assets/icons/stage_preschool.png';
+    case 'A2':
+      return 'assets/icons/stage_primary.png';
+    case 'B1':
+      return 'assets/icons/stage_secondary.png';
+    case 'B2':
+    case kStageUpper:
+      return 'assets/icons/stage_college.png';
+    case 'C1':
+    case kStageUniversity:
+      return 'assets/icons/stage_bachelor.png';
+    case 'C2':
+      return 'assets/icons/stage_master_phd.png';
+  }
+  return null;
+}
+
 /// آیا چیپِ «تمرین‌ها» (کنارِ A1 یا A2) باز است؟ (تمرین‌های درک شنیداری، ساخت سؤال، نوشتن)
 final primaryPracticeOpenProvider = StateProvider<bool>((ref) => false);
 
@@ -100,6 +121,7 @@ class StageChips extends StatelessWidget {
                 child: _StageChip(
                   label: st.$2,
                   icon: st.$3,
+                  asset: stageIconAsset(st.$1),
                   active: multiSelected != null
                       ? multiSelected!.contains('P-${st.$1}')
                       : selected == 'P-${st.$1}',
@@ -131,6 +153,7 @@ class StageChips extends StatelessWidget {
                 label: st.$2,
                 sub: st.$1,
                 icon: _icon(st.$1),
+                asset: stageIconAsset(st.$1),
                 active: selected == st.$1 && !practiceActive,
                 color: levelColor(st.$1),
                 onTap: () => onSelect(st.$1),
@@ -279,6 +302,7 @@ class StageChipsBar extends ConsumerWidget {
           _EduChip(
             label: st.$2,
             icon: st.$3,
+            asset: stageIconAsset(st.$1),
             color: _eduColor(st.$1),
             active: eduSelected.contains(st.$1) && !practice,
             onTap: () {
@@ -384,12 +408,14 @@ class StageChipsBar extends ConsumerWidget {
 class _EduChip extends StatelessWidget {
   final String label;
   final IconData icon;
+  final String? asset;
   final Color color;
   final bool active;
   final VoidCallback onTap;
   const _EduChip({
     required this.label,
     required this.icon,
+    this.asset,
     required this.color,
     required this.active,
     required this.onTap,
@@ -405,7 +431,8 @@ class _EduChip extends StatelessWidget {
       onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 150),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+        padding: EdgeInsets.symmetric(
+            horizontal: 14, vertical: asset != null ? 6 : 9),
         decoration: BoxDecoration(
           color: fill,
           borderRadius: BorderRadius.circular(999),
@@ -414,7 +441,14 @@ class _EduChip extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 15, color: text),
+            if (asset != null)
+              Image.asset(asset!,
+                  width: 24,
+                  height: 24,
+                  filterQuality: FilterQuality.medium,
+                  cacheWidth: 96)
+            else
+              Icon(icon, size: 15, color: text),
             const SizedBox(width: 6),
             Text(
               label,
@@ -436,6 +470,7 @@ class _StageChip extends StatelessWidget {
   final bool active;
   final VoidCallback onTap;
   final IconData? icon;
+  final String? asset;
   final Color? color;
   final bool small;
   final String? sub; // زیرنویسِ سطح (مثلاً A1)
@@ -444,6 +479,7 @@ class _StageChip extends StatelessWidget {
     required this.active,
     required this.onTap,
     this.icon,
+    this.asset,
     this.color,
     this.small = false,
     this.sub,
@@ -469,7 +505,14 @@ class _StageChip extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (icon != null) ...[
+            if (asset != null) ...[
+              Image.asset(asset!,
+                  width: 24,
+                  height: 24,
+                  filterQuality: FilterQuality.medium,
+                  cacheWidth: 96),
+              const SizedBox(width: 6),
+            ] else if (icon != null) ...[
               Icon(icon, size: 16, color: active ? tone : c.inkSoft),
               const SizedBox(width: 6),
             ],

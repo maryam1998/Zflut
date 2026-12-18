@@ -36,6 +36,7 @@ class HeaderTabs extends StatelessWidget {
             final active = group.key == activeGroupKey;
             return _HeaderChip(
               icon: group.icon,
+              imageAsset: group.imageAsset,
               label: _labelFor(L, group.labelKey),
               active: active,
               isAi: group.isAiPowered,
@@ -61,6 +62,7 @@ class HeaderTabs extends StatelessWidget {
 
 class _HeaderChip extends StatelessWidget {
   final IconData icon;
+  final String? imageAsset;
   final String label;
   final bool active;
   final bool isAi;
@@ -69,6 +71,7 @@ class _HeaderChip extends StatelessWidget {
 
   const _HeaderChip({
     required this.icon,
+    this.imageAsset,
     required this.label,
     required this.active,
     required this.isAi,
@@ -82,7 +85,9 @@ class _HeaderChip extends StatelessWidget {
       onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        padding: EdgeInsets.symmetric(
+            horizontal: imageAsset != null ? 12 : 14,
+            vertical: imageAsset != null ? 7 : 10),
         decoration: BoxDecoration(
           // ✅ تب فعال = همون طلایی دایره‌های زبان
           color: active ? c.gold : c.headerText.withOpacity(0.08),
@@ -104,12 +109,21 @@ class _HeaderChip extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              icon,
-              size: 16,
-              // آیکون و متن روی طلایی → رنگ تیره‌ی هدر
-              color: active ? c.headerTo : c.headerText,
-            ),
+            if (imageAsset != null)
+              Image.asset(
+                imageAsset!,
+                width: 24,
+                height: 24,
+                filterQuality: FilterQuality.medium,
+                cacheWidth: 96,
+              )
+            else
+              Icon(
+                icon,
+                size: 16,
+                // آیکون و متن روی طلایی → رنگ تیره‌ی هدر
+                color: active ? c.headerTo : c.headerText,
+              ),
             const SizedBox(width: 6),
             Text(
               label,

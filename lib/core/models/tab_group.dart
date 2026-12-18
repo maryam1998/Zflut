@@ -5,6 +5,7 @@ class TabGroup {
   final String key;
   final String labelKey;
   final IconData icon;
+  final String? imageAsset; // آیکونِ تصویریِ جدید (اگر باشد به‌جای [icon] نشان داده می‌شود)
   final List<String> tabs;
   final bool isAiPowered;
 
@@ -12,6 +13,7 @@ class TabGroup {
     required this.key,
     required this.labelKey,
     required this.icon,
+    this.imageAsset,
     required this.tabs,
     this.isAiPowered = false,
   });
@@ -23,6 +25,7 @@ const List<TabGroup> kTabGroups = [
     key: 'talk',
     labelKey: 'group_talk',
     icon: Icons.chat_bubble_outline,
+    imageAsset: 'assets/icons/kind_interactive.png',
     tabs: ['conversations'],
   ),
   TabGroup(
@@ -35,6 +38,7 @@ const List<TabGroup> kTabGroups = [
     key: 'story',
     labelKey: 'group_story',
     icon: Icons.auto_stories,
+    imageAsset: 'assets/icons/story_import.png',
     tabs: ['story', 'grammar', 'speaking'],
     isAiPowered: true,
   ),
