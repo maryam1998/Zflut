@@ -1380,24 +1380,24 @@ public class MagnifierService extends Service {
         return th;
     });
 
-    /** ترجمه‌ی هم‌زمانِ یک متن به همه‌ی مقصدها (AI مستقیم). شکست = «—». ترتیبِ ردیف‌ها = ترتیبِ مقصدها. */
+    /**
+     * ترجمه‌ی یک متن به همه‌ی مقصدها (AI مستقیم). شکست = «—». ترتیبِ ردیف‌ها = ترتیبِ مقصدها.
+     * 💰 «یک» درخواستِ AI برای همه‌ی مقصدها (به‌جای N درخواست)؛ زبانِ جامانده با translateOne (AI تک‌زبانه ← رایگان).
+     * لغت با جمله‌ی اطراف (ctx) کش/ذخیره‌ی مشترک ندارد (معنی وابسته به جمله است) — مثلِ قبل.
+     */
     private ArrayList<String[]> translateRows(final String text, final String from, final List<String> tgts, final String ctx) {
         final int n = tgts.size();
-        final String[] res = new String[n];
-        final List<java.util.concurrent.Callable<Void>> jobs = new ArrayList<>();
-        for (int i = 0; i < n; i++) {
-            final int k = i;
-            jobs.add(() -> {
-                try { res[k] = translateOne(text, from, tgts.get(k), ctx); }
-                catch (Exception ex) { res[k] = null; }
-                return null;
-            });
-        }
-        try { trPool.invokeAll(jobs); }
-        catch (InterruptedException ie) { Thread.currentThread().interrupt(); }
+        LiveTranslator.Multi mr = null;
+        try {
+            mr = LiveTranslator.translateAiMulti(this, http, text, from, new ArrayList<>(tgts),
+                    ls -> ctx != null ? BubbleService.aiTranslateMultiCtxStatic(text, from, ls, ctx)
+                                      : BubbleService.aiTranslateMultiStatic(text, from, ls),
+                    lang -> translateOne(text, from, lang, ctx),
+                    ctx == null);
+        } catch (Throwable ignored) { mr = null; }
         final ArrayList<String[]> rows = new ArrayList<>();
         for (int i = 0; i < n; i++) {
-            String r = res[i];
+            String r = mr == null ? null : mr.out.get(tgts.get(i));
             rows.add(new String[]{tgts.get(i), (r == null || r.trim().isEmpty()) ? "—" : r.trim()});
         }
         return rows;

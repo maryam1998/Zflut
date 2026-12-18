@@ -4,7 +4,11 @@ import android.content.Context;
 import android.util.Log;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
@@ -14,6 +18,8 @@ import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.regex.Pattern;
+
+import org.json.JSONObject;
 
 import okhttp3.OkHttpClient;
 
@@ -44,6 +50,11 @@ final class LiveTranslator {
         String translate(String text, String tgt) throws Exception;
         /** (دیگر در مسیرِ زنده استفاده نمی‌شود؛ ترجمه‌ی مستقیمِ AI سریع‌تر است.) */
         String verify(String text, String tgt, String draft) throws Exception;
+        /**
+         * 🌐 ترجمه‌ی یک متن به چند زبان با «یک» درخواست. خروجیِ خام (یک JSON با کلیدِ کدِ زبان) یا null = پشتیبانی نمی‌شود.
+         * پیش‌فرض null است، پس پیاده‌سازی‌های قبلی (مثلاً یوتیوب) بدونِ تغییر کار می‌کنند.
+         */
+        default String translateMulti(String text, List<String> langs) throws Exception { return null; }
     }
 
     private LiveTranslator() {}
@@ -159,6 +170,203 @@ final class LiveTranslator {
             if (last == null) last = e;
         }
         throw last != null ? last : new IOException("translation failed");
+    }
+
+    // ───────── 🌐 چندزبانه: یک درخواستِ AI برای همه‌ی زبان‌ها ─────────
+
+    /** یک درخواستِ AI برای چند زبان؛ خروجیِ خامِ JSON (یا null). */
+    interface MultiCall { String call(List<String> langs) throws Exception; }
+
+    /** ترجمه‌ی تک‌زبانه (پشتیبانِ زبانی که در JSON نیامد یا نامعتبر بود). */
+    interface OneCall { String call(String lang) throws Exception; }
+
+    /** کشِ گوشی + کشِ مشترکِ سرور؛ جدا شده تا منطق در JVM بدونِ اندروید قابلِ تست باشد. */
+    interface Store {
+        String cacheGet(String src, String tgt, String text);
+        void cachePut(String src, String tgt, String text, String tr);
+        void cacheRemove(String src, String tgt, String text);
+        String sharedGet(String text, String src, String tgt);
+        void sharedPut(String text, String src, String tgt, String tr);
+    }
+
+    /** نتیجه: ترجمه‌ی هر زبان (زبانِ شکست‌خورده نیست) + آخرین خطا برای نمایش. */
+    static final class Multi {
+        final LinkedHashMap<String, String> out = new LinkedHashMap<>();
+        Exception last;
+    }
+
+    /**
+     * parse و اعتبارسنجیِ خروجیِ JSON: فقط زبان‌هایی که مقدارِ سالم دارند برمی‌گردند
+     * (رشته‌ی خالی، نشتِ «فکر کردن»، ترجمه‌نشده/مشکوک ← حذف). تابعِ خالص؛ شبکه و اندروید لازم ندارد.
+     */
+    static Map<String, String> parseMulti(String raw, List<String> langs, String text, String src) {
+        final LinkedHashMap<String, String> res = new LinkedHashMap<>();
+        if (raw == null || langs == null) return res;
+        final int a = raw.indexOf('{'), z = raw.lastIndexOf('}');
+        if (a < 0 || z <= a) return res;
+        final JSONObject j;
+        try { j = new JSONObject(raw.substring(a, z + 1)); }
+        catch (Exception e) { return res; }
+        final String s = (src == null || src.isEmpty()) ? "auto" : src;
+        for (String lang : langs) {
+            Object o = j.opt(lang);
+            if (!(o instanceof String)) continue;
+            String v = cleanQuotes(((String) o).trim());
+            if (v.isEmpty() || isReasoningLeak(v) || looksLikelyMistranslated(text, v, lang, s)) continue;
+            res.put(lang, v);
+        }
+        return res;
+    }
+
+    private static <T> List<T> runParallel(List<Callable<T>> jobs) {
+        final List<T> out = new ArrayList<>();
+        if (jobs.size() == 1) {
+            try { out.add(jobs.get(0).call()); } catch (Exception e) { out.add(null); }
+            return out;
+        }
+        try {
+            List<Future<T>> fs = POOL.invokeAll(jobs);
+            for (Future<T> f : fs) {
+                try { out.add(f.get()); } catch (Exception e) { out.add(null); }
+            }
+        } catch (InterruptedException ie) {
+            Thread.currentThread().interrupt();
+            while (out.size() < jobs.size()) out.add(null);
+        }
+        return out;
+    }
+
+    /**
+     * هسته‌ی ترجمه‌ی چندزبانه (تست‌پذیر):
+     *   کشِ هر زبان ← کشِ مشترک ← «یک» درخواستِ AI برای زبان‌های باقی‌مانده (mc) ←
+     *   زبانی که در JSON نیامد/نامعتبر بود با ترجمه‌ی تک‌زبانه (oc) ← (آنجا مترجمِ رایگان).
+     * اگر فقط یک زبان باقی بماند، مستقیم oc صدا زده می‌شود (JSON بی‌فایده است).
+     * useCache=false (مثلاً ترجمه‌ی آگاه از زمینه): هیچ کش/ذخیره‌ای انجام نمی‌شود.
+     * فقط از ترد پس‌زمینه صدا بزن (بلاک می‌شود).
+     */
+    static Multi translateAiMulti(final Store st, String text, String src, List<String> langs,
+                                  MultiCall mc, final OneCall oc, boolean useCache) {
+        final Multi m = new Multi();
+        if (text == null || langs == null) return m;
+        final String t = text.trim();
+        if (t.isEmpty()) return m;
+        final String s = (src == null || src.isEmpty()) ? "auto" : src;
+        final boolean cache = useCache && st != null;
+
+        final ArrayList<String> todo = new ArrayList<>();
+        for (String lang : langs) {
+            if (lang == null || m.out.containsKey(lang) || todo.contains(lang)) continue;
+            if (s.equals(lang)) { m.out.put(lang, t); continue; }
+            if (cache) {
+                String c = st.cacheGet(s, lang, t);
+                if (c != null) {
+                    if (!looksLikelyMistranslated(t, c, lang, s)) { m.out.put(lang, c); continue; }
+                    st.cacheRemove(s, lang, t);                  // کشِ قدیمیِ مشکوک: نادیده + پاک
+                }
+            }
+            todo.add(lang);
+        }
+
+        // 🗄️ کشِ مشترکِ همه‌ی کاربرها (رایگان؛ موازی تا چند زبان پشتِ‌سرهم منتظر نمانند)
+        if (cache && !todo.isEmpty()) {
+            final ArrayList<String> ls = new ArrayList<>(todo);
+            final List<Callable<String>> jobs = new ArrayList<>();
+            for (final String lang : ls) {
+                jobs.add(new Callable<String>() {
+                    @Override public String call() { return st.sharedGet(t, s, lang); }
+                });
+            }
+            final List<String> got = runParallel(jobs);
+            for (int i = 0; i < ls.size(); i++) {
+                String lang = ls.get(i), sh = got.get(i);
+                if (sh != null && !isReasoningLeak(sh) && !looksLikelyMistranslated(t, sh, lang, s)) {
+                    st.cachePut(s, lang, t, sh);
+                    m.out.put(lang, sh);
+                    todo.remove(lang);
+                }
+            }
+        }
+        if (todo.isEmpty()) return m;
+
+        // 🎯 «یک» درخواستِ AI برای همه‌ی زبان‌های باقی‌مانده
+        if (todo.size() > 1 && mc != null) {
+            try {
+                Map<String, String> ok = parseMulti(mc.call(new ArrayList<>(todo)), todo, t, s);
+                for (String lang : new ArrayList<>(todo)) {
+                    String r = ok.get(lang);
+                    if (r == null) continue;
+                    m.out.put(lang, r);
+                    todo.remove(lang);
+                    if (cache) { st.cachePut(s, lang, t, r); st.sharedPut(t, s, lang, r); }
+                }
+            } catch (Exception e) {
+                m.last = e;
+                Log.d(TAG, "multi AI failed → per-language fallback: " + e);
+            }
+        }
+
+        // زبانِ جامانده (JSON خراب/ناقص/نامعتبر) ← ترجمه‌ی تک‌زبانه
+        if (!todo.isEmpty() && oc != null) {
+            final ArrayList<String> ls = new ArrayList<>(todo);
+            final Exception[] err = new Exception[1];
+            final List<Callable<String>> jobs = new ArrayList<>();
+            for (final String lang : ls) {
+                jobs.add(new Callable<String>() {
+                    @Override public String call() {
+                        try { return oc.call(lang); }
+                        catch (Exception e) { err[0] = e; return null; }
+                    }
+                });
+            }
+            final List<String> got = runParallel(jobs);
+            for (int i = 0; i < ls.size(); i++) {
+                String r = got.get(i);
+                if (r != null && !r.trim().isEmpty()) m.out.put(ls.get(i), r.trim());
+            }
+            if (err[0] != null) m.last = err[0];
+        }
+        if (m.last == null && m.out.size() < langs.size() && !t.isEmpty()) m.last = new IOException("translation failed");
+        return m;
+    }
+
+    /** نسخه‌ی تست‌پذیر با یک Ai (translateMulti برای چندزبانه، translate برای پشتیبانِ تک‌زبانه). */
+    static Multi translateAiMulti(Store st, final String text, String src, List<String> langs, final Ai ai) {
+        return translateAiMulti(st, text, src, langs,
+                ai == null ? null : new MultiCall() {
+                    @Override public String call(List<String> ls) throws Exception { return ai.translateMulti(text, ls); }
+                },
+                ai == null ? null : new OneCall() {
+                    @Override public String call(String lang) throws Exception { return ai.translate(text, lang); }
+                }, true);
+    }
+
+    private static Store androidStore(Context ctx) {
+        final TransCache cache = TransCache.get(ctx);
+        return new Store() {
+            @Override public String cacheGet(String s, String tgt, String t) { return cache.get(s, tgt, t); }
+            @Override public void cachePut(String s, String tgt, String t, String tr) { cache.put(s, tgt, t, tr); }
+            @Override public void cacheRemove(String s, String tgt, String t) { cache.remove(s, tgt, t); }
+            @Override public String sharedGet(String t, String s, String tgt) { return SharedTr.get(t, s, tgt); }
+            @Override public void sharedPut(String t, String s, String tgt, String tr) { SharedTr.put(t, s, tgt, tr); }
+        };
+    }
+
+    /** اندروید: مثلِ translateAi ولی برای چند زبان با یک درخواستِ AI؛ پشتیبانِ تک‌زبانه همان translateAi (با مترجمِ رایگان). */
+    static Multi translateAiMulti(final Context ctx, final OkHttpClient http, final String text, final String src,
+                                  List<String> langs, final Ai ai) {
+        return translateAiMulti(ctx, http, text, src, langs,
+                ai == null ? null : new MultiCall() {
+                    @Override public String call(List<String> ls) throws Exception { return ai.translateMulti(text, ls); }
+                },
+                new OneCall() {
+                    @Override public String call(String lang) throws Exception { return translateAi(ctx, http, text, src, lang, ai); }
+                }, true);
+    }
+
+    /** اندروید: با mc/oc دلخواه (مثلاً ترجمه‌ی آگاه از خطای تشخیصِ گفتار). */
+    static Multi translateAiMulti(Context ctx, OkHttpClient http, String text, String src, List<String> langs,
+                                  MultiCall mc, OneCall oc, boolean useCache) {
+        return translateAiMulti(useCache ? androidStore(ctx) : null, text, src, langs, mc, oc, useCache);
     }
 
     private static Future<String> submitAi(final Ai ai, final String t, final String tgt) {

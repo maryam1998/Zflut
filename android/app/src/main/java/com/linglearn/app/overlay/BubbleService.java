@@ -723,6 +723,9 @@ public class BubbleService extends Service {
     private static final int TAIL_GUARD_WORDS = 2;       // ۳ کلمه‌ی آخر هنوز ممکن است توسطِ تشخیص عوض شوند
     private static final int CHUNK_MIN_WORDS = 3;
     private static final int CHUNK_MAX_WORDS = 9;
+    // حالتِ غیرمیکروفون: تکه‌ها با AI ترجمه می‌شوند (ترجمه‌ی نهایی = چسباندنِ تکه‌ها)، پس درشت‌تر تا درخواست کمتر شود
+    private static final int CHUNK_MIN_WORDS_AI = 6;
+    private static final int CHUNK_MAX_WORDS_AI = 14;
     private static final String CHUNK_FAIL = "\u0000";
     private static final java.util.Set<String> BREAK_BEFORE = new HashSet<>(Arrays.asList(
             "and", "but", "then", "that", "which", "when", "because", "so", "or", "while",
@@ -2506,7 +2509,7 @@ public class BubbleService extends Service {
             String v = e.tr.get(lang);
             if (v != null && !v.isEmpty()) continue;
             e.tr.put(lang, "…");
-            submitTranslate(e, e.src, srcLang, lang, "");
+            submitTranslate(e, e.src, srcLang, Arrays.asList(lang), "");
         }
     }
 
@@ -3630,10 +3633,11 @@ public class BubbleService extends Service {
             try {
                 netTr.execute(() -> {
                     final ArrayList<String> outs = new ArrayList<>();
+                    LiveTranslator.Multi mr = null;      // «یک» درخواست برای همه‌ی زبان‌ها (به‌جای N درخواست)
+                    try { mr = LiveTranslator.translateAiMulti(this, HTTP_FAST, word, from, meaningLangs, aiBackend); }
+                    catch (Exception ex) { mr = null; }
                     for (String to : meaningLangs) {
-                        String out;
-                        try { out = LiveTranslator.translateAi(this, HTTP_FAST, word, from, to, aiBackend); }
-                        catch (Exception ex) { out = ""; }
+                        String out = mr == null ? null : mr.out.get(to);
                         outs.add(out == null ? "" : out.trim());
                     }
                     main.post(() -> onCardMeanings(my, meaningLangs, outs));
@@ -5347,17 +5351,23 @@ public class BubbleService extends Service {
     }
 
     private static int pickBreak(String[] w, int from, int limit, boolean flushAll) {
-        if (flushAll && limit - from <= CHUNK_MAX_WORDS + 2) return limit;
-        int maxEnd = Math.min(limit, from + CHUNK_MAX_WORDS);
-        for (int i = maxEnd; i >= from + 3; i--) {                     // اولویت: آخرین نقطه/ویرگول
+        return pickBreak(w, from, limit, flushAll, CHUNK_MIN_WORDS, CHUNK_MAX_WORDS);
+    }
+
+    private static int pickBreak(String[] w, int from, int limit, boolean flushAll, int minW, int maxW) {
+        final boolean big = minW > CHUNK_MIN_WORDS;                    // تکه‌های درشت (حالتِ غیرمیکروفون): حدِ پایینِ شکستن هم بالاتر
+        final int punctMin = big ? minW : 3, conjMin = big ? minW + 1 : 4;
+        if (flushAll && limit - from <= maxW + 2) return limit;
+        int maxEnd = Math.min(limit, from + maxW);
+        for (int i = maxEnd; i >= from + punctMin; i--) {              // اولویت: آخرین نقطه/ویرگول
             String x = w[i - 1];
             char c = x.isEmpty() ? ' ' : x.charAt(x.length() - 1);
             if (",.;:?!\u061F\u060C".indexOf(c) >= 0) return i;
         }
-        for (int i = maxEnd - 1; i >= from + 4; i--) {                 // بعد: قبل از حرفِ ربط
+        for (int i = maxEnd - 1; i >= from + conjMin; i--) {           // بعد: قبل از حرفِ ربط
             if (activeBreak.contains(w[i].toLowerCase(Locale.ROOT))) return i;
         }
-        for (int i = maxEnd; i >= from + CHUNK_MIN_WORDS; i--) {       // تکه را به «the/of/to/and…» ختم نکن
+        for (int i = maxEnd; i >= from + minW; i--) {                  // تکه را به «the/of/to/and…» ختم نکن
             if (!endsDangling(w[i - 1])) return i;
         }
         return maxEnd;
@@ -5372,23 +5382,76 @@ public class BubbleService extends Service {
         }
         while (true) {
             int from = e.committedWords;
-            if (limit - from < (flushAll ? 1 : CHUNK_MIN_WORDS)) break;
-            int end = pickBreak(w, from, limit, flushAll);
+            if (limit - from < (flushAll ? 1 : chunkMin())) break;
+            int end = pickBreak(w, from, limit, flushAll, chunkMin(), chunkMax());
             if (end <= from) break;
             addChunk(e, joinWords(w, from, end));
             e.committedWords = end;
         }
     }
 
+    /** حالتِ میکروفون: تکه‌ها فقط پیش‌نمایشِ رایگان‌اند (۳–۹ کلمه). غیرمیکروفون: تکه‌های AIِ درشت‌تر (۶–۱۴). */
+    private int chunkMin() { return micEngine ? CHUNK_MIN_WORDS : CHUNK_MIN_WORDS_AI; }
+    private int chunkMax() { return micEngine ? CHUNK_MAX_WORDS : CHUNK_MAX_WORDS_AI; }
+
     private void addChunk(Entry e, String text) {
         final int idx = e.chunkSrc.size();
         e.chunkSrc.add(text);
+        final boolean aiChunks = !micEngine;
+        final LinkedHashMap<Integer, ArrayList<String>> need = new LinkedHashMap<>();   // اندیسِ تکه ← زبان‌هایی که هنوز ترجمه ندارند
         for (String lang : activeTargets()) {
             ArrayList<String> l = e.chunkTr.get(lang);
             if (l == null) { l = new ArrayList<>(); e.chunkTr.put(lang, l); }
             int have = l.size();
             while (l.size() <= idx) l.add("");
-            for (int i = have; i <= idx; i++) requestChunk(e, i, e.chunkSrc.get(i), lang);
+            for (int i = have; i <= idx; i++) {
+                if (aiChunks) {
+                    ArrayList<String> ls = need.get(i);
+                    if (ls == null) { ls = new ArrayList<>(); need.put(i, ls); }
+                    ls.add(lang);
+                } else {
+                    requestChunk(e, i, e.chunkSrc.get(i), lang);
+                }
+            }
+        }
+        for (Map.Entry<Integer, ArrayList<String>> en : need.entrySet()) {
+            requestChunkMulti(e, en.getKey(), e.chunkSrc.get(en.getKey()), en.getValue());
+        }
+    }
+
+    /** غیرمیکروفون: «یک» درخواستِ AI برای ترجمه‌ی یک تکه به همه‌ی زبان‌ها. */
+    private void requestChunkMulti(final Entry e, final int idx, final String text, final List<String> langs) {
+        final String srcLang = effectiveSource();
+        final ArrayList<String> todo = new ArrayList<>();
+        for (String lang : langs) {
+            String hit = TransCache.get(this).get(srcLang, lang, text);
+            if (hit != null && !LiveTranslator.looksLikelyMistranslated(text, hit, lang, srcLang)) {
+                applyChunk(e, idx, text, lang, hit);
+            } else {
+                todo.add(lang);
+            }
+        }
+        if (todo.isEmpty()) return;
+        if (!hasInternet()) {
+            for (String lang : todo) localChunk(e, idx, text, lang, lang.equals(primaryTarget()));
+            return;
+        }
+        try {
+            netPartial.execute(() -> {
+                LiveTranslator.Multi res = null;
+                try { res = LiveTranslator.translateAiMulti(this, HTTP_FAST, text, srcLang, todo, aiBackend); }
+                catch (Exception ex) { Log.d(TAG, "chunk translate failed: " + ex); }
+                final LiveTranslator.Multi fr = res;
+                main.post(() -> {
+                    for (String lang : todo) {
+                        String r = fr == null ? null : fr.out.get(lang);
+                        if (r != null) applyChunk(e, idx, text, lang, r);
+                        else localChunk(e, idx, text, lang, lang.equals(primaryTarget()));
+                    }
+                });
+            });
+        } catch (Exception ex) {
+            for (String lang : todo) localChunk(e, idx, text, lang, lang.equals(primaryTarget()));
         }
     }
 
@@ -5405,7 +5468,7 @@ public class BubbleService extends Service {
         try {
             netPartial.execute(() -> {
                 String out = null;
-                try { out = LiveTranslator.translateAi(this, HTTP_FAST, text, srcLang, lang, aiBackend); }
+                try { out = LiveTranslator.translate(this, HTTP_FAST, text, srcLang, lang, aiBackend); }   // مسیرِ رایگان (فقط پیش‌نمایش)؛ AI فقط اگر رایگان کند/مشکوک بود
                 catch (Exception ex) { Log.d(TAG, "chunk translate failed: " + ex); }
                 final String res = out;
                 main.post(() -> {
@@ -5613,9 +5676,42 @@ public class BubbleService extends Service {
         return extractText(resp);
     }
 
+    /** ترجمه‌ی مستقیمِ AI برای ذره‌بین: یک متن به چند زبان با «یک» درخواست (خروجی: JSON). */
+    static String aiTranslateMultiStatic(String text, String from, List<String> tgts) throws Exception {
+        String fr = LANG_NAMES.containsKey(from) ? LANG_NAMES.get(from) : from;
+        String prompt = "Translate the following " + fr + " text into several languages at once. "
+                + "It may contain small OCR errors; translate what it obviously means. "
+                + multiTail(tgts) + "\n\nText: " + text;
+        JSONObject body = new JSONObject();
+        body.put(GENERATE_PROMPT_KEY, prompt);
+        String resp = postBytes(HTTP_FAST, 2, WORKER_BASE + GENERATE_PATH,
+                "application/json; charset=utf-8", body.toString().getBytes(StandardCharsets.UTF_8));
+        return extractText(resp);
+    }
+
+    /** مثلِ aiTranslateMultiStatic برای لغتِ ذره‌بین با جمله‌ی اطرافش (معنی و شکلِ دستوریِ همان جمله). */
+    static String aiTranslateMultiCtxStatic(String text, String from, List<String> tgts, String ctx) throws Exception {
+        String fr = LANG_NAMES.containsKey(from) ? LANG_NAMES.get(from) : from;
+        String prompt = "Sentence (" + fr + "): \"" + ctx + "\"\n"
+                + "Translate ONLY the word/phrase \"" + text + "\" from that sentence into several languages at once, "
+                + "with the meaning and grammatical form it has in THIS sentence. "
+                + "The sentence may contain small OCR errors. "
+                + "Each value must be only the short translation of the word/phrase. "
+                + multiTail(tgts);
+        JSONObject body = new JSONObject();
+        body.put(GENERATE_PROMPT_KEY, prompt);
+        String resp = postBytes(HTTP_FAST, 2, WORKER_BASE + GENERATE_PATH,
+                "application/json; charset=utf-8", body.toString().getBytes(StandardCharsets.UTF_8));
+        return extractText(resp);
+    }
+
     private final LiveTranslator.Ai aiBackend = new LiveTranslator.Ai() {
         @Override public String translate(String text, String tgt) throws Exception {
             return BubbleService.this.translate(text, "", tgt);
+        }
+
+        @Override public String translateMulti(String text, List<String> langs) throws Exception {
+            return BubbleService.this.translateMulti(text, "", langs);
         }
 
         @Override public String verify(String text, String tgt, String draft) throws Exception {
@@ -5677,6 +5773,7 @@ public class BubbleService extends Service {
         final String offlineMsg = msg("ترجمه در دسترس نیست (آفلاین)", "No translation (offline)");
         final String[] fw = words(text);
         reconcileChunks(e, fw);
+        final ArrayList<String> needAi = new ArrayList<>();               // زبان‌هایی که ترجمه‌ی نهایی‌شان با «یک» درخواستِ AI می‌آید
         for (int i = 0; i < ts.size(); i++) {
             final String lang = ts.get(i);
             // اگر تکه‌های زنده کلِ جمله را پوشانده‌اند و ترجمه‌شان مشکوک نیست، همان‌ها نهایی می‌شوند → هیچ پرشی در پایانِ جمله نیست
@@ -5708,31 +5805,60 @@ public class BubbleService extends Service {
                 }
                 continue;
             }
-            submitTranslate(e, text, srcLang, lang, ctxPrev);
+            needAi.add(lang);
         }
+        if (!needAi.isEmpty()) submitTranslate(e, text, srcLang, needAi, ctxPrev);
         renderEntry(e);
         afterChange();
     }
 
+    /** «یک» درخواستِ AI برای ترجمه‌ی یک متن به همه‌ی زبان‌های داده‌شده. */
     private void submitTranslate(final Entry e, final String text, final String srcLang,
-                                 final String lang, final String ctxPrev) {
+                                 final List<String> langs, final String ctxPrev) {
+        if (langs == null || langs.isEmpty()) return;
+        final ArrayList<String> ls = new ArrayList<>(langs);
         if (textPending.get() >= MAX_TEXT_PENDING) {
             Log.w(TAG, "dropping translation (backlog)");
-            e.tr.put(lang, "");
+            for (String lang : ls) e.tr.put(lang, "");
             return;
         }
         final int id = ++reqCounter;
         textPending.incrementAndGet();
         try {
             netTr.execute(() -> {
-                String out;
-                try { out = translateOne(text, srcLang, lang, ctxPrev); }
-                catch (Exception ex) { Log.w(TAG, "translate failed", ex); out = netErrText(ex); }
-                final String shown = out;
+                LiveTranslator.Multi res = null;
+                Exception err = null;
+                try { res = translateMany(text, srcLang, ls, ctxPrev); }
+                catch (Exception ex) { Log.w(TAG, "translate failed", ex); err = ex; }
                 textPending.decrementAndGet();
-                main.post(() -> setTranslationSeq(e, lang, shown, text, id));
+                final LiveTranslator.Multi fr = res;
+                final Exception fe = err != null ? err : (res != null ? res.last : null);
+                main.post(() -> {
+                    for (String lang : ls) {
+                        String r = fr == null ? null : fr.out.get(lang);
+                        String shown = r != null ? r : netErrText(fe != null ? fe : new IOException("translation failed"));
+                        setTranslationSeq(e, lang, shown, text, id);
+                    }
+                });
             });
         } catch (Exception ex) { textPending.decrementAndGet(); }
+    }
+
+    /**
+     * ترجمه‌ی نهایی یک جمله به چند زبان: کش ← کشِ مشترک ← «یک» درخواستِ AI برای همه‌ی زبان‌های باقی‌مانده ←
+     * زبانِ جامانده با ترجمه‌ی تک‌زبانه (translateOne: AIِ آگاه از خطای تشخیص ← AI مستقیم ← مترجمِ رایگان).
+     */
+    private LiveTranslator.Multi translateMany(final String text, final String srcLang,
+                                               final List<String> langs, final String ctxPrev) {
+        // 🎙 گفتارِ زنده‌ی میکروفون: پرامپتِ «آگاه از خطای تشخیص» + جمله‌ی قبلی (مثلِ translateOne)؛ بدونِ کش
+        boolean ytOn = false;
+        try { ytOn = yt != null && yt.isActive(); } catch (Throwable ignored) {}
+        final boolean asr = micEngine && !ytOn && hasInternet() && words(text).length >= 2;
+        final LiveTranslator.MultiCall mc = asr
+                ? ls -> translateAsrMulti(text, srcLang, ctxPrev, ls)
+                : ls -> translateMulti(text, "", ls);
+        final LiveTranslator.OneCall oc = lang -> translateOne(text, srcLang, lang, ctxPrev);
+        return LiveTranslator.translateAiMulti(this, HTTP_FAST, text, srcLang, langs, mc, oc, !asr);
     }
 
     /** Direct AI (cache -> shared server cache -> AI worker); the free services (Google -> MyMemory -> Lingva -> Libre) are only the fallback. */
@@ -5767,6 +5893,31 @@ public class BubbleService extends Service {
                 + "speaker most likely meant, then translate that meaning naturally and fluently, like a professional "
                 + "subtitler. Keep names as names. Never translate word by word if it produces nonsense.\n"
                 + "Reply with ONLY the translation in " + tName + ", no quotes, no notes.";
+        String tone = tone();
+        if ("formal".equals(tone)) prompt += " Use a formal, polite register.";
+        else if ("casual".equals(tone)) prompt += " Use a casual, spoken, everyday register.";
+        if (prevContext != null && !prevContext.isEmpty()) {
+            prompt += "\n\nPrevious sentence (context only, do NOT translate it): " + prevContext;
+        }
+        prompt += "\n\nText: " + text;
+        JSONObject body = new JSONObject();
+        body.put(GENERATE_PROMPT_KEY, prompt);
+        String resp = postBytes(HTTP_FAST, 2, WORKER_BASE + GENERATE_PATH,
+                "application/json; charset=utf-8",
+                body.toString().getBytes(StandardCharsets.UTF_8));
+        return extractText(resp);
+    }
+
+    /** مثلِ translateAsr ولی برای چند زبان با «یک» درخواست؛ خروجی: JSON با کلیدِ کدِ زبان. */
+    private String translateAsrMulti(String text, String srcLang, String prevContext, List<String> langs) throws Exception {
+        String sName = (srcLang != null && LANG_NAMES.containsKey(srcLang)) ? LANG_NAMES.get(srcLang) : "the source language";
+        String prompt = "You translate live subtitles from " + sName + " into several languages at once.\n"
+                + "The source text was produced by automatic speech recognition: it has no reliable punctuation or "
+                + "capitalization, and some words or names may be misheard (for example \"no miss\" is probably "
+                + "\"No, Miss\", and \"mister lorry\" is a person's name, not a truck). First work out what the "
+                + "speaker most likely meant, then translate that meaning naturally and fluently, like a professional "
+                + "subtitler. Keep names as names. Never translate word by word if it produces nonsense.\n"
+                + multiTail(langs);
         String tone = tone();
         if ("formal".equals(tone)) prompt += " Use a formal, polite register.";
         else if ("casual".equals(tone)) prompt += " Use a casual, spoken, everyday register.";
@@ -7192,6 +7343,38 @@ public class BubbleService extends Service {
         return extractText(resp);
     }
 
+    /** پایانِ پرامپتِ چندزبانه: خروجی فقط «یک» JSON با کلیدِ کدِ زبان. */
+    private static String multiTail(List<String> langs) {
+        StringBuilder sb = new StringBuilder();
+        for (String l : langs) {
+            if (sb.length() > 0) sb.append(", ");
+            sb.append('"').append(l).append("\" (").append(LANG_NAMES.containsKey(l) ? LANG_NAMES.get(l) : l).append(')');
+        }
+        return "Reply with ONLY one JSON object (no markdown, no code fences, no notes) whose keys are exactly these "
+                + "language codes: " + sb + ". Each value is the translation into that language, as a plain string.";
+    }
+
+    /** ترجمه‌ی یک متن به چند زبان با یک درخواست (مثلِ translate ولی خروجی JSON). */
+    private String translateMulti(String text, String prevContext, List<String> langs) throws Exception {
+        String prompt = "Translate the following text into several languages at once. " + multiTail(langs);
+        String tone = tone();
+        if ("formal".equals(tone)) {
+            prompt += " Use a formal, polite register.";
+        } else if ("casual".equals(tone)) {
+            prompt += " Use a casual, spoken, everyday register.";
+        }
+        if (prevContext != null && !prevContext.isEmpty()) {
+            prompt += "\n\nPrevious sentence (context only, do NOT translate it): " + prevContext;
+        }
+        prompt += "\n\nText: " + text;
+        JSONObject body = new JSONObject();
+        body.put(GENERATE_PROMPT_KEY, prompt);
+        String resp = postBytes(HTTP_FAST, 2, WORKER_BASE + GENERATE_PATH,
+                "application/json; charset=utf-8",
+                body.toString().getBytes(StandardCharsets.UTF_8));
+        return extractText(resp);
+    }
+
     private static String extractText(String raw) {
         try {
             String r = dig(new JSONTokener(raw).nextValue());
@@ -7252,8 +7435,12 @@ public class BubbleService extends Service {
         return postBytes(HTTP, NET_ATTEMPTS, url, contentType, body);
     }
 
+    private static final AtomicInteger AI_REQ = new AtomicInteger();
+
     private static String postBytes(OkHttpClient client, int attempts, String url, String contentType,
                                     byte[] body) throws IOException {
+        // 📊 شمارنده‌ی درخواست‌های AI (adb logcat -s BubbleService | grep AI-req): هر درخواستِ منطقی یک خط، بدونِ متن
+        if (url != null && url.endsWith(GENERATE_PATH)) Log.d(TAG, "AI-req #" + AI_REQ.incrementAndGet() + " (" + body.length + "B)");
         IOException last = null;
         for (int attempt = 1; attempt <= attempts; attempt++) {
             try { return postOnce(client, url, contentType, body); }

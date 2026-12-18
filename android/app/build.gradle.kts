@@ -31,6 +31,11 @@ android {
         //   flutter build ... --target-platform android-arm64   (ورک‌فلو: build-apk.yml)
     }
 
+    testOptions {
+        // تست‌های JVM (مثلاً LiveTranslatorMultiTest): Log.d و مشابه‌ها به‌جای خطا مقدارِ پیش‌فرض برگردانند
+        unitTests.isReturnDefaultValues = true
+    }
+
     // فقط یک نسخه: store (گوگل‌پلی / کافه‌بازار / مایکت)
     flavorDimensions += "dist"
     productFlavors {
@@ -115,4 +120,8 @@ dependencies {
     implementation("com.google.mlkit:translate:17.0.3")
     implementation("com.google.mlkit:text-recognition:16.0.1")             // OCR لاتین
     implementation("com.google.mlkit:text-recognition-devanagari:16.0.1")  // OCR هندی
+
+    // تست‌های JVM
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20231013")   // org.json واقعی (نسخه‌ی stub اندروید در JVM کار نمی‌کند)
 }
