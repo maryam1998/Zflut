@@ -2136,27 +2136,26 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     final items = <FeatureCardItem>[
       FeatureCardItem(
         icon: Icons.auto_fix_high,
-        imageAsset: 'assets/icons/story_create.png',
         title: context.l10n.story_mode_create,
         subtitle: FeatureCardTexts.of(context, 'story_create'),
         ai: true,
       ),
       FeatureCardItem(
         icon: Icons.upload_file_outlined,
-        imageAsset: 'assets/icons/story_import.png',
+        imageAsset: 'assets/icons/story_import_read.png',
         title: _importLabel(context),
         subtitle: FeatureCardTexts.of(context, 'story_import'),
       ),
       FeatureCardItem(
         icon: Icons.local_library_outlined,
-        imageAsset: 'assets/icons/story_library.png',
+        imageAsset: 'assets/icons/story_saved.png',
         title: context.l10n.story_mode_saved_library,
         subtitle: FeatureCardTexts.of(context, 'story_library'),
         count: count > 0 ? count : null,
       ),
       FeatureCardItem(
         icon: Icons.bookmark_outline,
-        imageAsset: 'assets/icons/story_saved_words.png',
+        imageAsset: 'assets/icons/story_next.png',
         title: context.l10n.story_mode_saved_words,
         subtitle: FeatureCardTexts.of(context, 'story_saved'),
       ),

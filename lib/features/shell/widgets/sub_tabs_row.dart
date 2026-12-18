@@ -55,7 +55,7 @@ class SubTabsRow extends StatelessWidget {
               textDirection: Directionality.of(ctx),
               maxLines: 1,
             )..layout();
-            var w = _kIcon + 6 + tp.width + _kPadH * 2 + 4;
+            var w = (meta.imageAsset != null ? _kImg : _kIcon) + 6 + tp.width + _kPadH * 2 + 4;
             if (meta.isAiPowered) w += 6 + 24;
             naturalW.add(w);
           }
@@ -68,6 +68,7 @@ class SubTabsRow extends StatelessWidget {
             final meta = kTabMeta[key]!;
             return _SubChip(
               icon: meta.icon,
+              imageAsset: meta.imageAsset,
               label: _labelFor(L, meta.labelKey),
               active: key == activeTabKey,
               isAi: meta.isAiPowered,
@@ -105,6 +106,7 @@ class SubTabsRow extends StatelessWidget {
   // هم‌اندازه با header_tabs.dart
   static const double _kFont = 13;
   static const double _kIcon = 16;
+  static const double _kImg = 24;
   static const double _kPadH = 8;
 
   static String _labelFor(AppLocalizations L, String key) {
@@ -127,6 +129,7 @@ class SubTabsRow extends StatelessWidget {
 
 class _SubChip extends StatelessWidget {
   final IconData icon;
+  final String? imageAsset;
   final String label;
   final bool active;
   final bool isAi;
@@ -135,6 +138,7 @@ class _SubChip extends StatelessWidget {
 
   const _SubChip({
     required this.icon,
+    this.imageAsset,
     required this.label,
     required this.active,
     required this.isAi,
@@ -173,7 +177,14 @@ class _SubChip extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(icon, size: SubTabsRow._kIcon, color: iconColor),
+                  if (imageAsset != null)
+                    Image.asset(imageAsset!,
+                        width: SubTabsRow._kImg,
+                        height: SubTabsRow._kImg,
+                        filterQuality: FilterQuality.medium,
+                        cacheWidth: 96)
+                  else
+                    Icon(icon, size: SubTabsRow._kIcon, color: iconColor),
                   const SizedBox(width: 6),
                   Flexible(
                     child: Text(

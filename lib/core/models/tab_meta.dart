@@ -5,6 +5,7 @@ class TabMeta {
   final String key;
   final String labelKey;
   final IconData icon;
+  final String? imageAsset; // آیکونِ تصویریِ جدید (اگر باشد به‌جای [icon])
   final String route;
   final bool isAiPowered;
 
@@ -12,6 +13,7 @@ class TabMeta {
     required this.key,
     required this.labelKey,
     required this.icon,
+    this.imageAsset,
     required this.route,
     this.isAiPowered = false,
   });
@@ -28,6 +30,7 @@ const List<TabMeta> kTabMetaList = [
     key: 'story',
     labelKey: 'tab_story',
     icon: Icons.auto_stories,
+    imageAsset: 'assets/icons/sub_story.png',
     route: '/story',
     isAiPowered: true,
   ),
@@ -41,6 +44,7 @@ const List<TabMeta> kTabMetaList = [
     key: 'grammar',
     labelKey: 'tab_grammar',
     icon: Icons.text_format,
+    imageAsset: 'assets/icons/sub_grammar.png',
     route: '/grammar',
     isAiPowered: true,
   ),
@@ -48,6 +52,7 @@ const List<TabMeta> kTabMetaList = [
     key: 'speaking',
     labelKey: 'tab_speaking',
     icon: Icons.mic_none_outlined,
+    imageAsset: 'assets/icons/sub_speaking.png',
     route: '/speaking',
     isAiPowered: true,
   ),
@@ -55,18 +60,21 @@ const List<TabMeta> kTabMetaList = [
     key: 'words',
     labelKey: 'tab_words',
     icon: Icons.menu_book_outlined,
+    imageAsset: 'assets/icons/words_my_dictionary.png',
     route: '/words',
   ),
   TabMeta(
     key: 'vocabInUse',
     labelKey: 'tab_vocab_in_use',
     icon: Icons.layers_outlined,
+    imageAsset: 'assets/icons/words_practical_words.png',
     route: '/vocab-in-use',
   ),
   TabMeta(
     key: 'slang',
     labelKey: 'tab_slang',
     icon: Icons.format_quote,
+    imageAsset: 'assets/icons/words_slang.png',
     route: '/slang',
   ),
   TabMeta(
