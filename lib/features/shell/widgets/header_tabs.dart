@@ -25,7 +25,7 @@ class HeaderTabs extends StatelessWidget {
       color: c.headerFrom,
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: SizedBox(
-        height: 48,
+        height: 86,
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -34,7 +34,7 @@ class HeaderTabs extends StatelessWidget {
           itemBuilder: (_, i) {
             final group = kTabGroups[i];
             final active = group.key == activeGroupKey;
-            return _HeaderChip(
+            return Center(child: _HeaderChip(
               icon: group.icon,
               imageAsset: group.imageAsset,
               label: _labelFor(L, group.labelKey),
@@ -42,7 +42,7 @@ class HeaderTabs extends StatelessWidget {
               isAi: group.isAiPowered,
               c: c,
               onTap: () => onGroupSelected(group),
-            );
+            ));
           },
         ),
       ),
@@ -85,13 +85,14 @@ class _HeaderChip extends StatelessWidget {
       onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
+        constraints: BoxConstraints(minWidth: imageAsset != null ? 76 : 0),
         padding: EdgeInsets.symmetric(
             horizontal: imageAsset != null ? 12 : 14,
-            vertical: imageAsset != null ? 4 : 10),
+            vertical: imageAsset != null ? 7 : 10),
         decoration: BoxDecoration(
           // ✅ تب فعال = همون طلایی دایره‌های زبان
           color: active ? c.gold : c.headerText.withOpacity(0.08),
-          borderRadius: BorderRadius.circular(999),
+          borderRadius: BorderRadius.circular(imageAsset != null ? 22 : 999),
           border: Border.all(
             color: active ? c.gold : c.headerText.withOpacity(0.20),
             width: active ? 2 : 1,
@@ -106,39 +107,62 @@ class _HeaderChip extends StatelessWidget {
                 ]
               : null,
         ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (imageAsset != null)
-              Image.asset(
-                imageAsset!,
-                width: 34,
-                height: 34,
-                filterQuality: FilterQuality.medium,
-                cacheWidth: 136,
+        child: imageAsset != null
+            // آیکون بالا، اسمِ تب زیرش
+            ? Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Image.asset(
+                    imageAsset!,
+                    width: 40,
+                    height: 40,
+                    filterQuality: FilterQuality.medium,
+                    cacheWidth: 160,
+                  ),
+                  const SizedBox(height: 3),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        label,
+                        style: TextStyle(
+                          color: active ? c.headerTo : c.headerText,
+                          fontWeight: active ? FontWeight.w800 : FontWeight.w600,
+                          fontSize: 13,
+                        ),
+                      ),
+                      if (isAi) ...[
+                        const SizedBox(width: 6),
+                        _AiDot(active: active, c: c),
+                      ],
+                    ],
+                  ),
+                ],
               )
-            else
-              Icon(
-                icon,
-                size: 16,
-                // آیکون و متن روی طلایی → رنگ تیره‌ی هدر
-                color: active ? c.headerTo : c.headerText,
+            : Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    icon,
+                    size: 16,
+                    // آیکون و متن روی طلایی → رنگ تیره‌ی هدر
+                    color: active ? c.headerTo : c.headerText,
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    label,
+                    style: TextStyle(
+                      color: active ? c.headerTo : c.headerText,
+                      fontWeight: active ? FontWeight.w800 : FontWeight.w600,
+                      fontSize: 13,
+                    ),
+                  ),
+                  if (isAi) ...[
+                    const SizedBox(width: 6),
+                    _AiDot(active: active, c: c),
+                  ],
+                ],
               ),
-            const SizedBox(width: 6),
-            Text(
-              label,
-              style: TextStyle(
-                color: active ? c.headerTo : c.headerText,
-                fontWeight: active ? FontWeight.w800 : FontWeight.w600,
-                fontSize: 13,
-              ),
-            ),
-            if (isAi) ...[
-              const SizedBox(width: 6),
-              _AiDot(active: active, c: c),
-            ],
-          ],
-        ),
       ),
     );
   }
