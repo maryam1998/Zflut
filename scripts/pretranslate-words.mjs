@@ -39,9 +39,10 @@ import { spawnSync } from "node:child_process";
 const LANG_NAMES = {
   fa: "Persian", it: "Italian", hi: "Hindi", tr: "Turkish", ar: "Arabic", es: "Spanish",
   de: "German", fr: "French", zh: "Chinese (Simplified)", ko: "Korean", ru: "Russian", ja: "Japanese",
+  ckb: "Central Kurdish (Sorani, Arabic script)", pt: "Portuguese", da: "Danish",
 };
 const SCRIPT_RE = {
-  fa: /[\u0600-\u06FF]/, ar: /[\u0600-\u06FF]/, hi: /[\u0900-\u097F]/, zh: /[\u4E00-\u9FFF]/,
+  fa: /[\u0600-\u06FF]/, ar: /[\u0600-\u06FF]/, ckb: /[\u0600-\u06FF]/, hi: /[\u0900-\u097F]/, zh: /[\u4E00-\u9FFF]/,
   ko: /[\uAC00-\uD7AF]/, ru: /[\u0400-\u04FF]/, ja: /[\u3040-\u30FF\u4E00-\u9FFF]/,
 };
 
