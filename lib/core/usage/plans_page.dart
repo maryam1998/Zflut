@@ -134,6 +134,16 @@ class PlansData {
   }
 }
 
+/// مصرفِ سهمیه‌ی رایگانِ یک بخش (از GET /api/usage؛ سقف‌ها فقط سمتِ سرورند).
+class FreeUsageItem {
+  final String feature;
+  final int used;
+  final int limit;
+  const FreeUsageItem(this.feature, this.used, this.limit);
+  bool get exhausted => used >= limit;
+  int get remaining => limit > used ? limit - used : 0;
+}
+
 /// سرور گفت Early Bird دیگر در دسترس نیست (پر شده یا قبلاً استفاده شده).
 class PlansEarlyBirdGone implements Exception {
   const PlansEarlyBirdGone();
@@ -190,6 +200,45 @@ class PlansApi {
       debugPrint('PlansApi.load: $e');
       if (_cache != null) return _cache!; // کشِ قدیمی بهتر از هیچ
       rethrow;
+    }
+  }
+
+  static const List<String> _usageOrder = ['ytsub', 'live', 'magnifier', 'import'];
+
+  /// سهمیه‌ی رایگانِ کاربر (فقط بخش‌هایی که سقفِ رایگان > ۰ دارند). برای Pro یا خطا: لیستِ خالی.
+  static Future<List<FreeUsageItem>> loadUsage() async {
+    Future<Response<dynamic>> once() => Dio().get<dynamic>(
+          '${TtsConfig.backendUrl}/api/usage',
+          options: Options(
+            headers: WorkerAuth.headers,
+            sendTimeout: const Duration(seconds: 8),
+            receiveTimeout: const Duration(seconds: 8),
+            validateStatus: (_) => true,
+          ),
+        );
+    try {
+      await WorkerAuth.ensureFresh();
+      var res = await once();
+      if (res.statusCode == 401) {
+        await WorkerAuth.refresh();
+        res = await once();
+      }
+      final d = res.data;
+      if (res.statusCode != 200 || d is! Map || d['pro'] == true) return const [];
+      final f = d['features'];
+      if (f is! Map) return const [];
+      final out = <FreeUsageItem>[];
+      for (final k in _usageOrder) {
+        final e = f[k];
+        if (e is! Map) continue;
+        final limit = PlansData._int(e['limit']);
+        if (limit <= 0) continue; // بخشِ «کلاً Pro» — نوار ندارد
+        out.add(FreeUsageItem(k, PlansData._int(e['used']), limit));
+      }
+      return out;
+    } catch (e) {
+      debugPrint('PlansApi.loadUsage: $e');
+      return const [];
     }
   }
 
@@ -264,6 +313,28 @@ class _T {
       ? 'دریافت قیمت‌ها ممکن نشد. اینترنت را بررسی کنید.'
       : 'Could not load prices. Check your connection.';
   String get retry => fa ? 'تلاش دوباره' : 'Retry';
+
+  String get usageTitle => fa ? 'سهمیه‌ی رایگان شما' : 'Your free usage';
+  String get exhausted => fa ? 'سهمیه تمام شد' : 'Limit reached';
+  String usageUsed(int used, int limit) => fa
+      ? 'مصرف: ${_digits('$used', true)} از ${_digits('$limit', true)}'
+      : 'Used: $used of $limit';
+  String remaining(int n) =>
+      fa ? 'باقی‌مانده: ${_digits('$n', true)}' : 'Remaining: $n';
+  String usageName(String f) {
+    switch (f) {
+      case 'ytsub':
+        return fa ? 'ترجمه‌ی یوتیوب' : 'YouTube translation';
+      case 'live':
+        return fa ? 'ترجمه‌ی زنده‌ی صدا و تصویر' : 'Live audio and screen translation';
+      case 'magnifier':
+        return fa ? 'ذره‌بین' : 'Magnifier';
+      case 'import':
+        return fa ? 'ایمپورت PDF، عکس، لینک و متن' : 'Import PDF, photo, link and text';
+      default:
+        return f;
+    }
+  }
 
   String save(int pct) => fa
       ? '${_digits('$pct', true)}٪ صرفه‌جویی'
@@ -395,11 +466,15 @@ class _PlansPageState extends State<PlansPage> {
   String _sel = '12m';
   bool _busy = false;
   String? _msg; // پیامِ کوتاه بالای دکمه‌ی خرید
+  List<FreeUsageItem> _usage = const [];
 
   @override
   void initState() {
     super.initState();
     _load();
+    PlansApi.loadUsage().then((u) {
+      if (mounted) setState(() => _usage = u);
+    });
   }
 
   Future<void> _load({bool force = false}) async {
@@ -517,6 +592,10 @@ class _PlansPageState extends State<PlansPage> {
                         child: _FeatureCard(icon: f.$1, title: f.$2, sub: f.$3),
                       ),
                     const SizedBox(height: 14),
+                    if (_usage.isNotEmpty) ...[
+                      _UsageCard(items: _usage, t: t),
+                      const SizedBox(height: 16),
+                    ],
                     if (_loading)
                       const Padding(
                         padding: EdgeInsets.symmetric(vertical: 32),
@@ -654,6 +733,93 @@ class _FeatureCard extends StatelessWidget {
               ],
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+class _UsageCard extends StatelessWidget {
+  final List<FreeUsageItem> items;
+  final _T t;
+  const _UsageCard({required this.items, required this.t});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.appColors;
+    const red = Color(0xFFB91C1C);
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 14, 14, 6),
+      decoration: BoxDecoration(
+        color: c.surface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: c.cardBorder),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(t.usageTitle,
+              style: TextStyle(
+                  color: c.inkSoft, fontSize: 12.5, fontWeight: FontWeight.w700)),
+          const SizedBox(height: 10),
+          for (final it in items)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(t.usageName(it.feature),
+                            style: TextStyle(
+                                color: c.ink,
+                                fontSize: 13.5,
+                                fontWeight: FontWeight.w700)),
+                      ),
+                      Text(t.usageUsed(it.used, it.limit),
+                          style: TextStyle(
+                              color: it.exhausted ? red : c.inkSoft,
+                              fontSize: 12)),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(10),
+                    child: SizedBox(
+                      height: 26,
+                      child: Stack(
+                        children: [
+                          Positioned.fill(
+                              child: ColoredBox(color: c.cardBorder.withOpacity(0.45))),
+                          FractionallySizedBox(
+                            alignment: AlignmentDirectional.centerStart,
+                            widthFactor:
+                                (it.used / it.limit).clamp(0.0, 1.0).toDouble(),
+                            child: ColoredBox(color: it.exhausted ? red : c.gold),
+                          ),
+                          Positioned.fill(
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 12),
+                              child: Align(
+                                alignment: AlignmentDirectional.centerStart,
+                                child: Text(
+                                  it.exhausted ? t.exhausted : t.remaining(it.remaining),
+                                  style: TextStyle(
+                                      color: it.exhausted ? Colors.white : c.ink,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w800),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
         ],
       ),
     );
