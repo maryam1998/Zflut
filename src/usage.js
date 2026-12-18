@@ -108,7 +108,7 @@ export function isProEmail(env, email) {
 
 // ───────────── جدول‌ها ─────────────
 let tablesReady = false;
-async function ensureTables(env) {
+export async function ensureTables(env) {
   if (tablesReady) return;
   await env.TR_DB.batch([
     env.TR_DB.prepare(
@@ -147,6 +147,9 @@ async function ensureTables(env) {
 
 // ───────────── Pro؟ ─────────────
 const proCache = new Map(); // userId → {pro, t}
+/** بعد از تغییرِ entitlements (مثلاً خریدِ موفق) کشِ ۶۰ثانیه‌ایِ Pro پاک می‌شود. */
+export function forgetPro(userId) { proCache.delete(userId); }
+
 export async function isPro(env, userId, email) {
   if (isVipEmail(env, email)) return true;
   if (isProEmail(env, email)) return true;

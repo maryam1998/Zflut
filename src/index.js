@@ -8,6 +8,7 @@ import { handleWordExample } from "./examples.js";
 import { authGate, handleSession, verifySessionToken, handleDevices, handleDevicesLogoutAll, handleDevicesLogout, handleDevicesRevoke } from "./auth.js";
 import { handleUsage, featureOf, aiMissGate } from "./usage.js";
 import { handleContent } from "./content.js";
+import { handleIap } from "./iap.js";
 import { recordUsage, handleAdminReport, handleAdminCredits } from "./metrics.js";
 import { beginAi } from "./load.js";
 import { handleTrShare } from "./trshare.js";
@@ -93,6 +94,14 @@ export default {
       if (!sess) return new Response(JSON.stringify({ error: "login required" }), {
         status: 401, headers: { "Content-Type": "application/json", ...CORS_HEADERS } });
       return handleUsage(request, env, url, CORS_HEADERS, sess);
+    }
+
+    // 🛒 پرداخت درون‌برنامه‌ای بازار/مایکت (خریدِ تکیِ مصرفی) — توکنِ نشست لازم است
+    if ((url.pathname === "/api/iap/start" || url.pathname === "/api/iap/verify") && request.method === "POST") {
+      const sess = await verifySessionToken(env, request.headers.get("X-App-Token"));
+      if (!sess) return new Response(JSON.stringify({ error: "login required" }), {
+        status: 401, headers: { "Content-Type": "application/json", ...CORS_HEADERS } });
+      return handleIap(request, env, url, CORS_HEADERS, sess);
     }
 
     // 💎 محتوای پولی (فقط Pro) — توکنِ نشست + چکِ پلن داخلِ handleContent
