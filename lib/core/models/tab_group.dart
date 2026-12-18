@@ -41,7 +41,6 @@ const List<TabGroup> kTabGroups = [
     icon: Icons.auto_stories,
     imageAsset: 'assets/icons/files_media.png',
     tabs: ['story', 'grammar', 'speaking'],
-    isAiPowered: true,
   ),
   TabGroup(
     key: 'practice',

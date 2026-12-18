@@ -87,7 +87,7 @@ class _HeaderChip extends StatelessWidget {
         duration: const Duration(milliseconds: 180),
         padding: EdgeInsets.symmetric(
             horizontal: imageAsset != null ? 12 : 14,
-            vertical: imageAsset != null ? 7 : 10),
+            vertical: imageAsset != null ? 4 : 10),
         decoration: BoxDecoration(
           // ✅ تب فعال = همون طلایی دایره‌های زبان
           color: active ? c.gold : c.headerText.withOpacity(0.08),
@@ -112,10 +112,10 @@ class _HeaderChip extends StatelessWidget {
             if (imageAsset != null)
               Image.asset(
                 imageAsset!,
-                width: 24,
-                height: 24,
+                width: 34,
+                height: 34,
                 filterQuality: FilterQuality.medium,
-                cacheWidth: 96,
+                cacheWidth: 136,
               )
             else
               Icon(
