@@ -123,7 +123,8 @@ android {
         resources {
             excludes += listOf(
                 "META-INF/DEPENDENCIES", "META-INF/LICENSE", "META-INF/LICENSE.txt",
-                "META-INF/NOTICE", "META-INF/NOTICE.txt"
+                "META-INF/NOTICE", "META-INF/NOTICE.txt",
+                "META-INF/versions/9/OSGI-INF/MANIFEST.MF"
             )
         }
     }
