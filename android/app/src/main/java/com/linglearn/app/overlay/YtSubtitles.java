@@ -57,8 +57,8 @@ final class YtSubtitles {
     private static final long TICK_MS = 150;
     private static final int MAX_FAILS = 2;
 
-    /** false = ترجمه‌ی یوتیوب رایگان‌محور است (AI فقط برای خط‌های مشکوک). true = قدیمی: کلِ chunk با AI روی سرور. */
-    private static final boolean USE_SERVER_CHUNK = false;
+    /** true = «AI مستقیم»: کلِ chunk (با جمله‌های همسایه و عنوانِ ویدیو) یک‌جا با AI روی سرور؛ اگر نشد جمله‌به‌جمله با AI، و فقط در آخر مترجمِ رایگان. */
+    private static final boolean USE_SERVER_CHUNK = true;
     private static final String CAPTIONS_PATH = "/api/youtube-captions";
     private static final String TRANSLATE_PATH = "/api/translate-subtitles";
     private static final String RESOLVE_PATH = "/api/youtube-resolve";
@@ -769,7 +769,7 @@ final class YtSubtitles {
 
     // ───── 🔎 بازبینیِ ترجمه‌های مشکوک (مثل ترجمه‌ی زنده) ─────
     // ترجمه‌ی مشکوک = خالی / همان متنِ مبدأ / خط‌های «فکرِ AI» / رسم‌الخطِ اشتباه / طولِ غیرعادی / کلمه‌ی تکراری.
-    // چنین خطی نشان داده یا ذخیره نمی‌شود؛ دوباره با «کش ← سرویس‌های رایگان ← AI» ترجمه می‌شود.
+    // چنین خطی نشان داده یا ذخیره نمی‌شود؛ دوباره با «کش ← کشِ مشترک ← AI» ترجمه می‌شود.
 
     private static final java.util.regex.Pattern HAS_LETTER = java.util.regex.Pattern.compile("\\p{L}");
 
@@ -787,7 +787,7 @@ final class YtSubtitles {
     private String reviewLine(String line, String draft, String src, String lang) {
         if (!suspicious(line, draft, src, lang)) return draft;
         try {
-            String fixed = LiveTranslator.translate(app, httpFast, line, src, lang, host.ai());
+            String fixed = LiveTranslator.translateAi(app, httpFast, line, src, lang, host.ai());
             if (fixed != null && !fixed.trim().isEmpty()) return fixed.trim();
         } catch (Exception e) {
             Log.d(TAG, "review failed: " + e);
@@ -816,17 +816,11 @@ final class YtSubtitles {
     }
 
     /**
-     * 💸 زیرنویس: اول فقط «کش ← ML Kit آفلاین ← MyMemory» (بدونِ AI، حتی اگر کند باشد).
-     * فقط وقتی این‌ها شکست خورد یا نتیجه مشکوک بود (خالی، همان متنِ مبدأ، رسم‌الخطِ اشتباه، …) AI صدا زده می‌شود.
+     * 🎯 زیرنویس: «AI مستقیم» — همان منطقِ تب مکالمه: کش ← کشِ مشترکِ سرور ← یک‌راست AI.
+     * مترجمِ رایگان فقط وقتی می‌آید که AI جواب نداد (سهمیه/شبکه). (نامِ تابع برای سازگاری مانده.)
      */
     private String translateFreeFirst(String line, String src, String lang) throws Exception {
-        try {
-            return LiveTranslator.translate(app, httpFast, line, src, lang, null);
-        } catch (Exception free) {
-            if (host.ai() == null) throw free;
-            Log.d(TAG, "free translators failed/suspicious → AI: " + free);
-            return LiveTranslator.translate(app, httpFast, line, src, lang, host.ai());
-        }
+        return LiveTranslator.translateAi(app, httpFast, line, src, lang, host.ai());
     }
 
     private void startChunk(final int chunk, final String lang) {
@@ -849,8 +843,7 @@ final class YtSubtitles {
 
         netChunk.execute(() -> {
             String[] out = null;
-            // 💸 پیش‌فرض: رایگان (کش ← سرویس‌های رایگان) و فقط ترجمه‌ی مشکوک/کند با AI بازبینی می‌شود.
-            // مسیرِ قدیمیِ «کلِ chunk با AI روی سرور» فقط با USE_SERVER_CHUNK=true فعال می‌شود.
+            // 🎯 پیش‌فرض: AI مستقیم (کلِ chunk روی سرور). اگر سرور جواب نداد، پایین‌تر جمله‌به‌جمله با AI (و در آخر رایگان) ترجمه می‌شود.
             if (USE_SERVER_CHUNK) {
                 try {
                     out = requestChunk(lines, before, after, title, src, srcName, lang, tgtName, tone);
@@ -861,7 +854,7 @@ final class YtSubtitles {
                 }
             }
             if (out == null) {
-                // رایگان ← (مشکوک؟) AI، با کشِ تأییدشده؛ همان مسیرِ ترجمه‌ی زنده
+                // پشتیبان: کش ← کشِ مشترک ← AI (جمله‌به‌جمله) ← رایگان؛ همان مسیرِ ترجمه‌ی زنده
                 out = new String[lines.size()];
                 for (int i = 0; i < lines.size(); i++) {
                     try { out[i] = translateFreeFirst(lines.get(i), src, lang); }
@@ -968,7 +961,7 @@ final class YtSubtitles {
             try {
                 netQuick.execute(() -> {
                     final String out;
-                    try { out = FreeTranslator.translate(httpFast, text, src, lang); }
+                    try { out = LiveTranslator.translateAi(app, httpFast, text, src, lang, host.ai()); }
                     catch (Exception e) { return; }
                     if (suspicious(text, out, src, lang)) return;   // مشکوک: نشان نده؛ ترجمه‌ی بازبینی‌شده‌ی chunk می‌رسد
                     main.post(() -> {

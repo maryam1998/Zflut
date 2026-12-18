@@ -276,6 +276,7 @@ public class MagnifierService extends Service {
         try { if (latinRec != null) latinRec.close(); } catch (Exception ignored) {}
         try { if (devaRec != null) devaRec.close(); } catch (Exception ignored) {}
         worker.shutdownNow();
+        trPool.shutdownNow();
         super.onDestroy();
     }
 
@@ -993,13 +994,7 @@ public class MagnifierService extends Service {
                 if (det != null && !det.equals(src)) src = det;
             }
         } catch (Throwable ignored) { }
-        final ArrayList<String[]> results = new ArrayList<>();
-        for (String tgt : targets(src)) {
-            String tr;
-            try { tr = translateOne(orig, src, tgt); }
-            catch (Exception ex) { tr = "—"; }
-            results.add(new String[]{tgt, (tr == null || tr.trim().isEmpty()) ? "—" : tr.trim()});
-        }
+        final ArrayList<String[]> results = translateRows(orig, src, targets(src), null);
         final String fsrc = src;
         final RectF rf = new RectF(rs.box);
         final ArrayList<ElemInfo> elems = rs.elems;
@@ -1165,13 +1160,7 @@ public class MagnifierService extends Service {
             }
         }
 
-        final ArrayList<String[]> results = new ArrayList<>();
-        for (String tgt : targets(src)) {
-            String tr;
-            try { tr = translateOne(orig, src, tgt); }
-            catch (Exception ex) { tr = "—"; }
-            results.add(new String[]{tgt, (tr == null || tr.trim().isEmpty()) ? "—" : tr.trim()});
-        }
+        final ArrayList<String[]> results = translateRows(orig, src, targets(src), null);
         final String fo = orig, fsrc = src;
         final RectF rf = new RectF(box);
         final boolean fA11y = pendingA11y;
@@ -1344,11 +1333,74 @@ public class MagnifierService extends Service {
         if (!el.isEmpty() && el.get(0).t.equals("|")) el.get(0).t = "I";
     }
 
-    /** هم‌زبان (مبدأ = مقصد): همان متنِ پاک‌شده؛ وگرنه ترجمه با یک بارِ تلاشِ دوباره. */
+    /**
+     * هم‌زبان (مبدأ = مقصد): همان متنِ پاک‌شده؛ وگرنه 🎯 «AI مستقیم» (مثلِ تب مکالمه):
+     * کشِ گوشی ← کشِ مشترکِ سرور ← یک‌راست AI؛ مترجمِ رایگان فقط اگر AI جواب نداد.
+     * ctx = جمله‌ی اطرافِ لغت (برای لغتِ کادر)؛ با ctx کش/کشِ مشترک استفاده نمی‌شود چون معنی وابسته به جمله است.
+     */
     private String translateOne(String text, String from, String to) throws Exception {
+        return translateOne(text, from, to, null);
+    }
+
+    private String translateOne(String text, String from, String to, String ctx) throws Exception {
         if (from != null && from.equals(to)) return text;
+        final String t = text == null ? "" : text.trim();
+        if (t.isEmpty()) return "";
+        final String f = (from == null || from.isEmpty()) ? "auto" : from;
+        final TransCache cache = TransCache.get(this);
+        if (ctx == null) {
+            String hit = cache.get(f, to, t);
+            if (hit != null) {
+                if (!LiveTranslator.looksLikelyMistranslated(t, hit, to, f)) return hit;
+                cache.remove(f, to, t);
+            }
+            String shared = SharedTr.get(t, f, to);
+            if (shared != null && !LiveTranslator.isReasoningLeak(shared)
+                    && !LiveTranslator.looksLikelyMistranslated(t, shared, to, f)) {
+                cache.put(f, to, t, shared);
+                return shared;
+            }
+        }
+        try {
+            String out = cleanAiOut(ctx != null ? BubbleService.aiTranslateCtxStatic(t, from, to, ctx)
+                                                : BubbleService.aiTranslateStatic(t, from, to));
+            if (out != null && !LiveTranslator.isReasoningLeak(out)
+                    && !LiveTranslator.looksLikelyMistranslated(t, out, to, f)) {
+                if (ctx == null) { cache.put(f, to, t, out); SharedTr.put(t, f, to, out); }
+                return out;
+            }
+        } catch (Throwable ignored) { /* AI جواب نداد → پشتیبانِ رایگان */ }
         try { return FreeTranslator.translate(http, text, from, to); }
         catch (Exception first) { return FreeTranslator.translate(http, text, from, to); }
+    }
+
+    private final ExecutorService trPool = Executors.newCachedThreadPool(r -> {
+        Thread th = new Thread(r, "magnifier-tr");
+        th.setDaemon(true);
+        return th;
+    });
+
+    /** ترجمه‌ی هم‌زمانِ یک متن به همه‌ی مقصدها (AI مستقیم). شکست = «—». ترتیبِ ردیف‌ها = ترتیبِ مقصدها. */
+    private ArrayList<String[]> translateRows(final String text, final String from, final List<String> tgts, final String ctx) {
+        final int n = tgts.size();
+        final String[] res = new String[n];
+        final List<java.util.concurrent.Callable<Void>> jobs = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            final int k = i;
+            jobs.add(() -> {
+                try { res[k] = translateOne(text, from, tgts.get(k), ctx); }
+                catch (Exception ex) { res[k] = null; }
+                return null;
+            });
+        }
+        try { trPool.invokeAll(jobs); }
+        catch (InterruptedException ie) { Thread.currentThread().interrupt(); }
+        final ArrayList<String[]> rows = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            String r = res[i];
+            rows.add(new String[]{tgts.get(i), (r == null || r.trim().isEmpty()) ? "—" : r.trim()});
+        }
+        return rows;
     }
 
     // ───────── 🔎 بازبینیِ AI (ترجمه‌ی رایگان فوراً نشان داده می‌شود؛ اصلاحِ AI که برسد جایش را می‌گیرد) ─────────
@@ -2581,14 +2633,9 @@ public class MagnifierService extends Service {
     private void requestWordMeanings(final int my, final String w2) {
         final String from = cardLang;
         final List<String> tg = cardTargets(from);
+        final String wctx = contextFor(from, w2);        // جمله‌ی اطرافِ لغت (روی ترد اصلی خوانده می‌شود)
         runSafe(() -> {
-            final ArrayList<String[]> out = new ArrayList<>();
-            for (String t : tg) {
-                String r;
-                try { r = translateOne(w2, from, t); }
-                catch (Exception ex) { r = ""; }
-                out.add(new String[]{t, (r == null || r.trim().isEmpty()) ? "—" : r.trim()});
-            }
+            final ArrayList<String[]> out = translateRows(w2, from, tg, wctx);
             main.post(() -> onWordMeanings(my, out));
         });
     }
@@ -2829,13 +2876,7 @@ public class MagnifierService extends Service {
         }
         placePopup();
         bg(() -> {
-            final ArrayList<String[]> out = new ArrayList<>();
-            for (String t : tg) {
-                String r;
-                try { r = translateOne(orig, from, t); }
-                catch (Exception ex) { r = null; }
-                out.add(new String[]{t, (r == null || r.trim().isEmpty()) ? "—" : r.trim()});
-            }
+            final ArrayList<String[]> out = translateRows(orig, from, tg, null);
             main.post(() -> {
                 if (my != langSeq || popup == null || rowsBox == null) return;
                 wholeResults.clear();

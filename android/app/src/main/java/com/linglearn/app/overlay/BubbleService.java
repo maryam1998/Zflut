@@ -3632,7 +3632,7 @@ public class BubbleService extends Service {
                     final ArrayList<String> outs = new ArrayList<>();
                     for (String to : meaningLangs) {
                         String out;
-                        try { out = LiveTranslator.translate(this, HTTP_FAST, word, from, to, aiBackend); }
+                        try { out = LiveTranslator.translateAi(this, HTTP_FAST, word, from, to, aiBackend); }
                         catch (Exception ex) { out = ""; }
                         outs.add(out == null ? "" : out.trim());
                     }
@@ -5405,7 +5405,7 @@ public class BubbleService extends Service {
         try {
             netPartial.execute(() -> {
                 String out = null;
-                try { out = LiveTranslator.translate(this, HTTP_FAST, text, srcLang, lang, aiBackend); }
+                try { out = LiveTranslator.translateAi(this, HTTP_FAST, text, srcLang, lang, aiBackend); }
                 catch (Exception ex) { Log.d(TAG, "chunk translate failed: " + ex); }
                 final String res = out;
                 main.post(() -> {
@@ -5735,7 +5735,7 @@ public class BubbleService extends Service {
         } catch (Exception ex) { textPending.decrementAndGet(); }
     }
 
-    /** Free services first (Google -> MyMemory -> Lingva -> Libre); the app's AI worker is the last resort. */
+    /** Direct AI (cache -> shared server cache -> AI worker); the free services (Google -> MyMemory -> Lingva -> Libre) are only the fallback. */
     private String translateOne(String text, String srcLang, String tgt, String ctxPrev) throws Exception {
         // 🎙 متنِ خروجیِ تشخیصِ گفتار (بدونِ نقطه‌گذاری/حروفِ بزرگ، با کلماتِ اشتباه‌شنیده‌شده) را مترجم‌های
         // رایگان تحت‌اللفظی و بی‌معنی ترجمه می‌کنند («no miss» ← «بدون دست»، «lorry» ← «کامیون»).
@@ -5752,8 +5752,8 @@ public class BubbleService extends Service {
                 }
             } catch (Exception ex) { Log.d(TAG, "asr-aware translate failed: " + ex); }
         }
-        // کش → سرویس‌های رایگان → (اگر مشکوک بود) بازبینی/ترجمه با AI → کشِ نتیجه‌ی تأییدشده
-        return LiveTranslator.translate(this, HTTP_FAST, text, srcLang, tgt, aiBackend);
+        // 🎯 AI مستقیم (مثلِ تب مکالمه): کش → کشِ مشترکِ سرور → یک‌راست AI؛ مترجمِ رایگان فقط اگر AI جواب نداد
+        return LiveTranslator.translateAi(this, HTTP_FAST, text, srcLang, tgt, aiBackend);
     }
 
     /** ترجمه‌ی AI برای زیرنویسِ زنده‌ی حاصل از تشخیصِ گفتار: معنا را از روی زمینه بازسازی می‌کند. */

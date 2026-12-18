@@ -102,6 +102,65 @@ final class LiveTranslator {
         return out;
     }
 
+    /**
+     * 🎯 «AI مستقیم» — همان منطقِ تب مکالمه (AiFirstTranslator با direct: true):
+     *   کشِ گوشی ← کشِ مشترکِ سرور (D1، رایگان) ← یک‌راست AI (بدونِ مترجمِ رایگان و بدونِ پیش‌نویس).
+     * فقط اگر AI جواب نداد/خروجیِ نامعتبر داد (سهمیه، شبکه، …) مترجمِ رایگان به‌عنوانِ پشتیبان می‌آید؛
+     * نتیجه‌ی پشتیبان کش نمی‌شود تا دفعه‌ی بعد دوباره AI امتحان شود.
+     * فقط از ترد پس‌زمینه صدا بزن (بلاک می‌شود).
+     */
+    static String translateAi(Context ctx, OkHttpClient http, final String text, String src, final String tgt, final Ai ai) throws Exception {
+        if (text == null) throw new IllegalArgumentException("no text");
+        final String t = text.trim();
+        if (t.isEmpty()) return "";
+        final String s = (src == null || src.isEmpty()) ? "auto" : src;
+        if (s.equals(tgt)) return t;
+
+        final TransCache cache = TransCache.get(ctx);
+        final String cached = cache.get(s, tgt, t);
+        if (cached != null) {
+            if (!looksLikelyMistranslated(t, cached, tgt, s)) return cached;
+            cache.remove(s, tgt, t);                       // کشِ قدیمیِ مشکوک: نادیده + پاک
+        }
+
+        // 🗄️ کشِ مشترکِ همه‌ی کاربرها: اگر قبلاً کسی گرفته، رایگان است
+        final String shared = SharedTr.get(t, s, tgt);
+        if (shared != null && !isReasoningLeak(shared) && !looksLikelyMistranslated(t, shared, tgt, s)) {
+            cache.put(s, tgt, t, shared);
+            return shared;
+        }
+
+        Exception last = null;
+        if (ai != null) {
+            try {
+                String r = ai.translate(t, tgt);
+                if (r != null) {
+                    r = cleanQuotes(r.trim());
+                    if (!r.isEmpty() && !isReasoningLeak(r) && !looksLikelyMistranslated(t, r, tgt, s)) {
+                        cache.put(s, tgt, t, r);
+                        SharedTr.put(t, s, tgt, r);        // برای بقیه‌ی کاربرها هم ذخیره شود
+                        return r;
+                    }
+                }
+            } catch (Exception e) {
+                last = e;
+                Log.d(TAG, "direct AI failed → free fallback: " + e);
+            }
+        }
+
+        // پشتیبان: مترجمِ رایگان (کش نمی‌شود)
+        try {
+            String r = FreeTranslator.translate(http, t, s, tgt);
+            if (r != null) {
+                r = r.trim();
+                if (!r.isEmpty() && !isReasoningLeak(r) && !looksLikelyMistranslated(t, r, tgt, s)) return r;
+            }
+        } catch (Exception e) {
+            if (last == null) last = e;
+        }
+        throw last != null ? last : new IOException("translation failed");
+    }
+
     private static Future<String> submitAi(final Ai ai, final String t, final String tgt) {
         if (ai == null) return null;
         return POOL.submit(new Callable<String>() {
