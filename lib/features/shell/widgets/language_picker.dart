@@ -100,20 +100,6 @@ class LanguagePicker extends ConsumerWidget {
               }
             },
           ),
-
-          if (sel.targets.length > 1) ...[
-            const SizedBox(height: 8),
-            _SectionLabel(
-              text: context.l10n.phrasebook_translation_order,
-              small: true,
-            ),
-            const SizedBox(height: 4),
-            _ReorderableChips(
-              targets: sel.targets,
-              onReorder: notifier.reorderTargets,
-              onRemove: notifier.removeTarget,
-            ),
-          ],
         ],
       ),
     );
