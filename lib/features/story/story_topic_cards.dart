@@ -152,6 +152,9 @@ class TopicCardGrid extends ConsumerWidget {
   final String Function(String) cardId;
   final IconData? fallbackIcon;
 
+  /// ویجتِ اختیاری (مثلاً چیپ‌های فیلتر) کنارِ آیکونِ نمای کارت‌ها
+  final Widget? toolbar;
+
   const TopicCardGrid({
     super.key,
     required this.scope,
@@ -161,6 +164,7 @@ class TopicCardGrid extends ConsumerWidget {
     this.order = storyCardOrder,
     this.cardId = _same,
     this.fallbackIcon,
+    this.toolbar,
   });
 
   static String _same(String k) => k;
@@ -178,10 +182,19 @@ class TopicCardGrid extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Align(
-          alignment: AlignmentDirectional.centerEnd,
-          child: CardViewToggle(),
-        ),
+        if (toolbar == null)
+          const Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: CardViewToggle(),
+          )
+        else
+          Row(
+            children: [
+              const CardViewToggle(),
+              const SizedBox(width: 8),
+              Expanded(child: toolbar!),
+            ],
+          ),
         const SizedBox(height: 8),
         GridView.builder(
           shrinkWrap: true,

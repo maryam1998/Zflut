@@ -358,6 +358,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
   Set<String> _libLevels = <String>{}; // خالی = همه سطوح
   final _libSearch = TextEditingController();
   bool _libFavOnly = false;
+  String? _libKind; // null = همه | video | story | text
   String? _openStoryId;
   // 🗂 کارتِ موضوعیِ بازشده (null = صفحه‌ی کارت‌ها)
   String? _libTopic;
@@ -425,6 +426,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
       _clearCreateView();
       _libLevels = <String>{};
       _libFavOnly = false;
+      _libKind = null;
       _libSearch.clear();
       if (paras is int && paras > (_libVisible[id] ?? 0)) {
         _libVisible[id] = paras;
@@ -3845,6 +3847,50 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     );
   }
 
+  /// چیپ‌های «ویدیو / داستان / متن» — لمسِ دوباره = برگشت به همه
+  Widget _kindChips(AppThemeColorsExt c, String ui) {
+    final fa = ui == 'fa' || ui == 'ar';
+    final items = <(String, String, String)>[
+      ('video', '🎬', fa ? 'ویدیو' : 'Video'),
+      ('story', '📖', fa ? 'داستان' : 'Story'),
+      ('text', '📝', fa ? 'متن' : 'Text'),
+    ];
+    return SizedBox(
+      height: 40,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        children: [
+          for (final it in items)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: 8),
+              child: GestureDetector(
+                onTap: () => setState(
+                    () => _libKind = _libKind == it.$1 ? null : it.$1),
+                child: Container(
+                  alignment: Alignment.center,
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  decoration: BoxDecoration(
+                    color: _libKind == it.$1 ? c.gold : Colors.white,
+                    border: Border.all(
+                        color: _libKind == it.$1 ? c.gold : c.cardBorder),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Text(
+                    '${it.$2} ${it.$3}',
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                      color: _libKind == it.$1 ? Colors.white : c.ink,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
   // ───────────── کتابخانه‌ی من ─────────────
   List<Widget> _libraryChildren(
       AppThemeColorsExt c, List<SavedStory> stories) {
@@ -3852,6 +3898,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     final shown = stories.where((s) {
       if (_libFavOnly && stories.length > 1 && !s.favorite) return false;
       if (_libLevels.isNotEmpty && !_libLevels.contains(s.level)) return false;
+      if (_libKind != null && storyKindOf(s) != _libKind) return false;
       if (q.isEmpty) return true;
       return s.title.toLowerCase().contains(q) ||
           _lowerText(s).contains(q) ||
@@ -3871,6 +3918,11 @@ class _StoryTabState extends ConsumerState<StoryTab> {
         ? shown
         : [for (final s in shown) if (keys[s.id] == openTopic) s];
     final ui = Localizations.localeOf(context).languageCode;
+    final kindChips = _kindChips(c, ui);
+    final gridShown = stories.isNotEmpty &&
+        shown.isNotEmpty &&
+        !flat &&
+        openTopic == null;
 
     return [
       if (stories.length > 1)
@@ -3942,6 +3994,8 @@ class _StoryTabState extends ConsumerState<StoryTab> {
         selected: _libLevels,
         onChanged: (v) => setState(() => _libLevels = v),
       ),
+      // چیپ‌های نوع (ویدیو/داستان/متن): کنارِ آیکونِ کارت‌ها؛ اگر کارت‌ها دیده نمی‌شوند جدا
+      if (stories.length > 1 && !gridShown) kindChips,
       if (stories.isEmpty)
         HopeEmptyText(context.l10n.library_empty)
       else if (shown.isEmpty)
@@ -3949,6 +4003,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
       else if (!flat && openTopic == null)
         TopicCardGrid(
           scope: 'story',
+          toolbar: kindChips,
           groups: {
             for (final k in counts.keys)
               k: [

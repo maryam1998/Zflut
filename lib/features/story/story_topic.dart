@@ -72,6 +72,19 @@ int storyCardOrder(String key) {
   return 100 + _kSourceAndGenreCards.keys.toList().indexOf(key);
 }
 
+
+/// 🗂 نوعِ محتوا برای چیپ‌های «ویدیو / داستان / متن» در ذخیره‌شده‌ها:
+///  video = یوتیوب/اینستاگرام/سایر ویدیوها، story = داستانِ ساخته‌شده با AI،
+///  text = متن‌های کپی/ذره‌بین، لینک، PDF و عکس.
+String storyKindOf(SavedStory s) {
+  if (s.contentType == 'youtube') return 'video';
+  if (s.source == 'ai') return 'story';
+  if (s.source.isEmpty && s.contentType != 'reading' && s.images.isEmpty) {
+    return 'story'; // داستان‌های قدیمیِ AI (بدونِ فیلدِ source)
+  }
+  return 'text';
+}
+
 final Map<String, (String, int, String)> _cache = {};
 
 String storyCardKey(SavedStory s) {
