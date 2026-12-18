@@ -30,7 +30,7 @@ const List<TabMeta> kTabMetaList = [
     key: 'story',
     labelKey: 'tab_story',
     icon: Icons.auto_stories,
-    imageAsset: 'assets/icons/sub_story.png',
+    imageAsset: 'assets/icons/words_words.png',
     route: '/story',
     isAiPowered: true,
   ),
@@ -81,12 +81,14 @@ const List<TabMeta> kTabMetaList = [
     key: 'favorites',
     labelKey: 'tab_favorites',
     icon: Icons.favorite_outline,
+    imageAsset: 'assets/icons/favorites.png',
     route: '/favorites',
   ),
   TabMeta(
     key: 'review',
     labelKey: 'tab_review',
     icon: Icons.task_alt_rounded,
+    imageAsset: 'assets/icons/review.png',
     route: '/review',
   ),
 ];
