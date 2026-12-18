@@ -2,6 +2,9 @@ allprojects {
     repositories {
         google()
         mavenCentral()
+        // 🛒 مایکت (myket_iap) و کافه‌بازار (Poolakey ← JitPack)
+        maven(url = "https://maven.myket.ir")
+        maven(url = "https://jitpack.io")
     }
 }
 

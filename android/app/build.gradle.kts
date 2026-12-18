@@ -27,6 +27,16 @@ android {
         versionCode = appVersionCode
         versionName = "1.0.$appVersionCode"
 
+        // 🛒 پلاگین‌های myket_iap و flutter_poolakey در همه‌ی flavorها کامپایل می‌شوند؛
+        //    placeholderهای مایکت باید همیشه مقدار داشته باشند (پیش‌فرض = مایکت). bazaar آن‌ها را override می‌کند.
+        manifestPlaceholders.putAll(
+            mapOf(
+                "marketApplicationId" to "ir.mservices.market",
+                "marketBindAddress" to "ir.mservices.market.InAppBillingService.BIND",
+                "marketPermission" to "ir.mservices.market.BILLING"
+            )
+        )
+
         // معماری‌ها: دستیِ abiFilters نداریم؛ از روشِ استانداردِ Flutter استفاده می‌شه:
         //   flutter build ... --target-platform android-arm64   (ورک‌فلو: build-apk.yml)
     }
@@ -36,10 +46,30 @@ android {
         unitTests.isReturnDefaultValues = true
     }
 
-    // فقط یک نسخه: store (گوگل‌پلی / کافه‌بازار / مایکت)
+    // store = گوگل‌پلی (بدون فروشِ درون‌برنامه‌ای) | bazaar = کافه‌بازار | myket = مایکت
     flavorDimensions += "dist"
     productFlavors {
         create("store") { dimension = "dist" }
+        create("bazaar") {
+            dimension = "dist"
+            manifestPlaceholders.putAll(
+                mapOf(
+                    "marketApplicationId" to "com.farsitel.bazaar",
+                    "marketBindAddress" to "ir.cafebazaar.pardakht.InAppBillingService.BIND",
+                    "marketPermission" to "com.farsitel.bazaar.permission.PAY_THROUGH_BAZAAR"
+                )
+            )
+        }
+        create("myket") {
+            dimension = "dist"
+            manifestPlaceholders.putAll(
+                mapOf(
+                    "marketApplicationId" to "ir.mservices.market",
+                    "marketBindAddress" to "ir.mservices.market.InAppBillingService.BIND",
+                    "marketPermission" to "ir.mservices.market.BILLING"
+                )
+            )
+        }
     }
 
     // امضا با کلید اختصاصی؛ اگه فایل کلید نبود (بیلد لوکال) با debug امضا می‌شه

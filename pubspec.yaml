@@ -57,6 +57,12 @@ dependencies:
   # کره‌ای → رومی‌سازی روی خودِ گوشی (همگام و آفلاین)
   korean_romanization_converter: ^0.0.1
 
+  # ═══ پرداخت درون‌برنامه‌ای مارکت‌های ایرانی (فقط خریدِ تکیِ مصرفی؛ بدون اشتراک) ═══
+  # مایکت (SDK بومی 2.2)
+  myket_iap: ^2.0.1
+  # کافه‌بازار (Poolakey 2.2.0)
+  flutter_poolakey: ^2.2.0+1.0.0
+
   cupertino_icons: ^1.0.6
 
 # record_linux 0.7.x با record_platform_interface 1.6 سازگار نیست و بیلد اندروید را می‌شکند

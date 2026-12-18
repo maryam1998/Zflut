@@ -32,3 +32,13 @@
 -keep class com.sun.jna.** { *; }
 -keepclassmembers class * extends com.sun.jna.** { public *; }
 -dontwarn java.awt.**
+
+# 🛒 مایکت (myket_iap / SDK 2.2)
+-keep class ir.myket.billingclient.** { *; }
+-keep interface ir.myket.billingclient.** { *; }
+-keep class com.android.vending.billing.** { *; }
+-keepclassmembers class ir.myket.billingclient.util.** { public <fields>; public <methods>; }
+
+# 🛒 کافه‌بازار (Poolakey)
+-keep class ir.cafebazaar.poolakey.** { *; }
+-dontwarn ir.cafebazaar.poolakey.**
