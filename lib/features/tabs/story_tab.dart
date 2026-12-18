@@ -74,6 +74,7 @@ import '../story/story_topic.dart';
 import '../story/share_guard.dart';
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import '../story/story_topic_cards.dart';
+import '../../core/utils/link_preview.dart';
 import '../story/story_reader_panel.dart';
 import '_hope_panel.dart';
 import 'saved_tab.dart';
@@ -4084,6 +4085,13 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     return '$date  $time';
   }
 
+  IconData _linkIcon(String url) {
+    final app = _appFromUrl(url);
+    if (app == 'YouTube') return Icons.smart_display_rounded;
+    if (app == 'Instagram') return Icons.camera_alt_rounded;
+    return Icons.link_rounded;
+  }
+
   Future<void> _openLink(String url) async {
     try {
       await NativeBridge.instance.openExternal(url: url);
@@ -4187,19 +4195,40 @@ class _StoryTabState extends ConsumerState<StoryTab> {
                   },
             child: Row(
               children: [
+                // 🖼 عکسِ لینک (یوتیوب/اینستاگرام/…) تا کاربر ترغیب شود ادامه بدهد
+                if (link != null)
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(end: 10),
+                    child: LinkThumb(
+                      url: link,
+                      icon: _linkIcon(link),
+                      color: Color(storyCardInfo(storyCardKey(s)).color),
+                      showPlay: youtubeIdOf(link) != null,
+                    ),
+                  ),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        s.title,
-                        textDirection: autoDir(s.title),
-                        style: TextStyle(
-                          color: c.ink,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
+                      Consumer(builder: (_, r, __) {
+                        var t = s.title.trim();
+                        if (link != null &&
+                            (t.isEmpty || RegExp(r'^https?://', caseSensitive: false).hasMatch(t))) {
+                          t = r.watch(linkPreviewProvider(link)).valueOrNull?.title ??
+                              (t.isEmpty ? link : t);
+                        }
+                        return Text(
+                          t,
+                          maxLines: link != null ? 3 : null,
+                          overflow: link != null ? TextOverflow.ellipsis : null,
+                          textDirection: autoDir(t),
+                          style: TextStyle(
+                            color: c.ink,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        );
+                      }),
                       Text(
                         link != null
                             ? '${_sourceOf(s)} · ${langDisplayName(context, s.langCode)}'
@@ -4238,7 +4267,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
                     ),
                   ),
                 ),
-                if (link == null) _shareButton(c, s),
+                if (!ShareGuard.isSourceBlocked(s)) _shareButton(c, s),
                 GestureDetector(
                   onTap: () => _confirmDelete(s),
                   child: Padding(

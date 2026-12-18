@@ -76,11 +76,18 @@ class ShareGuard {
   // ───────────── بازبینیِ آفلاین ─────────────
   static final Map<String, (int, ShareBlock)> _cache = {};
 
+  /// PDF، عکس و لینک (یوتیوب/اینستاگرام/صفحه‌ی وب) هرگز قابلِ اشتراک‌گذاری نیستند
+  /// (دکمه‌ی اشتراک برایشان اصلاً نمایش داده نمی‌شود).
+  static bool isSourceBlocked(SavedStory s) =>
+      s.source == 'pdf' ||
+      s.source == 'photo' ||
+      s.source == 'link' ||
+      s.contentType == 'youtube' ||
+      s.images.isNotEmpty;
+
   static ShareVerdict check(SharedPreferences p, SavedStory s) {
+    if (isSourceBlocked(s)) return const ShareVerdict(ShareBlock.copyright);
     if (_aiMarks(p).contains(s.id)) return const ShareVerdict(ShareBlock.ai);
-    if (s.source == 'pdf' || s.source == 'photo' || s.images.isNotEmpty) {
-      return const ShareVerdict(ShareBlock.copyright);
-    }
     var sig = s.text.length * 31 + s.title.length;
     for (final l in s.translations.values) {
       for (final t in l) {
