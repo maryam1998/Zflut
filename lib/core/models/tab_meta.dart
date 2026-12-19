@@ -38,6 +38,7 @@ const List<TabMeta> kTabMetaList = [
     key: 'saved',
     labelKey: 'tab_saved',
     icon: Icons.bookmark_outline,
+    imageAsset: 'assets/icons/story_saved_words.png',
     route: '/saved',
   ),
   TabMeta(

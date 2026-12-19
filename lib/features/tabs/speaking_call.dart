@@ -7583,10 +7583,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                       ? c.cardBorder
                       : rec
                           ? const Color(0xFFDC2626)
-                          : const Color(0xFFEFE9D6),
-                  border: (canMic && !rec)
-                      ? Border.all(color: c.teal, width: 3)
-                      : null,
+                          : const Color(0xFF1B4D45),
                   boxShadow: rec
                       ? [
                           BoxShadow(
