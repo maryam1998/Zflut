@@ -5,6 +5,7 @@
 
 import { handleTranscribe } from "./transcribe.js";
 import { handleWordExample } from "./examples.js";
+import { handleCommunity } from "./community.js";
 import { authGate, handleSession, verifySessionToken, handleDevices, handleDevicesLogoutAll, handleDevicesLogout, handleDevicesRevoke } from "./auth.js";
 import { handleUsage, featureOf, aiMissGate } from "./usage.js";
 import { handleContent } from "./content.js";
@@ -119,6 +120,11 @@ export default {
       if (!sess) return new Response(JSON.stringify({ error: "login required" }), {
         status: 401, headers: { "Content-Type": "application/json", ...CORS_HEADERS } });
       return handleContent(request, env, url, CORS_HEADERS, sess);
+    }
+
+    // 🌍 محتوای اشتراکیِ کاربران — فقط D1؛ هیچ AI/اعتباری مصرف نمی‌شود (قبل از authGate/featureGate)
+    if (url.pathname.startsWith("/api/community/")) {
+      return handleCommunity(request, env, url, CORS_HEADERS);
     }
 
     // 🔐 همه‌ی بقیه‌ی /api/* نیاز به توکنِ نشست + سهمیه‌ی روزانه‌ی هر کاربر دارند

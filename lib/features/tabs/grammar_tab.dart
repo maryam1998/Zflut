@@ -33,6 +33,7 @@ import '../../core/router/back_handlers.dart';
 import '../story/story_topic.dart' show StoryCardInfo;
 import '../story/story_topic_cards.dart';
 import 'grammar_topic.dart';
+import '../community/community_share.dart';
 
 /// تب «گرامر» — هم‌شکل GrammarPanel در Hope.
 /// حالتِ خالی: عنوان + توضیح + «هنوز نکته‌ی گرامری‌ای ذخیره نکردی...»
@@ -785,6 +786,23 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
                               : Icons.bookmark_border,
                           size: 18,
                           color: widget.wordSaved ? c.gold : c.inkSoft,
+                        ),
+                      ),
+                    ),
+                  if (!note.id.startsWith('cm:'))
+                    GestureDetector(
+                      onTap: () async {
+                        await CommunityShare.shareGrammar(context, ref, note);
+                        if (mounted) setState(() {});
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.all(4),
+                        child: Icon(
+                          CommunityShare.isPublished(ref, 'grammar:${note.id}')
+                              ? Icons.public
+                              : Icons.ios_share,
+                          size: 18,
+                          color: c.gold,
                         ),
                       ),
                     ),

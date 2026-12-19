@@ -1,0 +1,15 @@
+پچ: «محتوای اشتراکیِ کاربران» (Community)
+
+Worker  → npx wrangler deploy
+  src/community.js (جدید)   src/index.js (فقط یک import و یک if)
+دیتابیس → جدول‌ها خودکار (CREATE TABLE IF NOT EXISTS) در اولین درخواست ساخته می‌شوند.
+  اگر خواستی دستی: npx wrangler d1 execute phrasebook-tr-cache --remote --file=d1/community.sql
+اپ      → بیلد مجدد (flutter gen-l10n خودکار؛ کلیدِ جدید tab_community در ۶ زبان)
+
+مسیرها (همه فقط D1 — هیچ AI/اعتباری مصرف نمی‌شود؛ قبل از authGate/featureGate):
+  GET  /api/community/list|item|mine     POST publish|visibility|delete|save|report
+تنظیمات اختیاری wrangler.toml (پیش‌فرضِ کد؛ لازم نیست اضافه شوند):
+  COMMUNITY_DAILY_PUBLISH = "30"   سقفِ انتشارِ تازه در ۲۴ ساعت برای هر کاربر
+  COMMUNITY_REPORT_HIDE   = "3"    تعدادِ گزارشِ متفاوت تا مخفی‌شدنِ خودکار
+بازبینیِ گزارش‌ها:  SELECT id,title,reports FROM community_items WHERE status='hidden';
+بازگرداندن:        UPDATE community_items SET status='ok', reports=0 WHERE id='…';

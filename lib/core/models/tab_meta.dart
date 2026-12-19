@@ -57,6 +57,12 @@ const List<TabMeta> kTabMetaList = [
     isAiPowered: true,
   ),
   TabMeta(
+    key: 'community',
+    labelKey: 'tab_community',
+    icon: Icons.groups_outlined,
+    route: '/community',
+  ),
+  TabMeta(
     key: 'words',
     labelKey: 'tab_words',
     icon: Icons.menu_book_outlined,

@@ -72,6 +72,7 @@ import '../story/srt_translator_tool.dart';
 import '../story/story_audio_bar.dart';
 import '../story/story_topic.dart';
 import '../story/share_guard.dart';
+import '../community/community_share.dart';
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import '../story/story_topic_cards.dart';
 import '../../core/utils/link_preview.dart';
@@ -4176,13 +4177,16 @@ class _StoryTabState extends ConsumerState<StoryTab> {
 
   /// 📤 دکمه‌ی اشتراک‌گذاری (فقط ذخیره‌شده‌ها) — اگر محتوا حساس باشد غیرفعال/خاکستری است.
   Widget _shareButton(AppThemeColorsExt c, SavedStory s) {
-    final ok = ShareGuard.check(ref.read(sharedPrefsProvider), s).ok;
+    final v = ShareGuard.check(ref.read(sharedPrefsProvider), s);
+    final yt = s.contentType == 'youtube';
+    final ok = yt || v.ok;
+    final published = CommunityShare.isPublished(ref, 'story:${s.id}');
     return GestureDetector(
       onTap: () => _shareStory(s),
       child: Padding(
         padding: const EdgeInsets.all(4),
         child: Icon(
-          ok ? Icons.ios_share : Icons.block,
+          ok ? (published ? Icons.public : Icons.ios_share) : Icons.block,
           size: 18,
           color: ok ? c.gold : c.inkSoft.withOpacity(0.35),
         ),
@@ -4190,18 +4194,10 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     );
   }
 
+  /// 📤 اشتراک‌گذاری برای بقیه‌ی کاربران (انتشار عمومی/خصوصی/لغو) + «کپیِ متن» مثلِ قبل.
   Future<void> _shareStory(SavedStory s) async {
-    final ui = Localizations.localeOf(context).languageCode;
-    final v = ShareGuard.check(ref.read(sharedPrefsProvider), s);
-    if (!v.ok) {
-      _pdfSnack(v.label(ui));
-      return;
-    }
-    final body = '${s.title}\n\n${s.text}'.trim();
-    await Clipboard.setData(ClipboardData(text: body));
-    _pdfSnack(ui == 'fa' || ui == 'ar'
-        ? 'متنِ داستان کپی شد؛ هر جا خواستی بچسبان.'
-        : 'Story copied — paste it anywhere to share.');
+    await CommunityShare.shareStory(context, ref, s);
+    if (mounted) setState(() {});
   }
 
   Widget _storyCard(AppThemeColorsExt c, SavedStory s) {
@@ -4325,7 +4321,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
                     ),
                   ),
                 ),
-                if (!ShareGuard.isSourceBlocked(s)) _shareButton(c, s),
+                if (CommunityShare.canShareStory(s)) _shareButton(c, s),
                 GestureDetector(
                   onTap: () => _confirmDelete(s),
                   child: Padding(

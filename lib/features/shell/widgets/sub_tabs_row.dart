@@ -116,6 +116,7 @@ class SubTabsRow extends StatelessWidget {
       case 'tab_saved':         return L.tab_saved;
       case 'tab_grammar':       return L.tab_grammar;
       case 'tab_speaking':      return L.tab_speaking;
+      case 'tab_community':     return L.tab_community;
       case 'tab_words':         return L.tab_words;
       case 'tab_vocab_in_use':  return L.tab_vocab_in_use;
       case 'tab_slang':         return L.tab_slang;

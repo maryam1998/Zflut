@@ -32,6 +32,7 @@ class ShellHeader extends StatelessWidget {
       case 'saved':         return '/saved';
       case 'grammar':       return '/grammar';
       case 'speaking':      return '/speaking';
+      case 'community':     return '/community';
       case 'words':         return '/words';
       case 'vocabInUse':    return '/vocab-in-use';
       case 'slang':         return '/slang';

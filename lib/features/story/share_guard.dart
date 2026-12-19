@@ -120,6 +120,46 @@ class ShareGuard {
     return ShareBlock.none;
   }
 
+  /// بازبینیِ آفلاینِ یک متنِ دلخواه (برای گرامر/یوتیوب/اشتراکِ جامعه).
+  static ShareBlock scanText(String raw) {
+    final text = _norm(raw);
+    if (text.trim().isEmpty) return ShareBlock.none;
+    if (_sexual.hasMatch(text)) return ShareBlock.sexual;
+    if (_political.hasMatch(text)) return ShareBlock.political;
+    for (final sent in text.split(RegExp(r'[.!?؟!\n۔]+'))) {
+      if (sent.length < 6) continue;
+      if (_target.hasMatch(sent) && _negative.hasMatch(sent)) {
+        return ShareBlock.insult;
+      }
+    }
+    return ShareBlock.none;
+  }
+
+  /// نوعِ محتوا برای «محتوای اشتراکیِ کاربران» — null = قابلِ انتشار نیست.
+  /// PDF/عکس/لینکِ غیریوتیوب (کپی‌رایت) و محتوایی که خودش از جامعه ذخیره شده
+  /// (id با «cm:») منتشر نمی‌شوند. یوتیوب فقط به‌صورتِ لینک + عنوان.
+  static String? communityKind(SavedStory s) {
+    if (s.id.startsWith('cm:')) return null;
+    if (s.contentType == 'youtube') {
+      for (final line in s.text.split('\n')) {
+        final t = line.trim();
+        if (RegExp(r'^https?://', caseSensitive: false).hasMatch(t)) {
+          return youtubeUrlOk(t) ? 'youtube' : null;
+        }
+      }
+      return null;
+    }
+    if (s.source == 'pdf' || s.source == 'photo' || s.source == 'link' || s.images.isNotEmpty) {
+      return null;
+    }
+    return s.source == 'text' ? 'text' : 'story';
+  }
+
+  static bool youtubeUrlOk(String url) {
+    final h = (Uri.tryParse(url)?.host ?? '').toLowerCase().replaceFirst(RegExp(r'^(www|m)\.'), '');
+    return h == 'youtube.com' || h == 'youtu.be' || h.endsWith('.youtube.com');
+  }
+
   /// یکسان‌سازیِ حروفِ عربی/فارسی، حذفِ اعراب و نیم‌فاصله، حروفِ کوچک
   static String _norm(String t) => t
       .replaceAll('ي', 'ی')

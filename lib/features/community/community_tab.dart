@@ -1,0 +1,716 @@
+// 🌍 «محتوای اشتراکیِ کاربران» — همه محتواهای عمومی را می‌بینند، جست‌وجو می‌کنند،
+// در کتابخانه‌ی خودشان ذخیره می‌کنند یا گزارش می‌دهند. صاحبِ محتوا از «منتشرشده‌های من»
+// آن را عمومی/خصوصی یا لغو می‌کند.
+//
+// 💰 دیدن/جست‌وجو/ذخیره = فقط خواندنِ دیتابیس (D1)؛ هیچ AI و هیچ اعتباری مصرف نمی‌شود.
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/community/community_api.dart';
+import '../../core/models/grammar_note.dart';
+import '../../core/native/native_bridge.dart';
+import '../../core/providers/reader_providers.dart';
+import '../../core/providers/story_library_provider.dart';
+import '../../core/theme/app_theme_colors.dart';
+import '../tabs/_hope_panel.dart';
+import 'community_share.dart';
+
+const List<String> _kinds = ['', 'story', 'grammar', 'youtube', 'text'];
+
+String _kindLabel(BuildContext c, String k) {
+  switch (k) {
+    case 'story':
+      return ct(c, 'داستان', 'Stories');
+    case 'grammar':
+      return ct(c, 'گرامر', 'Grammar');
+    case 'youtube':
+      return ct(c, 'یوتیوب', 'YouTube');
+    case 'text':
+      return ct(c, 'متن', 'Texts');
+    case 'mine':
+      return ct(c, 'منتشرشده‌های من', 'My shares');
+    default:
+      return ct(c, 'همه', 'All');
+  }
+}
+
+IconData _kindIcon(String k) {
+  switch (k) {
+    case 'grammar':
+      return Icons.text_format;
+    case 'youtube':
+      return Icons.smart_display_rounded;
+    case 'text':
+      return Icons.notes_rounded;
+    default:
+      return Icons.auto_stories;
+  }
+}
+
+class CommunityTab extends ConsumerStatefulWidget {
+  const CommunityTab({super.key});
+
+  @override
+  ConsumerState<CommunityTab> createState() => _CommunityTabState();
+}
+
+class _CommunityTabState extends ConsumerState<CommunityTab> {
+  final _search = TextEditingController();
+  Timer? _debounce;
+  String _kind = ''; // '' | story | grammar | youtube | text | mine
+  String _q = '';
+  List<CommunityCard> _items = [];
+  int _next = 0;
+  bool _loading = true;
+  bool _loadingMore = false;
+  String? _error;
+  int _gen = 0; // جلوگیری از پاسخ‌های دیررسیده
+  bool _dirty = false; // جزئیات چیزی را عوض کرد (عمومی/خصوصی/لغو)
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    _search.dispose();
+    super.dispose();
+  }
+
+  Future<void> _load() async {
+    final gen = ++_gen;
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    if (_kind == 'mine') {
+      final r = await CommunityApi.mine();
+      if (!mounted || gen != _gen) return;
+      setState(() {
+        _loading = false;
+        _error = r.error;
+        _items = r.data ?? [];
+        _next = 0;
+      });
+      return;
+    }
+    final r = await CommunityApi.list(kind: _kind, q: _q);
+    if (!mounted || gen != _gen) return;
+    setState(() {
+      _loading = false;
+      _error = r.error;
+      _items = r.data?.items ?? [];
+      _next = r.data?.next ?? 0;
+    });
+  }
+
+  Future<void> _more() async {
+    if (_loadingMore || _next == 0 || _kind == 'mine') return;
+    final gen = _gen;
+    setState(() => _loadingMore = true);
+    final r = await CommunityApi.list(kind: _kind, q: _q, before: _next);
+    if (!mounted || gen != _gen) return;
+    setState(() {
+      _loadingMore = false;
+      if (r.ok) {
+        final seen = _items.map((e) => e.id).toSet();
+        _items = [..._items, ...r.data!.items.where((e) => !seen.contains(e.id))];
+        _next = r.data!.next;
+      }
+    });
+  }
+
+  void _onSearch(String v) {
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 450), () {
+      final q = v.trim();
+      if (q == _q) return;
+      _q = q;
+      if (_kind != 'mine') _load();
+    });
+  }
+
+  void _pickKind(String k) {
+    if (k == _kind) return;
+    _kind = k;
+    _load();
+  }
+
+  List<CommunityCard> get _shown {
+    if (_kind != 'mine' || _q.isEmpty) return _items;
+    final q = _q.toLowerCase();
+    return _items.where((e) => e.title.toLowerCase().contains(q)).toList();
+  }
+
+  Future<void> _openCard(CommunityCard card) async {
+    _dirty = false;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: context.appColors.paper,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (_) => _DetailSheet(card: card, onChanged: () => _dirty = true),
+    );
+    if (_dirty && mounted) _load();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.appColors;
+    final list = _shown;
+
+    return HopePanel(
+      title: ct(context, 'محتوای اشتراکیِ کاربران', 'Community content'),
+      intro: ct(
+        context,
+        'داستان، آموزشِ گرامر و لینکِ یوتیوبی که کاربرهای دیگر منتشر کرده‌اند؛ ببین، جست‌وجو کن و در کتابخانه‌ی خودت ذخیره کن — بدون مصرفِ هیچ اعتبارِ AI.',
+        'Stories, grammar lessons and YouTube links shared by other users — browse, search and save them to your library at zero AI cost.',
+      ),
+      children: [
+        // 🔍 جست‌وجو
+        TextField(
+          controller: _search,
+          onChanged: _onSearch,
+          textInputAction: TextInputAction.search,
+          style: TextStyle(color: c.ink, fontSize: 14),
+          decoration: InputDecoration(
+            isDense: true,
+            hintText: ct(context, 'جست‌وجو در محتوای اشتراکی…', 'Search shared content…'),
+            hintStyle: TextStyle(color: c.inkSoft, fontSize: 13),
+            prefixIcon: Icon(Icons.search, color: c.inkSoft, size: 20),
+            filled: true,
+            fillColor: c.surface,
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide(color: c.cardBorder),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide(color: c.cardBorder),
+            ),
+          ),
+        ),
+        // 🏷 نوع
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final k in [..._kinds, 'mine'])
+              ChoiceChip(
+                label: Text(_kindLabel(context, k),
+                    style: TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w700,
+                        color: _kind == k ? Colors.white : c.ink)),
+                selected: _kind == k,
+                selectedColor: c.gold,
+                backgroundColor: c.surface,
+                side: BorderSide(color: _kind == k ? c.gold : c.cardBorder),
+                showCheckmark: false,
+                onSelected: (_) => _pickKind(k),
+              ),
+          ],
+        ),
+        if (_loading)
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 40),
+            child: Center(child: CircularProgressIndicator()),
+          )
+        else if (_error != null)
+          HopeCard(
+            child: Column(children: [
+              Text(CommunityShare.errorText(context, _error),
+                  textAlign: TextAlign.center, style: TextStyle(color: c.inkSoft, fontSize: 13)),
+              const SizedBox(height: 8),
+              TextButton(onPressed: _load, child: Text(ct(context, 'تلاش دوباره', 'Retry'))),
+            ]),
+          )
+        else if (list.isEmpty)
+          HopeCard(
+            child: Center(
+              child: Text(
+                _kind == 'mine'
+                    ? ct(context, 'هنوز چیزی منتشر نکرده‌ای. دکمه‌ی اشتراک‌گذاری کنارِ داستان‌ها و یادداشت‌های گرامرت را بزن.',
+                        'You have not shared anything yet. Tap the share button next to your stories and grammar notes.')
+                    : ct(context, 'هنوز محتوایی منتشر نشده.', 'Nothing has been shared yet.'),
+                textAlign: TextAlign.center,
+                style: TextStyle(color: c.inkSoft, fontSize: 13, height: 1.8),
+              ),
+            ),
+          )
+        else
+          Column(
+            children: [
+              for (final it in list)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: _CardTile(card: it, onTap: () => _openCard(it)),
+                ),
+              if (_next > 0 && _kind != 'mine')
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: _loadingMore
+                      ? const Center(child: CircularProgressIndicator())
+                      : OutlinedButton(
+                          onPressed: _more,
+                          child: Text(ct(context, 'نمایش بیشتر', 'Show more')),
+                        ),
+                ),
+            ],
+          ),
+      ],
+    );
+  }
+}
+
+class _CardTile extends StatelessWidget {
+  final CommunityCard card;
+  final VoidCallback onTap;
+  const _CardTile({required this.card, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.appColors;
+    Widget chip(String t, {Color? bg, Color? fg}) => Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+          decoration: BoxDecoration(
+            color: bg ?? c.goldSoft,
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Text(t, style: TextStyle(color: fg ?? c.ink, fontSize: 10.5, fontWeight: FontWeight.w700)),
+        );
+
+    return HopeCard(
+      padding: const EdgeInsets.all(12),
+      radius: 14,
+      child: InkWell(
+        onTap: onTap,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(children: [
+              Icon(_kindIcon(card.kind), size: 16, color: c.gold),
+              const SizedBox(width: 6),
+              chip(_kindLabel(context, card.kind)),
+              if (card.lang.isNotEmpty) ...[const SizedBox(width: 4), chip(card.lang.toUpperCase())],
+              if (card.level.isNotEmpty) ...[const SizedBox(width: 4), chip(card.level)],
+              const Spacer(),
+              if (card.mine)
+                chip(
+                  card.hidden
+                      ? ct(context, 'مخفی (گزارش)', 'Hidden')
+                      : card.isPublic
+                          ? ct(context, 'عمومی', 'Public')
+                          : ct(context, 'خصوصی', 'Private'),
+                  bg: card.hidden ? c.rose.withOpacity(0.18) : (card.isPublic ? c.teal.withOpacity(0.18) : c.surfaceRead),
+                ),
+            ]),
+            const SizedBox(height: 8),
+            Text(card.title,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                textDirection: autoDir(card.title),
+                style: TextStyle(color: c.ink, fontSize: 14.5, fontWeight: FontWeight.w800)),
+            if (card.preview.isNotEmpty) ...[
+              const SizedBox(height: 4),
+              Text(card.preview,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  textDirection: autoDir(card.preview),
+                  style: TextStyle(color: c.inkSoft, fontSize: 12.5, height: 1.6)),
+            ],
+            const SizedBox(height: 8),
+            Row(children: [
+              Icon(Icons.person_outline, size: 14, color: c.inkSoft),
+              const SizedBox(width: 3),
+              Flexible(
+                child: Text(card.author.isEmpty ? '—' : card.author,
+                    overflow: TextOverflow.ellipsis,
+                    textDirection: TextDirection.ltr,
+                    style: TextStyle(color: c.inkSoft, fontSize: 11)),
+              ),
+              const Spacer(),
+              Icon(Icons.bookmark_border, size: 14, color: c.inkSoft),
+              const SizedBox(width: 2),
+              Text('${card.saves}', style: TextStyle(color: c.inkSoft, fontSize: 11)),
+              const SizedBox(width: 10),
+              Icon(Icons.remove_red_eye_outlined, size: 14, color: c.inkSoft),
+              const SizedBox(width: 2),
+              Text('${card.views}', style: TextStyle(color: c.inkSoft, fontSize: 11)),
+            ]),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// ───────────────────────── جزئیات ─────────────────────────
+class _DetailSheet extends ConsumerStatefulWidget {
+  final CommunityCard card;
+  final VoidCallback onChanged;
+  const _DetailSheet({required this.card, required this.onChanged});
+
+  @override
+  ConsumerState<_DetailSheet> createState() => _DetailSheetState();
+}
+
+class _DetailSheetState extends ConsumerState<_DetailSheet> {
+  CommunityItem? _item;
+  String? _error;
+  bool _busy = false;
+  String _msg = '';
+  bool _msgErr = false;
+  late CommunityCard _card = widget.card;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final r = await CommunityApi.item(widget.card.id);
+    if (!mounted) return;
+    setState(() {
+      _item = r.data;
+      _error = r.error;
+      if (r.data != null) _card = r.data!.card;
+    });
+  }
+
+  void _say(String m, {bool err = false}) {
+    if (!mounted) return;
+    setState(() {
+      _msg = m;
+      _msgErr = err;
+    });
+  }
+
+  bool get _saved {
+    final id = 'cm:${_card.id}';
+    if (_card.kind == 'grammar') {
+      return ref.read(grammarNotesProvider).any((n) => n.id == id);
+    }
+    return ref.read(storyLibraryProvider).any((s) => s.id == id);
+  }
+
+  // 💾 ذخیره در کتابخانه‌ی خودم — کاملاً محلی، بدونِ AI
+  Future<void> _save() async {
+    final it = _item;
+    if (it == null || _busy) return;
+    if (_saved) {
+      _say(ct(context, 'این مورد از قبل در کتابخانه‌ات هست.', 'Already in your library.'));
+      return;
+    }
+    final b = it.body;
+    final id = 'cm:${_card.id}';
+    if (_card.kind == 'grammar') {
+      final thread = <GrammarThreadItem>[
+        if (b['thread'] is List)
+          for (final t in b['thread'] as List)
+            if (t is Map) GrammarThreadItem.fromJson(Map<String, dynamic>.from(t)),
+      ];
+      ref.read(grammarNotesProvider.notifier).addNote(GrammarNote(
+            id: id,
+            word: (b['word'] ?? '').toString(),
+            sentence: (b['sentence'] ?? '').toString(),
+            markdown: (b['markdown'] ?? '').toString(),
+            langCode: _card.lang.isEmpty ? 'en' : _card.lang,
+            savedAt: DateTime.now(),
+            thread: thread,
+          ));
+      // اگر همان لغت از قبل بوده، addNote چیزی اضافه نمی‌کند
+      if (!ref.read(grammarNotesProvider).any((n) => n.id == id)) {
+        _say(ct(context, 'این لغت/عبارت از قبل در یادداشت‌های گرامرت هست.',
+            'This word is already in your grammar notes.'));
+        return;
+      }
+    } else {
+      final translations = <String, List<String>>{};
+      final tr = b['translations'];
+      if (tr is Map) {
+        tr.forEach((k, v) {
+          if (v is List) translations[k.toString()] = [for (final x in v) x.toString()];
+        });
+      }
+      final isYt = _card.kind == 'youtube';
+      final url = (b['url'] ?? '').toString();
+      ref.read(storyLibraryProvider.notifier).add(SavedStory(
+            id: id,
+            title: _card.title,
+            text: isYt ? url : (b['text'] ?? '').toString(),
+            langCode: _card.lang.isEmpty ? 'en' : _card.lang,
+            level: _card.level.isEmpty ? 'B1' : _card.level,
+            contentType: isYt ? 'youtube' : 'story',
+            words: [if (b['words'] is List) for (final w in b['words'] as List) w.toString()],
+            createdAt: DateTime.now(),
+            translations: translations,
+            source: _card.kind == 'text' ? 'text' : 'ai',
+          ));
+    }
+    unawaited(CommunityApi.markSaved(_card.id)); // فقط شمارنده
+    _say(ct(context, 'در کتابخانه‌ی تو ذخیره شد ✓', 'Saved to your library ✓'));
+    setState(() {});
+  }
+
+  Future<void> _report() async {
+    final reason = await showDialog<String>(
+      context: context,
+      builder: (ctx) => SimpleDialog(
+        title: Text(ct(ctx, 'گزارش این محتوا', 'Report this content')),
+        children: [
+          for (final e in {
+            'inappropriate': ct(ctx, 'نامناسب (جنسی/سیاسی/توهین)', 'Inappropriate'),
+            'copyright': ct(ctx, 'نقضِ کپی‌رایت', 'Copyright'),
+            'wrong': ct(ctx, 'اشتباه یا بی‌کیفیت', 'Wrong or low quality'),
+            'spam': ct(ctx, 'اسپم', 'Spam'),
+            'other': ct(ctx, 'سایر', 'Other'),
+          }.entries)
+            SimpleDialogOption(
+              onPressed: () => Navigator.of(ctx).pop(e.key),
+              child: Text(e.value),
+            ),
+        ],
+      ),
+    );
+    if (reason == null || !mounted) return;
+    setState(() => _busy = true);
+    final r = await CommunityApi.report(_card.id, reason);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    _say(
+      r.ok
+          ? ct(context, 'گزارشت ثبت شد؛ ممنون.', 'Report sent — thank you.')
+          : (r.error == 'own_item'
+              ? ct(context, 'محتوای خودت را نمی‌شود گزارش داد.', 'You cannot report your own content.')
+              : CommunityShare.errorText(context, r.error)),
+      err: !r.ok,
+    );
+  }
+
+  Future<void> _toggleVisibility() async {
+    setState(() => _busy = true);
+    final r = await CommunityApi.setVisibility(id: _card.id, public: !_card.isPublic);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (!r.ok) return _say(CommunityShare.errorText(context, r.error), err: true);
+    widget.onChanged();
+    await _load();
+    _say(_card.isPublic
+        ? ct(context, 'عمومی شد ✓', 'Now public ✓')
+        : ct(context, 'خصوصی شد؛ فقط خودت می‌بینی.', 'Now private.'));
+  }
+
+  Future<void> _unshare() async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        content: Text(ct(ctx, 'انتشار لغو و از بخشِ اشتراکی حذف شود؟ (نسخه‌ی خودت در کتابخانه می‌ماند.)',
+            'Unshare and remove from the community? (Your own copy stays in your library.)')),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(ct(ctx, 'انصراف', 'Cancel'))),
+          TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(ct(ctx, 'لغوِ انتشار', 'Unshare'))),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    setState(() => _busy = true);
+    final r = await CommunityApi.delete(id: _card.id);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (!r.ok && r.error != 'not_found') return _say(CommunityShare.errorText(context, r.error), err: true);
+    // وضعیتِ محلیِ دکمه‌ی اشتراک پاک شود
+    try {
+      await CommunityShare.forgetServerId(ref, _card.id);
+    } catch (_) {}
+    widget.onChanged();
+    if (mounted) Navigator.of(context).pop();
+  }
+
+  Widget _body(AppThemeColorsExt c) {
+    final it = _item!;
+    final b = it.body;
+    if (_card.kind == 'youtube') {
+      final url = (b['url'] ?? '').toString();
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        SelectableText(url, textDirection: TextDirection.ltr, style: TextStyle(color: c.teal, fontSize: 13)),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          onPressed: url.isEmpty
+              ? null
+              : () async {
+                  try {
+                    await NativeBridge.instance.openExternal(url: url);
+                  } catch (_) {}
+                },
+          icon: const Icon(Icons.open_in_new, size: 18),
+          label: Text(ct(context, 'باز کردن در یوتیوب', 'Open in YouTube')),
+        ),
+      ]);
+    }
+    if (_card.kind == 'grammar') {
+      final thread = <Map<String, dynamic>>[
+        if (b['thread'] is List)
+          for (final t in b['thread'] as List)
+            if (t is Map) Map<String, dynamic>.from(t),
+      ];
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        if ((b['sentence'] ?? '').toString().trim().isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: SelectableText((b['sentence']).toString(),
+                style: TextStyle(color: c.inkSoft, fontSize: 13, fontStyle: FontStyle.italic)),
+          ),
+        MiniMarkdown(text: (b['markdown'] ?? '').toString(), code: _card.lang.isEmpty ? null : _card.lang),
+        for (final t in thread) ...[
+          const Divider(height: 22),
+          Text((t['question'] ?? '').toString(),
+              style: TextStyle(color: c.inkSoft, fontSize: 12.5, fontWeight: FontWeight.w700)),
+          const SizedBox(height: 6),
+          MiniMarkdown(text: (t['answer'] ?? '').toString()),
+        ],
+      ]);
+    }
+    // story / text — پاراگراف‌ها + ترجمه‌ی ذخیره‌شده (اگر هست)
+    final paras = (b['text'] ?? '').toString().split(RegExp(r'\n\s*\n')).where((p) => p.trim().isNotEmpty).toList();
+    final ui = Localizations.localeOf(context).languageCode;
+    List<String> tr = const [];
+    final trAll = b['translations'];
+    if (trAll is Map && trAll[ui] is List) tr = [for (final x in trAll[ui] as List) x.toString()];
+    final showTr = tr.length == paras.length;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      for (var i = 0; i < paras.length; i++)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            SelectableText(paras[i].trim(),
+                textDirection: autoDir(paras[i]),
+                style: TextStyle(color: c.ink, fontSize: 15, height: 1.8)),
+            if (showTr && tr[i].trim().isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: SelectableText(tr[i].trim(),
+                    textDirection: autoDir(tr[i]),
+                    style: TextStyle(color: c.translationText, fontSize: 13, height: 1.7)),
+              ),
+          ]),
+        ),
+    ]);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.appColors;
+    return DraggableScrollableSheet(
+        expand: false,
+        initialChildSize: 0.85,
+        minChildSize: 0.5,
+        maxChildSize: 0.95,
+        builder: (ctx, scroll) => SafeArea(
+          child: Column(children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 14, 8, 6),
+              child: Row(children: [
+                Icon(_kindIcon(_card.kind), color: c.gold, size: 20),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(_card.title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      textDirection: autoDir(_card.title),
+                      style: TextStyle(color: c.ink, fontSize: 16, fontWeight: FontWeight.w800)),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.close),
+                  onPressed: () => Navigator.of(context).pop(),
+                ),
+              ]),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Row(children: [
+                Icon(Icons.person_outline, size: 14, color: c.inkSoft),
+                const SizedBox(width: 3),
+                Text(_card.author.isEmpty ? '—' : _card.author,
+                    textDirection: TextDirection.ltr, style: TextStyle(color: c.inkSoft, fontSize: 11.5)),
+                const Spacer(),
+                Icon(Icons.bookmark_border, size: 14, color: c.inkSoft),
+                Text(' ${_card.saves}', style: TextStyle(color: c.inkSoft, fontSize: 11.5)),
+              ]),
+            ),
+            const Divider(height: 16),
+            Expanded(
+              child: _item == null && _error == null
+                  ? const Center(child: CircularProgressIndicator())
+                  : _error != null
+                      ? Center(
+                          child: Padding(
+                            padding: const EdgeInsets.all(24),
+                            child: Text(CommunityShare.errorText(context, _error),
+                                textAlign: TextAlign.center, style: TextStyle(color: c.inkSoft)),
+                          ),
+                        )
+                      : ListView(
+                          controller: scroll,
+                          padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+                          children: [_body(c)],
+                        ),
+            ),
+            if (_msg.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+                child: Text(_msg,
+                    style: TextStyle(
+                        color: _msgErr ? c.rose : c.teal, fontSize: 12.5, fontWeight: FontWeight.w700)),
+              ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                alignment: WrapAlignment.center,
+                children: [
+                  if (!_card.mine || _item != null)
+                    FilledButton.icon(
+                      onPressed: (_item == null || _busy) ? null : _save,
+                      style: FilledButton.styleFrom(backgroundColor: c.gold),
+                      icon: Icon(_saved ? Icons.check : Icons.bookmark_add_outlined, size: 18),
+                      label: Text(_saved
+                          ? ct(context, 'در کتابخانه‌ی من', 'In my library')
+                          : ct(context, 'ذخیره در کتابخانه‌ی من', 'Save to my library')),
+                    ),
+                  if (_card.mine) ...[
+                    OutlinedButton.icon(
+                      onPressed: _busy || _card.hidden ? null : _toggleVisibility,
+                      icon: Icon(_card.isPublic ? Icons.lock_outline : Icons.public, size: 18),
+                      label: Text(_card.isPublic
+                          ? ct(context, 'خصوصی کردن', 'Make private')
+                          : ct(context, 'عمومی کردن', 'Make public')),
+                    ),
+                    OutlinedButton.icon(
+                      onPressed: _busy ? null : _unshare,
+                      icon: Icon(Icons.link_off, size: 18, color: c.rose),
+                      label: Text(ct(context, 'لغوِ انتشار', 'Unshare'), style: TextStyle(color: c.rose)),
+                    ),
+                  ] else
+                    TextButton.icon(
+                      onPressed: _busy ? null : _report,
+                      icon: Icon(Icons.flag_outlined, size: 18, color: c.inkSoft),
+                      label: Text(ct(context, 'گزارش', 'Report'), style: TextStyle(color: c.inkSoft)),
+                    ),
+                ],
+              ),
+            ),
+          ]),
+        ),
+    );
+  }
+}
