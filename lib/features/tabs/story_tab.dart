@@ -4317,7 +4317,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
                       // 👁 بازدید و 👍 لایکِ یوتیوب (کنارِ ضربدر؛ چشم بالا، لایک زیرش)
                       if (link != null && youtubeIdOf(link) != null) ...[
                         const SizedBox(width: 2),
-                        _ytStats(c, link),
+                        _ytStats(c, link, small: true),
                       ],
                     ],
                   ),
@@ -4462,26 +4462,27 @@ class _StoryTabState extends ConsumerState<StoryTab> {
 
   /// 👁 بازدید و 👍 لایکِ ویدیوی یوتیوب (زیرِ دکمه‌ی باز کردن). تا رسیدنِ عدد
   /// (یا اگر نشد) چیزی نشان نمی‌دهد.
-  Widget _ytStats(AppThemeColorsExt c, String link) {
+  Widget _ytStats(AppThemeColorsExt c, String link, {bool small = false}) {
     return Consumer(builder: (_, r, __) {
       final st = r.watch(youtubeStatsProvider(link)).valueOrNull;
       if (st == null || st.isEmpty) return const SizedBox.shrink();
       Widget line(IconData i, int? n) => n == null
           ? const SizedBox.shrink()
           : Padding(
-              padding: const EdgeInsets.only(top: 2),
+              padding: EdgeInsets.only(top: small ? 0 : 2),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 textDirection: TextDirection.ltr,
                 children: [
-                  Icon(i, size: 13, color: const Color(0xFF757575)),
-                  const SizedBox(width: 3),
+                  Icon(i, size: small ? 9 : 13, color: const Color(0xFF757575)),
+                  SizedBox(width: small ? 2 : 3),
                   Text(
                     compactCount(n),
                     textDirection: TextDirection.ltr,
-                    style: const TextStyle(
-                      color: Color(0xFF757575),
-                      fontSize: 11,
+                    style: TextStyle(
+                      color: const Color(0xFF757575),
+                      fontSize: small ? 8.5 : 11,
+                      height: small ? 1.15 : null,
                       fontWeight: FontWeight.w400,
                     ),
                   ),
