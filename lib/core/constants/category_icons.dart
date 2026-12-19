@@ -235,3 +235,16 @@ String? dictCategoryImageFor(String? key) {
   if (key == null) return 'assets/icons/dict_all.png';
   return known.contains(key) ? 'assets/icons/dict_$key.png' : null;
 }
+
+/// 🖼 تصویرِ اختصاصیِ دسته‌های «لغات کاربردی» (کلیدِ kVocabTopics؛ null = کارتِ «همه»).
+/// برای کلیدی که تصویر ندارد null برمی‌گردد و همان آیکونِ قبلی نشان داده می‌شود.
+String? vocabCategoryImageFor(String? key) {
+  const known = {
+    'health', 'learning', 'people', 'feelings', 'home', 'money', 'food', //
+    'city', 'nature', 'education', 'work', 'leisure', 'travel', 'tech',
+    'society', 'numbers', 'talk', 'verbs', 'words', 'style',
+  };
+  if (key == null) return 'assets/icons/vocab_all.png';
+  return known.contains(key) ? 'assets/icons/vocab_$key.png' : null;
+}
+

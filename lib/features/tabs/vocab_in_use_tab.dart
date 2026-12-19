@@ -1,3 +1,4 @@
+import '../../core/constants/category_icons.dart' show vocabCategoryImageFor;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -83,6 +84,7 @@ class VocabInUseTab extends ConsumerWidget {
           if (gridMode)
             CategoryGrid(
               list: 'vocab',
+              imageFor: vocabCategoryImageFor,
               items: _vocabItems(
                 context: context,
                 src: src.valueOrNull ?? const <DailyWord>[],
@@ -109,6 +111,8 @@ class VocabInUseTab extends ConsumerWidget {
           else if (!searching) ...[
             CategoryBackBar(
               list: 'vocab',
+              imageAsset: vocabCategoryImageFor(
+                  topicKey.length == 1 ? topicKey.first : null),
               categoryKey: topicKey.length == 1 ? topicKey.first : null,
               label: topicKey.length == 1
                   ? (vocabTopicByKey(topicKey.first)?.label(ui) ??
