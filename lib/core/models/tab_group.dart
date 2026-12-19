@@ -40,7 +40,7 @@ const List<TabGroup> kTabGroups = [
     labelKey: 'group_story',
     icon: Icons.auto_stories,
     imageAsset: 'assets/icons/files_media.png',
-    tabs: ['story', 'grammar', 'speaking', 'community'],
+    tabs: ['story', 'grammar', 'speaking'],
   ),
   TabGroup(
     key: 'practice',

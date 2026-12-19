@@ -416,8 +416,6 @@ class _ShareSheetState extends ConsumerState<_ShareSheet> {
                     _unshare,
                     danger: true),
               ],
-              if (_d.copyText != null)
-                btn(Icons.copy, ct(context, 'فقط کپیِ متن', 'Just copy the text'), _copy),
               if (_msg.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.only(top: 10),

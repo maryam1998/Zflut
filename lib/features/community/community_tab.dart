@@ -714,3 +714,18 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
     );
   }
 }
+
+/// 📄 باز کردنِ جزئیاتِ یک محتوای اشتراکی (برای استفاده از بیرونِ این تب:
+/// ردیفِ «معرفی‌شده توسط کاربران» در کتابخانه). ذخیره در کتابخانه‌ی خودش انجام می‌شود.
+Future<void> showCommunityDetail(BuildContext context, CommunityCard card,
+    {VoidCallback? onChanged}) {
+  return showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: context.appColors.paper,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+    ),
+    builder: (_) => _DetailSheet(card: card, onChanged: onChanged ?? () {}),
+  );
+}
