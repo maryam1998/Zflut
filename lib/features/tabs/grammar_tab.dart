@@ -1025,25 +1025,11 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
                               borderRadius: BorderRadius.circular(10),
                             ),
                             // 🧬 🔊 بالا سمتِ راست + چیپ‌های ترجمه، همه داخلِ کادر
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Row(
-                                  textDirection: TextDirection.ltr,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Expanded(
-                                        child: MiniMarkdown(
-                                            code: note.langCode,
-                                            text: decodeHtmlEntities(
-                                                note.thread[ti].answer))),
-                                    AiBubbleActions(
-                                        text: note.thread[ti].answer),
-                                  ],
-                                ),
-                                AiAnswerTools(text: note.thread[ti].answer),
-                              ],
+                            // ⚡ با باز شدنِ کیبورد کلِ صفحه دوباره ساخته می‌شود؛ این ویجت
+                            // اگر متنِ جواب عوض نشده باشد دوباره ساخته نمی‌شود (جلوگیری از هنگ).
+                            child: _TurnAnswer(
+                              answer: note.thread[ti].answer,
+                              langCode: note.langCode,
                             ),
                           ),
                           // جوابِ AI: فقط «رفرش» (آخرین جواب)، بدون «ویرایش»
@@ -1091,6 +1077,7 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
                             controller: _ctrl,
                             minLines: 1,
                             maxLines: 5,
+                            scrollPadding: const EdgeInsets.only(bottom: 140),
                             keyboardType: TextInputType.multiline,
                             textInputAction: TextInputAction.newline,
                             style: TextStyle(color: c.ink, fontSize: 12.5),
@@ -1242,6 +1229,45 @@ class _MiniAction extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+
+/// جوابِ یک پرسش‌وپاسخِ گرامر. با [==] مقایسه می‌شود تا هنگامِ بازسازیِ والد
+/// (مثلاً با باز شدنِ کیبورد) اگر جواب همان است، مارک‌داونِ سنگین دوباره ساخته نشود.
+class _TurnAnswer extends StatelessWidget {
+  final String answer;
+  final String langCode;
+  const _TurnAnswer({required this.answer, required this.langCode});
+
+  @override
+  bool operator ==(Object other) =>
+      other is _TurnAnswer &&
+      other.answer == answer &&
+      other.langCode == langCode;
+
+  @override
+  int get hashCode => Object.hash(answer, langCode);
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          textDirection: TextDirection.ltr,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+                child: MiniMarkdown(
+                    code: langCode, text: decodeHtmlEntities(answer))),
+            AiBubbleActions(text: answer),
+          ],
+        ),
+        AiAnswerTools(text: answer),
+      ],
     );
   }
 }
