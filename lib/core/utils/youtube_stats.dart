@@ -137,7 +137,7 @@ Future<YoutubeStats?> _fetch(Ref ref, String id, String url) async {
         }),
       ));
   var parsed = html == null ? null : _parsePage(html);
-  if (parsed == null || parsed.isEmpty) {
+  if (parsed == null) {
     try {
       final base = ref.read(aiSettingsProvider).baseUrl;
       await WorkerAuth.ensureFresh();
