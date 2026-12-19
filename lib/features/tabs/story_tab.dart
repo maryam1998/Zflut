@@ -719,7 +719,8 @@ class _StoryTabState extends ConsumerState<StoryTab> {
         'Start directly with the text — no title. Plain text only: paragraphs '
         'separated by a blank line, no markdown, no translations, no notes, no word '
         'lists. Do not add a moral, summary, or explanation after the ending.'
-        '$kNoShareAiHint';
+        '$kNoShareAiHint'
+        '$kQualityAiHint';
     try {
       final raw = await ref.read(translationServiceProvider).callAI(
             prompt: prompt,
@@ -740,6 +741,11 @@ class _StoryTabState extends ConsumerState<StoryTab> {
       // 🛡 برچسبِ AI برای محتوای حساس (جنسی/سیاسی/بدگویی) → غیرقابل اشتراک‌گذاری
       final aiNoShare = kNoShareMarker.hasMatch(text);
       text = text.replaceAll(kNoShareMarker, '').trim();
+      // 📊 امتیازِ کیفیتِ AI (۱ تا ۱۰) — از متن حذف و جدا نگه‌داری می‌شود
+      final scoreMatch = kScoreMarker.firstMatch(text);
+      final aiScore =
+          scoreMatch == null ? null : int.tryParse(scoreMatch.group(1)!);
+      text = text.replaceAll(kScoreMarker, '').trim();
       if (text.isEmpty) throw Exception('empty');
       var title = '';
       final m = RegExp(r'^\s*TITLE:\s*(.+)$',
@@ -778,6 +784,10 @@ class _StoryTabState extends ConsumerState<StoryTab> {
       if (aiNoShare) {
         unawaited(
             ShareGuard.markAiBlocked(ref.read(sharedPrefsProvider), story.id));
+      }
+      if (aiScore != null) {
+        unawaited(ShareGuard.markAiScore(
+            ref.read(sharedPrefsProvider), story.id, aiScore));
       }
       _finishStory(story);
     } catch (e) {
@@ -3859,7 +3869,6 @@ class _StoryTabState extends ConsumerState<StoryTab> {
   Widget _kindChips(AppThemeColorsExt c, String ui) {
     final fa = ui == 'fa' || ui == 'ar';
     final items = <(String, String, String)>[
-      ('video', '🎬', fa ? 'ویدیو' : 'Video'),
       ('story', '📖', fa ? 'داستان' : 'Story'),
       ('text', '📝', fa ? 'متن' : 'Text'),
     ];

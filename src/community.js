@@ -14,7 +14,9 @@
 //   POST /api/community/save       { id }       (فقط شمارنده؛ خودِ ذخیره در کتابخانه‌ی گوشی است)
 //   POST /api/community/report     { id, reason, note? }
 //
-// kind: story | grammar | youtube | text
+// kind: story | grammar | youtube | text   (انتشارِ جدید فقط story و grammar؛ youtube/text قدیمی فقط خوانده می‌شوند)
+// قوانینِ کیفیت: داستان حداقل COMMUNITY_MIN_WORDS (۳۰۰) کلمه؛ بدونِ ذخیره/بازدید تا
+// COMMUNITY_EXPIRE_HOURS (۴۸) ساعت → از فهرستِ عمومی کنار می‌رود.
 // جداول (خودکار ساخته می‌شوند؛ فایلِ d1/community.sql هم هست):
 //   community_items, community_saves, community_reports
 // پس از COMMUNITY_REPORT_HIDE (پیش‌فرض ۳) گزارشِ «متفاوت»، محتوا خودکار مخفی می‌شود (status='hidden').
@@ -25,6 +27,10 @@
 import { verifySessionToken } from "./auth.js";
 
 const KINDS = new Set(["story", "grammar", "youtube", "text"]);
+// فقط این نوع‌ها را می‌شود منتشر کرد (ویدیو/متن دیگر قابلِ اشتراک نیستند؛ قدیمی‌ها در D1 می‌مانند)
+const PUBLISH_KINDS = new Set(["story", "grammar"]);
+const DEFAULT_MIN_WORDS = 300;       // حداقل طولِ داستان برای انتشار (COMMUNITY_MIN_WORDS)
+const DEFAULT_EXPIRE_HOURS = 48;     // بدونِ ذخیره/بازدید پس از این مدت از فهرستِ عمومی کنار می‌رود (COMMUNITY_EXPIRE_HOURS)
 const MAX_TITLE = 200;
 const MAX_BODY = 250000;     // کاراکتر (متن + ترجمه‌ها به‌صورت JSON)
 const MAX_AUTHOR = 40;
@@ -95,6 +101,14 @@ function card(r, me) {
   };
 }
 
+/** تعدادِ کلمه (چینی/ژاپنی/تایی: هر ۲ نویسه ≈ ۱ کلمه). */
+function wordCount(text, lang) {
+  const t = String(text == null ? "" : text).trim();
+  if (!t) return 0;
+  if (["zh", "ja", "th"].includes(lang)) return Math.floor(t.replace(/\s+/g, "").length / 2);
+  return t.split(/\s+/).length;
+}
+
 function validYoutube(u) {
   try {
     const h = new URL(u).hostname.toLowerCase().replace(/^(www|m)\./, "");
@@ -121,6 +135,11 @@ export async function handleCommunity(request, env, url, cors) {
       const limit = Math.min(Math.max(Number(url.searchParams.get("limit")) || PAGE, 1), 50);
       const where = ["visibility = 'public'", "status = 'ok'"];
       const args = [];
+      // ⏳ محتوایی که تا COMMUNITY_EXPIRE_HOURS (پیش‌فرض ۴۸ ساعت) هیچ ذخیره/بازدیدی نگرفته از فهرستِ
+      // عمومی کنار می‌رود (در «منتشرشده‌های من» برای صاحبش می‌ماند).
+      const expireS = Math.max(1, Number(env.COMMUNITY_EXPIRE_HOURS || DEFAULT_EXPIRE_HOURS)) * 3600;
+      where.push("(saves > 0 OR views > 0 OR created > ?)");
+      args.push(now() - expireS);
       if (KINDS.has(kind)) { where.push("kind = ?"); args.push(kind); }
       if (lang) { where.push("lang = ?"); args.push(lang); }
       if (before) { where.push("created < ?"); args.push(before); }
@@ -170,6 +189,7 @@ export async function handleCommunity(request, env, url, cors) {
       const clientId = clean(j.client_id, 80);
       const title = clean(j.title, MAX_TITLE);
       if (!KINDS.has(kind) || !clientId || !title) return jr({ error: "bad request" }, 400, cors);
+      if (!PUBLISH_KINDS.has(kind)) return jr({ error: "not shareable", code: "not_shareable" }, 422, cors);
       const body = j.body && typeof j.body === "object" ? j.body : null;
       if (!body) return jr({ error: "bad body" }, 400, cors);
       const bodyStr = JSON.stringify(body);
@@ -179,6 +199,9 @@ export async function handleCommunity(request, env, url, cors) {
         return jr({ error: "bad youtube url", code: "bad_url" }, 400, cors);
       }
       if ((kind === "story" || kind === "text") && !clean(body.text, 10).length) return jr({ error: "empty" }, 400, cors);
+      if (kind === "story" && wordCount(body.text, clean(j.lang, 8)) < Number(env.COMMUNITY_MIN_WORDS || DEFAULT_MIN_WORDS)) {
+        return jr({ error: "too short", code: "too_short" }, 422, cors);
+      }
       if (kind === "grammar" && !clean(body.markdown, 10).length) return jr({ error: "empty" }, 400, cors);
 
       const vis = j.visibility === "private" ? "private" : "public";

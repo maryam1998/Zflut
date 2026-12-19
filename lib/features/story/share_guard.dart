@@ -22,7 +22,20 @@ const String kNoShareAiHint =
     'statements about a real country or a real person, add the exact marker '
     '[NOSHARE] on its own last line; otherwise add nothing.';
 
-enum ShareBlock { none, sexual, political, insult, copyright, ai }
+/// 📊 امتیازِ کیفیتِ ۱ تا ۱۰ که AI هنگامِ ساختِ داستان می‌دهد (فقط داستانِ ساخته‌شده با AI).
+final RegExp kScoreMarker =
+    RegExp(r'\[\s*SCORE\s*:\s*(\d{1,2})\s*\]', caseSensitive: false);
+
+const String kQualityAiHint =
+    '\nFinally, honestly rate the quality of the text you wrote (coherent plot, '
+    'natural language, suitable for the level, engaging) from 1 to 10 and add the '
+    'exact marker [SCORE:N] (for example [SCORE:8]) on its own last line.';
+
+/// حداقل امتیازِ AI و حداقل طولِ داستان برای انتشار
+const int kMinShareScore = 7;
+const int kMinShareWords = 300;
+
+enum ShareBlock { none, sexual, political, insult, copyright, ai, lowQuality, tooShort }
 
 class ShareVerdict {
   final ShareBlock block;
@@ -54,6 +67,14 @@ class ShareVerdict {
         return fa
             ? 'غیرقابل اشتراک‌گذاری: محتوای حساس (تشخیصِ AI)'
             : 'Not shareable: sensitive content (flagged by AI)';
+      case ShareBlock.lowQuality:
+        return fa
+            ? 'غیرقابل اشتراک‌گذاری: کیفیتِ داستان از نظرِ AI پایین است'
+            : 'Not shareable: the story quality score is too low';
+      case ShareBlock.tooShort:
+        return fa
+            ? 'غیرقابل اشتراک‌گذاری: داستان کوتاه‌تر از $kMinShareWords کلمه است'
+            : 'Not shareable: the story is shorter than $kMinShareWords words';
     }
   }
 }
@@ -73,6 +94,22 @@ class ShareGuard {
     _cache.remove(id);
   }
 
+  // ───────────── امتیازِ کیفیتِ AI ─────────────
+  static const String _kScorePrefix = 'zflut-share-score-v1-';
+
+  static Future<void> markAiScore(SharedPreferences p, String id, int score) =>
+      p.setInt('$_kScorePrefix$id', score.clamp(1, 10).toInt());
+
+  /// تعدادِ کلمه (برای چینی/ژاپنی/تایی که فاصله ندارند: حدودِ هر ۲ نویسه = ۱ کلمه)
+  static int wordCount(String text, String lang) {
+    final t = text.trim();
+    if (t.isEmpty) return 0;
+    if (const {'zh', 'ja', 'th'}.contains(lang)) {
+      return t.replaceAll(RegExp(r'\s+'), '').length ~/ 2;
+    }
+    return t.split(RegExp(r'\s+')).length;
+  }
+
   // ───────────── بازبینیِ آفلاین ─────────────
   static final Map<String, (int, ShareBlock)> _cache = {};
 
@@ -88,6 +125,14 @@ class ShareGuard {
   static ShareVerdict check(SharedPreferences p, SavedStory s) {
     if (isSourceBlocked(s)) return const ShareVerdict(ShareBlock.copyright);
     if (_aiMarks(p).contains(s.id)) return const ShareVerdict(ShareBlock.ai);
+    // داستانی که AI امتیازِ پایین داده (امتیازِ ثبت‌نشده = داستانِ قدیمی، مجاز)
+    final score = p.getInt('$_kScorePrefix${s.id}');
+    if (score != null && score < kMinShareScore) {
+      return const ShareVerdict(ShareBlock.lowQuality);
+    }
+    if (wordCount(s.text, s.langCode) < kMinShareWords) {
+      return const ShareVerdict(ShareBlock.tooShort);
+    }
     var sig = s.text.length * 31 + s.title.length;
     for (final l in s.translations.values) {
       for (final t in l) {
@@ -140,19 +185,14 @@ class ShareGuard {
   /// (id با «cm:») منتشر نمی‌شوند. یوتیوب فقط به‌صورتِ لینک + عنوان.
   static String? communityKind(SavedStory s) {
     if (s.id.startsWith('cm:')) return null;
-    if (s.contentType == 'youtube') {
-      for (final line in s.text.split('\n')) {
-        final t = line.trim();
-        if (RegExp(r'^https?://', caseSensitive: false).hasMatch(t)) {
-          return youtubeUrlOk(t) ? 'youtube' : null;
-        }
-      }
+    // 🚫 ویدیو (یوتیوب) و متن‌های وارد‌شده توسطِ کاربر دیگر منتشر نمی‌شوند؛
+    // فقط داستانِ ساخته‌شده با AI (و داستان‌های قدیمیِ AI که فیلدِ source نداشتند).
+    if (s.contentType == 'youtube') return null;
+    if (s.source == 'pdf' || s.source == 'photo' || s.source == 'link' || s.source == 'text' || s.images.isNotEmpty) {
       return null;
     }
-    if (s.source == 'pdf' || s.source == 'photo' || s.source == 'link' || s.images.isNotEmpty) {
-      return null;
-    }
-    return s.source == 'text' ? 'text' : 'story';
+    final isAiStory = s.source == 'ai' || (s.source.isEmpty && s.contentType != 'reading');
+    return isAiStory ? 'story' : null;
   }
 
   static bool youtubeUrlOk(String url) {

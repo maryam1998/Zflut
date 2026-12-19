@@ -187,6 +187,9 @@ class CommunityShare {
             'Daily publishing limit reached — try again tomorrow.');
       case 'too_large':
         return ct(context, 'این متن برای انتشار خیلی بلند است.', 'This content is too large to share.');
+      case 'too_short':
+        return ct(context, 'داستان برای انتشار باید حداقل ۳۰۰ کلمه باشد.',
+            'A story must be at least 300 words to be shared.');
       case 'not_shareable':
         return ct(context, 'این محتوا قابلِ اشتراک‌گذاری نیست.', 'This content cannot be shared.');
       case 'bad_url':
