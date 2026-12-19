@@ -219,7 +219,7 @@ class TopicCardGrid extends ConsumerWidget {
             final items = groups[k]!;
             final data = info(k);
             final icon = _kIcons[k] ?? fallbackIcon ?? Icons.label_rounded;
-            final img = scope == 'story'
+            final img = (scope == 'story' || scope == 'chat')
                 ? storyTopicImageFor(k)
                 : (scope == 'grammar' ? grammarTopicImageFor(k) : null);
             final color = Color(data.color);

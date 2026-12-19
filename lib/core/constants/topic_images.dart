@@ -533,6 +533,28 @@ String? topicImageFor(String topic) {
 
 /// تصویرِ کارت‌های «ذخیره‌شده‌ها»ی داستان (کلیدِ کارت)؛ null = تصویری ندارد.
 String? storyTopicImageFor(String key) {
+  // 🆕 آیکون‌های جدیدِ هماهنگ با اپ (کارت‌های داستانِ ذخیره‌شده و تاریخچه‌ی مکالمات AI)
+  const fresh = {
+    'health': 'dict_health',
+    'family': 'dict_family',
+    'food': 'dict_food',
+    'travel': 'dict_travel',
+    'work': 'dict_work',
+    'school': 'dict_school',
+    'home': 'dict_home',
+    'shopping': 'dict_shopping',
+    'nature': 'dict_nature',
+    'tech': 'dict_tech',
+    'leisure': 'dict_leisure',
+    'feelings': 'dict_feelings',
+    'society': 'dict_society',
+    'other': 'dict_other',
+    'discuss': 'dict_chat_daily', // بحثِ ویدیو (تاریخچه‌ی مکالمات)
+    'intro': 'dict_chat_greetings', // آشنایی و احوال‌پرسی (تاریخچه‌ی مکالمات)
+  };
+  final f = fresh[key];
+  if (f != null) return 'assets/icons/$f.png';
+  // بقیه (منبع‌ها و ژانرها) همان آیکون‌های قبلی
   const m = {
     'health': 'story_health',
     'family': 'story_family',
@@ -598,6 +620,14 @@ String? grammarTopicImageFor(String key) {
     'en', 'es', 'de', 'fr', 'fa', 'it', 'ar', 'tr', //
     'ru', 'hi', 'zh', 'ja', 'ko', 'ckb', 'pt', 'da',
   };
+  // 🆕 فقط موضوع‌های کلی که آیکونِ جدیدِ مناسب دارند؛ بقیه همان آیکون‌های قبلی
+  const fresh = {
+    'intro': 'vocab_words',
+    'vocab': 'vocab_vocabulary',
+    'other': 'vocab_words',
+  };
+  final fr = fresh[key];
+  if (fr != null) return 'assets/icons/$fr.png';
   final t = topics[key];
   if (t != null) return _a(t);
   if (langs.contains(key)) return _a('lang_$key');
