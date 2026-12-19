@@ -257,6 +257,9 @@ class NativeBridge {
     required bool playing,
     bool prev = false,
     bool next = false,
+    String optRepeat = '',
+    String optSpeed = '',
+    String optAb = '',
   }) =>
       _call('mediaNotifUpdate', {
         'title': title,
@@ -264,6 +267,9 @@ class NativeBridge {
         'playing': playing,
         'prev': prev,
         'next': next,
+        'optRepeat': optRepeat,
+        'optSpeed': optSpeed,
+        'optAb': optAb,
       });
 
   Future<Map<String, dynamic>> mediaNotifHide() => _call('mediaNotifHide');

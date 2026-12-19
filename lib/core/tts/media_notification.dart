@@ -37,6 +37,8 @@ class MediaNotificationSync {
   String? _heldSub;
   String? _heldCounter; // شماره‌ی جمله‌ی اصلی (مثلاً «4 / 21»)
   String? _heldNative; // ترجمه‌ی زبانِ مبدأِ کاربر برای «جمله‌ی اصلی»
+  String? _heldSrc; // متنِ کاملِ «جمله‌ی اصلی» (مبدأِ ترجمه‌ی داخلِ اپ)
+  String _heldFrom = 'en'; // زبانِ همان جمله‌ی اصلی
 
   void attach() {
     final nb = NativeBridge.instance;
@@ -68,6 +70,16 @@ class MediaNotificationSync {
         case 'stop':
           unawaited(_ctl.stop());
           break;
+        // 🎛 دکمه‌های اضافه‌ی نوتیفیکیشن: تکرار · سرعت · A-B (همان منطقِ پلیرِ داخلِ اپ)
+        case 'repeat':
+          _cycleRepeat();
+          break;
+        case 'speed':
+          _cycleSpeed();
+          break;
+        case 'ab':
+          _ctl.markAB();
+          break;
       }
     }, onError: (Object e) => debugPrint('mediaCmd stream error: $e'));
   }
@@ -75,6 +87,13 @@ class MediaNotificationSync {
   void _onState(SpeechState s) {
     if (_disposed) return;
     _lastState = s;
+    // «جمله‌ی اصلی» همان لحظه نگه داشته می‌شود (نه بعد از debounce)، تا وقتی خوانشِ ترجمه شروع شد
+    // ترجمه‌ی داخلِ اپ برای همین جمله پیدا شود، نه ترجمه‌ی جمله‌ی قبلی یا ترجمه‌ی برگشتی.
+    if (s.key != null &&
+        s.status != SpeechStatus.idle &&
+        s.key != SpeechController.translationReadKey) {
+      _holdMain(s);
+    }
     _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 120), () => _push(s));
   }
@@ -132,8 +151,13 @@ class MediaNotificationSync {
         title = _clip(full, 90);
         // متنِ همین زبان با متنِ اسلاید یکی است ← همان اسلاید می‌ماند
         if (_norm(title) == _norm(_heldTitle!)) title = _heldTitle!;
+        // ❗ قبلاً اگر ترجمه‌ی جمله‌ی اصلی هنوز آماده نبود، متنِ اسپانیایی مستقیم به فارسی ترجمه می‌شد
+        // (ترجمه‌ی تحت‌اللفظیِ متفاوت با داخلِ اپ). حالا همیشه از «جمله‌ی اصلی» همان ترجمه‌ی کارت گرفته می‌شود.
         var nat = _heldNative ?? '';
-        if (nat.isEmpty) nat = _translationFor(full, s);
+        if (nat.isEmpty && _heldSrc != null && _heldSrc!.isNotEmpty) {
+          nat = _translationFor(_heldSrc!, s, from: _heldFrom);
+          if (nat.isNotEmpty) _heldNative = nat;
+        }
         sub = counter.isEmpty ? nat : (nat.isEmpty ? counter : '$counter · $nat');
       }
     } else {
@@ -147,10 +171,19 @@ class MediaNotificationSync {
       _heldSub = sub;
       _heldCounter = counter;
       _heldNative = tr;
+      _heldSrc = text;
+      _heldFrom = _langOf(s);
       // ⚡ ترجمه‌ی چند جمله‌ی بعدی از قبل آماده می‌شود تا در بارِ اول هم همراهِ جمله نشان داده شود
       _prefetchAhead(s);
     }
-    final sig = '$title|$sub|$playing|${s.hasPrev}|${s.hasNext}';
+    // 🎛 برچسبِ دکمه‌های تکرار / سرعت / A-B
+    final optRepeat = '🔁 ${s.globalRepeat == -1 ? '∞' : (s.globalRepeat <= 1 ? '—' : '×${s.globalRepeat}')}';
+    final optSpeed = '⏩ ${_fmtRate(s.rate)}×';
+    final optAb = s.abState == 'looping'
+        ? 'A-B ↻'
+        : (s.abState == 'waitingB' ? 'A-B (A)' : 'A-B');
+    final sig =
+        '$title|$sub|$playing|${s.hasPrev}|${s.hasNext}|$optRepeat|$optSpeed|$optAb';
     if (sig == _lastSig) return;
     _lastSig = sig;
     unawaited(nb
@@ -161,8 +194,71 @@ class MediaNotificationSync {
           // «قبلی/بعدی» همیشه کار می‌کنند (در لبه‌ی متن، همان جمله را از اول می‌خوانند)
           prev: true,
           next: true,
+          optRepeat: optRepeat,
+          optSpeed: optSpeed,
+          optAb: optAb,
         )
         .catchError((_) => <String, dynamic>{}));
+  }
+
+  /// «جمله‌ی اصلی» (جمله‌ای که الان با پلیر خوانده می‌شود) را همان لحظه نگه می‌دارد.
+  void _holdMain(SpeechState s) {
+    final text = _ctl.currentChunkText.trim();
+    if (text.isEmpty) return;
+    final counter = s.total > 1 ? '${s.chunkIndex + 1} / ${s.total}' : '';
+    final from = _langOf(s);
+    if (text == _heldSrc && from == _heldFrom) {
+      _heldCounter = counter;
+      if ((_heldNative ?? '').isEmpty) {
+        _heldNative = _translationForLang(text, from);
+      }
+      return;
+    }
+    _heldSrc = text;
+    _heldFrom = from;
+    _heldCounter = counter;
+    _heldTitle = text.length > 90 ? '${text.substring(0, 90)}…' : text;
+    _heldNative = _translationForLang(text, from);
+  }
+
+  /// 🔁 تکرار از روی نوتیفیکیشن: خاموش → ۲ → ۳ → ۵ → ۱۰ → ∞ → خاموش
+  /// (اگر کاربر داخلِ اپ عددِ دلخواه گذاشته باشد، از همان عدد به مقدارِ بعدی می‌رود).
+  void _cycleRepeat() {
+    const order = <int>[2, 3, 5, 10];
+    final cur = _ctl.state.globalRepeat;
+    int next;
+    if (cur == -1) {
+      next = 0;
+    } else {
+      next = -1;
+      for (final n in order) {
+        if (n > cur) {
+          next = n;
+          break;
+        }
+      }
+    }
+    _ctl.setRepeat(next);
+  }
+
+  /// ⏩ سرعت از روی نوتیفیکیشن: ۰٫۵ → ۰٫۶ → … → ۱٫۰ → ۱٫۲۵ → ۱٫۵ → ۲٫۰ → دوباره ۰٫۵
+  void _cycleSpeed() {
+    const rates = <double>[0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.25, 1.5, 2.0];
+    final cur = _ctl.state.rate;
+    var next = rates.first;
+    for (final r in rates) {
+      if (r > cur + 0.01) {
+        next = r;
+        break;
+      }
+    }
+    unawaited(_ctl.setRate(next));
+  }
+
+  String _fmtRate(double r) {
+    var t = r.toStringAsFixed(2);
+    if (t.endsWith('0')) t = t.substring(0, t.length - 1);
+    return t;
   }
 
   /// زبان‌های مقصدِ [from] (خالی = [from] خودش زبانِ مبدأِ کاربر است)
@@ -199,9 +295,12 @@ class MediaNotificationSync {
 
   /// ترجمه‌ی آماده‌ی همه‌ی زبان‌های مقصد (از کش) را برمی‌گرداند؛ هر کدام که نبود در پس‌زمینه
   /// می‌گیرد و به‌محضِ آماده شدن نوتیفیکیشن را تازه می‌کند.
-  String _translationFor(String text, SpeechState s) {
+  String _translationFor(String text, SpeechState s, {String? from}) {
     if (text.isEmpty || translate == null) return '';
-    final from = _langOf(s);
+    return _translationForLang(text, from ?? _langOf(s));
+  }
+
+  String _translationForLang(String text, String from) {
     List<String> tos;
     try {
       tos = targets?.call(from) ?? const <String>[];
@@ -286,8 +385,13 @@ class MediaNotificationSync {
       _remember(ck, r);
       // فقط اگر هنوز همین جمله در حال خوانش است نوتیفیکیشن را تازه کن
       final st = _lastState;
+      if (text == _heldSrc && from == _heldFrom && (_heldNative ?? '').isEmpty) {
+        _heldNative = _trCache[ck];
+      }
       if (st != null &&
-          (_ctl.currentChunkText.trim() == text || _keyText(st) == text)) {
+          (_ctl.currentChunkText.trim() == text ||
+              _keyText(st) == text ||
+              (text == _heldSrc && from == _heldFrom))) {
         _lastSig = '';
         _push(st);
       }

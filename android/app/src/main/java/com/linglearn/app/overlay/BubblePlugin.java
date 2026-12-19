@@ -131,7 +131,9 @@ public class BubblePlugin extends Plugin {
         MediaNotifService.show(ctx, call.getString("title", ""), call.getString("sub", ""),
                 Boolean.TRUE.equals(call.getBoolean("playing", false)),
                 Boolean.TRUE.equals(call.getBoolean("prev", false)),
-                Boolean.TRUE.equals(call.getBoolean("next", false)));
+                Boolean.TRUE.equals(call.getBoolean("next", false)),
+                call.getString("optRepeat", ""), call.getString("optSpeed", ""),
+                call.getString("optAb", ""));
         call.resolve();
     }
 

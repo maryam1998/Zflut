@@ -25,12 +25,16 @@ public class MediaNotifService extends Service {
 
     private static final String CH = "zflut_player_media";
     private static final int NID = 7421;
+    private static final int NID_OPT = 7422; // نوتیفیکیشنِ «تکرار · سرعت · A-B»
 
     private static final String ACT_UPDATE = "com.linglearn.app.MEDIA_UPDATE";
     private static final String ACT_PREV = "com.linglearn.app.MEDIA_PREV";
     private static final String ACT_TOGGLE = "com.linglearn.app.MEDIA_TOGGLE";
     private static final String ACT_NEXT = "com.linglearn.app.MEDIA_NEXT";
     private static final String ACT_STOP = "com.linglearn.app.MEDIA_STOP";
+    private static final String ACT_REPEAT = "com.linglearn.app.MEDIA_REPEAT";
+    private static final String ACT_SPEED = "com.linglearn.app.MEDIA_SPEED";
+    private static final String ACT_AB = "com.linglearn.app.MEDIA_AB";
 
     private static volatile MediaNotifService inst;
     private static volatile boolean curPlaying = false;
@@ -38,17 +42,22 @@ public class MediaNotifService extends Service {
     private MediaSession session;
 
     // ───────────── API از BubblePlugin ─────────────
-    static void show(Context ctx, String title, String sub, boolean playing, boolean prev, boolean next) {
+    static void show(Context ctx, String title, String sub, boolean playing, boolean prev, boolean next,
+                     String optRepeat, String optSpeed, String optAb) {
         curPlaying = playing;
         Intent i = new Intent(ctx, MediaNotifService.class).setAction(ACT_UPDATE)
                 .putExtra("title", title).putExtra("sub", sub)
-                .putExtra("playing", playing).putExtra("prev", prev).putExtra("next", next);
+                .putExtra("playing", playing).putExtra("prev", prev).putExtra("next", next)
+                .putExtra("optRepeat", optRepeat).putExtra("optSpeed", optSpeed).putExtra("optAb", optAb);
         MediaNotifService s = inst;
-        if (s != null) { s.apply(title, sub, playing, prev, next); return; }
+        if (s != null) { s.apply(title, sub, playing, prev, next, optRepeat, optSpeed, optAb); return; }
         try { ctx.startForegroundService(i); } catch (Throwable ignored) {}
     }
 
     static void hide(Context ctx) {
+        try {
+            ((NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE)).cancel(NID_OPT);
+        } catch (Throwable ignored) {}
         MediaNotifService s = inst;
         if (s == null) return;
         try { s.stopForeground(true); } catch (Throwable ignored) {}
@@ -81,7 +90,15 @@ public class MediaNotifService extends Service {
         if (ACT_UPDATE.equals(a)) {
             apply(in.getStringExtra("title"), in.getStringExtra("sub"),
                     in.getBooleanExtra("playing", false), in.getBooleanExtra("prev", false),
-                    in.getBooleanExtra("next", false));
+                    in.getBooleanExtra("next", false),
+                    in.getStringExtra("optRepeat"), in.getStringExtra("optSpeed"),
+                    in.getStringExtra("optAb"));
+        } else if (ACT_REPEAT.equals(a)) {
+            BubblePlugin.notifyMediaCmd("repeat");
+        } else if (ACT_SPEED.equals(a)) {
+            BubblePlugin.notifyMediaCmd("speed");
+        } else if (ACT_AB.equals(a)) {
+            BubblePlugin.notifyMediaCmd("ab");
         } else if (ACT_PREV.equals(a)) {
             BubblePlugin.notifyMediaCmd("prev");
         } else if (ACT_NEXT.equals(a)) {
@@ -97,6 +114,9 @@ public class MediaNotifService extends Service {
     @Override
     public void onDestroy() {
         inst = null;
+        try {
+            ((NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE)).cancel(NID_OPT);
+        } catch (Throwable ignored) {}
         try { if (session != null) { session.setActive(false); session.release(); } } catch (Throwable ignored) {}
         session = null;
         super.onDestroy();
@@ -113,7 +133,8 @@ public class MediaNotifService extends Service {
         return new Notification.Action.Builder(Icon.createWithResource(this, iconRes), title, pi).build();
     }
 
-    void apply(String title, String sub, boolean playing, boolean hasPrev, boolean hasNext) {
+    void apply(String title, String sub, boolean playing, boolean hasPrev, boolean hasNext,
+               String optRepeat, String optSpeed, String optAb) {
         try {
             NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
             if (nm.getNotificationChannel(CH) == null) {
@@ -168,6 +189,30 @@ public class MediaNotifService extends Service {
             } else {
                 startForeground(NID, n);
             }
+            postOptions(nm, playing, optRepeat, optSpeed, optAb, content);
+        } catch (Throwable ignored) {}
+    }
+
+    /** 🎛 نوتیفیکیشنِ دومِ کنترل: تکرار (با تعداد) · سرعت · A-B — بدونِ رفتن به داخلِ اپ. */
+    private void postOptions(NotificationManager nm, boolean playing, String rep, String spd,
+                             String ab, PendingIntent content) {
+        try {
+            if (rep == null) rep = "";
+            if (spd == null) spd = "";
+            if (ab == null) ab = "";
+            if (rep.isEmpty() && spd.isEmpty() && ab.isEmpty()) { nm.cancel(NID_OPT); return; }
+            Notification.Builder b = new Notification.Builder(this, CH)
+                    .setSmallIcon(android.R.drawable.ic_menu_preferences)
+                    .setContentTitle(rep + "    " + spd + "    " + ab)
+                    .setContentIntent(content)
+                    .setOnlyAlertOnce(true)
+                    .setShowWhen(false)
+                    .setOngoing(playing)
+                    .setVisibility(Notification.VISIBILITY_PUBLIC);
+            b.addAction(action(android.R.drawable.ic_menu_rotate, rep, act(ACT_REPEAT, 5)));
+            b.addAction(action(android.R.drawable.ic_media_ff, spd, act(ACT_SPEED, 6)));
+            b.addAction(action(android.R.drawable.ic_menu_crop, ab, act(ACT_AB, 7)));
+            nm.notify(NID_OPT, b.build());
         } catch (Throwable ignored) {}
     }
 }
