@@ -5,6 +5,8 @@ import '../../core/usage/free_limit.dart';
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:shared_preferences/shared_preferences.dart';
+
 import 'package:dio/dio.dart';
 import '../../core/auth/worker_auth.dart';
 import 'package:flutter/foundation.dart' show compute;
@@ -679,9 +681,33 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     await _generate(lang);
   }
 
+  // ───────────── سقفِ روزانه‌ی ساختِ داستان (۳ تا در روز، به وقتِ محلیِ گوشی) ─────────────
+  static const int _kDailyStoryLimit = 3;
+  static const String _kDailyStoryKey = 'zflut-story-daily-v1';
+
+  String _todayKey() {
+    final d = DateTime.now();
+    return '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+  }
+
+  int _dailyStoriesUsed() {
+    final raw = ref.read(sharedPrefsProvider).getString(_kDailyStoryKey) ?? '';
+    final parts = raw.split('|');
+    if (parts.length != 2 || parts[0] != _todayKey()) return 0;
+    return int.tryParse(parts[1]) ?? 0;
+  }
+
+  Future<void> _bumpDailyStories(SharedPreferences prefs, int used) =>
+      prefs.setString(_kDailyStoryKey, '${_todayKey()}|${used + 1}');
+
   Future<void> _generate(String lang) async {
     if (_words.isEmpty || _generating) return;
     if (FreeLimit.blockUnlessPro()) return; // 🔒 داستان‌ساز: فقط Pro
+    if (_dailyStoriesUsed() >= _kDailyStoryLimit) {
+      setState(() => _error =
+          'امروز به سقفِ $_kDailyStoryLimit داستان رسیدی؛ فردا دوباره امتحان کن.');
+      return;
+    }
     _clearCreateView();
     setState(() {
       _generating = true;
@@ -784,6 +810,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
             ShareGuard.markAiBlocked(ref.read(sharedPrefsProvider), story.id));
       }
       final prefs = ref.read(sharedPrefsProvider);
+      unawaited(_bumpDailyStories(prefs, _dailyStoriesUsed()));
       if (aiScore != null) {
         unawaited(ShareGuard.markAiScore(prefs, story.id, aiScore));
       }
