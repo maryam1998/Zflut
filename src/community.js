@@ -14,9 +14,15 @@
 //   POST /api/community/save       { id }       (فقط شمارنده؛ خودِ ذخیره در کتابخانه‌ی گوشی است)
 //   POST /api/community/report     { id, reason, note? }
 //
-// kind: story | grammar | youtube | text   (انتشارِ جدید فقط story و grammar؛ youtube/text قدیمی فقط خوانده می‌شوند)
-// قوانینِ کیفیت: داستان حداقل COMMUNITY_MIN_WORDS (۳۰۰) کلمه؛ بدونِ ذخیره/بازدید تا
-// COMMUNITY_EXPIRE_HOURS (۴۸) ساعت → از فهرستِ عمومی کنار می‌رود.
+// kind: story | grammar | youtube | text   (انتشارِ جدید فقط story؛ بقیه‌ی قدیمی فقط خوانده می‌شوند)
+// انتشار خودکار است (دکمه‌ی Share در اپ نیست):
+//   • body.score (نمره‌ی AI) باید ≥ COMMUNITY_MIN_SCORE (۷) باشد، وگرنه 422 low_score.
+//   • سقفِ روزانه: حداکثر COMMUNITY_DAILY_PUBLIC (۳) داستانِ عمومیِ جدید در ۲۴ ساعت برای هر کاربر؛
+//     بیشترش ذخیره/منتشر نمی‌شود و { ok:true, visibility:"private", capped:true } برمی‌گردد.
+//   • داستان حداقل COMMUNITY_MIN_WORDS (۳۰۰) کلمه؛ تشخیصِ تکراری (409 duplicate)؛ فیلترِ کلماتِ رکیک (422 not_shareable).
+//   • حذفِ خودکارِ ۴۸ ساعته وجود ندارد.
+//   • ترتیبِ فهرست: ORDER BY (saves + views) DESC, created DESC — پارامترِ before اکنون «offset» است
+//     (offset هم پذیرفته می‌شود) و next = offsetِ صفحه‌ی بعد.
 // جداول (خودکار ساخته می‌شوند؛ فایلِ d1/community.sql هم هست):
 //   community_items, community_saves, community_reports
 // پس از COMMUNITY_REPORT_HIDE (پیش‌فرض ۳) گزارشِ «متفاوت»، محتوا خودکار مخفی می‌شود (status='hidden').
@@ -28,9 +34,11 @@ import { verifySessionToken } from "./auth.js";
 
 const KINDS = new Set(["story", "grammar", "youtube", "text"]);
 // فقط این نوع‌ها را می‌شود منتشر کرد (ویدیو/متن دیگر قابلِ اشتراک نیستند؛ قدیمی‌ها در D1 می‌مانند)
-const PUBLISH_KINDS = new Set(["story", "grammar"]);
+const PUBLISH_KINDS = new Set(["story"]);
 const DEFAULT_MIN_WORDS = 300;       // حداقل طولِ داستان برای انتشار (COMMUNITY_MIN_WORDS)
-const DEFAULT_EXPIRE_HOURS = 48;     // بدونِ ذخیره/بازدید پس از این مدت از فهرستِ عمومی کنار می‌رود (COMMUNITY_EXPIRE_HOURS)
+const DEFAULT_MIN_SCORE = 7;         // حداقل نمره‌ی AI برای انتشار (COMMUNITY_MIN_SCORE)
+const DEFAULT_DAILY_PUBLIC = 3;      // سقفِ داستانِ عمومیِ خودکار در ۲۴ ساعت برای هر کاربر (COMMUNITY_DAILY_PUBLIC)
+const MAX_OFFSET = 5000;
 const MAX_TITLE = 200;
 const MAX_BODY = 250000;     // کاراکتر (متن + ترجمه‌ها به‌صورت JSON)
 const MAX_AUTHOR = 40;
@@ -109,6 +117,40 @@ function wordCount(text, lang) {
   return t.split(/\s+/).length;
 }
 
+// 🧼 فیلترِ کلماتِ رکیک (کلمه‌ی کامل؛ «کس» تنها عمداً نیست چون در فارسی معنیِ «شخص» هم دارد)
+const BAD_WORDS = [
+  "fuck", "fucking", "fucked", "fucker", "motherfucker", "shit", "bullshit", "bitch", "bitches",
+  "asshole", "bastard", "cunt", "dick", "dickhead", "pussy", "slut", "whore", "porn", "porno", "blowjob",
+  "کیر", "کونی", "کسکش", "کس کش", "جنده", "مادرجنده", "مادر جنده", "حرامزاده", "حرومزاده", "گایید", "گاییدم", "گاییدن",
+  "خارکسه", "کسخل", "بیناموس", "بی ناموس", "کصکش", "کسکی", "سکس", "پورن", "پورنو",
+  "شرموطه", "منيوك", "منيوكه", "سكس", "ابن الشرموطه", "كس امك",
+];
+function normFa(t) {
+  return String(t == null ? "" : t)
+    .replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/ة/g, "ه")
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+    .replace(/\u200c/g, " ").replace(/\u200f/g, "")
+    .toLowerCase();
+}
+const BAD_RE = new RegExp(
+  "(?<![\\p{L}\\p{N}])(?:" +
+    BAD_WORDS.map((w) => normFa(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+")).join("|") +
+  ")(?![\\p{L}\\p{N}])",
+  "iu"
+);
+function hasProfanity(title, body) {
+  const parts = [title, body && body.text];
+  const tr = body && body.translations;
+  if (tr && typeof tr === "object") {
+    for (const k of Object.keys(tr)) {
+      const v = tr[k];
+      if (Array.isArray(v)) parts.push(v.join("\n"));
+      else if (typeof v === "string") parts.push(v);
+    }
+  }
+  return BAD_RE.test(normFa(parts.join("\n")));
+}
+
 function validYoutube(u) {
   try {
     const h = new URL(u).hostname.toLowerCase().replace(/^(www|m)\./, "");
@@ -131,18 +173,16 @@ export async function handleCommunity(request, env, url, cors) {
       const kind = url.searchParams.get("kind") || "";
       const lang = clean(url.searchParams.get("lang"), 8);
       const q = clean(url.searchParams.get("q"), 60);
-      const before = Number(url.searchParams.get("before")) || 0;
+      // «before» نامِ قدیمیِ پارامتر است؛ حالا offset در ترتیبِ جدید (saves+views) است
+      const offset = Math.min(
+        Math.max(Number(url.searchParams.get("offset")) || Number(url.searchParams.get("before")) || 0, 0),
+        MAX_OFFSET
+      );
       const limit = Math.min(Math.max(Number(url.searchParams.get("limit")) || PAGE, 1), 50);
       const where = ["visibility = 'public'", "status = 'ok'"];
       const args = [];
-      // ⏳ محتوایی که تا COMMUNITY_EXPIRE_HOURS (پیش‌فرض ۴۸ ساعت) هیچ ذخیره/بازدیدی نگرفته از فهرستِ
-      // عمومی کنار می‌رود (در «منتشرشده‌های من» برای صاحبش می‌ماند).
-      const expireS = Math.max(1, Number(env.COMMUNITY_EXPIRE_HOURS || DEFAULT_EXPIRE_HOURS)) * 3600;
-      where.push("(saves > 0 OR views > 0 OR created > ?)");
-      args.push(now() - expireS);
       if (KINDS.has(kind)) { where.push("kind = ?"); args.push(kind); }
       if (lang) { where.push("lang = ?"); args.push(lang); }
-      if (before) { where.push("created < ?"); args.push(before); }
       if (q) {
         where.push("(title LIKE ? ESCAPE '\\' OR author LIKE ? ESCAPE '\\' OR body LIKE ? ESCAPE '\\')");
         const like = "%" + q.replace(/[\\%_]/g, (m) => "\\" + m) + "%";
@@ -150,12 +190,12 @@ export async function handleCommunity(request, env, url, cors) {
       }
       const { results } = await env.TR_DB.prepare(
         `SELECT id, owner, client_id, kind, title, substr(body,1,2000) AS body, lang, level, author, visibility, status, saves, views, created ` +
-        `FROM community_items WHERE ${where.join(" AND ")} ORDER BY created DESC LIMIT ?`
-      ).bind(...args, limit + 1).all();
+        `FROM community_items WHERE ${where.join(" AND ")} ORDER BY (saves + views) DESC, created DESC LIMIT ? OFFSET ?`
+      ).bind(...args, limit + 1, offset).all();
       const rows = results || [];
       const more = rows.length > limit;
       const items = rows.slice(0, limit).map((r) => card(r, me));
-      return jr({ items, next: more ? items[items.length - 1].created : 0 }, 200, cors);
+      return jr({ items, next: more ? offset + limit : 0 }, 200, cors);
     }
 
     if (request.method === "GET" && path === "mine") {
@@ -195,6 +235,12 @@ export async function handleCommunity(request, env, url, cors) {
       const bodyStr = JSON.stringify(body);
       if (bodyStr.length > MAX_BODY) return jr({ error: "too large", code: "too_large" }, 413, cors);
       if (/\[\s*NOSHARE\s*\]/i.test(bodyStr)) return jr({ error: "not shareable", code: "not_shareable" }, 422, cors);
+      if (kind === "story") {
+        const score = Number(body.score);
+        const minScore = Number(env.COMMUNITY_MIN_SCORE || DEFAULT_MIN_SCORE);
+        if (!(score >= minScore && score <= 10)) return jr({ error: "low score", code: "low_score" }, 422, cors);
+      }
+      if (hasProfanity(title, body)) return jr({ error: "not shareable", code: "not_shareable" }, 422, cors);
       if (kind === "youtube" && !validYoutube(clean(body.url, 500))) {
         return jr({ error: "bad youtube url", code: "bad_url" }, 400, cors);
       }
@@ -210,12 +256,33 @@ export async function handleCommunity(request, env, url, cors) {
       ).bind(me, clientId).first();
 
       if (!existing) {
+        // 🔁 تشخیصِ تکراری: شروعِ متنِ داستان با یکی از داستان‌های موجود (هر کاربری) یکی باشد
+        if (kind === "story") {
+          const head = String(body.text || "").trim().slice(0, 120);
+          if (head.length >= 20) {
+            const frag = JSON.stringify(head).slice(1, -1).replace(/[\\%_]/g, (m) => "\\" + m);
+            const dup = await env.TR_DB.prepare(
+              "SELECT id FROM community_items WHERE kind = 'story' AND lang = ? " +
+              "AND substr(body, 1, 400) LIKE ? ESCAPE '\\' LIMIT 1"
+            ).bind(clean(j.lang, 8), '{"text":"' + frag + "%").first();
+            if (dup) return jr({ error: "duplicate", code: "duplicate" }, 409, cors);
+          }
+        }
         // ضدِ اسپم: حداکثر ۳۰ انتشارِ تازه در ۲۴ ساعت برای هر کاربر
         const cnt = await env.TR_DB.prepare(
           "SELECT COUNT(*) AS n FROM community_items WHERE owner = ? AND created > ?"
         ).bind(me, now() - DAY_S).first();
         if ((cnt && cnt.n) >= Number(env.COMMUNITY_DAILY_PUBLISH || 30)) {
           return jr({ error: "too many", code: "rate_limited" }, 429, cors);
+        }
+      }
+      // 🌍 سقفِ روزانه‌ی انتشارِ عمومی: بیشتر از سقف منتشر/ذخیره نمی‌شود (داستان در گوشیِ کاربر می‌ماند)
+      if (!existing && vis === "public") {
+        const pub = await env.TR_DB.prepare(
+          "SELECT COUNT(*) AS n FROM community_items WHERE owner = ? AND kind = 'story' AND visibility = 'public' AND created > ?"
+        ).bind(me, now() - DAY_S).first();
+        if ((pub && pub.n) >= Number(env.COMMUNITY_DAILY_PUBLIC || DEFAULT_DAILY_PUBLIC)) {
+          return jr({ ok: true, id: "", visibility: "private", status: "ok", capped: true }, 200, cors);
         }
       }
       const t = now();

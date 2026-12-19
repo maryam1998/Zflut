@@ -783,11 +783,16 @@ class _StoryTabState extends ConsumerState<StoryTab> {
         unawaited(
             ShareGuard.markAiBlocked(ref.read(sharedPrefsProvider), story.id));
       }
+      final prefs = ref.read(sharedPrefsProvider);
       if (aiScore != null) {
-        unawaited(ShareGuard.markAiScore(
-            ref.read(sharedPrefsProvider), story.id, aiScore));
+        unawaited(ShareGuard.markAiScore(prefs, story.id, aiScore));
       }
       _finishStory(story);
+      // 🌍 نمره ≥ ۷ → خودکار عمومی می‌شود (سقفِ روزانه/تکراری/فیلتر سمتِ سرور)؛
+      // نمره < ۷ یا بدونِ نمره → فقط در «داستان‌های من» می‌ماند.
+      if (aiScore != null && aiScore >= kMinShareScore && !aiNoShare) {
+        unawaited(CommunityShare.autoPublishStory(prefs, story, aiScore));
+      }
     } catch (e) {
       if (!mounted) return;
       if (e is FreeLimitException) {
@@ -4282,8 +4287,12 @@ class _StoryTabState extends ConsumerState<StoryTab> {
                           ),
                         ),
                       ),
-                      if (CommunityShare.canShareStory(s)) _shareButton(c, s),
                       gi(Icons.close, () => _confirmDelete(s), c.inkSoft),
+                      // 👁 بازدید و 👍 لایکِ یوتیوب (کنارِ ضربدر؛ چشم بالا، لایک زیرش)
+                      if (link != null && youtubeIdOf(link) != null) ...[
+                        const SizedBox(width: 2),
+                        _ytStats(c, link),
+                      ],
                     ],
                   ),
                 ),
@@ -4423,31 +4432,6 @@ class _StoryTabState extends ConsumerState<StoryTab> {
         _libTopic = storyCardKey(next);
       }
     });
-  }
-
-  /// 📤 دکمه‌ی اشتراک‌گذاری (فقط ذخیره‌شده‌ها) — اگر محتوا حساس باشد غیرفعال/خاکستری است.
-  Widget _shareButton(AppThemeColorsExt c, SavedStory s) {
-    final v = ShareGuard.check(ref.read(sharedPrefsProvider), s);
-    final yt = s.contentType == 'youtube';
-    final ok = yt || v.ok;
-    final published = CommunityShare.isPublished(ref, 'story:${s.id}');
-    return GestureDetector(
-      onTap: () => _shareStory(s),
-      child: Padding(
-        padding: const EdgeInsets.all(4),
-        child: Icon(
-          ok ? (published ? Icons.public : Icons.ios_share) : Icons.block,
-          size: 18,
-          color: ok ? c.gold : c.inkSoft.withOpacity(0.35),
-        ),
-      ),
-    );
-  }
-
-  /// 📤 اشتراک‌گذاری برای بقیه‌ی کاربران (انتشار عمومی/خصوصی/لغو) + «کپیِ متن» مثلِ قبل.
-  Future<void> _shareStory(SavedStory s) async {
-    await CommunityShare.shareStory(context, ref, s);
-    if (mounted) setState(() {});
   }
 
   /// 👁 بازدید و 👍 لایکِ ویدیوی یوتیوب (زیرِ دکمه‌ی باز کردن). تا رسیدنِ عدد
@@ -4609,7 +4593,6 @@ class _StoryTabState extends ConsumerState<StoryTab> {
                     ),
                   ),
                 ),
-                if (CommunityShare.canShareStory(s)) _shareButton(c, s),
                 GestureDetector(
                   onTap: () => _confirmDelete(s),
                   child: Padding(
