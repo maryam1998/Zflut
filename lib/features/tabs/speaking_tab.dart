@@ -807,12 +807,14 @@ class _SpeakingTabState extends ConsumerState<SpeakingTab> {
           items: [
             FeatureCardItem(
               icon: Icons.record_voice_over_rounded,
+              imageAsset: callIconPath('live_correct'),
               title: context.l10n.speaking_tab_speaking,
               subtitle: FeatureCardTexts.of(context, 'talk_chat'),
               ai: true,
             ),
             FeatureCardItem(
               icon: Icons.history_rounded,
+              imageAsset: callIconPath('history'),
               title: context.l10n.speaking_tab_history,
               subtitle: FeatureCardTexts.of(context, 'talk_history'),
             ),
@@ -1103,6 +1105,7 @@ class _HistoryListState extends ConsumerState<_HistoryList> {
                 alignment: AlignmentDirectional.centerEnd,
                 child: HopeTextAction(
                   icon: Icons.checklist_rounded,
+                  img: 'select_delete',
                   label: context.l10n.grammar_select_delete,
                   color: c.rose,
                   onTap: () => setState(() => _selectMode = true),
@@ -3893,12 +3896,14 @@ Now respond to: "$sentence"
                   if (hasReal && !_selectMode && !_loading && !_practiceMode)
                     _ToolChip(
                       icon: Icons.checklist_rounded,
+                      img: 'select_delete',
                       label: context.l10n.grammar_select_delete,
                       color: c.rose,
                       onTap: () => _enterSelect(),
                     ),
                   if (!_embedded && !_callMode)
                     _ToolChip(
+                      img: 'auto_read',
                       icon: _autoReadOn
                           ? Icons.volume_up_rounded
                           : Icons.volume_off_rounded,
@@ -3913,6 +3918,7 @@ Now respond to: "$sentence"
                   if (!_embedded && _messages.isNotEmpty)
                     _ToolChip(
                       icon: Icons.delete_outline_rounded,
+                      img: 'clear_chat',
                       label: context.l10n.speaking_clear_chat,
                       color: c.rose,
                       onTap: _clearChat,
@@ -5260,12 +5266,14 @@ class _HintCustomInputState extends State<_HintCustomInput> {
 /// چیپِ اکشنِ گردِ نوارِ بالای چت (انتخاب/حذف، خوانش خودکار، پاک‌کردن).
 class _ToolChip extends StatelessWidget {
   final IconData icon;
+  final String? img; // تصویرِ call_<img>.webp به‌جای آیکون
   final String label;
   final Color color;
   final bool active;
   final VoidCallback? onTap;
   const _ToolChip({
     required this.icon,
+    this.img,
     required this.label,
     required this.color,
     required this.onTap,
@@ -5291,7 +5299,10 @@ class _ToolChip extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 16, color: color),
+              if (img != null)
+                CallIconImage(img!, 24, opacity: active || img != 'auto_read' ? 1 : 0.5)
+              else
+                Icon(icon, size: 16, color: color),
               const SizedBox(width: 6),
               Text(label,
                   style: TextStyle(

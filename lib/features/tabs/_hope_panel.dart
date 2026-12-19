@@ -5,6 +5,7 @@ import '../../core/widgets/roman_line.dart'
     show RomanSpeakRow, romanSegments, romanLangFor;
 import '../../core/widgets/selection_card.dart' show SelectableSyncText, SelectableRun;
 import '../shell/widgets/shell_header.dart';
+import '../../core/widgets/call_icon.dart';
 
 /// اسکلتِ مشترکِ تب‌های «هم‌شکل Hope» (گرامر، تمرین مکالمه، داستان‌ساز،
 /// لغات ذخیره‌شده): هدرِ شل داخلِ اسکرول، بعد عنوان + توضیح، بعد محتوا با
@@ -202,6 +203,7 @@ class HopeChoiceChip extends StatelessWidget {
 /// دکمه‌ی متنیِ کوچک با آیکون (مثل «انتخاب / حذف»، «پاک کردن گفتگو»).
 class HopeTextAction extends StatelessWidget {
   final IconData? icon;
+  final String? img; // تصویرِ call_<img>.webp؛ اگر باشد به‌جای آیکون
   final String label;
   final Color color;
   final VoidCallback? onTap;
@@ -213,6 +215,7 @@ class HopeTextAction extends StatelessWidget {
     required this.color,
     required this.onTap,
     this.icon,
+    this.img,
     this.fontSize = 12,
   });
 
@@ -226,7 +229,10 @@ class HopeTextAction extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (icon != null) ...[
+            if (img != null) ...[
+              CallIconImage(img!, 22),
+              const SizedBox(width: 4),
+            ] else if (icon != null) ...[
               Icon(icon, size: 14, color: color),
               const SizedBox(width: 4),
             ],

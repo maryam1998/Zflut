@@ -946,7 +946,7 @@ class SpeakingPersonaBar extends StatelessWidget {
     final fa = Localizations.localeOf(context).languageCode == 'fa';
     final role = fa && persona.roleFa.isNotEmpty ? persona.roleFa : persona.role;
 
-    Widget seg(bool call, IconData icon, String label) {
+    Widget seg(bool call, IconData icon, String label, {String? img}) {
       final active = callMode == call;
       return Expanded(
         child: GestureDetector(
@@ -958,8 +958,11 @@ class SpeakingPersonaBar extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(icon,
-                    size: 17, color: active ? c.headerTo : c.inkSoft),
+                if (img != null)
+                  CallIconImage(img, 26, opacity: active ? 1 : 0.6)
+                else
+                  Icon(icon,
+                      size: 17, color: active ? c.headerTo : c.inkSoft),
                 const SizedBox(width: 6),
                 Text(
                   label,
@@ -1100,7 +1103,7 @@ class SpeakingPersonaBar extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    Icon(Icons.tune_rounded, size: 17, color: c.gold),
+                    const CallIconImage('level', 26),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
@@ -1178,9 +1181,11 @@ class SpeakingPersonaBar extends StatelessWidget {
                 Row(
                   children: [
                     seg(false, Icons.chat_bubble_rounded,
-                        _tr(context, 'چت', 'Chat')),
+                        _tr(context, 'چت', 'Chat'),
+                        img: 'genre_chat'),
                     seg(true, Icons.videocam_rounded,
-                        _tr(context, 'ویدیو کال', 'Call')),
+                        _tr(context, 'ویدیو کال', 'Call'),
+                        img: 'genre_video_call'),
                   ],
                 ),
               ],

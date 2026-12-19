@@ -551,6 +551,17 @@ String? topicImageFor(String topic) {
 
 /// تصویرِ کارت‌های «ذخیره‌شده‌ها»ی داستان (کلیدِ کارت)؛ null = تصویری ندارد.
 String? storyTopicImageFor(String key) {
+  // 🆕 آیکون‌های ژانر/برچسب (call_genre_*.webp)
+  const genre = {
+    'g:news': 'genre_news',
+    'g:crime': 'genre_crime',
+    'g:philosophical': 'genre_philosophy',
+    'g:conversational': 'genre_chat_style',
+  };
+  final gi = genre[key];
+  if (gi != null) return 'assets/icons/call_$gi.webp';
+  // موضوعِ ساخته‌ی کاربر (c:نام) = برچسب
+  if (key.startsWith('c:')) return 'assets/icons/call_genre_label.webp';
   // 🆕 آیکون‌های جدیدِ هماهنگ با اپ (کارت‌های داستانِ ذخیره‌شده و تاریخچه‌ی مکالمات AI)
   const fresh = {
     'health': 'dict_health',

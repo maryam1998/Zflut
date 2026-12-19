@@ -33,6 +33,7 @@ import '../../core/router/back_handlers.dart';
 import '../story/story_topic.dart' show StoryCardInfo;
 import '../story/story_topic_cards.dart';
 import 'grammar_topic.dart';
+import '../../core/widgets/call_icon.dart';
 import '../community/community_share.dart';
 
 /// تب «گرامر» — هم‌شکل GrammarPanel در Hope.
@@ -342,6 +343,7 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
             alignment: AlignmentDirectional.centerEnd,
             child: HopeTextAction(
               icon: Icons.checklist_rounded,
+              img: 'select_delete',
               label: context.l10n.grammar_select_delete,
               color: c.rose,
               onTap: () => setState(() => _selectMode = true),
