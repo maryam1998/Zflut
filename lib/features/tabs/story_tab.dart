@@ -3898,12 +3898,13 @@ class _StoryTabState extends ConsumerState<StoryTab> {
   Widget _kindChips(AppThemeColorsExt c, String ui) {
     final fa = ui == 'fa' || ui == 'ar';
     final items = <(String, String, String)>[
+      ('video', '▶️', fa ? 'ویدیو' : 'Video'),
       ('story', '📖', fa ? 'داستان' : 'Story'),
       ('text', '📝', fa ? 'متن' : 'Text'),
     ];
     // 🖼 آیکونِ آمادهٔ هر نوع
     const kindImg = {
-      'video': 'assets/icons/topic_src_video.png',
+      'video': 'assets/icons/topic_src_youtube.png',
       'story': 'assets/icons/story_create.png',
       'text': 'assets/icons/topic_p_texts.png',
     };
