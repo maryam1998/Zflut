@@ -3904,7 +3904,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     ];
     // 🖼 آیکونِ آمادهٔ هر نوع
     const kindImg = {
-      'video': 'assets/icons/topic_src_youtube.png',
+      'video': 'assets/icons/topic_src_video.png',
       'story': 'assets/icons/story_create.png',
       'text': 'assets/icons/topic_p_texts.png',
     };
@@ -4117,7 +4117,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
             ),
           )),
             // 🗂 کارتیِ دوستونه ⇄ ردیفی (همان کلیدِ سراسریِ cardViewProvider)
-            const CardViewToggle(),
+            const CardViewToggle(scope: 'story'),
           ]),
         // ⚡ هر کارت یک فرزندِ جدا در لیستِ اسکرول است و فقط وقتی روی صفحه می‌آید ساخته
         // می‌شود (قبلاً همه‌ی کارت‌ها یک‌جا در یک Column ساخته می‌شدند → کندی با ۴۰+ متن).
@@ -4126,7 +4126,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
           listed,
           grid: !flat &&
               openTopic != null &&
-              ref.watch(cardViewProvider) == CardViewMode.grid,
+              ref.watch(cardViewForProvider('story')) == CardViewMode.grid,
         ),
       ],
     ];

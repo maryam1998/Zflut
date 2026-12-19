@@ -424,9 +424,15 @@ class _WordListViewState extends ConsumerState<WordListView> {
                   // 🗂️ نمای کارت‌ها (فقط وقتی شبکه‌ی دسته‌ها دیده می‌شود)
                   if (widget.gridMode && widget.showViewToggle) ...[
                     const SizedBox(height: 8),
-                    const Align(
+                    Align(
                       alignment: AlignmentDirectional.centerEnd,
-                      child: CardViewToggle(),
+                      child: CardViewToggle(
+                        scope: widget.listId.startsWith('words_primary')
+                            ? 'primary'
+                            : (widget.listId == 'vocab-in-use'
+                                ? 'vocab'
+                                : widget.listId),
+                      ),
                     ),
                   ],
                 ],

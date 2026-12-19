@@ -27,7 +27,7 @@ class AlphabetEntryCard extends ConsumerWidget {
     final ui = Localizations.localeOf(context).languageCode;
     final v = categoryVisual('daily', 'world_scripts');
     final n = startHubLangs().length;
-    final listMode = ref.watch(cardViewProvider) == CardViewMode.list;
+    final listMode = ref.watch(cardViewForProvider('conv')) == CardViewMode.list;
     final countText =
         localizeDigits(context, AlphaI18n.t(ui, 'langsCount').replaceAll('{n}', '$n'));
     if (listMode) {

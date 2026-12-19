@@ -188,7 +188,7 @@ class TopicCardGrid extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.appColors;
     final ui = Localizations.localeOf(context).languageCode;
-    final listMode = ref.watch(cardViewProvider) == CardViewMode.list;
+    final listMode = ref.watch(cardViewForProvider(scope)) == CardViewMode.list;
     final seen = ref.watch(readIdsProvider(_seenList(scope)));
     final ticked = ref.watch(readIdsProvider(_cardList(scope)));
     final cards = ref.read(readIdsProvider(_cardList(scope)).notifier);
@@ -220,12 +220,12 @@ class TopicCardGrid extends ConsumerWidget {
         if (toolbar == null)
           const Align(
             alignment: AlignmentDirectional.centerEnd,
-            child: CardViewToggle(),
+            child: CardViewToggle(scope: scope),
           )
         else
           Row(
             children: [
-              const CardViewToggle(),
+              CardViewToggle(scope: scope),
               const SizedBox(width: 8),
               Expanded(child: toolbar!),
             ],

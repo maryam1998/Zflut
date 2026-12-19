@@ -97,6 +97,9 @@ class CategoryGrid extends StatelessWidget {
 
   /// 🖼 اختیاری: تصویرِ اختصاصیِ هر دسته (کلید null = کارتِ «همه»). null برگردد ← همان آیکونِ قبلی.
   final String? Function(String? key)? imageFor;
+
+  /// کلیدِ نمایشِ کارتیِ این تب (پیش‌فرض: از [list]؛ daily → words)
+  final String? viewScope;
   const CategoryGrid({
     super.key,
     required this.list,
@@ -106,13 +109,16 @@ class CategoryGrid extends StatelessWidget {
     this.readKeys,
     this.onToggleRead,
     this.imageFor,
+    this.viewScope,
   });
 
   @override
   Widget build(BuildContext context) {
     if (items.isEmpty) return const SizedBox.shrink();
     return Consumer(builder: (context, ref, _) {
-    final listMode = ref.watch(cardViewProvider) == CardViewMode.list;
+    final listMode = ref.watch(cardViewForProvider(
+            viewScope ?? (list == 'daily' ? 'words' : list))) ==
+        CardViewMode.list;
     return Padding(
       padding: EdgeInsets.fromLTRB(12, 6, 12, bottomPadding),
       child: GridView.builder(

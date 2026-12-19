@@ -22,6 +22,9 @@ class SharedContentStrip extends ConsumerStatefulWidget {
   final bool showToggle;
   const SharedContentStrip({super.key, this.kind, this.showToggle = true});
 
+  /// نمایشِ کارتیِ مخصوصِ تبِ کتابخانه
+  static const String viewScope = 'story';
+
   @override
   ConsumerState<SharedContentStrip> createState() => _SharedContentStripState();
 }
@@ -116,7 +119,7 @@ class _SharedContentStripState extends ConsumerState<SharedContentStrip> {
     // وقتی هنوز چیزی نیست (یا آفلاین) هیچ جای خالیِ اضافه‌ای نشان نمی‌دهیم
     if (!_loading && _items.isEmpty) return const SizedBox.shrink();
     final c = context.appColors;
-    final listMode = ref.watch(cardViewProvider) == CardViewMode.list;
+    final listMode = ref.watch(cardViewForProvider(SharedContentStrip.viewScope)) == CardViewMode.list;
 
     Widget body;
     if (_loading) {
@@ -165,7 +168,7 @@ class _SharedContentStripState extends ConsumerState<SharedContentStrip> {
                       color: c.ink, fontSize: 14, fontWeight: FontWeight.w800),
                 ),
               ),
-              if (widget.showToggle) const CardViewToggle(),
+              if (widget.showToggle) const CardViewToggle(scope: SharedContentStrip.viewScope),
             ],
           ),
           const SizedBox(height: 8),

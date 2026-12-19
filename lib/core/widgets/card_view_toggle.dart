@@ -7,12 +7,14 @@ import '../theme/app_theme_colors.dart';
 /// 🗂️ دکمه‌ی آیکونیِ نمای کارت‌ها: هر لمس بینِ سه‌تایی و ردیفی جابه‌جا می‌شود.
 /// آیکون، نمایی را نشان می‌دهد که با لمس به آن می‌روی.
 class CardViewToggle extends ConsumerWidget {
-  const CardViewToggle({super.key});
+  /// هر تب scope خودش را می‌دهد تا نمایشِ کارت‌ها مستقل باشد
+  final String scope;
+  const CardViewToggle({super.key, required this.scope});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.appColors;
-    final list = ref.watch(cardViewProvider) == CardViewMode.list;
+    final list = ref.watch(cardViewForProvider(scope)) == CardViewMode.list;
     return Material(
       color: c.surface,
       shape: RoundedRectangleBorder(
@@ -22,7 +24,7 @@ class CardViewToggle extends ConsumerWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(10),
         onTap: () => ref
-            .read(cardViewProvider.notifier)
+            .read(cardViewForProvider(scope).notifier)
             .set(list ? CardViewMode.grid : CardViewMode.list),
         child: SizedBox(
           width: 40,

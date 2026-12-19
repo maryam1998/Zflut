@@ -991,7 +991,7 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
     final showScripts =
         _primary && _primaryLevels.contains('A1') && _query.trim().isEmpty;
 
-    final listMode = ref.watch(cardViewProvider) == CardViewMode.list;
+    final listMode = ref.watch(cardViewForProvider('conv')) == CardViewMode.list;
 
     return ListView(
       controller: _gridScroll,
@@ -1021,7 +1021,7 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
               topicReadN.setMany(visible.map((t) => t.topic), true),
           onClear: () =>
               topicReadN.setMany(visible.map((t) => t.topic), false),
-          extraAction: const CardViewToggle(),
+          extraAction: const CardViewToggle(scope: 'conv'),
         ),
         const SizedBox(height: 14),
         if (lockSum != null && lockSum.locked > 0) ...[

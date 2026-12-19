@@ -199,6 +199,7 @@ class PrimarySchoolView extends ConsumerWidget {
           else if (!searching)
             CategoryBackBar(
               list: 'daily',
+      viewScope: 'primary',
               categoryKey: current?.key,
               label: current != null ? current.label(ui) : allLabel,
               onBack: () {
