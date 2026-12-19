@@ -13,7 +13,9 @@ import android.media.MediaMetadata;
 import android.media.session.MediaSession;
 import android.media.session.PlaybackState;
 import android.os.Build;
+import android.os.Bundle;
 import android.os.IBinder;
+import com.linglearn.app.R;
 
 /**
  * 🎧 کنترلِ پلیرِ اپ از بیرونِ برنامه (نوتیفیکیشنِ مدیا، مثل پلیرِ یوتیوب/موسیقی):
@@ -79,6 +81,12 @@ public class MediaNotifService extends Service {
                 @Override public void onSkipToNext() { BubblePlugin.notifyMediaCmd("next"); }
                 @Override public void onSkipToPrevious() { BubblePlugin.notifyMediaCmd("prev"); }
                 @Override public void onStop() { BubblePlugin.notifyMediaCmd("stop"); }
+                // 🎛 دکمه‌های سفارشیِ کارتِ مدیا (اندروید ۱۳+): تکرار · سرعت
+                @Override public void onCustomAction(String action, Bundle extras) {
+                    if (ACT_REPEAT.equals(action)) BubblePlugin.notifyMediaCmd("repeat");
+                    else if (ACT_SPEED.equals(action)) BubblePlugin.notifyMediaCmd("speed");
+                    else if (ACT_AB.equals(action)) BubblePlugin.notifyMediaCmd("ab");
+                }
             });
             session.setActive(true);
         } catch (Throwable ignored) {}
@@ -146,16 +154,30 @@ public class MediaNotifService extends Service {
             if (title == null || title.isEmpty()) title = "…";
             if (sub == null) sub = "";
 
+            // وضعیتِ تکرار/سرعت/A-B کنارِ زیرعنوان (آیکونِ سفارشی متن ندارد)
+            String status = "";
+            boolean repOn = optRepeat != null && !optRepeat.isEmpty() && !optRepeat.contains("\u2014");
+            if (repOn) status += optRepeat;
+            if (optSpeed != null && !optSpeed.isEmpty()) status += (status.isEmpty() ? "" : "  ") + optSpeed;
+            if (optAb != null && !optAb.isEmpty() && !"A-B".equals(optAb)) status += (status.isEmpty() ? "" : "  ") + optAb;
+            String subShown = status.isEmpty() ? sub : (sub.isEmpty() ? status : sub + "  \u00B7  " + status);
+
             if (session != null) {
                 session.setMetadata(new MediaMetadata.Builder()
                         .putString(MediaMetadata.METADATA_KEY_TITLE, title)
-                        .putString(MediaMetadata.METADATA_KEY_ARTIST, sub)
+                        .putString(MediaMetadata.METADATA_KEY_ARTIST, subShown)
                         .build());
                 long acts = PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PAUSE
                         | PlaybackState.ACTION_PLAY_PAUSE | PlaybackState.ACTION_STOP
                         | PlaybackState.ACTION_SKIP_TO_NEXT | PlaybackState.ACTION_SKIP_TO_PREVIOUS;
                 session.setPlaybackState(new PlaybackState.Builder()
                         .setActions(acts)
+                        .addCustomAction(new PlaybackState.CustomAction.Builder(ACT_REPEAT,
+                                (optRepeat == null || optRepeat.isEmpty()) ? "Repeat" : optRepeat,
+                                repOn ? R.drawable.ic_np_repeat_on : R.drawable.ic_np_repeat).build())
+                        .addCustomAction(new PlaybackState.CustomAction.Builder(ACT_SPEED,
+                                (optSpeed == null || optSpeed.isEmpty()) ? "Speed" : optSpeed,
+                                R.drawable.ic_np_speed).build())
                         .setState(playing ? PlaybackState.STATE_PLAYING : PlaybackState.STATE_PAUSED,
                                 PlaybackState.PLAYBACK_POSITION_UNKNOWN, 1f)
                         .build());
@@ -168,7 +190,7 @@ public class MediaNotifService extends Service {
             Notification.Builder b = new Notification.Builder(this, CH)
                     .setSmallIcon(android.R.drawable.ic_media_play)
                     .setContentTitle(title)
-                    .setContentText(sub)
+                    .setContentText(subShown)
                     .setContentIntent(content)
                     .setOnlyAlertOnce(true)
                     .setShowWhen(false)
@@ -179,6 +201,11 @@ public class MediaNotifService extends Service {
             b.addAction(action(playing ? android.R.drawable.ic_media_pause : android.R.drawable.ic_media_play,
                     playing ? "Pause" : "Play", act(ACT_TOGGLE, 2)));
             b.addAction(action(android.R.drawable.ic_media_next, "Next", act(ACT_NEXT, 3)));
+            // اندروید ≤۱۲ (و پلیرهای قدیمی): تکرار و سرعت هم روی همین نوتیفیکیشن (حداکثر ۵ دکمه)
+            b.addAction(action(repOn ? R.drawable.ic_np_repeat_on : R.drawable.ic_np_repeat,
+                    (optRepeat == null || optRepeat.isEmpty()) ? "Repeat" : optRepeat, act(ACT_REPEAT, 5)));
+            b.addAction(action(R.drawable.ic_np_speed,
+                    (optSpeed == null || optSpeed.isEmpty()) ? "Speed" : optSpeed, act(ACT_SPEED, 6)));
             Notification.MediaStyle st = new Notification.MediaStyle().setShowActionsInCompactView(0, 1, 2);
             if (session != null) st.setMediaSession(session.getSessionToken());
             b.setStyle(st);
