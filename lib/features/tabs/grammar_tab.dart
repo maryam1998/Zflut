@@ -1,3 +1,4 @@
+import '../../core/constants/topic_images.dart' show grammarTopicImageFor;
 import 'dart:async';
 import '../../core/widgets/near_end.dart';
 import '../../core/usage/free_limit.dart';
@@ -96,7 +97,9 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
         if (n.topic.startsWith('c:')) n.topic,
     };
     final picked = await pickStoryTopic(context, custom,
-        keys: kGrammarCards.keys, info: grammarCardInfo);
+        keys: kGrammarCards.keys,
+        info: grammarCardInfo,
+        imageFor: grammarTopicImageFor);
     if (picked == null || !mounted) return;
     ref.read(grammarNotesProvider.notifier).setTopic(note.id, picked);
   }

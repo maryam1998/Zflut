@@ -370,10 +370,14 @@ Future<String?> pickStoryTopic(
   Set<String> customKeys, {
   Iterable<String>? keys,
   StoryCardInfo Function(String) info = storyCardInfo,
+
+  /// تصویرِ هر موضوع به‌جای ایموجی (پیش‌فرض: تصویرهای داستان/مکالمه)؛ null = همان ایموجی
+  String? Function(String)? imageFor,
 }) async {
   final ui = Localizations.localeOf(context).languageCode;
   final rtl = ui == 'fa' || ui == 'ar';
   final name = TextEditingController();
+  final imgOf = imageFor ?? storyTopicImageFor;
   return showModalBottomSheet<String>(
     context: context,
     isScrollControlled: true,
@@ -395,11 +399,24 @@ Future<String?> pickStoryTopic(
                     onPressed: () => Navigator.pop(ctx, ''),
                   ),
                   for (final k in [...customKeys, ...keys ?? kStoryTopicCards.keys])
-                    ActionChip(
-                      label: Text(
-                          '${info(k).emoji} ${info(k).label(ui)}'),
-                      onPressed: () => Navigator.pop(ctx, k),
-                    ),
+                    Builder(builder: (_) {
+                      final img = k.startsWith('c:') ? null : imgOf(k);
+                      final i = info(k);
+                      return ActionChip(
+                        avatar: img == null
+                            ? null
+                            : TopicImage(
+                                asset: img,
+                                size: 30,
+                                fallbackIcon: Icons.label_rounded,
+                                fallbackColor: Color(i.color),
+                              ),
+                        label: Text(img == null
+                            ? '${i.emoji} ${i.label(ui)}'
+                            : i.label(ui)),
+                        onPressed: () => Navigator.pop(ctx, k),
+                      );
+                    }),
                 ],
               ),
               const SizedBox(height: 12),
