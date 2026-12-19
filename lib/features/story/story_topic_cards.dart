@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/constants/topic_images.dart';
 import '../../core/providers/card_view_provider.dart';
 import '../../core/providers/read_ids_provider.dart';
 import '../../core/story/long_text_prep.dart';
@@ -218,6 +219,9 @@ class TopicCardGrid extends ConsumerWidget {
             final items = groups[k]!;
             final data = info(k);
             final icon = _kIcons[k] ?? fallbackIcon ?? Icons.label_rounded;
+            final img = scope == 'story'
+                ? storyTopicImageFor(k)
+                : (scope == 'grammar' ? grammarTopicImageFor(k) : null);
             final color = Color(data.color);
             final isRead = ticked.contains(cardId(k));
             final sentences = items.fold<int>(0, (n, e) => n + e.sentences);
@@ -253,6 +257,7 @@ class TopicCardGrid extends ConsumerWidget {
             if (listMode) {
               return TopicRowCard(
                 decoration: deco,
+                imageAsset: img,
                 icon: icon,
                 iconColor: iconColor,
                 iconBg: iconBg,
@@ -275,14 +280,22 @@ class TopicCardGrid extends ConsumerWidget {
                       decoration: deco,
                       child: Column(
                         children: [
-                          Container(
-                            width: 46,
-                            height: 46,
-                            decoration: BoxDecoration(
-                                shape: BoxShape.circle, color: iconBg),
-                            alignment: Alignment.center,
-                            child: Icon(icon, size: 24, color: iconColor),
-                          ),
+                          if (img != null)
+                            TopicImage(
+                              asset: img,
+                              size: 56,
+                              fallbackIcon: icon,
+                              fallbackColor: iconColor,
+                            )
+                          else
+                            Container(
+                              width: 56,
+                              height: 56,
+                              decoration: BoxDecoration(
+                                  shape: BoxShape.circle, color: iconBg),
+                              alignment: Alignment.center,
+                              child: Icon(icon, size: 28, color: iconColor),
+                            ),
                           const SizedBox(height: 10),
                           Expanded(
                             child: Align(

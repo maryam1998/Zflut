@@ -107,15 +107,15 @@ class AlphabetEntryCard extends ConsumerWidget {
               child: Column(
                 children: [
                   Container(
-                    width: 46,
-                    height: 46,
+                    width: 56,
+                    height: 56,
                     decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: locked
                             ? c.gold.withOpacity(0.14)
                             : badgeBgColor(v.color)),
                     alignment: Alignment.center,
-                    child: Icon(v.icon, size: 24, color: v.color),
+                    child: Icon(v.icon, size: 28, color: v.color),
                   ),
                   const SizedBox(height: 15),
                   Expanded(

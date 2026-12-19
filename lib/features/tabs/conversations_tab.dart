@@ -15,6 +15,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app.dart';
 import '../../core/constants/education_threads.dart';
 import '../../core/constants/topic_icons.dart';
+import '../../core/constants/topic_images.dart';
 import '../../core/constants/topic_titles.dart';
 import '../../core/models/conversation.dart';
 import '../../core/native/native_bridge.dart';
@@ -1270,7 +1271,15 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
         const SizedBox(height: 8),
         Row(
           children: [
-            Icon(visual.icon, size: 26, color: visual.color),
+            if (topicImageFor(topic.topic) != null)
+              TopicImage(
+                asset: topicImageFor(topic.topic)!,
+                size: 40,
+                fallbackIcon: visual.icon,
+                fallbackColor: visual.color,
+              )
+            else
+              Icon(visual.icon, size: 26, color: visual.color),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
@@ -1408,6 +1417,7 @@ class _TopicCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.appColors;
     final locked = mode == _CardMode.locked;
+    final img = topicImageFor(topic.topic);
 
     // فوترِ کارت: تعدادِ جمله‌ها
     Widget? footer;
@@ -1460,6 +1470,7 @@ class _TopicCard extends StatelessWidget {
     if (listMode) {
       return TopicRowCard(
         decoration: deco,
+        imageAsset: img,
         icon: visual.icon,
         iconColor: locked
             ? visual.color.withOpacity(0.8)
@@ -1516,28 +1527,36 @@ class _TopicCard extends StatelessWidget {
               decoration: deco,
               child: Column(
                 children: [
-                  Container(
-                    width: 46,
-                    height: 46,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: locked
-                          ? c.gold.withOpacity(0.14)
-                          : (isRead
-                              ? c.surface.withOpacity(0.7)
-                              : badgeBgColor(visual.color)),
+                  if (img != null)
+                    TopicImage(
+                      asset: img,
+                      size: 56,
+                      fallbackIcon: visual.icon,
+                      fallbackColor: visual.color,
+                    )
+                  else
+                    Container(
+                      width: 56,
+                      height: 56,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: locked
+                            ? c.gold.withOpacity(0.14)
+                            : (isRead
+                                ? c.surface.withOpacity(0.7)
+                                : badgeBgColor(visual.color)),
+                      ),
+                      alignment: Alignment.center,
+                      child: Icon(
+                        visual.icon,
+                        size: 28,
+                        color: locked
+                            ? visual.color.withOpacity(0.8)
+                            : (isRead
+                                ? const Color(0xFF2E7D6C)
+                                : visual.color),
+                      ),
                     ),
-                    alignment: Alignment.center,
-                    child: Icon(
-                      visual.icon,
-                      size: 24,
-                      color: locked
-                          ? visual.color.withOpacity(0.8)
-                          : (isRead
-                              ? const Color(0xFF2E7D6C)
-                              : visual.color),
-                    ),
-                  ),
                   const SizedBox(height: 5),
                   SizedBox(
                     height: 5,

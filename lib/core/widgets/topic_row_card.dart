@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../constants/topic_images.dart';
 import '../theme/app_theme_colors.dart';
 import '../utils/num_format.dart';
 
@@ -30,6 +31,9 @@ class TopicRowCard extends StatelessWidget {
   final Widget? badge;
   final VoidCallback onTap;
 
+  /// تصویرِ اختصاصیِ موضوع (اگر باشد به‌جای آیکونِ گرد نشان داده می‌شود)
+  final String? imageAsset;
+
   const TopicRowCard({
     super.key,
     required this.decoration,
@@ -44,6 +48,7 @@ class TopicRowCard extends StatelessWidget {
     this.progressPct = 0,
     this.progressColor = const Color(0xFF3F9B72),
     this.badge,
+    this.imageAsset,
   });
 
   @override
@@ -59,13 +64,22 @@ class TopicRowCard extends StatelessWidget {
               decoration: decoration,
               child: Row(
                 children: [
-                  Container(
-                    width: 50,
-                    height: 50,
-                    decoration: BoxDecoration(shape: BoxShape.circle, color: iconBg),
-                    alignment: Alignment.center,
-                    child: Icon(icon, size: 26, color: iconColor),
-                  ),
+                  if (imageAsset != null)
+                    TopicImage(
+                      asset: imageAsset!,
+                      size: 58,
+                      fallbackIcon: icon,
+                      fallbackColor: iconColor,
+                    )
+                  else
+                    Container(
+                      width: 58,
+                      height: 58,
+                      decoration:
+                          BoxDecoration(shape: BoxShape.circle, color: iconBg),
+                      alignment: Alignment.center,
+                      child: Icon(icon, size: 28, color: iconColor),
+                    ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
