@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/constants/category_icons.dart' show slangCategoryImageFor;
 import '../../core/constants/slang_topics.dart';
 import '../../core/models/daily_word.dart';
 import '../../core/models/filter_state.dart';
@@ -83,6 +84,7 @@ class SlangTab extends ConsumerWidget {
                   ...ref.watch(readIdsProvider('slang-seen')),
                 },
               ),
+              imageFor: slangCategoryImageFor,
               readKeys: ref.watch(readIdsProvider('slang-topics')),
               onToggleRead: (k) =>
                   ref.read(readIdsProvider('slang-topics').notifier).toggle(k),
@@ -98,6 +100,8 @@ class SlangTab extends ConsumerWidget {
           else if (!searching)
             CategoryBackBar(
               list: 'slang',
+              imageAsset: slangCategoryImageFor(
+                  topicKey.length == 1 ? topicKey.first : null),
               categoryKey: topicKey.length == 1 ? topicKey.first : null,
               label: topicKey.length == 1
                   ? (slangTopicByKey(topicKey.first)?.label(ui) ??

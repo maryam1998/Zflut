@@ -236,6 +236,19 @@ String? dictCategoryImageFor(String? key) {
   return known.contains(key) ? 'assets/icons/dict_$key.png' : null;
 }
 
+/// 🖼 تصویرِ اختصاصیِ دسته‌های «Slang» (کلیدِ kSlangTopics؛ null = کارتِ «همه»).
+/// برای کلیدی که تصویر ندارد null برمی‌گردد و همان آیکونِ قبلی نشان داده می‌شود.
+/// (آیکون‌های اضافه با پیشوندِ extra_ در assets/icons ذخیره شده‌اند، برای کارت‌های موضوعیِ بعدی.)
+String? slangCategoryImageFor(String? key) {
+  const known = {
+    'people', 'emotions', 'love', 'fun', 'food', 'money', 'work', 'school', //
+    'crime', 'health', 'travel', 'home', 'tech', 'exclaim', 'idioms',
+    'phrases', 'modern', 'abbrev', 'proverbs', 'other',
+  };
+  if (key == null) return 'assets/icons/slang_all.webp';
+  return known.contains(key) ? 'assets/icons/slang_$key.webp' : null;
+}
+
 /// 🖼 تصویرِ اختصاصیِ دسته‌های «لغات کاربردی» (کلیدِ kVocabTopics؛ null = کارتِ «همه»).
 /// برای کلیدی که تصویر ندارد null برمی‌گردد و همان آیکونِ قبلی نشان داده می‌شود.
 String? vocabCategoryImageFor(String? key) {
