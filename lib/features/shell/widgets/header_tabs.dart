@@ -61,6 +61,14 @@ class HeaderTabs extends StatelessWidget {
 }
 
 class _HeaderChip extends StatelessWidget {
+  /// 🔍 هم‌اندازه‌سازیِ دیداریِ آیکون‌ها: فایل‌ها حاشیه‌ی متفاوتی دارند،
+  /// پس اندازه طوری تنظیم می‌شود که نقاشی‌ی داخلشان هم‌اندازه‌ی آیکونِ «کاوش» دیده شود.
+  static double _imgSize(String asset) {
+    if (asset.endsWith('words_words.png')) return 40; // لغات
+    if (asset.endsWith('kind_interactive.png')) return 37; // دروس
+    return 34; // کاوش، مرور
+  }
+
   final IconData icon;
   final String? imageAsset;
   final String label;
@@ -113,10 +121,10 @@ class _HeaderChip extends StatelessWidget {
                 children: [
                   Image.asset(
                     imageAsset!,
-                    width: 34,
-                    height: 34,
+                    width: _imgSize(imageAsset!),
+                    height: _imgSize(imageAsset!),
                     filterQuality: FilterQuality.medium,
-                    cacheWidth: 136,
+                    cacheWidth: (_imgSize(imageAsset!) * 4).round(),
                   ),
                   const SizedBox(width: 6),
                   Text(
