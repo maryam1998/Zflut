@@ -77,6 +77,7 @@ import '../community/shared_strip.dart';
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import '../story/story_topic_cards.dart';
 import '../../core/utils/link_preview.dart';
+import '../../core/utils/youtube_stats.dart';
 import '../../core/providers/card_view_provider.dart';
 import '../../core/widgets/card_view_toggle.dart';
 import '../story/story_reader_panel.dart';
@@ -4442,6 +4443,44 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     if (mounted) setState(() {});
   }
 
+  /// 👁 بازدید و 👍 لایکِ ویدیوی یوتیوب (زیرِ دکمه‌ی باز کردن). تا رسیدنِ عدد
+  /// (یا اگر نشد) چیزی نشان نمی‌دهد.
+  Widget _ytStats(AppThemeColorsExt c, String link) {
+    return Consumer(builder: (_, r, __) {
+      final st = r.watch(youtubeStatsProvider(link)).valueOrNull;
+      if (st == null || st.isEmpty) return const SizedBox.shrink();
+      Widget line(IconData i, int? n) => n == null
+          ? const SizedBox.shrink()
+          : Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                textDirection: TextDirection.ltr,
+                children: [
+                  Icon(i, size: 13, color: const Color(0xFF757575)),
+                  const SizedBox(width: 3),
+                  Text(
+                    compactCount(n),
+                    textDirection: TextDirection.ltr,
+                    style: const TextStyle(
+                      color: Color(0xFF757575),
+                      fontSize: 11,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                ],
+              ),
+            );
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          line(Icons.visibility_outlined, st.views),
+          line(Icons.thumb_up_off_alt_outlined, st.likes),
+        ],
+      );
+    });
+  }
+
   Widget _storyCard(AppThemeColorsExt c, SavedStory s) {
     final link = _linkOf(s);
     final open = link == null && _openStoryId == s.id;
@@ -4571,12 +4610,22 @@ class _StoryTabState extends ConsumerState<StoryTab> {
                     child: Icon(Icons.close, size: 18, color: c.inkSoft),
                   ),
                 ),
-                Icon(
-                  link != null
-                      ? Icons.open_in_new
-                      : (open ? Icons.keyboard_arrow_down : Icons.chevron_left),
-                  size: 20,
-                  color: c.inkSoft,
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      link != null
+                          ? Icons.open_in_new
+                          : (open
+                              ? Icons.keyboard_arrow_down
+                              : Icons.chevron_left),
+                      size: 20,
+                      color: c.inkSoft,
+                    ),
+                    // 👁 بازدید و 👍 لایکِ یوتیوب (عددِ لحظه‌ی ذخیره؛ هر چند روز به‌روز می‌شود)
+                    if (link != null && youtubeIdOf(link) != null)
+                      _ytStats(c, link),
+                  ],
                 ),
               ],
             ),
