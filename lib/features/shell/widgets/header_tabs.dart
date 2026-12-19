@@ -25,7 +25,7 @@ class HeaderTabs extends StatelessWidget {
       color: c.headerFrom,
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: SizedBox(
-        height: 86,
+        height: 62,
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -85,10 +85,9 @@ class _HeaderChip extends StatelessWidget {
       onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
-        constraints: BoxConstraints(minWidth: imageAsset != null ? 76 : 0),
-        padding: EdgeInsets.symmetric(
+                padding: EdgeInsets.symmetric(
             horizontal: imageAsset != null ? 12 : 14,
-            vertical: imageAsset != null ? 7 : 10),
+            vertical: imageAsset != null ? 6 : 10),
         decoration: BoxDecoration(
           // ✅ تب فعال = همون طلایی دایره‌های زبان
           color: active ? c.gold : c.headerText.withOpacity(0.08),
@@ -108,35 +107,30 @@ class _HeaderChip extends StatelessWidget {
               : null,
         ),
         child: imageAsset != null
-            // آیکون بالا، اسمِ تب زیرش
-            ? Column(
+            // آیکون، و اسمِ تب بعد از آیکون
+            ? Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Image.asset(
                     imageAsset!,
-                    width: 40,
-                    height: 40,
+                    width: 34,
+                    height: 34,
                     filterQuality: FilterQuality.medium,
-                    cacheWidth: 160,
+                    cacheWidth: 136,
                   ),
-                  const SizedBox(height: 3),
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        label,
-                        style: TextStyle(
-                          color: active ? c.headerTo : c.headerText,
-                          fontWeight: active ? FontWeight.w800 : FontWeight.w600,
-                          fontSize: 13,
-                        ),
-                      ),
-                      if (isAi) ...[
-                        const SizedBox(width: 6),
-                        _AiDot(active: active, c: c),
-                      ],
-                    ],
+                  const SizedBox(width: 6),
+                  Text(
+                    label,
+                    style: TextStyle(
+                      color: active ? c.headerTo : c.headerText,
+                      fontWeight: active ? FontWeight.w800 : FontWeight.w600,
+                      fontSize: 13,
+                    ),
                   ),
+                  if (isAi) ...[
+                    const SizedBox(width: 6),
+                    _AiDot(active: active, c: c),
+                  ],
                 ],
               )
             : Row(
