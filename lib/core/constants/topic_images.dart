@@ -223,6 +223,7 @@ const List<(String, String)> _kFaImages = [
 ];
 
 final RegExp _trailingFa = RegExp(r'\s*\([^)]*[\u0600-\u06FF][^)]*\)\s*$');
+final RegExp _trailingLatin = RegExp(r'\s*\([A-Za-z][^)]*\)\s*$');
 
 /// تصویرِ کارتِ یک موضوعِ مکالمه؛ null = تصویری ندارد.
 String? topicImageFor(String topic) {
@@ -230,10 +231,12 @@ String? topicImageFor(String topic) {
   final en = t.toLowerCase().replaceFirst(_trailingFa, '').trim();
   final hit = _kConvImages[en];
   if (hit != null) return _a(hit);
-  if (RegExp(r'[\u0600-\u06FF]').hasMatch(t) &&
-      !RegExp(r'[A-Za-z]').hasMatch(t)) {
+  // «طبیعت (Nature)» ← بخشِ لاتینِ آخرِ پرانتز حذف می‌شود تا نامِ فارسی تطبیق بخورد
+  final fa = t.replaceFirst(_trailingLatin, '').trim();
+  if (RegExp(r'[\u0600-\u06FF]').hasMatch(fa) &&
+      !RegExp(r'[A-Za-z]').hasMatch(fa)) {
     for (final e in _kFaImages) {
-      if (t.contains(e.$1)) return _a(e.$2);
+      if (fa.contains(e.$1)) return _a(e.$2);
     }
   }
   return null;
