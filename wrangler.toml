@@ -17,14 +17,18 @@ compatibility_date = "2026-08-01"
 # می‌شه و زنجیره می‌ره سراغِ بعدی — پس عیبی نداره اگه فعلاً کلیدِ همه‌شون
 # رو نداری.
 [vars]
-AI_PROVIDER = "deepseek,groq,cerebras,mistral,nvidianim,cloudflareai,ollamacloud,ovhcloud,llm7,openrouter,siliconflow,zai,cohere,aionlabs,modelscope,grok,avalai,openai,huggingface,kilocode,gemini"
+# 🆓→💎 ترتیب: اول پرووایدرهای رایگان، بعد DeepSeek، بعد بقیه (پولی/کم‌اعتماد). شاملِ: ترجمه‌ی یوتیوب، ترجمه‌ی زنده، ذره‌بین،
+#    بحث با AI درباره‌ی موضوع (چت) و بقیه‌ی کارهای «سبک» (گرامر، مثال‌ساز). اگر همه‌ی AIها خطا بدهند، خودِ اپ
+#    می‌رود سراغ ML Kit روی گوشی و بعد مترجمِ آنلاین (این بخش سمتِ اپ است و نیازی به تغییر نداشت).
+AI_PROVIDER = "groq,cerebras,nvidianim,mistral,cloudflareai,ollamacloud,ovhcloud,llm7,kilocode,deepseek,openrouter,siliconflow,zai,cohere,aionlabs,modelscope,grok,avalai,openai,huggingface,gemini"
 # 🎚️ مسیریابیِ هزینه: AI_PROVIDER بالا = زنجیره‌ی «سبک/ارزان» برای همه‌ی کارهای ساده
 # (چت، تصحیح، سؤال شروع، گرامر، ترجمه). فقط «داستان» از زنجیره‌ی زیر استفاده می‌کند
 # (ترتیبِ پیشنهادی؛ بر اساسِ کلیدهایی که واقعاً داری و هزینه‌ی واقعی تنظیمش کن).
 # برای زنجیره‌ی جدا برای کارهای ساده هم می‌توانی AI_PROVIDER_LIGHT را ست کنی.
 # ⚡ ویدیو کال: مدل‌های کوچک و سریع اول (Cerebras=llama3.1-8b، Mistral-small، SiliconFlow=Qwen3-8B،
 # LLM7=gpt-oss:20b)؛ اگر همه خطا دادند، Groq/Gemini به‌عنوان پشتیبان تا مکالمه قطع نشود.
-AI_PROVIDER_CALL = "deepseek,cerebras,mistral,siliconflow,llm7,groq,gemini"
+# 🗣️ مکالمه با AI (ویدیو کال): اول مدل‌های رایگانِ کوچک و سریع، بعد DeepSeek، آخر پشتیبان‌های دیگر.
+AI_PROVIDER_CALL = "cerebras,groq,mistral,llm7,kilocode,ovhcloud,cloudflareai,deepseek,siliconflow,gemini"
 AI_PROVIDER_STRONG = "deepseek,mistral,nvidianim,groq,cerebras,openrouter,cloudflareai,ollamacloud,zai,cohere,siliconflow,ovhcloud,llm7,aionlabs,modelscope,huggingface,kilocode,grok,openai,avalai,gemini"
 GEMINI_MODEL = "gemini-3.6-flash"
 # 🥇 DeepSeek اولین گزینه‌ی همه‌ی بخش‌ها (چت، ویدیوکال، داستان‌ساز، ترجمه، گرامر، مثال‌ساز). کلید: wrangler secret put DEEPSEEK_API_KEY
@@ -93,7 +97,7 @@ PRO_DAILY_TRANSLATE = "600"   # فقط کش‌نشده‌ها؛ کنترلِ ا�
 #    بارِ چهارم: ۵۰۳ با پیامِ «سرور موقتاً شلوغ است» (هیچ‌وقت «سقف/محدودیت» نمی‌گوید). VIP بدونِ سقف است.
 PRO_DAILY_STORY = "3"
 # 💬 ویدیوکالِ Pro/VIP: حداکثر جمله‌ی ردوبدل‌شده با AI در روز (UTC) — هر نوبت = ۲ جمله (کاربر + AI). ۰ یا حذف = بدونِ سقف.
-PRO_CALL_SENTENCES = "300"
+PRO_CALL_SENTENCES = "160"   # ۸۰ جمله‌ی کاربر در روز (هر نوبت = ۲ جمله: کاربر + AI → ۱۶۰). قبلاً ۳۰۰ (= ۱۵۰ نوبت) بود.
 
 # ⚖️ مدیریتِ بار (src/load.js) — ۰ = خاموش
 #   همزمانیِ هر کاربرِ Pro: حداکثر PRO_MAX_CONCURRENT درخواستِ AI هم‌زمان؛ بیشتر → صفِ FIFO؛ صف > PRO_QUEUE_MAX یا
