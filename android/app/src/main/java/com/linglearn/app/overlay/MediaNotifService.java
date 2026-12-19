@@ -154,13 +154,9 @@ public class MediaNotifService extends Service {
             if (title == null || title.isEmpty()) title = "…";
             if (sub == null) sub = "";
 
-            // وضعیتِ تکرار/سرعت/A-B کنارِ زیرعنوان (آیکونِ سفارشی متن ندارد)
-            String status = "";
-            boolean repOn = optRepeat != null && !optRepeat.isEmpty() && !optRepeat.contains("\u2014");
-            if (repOn) status += optRepeat;
-            if (optSpeed != null && !optSpeed.isEmpty()) status += (status.isEmpty() ? "" : "  ") + optSpeed;
-            if (optAb != null && !optAb.isEmpty() && !"A-B".equals(optAb)) status += (status.isEmpty() ? "" : "  ") + optAb;
-            String subShown = status.isEmpty() ? sub : (sub.isEmpty() ? status : sub + "  \u00B7  " + status);
+            // پلیرِ سیستمی فقط دو خطِ متن دارد (عنوان + زیرعنوان)، پس وضعیتِ تکرار/سرعت/A-B
+            // دیگر به خطِ ترجمه چسبانده نمی‌شود؛ زیرِ پلیر، در نوتیفیکیشنِ کنترل (postOptions) می‌آید.
+            String subShown = sub;
 
             if (session != null) {
                 session.setMetadata(new MediaMetadata.Builder()

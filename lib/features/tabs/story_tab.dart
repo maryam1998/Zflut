@@ -77,6 +77,8 @@ import '../community/shared_strip.dart';
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import '../story/story_topic_cards.dart';
 import '../../core/utils/link_preview.dart';
+import '../../core/providers/card_view_provider.dart';
+import '../../core/widgets/card_view_toggle.dart';
 import '../story/story_reader_panel.dart';
 import '_hope_panel.dart';
 import 'saved_tab.dart';
@@ -4031,7 +4033,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
       // چیپ‌های نوع (ویدیو/داستان/متن): کنارِ آیکونِ کارت‌ها؛ اگر کارت‌ها دیده نمی‌شوند جدا
       if (stories.length > 1 && !gridShown) kindChips,
       // 🌍 معرفی‌شده توسط کاربران دیگر (برای نوعِ انتخاب‌شده) — بالای محتوای خودِ کاربر
-      if (!flat) SharedContentStrip(kind: _libKind, showToggle: !gridShown),
+      if (!flat) SharedContentStrip(kind: _libKind, showToggle: false),
       if (stories.isEmpty)
         HopeEmptyText(context.l10n.library_empty)
       else if (shown.isEmpty)
@@ -4058,7 +4060,9 @@ class _StoryTabState extends ConsumerState<StoryTab> {
         )
       else ...[
         if (openTopic != null)
-          Align(
+          Row(children: [
+            Expanded(
+              child: Align(
             alignment: AlignmentDirectional.centerStart,
             child: TextButton.icon(
               onPressed: () => setState(() {
@@ -4071,16 +4075,216 @@ class _StoryTabState extends ConsumerState<StoryTab> {
                       ? '🗂️ ${context.l10n.review_filter_all} (${listed.length})'
                       : '${storyCardInfo(openTopic).emoji} ${storyCardInfo(openTopic).label(ui)} (${listed.length})'),
             ),
-          ),
+          )),
+            // 🗂 کارتیِ دوستونه ⇄ ردیفی (همان کلیدِ سراسریِ cardViewProvider)
+            const CardViewToggle(),
+          ]),
         // ⚡ هر کارت یک فرزندِ جدا در لیستِ اسکرول است و فقط وقتی روی صفحه می‌آید ساخته
         // می‌شود (قبلاً همه‌ی کارت‌ها یک‌جا در یک Column ساخته می‌شدند → کندی با ۴۰+ متن).
-        for (final s in listed)
-          RepaintBoundary(
-            key: ValueKey('lib-card-${s.id}'),
-            child: Builder(builder: (_) => _storyCard(c, s)),
-          ),
+        ..._libItems(
+          c,
+          listed,
+          grid: !flat &&
+              openTopic != null &&
+              ref.watch(cardViewProvider) == CardViewMode.grid,
+        ),
       ],
     ];
+  }
+
+  // ───────────── نمایشِ محتوای خودِ کاربر داخلِ یک موضوع ─────────────
+  /// grid = کارتیِ دوستونه (بندانگشتیِ ویدیو بالا) ، وگرنه همان ردیف‌های قبلی.
+  /// داستان/متنی که باز شده (پنلِ خواندن) تمام‌عرض می‌شود و بعدش دوباره دوستونه.
+  List<Widget> _libItems(AppThemeColorsExt c, List<SavedStory> listed,
+      {required bool grid}) {
+    Widget single(SavedStory s) => RepaintBoundary(
+          key: ValueKey('lib-card-${s.id}'),
+          child: Builder(builder: (_) => _storyCard(c, s)),
+        );
+    if (!grid) return [for (final s in listed) single(s)];
+
+    Widget pair(SavedStory a, SavedStory? b) => RepaintBoundary(
+          key: ValueKey('lib-row-${a.id}'),
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(child: _storyGridCard(c, a)),
+                const SizedBox(width: 10),
+                Expanded(
+                    child: b == null
+                        ? const SizedBox.shrink()
+                        : _storyGridCard(c, b)),
+              ],
+            ),
+          ),
+        );
+
+    final out = <Widget>[];
+    SavedStory? pending;
+    for (final s in listed) {
+      final expanded = _linkOf(s) == null && _openStoryId == s.id;
+      if (expanded) {
+        if (pending != null) {
+          out.add(pair(pending, null));
+          pending = null;
+        }
+        out.add(single(s));
+      } else if (pending == null) {
+        pending = s;
+      } else {
+        out.add(pair(pending, s));
+        pending = null;
+      }
+    }
+    if (pending != null) out.add(pair(pending, null));
+    return out;
+  }
+
+  /// 🃏 کارتِ فشرده‌ی دوستونه: ویدیو = بندانگشتی ۱۶:۹ ، داستان/متن = کادرِ آیکون‌دار.
+  Widget _storyGridCard(AppThemeColorsExt c, SavedStory s) {
+    final link = _linkOf(s);
+    final isText = storyKindOf(s) == 'text';
+    final tone = Color(storyCardInfo(storyCardKey(s)).color);
+
+    Widget gi(IconData i, VoidCallback f, Color col) => GestureDetector(
+          onTap: f,
+          child: Padding(
+            padding: const EdgeInsets.all(4),
+            child: Icon(i, size: 18, color: col),
+          ),
+        );
+
+    return Consumer(
+      builder: (_, r, __) {
+        final read = watchTopicItemRead(r, 'story', s.id);
+        var t = s.title.trim();
+        if (link != null &&
+            (t.isEmpty ||
+                RegExp(r'^https?://', caseSensitive: false).hasMatch(t))) {
+          t = r.watch(linkPreviewProvider(link)).valueOrNull?.title ??
+              (t.isEmpty ? link : t);
+        }
+        return HopeCard(
+          padding: const EdgeInsets.all(8),
+          radius: 14,
+          background: read ? c.surfaceRead : null,
+          borderColor: read ? const Color(0xFFE3D2A2) : null,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              InkWell(
+                  onTap: () {
+                    markTopicItemRead(ref, 'story', s.id, [storyCardKey(s)]);
+                    if (link != null) {
+                      _openLink(link);
+                    } else {
+                      setState(() => _openStoryId = s.id);
+                      unawaited(_retryEmptyParas(s.id));
+                    }
+                  },
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (link != null)
+                        AspectRatio(
+                          aspectRatio: 16 / 9,
+                          child: FittedBox(
+                            fit: BoxFit.cover,
+                            clipBehavior: Clip.hardEdge,
+                            child: LinkThumb(
+                              url: link,
+                              icon: _linkIcon(link),
+                              color: tone,
+                              width: 240,
+                              height: 135,
+                              showPlay: youtubeIdOf(link) != null,
+                            ),
+                          ),
+                        )
+                      else
+                        Container(
+                          height: 64,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: c.goldSoft,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Icon(
+                            isText
+                                ? Icons.description_outlined
+                                : Icons.menu_book_outlined,
+                            size: 28,
+                            color: c.gold,
+                          ),
+                        ),
+                      const SizedBox(height: 6),
+                      Text(
+                        t,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        textDirection: autoDir(t),
+                        style: TextStyle(
+                          color: c.ink,
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w700,
+                          height: 1.3,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        link != null
+                            ? '${_sourceOf(s)} · ${langDisplayName(context, s.langCode)}'
+                            : '${langDisplayName(context, s.langCode)} · ${s.level}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: link != null ? c.gold : c.inkSoft,
+                          fontSize: 10.5,
+                          fontWeight:
+                              link != null ? FontWeight.w700 : FontWeight.w400,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              const SizedBox(height: 4),
+              SizedBox(
+                width: double.infinity,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      TopicItemTick(scope: 'story', id: s.id),
+                      gi(Icons.sell_outlined, () => _changeTopic(s.id),
+                          c.inkSoft.withOpacity(0.6)),
+                      GestureDetector(
+                        onTap: () => ref
+                            .read(storyLibraryProvider.notifier)
+                            .toggleFavorite(s.id),
+                        child: Padding(
+                          padding: const EdgeInsets.all(4),
+                          child: Icon(
+                            s.favorite ? Icons.star : Icons.star_border,
+                            size: 20,
+                            color: s.favorite
+                                ? const Color(0xFFF5C518)
+                                : c.inkSoft.withOpacity(0.6),
+                          ),
+                        ),
+                      ),
+                      if (CommunityShare.canShareStory(s)) _shareButton(c, s),
+                      gi(Icons.close, () => _confirmDelete(s), c.inkSoft),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
   }
 
   /// متنِ کوچک‌شده برای جستجو — برای هر داستان یک‌بار حساب و نگه‌داری می‌شود
