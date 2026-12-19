@@ -24,6 +24,7 @@ const Set<String> _kWebp = {
   'c1_conference',
   'c1_contract',
   'c1_counselling',
+  'c1_winter_storms',
   'c1_debate',
   'c1_decisions',
   'c1_emails',
@@ -474,6 +475,7 @@ const Map<String, String> _kConvImages = {
   'resignation, contract renewal and appraisal': 'c1_contract',
   'switching between formal and informal': 'c1_switching',
   'university counselling and wellbeing services': 'c1_counselling',
+  'winter storms and community resilience': 'c1_winter_storms',
   // 🎓 C2
   'buying a home and settling in': 'c2_home',
   'coaching, ethics and life after sport': 'c2_coaching',
