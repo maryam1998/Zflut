@@ -259,7 +259,18 @@ export default {
       // ⚖️ همزمانیِ Pro (حداکثر ۲ هم‌زمان، بقیه در صفِ FIFO) + سقفِ سراسریِ روزانه — فقط وقتی کش جواب نداشت
       const gate = await beginAi(request, env, "ai", CORS_HEADERS);
       if (gate.deny) return gate.deny;
+      // 📖 سقفِ روزانه‌ی ساختِ داستان (۳ تا در روز برای هر کاربر؛ STORY_DAILY_LIMIT) — فقط X-Feature: story
+      let storySlot = null;
       try {
+        if (featureOf(request, url) === "story") {
+          const sessS = await verifySessionToken(env, request.headers.get("X-App-Token"));
+          if (sessS) {
+            storySlot = await storyDailyTake(env, String(sessS.sub));
+            if (storySlot && storySlot.n > storyDailyLimit(env)) {
+              return json({ error: "سرور شلوغ است، لطفاً بعداً دوباره امتحان کنید.", code: "busy" }, 503);
+            }
+          }
+        }
         // 🎚️ زنجیره‌ی ارزان برای کارهای ساده (چت/تصحیح/گرامر/ترجمه/...) و زنجیره‌ی
         // قوی فقط برای داستان؛ اگر AI_PROVIDER_LIGHT / AI_PROVIDER_STRONG ست نشده
         // باشد همان AI_PROVIDER قبلی استفاده می‌شود (رفتارِ فعلی بدونِ تغییر).
@@ -281,6 +292,7 @@ export default {
             // خروجیِ مدلِ رایگان در کشِ مشترکِ همه‌ی کاربرها نوشته نمی‌شود (کیفیتِ کمتر نباید به بقیه برسد)
             if (cacheKey && !gate.degraded) ctx.waitUntil(genCachePut(env, cacheKey, text, provider));
             ctx.waitUntil(recordUsage(env, request, { feature: "other", provider, cached: false, prompt, text }));
+            if (storySlot) storySlot.done = true; // ساخت موفق بود؛ از سقفِ روزانه کم نمی‌شود
             return json({ text, provider });
           } catch (e) {
             errors.push(`${provider}: ${e.message}`);
@@ -289,6 +301,8 @@ export default {
         console.error("[AI-FAIL] /api/generate همه‌ی پرووایدرها خطا دادند:", errors.join(" | ").slice(0, 900));
         return json({ error: errors.join(" | ") }, 502);
       } finally {
+        // ساخت ناموفق/ردشده → سهمیه‌ی روزانه برمی‌گردد
+        if (storySlot && !storySlot.done) await storyDailyRelease(env, storySlot);
         await gate.release();
       }
     }
@@ -313,6 +327,37 @@ function buildExamplePrompt({ word, lang, meaning, nativeLabel, used }) {
     "Keep it natural length (roughly 8-20 words), grammatically correct, and appropriate for a language learner to study.\n\n" +
     `${avoid}Respond with ONLY the example sentence itself in ${langLabel} — no quotes, no translation, no numbering, no explanation, nothing else.`
   );
+}
+
+// 📖 سقفِ روزانه‌ی ساختِ داستان — شمارنده در D1 (جدولِ story_daily خودکار ساخته می‌شود).
+// روزِ شمارش به وقتِ محلی است (STORY_DAY_OFFSET_MIN؛ پیش‌فرض ۲۱۰ = ایران) تا با ریستِ نیمه‌شبِ اپ هم‌خوان باشد.
+// اگر TR_DB نباشد یا خطا بدهد، سقف اعمال نمی‌شود (کاربر را بی‌دلیل بلاک نمی‌کند).
+const storyDailyLimit = (env) => Math.max(1, Number(env.STORY_DAILY_LIMIT || 3));
+let _storyDailyReady = null;
+async function storyDailyTake(env, user) {
+  if (!env.TR_DB) return null;
+  try {
+    if (!_storyDailyReady) {
+      _storyDailyReady = env.TR_DB.prepare(
+        "CREATE TABLE IF NOT EXISTS story_daily (user TEXT NOT NULL, day TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (user, day))"
+      ).run().catch((e) => { _storyDailyReady = null; throw e; });
+    }
+    await _storyDailyReady;
+    const off = Number(env.STORY_DAY_OFFSET_MIN ?? 210);
+    const day = new Date(Date.now() + off * 60000).toISOString().slice(0, 10);
+    const r = await env.TR_DB.prepare(
+      "INSERT INTO story_daily (user, day, n) VALUES (?1, ?2, 1) ON CONFLICT(user, day) DO UPDATE SET n = n + 1 RETURNING n"
+    ).bind(user, day).first();
+    return { user, day, n: (r && r.n) | 0, done: false };
+  } catch (e) {
+    console.error("[story-daily]", e && e.message);
+    return null;
+  }
+}
+async function storyDailyRelease(env, slot) {
+  try {
+    await env.TR_DB.prepare("UPDATE story_daily SET n = MAX(n - 1, 0) WHERE user = ?1 AND day = ?2").bind(slot.user, slot.day).run();
+  } catch { /* ignore */ }
 }
 
 // سقفِ روزانه‌ی درخواست‌های کش‌نشده‌ی بدونِ بخش (ترجمه). فقط در AUTH_MODE=on اعمال می‌شود.

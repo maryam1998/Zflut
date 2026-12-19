@@ -704,8 +704,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     if (_words.isEmpty || _generating) return;
     if (FreeLimit.blockUnlessPro()) return; // 🔒 داستان‌ساز: فقط Pro
     if (_dailyStoriesUsed() >= _kDailyStoryLimit) {
-      setState(() => _error =
-          'امروز به سقفِ $_kDailyStoryLimit داستان رسیدی؛ فردا دوباره امتحان کن.');
+      setState(() => _error = 'سرور شلوغ است، لطفاً بعداً دوباره امتحان کنید.');
       return;
     }
     _clearCreateView();
