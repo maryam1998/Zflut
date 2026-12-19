@@ -16,6 +16,7 @@ import '../../features/tabs/speaking_call.dart' show AiPersona, PersonaStore;
 import '../constants/supported_languages.dart' show kRtlLangCodes;
 import '../storage/local_storage.dart' show localStorageProvider;
 import '../usage/free_limit.dart';
+import '../widgets/call_icon.dart';
 import 'video_lessons.dart';
 
 class PracticeWord {
@@ -732,7 +733,7 @@ class LiveDiscussButton extends StatelessWidget {
           } catch (_) {}
           VideoPractice.discussNow.value = req;
         },
-        icon: const Icon(Icons.forum_rounded, size: 20),
+        icon: const CallIconImage('live_ai_chat', 28),
         label: Text(
           fa ? 'بحث زنده درباره‌ی همین با AI' : 'Live chat about this with AI',
           style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),

@@ -26,6 +26,7 @@ import '../../core/providers/translation_provider.dart';
 import '../../core/translate/direct_ai_translate.dart';
 import '../../core/translate/in_text_translation.dart';
 import '../../core/translate/local_romanizer.dart' show LocalRomanizer;
+import '../../core/widgets/call_icon.dart';
 import '../../core/widgets/roman_line.dart' show romanLangFor;
 import '../../core/translate/romanization.dart' show Romanization;
 import '../../core/translate/translation_service.dart' show TranslationService;
@@ -3676,12 +3677,17 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
 
   /// سوییچِ کوچکِ زیرِ دکمه‌های تماس (همه هم‌اندازه و دقیقاً زیرِ هم).
   Widget _miniToggle(
-      AppThemeColorsExt c, String label, bool value, ValueChanged<bool> onChanged) {
+      AppThemeColorsExt c, String label, bool value, ValueChanged<bool> onChanged,
+      {String? img}) {
     return SizedBox(
       height: 28,
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
+          if (img != null) ...[
+            CallIconImage(img, 22),
+            const SizedBox(width: 4),
+          ],
           Text(label, style: TextStyle(color: c.inkSoft, fontSize: 11.5)),
           const SizedBox(width: 4),
           Transform.scale(
@@ -5826,7 +5832,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     return Tooltip(
       message: tip ?? '',
       child: Material(
-        color: bg,
+        color: callIconNameFor(icon) == 'end_call' ? Colors.transparent : bg,
         shape: const CircleBorder(),
         child: InkWell(
           customBorder: const CircleBorder(),
@@ -5834,7 +5840,15 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
           child: SizedBox(
             width: size,
             height: size,
-            child: Icon(icon, size: size * 0.46, color: fg),
+            child: () {
+              final img = callIconNameFor(icon);
+              if (img == null) return Icon(icon, size: size * 0.46, color: fg);
+              final bare = img == 'end_call';
+              return Center(
+                child: CallIconImage(img, size * (bare ? 1.0 : 0.74),
+                    opacity: icon == Icons.volume_off ? 0.4 : 1),
+              );
+            }(),
           ),
         ),
       ),
@@ -7068,8 +7082,20 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
             child: Container(
               width: size,
               height: size,
-              decoration: BoxDecoration(color: bg, shape: BoxShape.circle),
-              child: Icon(ic, color: fg, size: size * 0.5),
+              decoration: BoxDecoration(
+                  color: callIconNameFor(ic) == 'end_call'
+                      ? Colors.transparent
+                      : bg,
+                  shape: BoxShape.circle),
+              child: () {
+                final img = callIconNameFor(ic);
+                if (img == null) return Icon(ic, color: fg, size: size * 0.5);
+                return Center(
+                  child: CallIconImage(
+                      img, size * (img == 'end_call' ? 1.0 : 0.74),
+                      opacity: ic == Icons.volume_off ? 0.4 : 1),
+                );
+              }(),
             ),
           ),
         ),
@@ -7547,7 +7573,10 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                       ? c.cardBorder
                       : rec
                           ? const Color(0xFFDC2626)
-                          : c.teal,
+                          : const Color(0xFFEFE9D6),
+                  border: (canMic && !rec)
+                      ? Border.all(color: c.teal, width: 3)
+                      : null,
                   boxShadow: rec
                       ? [
                           BoxShadow(
@@ -7558,11 +7587,12 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                         ]
                       : const [],
                 ),
-                child: Icon(
-                  rec ? Icons.stop_rounded : Icons.mic,
-                  size: 32,
-                  color: Colors.white,
-                ),
+                child: rec
+                    ? const Icon(Icons.stop_rounded,
+                        size: 32, color: Colors.white)
+                    : Center(
+                        child: CallIconImage('mic', 48,
+                            opacity: canMic ? 1 : 0.45)),
               ),
             ),
             ),
@@ -7648,6 +7678,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                   _tr(context, 'دست‌آزاد', 'Hands-free'),
                   _handsFree,
                   (v) => setState(() => _handsFree = v),
+                  img: 'hands_free',
                 ),
                 // 🎯 چک کردنِ تلفظ: هم در تمرین و هم در تماسِ زنده (پیش‌فرض خاموش)
                 if (widget.onHint != null) ...[
@@ -7657,6 +7688,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                     _tr(context, 'چک کردنِ تلفظ', 'Check pronunciation'),
                     _checkPron,
                     (v) => setState(() => _checkPron = v),
+                    img: 'pron_check',
                   ),
                 ],
               ],

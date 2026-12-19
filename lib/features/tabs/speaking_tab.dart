@@ -41,6 +41,7 @@ import '../../core/practice/video_practice.dart' show VideoPractice;
 import '../../core/widgets/roman_line.dart' show RomanLine;
 import '../../core/widgets/sync_item_card.dart' show SyncItemCard;
 import 'speaking_call.dart';
+import '../../core/widgets/call_icon.dart';
 import 'history_dialogue_scope.dart';
 
 // ═══════════════════════════════════════════════════════════════════
@@ -3564,7 +3565,7 @@ Now respond to: "$sentence"
               height: 18,
               child: CircularProgressIndicator(
                   strokeWidth: 2.2, color: Colors.white))
-          : const Icon(Icons.videocam_rounded, size: 20),
+          : const CallIconBadge('practice_this', 28),
       label: Text(
         _practicePrep
             ? (fa ? 'در حال آماده‌سازی ترجمه…' : 'Preparing translation…')

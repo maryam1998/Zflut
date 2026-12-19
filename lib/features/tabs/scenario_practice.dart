@@ -16,6 +16,7 @@ import '../../core/translate/translation_service.dart' show TranslationService;
 import '../../core/theme/app_theme_colors.dart';
 import '../../core/utils/html_entities.dart';
 import 'speaking_call.dart';
+import '../../core/widgets/call_icon.dart';
 import '../../core/practice/video_practice.dart'
     show LiveDiscussButton, VideoPracticeRequest;
 
@@ -771,7 +772,7 @@ class _ScenarioPracticeSectionState
               height: 18,
               child: CircularProgressIndicator(
                   strokeWidth: 2.2, color: Colors.white))
-          : const Icon(Icons.videocam_rounded, size: 20),
+          : const CallIconBadge('practice_this', 28),
       label: Text(
         _prep
             ? (fa ? 'در حال آماده‌سازی ترجمه…' : 'Preparing translation…')
