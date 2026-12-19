@@ -9,6 +9,7 @@ import '../../../core/sync/cloud_sync.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../../../core/book/book_disk.dart';
 import '../../../core/theme/app_theme_colors.dart';
+import '../../../core/widgets/call_icon.dart' show SetIcon;
 
 // ═══════════════════════════════════════════════════════════════════
 // 🔒 وضعیتِ اکانت + دستگاه‌های متصل + «خروج از همه‌ی دستگاه‌ها» (با کدِ ایمیل)
@@ -341,7 +342,7 @@ class _DevicesSectionState extends ConsumerState<DevicesSection> {
         children: [
           Row(
             children: [
-              Icon(Icons.verified_user_outlined, size: 15, color: c.gold),
+              const SetIcon('account_status', size: 28),
               const SizedBox(width: 6),
               Text(_t('وضعیت اکانت', 'Account status'),
                   style: TextStyle(

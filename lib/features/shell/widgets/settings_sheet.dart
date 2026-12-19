@@ -24,6 +24,7 @@ import '../../../core/providers/text_prefs_provider.dart';
 import '../../../core/storage/local_storage.dart' show sharedPrefsProvider;
 import '../../../core/sync/cloud_sync.dart';
 import '../../../core/theme/app_theme_colors.dart';
+import '../../../core/widgets/call_icon.dart' show SetIcon;
 import '../../../core/widgets/color_palette_dialog.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../../tabs/_hope_panel.dart' show uiContentDirection;
@@ -171,22 +172,26 @@ const double _kGapSection = 16;
 class _SectionTitle extends StatelessWidget {
   final IconData? icon;
   final String? emoji;
+  final String? img; // 🖼 آیکون تصویری (assets/icons/set_<img>.webp)
   final String label;
 
-  const _SectionTitle({this.icon, this.emoji, required this.label});
+  const _SectionTitle({this.icon, this.emoji, this.img, required this.label});
 
   @override
   Widget build(BuildContext context) {
     final c = context.appColors;
     return Row(
       children: [
-        if (icon != null) ...[
+        if (img != null) ...[
+          SetIcon(img!, size: 26),
+          const SizedBox(width: 8),
+        ] else if (icon != null) ...[
           Icon(icon, size: 14, color: c.inkSoft),
           const SizedBox(width: 6),
         ],
         Flexible(
           child: Text(
-            emoji != null ? '$emoji $label' : label,
+            (emoji != null && img == null) ? '$emoji $label' : label,
             style: TextStyle(
               color: c.inkSoft,
               fontSize: 12,
@@ -390,7 +395,7 @@ class _AccountSection extends ConsumerWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.logout, size: 14, color: c.rose),
+                const SetIcon('logout', size: 24),
                 const SizedBox(width: 8),
                 Text(L.settings_logout,
                     style: TextStyle(color: c.rose, fontSize: 12)),
@@ -423,7 +428,7 @@ class _LanguageSection extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _SectionTitle(
-            icon: Icons.language, label: context.l10n.settings_language_title),
+            img: 'ui_language', label: context.l10n.settings_language_title),
         const SizedBox(height: _kGapAfterTitle),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
@@ -472,8 +477,7 @@ class _ThemeSection extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _SectionTitle(
-            icon: Icons.palette_outlined,
-            label: context.l10n.settings_theme_title),
+            img: 'theme', label: context.l10n.settings_theme_title),
         const SizedBox(height: _kGapAfterTitle),
         Wrap(
           spacing: 4,
@@ -506,7 +510,7 @@ class _FontSection extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _SectionTitle(
-            icon: Icons.text_fields, label: context.l10n.settings_font_title),
+            img: 'font', label: context.l10n.settings_font_title),
         const SizedBox(height: _kGapAfterTitle),
         Wrap(
           spacing: 8,
@@ -642,7 +646,7 @@ class _TargetTextSection extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _SectionTitle(
-            icon: Icons.text_fields, label: L.settings_target_font_size),
+            img: 'font', label: L.settings_target_font_size),
         const SizedBox(height: _kGapAfterTitle),
         Row(
           children: [
@@ -720,8 +724,7 @@ class _TargetTextSection extends ConsumerWidget {
           children: [
             Expanded(
               child: _SectionTitle(
-                  icon: Icons.format_line_spacing,
-                  label: L.settings_spacing_title),
+                  img: 'spacing', label: L.settings_spacing_title),
             ),
             TextButton(
               onPressed: notifier.resetGaps,
@@ -854,7 +857,7 @@ class _CalendarSection extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _SectionTitle(emoji: '📅', label: L.settings_calendar_title),
+        _SectionTitle(img: 'calendar', label: L.settings_calendar_title),
         const SizedBox(height: _kGapAfterTitle),
         Wrap(
           spacing: 8,
@@ -890,7 +893,7 @@ class _MascotSection extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _SectionTitle(label: L.settings_mascot_walking_title),
+        _SectionTitle(img: 'mascot', label: L.settings_mascot_walking_title),
         const SizedBox(height: _kGapAfterTitle),
         Row(
           children: [
@@ -928,10 +931,21 @@ class _MascotSection extends ConsumerWidget {
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: c.cardBorder),
               ),
-              child: Text(
-                '↺ ${L.settings_mascot_reset_button}',
-                style: TextStyle(
-                    color: c.ink, fontSize: 12.5, fontWeight: FontWeight.w700),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const SetIcon('mascot_reset', size: 26),
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Text(
+                      L.settings_mascot_reset_button,
+                      style: TextStyle(
+                          color: c.ink,
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -970,7 +984,8 @@ class _HighlightSection extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _SectionTitle(label: context.l10n.settings_highlight_color_title),
+        _SectionTitle(
+            img: 'highlight', label: context.l10n.settings_highlight_color_title),
         const SizedBox(height: _kGapAfterTitle),
         Wrap(
           spacing: 4,
@@ -1477,12 +1492,20 @@ class _FloatingBubbleSectionState
               children: [
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),
+                  child: Row(
+                    children: [
+                      const SetIcon('bubble_buttons', size: 28),
+                      const SizedBox(width: 8),
+                      Flexible(
                   child: Text(
-                    '🫧 ${L.settings_floating_title}',
+                    L.settings_floating_title,
                     style: TextStyle(
                         color: c.ink,
                         fontSize: 14,
                         fontWeight: FontWeight.w800),
+                  ),
+                      ),
+                    ],
                   ),
                 ),
                 // سه دکمه‌ی نوع: grid ۳ ستون، gap 6، padding 7×4
@@ -1620,6 +1643,7 @@ class _FloatingBubbleSectionState
                       ],
                       if (showLive) ...[
                         _BubbleButton(
+                          img: 'live_translate',
                           emoji: '🎙',
                           label: liveRunning
                               ? L.settings_stop
@@ -1628,6 +1652,7 @@ class _FloatingBubbleSectionState
                           onTap: _toggleLive,
                         ),
                         _BubbleButton(
+                          img: 'yt_subtitles',
                           emoji: '▶️',
                           label: L.settings_youtube_start,
                           busy: _busy,
@@ -1769,6 +1794,7 @@ class _KindChip extends StatelessWidget {
 class _BubbleButton extends StatelessWidget {
   final String label;
   final String? emoji;
+  final String? img; // 🖼 آیکون تصویری (set_<img>.webp)
   final bool busy;
   final VoidCallback onTap;
 
@@ -1777,6 +1803,7 @@ class _BubbleButton extends StatelessWidget {
     required this.busy,
     required this.onTap,
     this.emoji,
+    this.img,
   });
 
   @override
@@ -1799,7 +1826,10 @@ class _BubbleButton extends StatelessWidget {
             ),
             child: Row(
               children: [
-                if (emoji != null) ...[
+                if (img != null) ...[
+                  SetIcon(img!, size: 28),
+                  const SizedBox(width: 8),
+                ] else if (emoji != null) ...[
                   Text(emoji!, style: const TextStyle(fontSize: 16)),
                   const SizedBox(width: 8),
                 ],
@@ -1826,8 +1856,9 @@ class _BubbleButton extends StatelessWidget {
 class _PlainButton extends StatelessWidget {
   final String label;
   final VoidCallback? onTap;
+  final String? img; // 🖼 آیکون تصویری (set_<img>.webp)
 
-  const _PlainButton({required this.label, required this.onTap});
+  const _PlainButton({required this.label, required this.onTap, this.img});
 
   @override
   Widget build(BuildContext context) {
@@ -1842,14 +1873,31 @@ class _PlainButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: c.cardBorder),
         ),
-        child: Text(
-          label,
-          style: TextStyle(
-            color: c.ink,
-            fontSize: 12.5,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
+        child: img == null
+            ? Text(
+                label,
+                style: TextStyle(
+                  color: c.ink,
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w700,
+                ),
+              )
+            : Row(
+                children: [
+                  SetIcon(img!, size: 28),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      label,
+                      style: TextStyle(
+                        color: c.ink,
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
       ),
     );
   }
@@ -2039,7 +2087,7 @@ class _SpeechEngineSectionState extends ConsumerState<_SpeechEngineSection> {
         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 2),
         child: Row(
           children: [
-            Icon(Icons.inventory_2_outlined, size: 18, color: c.inkSoft),
+            const SetIcon('offline_packs', size: 30),
             const SizedBox(width: 8),
             Expanded(
               child: Column(
@@ -2087,9 +2135,19 @@ class _SpeechEngineSectionState extends ConsumerState<_SpeechEngineSection> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(L.settings_stt_title,
-              style: TextStyle(
-                  color: c.ink, fontSize: 13, fontWeight: FontWeight.w700)),
+          Row(
+            children: [
+              const SetIcon('stt_engine', size: 28),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(L.settings_stt_title,
+                    style: TextStyle(
+                        color: c.ink,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700)),
+              ),
+            ],
+          ),
           const SizedBox(height: 8),
           Container(
             padding: const EdgeInsets.all(3),
@@ -2204,7 +2262,7 @@ class _VoiceEngineSectionState extends ConsumerState<_VoiceEngineSection> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _SectionTitle(emoji: '🔈', label: L.settings_voice_engine_title),
+          _SectionTitle(img: 'tts_voice', label: L.settings_voice_engine_title),
           const SizedBox(height: 6),
           Row(
             children: [
@@ -2380,9 +2438,10 @@ class _OfflineTtsSectionState extends State<_OfflineTtsSection> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _PlainButton(
+            img: 'download_voices',
             label: _allRunning
                 ? '⏹ ${L.settings_tts_stop_all(n)}'
-                : '📥 ${L.settings_tts_download_all(n)}',
+                : L.settings_tts_download_all(n),
             onTap: _downloadAll,
           ),
           // هدرِ کرکره‌ای: بزن تا لیستِ دانلودِ زبان‌ها باز/جمع شود
@@ -2579,12 +2638,17 @@ class _ReadTransFgSectionState extends ConsumerState<_ReadTransFgSection> {
       required String hint,
       required bool value,
       required ValueChanged<bool> onChanged,
+      String? img,
       bool enabled = true}) {
     final c = context.appColors;
     return Opacity(
       opacity: enabled ? 1 : 0.45,
       child: Row(
         children: [
+          if (img != null) ...[
+            SetIcon(img, size: 28),
+            const SizedBox(width: 8),
+          ],
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -2670,6 +2734,7 @@ class _ReadTransFgSectionState extends ConsumerState<_ReadTransFgSection> {
                 children: [
                   _subRow(
                     context,
+                    img: 'read_examples',
                     title: _s(context, 'exTitle'),
                     hint: _s(context, 'exHint'),
                     value: _ex,
@@ -2732,7 +2797,7 @@ class _AudioSyncSectionState extends ConsumerState<_AudioSyncSection> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _SectionTitle(emoji: '🎧', label: L.settings_sync_title),
+          _SectionTitle(img: 'sync_audio', label: L.settings_sync_title),
           const SizedBox(height: 6),
           _LabeledDrop(
             label: L.settings_quality,
@@ -2760,7 +2825,7 @@ class _AudioSyncSectionState extends ConsumerState<_AudioSyncSection> {
             alignment: AlignmentDirectional.centerStart,
             child: TextButton.icon(
               onPressed: () => OfflinePacksSheet.show(context),
-              icon: Icon(Icons.inventory_2_outlined, size: 16, color: c.ink),
+              icon: const SetIcon('offline_packs', size: 26),
               label: Text(L.packs_hub_title,
                   style: TextStyle(
                       color: c.ink,
@@ -2792,7 +2857,7 @@ class _OfflineWordsButton extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Icon(Icons.menu_book_outlined, size: 14, color: c.ink),
+            const SetIcon('offline_words', size: 28),
             const SizedBox(width: 8),
             Expanded(
               child: Text(
@@ -2889,7 +2954,7 @@ class _ReminderSectionState extends ConsumerState<_ReminderSection> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _SectionTitle(emoji: '🔔', label: tx[0]),
+        _SectionTitle(img: 'reminder', label: tx[0]),
         const SizedBox(height: _kGapAfterTitle),
         Wrap(
           spacing: 8,
@@ -2991,8 +3056,9 @@ class _ClearCacheRowState extends State<_ClearCacheRow> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(_done ? Icons.check_circle_outline : Icons.cleaning_services_outlined,
-              size: 14, color: c.inkSoft),
+          _done
+              ? Icon(Icons.check_circle_outline, size: 14, color: c.inkSoft)
+              : const SetIcon('clear_cache', size: 24),
           const SizedBox(width: 8),
           Text(
               _busy

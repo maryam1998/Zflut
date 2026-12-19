@@ -9,6 +9,7 @@ import '../../../core/providers/app_prefs_provider.dart';
 import '../../../core/providers/language_selection_provider.dart';
 import '../../../core/storage/local_storage.dart' show sharedPrefsProvider;
 import '../../../core/theme/app_theme_colors.dart';
+import '../../../core/widgets/call_icon.dart' show SetIcon;
 
 // ═══════════════════════════════════════════════════════════════════
 // تورِ معرفیِ برنامه (نورافکن + حلقه‌ی چشمک‌زن)
@@ -1891,7 +1892,7 @@ class TourReplayButton extends ConsumerWidget {
         padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       ),
-      icon: Icon(Icons.tips_and_updates_outlined, color: c.gold),
+      icon: const SetIcon('intro', size: 30),
       label: Text(label),
       onPressed: () {
         // 🎓 تورِ همان تبی که کاربر الان در آن است (قبل از بسته‌شدنِ تنظیمات می‌خوانیم)

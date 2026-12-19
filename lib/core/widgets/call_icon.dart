@@ -20,6 +20,15 @@ final Map<IconData, String> _byIcon = {
   Icons.headphones_rounded: 'auto_read',
   Icons.call_end: 'end_call',
   Icons.mic: 'mic',
+  // ⛶ تمام‌صفحه · ⇄ جابجایی نقش‌ها · ⏮/⏭ قبلی و بعدی
+  Icons.fullscreen_rounded: 'fullscreen',
+  Icons.fullscreen_exit_rounded: 'fullscreen',
+  Icons.swap_horiz_rounded: 'swap_roles',
+  Icons.swap_vert_rounded: 'swap_roles',
+  Icons.arrow_back_ios_new_rounded: 'prev',
+  Icons.skip_previous_rounded: 'prev',
+  Icons.arrow_forward_ios_rounded: 'next',
+  Icons.skip_next_rounded: 'next',
 };
 
 /// نامِ تصویرِ متناظرِ یک آیکونِ Material (null = تصویری ندارد).
@@ -61,6 +70,26 @@ class CallIconBadge extends StatelessWidget {
       padding: EdgeInsets.all(size * 0.08),
       decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
       child: CallIconImage(name, size * 0.84),
+    );
+  }
+}
+
+/// 🖼 آیکون‌های تصویریِ تنظیمات و بخش‌ها (assets/icons/set_*.webp).
+class SetIcon extends StatelessWidget {
+  final String name;
+  final double size;
+  const SetIcon(this.name, {super.key, this.size = 24});
+
+  @override
+  Widget build(BuildContext context) {
+    return Image.asset(
+      'assets/icons/set_$name.webp',
+      width: size,
+      height: size,
+      fit: BoxFit.contain,
+      cacheWidth: (size * 3).round(),
+      filterQuality: FilterQuality.medium,
+      errorBuilder: (_, __, ___) => SizedBox(width: size, height: size),
     );
   }
 }

@@ -5638,7 +5638,10 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
       required VoidCallback onTap,
     }) {
       final fg = enabled ? c.ink : c.inkSoft.withOpacity(0.5);
-      final ic = Icon(icon, size: 18, color: fg);
+      final navImg = callIconNameFor(icon);
+      final ic = navImg != null
+          ? CallIconImage(navImg, 24, opacity: enabled ? 1 : 0.4)
+          : Icon(icon, size: 18, color: fg);
       return Material(
         color: const Color(0xFFEFE9D6).withOpacity(enabled ? 1 : 0.5),
         borderRadius: BorderRadius.circular(22),
@@ -5647,7 +5650,9 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
           onTap: enabled ? onTap : null,
           child: Padding(
             // فقط فلش (جا برای ⇄ و 🌐 در همین ردیف)؛ برچسب به‌صورت Tooltip
-            padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 11),
+            padding: EdgeInsets.symmetric(
+                horizontal: navImg != null ? 11 : 13,
+                vertical: navImg != null ? 8 : 11),
             child: Tooltip(message: label, child: ic),
           ),
         ),

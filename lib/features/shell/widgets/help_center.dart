@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/providers/app_prefs_provider.dart';
 import '../../../core/theme/app_theme_colors.dart';
+import '../../../core/widgets/call_icon.dart' show SetIcon;
 
 // ═══════════════════════════════════════════════════════════════════
 // مرکز راهنما — دسته‌بندی + جستجو. متن‌ها فارسی/انگلیسی‌اند؛
@@ -267,7 +268,7 @@ class HelpCenterButton extends ConsumerWidget {
         padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       ),
-      icon: Icon(Icons.help_outline_rounded, color: c.gold),
+      icon: const SetIcon('help', size: 30),
       label: Text(fa ? 'راهنما' : 'Help center'),
       onPressed: () => Navigator.of(context, rootNavigator: true).push(
         MaterialPageRoute<void>(
