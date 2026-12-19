@@ -424,9 +424,10 @@ class _EduChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.appColors;
-    final fill = active ? c.gold : color.withOpacity(0.14);
-    final border = active ? c.gold : color;
-    final text = active ? c.headerTo : color;
+    // پیش‌فرض سفید؛ با انتخاب، رنگِ همان سطح (مثلِ چیپ‌های تبِ دروس)
+    final fill = active ? color.withOpacity(0.16) : c.surface;
+    final border = active ? color : c.cardBorder;
+    final text = active ? c.ink : c.inkSoft;
     return GestureDetector(
       onTap: onTap,
       child: AnimatedContainer(
@@ -436,7 +437,7 @@ class _EduChip extends StatelessWidget {
         decoration: BoxDecoration(
           color: fill,
           borderRadius: BorderRadius.circular(999),
-          border: Border.all(color: border, width: 1.1),
+          border: Border.all(color: border, width: active ? 1.4 : 1),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -448,7 +449,7 @@ class _EduChip extends StatelessWidget {
                   filterQuality: FilterQuality.medium,
                   cacheWidth: 96)
             else
-              Icon(icon, size: 15, color: text),
+              Icon(icon, size: 15, color: active ? color : c.inkSoft),
             const SizedBox(width: 6),
             Text(
               label,
