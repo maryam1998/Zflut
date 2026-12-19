@@ -772,7 +772,7 @@ class _ScenarioPracticeSectionState
               height: 18,
               child: CircularProgressIndicator(
                   strokeWidth: 2.2, color: Colors.white))
-          : const CallIconBadge('practice_this', 28),
+          : const Icon(Icons.videocam_rounded, size: 22),
       label: Text(
         _prep
             ? (fa ? 'در حال آماده‌سازی ترجمه…' : 'Preparing translation…')

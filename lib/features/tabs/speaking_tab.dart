@@ -3567,7 +3567,7 @@ Now respond to: "$sentence"
               height: 18,
               child: CircularProgressIndicator(
                   strokeWidth: 2.2, color: Colors.white))
-          : const CallIconBadge('practice_this', 28),
+          : const Icon(Icons.videocam_rounded, size: 22),
       label: Text(
         _practicePrep
             ? (fa ? 'در حال آماده‌سازی ترجمه…' : 'Preparing translation…')

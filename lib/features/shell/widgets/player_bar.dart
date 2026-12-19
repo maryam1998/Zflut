@@ -728,7 +728,7 @@ class _SpeedControl extends ConsumerWidget {
 
     return Row(
       children: [
-        const CallIconImage('speed', 24),
+        Icon(Icons.speed, size: 24, color: c.inkSoft),
         const SizedBox(width: 4),
         _MiniBtn(label: '−', enabled: rate > 0.25, onTap: () => step(-0.1)),
         Expanded(
@@ -1289,7 +1289,7 @@ class _UserSpeedControl extends StatelessWidget {
         ua.setRate((((rate + d) * 10).round() / 10).clamp(0.5, 2.0));
     return Row(
       children: [
-        const CallIconImage('speed', 24),
+        Icon(Icons.speed, size: 24, color: c.inkSoft),
         const SizedBox(width: 4),
         _MiniBtn(label: '−', enabled: rate > 0.5, onTap: () => step(-0.1)),
         Expanded(

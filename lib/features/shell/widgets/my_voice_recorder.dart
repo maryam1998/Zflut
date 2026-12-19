@@ -12,7 +12,6 @@ import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
 
 import '../../../core/theme/app_theme_colors.dart';
-import '../../../core/widgets/call_icon.dart';
 
 class MyVoiceRecorder extends StatefulWidget {
   const MyVoiceRecorder({super.key});
@@ -127,7 +126,7 @@ class _MyVoiceRecorderState extends State<MyVoiceRecorder> {
   }
 
   Widget _btn(IconData icon, Color color, VoidCallback onTap,
-      {String? tip, String? img}) {
+      {String? tip}) {
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(24),
@@ -135,9 +134,7 @@ class _MyVoiceRecorderState extends State<MyVoiceRecorder> {
         message: tip ?? '',
         child: Padding(
           padding: const EdgeInsets.all(8),
-          child: img != null
-              ? CallIconImage(img, 30)
-              : Icon(icon, size: 22, color: color),
+          child: Icon(icon, size: 22, color: color),
         ),
       ),
     );
@@ -162,10 +159,9 @@ class _MyVoiceRecorderState extends State<MyVoiceRecorder> {
           _btn(Icons.close, c.inkSoft, _delete, tip: 'پاک کردنِ ضبط'),
         ],
         _btn(
-          _recording ? Icons.stop_circle : Icons.mic_none_outlined,
+          _recording ? Icons.stop_circle : Icons.mic,
           c.rose,
           _recording ? _stop : _start,
-          img: _recording ? null : 'record',
           tip: _recording ? 'توقفِ ضبط' : 'ضبطِ صدای من',
         ),
       ],
