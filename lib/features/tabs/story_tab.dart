@@ -3916,11 +3916,21 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     for (final k in keys.values) {
       counts[k] = (counts[k] ?? 0) + 1;
     }
-    final openTopic =
-        !flat && counts.containsKey(_libTopic) ? _libTopic : null;
-    final listed = flat
+    // «همه» = همه‌ی داستان‌ها بدونِ دسته‌بندی
+    final allOpen = !flat && _libTopic == kTopicAllKey && shown.isNotEmpty;
+    final openTopic = allOpen
+        ? kTopicAllKey
+        : (!flat && counts.containsKey(_libTopic) ? _libTopic : null);
+    final listed = (flat || allOpen)
         ? shown
         : [for (final s in shown) if (keys[s.id] == openTopic) s];
+    // 🕒 جدیدترین‌ها بالا: آخرین زمانِ افزوده‌شدنِ هر کارت
+    final topicRecent = <String, DateTime>{};
+    for (final s in shown) {
+      final k = keys[s.id]!;
+      final cur = topicRecent[k];
+      if (cur == null || s.createdAt.isAfter(cur)) topicRecent[k] = s.createdAt;
+    }
     final ui = Localizations.localeOf(context).languageCode;
     final kindChips = _kindChips(c, ui);
     final gridShown = stories.isNotEmpty &&
@@ -4020,6 +4030,8 @@ class _StoryTabState extends ConsumerState<StoryTab> {
                     ),
               ],
           },
+          recent: topicRecent,
+          onOpenAll: () => setState(() => _libTopic = kTopicAllKey),
           onOpen: (k) => setState(() => _libTopic = k),
         )
       else ...[
@@ -4033,7 +4045,9 @@ class _StoryTabState extends ConsumerState<StoryTab> {
               }),
               icon: const Icon(Icons.arrow_back, size: 18),
               label: Text(
-                  '${storyCardInfo(openTopic).emoji} ${storyCardInfo(openTopic).label(ui)} (${listed.length})'),
+                  openTopic == kTopicAllKey
+                      ? '🗂️ ${context.l10n.review_filter_all} (${listed.length})'
+                      : '${storyCardInfo(openTopic).emoji} ${storyCardInfo(openTopic).label(ui)} (${listed.length})'),
             ),
           ),
         // ⚡ هر کارت یک فرزندِ جدا در لیستِ اسکرول است و فقط وقتی روی صفحه می‌آید ساخته
@@ -4171,7 +4185,9 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     _libPut(next);
     // داستان همراهِ کارتِ تازه‌اش باز می‌ماند
     setState(() {
-      if (_libTopic != null) _libTopic = storyCardKey(next);
+      if (_libTopic != null && _libTopic != kTopicAllKey) {
+        _libTopic = storyCardKey(next);
+      }
     });
   }
 

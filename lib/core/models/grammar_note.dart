@@ -32,6 +32,13 @@ class GrammarNote {
   /// موضوعی که کاربر خودش برای کارتِ موضوعی انتخاب کرده (خالی = خودکار)
   final String topic;
 
+  /// آخرین ویرایش (پرسشِ تازه، تغییرِ موضوع…)؛ null = فقط ذخیره شده
+  final DateTime? updatedAt;
+
+  /// آخرین زمانِ افزوده/ویرایش — برای چیدنِ جدیدترین‌ها بالا
+  DateTime get lastChange =>
+      (updatedAt != null && updatedAt!.isAfter(savedAt)) ? updatedAt! : savedAt;
+
   const GrammarNote({
     required this.id,
     required this.word,
@@ -41,9 +48,14 @@ class GrammarNote {
     required this.savedAt,
     this.thread = const <GrammarThreadItem>[],
     this.topic = '',
+    this.updatedAt,
   });
 
-  GrammarNote copyWith({List<GrammarThreadItem>? thread, String? topic}) =>
+  GrammarNote copyWith({
+    List<GrammarThreadItem>? thread,
+    String? topic,
+    DateTime? updatedAt,
+  }) =>
       GrammarNote(
         id: id,
         word: word,
@@ -53,6 +65,7 @@ class GrammarNote {
         savedAt: savedAt,
         thread: thread ?? this.thread,
         topic: topic ?? this.topic,
+        updatedAt: updatedAt ?? this.updatedAt,
       );
 
   Map<String, dynamic> toJson() => {
@@ -64,6 +77,7 @@ class GrammarNote {
         'savedAt': savedAt.toIso8601String(),
         'thread': thread.map((t) => t.toJson()).toList(),
         if (topic.isNotEmpty) 'topic': topic,
+        if (updatedAt != null) 'updatedAt': updatedAt!.toIso8601String(),
       };
 
   factory GrammarNote.fromJson(Map<String, dynamic> json) => GrammarNote(
@@ -74,6 +88,7 @@ class GrammarNote {
         langCode: json['langCode'],
         savedAt: DateTime.parse(json['savedAt']),
         topic: (json['topic'] ?? '').toString(),
+        updatedAt: DateTime.tryParse((json['updatedAt'] ?? '').toString()),
         thread: (json['thread'] is List)
             ? (json['thread'] as List)
                 .whereType<Map>()

@@ -261,10 +261,30 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
     for (final k in keys.values) {
       topicCounts[k] = (topicCounts[k] ?? 0) + 1;
     }
-    final topic = topicCounts.containsKey(_topic) ? _topic : null;
+    // «همه» = همه‌ی یادداشت‌های این زبان بدونِ دسته‌بندی
+    final topic = (lang != null && _topic == kTopicAllKey && keys.isNotEmpty)
+        ? kTopicAllKey
+        : (topicCounts.containsKey(_topic) ? _topic : null);
     final listed = topic == null
         ? const <GrammarNote>[]
-        : [for (final n in notes) if (keys[n.id] == topic) n];
+        : topic == kTopicAllKey
+            ? [for (final n in notes) if (keys.containsKey(n.id)) n]
+            : [for (final n in notes) if (keys[n.id] == topic) n];
+    // 🕒 آخرین افزوده/ویرایشِ هر زبان و هر موضوع (برای چیدنِ جدیدترین‌ها بالا)
+    final langRecent = <String, DateTime>{};
+    for (final n in notes) {
+      final t = n.lastChange;
+      final cur = langRecent[n.langCode];
+      if (cur == null || t.isAfter(cur)) langRecent[n.langCode] = t;
+    }
+    final topicRecent = <String, DateTime>{};
+    for (final n in notes) {
+      final k = keys[n.id];
+      if (k == null) continue;
+      final t = n.lastChange;
+      final cur = topicRecent[k];
+      if (cur == null || t.isAfter(cur)) topicRecent[k] = t;
+    }
     StoryCardInfo langInfo(String code) {
       final name = langDisplayName(context, code);
       return StoryCardInfo('🌐', name, name, 0xFF1B8578);
@@ -302,7 +322,7 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
               icon: const Icon(Icons.arrow_back, size: 18),
               label: Text(topic == null
                   ? langDisplayName(context, lang)
-                  : '${langDisplayName(context, lang)} › ${grammarCardInfo(topic).label(ui)}'),
+                  : '${langDisplayName(context, lang)} › ${topic == kTopicAllKey ? context.l10n.review_filter_all : grammarCardInfo(topic).label(ui)}'),
             ),
           ),
         if (notes.isNotEmpty && lang == null)
@@ -317,6 +337,7 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
                 ],
             },
             info: langInfo,
+            recent: langRecent,
             order: (k) => langCounts.keys.toList().indexOf(k),
             onOpen: (k) => setState(() => _lang = k),
           ),
@@ -333,6 +354,11 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
             },
             info: grammarCardInfo,
             order: grammarCardOrder,
+            recent: topicRecent,
+            onOpenAll: () => setState(() {
+              _topic = kTopicAllKey;
+              _shownCards = _kCardPage;
+            }),
             onOpen: (k) => setState(() {
               _topic = k;
               _shownCards = _kCardPage;
@@ -468,7 +494,7 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
                     onTap: () {
                       if (!_selectMode && _expanded != n.id) {
                         markTopicItemRead(ref, 'grammar', n.id,
-                            [n.langCode, '${n.langCode}/$topic']);
+                            [n.langCode, '${n.langCode}/${keys[n.id] ?? topic}']);
                       }
                       setState(() {
                         if (_selectMode) {

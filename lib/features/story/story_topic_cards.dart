@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../app.dart' show AppL10nX;
 import '../../core/constants/topic_images.dart';
 import '../../core/providers/card_view_provider.dart';
 import '../../core/providers/read_ids_provider.dart';
@@ -14,6 +15,9 @@ import 'story_topic.dart';
 
 /// یک آیتمِ داخلِ کارت (داستان / یادداشت / گفتگو) و تعدادِ جمله‌هایش.
 typedef TopicItem = ({String id, int sentences});
+
+/// کلیدِ ویژه‌ی کارتِ «همه» (همه‌ی آیتم‌ها بدونِ دسته‌بندی)
+const String kTopicAllKey = '__all__';
 
 /// آیتم‌های خوانده‌شده و کارت‌های تیک‌خورده (مثلِ conv-scenarios / conv-topics)
 String _seenList(String scope) => 'tc-$scope-seen';
@@ -156,6 +160,14 @@ class TopicCardGrid extends ConsumerWidget {
   /// ویجتِ اختیاری (مثلاً چیپ‌های فیلتر) کنارِ آیکونِ نمای کارت‌ها
   final Widget? toolbar;
 
+  /// آخرین زمانِ افزوده/ویرایشِ هر کارت؛ اگر داده شود کارت‌ها جدیدترین‌اول چیده می‌شوند
+  /// (تا کاربر بفهمد چیزِ تازه را کجا گذاشته).
+  final Map<String, DateTime>? recent;
+
+  /// اگر داده شود، اولین کارت «همه» است و با لمسش این تابع صدا زده می‌شود
+  /// (نمایشِ همه‌ی آیتم‌ها بدونِ دسته‌بندی).
+  final VoidCallback? onOpenAll;
+
   const TopicCardGrid({
     super.key,
     required this.scope,
@@ -166,6 +178,8 @@ class TopicCardGrid extends ConsumerWidget {
     this.cardId = _same,
     this.fallbackIcon,
     this.toolbar,
+    this.recent,
+    this.onOpenAll,
   });
 
   static String _same(String k) => k;
@@ -179,7 +193,27 @@ class TopicCardGrid extends ConsumerWidget {
     final ticked = ref.watch(readIdsProvider(_cardList(scope)));
     final cards = ref.read(readIdsProvider(_cardList(scope)).notifier);
     final keys = groups.keys.toList()
-      ..sort((a, b) => order(a).compareTo(order(b)));
+      ..sort((a, b) {
+        final r = recent;
+        if (r != null) {
+          final ta = r[a];
+          final tb = r[b];
+          if (ta != null && tb != null) {
+            final d = tb.compareTo(ta); // جدیدتر اول
+            if (d != 0) return d;
+          } else if (ta != null) {
+            return -1;
+          } else if (tb != null) {
+            return 1;
+          }
+        }
+        return order(a).compareTo(order(b));
+      });
+    final hasAll = onOpenAll != null && keys.isNotEmpty;
+    if (hasAll) keys.insert(0, kTopicAllKey);
+    final allItems = hasAll
+        ? [for (final l in groups.values) ...l]
+        : const <TopicItem>[];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -216,14 +250,22 @@ class TopicCardGrid extends ConsumerWidget {
           itemCount: keys.length,
           itemBuilder: (_, i) {
             final k = keys[i];
-            final items = groups[k]!;
-            final data = info(k);
-            final icon = _kIcons[k] ?? fallbackIcon ?? Icons.label_rounded;
-            final img = (scope == 'story' || scope == 'chat')
-                ? storyTopicImageFor(k)
-                : (scope == 'grammar' ? grammarTopicImageFor(k) : null);
+            final isAll = k == kTopicAllKey;
+            final items = isAll ? allItems : groups[k]!;
+            final data = isAll
+                ? StoryCardInfo('🗂️', context.l10n.review_filter_all,
+                    context.l10n.review_filter_all, 0xFF1B8578)
+                : info(k);
+            final icon = isAll
+                ? Icons.apps_rounded
+                : (_kIcons[k] ?? fallbackIcon ?? Icons.label_rounded);
+            final img = isAll
+                ? null
+                : ((scope == 'story' || scope == 'chat')
+                    ? storyTopicImageFor(k)
+                    : (scope == 'grammar' ? grammarTopicImageFor(k) : null));
             final color = Color(data.color);
-            final isRead = ticked.contains(cardId(k));
+            final isRead = !isAll && ticked.contains(cardId(k));
             final sentences = items.fold<int>(0, (n, e) => n + e.sentences);
             final done = items.where((e) => seen.contains(e.id)).length;
             final double? frac = done > 0 ? done / items.length : null;
@@ -249,10 +291,12 @@ class TopicCardGrid extends ConsumerWidget {
             final iconBg = isRead
                 ? c.surface.withOpacity(0.7)
                 : color.withOpacity(0.14);
-            final tick = GestureDetector(
-              onTap: () => cards.toggle(cardId(k)),
-              child: _Tick(on: isRead, size: listMode ? 22 : 20),
-            );
+            final tick = isAll
+                ? null
+                : GestureDetector(
+                    onTap: () => cards.toggle(cardId(k)),
+                    child: _Tick(on: isRead, size: listMode ? 22 : 20),
+                  );
 
             if (listMode) {
               return TopicRowCard(
@@ -267,11 +311,11 @@ class TopicCardGrid extends ConsumerWidget {
                 progressPct: pct,
                 progressColor: progColor,
                 badge: tick,
-                onTap: () => onOpen(k),
+                onTap: () => isAll ? onOpenAll!() : onOpen(k),
               );
             }
             return GestureDetector(
-              onTap: () => onOpen(k),
+              onTap: () => isAll ? onOpenAll!() : onOpen(k),
               child: Stack(
                 children: [
                   Positioned.fill(
@@ -352,7 +396,7 @@ class TopicCardGrid extends ConsumerWidget {
                       ),
                     ),
                   ),
-                  Positioned(top: 4, right: 4, child: tick),
+                  if (tick != null) Positioned(top: 4, right: 4, child: tick),
                 ],
               ),
             );
