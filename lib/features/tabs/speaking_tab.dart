@@ -1105,7 +1105,6 @@ class _HistoryListState extends ConsumerState<_HistoryList> {
                 alignment: AlignmentDirectional.centerEnd,
                 child: HopeTextAction(
                   icon: Icons.checklist_rounded,
-                  img: 'select_delete',
                   label: context.l10n.grammar_select_delete,
                   color: c.rose,
                   onTap: () => setState(() => _selectMode = true),
@@ -3896,14 +3895,12 @@ Now respond to: "$sentence"
                   if (hasReal && !_selectMode && !_loading && !_practiceMode)
                     _ToolChip(
                       icon: Icons.checklist_rounded,
-                      img: 'select_delete',
                       label: context.l10n.grammar_select_delete,
                       color: c.rose,
                       onTap: () => _enterSelect(),
                     ),
                   if (!_embedded && !_callMode)
                     _ToolChip(
-                      img: 'auto_read',
                       icon: _autoReadOn
                           ? Icons.volume_up_rounded
                           : Icons.volume_off_rounded,
@@ -3918,7 +3915,6 @@ Now respond to: "$sentence"
                   if (!_embedded && _messages.isNotEmpty)
                     _ToolChip(
                       icon: Icons.delete_outline_rounded,
-                      img: 'clear_chat',
                       label: context.l10n.speaking_clear_chat,
                       color: c.rose,
                       onTap: _clearChat,

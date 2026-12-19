@@ -3860,6 +3860,12 @@ class _StoryTabState extends ConsumerState<StoryTab> {
       ('story', '📖', fa ? 'داستان' : 'Story'),
       ('text', '📝', fa ? 'متن' : 'Text'),
     ];
+    // 🖼 آیکونِ آمادهٔ هر نوع
+    const kindImg = {
+      'video': 'assets/icons/topic_src_video.png',
+      'story': 'assets/icons/story_create.png',
+      'text': 'assets/icons/topic_p_texts.png',
+    };
     return SizedBox(
       height: 40,
       child: ListView(
@@ -3880,13 +3886,26 @@ class _StoryTabState extends ConsumerState<StoryTab> {
                         color: _libKind == it.$1 ? c.gold : c.cardBorder),
                     borderRadius: BorderRadius.circular(20),
                   ),
-                  child: Text(
-                    '${it.$2} ${it.$3}',
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      color: _libKind == it.$1 ? Colors.white : c.ink,
-                    ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Image.asset(
+                        kindImg[it.$1]!,
+                        width: 28,
+                        height: 28,
+                        fit: BoxFit.contain,
+                        errorBuilder: (_, __, ___) => Text(it.$2),
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        it.$3,
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          color: _libKind == it.$1 ? Colors.white : c.ink,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
