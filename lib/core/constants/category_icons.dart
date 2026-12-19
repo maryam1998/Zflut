@@ -223,3 +223,15 @@ TopicVisual categoryVisual(String list, String key) {
   final m = list == 'slang' ? _slang : (list == 'vocab' ? _vocab : _dict);
   return m[key] ?? const TopicVisual(Icons.category_rounded, _teal);
 }
+
+/// 🖼 تصویرِ اختصاصیِ دسته‌های «دیکشنری من» (کلیدِ kDictTopics؛ null = کارتِ «همه»).
+/// برای کلیدی که تصویر ندارد null برمی‌گردد و همان آیکونِ قبلی نشان داده می‌شود.
+String? dictCategoryImageFor(String? key) {
+  const known = {
+    'food', 'home', 'family', 'feelings', 'people', 'health', 'work', //
+    'shopping', 'school', 'travel', 'nature', 'tech', 'leisure', 'time',
+    'talk', 'actions', 'situations', 'society', 'other',
+  };
+  if (key == null) return 'assets/icons/dict_all.png';
+  return known.contains(key) ? 'assets/icons/dict_$key.png' : null;
+}

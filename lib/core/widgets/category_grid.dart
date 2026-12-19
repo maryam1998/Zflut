@@ -5,6 +5,7 @@ import '../constants/category_icons.dart';
 import '../providers/card_view_provider.dart';
 import '../utils/num_format.dart';
 import 'topic_row_card.dart';
+import '../constants/topic_images.dart' show TopicImage;
 import '../constants/topic_icons.dart' show TopicVisual, badgeBgColor;
 import '../theme/app_theme_colors.dart';
 import '../usage/pro_i18n.dart';
@@ -93,6 +94,9 @@ class CategoryGrid extends StatelessWidget {
   /// ✅ اختیاری: کلیدِ دسته‌های «خوانده‌شده». اگر داده شود، روی هر کارت دایره‌ی علامت نشان داده می‌شود.
   final Set<String>? readKeys;
   final ValueChanged<String>? onToggleRead;
+
+  /// 🖼 اختیاری: تصویرِ اختصاصیِ هر دسته (کلید null = کارتِ «همه»). null برگردد ← همان آیکونِ قبلی.
+  final String? Function(String? key)? imageFor;
   const CategoryGrid({
     super.key,
     required this.list,
@@ -101,6 +105,7 @@ class CategoryGrid extends StatelessWidget {
     this.bottomPadding = 90,
     this.readKeys,
     this.onToggleRead,
+    this.imageFor,
   });
 
   @override
@@ -130,6 +135,7 @@ class CategoryGrid extends StatelessWidget {
           final it = items[i];
           return _CategoryCard(
             listMode: listMode,
+            imageAsset: imageFor?.call(it.key),
             item: it,
             visual: it.key == null
                 ? kAllCategoriesVisual
@@ -150,6 +156,7 @@ class CategoryGrid extends StatelessWidget {
 
 class _CategoryCard extends StatelessWidget {
   final bool listMode;
+  final String? imageAsset;
   final CategoryItem item;
   final TopicVisual visual;
   final VoidCallback onTap;
@@ -158,6 +165,7 @@ class _CategoryCard extends StatelessWidget {
   final VoidCallback? onToggleRead;
   const _CategoryCard({
     this.listMode = false,
+    this.imageAsset,
     required this.item,
     required this.visual,
     required this.onTap,
@@ -240,6 +248,7 @@ class _CategoryCard extends StatelessWidget {
         iconColor: fullyLocked ? color.withOpacity(0.8) : color,
         iconBg: fullyLocked ? c.gold.withOpacity(0.14) : badgeBgColor(color),
         title: item.label,
+        imageAsset: imageAsset,
         footer: footer,
         progress: progress?.$1,
         progressPct: progress?.$2 ?? 0,
@@ -290,20 +299,28 @@ class _CategoryCard extends StatelessWidget {
               decoration: deco,
               child: Column(
                 children: [
-                  Container(
-                    width: 46,
-                    height: 46,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: fullyLocked
-                          ? c.gold.withOpacity(0.14)
-                          : badgeBgColor(color),
+                  if (imageAsset != null)
+                    TopicImage(
+                      asset: imageAsset!,
+                      size: 48,
+                      fallbackIcon: icon,
+                      fallbackColor: color,
+                    )
+                  else
+                    Container(
+                      width: 46,
+                      height: 46,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: fullyLocked
+                            ? c.gold.withOpacity(0.14)
+                            : badgeBgColor(color),
+                      ),
+                      alignment: Alignment.center,
+                      child: Icon(icon,
+                          size: 24,
+                          color: fullyLocked ? color.withOpacity(0.8) : color),
                     ),
-                    alignment: Alignment.center,
-                    child: Icon(icon,
-                        size: 24,
-                        color: fullyLocked ? color.withOpacity(0.8) : color),
-                  ),
                   const SizedBox(height: 8),
                   Expanded(
                     child: Align(
@@ -468,12 +485,16 @@ class CategoryBackBar extends StatelessWidget {
   final String? categoryKey;
   final String label;
   final VoidCallback onBack;
+
+  /// 🖼 اختیاری: تصویرِ دسته (به‌جای آیکونِ گرد) کنارِ نامِ دسته‌ی بازشده
+  final String? imageAsset;
   const CategoryBackBar({
     super.key,
     required this.list,
     required this.categoryKey,
     required this.label,
     required this.onBack,
+    this.imageAsset,
   });
 
   @override
@@ -506,16 +527,24 @@ class CategoryBackBar extends StatelessWidget {
             ),
           ),
           const Spacer(),
-          Container(
-            width: 28,
-            height: 28,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: badgeBgColor(v.color),
+          if (imageAsset != null)
+            TopicImage(
+              asset: imageAsset!,
+              size: 30,
+              fallbackIcon: v.icon,
+              fallbackColor: v.color,
+            )
+          else
+            Container(
+              width: 28,
+              height: 28,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: badgeBgColor(v.color),
+              ),
+              alignment: Alignment.center,
+              child: Icon(v.icon, size: 16, color: v.color),
             ),
-            alignment: Alignment.center,
-            child: Icon(v.icon, size: 16, color: v.color),
-          ),
           const SizedBox(width: 6),
           Flexible(
             child: Text(

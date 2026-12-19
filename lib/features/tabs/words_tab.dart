@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/constants/category_icons.dart' show dictCategoryImageFor;
 import '../../core/constants/dictionary_topics.dart';
 import '../../core/constants/level_colors.dart';
 import '../../core/models/daily_word.dart';
@@ -107,6 +108,7 @@ class WordsTab extends ConsumerWidget {
           if (gridMode)
             CategoryGrid(
               list: 'daily',
+              imageFor: dictCategoryImageFor,
               items: _dictItems(
                 context: context,
                 base: base,
@@ -134,6 +136,8 @@ class WordsTab extends ConsumerWidget {
           else if (!searching)
             CategoryBackBar(
               list: 'daily',
+              imageAsset: dictCategoryImageFor(
+                  topic.length == 1 ? topic.first : null),
               categoryKey: topic.length == 1 ? topic.first : null,
               label: topic.length == 1
                   ? (dictTopicByKey(topic.first)?.label(ui) ?? topic.first)
