@@ -196,6 +196,10 @@ const Map<String, String> _kConvImages = {
   'winter driving and road safety': 'ls_winter_driving',
   'memories and past habits': 'ls_memories',
   'school life and studies': 'ls_school_life',
+  'daily news and everyday worries': 'ls_daily_news',
+  'family news and hard times': 'ls_family_news',
+  'motivation and self-discipline': 'ls_motivation',
+  'pets and animal rules': 'ls_pets',
   // 🎓 Upper Secondary ▸ B2
   'settling into a new country': 'us_settling',
   'global issues and debates': 'us_global',
