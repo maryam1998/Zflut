@@ -699,26 +699,24 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     final lenLine = isConv
         ? 'Length: $convTurns turns in total (each turn is its own paragraph and '
             'has only 1-2 short sentences).\n'
-        : 'Length: ${ln.paragraphs} paragraphs, ${ln.hint}.\n';
+        : 'Length: ${ln.paragraphs} paragraphs, about '
+            '${const {'short': 150, 'medium': 300, 'long': 550}[_length] ?? 300} words.\n';
     final prompt = 'Write ${ct.prompt} in $langLabel at CEFR level $_level'
         '${lvHint.isEmpty ? '' : ' ($lvHint)'}.\n'
         'The genre is the most important requirement: it must be unmistakable from '
         'the very first sentence and fully delivered at any level; simplify only '
         'the language, never the genre.\n'
-        'It must be ONE coherent, meaningful text: a single clear plot (or one '
-        'single topic) with the same characters and setting throughout, where every '
-        'sentence follows logically from the previous one (cause and effect, clear '
-        'time order), nothing random or disconnected, and a clear beginning, '
-        'development and ending. Plan the plot first, then write it. Weave the '
-        'required words into the plot naturally; if a word does not fit, adapt the '
-        'situation so it does, never add unrelated sentences just to use a word.\n'
+        'The story should feel natural and enjoyable — like a story a real writer '
+        'would tell, not a textbook exercise.\n'
+        'It should have a clear beginning, middle, and end, with characters and '
+        'events that make sense together.\n'
+        'Weave these words/phrases into the story naturally: ${_words.join(', ')}. '
+        "If a word doesn't fit or makes the story meaningless, don't use it and "
+        "don't lower the story's quality. However, at least 2 or 3 of the selected "
+        "words must be used in the story so it stays connected to the user's words.\n"
         '$lenLine'
-        'Use ALL of these words/phrases at least once, in the given form where '
-        'possible (change only tense or plural if the sentence needs it): '
-        '${_words.join(', ')}.\n'
-        'Start directly with the text — no title. Plain text only: paragraphs '
-        'separated by a blank line, no markdown, no translations, no notes, no word '
-        'lists. Do not add a moral, summary, or explanation after the ending.'
+        'Start directly with the story — no title, no notes, no word list. Plain '
+        'text only: paragraphs separated by a blank line, no markdown.'
         '$kNoShareAiHint'
         '$kQualityAiHint';
     try {

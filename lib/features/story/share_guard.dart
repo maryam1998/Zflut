@@ -18,18 +18,18 @@ final RegExp kNoShareMarker =
 
 /// جمله‌ی راهنما برای پرامپتِ ساختِ داستان (فقط یک خط).
 const String kNoShareAiHint =
-    '\nIf the text contains sexual content, politics, or insults/negative '
-    'statements about a real country or a real person, add the exact marker '
-    '[NOSHARE] on its own last line; otherwise add nothing.';
+    '\nIf the content includes sexual material, politics, or insults toward a '
+    'real country or person, add [NOSHARE] on its own last line; otherwise add '
+    'nothing.';
 
 /// 📊 امتیازِ کیفیتِ ۱ تا ۱۰ که AI هنگامِ ساختِ داستان می‌دهد (فقط داستانِ ساخته‌شده با AI).
 final RegExp kScoreMarker =
     RegExp(r'\[\s*SCORE\s*:\s*(\d{1,2})\s*\]', caseSensitive: false);
 
 const String kQualityAiHint =
-    '\nFinally, honestly rate the quality of the text you wrote (coherent plot, '
-    'natural language, suitable for the level, engaging) from 1 to 10 and add the '
-    'exact marker [SCORE:N] (for example [SCORE:8]) on its own last line.';
+    '\nFinally, honestly rate the story from 1 to 10 based on how natural, '
+    'engaging, and level-appropriate it is, and whether most required words '
+    'were used naturally. Add [SCORE:N] on its own last line.';
 
 /// حداقل امتیازِ AI و حداقل طولِ داستان برای انتشار
 const int kMinShareScore = 7;
