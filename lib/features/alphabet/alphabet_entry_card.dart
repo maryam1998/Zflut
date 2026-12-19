@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/constants/category_icons.dart' show categoryVisual;
 import '../../core/constants/topic_icons.dart' show badgeBgColor;
+import '../../core/constants/topic_images.dart' show TopicImage;
 import '../../core/providers/card_view_provider.dart';
 import '../../core/theme/app_theme_colors.dart';
 import '../../core/utils/num_format.dart';
@@ -46,6 +47,7 @@ class AlphabetEntryCard extends ConsumerWidget {
               width: locked ? 1.1 : 1),
         ),
         icon: v.icon,
+        imageAsset: 'assets/icons/topic_pre_alphabet.png',
         iconColor: v.color,
         iconBg: locked ? c.gold.withOpacity(0.14) : badgeBgColor(v.color),
         title: AlphaI18n.t(ui, 'hubTab'),
@@ -106,16 +108,11 @@ class AlphabetEntryCard extends ConsumerWidget {
               ),
               child: Column(
                 children: [
-                  Container(
-                    width: 56,
-                    height: 56,
-                    decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: locked
-                            ? c.gold.withOpacity(0.14)
-                            : badgeBgColor(v.color)),
-                    alignment: Alignment.center,
-                    child: Icon(v.icon, size: 28, color: v.color),
+                  TopicImage(
+                    asset: 'assets/icons/topic_pre_alphabet.png',
+                    size: 56,
+                    fallbackIcon: v.icon,
+                    fallbackColor: v.color,
                   ),
                   const SizedBox(height: 15),
                   Expanded(
