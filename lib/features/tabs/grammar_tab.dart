@@ -1234,40 +1234,46 @@ class _MiniAction extends StatelessWidget {
 }
 
 
-/// جوابِ یک پرسش‌وپاسخِ گرامر. با [==] مقایسه می‌شود تا هنگامِ بازسازیِ والد
+/// جوابِ یک پرسش‌وپاسخِ گرامر. زیردرختِ ساخته‌شده کش می‌شود تا هنگامِ بازسازیِ والد
 /// (مثلاً با باز شدنِ کیبورد) اگر جواب همان است، مارک‌داونِ سنگین دوباره ساخته نشود.
-class _TurnAnswer extends StatelessWidget {
+class _TurnAnswer extends StatefulWidget {
   final String answer;
   final String langCode;
   const _TurnAnswer({required this.answer, required this.langCode});
 
   @override
-  bool operator ==(Object other) =>
-      other is _TurnAnswer &&
-      other.answer == answer &&
-      other.langCode == langCode;
+  State<_TurnAnswer> createState() => _TurnAnswerState();
+}
 
-  @override
-  int get hashCode => Object.hash(answer, langCode);
+class _TurnAnswerState extends State<_TurnAnswer> {
+  Widget? _cache;
+  String? _cacheAnswer;
+  String? _cacheLang;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Row(
-          textDirection: TextDirection.ltr,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-                child: MiniMarkdown(
-                    code: langCode, text: decodeHtmlEntities(answer))),
-            AiBubbleActions(text: answer),
-          ],
-        ),
-        AiAnswerTools(text: answer),
-      ],
-    );
+    final a = widget.answer;
+    final l = widget.langCode;
+    if (_cache == null || _cacheAnswer != a || _cacheLang != l) {
+      _cacheAnswer = a;
+      _cacheLang = l;
+      _cache = Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            textDirection: TextDirection.ltr,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                  child: MiniMarkdown(code: l, text: decodeHtmlEntities(a))),
+              AiBubbleActions(text: a),
+            ],
+          ),
+          AiAnswerTools(text: a),
+        ],
+      );
+    }
+    return _cache!;
   }
 }

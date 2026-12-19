@@ -218,7 +218,7 @@ class TopicCardGrid extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (toolbar == null)
-          const Align(
+          Align(
             alignment: AlignmentDirectional.centerEnd,
             child: CardViewToggle(scope: scope),
           )

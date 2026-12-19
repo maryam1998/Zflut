@@ -199,7 +199,6 @@ class PrimarySchoolView extends ConsumerWidget {
           else if (!searching)
             CategoryBackBar(
               list: 'daily',
-      viewScope: 'primary',
               categoryKey: current?.key,
               label: current != null ? current.label(ui) : allLabel,
               onBack: () {
@@ -299,6 +298,7 @@ List<Widget> _gridSections({
   return [
     CategoryGrid(
       list: 'daily',
+      viewScope: 'primary',
       items: [
         allItem,
         if (showScripts)
