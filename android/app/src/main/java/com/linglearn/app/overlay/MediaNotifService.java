@@ -157,6 +157,8 @@ public class MediaNotifService extends Service {
             // پلیرِ سیستمی فقط دو خطِ متن دارد (عنوان + زیرعنوان)، پس وضعیتِ تکرار/سرعت/A-B
             // دیگر به خطِ ترجمه چسبانده نمی‌شود؛ زیرِ پلیر، در نوتیفیکیشنِ کنترل (postOptions) می‌آید.
             String subShown = sub;
+            // وضعیتِ تکرار (برای آیکونِ دکمه‌ی تکرار در پلیر و نوتیفیکیشن)
+            boolean repOn = optRepeat != null && !optRepeat.isEmpty() && !optRepeat.contains("\u2014");
 
             if (session != null) {
                 session.setMetadata(new MediaMetadata.Builder()
