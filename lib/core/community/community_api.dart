@@ -26,6 +26,8 @@ class CommunityCard {
   final String status; // ok | hidden
   final String clientId;
   final String url; // فقط ویدیوی یوتیوب
+  final int pinned; // 👑 فقط برای مدیر: زمانِ سنجاق (۰ = بدونِ سنجاق)
+  final bool adminHidden; // 👑 فقط برای مدیر: از صفحه‌ی اشتراک مخفی شده
 
   const CommunityCard({
     required this.id,
@@ -44,6 +46,8 @@ class CommunityCard {
     required this.status,
     required this.clientId,
     this.url = '',
+    this.pinned = 0,
+    this.adminHidden = false,
   });
 
   bool get isPublic => visibility == 'public';
@@ -66,6 +70,8 @@ class CommunityCard {
         status: (j['status'] ?? 'ok').toString(),
         clientId: (j['client_id'] ?? '').toString(),
         url: (j['url'] ?? '').toString(),
+        pinned: (j['pinned'] as num?)?.toInt() ?? 0,
+        adminHidden: j['admin_hidden'] == true,
       );
 }
 
@@ -205,10 +211,39 @@ class CommunityApi {
     return _videoCap!;
   }
 
+  static bool? _adminCap;
+  static String _adminUser = '';
+  static int _adminAt = 0;
+
+  /// 👑 آیا این حساب مدیرِ برنامه است؟ (فقط سرور تصمیم می‌گیرد؛ «نیست» فقط ۲ دقیقه کش می‌شود.)
+  static Future<bool> isAdmin() async {
+    final uid = _uid;
+    final nowMs = DateTime.now().millisecondsSinceEpoch;
+    if (_adminCap != null && _adminUser == uid) {
+      if (_adminCap == true || nowMs - _adminAt < 120000) return _adminCap!;
+    }
+    await canShareVideo(); // اگر توکنِ نشست ایمیل نداشت، همین‌جا تازه می‌شود
+    final r = await _call('GET', '/caps');
+    if (!r.ok) return false; // خطا کش نمی‌شود
+    _adminCap = r.data!['admin'] == true;
+    _adminUser = uid;
+    _adminAt = nowMs;
+    return _adminCap!;
+  }
+
+  /// 👑 سنجاق/برداشتنِ سنجاق در «جدیدترین» و «محبوب‌ترین» (فقط مدیر).
+  static Future<CommunityResult<Map<String, dynamic>>> adminPin(String id, bool pin) =>
+      _call('POST', '/admin_pin', body: {'id': id, 'pin': pin});
+
+  /// 👑 مخفی/آشکار کردن از صفحه‌ی اشتراک (فقط مدیر؛ برای صاحبِ محتوا حذف نمی‌شود).
+  static Future<CommunityResult<Map<String, dynamic>>> adminHide(String id, bool hide) =>
+      _call('POST', '/admin_hide', body: {'id': id, 'hide': hide});
+
   /// بعد از خروج/ورودِ حساب دوباره از سرور پرسیده شود.
   static void resetCaps() {
     _videoCap = null;
     _capRefreshed = false;
+    _adminCap = null;
   }
 
   /// همه‌ی منتشرشده‌های خودم (عمومی و خصوصی).

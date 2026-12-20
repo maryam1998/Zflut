@@ -87,6 +87,9 @@ async function ensureTables(env) {
     // ستونِ «دسته‌ی گرامری» (برای جدول‌های قدیمی؛ اگر از قبل هست خطای duplicate بی‌صدا رد می‌شود)
     try { await env.TR_DB.prepare("ALTER TABLE community_items ADD COLUMN category TEXT").run(); } catch { /* exists */ }
     try { await env.TR_DB.prepare("CREATE INDEX IF NOT EXISTS idx_comm_filter ON community_items (kind, lang, level, category)").run(); } catch { /* ignore */ }
+    // 👑 ابزارِ مدیر: سنجاق (زمانِ سنجاق؛ ۰ = بدونِ سنجاق) و مخفی‌کردن از صفحه‌ی اشتراک (فقط از فهرستِ عمومی؛ برای صاحبِ محتوا چیزی عوض نمی‌شود)
+    try { await env.TR_DB.prepare("ALTER TABLE community_items ADD COLUMN pinned INTEGER NOT NULL DEFAULT 0").run(); } catch { /* exists */ }
+    try { await env.TR_DB.prepare("ALTER TABLE community_items ADD COLUMN admin_hidden INTEGER NOT NULL DEFAULT 0").run(); } catch { /* exists */ }
   })().catch((e) => { _ready = null; throw e; });
   return _ready;
 }
@@ -133,7 +136,7 @@ function ytUrlOf(raw) {
   }
 }
 
-function card(r, me) {
+function card(r, me, admin) {
   const preview = previewOf(r.body, r.kind);
   return {
     ...(r.kind === "youtube" ? { url: ytUrlOf(r.body) } : {}),
@@ -141,6 +144,8 @@ function card(r, me) {
     // 🕶 ویدیوها بدونِ نامِ منتشرکننده نمایش داده می‌شوند
     author: r.kind === "youtube" ? "" : (r.author || ""), saves: r.saves | 0, views: r.views | 0, created: r.created,
     preview, mine: r.owner === me,
+    // 👑 فقط برای مدیر
+    ...(admin ? { pinned: r.pinned | 0, admin_hidden: (r.admin_hidden | 0) === 1 } : {}),
     ...(r.owner === me ? { visibility: r.visibility, status: r.status, client_id: r.client_id } : {}),
   };
 }
@@ -210,11 +215,18 @@ function canShareVideo(env, sess) {
   return !!em && allowed.has(em);
 }
 
+/** 👑 فقط و فقط ایمیلِ مدیر (COMMUNITY_VIDEO_EMAIL اینجا اثری ندارد): سنجاق در «جدیدترین/محبوب‌ترین» و مخفی‌کردن از صفحه‌ی اشتراک. */
+function isAdmin(sess) {
+  const em = String(sess.em || "").trim().toLowerCase();
+  return !!em && em === DEFAULT_VIDEO_EMAIL.toLowerCase();
+}
+
 export async function handleCommunity(request, env, url, cors) {
   const sess = await verifySessionToken(env, request.headers.get("X-App-Token"));
   if (!sess) return jr({ error: "login required" }, 401, cors);
   if (!env.TR_DB) return jr({ error: "store unavailable", code: "not_ready" }, 503, cors);
   const me = String(sess.sub);
+  const admin = isAdmin(sess);
   const path = url.pathname.replace(/^\/api\/community\//, "");
 
   try {
@@ -224,7 +236,7 @@ export async function handleCommunity(request, env, url, cors) {
     if (request.method === "GET" && path === "caps") {
       const okAdmin = canShareVideo(env, sess);
       // email_known=false → توکنِ نشست ایمیل ندارد (توکنِ قدیمی)؛ اپ یک‌بار توکن را تازه می‌کند
-      return jr({ video: okAdmin, text: okAdmin, email_known: !!sess.em }, 200, cors);
+      return jr({ video: okAdmin, text: okAdmin, admin, email_known: !!sess.em }, 200, cors);
     }
 
     if (request.method === "GET" && path === "list") {
@@ -240,13 +252,21 @@ export async function handleCommunity(request, env, url, cors) {
         order = "(CASE WHEN kind IN ('youtube','text') THEN 1 ELSE 0 END) DESC, " +
           "(CASE WHEN kind IN ('youtube','text') THEN created ELSE 0 END) DESC, " + order;
       }
+      // 📌 سنجاقِ مدیر: بالای «محبوب‌ترین» و «جدیدترین» (تازه‌ترین سنجاق اول)
+      const sortKey = url.searchParams.get("sort") || "popular";
+      const PIN_FIRST = "(CASE WHEN pinned > 0 THEN 1 ELSE 0 END) DESC, pinned DESC, ";
+      if (sortKey === "popular") order = PIN_FIRST + order;
+      else if (sortKey === "new") order = PIN_FIRST + SORTS.new;
+      // 🙈 فهرستِ «مخفی‌شده‌ها» فقط برای مدیر
+      const hiddenView = admin && sortKey === "hidden";
+      if (hiddenView) order = "created DESC";
       // «before» نامِ قدیمیِ پارامتر است؛ حالا offset در ترتیبِ انتخابی است
       const offset = Math.min(
         Math.max(Number(url.searchParams.get("offset")) || Number(url.searchParams.get("before")) || 0, 0),
         MAX_OFFSET
       );
       const limit = Math.min(Math.max(Number(url.searchParams.get("limit")) || PAGE, 1), 50);
-      const where = ["visibility = 'public'", "status = 'ok'"];
+      const where = ["visibility = 'public'", "status = 'ok'", hiddenView ? "admin_hidden = 1" : "admin_hidden = 0"];
       const args = [];
       if (KINDS.has(kind)) { where.push("kind = ?"); args.push(kind); }
       if (lang) { where.push("lang = ?"); args.push(lang); }
@@ -260,39 +280,58 @@ export async function handleCommunity(request, env, url, cors) {
         args.push(like, like, like);
       }
       const { results } = await env.TR_DB.prepare(
-        `SELECT id, owner, client_id, kind, title, substr(body,1,2000) AS body, lang, level, category, author, visibility, status, saves, views, created ` +
+        `SELECT id, owner, client_id, kind, title, substr(body,1,2000) AS body, lang, level, category, author, visibility, status, saves, views, created, pinned, admin_hidden ` +
         `FROM community_items WHERE ${where.join(" AND ")} ORDER BY ${order} LIMIT ? OFFSET ?`
       ).bind(...args, limit + 1, offset).all();
       const rows = results || [];
       const more = rows.length > limit;
-      const items = rows.slice(0, limit).map((r) => card(r, me));
+      const items = rows.slice(0, limit).map((r) => card(r, me, admin));
       return jr({ items, next: more ? offset + limit : 0 }, 200, cors);
     }
 
     if (request.method === "GET" && path === "mine") {
       const { results } = await env.TR_DB.prepare(
-        "SELECT id, owner, client_id, kind, title, substr(body,1,2000) AS body, lang, level, category, author, visibility, status, saves, views, created " +
+        "SELECT id, owner, client_id, kind, title, substr(body,1,2000) AS body, lang, level, category, author, visibility, status, saves, views, created, pinned, admin_hidden " +
         "FROM community_items WHERE owner = ? ORDER BY updated DESC LIMIT 300"
       ).bind(me).all();
-      return jr({ items: (results || []).map((r) => card(r, me)) }, 200, cors);
+      return jr({ items: (results || []).map((r) => card(r, me, admin)) }, 200, cors);
     }
 
     if (request.method === "GET" && path === "item") {
       const id = clean(url.searchParams.get("id"), 40);
       const r = await env.TR_DB.prepare("SELECT * FROM community_items WHERE id = ?").bind(id).first();
-      const visible = r && ((r.visibility === "public" && r.status === "ok") || r.owner === me);
+      const visible = r && ((r.visibility === "public" && r.status === "ok" && !(r.admin_hidden | 0)) || r.owner === me || admin);
       if (!visible) return jr({ error: "not found", code: "not_found" }, 404, cors);
       if (r.owner !== me) {
         await env.TR_DB.prepare("UPDATE community_items SET views = views + 1 WHERE id = ?").bind(id).run();
       }
       let body = {};
       try { body = JSON.parse(r.body); } catch { /* ignore */ }
-      return jr({ item: { ...card(r, me), body } }, 200, cors);
+      return jr({ item: { ...card(r, me, admin), body } }, 200, cors);
     }
 
     if (request.method !== "POST") return jr({ error: "method not allowed" }, 405, cors);
     let j = {};
     try { j = await request.json(); } catch { return jr({ error: "bad json" }, 400, cors); }
+
+    // ───────────── 👑 ابزارِ مدیر ─────────────
+    // POST admin_pin  { id, pin: true|false }   سنجاق/برداشتنِ سنجاق در «جدیدترین» و «محبوب‌ترین»
+    // POST admin_hide { id, hide: true|false }  مخفی/آشکار کردن در صفحه‌ی اشتراک (محتوا برای صاحبش حذف نمی‌شود)
+    if (path === "admin_pin" || path === "admin_hide") {
+      if (!admin) return jr({ error: "forbidden", code: "not_allowed" }, 403, cors);
+      const id = clean(j.id, 40);
+      const r = await env.TR_DB.prepare("SELECT id FROM community_items WHERE id = ?").bind(id).first();
+      if (!r) return jr({ error: "not found", code: "not_found" }, 404, cors);
+      if (path === "admin_pin") {
+        const pin = j.pin === true;
+        await env.TR_DB.prepare("UPDATE community_items SET pinned = ? WHERE id = ?").bind(pin ? now() : 0, id).run();
+        return jr({ ok: true, id, pinned: pin }, 200, cors);
+      }
+      const hide = j.hide === true;
+      await env.TR_DB.prepare("UPDATE community_items SET admin_hidden = ?, pinned = CASE WHEN ? = 1 THEN 0 ELSE pinned END WHERE id = ?")
+        .bind(hide ? 1 : 0, hide ? 1 : 0, id).run();
+      return jr({ ok: true, id, admin_hidden: hide }, 200, cors);
+    }
 
     // ───────────── انتشار ─────────────
     if (path === "publish") {
@@ -434,7 +473,7 @@ export async function handleCommunity(request, env, url, cors) {
     if (path === "save") {
       const id = clean(j.id, 40);
       const r = await env.TR_DB.prepare(
-        "SELECT id, owner FROM community_items WHERE id = ? AND visibility='public' AND status='ok'"
+        "SELECT id, owner FROM community_items WHERE id = ? AND visibility='public' AND status='ok' AND admin_hidden = 0"
       ).bind(id).first();
       if (!r) return jr({ error: "not found", code: "not_found" }, 404, cors);
       if (r.owner !== me) {

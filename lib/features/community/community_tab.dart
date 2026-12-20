@@ -103,10 +103,14 @@ class _CommunityTabState extends ConsumerState<CommunityTab> {
   String? _error;
   int _gen = 0; // جلوگیری از پاسخ‌های دیررسیده
   bool _dirty = false; // جزئیات چیزی را عوض کرد (عمومی/خصوصی/لغو)
+  bool _admin = false; // 👑 فقط مدیرِ برنامه (تصمیم با سرور)
 
   @override
   void initState() {
     super.initState();
+    CommunityApi.isAdmin().then((v) {
+      if (mounted && v) setState(() => _admin = true);
+    });
     // درخواستِ فیلترِ آماده (مثلاً «همه»ی گرامرهای برتر)
     final req = ref.read(communityRequestProvider);
     if (req != null) {
@@ -225,6 +229,7 @@ class _CommunityTabState extends ConsumerState<CommunityTab> {
       ('popular', ct(context, 'محبوب‌ترین', 'Most popular')),
       ('new', ct(context, 'جدیدترین', 'Newest')),
       if (kShowSavedSort) ('saved', ct(context, 'بیشترین ذخیره', 'Most saved')),
+      if (_admin) ('hidden', ct(context, '🙈 مخفی‌شده‌ها', '🙈 Hidden')),
     ];
     final cats = [for (final k in kGrammarCards.keys) if (k != 'correction') k];
     return Column(
@@ -493,6 +498,7 @@ class _CardTile extends StatelessWidget {
               chip(_kindLabel(context, card.kind)),
               if (card.lang.isNotEmpty) ...[const SizedBox(width: 4), chip(card.lang.toUpperCase())],
               if (card.level.isNotEmpty) ...[const SizedBox(width: 4), chip(card.level)],
+              if (card.pinned > 0) ...[const SizedBox(width: 4), chip('📌')],
               const Spacer(),
               if (card.mine)
                 chip(
@@ -582,11 +588,15 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
   String _msg = '';
   bool _msgErr = false;
   late CommunityCard _card = widget.card;
+  bool _admin = false; // 👑 فقط مدیرِ برنامه
 
   @override
   void initState() {
     super.initState();
     _load();
+    CommunityApi.isAdmin().then((v) {
+      if (mounted && v) setState(() => _admin = true);
+    });
   }
 
   Future<void> _load() async {
@@ -721,6 +731,46 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
     _say(_card.isPublic
         ? ct(context, 'عمومی شد ✓', 'Now public ✓')
         : ct(context, 'خصوصی شد؛ فقط خودت می‌بینی.', 'Now private.'));
+  }
+
+  // 👑 سنجاق در «جدیدترین» و «محبوب‌ترین»
+  Future<void> _adminPin() async {
+    setState(() => _busy = true);
+    final r = await CommunityApi.adminPin(_card.id, _card.pinned == 0);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (!r.ok) return _say(CommunityShare.errorText(context, r.error), err: true);
+    widget.onChanged();
+    await _load();
+    _say(_card.pinned > 0
+        ? ct(context, 'در بالای «جدیدترین» و «محبوب‌ترین» سنجاق شد ✓', 'Pinned to the top of Newest and Popular ✓')
+        : ct(context, 'سنجاق برداشته شد.', 'Unpinned.'));
+  }
+
+  // 👑 مخفی/آشکار کردن از صفحه‌ی اشتراک (برای صاحبِ محتوا حذف نمی‌شود)
+  Future<void> _adminHide() async {
+    final hide = !_card.adminHidden;
+    if (hide) {
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          content: Text(ct(ctx, 'این محتوا از صفحه‌ی اشتراکِ همه مخفی شود؟ (برای صاحبِ آن حذف نمی‌شود.)',
+              'Hide this from the community page? (It is NOT deleted for its owner.)')),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(ct(ctx, 'انصراف', 'Cancel'))),
+            TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(ct(ctx, 'مخفی شود', 'Hide'))),
+          ],
+        ),
+      );
+      if (ok != true || !mounted) return;
+    }
+    setState(() => _busy = true);
+    final r = await CommunityApi.adminHide(_card.id, hide);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (!r.ok) return _say(CommunityShare.errorText(context, r.error), err: true);
+    widget.onChanged();
+    if (mounted) Navigator.of(context).pop();
   }
 
   Future<void> _unshare() async {
@@ -982,6 +1032,54 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
                 );
               }),
             ),
+            // 👑 ابزارِ مدیر (فقط برای مدیرِ برنامه دیده می‌شود)
+            if (_admin && _item != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(10, 0, 10, 8),
+                child: Row(children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: (_busy || _card.adminHidden) ? null : _adminPin,
+                      style: OutlinedButton.styleFrom(
+                          visualDensity: const VisualDensity(horizontal: -2, vertical: -2),
+                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+                          minimumSize: const Size(0, 34)),
+                      icon: Icon(_card.pinned > 0 ? Icons.push_pin : Icons.push_pin_outlined, size: 15),
+                      label: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                            _card.pinned > 0
+                                ? ct(context, 'برداشتنِ سنجاق', 'Unpin')
+                                : ct(context, 'سنجاق در جدیدترین و محبوب‌ترین', 'Pin to Newest & Popular'),
+                            maxLines: 1,
+                            style: const TextStyle(fontSize: 11.5)),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: _busy ? null : _adminHide,
+                      style: OutlinedButton.styleFrom(
+                          visualDensity: const VisualDensity(horizontal: -2, vertical: -2),
+                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+                          minimumSize: const Size(0, 34)),
+                      icon: Icon(_card.adminHidden ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+                          size: 15, color: _card.adminHidden ? null : context.appColors.rose),
+                      label: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                            _card.adminHidden
+                                ? ct(context, 'بازگرداندن به صفحه', 'Show again')
+                                : ct(context, 'حذف از صفحه‌ی اشتراک', 'Remove from community'),
+                            maxLines: 1,
+                            style: TextStyle(
+                                fontSize: 11.5, color: _card.adminHidden ? null : context.appColors.rose)),
+                      ),
+                    ),
+                  ),
+                ]),
+              ),
           ]),
         ),
     );
