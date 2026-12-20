@@ -100,6 +100,10 @@ class ShareGuard {
   static Future<void> markAiScore(SharedPreferences p, String id, int score) =>
       p.setInt('$_kScorePrefix$id', score.clamp(1, 10).toInt());
 
+  /// امتیازِ ثبت‌شده‌ی AI برای این داستان (null = ثبت نشده).
+  static int? aiScoreOf(SharedPreferences p, String id) =>
+      p.getInt('$_kScorePrefix$id');
+
   /// تعدادِ کلمه (برای چینی/ژاپنی/تایی که فاصله ندارند: حدودِ هر ۲ نویسه = ۱ کلمه)
   static int wordCount(String text, String lang) {
     final t = text.trim();

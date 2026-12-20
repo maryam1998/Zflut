@@ -10,6 +10,7 @@ import '../../core/constants/level_colors.dart';
 import '../../core/models/grammar_note.dart';
 import '../../core/providers/story_library_provider.dart';
 import '../../core/theme/app_theme_colors.dart';
+import '../../core/usage/pro_status.dart';
 import '../tabs/_hope_panel.dart' show autoDir;
 import 'community_share.dart';
 
@@ -69,6 +70,7 @@ class _ShareSheetState extends State<_ShareSheet> {
 
   bool get _isVideo => widget.spec.kind == 'youtube';
   bool get _isText => widget.spec.kind == 'text';
+  bool get _isStory => widget.spec.kind == 'story';
 
   @override
   void initState() {
@@ -101,6 +103,15 @@ class _ShareSheetState extends State<_ShareSheet> {
     }
     final id = (r.data?['id'] ?? '').toString();
     final vis = (r.data?['visibility'] ?? '').toString();
+    // سقفِ روزانه‌ی داستان پر بوده → سرور چیزی منتشر نکرده
+    if (_isStory && (id.isEmpty || vis != 'public')) {
+      setState(() {
+        _phase = _Phase.error;
+        _errCode = 'rate_limited';
+        _err = CommunityShare.errorText(context, 'rate_limited');
+      });
+      return;
+    }
     if (id.isNotEmpty && vis == 'public') {
       await CommunityShare.rememberPublished(widget.ref, s.clientId, id);
     }
@@ -156,6 +167,9 @@ class _ShareSheetState extends State<_ShareSheet> {
                   : _isText
                       ? ct(context, 'این متن را برای همه به اشتراک بگذاری؟',
                           'Share this text with everyone?')
+                      : _isStory
+                      ? ct(context, 'این داستان را برای همه به اشتراک بگذاری؟',
+                          'Share this story with everyone?')
                       : ct(context, 'این نکته‌ی گرامر را برای همه به اشتراک بگذاری؟',
                           'Share this grammar note with everyone?'),
               style: TextStyle(
@@ -243,6 +257,9 @@ class _ShareSheetState extends State<_ShareSheet> {
               : _isText
                   ? ct(context, 'متن حالا در «کاوش جامعه» برای همه دیده می‌شود.',
                       'The text is now visible to everyone in Community.')
+                  : _isStory
+                  ? ct(context, 'داستانت حالا در «کاوش جامعه» برای همه دیده می‌شود.',
+                      'Your story is now visible to everyone in Community.')
                   : ct(context, 'نکته‌ی گرامرت حالا در «گرامرهای جامعه» برای همه دیده می‌شود.',
                       'Your note is now visible to everyone in Community grammar.'),
           ok: true,
@@ -319,7 +336,7 @@ class _GrammarShareRowState extends ConsumerState<GrammarShareRow> {
   Widget build(BuildContext context) {
     final c = context.appColors;
     final done = CommunityShare.isPublished(ref, 'grammar:${widget.note.id}');
-    return Padding(
+    return ShareGate(child: Padding(
       padding: const EdgeInsets.only(top: 10),
       child: Align(
         alignment: AlignmentDirectional.centerStart,
@@ -353,17 +370,62 @@ class _GrammarShareRowState extends ConsumerState<GrammarShareRow> {
                   visualDensity: VisualDensity.compact,
                 ),
                 icon: const Icon(Icons.ios_share, size: 16),
-                label: Text(ct(context, 'اشتراک‌گذاری با دیگران', 'Share with others'),
+                label: Text(ct(context, 'اشتراک‌گذاری', 'Share'),
                     style: const TextStyle(fontSize: 12.5)),
               ),
       ),
-    );
+    ));
+  }
+}
+
+// ───────────────────────── دروازه‌ی اشتراک (Pro/VIP یا مدیر) ─────────────────────────
+/// فرزند را فقط برای کاربرِ Pro/VIP یا مدیر نشان می‌دهد؛ برای بقیه کاملاً نامرئی است.
+class ShareGate extends ConsumerStatefulWidget {
+  final Widget child;
+  const ShareGate({super.key, required this.child});
+
+  static Future<bool>? _adminF;
+  static int _adminAt = 0;
+
+  /// یک درخواستِ مشترک برای همه‌ی کارت‌ها (تا ۲ دقیقه).
+  static Future<bool> adminAllowed() {
+    final now = DateTime.now().millisecondsSinceEpoch;
+    if (_adminF == null || now - _adminAt > 120000) {
+      _adminAt = now;
+      _adminF = CommunityApi.canShareVideo();
+    }
+    return _adminF!;
+  }
+
+  @override
+  ConsumerState<ShareGate> createState() => _ShareGateState();
+}
+
+class _ShareGateState extends ConsumerState<ShareGate> {
+  bool _admin = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (!ProStatus.isPro) _check();
+  }
+
+  Future<void> _check() async {
+    final ok = await ShareGate.adminAllowed();
+    if (mounted && ok != _admin) setState(() => _admin = ok);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final pro = ref.watch(isProProvider);
+    if (!pro && !_admin) return const SizedBox.shrink();
+    return widget.child;
   }
 }
 
 // ───────────────────────── دکمه‌ی اشتراکِ ویدیو (فقط مدیر) ─────────────────────────
-/// آیکونِ اشتراکِ ویدیو در کتابخانه. برای همه‌ی کاربرانِ دیگر کاملاً نامرئی است؛
-/// تصمیم با سرور است (GET /api/community/caps).
+/// آیکونِ اشتراک در کتابخانه: ویدیو/متن → فقط مدیر؛ داستانِ AI → Pro/VIP و مدیر.
+/// برای بقیه کاملاً نامرئی است؛ تصمیمِ نهایی با سرور است (GET /api/community/caps).
 class VideoShareButton extends ConsumerStatefulWidget {
   final SavedStory story;
   final double size;
@@ -385,27 +447,35 @@ class _VideoShareButtonState extends ConsumerState<VideoShareButton> {
       widget.story.source == 'text' &&
       !widget.story.id.startsWith('cm:');
 
+  /// 📖 داستانِ ساخته‌شده با AI (Pro/VIP و مدیر)
+  bool get _isStory => CommunityShare.canShareStory(widget.story);
+
   @override
   void initState() {
     super.initState();
-    if (_isVideo || _isText) _check();
+    if (_isVideo || _isText || (_isStory && !ProStatus.isPro)) _check();
   }
 
   Future<void> _check() async {
-    final ok = await CommunityApi.canShareVideo();
+    final ok = await ShareGate.adminAllowed();
     if (mounted && ok != _allowed) setState(() => _allowed = ok);
   }
 
   @override
   Widget build(BuildContext context) {
-    if ((!_isVideo && !_isText) || !_allowed) return const SizedBox.shrink();
+    final pro = ref.watch(isProProvider);
+    if (!_isVideo && !_isText && !_isStory) return const SizedBox.shrink();
+    final allowed = (_isStory && pro) || _allowed;
+    if (!allowed) return const SizedBox.shrink();
     final c = context.appColors;
-    final done = CommunityShare.isPublished(
-        ref, '${_isVideo ? 'video' : 'text'}:${widget.story.id}');
+    final kindKey = _isVideo ? 'video' : (_isText ? 'text' : 'story');
+    final done = CommunityShare.isPublished(ref, '$kindKey:${widget.story.id}');
     return GestureDetector(
       onTap: () async {
         if (_isVideo) {
           await CommunityShare.shareVideo(context, ref, widget.story);
+        } else if (_isStory) {
+          await CommunityShare.shareStory(context, ref, widget.story);
         } else {
           await CommunityShare.shareText(context, ref, widget.story);
         }

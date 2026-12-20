@@ -371,7 +371,7 @@ export async function handleCommunity(request, env, url, cors) {
     if (request.method === "GET" && path === "caps") {
       const okAdmin = canShareVideo(env, sess);
       // email_known=false → توکنِ نشست ایمیل ندارد (توکنِ قدیمی)؛ اپ یک‌بار توکن را تازه می‌کند
-      return jr({ video: okAdmin, text: okAdmin, admin, email_known: !!sess.em }, 200, cors);
+      return jr({ video: okAdmin, text: okAdmin, share: okAdmin || !freeOnly, admin, email_known: !!sess.em }, 200, cors);
     }
 
     if (request.method === "GET" && path === "list") {
@@ -534,6 +534,8 @@ export async function handleCommunity(request, env, url, cors) {
       if (!PUBLISH_KINDS.has(kind)) return jr({ error: "not shareable", code: "not_shareable" }, 422, cors);
       // 🎬 ویدیو فقط توسطِ مدیرِ برنامه (ایمیلِ تأییدشده در نشست) — بقیه ۴۰۳
       if ((kind === "youtube" || kind === "text") && !canShareVideo(env, sess)) return jr({ error: "forbidden", code: "not_allowed" }, 403, cors);
+      // 🌍 داستان و گرامر فقط توسطِ کاربرِ Pro/VIP یا مدیر — بقیه ۴۰۳
+      if ((kind === "story" || kind === "grammar") && freeOnly && !canShareVideo(env, sess)) return jr({ error: "forbidden", code: "not_allowed" }, 403, cors);
       const body = j.body && typeof j.body === "object" ? j.body : null;
       if (!body) return jr({ error: "bad body" }, 400, cors);
       const bodyStr = JSON.stringify(body);

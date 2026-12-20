@@ -35,7 +35,7 @@ import '../story/story_topic_cards.dart';
 import 'grammar_topic.dart';
 import '../../core/widgets/call_icon.dart';
 import '../community/community_share.dart';
-import '../community/community_share_sheet.dart' show GrammarShareRow;
+import '../community/community_share_sheet.dart' show GrammarShareRow, ShareGate;
 import '../community/community_grammar_widgets.dart' show CommunityGrammarSection;
 
 /// تب «گرامر» — هم‌شکل GrammarPanel در Hope.
@@ -827,19 +827,21 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
                       ),
                     ),
                   if (!note.id.startsWith('cm:'))
-                    GestureDetector(
-                      onTap: () async {
-                        await CommunityShare.shareGrammar(context, ref, note);
-                        if (mounted) setState(() {});
-                      },
-                      child: Padding(
-                        padding: const EdgeInsets.all(4),
-                        child: Icon(
-                          CommunityShare.isPublished(ref, 'grammar:${note.id}')
-                              ? Icons.public
-                              : Icons.ios_share,
-                          size: 18,
-                          color: c.gold,
+                    ShareGate(
+                      child: GestureDetector(
+                        onTap: () async {
+                          await CommunityShare.shareGrammar(context, ref, note);
+                          if (mounted) setState(() {});
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.all(4),
+                          child: Icon(
+                            CommunityShare.isPublished(ref, 'grammar:${note.id}')
+                                ? Icons.public
+                                : Icons.ios_share,
+                            size: 18,
+                            color: c.gold,
+                          ),
                         ),
                       ),
                     ),

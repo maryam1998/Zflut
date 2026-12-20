@@ -1,8 +1,8 @@
 // 🌍 انتشارِ «خودکار» داستان‌های AI در بخشِ اشتراکیِ کاربران.
 //
-// • داستان: خودکار (بدونِ دکمه). گرامر: دکمه‌ی اشتراک روی کارتِ نکته (همه‌ی کاربران).
-//   ویدیو: دکمه‌ی اشتراک فقط برای مدیرِ برنامه (سرور تصمیم می‌گیرد؛ نامِ او نمایش داده نمی‌شود).
-// • داستانِ ساخته‌شده با AI: نمره ≥ ۷ → خودکار عمومی؛ نمره < ۷ یا بدونِ نمره → فقط در کتابخانه‌ی خودِ کاربر.
+// • داستان و گرامر: دکمه‌ی اشتراک‌گذاری فقط برای کاربرِ Pro/VIP و مدیر (سرور هم بررسی می‌کند).
+//   ویدیو و متن: دکمه‌ی اشتراک فقط برای مدیرِ برنامه (سرور تصمیم می‌گیرد؛ نامِ او نمایش داده نمی‌شود).
+// • انتشارِ خودکارِ داستان حذف شده؛ فقط داستانِ ساخته‌شده با AI و با نمره ≥ ۷ قابلِ اشتراک است.
 // • سقفِ روزانه (۳ داستانِ عمومی)، تشخیصِ تکراری و فیلترِ کلماتِ رکیک سمتِ سرور (src/community.js) اعمال می‌شود.
 // • قبل از ارسال، بازبینیِ آفلاینِ ShareGuard (جنسی/سیاسی/توهین/کپی‌رایت/طول) هم اجرا می‌شود.
 // • هیچ AI اضافه‌ای صدا زده نمی‌شود.
@@ -16,6 +16,7 @@ import '../../core/community/community_api.dart';
 import '../../core/models/grammar_note.dart';
 import '../../core/providers/story_library_provider.dart';
 import '../../core/storage/local_storage.dart' show sharedPrefsProvider;
+import '../../core/usage/pro_status.dart';
 import '../story/share_guard.dart';
 import '../tabs/grammar_topic.dart' show grammarCardInfo, grammarCardKey;
 import 'community_share_sheet.dart';
@@ -74,8 +75,49 @@ class CommunityShare {
   /// فقط برای سازگاری با فایل‌های دیگر؛ دکمه‌ی اشتراک دیگر وجود ندارد.
   static bool canShareStory(SavedStory s) => ShareGuard.communityKind(s) != null;
 
-  /// داستان فقط خودکار منتشر می‌شود (دکمه‌ای وجود ندارد).
-  static Future<void> shareStory(BuildContext context, WidgetRef ref, SavedStory s) async {}
+  /// 🌍 آیا کاربر اجازه‌ی اشتراکِ داستان/گرامر دارد؟ (Pro/VIP یا مدیر؛ سرور هم دوباره بررسی می‌کند.)
+  static Future<bool> canShareContent() async {
+    if (ProStatus.isPro) return true;
+    return CommunityApi.canShareVideo();
+  }
+
+  /// 📖 اشتراکِ داستانِ AI (فقط Pro/VIP و مدیر) — با تأییدِ خودِ کاربر.
+  static Future<void> shareStory(BuildContext context, WidgetRef ref, SavedStory s) async {
+    if (ShareGuard.communityKind(s) != 'story') return;
+    if (!await canShareContent()) return; // برای بقیه هیچ اتفاقی نمی‌افتد
+    if (!context.mounted) return;
+    final clientId = 'story:${s.id}';
+    if (isPublished(ref, clientId)) {
+      _snack(context, ct(context, 'این داستان قبلاً به اشتراک گذاشته شده است.', 'This story is already shared.'));
+      return;
+    }
+    final prefs = ref.read(sharedPrefsProvider);
+    final verdict = ShareGuard.check(prefs, s);
+    if (!verdict.ok) {
+      final ui = Localizations.localeOf(context).languageCode;
+      _snack(context, verdict.label(ui));
+      return;
+    }
+    final score = ShareGuard.aiScoreOf(prefs, s.id);
+    if (score == null || score < kMinShareScore) {
+      _snack(context, errorText(context, 'low_score'));
+      return;
+    }
+    final spec = ShareSpec(
+      kind: 'story',
+      clientId: clientId,
+      title: s.title,
+      lang: s.langCode,
+      initialLevel: s.level,
+      category: s.contentType == 'reading' ? '' : s.contentType, // 🎭 ژانر
+      body: {
+        'text': s.text,
+        if (s.words.isNotEmpty) 'words': s.words,
+        'score': score,
+      },
+    );
+    await showCommunityShareSheet(context, ref, spec);
+  }
 
   /// ثبتِ محلیِ «منتشر شد» (برای نمایشِ «به اشتراک گذاشته شد» روی کارت).
   static Future<void> rememberPublished(WidgetRef ref, String clientId, String serverId) async {
@@ -95,6 +137,8 @@ class CommunityShare {
   // ───────────── 📚 اشتراکِ گرامر ─────────────
   static Future<void> shareGrammar(BuildContext context, WidgetRef ref, GrammarNote n) async {
     if (n.id.startsWith('cm:')) return; // خودش از جامعه ذخیره شده
+    if (!await canShareContent()) return; // فقط Pro/VIP و مدیر
+    if (!context.mounted) return;
     final clientId = 'grammar:${n.id}';
     if (isPublished(ref, clientId)) {
       _snack(context, ct(context, 'این نکته قبلاً به اشتراک گذاشته شده است.', 'This note is already shared.'));
@@ -190,42 +234,6 @@ class CommunityShare {
       body: {'text': s.text},
     );
     await showCommunityShareSheet(context, ref, spec);
-  }
-
-  // ───────────── انتشارِ خودکار ─────────────
-  /// بعد از ساختِ داستانِ AI صدا زده می‌شود. هر شکستی بی‌صدا نادیده گرفته می‌شود
-  /// (داستان در هر حال در کتابخانه‌ی کاربر است).
-  static Future<void> autoPublishStory(
-      SharedPreferences prefs, SavedStory s, int score) async {
-    try {
-      if (score < kMinShareScore) return;
-      if (ShareGuard.communityKind(s) != 'story') return;
-      await ShareGuard.markAiScore(prefs, s.id, score);
-      if (!ShareGuard.check(prefs, s).ok) return;
-      final clientId = 'story:${s.id}';
-      final r = await CommunityApi.publish(
-        clientId: clientId,
-        kind: 'story',
-        title: s.title,
-        body: {
-          'text': s.text,
-          if (s.words.isNotEmpty) 'words': s.words,
-          'score': score,
-        },
-        lang: s.langCode,
-        level: s.level,
-        category: s.contentType == 'reading' ? '' : s.contentType, // 🎭 ژانر
-        public: true,
-      );
-      if (!r.ok) return;
-      final id = (r.data?['id'] ?? '').toString();
-      final vis = (r.data?['visibility'] ?? '').toString();
-      // سقفِ روزانه پر بوده → سرور چیزی منتشر نکرده؛ داستان فقط محلی می‌ماند
-      if (vis != 'public' || id.isEmpty) return;
-      final m = _readPubP(prefs);
-      m[clientId] = _Pub(id, true);
-      await _writePubP(prefs, m);
-    } catch (_) {/* ignore */}
   }
 
   static String errorText(BuildContext context, String? code) {

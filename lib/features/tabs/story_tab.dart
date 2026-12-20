@@ -74,7 +74,6 @@ import '../story/srt_translator_tool.dart';
 import '../story/story_audio_bar.dart';
 import '../story/story_topic.dart';
 import '../story/share_guard.dart';
-import '../community/community_share.dart';
 import '../community/shared_strip.dart';
 import '../community/community_share_sheet.dart' show VideoShareButton;
 import '../community/community_grammar_widgets.dart' show SavedCommunityGrammarList;
@@ -816,11 +815,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
         unawaited(ShareGuard.markAiScore(prefs, story.id, aiScore));
       }
       _finishStory(story);
-      // 🌍 نمره ≥ ۷ → خودکار عمومی می‌شود (سقفِ روزانه/تکراری/فیلتر سمتِ سرور)؛
-      // نمره < ۷ یا بدونِ نمره → فقط در «داستان‌های من» می‌ماند.
-      if (aiScore != null && aiScore >= kMinShareScore && !aiNoShare) {
-        unawaited(CommunityShare.autoPublishStory(prefs, story, aiScore));
-      }
+      // 🌍 انتشارِ خودکار حذف شد؛ کاربرِ Pro با دکمه‌ی اشتراک‌گذاری خودش تصمیم می‌گیرد.
     } catch (e) {
       if (!mounted) return;
       if (e is FreeLimitException) {
@@ -4333,7 +4328,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
                           ),
                         ),
                       ),
-                      VideoShareButton(story: s), // 🎬 فقط برای مدیر
+                      VideoShareButton(story: s), // 🌍 اشتراک: Pro (داستان/گرامر) و مدیر (ویدیو/متن)
                       gi(Icons.close, () => _confirmDelete(s), c.inkSoft),
                       // 👁 بازدید و 👍 لایکِ یوتیوب (کنارِ ضربدر؛ چشم بالا، لایک زیرش)
                       if (link != null && youtubeIdOf(link) != null) ...[
@@ -4641,7 +4636,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
                     ),
                   ),
                 ),
-                VideoShareButton(story: s, size: 18), // 🎬 فقط برای مدیر
+                VideoShareButton(story: s, size: 18), // 🌍 اشتراک: Pro (داستان/گرامر) و مدیر (ویدیو/متن)
                 GestureDetector(
                   onTap: () => _confirmDelete(s),
                   child: Padding(
