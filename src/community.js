@@ -14,7 +14,13 @@
 //   POST /api/community/save       { id }       (فقط شمارنده؛ خودِ ذخیره در کتابخانه‌ی گوشی است)
 //   POST /api/community/report     { id, reason, note? }
 //
-// kind: story | grammar | youtube | text   (انتشارِ جدید فقط story؛ بقیه‌ی قدیمی فقط خوانده می‌شوند)
+// kind: story | grammar | youtube | text
+//   • story  : خودکار پس از ساخت با AI (نمره ≥ ۷)
+//   • grammar: دکمه‌ی اشتراک روی کارتِ نکته‌ی گرامر (همه‌ی کاربران؛ سطح و دسته را خودِ کاربر انتخاب می‌کند)
+//   • youtube: فقط مدیرِ برنامه (COMMUNITY_VIDEO_EMAIL، پیش‌فرض maryam.s.sharifiyan@gmail.com) — نام/مشخصاتِ او هرگز نمایش داده نمی‌شود
+//   • text   : قدیمی؛ فقط خوانده می‌شود
+// GET /api/community/caps → { video:boolean }  (آیا این کاربر می‌تواند ویدیو به اشتراک بگذارد؟)
+// list: ?kind=&lang=&langs=en,es&level=A1,A2&category=&q=&sort=popular|new|saved&offset=&limit=(پیش‌فرض ۱۵)&exclude_mine=1
 // انتشار خودکار است (دکمه‌ی Share در اپ نیست):
 //   • body.score (نمره‌ی AI) باید ≥ COMMUNITY_MIN_SCORE (۷) باشد، وگرنه 422 low_score.
 //   • سقفِ روزانه: حداکثر COMMUNITY_DAILY_PUBLIC (۳) داستانِ عمومیِ جدید در ۲۴ ساعت برای هر کاربر؛
@@ -34,7 +40,12 @@ import { verifySessionToken } from "./auth.js";
 
 const KINDS = new Set(["story", "grammar", "youtube", "text"]);
 // فقط این نوع‌ها را می‌شود منتشر کرد (ویدیو/متن دیگر قابلِ اشتراک نیستند؛ قدیمی‌ها در D1 می‌مانند)
-const PUBLISH_KINDS = new Set(["story"]);
+const PUBLISH_KINDS = new Set(["story", "grammar", "youtube"]);
+const DEFAULT_VIDEO_EMAIL = "maryam.s.sharifiyan@gmail.com"; // تنها کسی که می‌تواند ویدیو به اشتراک بگذارد (COMMUNITY_VIDEO_EMAIL)
+const DEFAULT_DAILY_GRAMMAR = 10;    // سقفِ گرامرِ جدید در ۲۴ ساعت برای هر کاربر (COMMUNITY_DAILY_GRAMMAR)
+const MAX_GRAMMAR_BODY = 60000;
+const LEVELS = new Set(["A1", "A2", "B1", "B2", "C1", "C2"]);
+const SORTS = { popular: "(saves + views) DESC, created DESC", new: "created DESC", saved: "saves DESC, created DESC" };
 const DEFAULT_MIN_WORDS = 300;       // حداقل طولِ داستان برای انتشار (COMMUNITY_MIN_WORDS)
 const DEFAULT_MIN_SCORE = 7;         // حداقل نمره‌ی AI برای انتشار (COMMUNITY_MIN_SCORE)
 const DEFAULT_DAILY_PUBLIC = 3;      // سقفِ داستانِ عمومیِ خودکار در ۲۴ ساعت برای هر کاربر (COMMUNITY_DAILY_PUBLIC)
@@ -42,7 +53,7 @@ const MAX_OFFSET = 5000;
 const MAX_TITLE = 200;
 const MAX_BODY = 250000;     // کاراکتر (متن + ترجمه‌ها به‌صورت JSON)
 const MAX_AUTHOR = 40;
-const PAGE = 20;
+const PAGE = 15;
 const REASONS = new Set(["inappropriate", "copyright", "wrong", "spam", "other"]);
 const DAY_S = 86400;
 
@@ -59,7 +70,7 @@ async function ensureTables(env) {
     await env.TR_DB.batch([
       env.TR_DB.prepare(
         "CREATE TABLE IF NOT EXISTS community_items (id TEXT PRIMARY KEY, owner TEXT NOT NULL, client_id TEXT NOT NULL, " +
-        "kind TEXT NOT NULL, title TEXT NOT NULL, body TEXT NOT NULL, lang TEXT, level TEXT, author TEXT, " +
+        "kind TEXT NOT NULL, title TEXT NOT NULL, body TEXT NOT NULL, lang TEXT, level TEXT, category TEXT, author TEXT, " +
         "visibility TEXT NOT NULL DEFAULT 'public', status TEXT NOT NULL DEFAULT 'ok', " +
         "views INTEGER NOT NULL DEFAULT 0, saves INTEGER NOT NULL DEFAULT 0, reports INTEGER NOT NULL DEFAULT 0, " +
         "created INTEGER NOT NULL, updated INTEGER NOT NULL, UNIQUE(owner, client_id))"
@@ -73,6 +84,9 @@ async function ensureTables(env) {
         "CREATE TABLE IF NOT EXISTS community_reports (item_id TEXT NOT NULL, user_id TEXT NOT NULL, reason TEXT, note TEXT, ts INTEGER NOT NULL, PRIMARY KEY (item_id, user_id))"
       ),
     ]);
+    // ستونِ «دسته‌ی گرامری» (برای جدول‌های قدیمی؛ اگر از قبل هست خطای duplicate بی‌صدا رد می‌شود)
+    try { await env.TR_DB.prepare("ALTER TABLE community_items ADD COLUMN category TEXT").run(); } catch { /* exists */ }
+    try { await env.TR_DB.prepare("CREATE INDEX IF NOT EXISTS idx_comm_filter ON community_items (kind, lang, level, category)").run(); } catch { /* ignore */ }
   })().catch((e) => { _ready = null; throw e; });
   return _ready;
 }
@@ -95,15 +109,27 @@ function authorOf(sess, given) {
   return local.length > 3 ? local.slice(0, 3) + "***" : local + "***";
 }
 
-function card(r, me) {
-  let preview = "";
+/** پیش‌نمایش: JSON کاملِ body ممکن است با substr بریده شده باشد؛ پس اگر parse نشد، اولین فیلدِ متنی را با regex درمی‌آوریم. */
+function previewOf(raw, kind) {
+  let txt = "";
   try {
-    const b = JSON.parse(r.body || "{}");
-    preview = clean(b.text || b.markdown || b.url || "", 240);
-  } catch { /* ignore */ }
+    const b = JSON.parse(raw || "{}");
+    txt = b.text || b.markdown || b.url || "";
+  } catch {
+    const m = /"(?:text|markdown)":"((?:[^"\\]|\\.)*)/.exec(String(raw || ""));
+    if (m) { try { txt = JSON.parse('"' + m[1].replace(/\\$/, "") + '"'); } catch { txt = m[1]; } }
+  }
+  if (kind === "youtube") return "";
+  if (kind === "grammar") txt = String(txt).replace(/[#*_`>|~-]+/g, " ").replace(/\s+/g, " ");
+  return clean(txt, 240);
+}
+
+function card(r, me) {
+  const preview = previewOf(r.body, r.kind);
   return {
-    id: r.id, kind: r.kind, title: r.title, lang: r.lang || "", level: r.level || "",
-    author: r.author || "", saves: r.saves | 0, views: r.views | 0, created: r.created,
+    id: r.id, kind: r.kind, title: r.title, lang: r.lang || "", level: r.level || "", category: r.category || "",
+    // 🕶 ویدیوها بدونِ نامِ منتشرکننده نمایش داده می‌شوند
+    author: r.kind === "youtube" ? "" : (r.author || ""), saves: r.saves | 0, views: r.views | 0, created: r.created,
     preview, mine: r.owner === me,
     ...(r.owner === me ? { visibility: r.visibility, status: r.status, client_id: r.client_id } : {}),
   };
@@ -139,7 +165,10 @@ const BAD_RE = new RegExp(
   "iu"
 );
 function hasProfanity(title, body) {
-  const parts = [title, body && body.text];
+  const parts = [title, body && body.text, body && body.markdown, body && body.sentence, body && body.word];
+  if (body && Array.isArray(body.thread)) {
+    for (const t of body.thread) if (t && typeof t === "object") parts.push(t.question, t.answer);
+  }
   const tr = body && body.translations;
   if (tr && typeof tr === "object") {
     for (const k of Object.keys(tr)) {
@@ -158,6 +187,12 @@ function validYoutube(u) {
   } catch { return false; }
 }
 
+/** فقط مدیرِ برنامه (ایمیلِ تأییدشده‌ی داخلِ نشست) می‌تواند ویدیو به اشتراک بگذارد. */
+function canShareVideo(env, sess) {
+  const want = String(env.COMMUNITY_VIDEO_EMAIL || DEFAULT_VIDEO_EMAIL).trim().toLowerCase();
+  return !!want && String(sess.em || "").toLowerCase() === want;
+}
+
 export async function handleCommunity(request, env, url, cors) {
   const sess = await verifySessionToken(env, request.headers.get("X-App-Token"));
   if (!sess) return jr({ error: "login required" }, 401, cors);
@@ -169,11 +204,19 @@ export async function handleCommunity(request, env, url, cors) {
     await ensureTables(env);
 
     // ───────────── خواندن ─────────────
+    if (request.method === "GET" && path === "caps") {
+      return jr({ video: canShareVideo(env, sess) }, 200, cors);
+    }
+
     if (request.method === "GET" && path === "list") {
       const kind = url.searchParams.get("kind") || "";
       const lang = clean(url.searchParams.get("lang"), 8);
+      const langs = clean(url.searchParams.get("langs"), 80).split(",").map((x) => clean(x, 8)).filter(Boolean).slice(0, 8);
+      const levels = clean(url.searchParams.get("level"), 40).split(",").map((x) => x.trim().toUpperCase()).filter((x) => LEVELS.has(x));
+      const category = clean(url.searchParams.get("category"), 24);
       const q = clean(url.searchParams.get("q"), 60);
-      // «before» نامِ قدیمیِ پارامتر است؛ حالا offset در ترتیبِ جدید (saves+views) است
+      const order = SORTS[url.searchParams.get("sort")] || SORTS.popular;
+      // «before» نامِ قدیمیِ پارامتر است؛ حالا offset در ترتیبِ انتخابی است
       const offset = Math.min(
         Math.max(Number(url.searchParams.get("offset")) || Number(url.searchParams.get("before")) || 0, 0),
         MAX_OFFSET
@@ -183,14 +226,18 @@ export async function handleCommunity(request, env, url, cors) {
       const args = [];
       if (KINDS.has(kind)) { where.push("kind = ?"); args.push(kind); }
       if (lang) { where.push("lang = ?"); args.push(lang); }
+      else if (langs.length) { where.push(`lang IN (${langs.map(() => "?").join(",")})`); args.push(...langs); }
+      if (levels.length) { where.push(`level IN (${levels.map(() => "?").join(",")})`); args.push(...levels); }
+      if (category) { where.push("category = ?"); args.push(category); }
+      if (url.searchParams.get("exclude_mine") === "1") { where.push("owner != ?"); args.push(me); }
       if (q) {
         where.push("(title LIKE ? ESCAPE '\\' OR author LIKE ? ESCAPE '\\' OR body LIKE ? ESCAPE '\\')");
         const like = "%" + q.replace(/[\\%_]/g, (m) => "\\" + m) + "%";
         args.push(like, like, like);
       }
       const { results } = await env.TR_DB.prepare(
-        `SELECT id, owner, client_id, kind, title, substr(body,1,2000) AS body, lang, level, author, visibility, status, saves, views, created ` +
-        `FROM community_items WHERE ${where.join(" AND ")} ORDER BY (saves + views) DESC, created DESC LIMIT ? OFFSET ?`
+        `SELECT id, owner, client_id, kind, title, substr(body,1,2000) AS body, lang, level, category, author, visibility, status, saves, views, created ` +
+        `FROM community_items WHERE ${where.join(" AND ")} ORDER BY ${order} LIMIT ? OFFSET ?`
       ).bind(...args, limit + 1, offset).all();
       const rows = results || [];
       const more = rows.length > limit;
@@ -200,7 +247,7 @@ export async function handleCommunity(request, env, url, cors) {
 
     if (request.method === "GET" && path === "mine") {
       const { results } = await env.TR_DB.prepare(
-        "SELECT id, owner, client_id, kind, title, substr(body,1,2000) AS body, lang, level, author, visibility, status, saves, views, created " +
+        "SELECT id, owner, client_id, kind, title, substr(body,1,2000) AS body, lang, level, category, author, visibility, status, saves, views, created " +
         "FROM community_items WHERE owner = ? ORDER BY updated DESC LIMIT 300"
       ).bind(me).all();
       return jr({ items: (results || []).map((r) => card(r, me)) }, 200, cors);
@@ -230,10 +277,12 @@ export async function handleCommunity(request, env, url, cors) {
       const title = clean(j.title, MAX_TITLE);
       if (!KINDS.has(kind) || !clientId || !title) return jr({ error: "bad request" }, 400, cors);
       if (!PUBLISH_KINDS.has(kind)) return jr({ error: "not shareable", code: "not_shareable" }, 422, cors);
+      // 🎬 ویدیو فقط توسطِ مدیرِ برنامه (ایمیلِ تأییدشده در نشست) — بقیه ۴۰۳
+      if (kind === "youtube" && !canShareVideo(env, sess)) return jr({ error: "forbidden", code: "not_allowed" }, 403, cors);
       const body = j.body && typeof j.body === "object" ? j.body : null;
       if (!body) return jr({ error: "bad body" }, 400, cors);
       const bodyStr = JSON.stringify(body);
-      if (bodyStr.length > MAX_BODY) return jr({ error: "too large", code: "too_large" }, 413, cors);
+      if (bodyStr.length > (kind === "grammar" ? MAX_GRAMMAR_BODY : MAX_BODY)) return jr({ error: "too large", code: "too_large" }, 413, cors);
       if (/\[\s*NOSHARE\s*\]/i.test(bodyStr)) return jr({ error: "not shareable", code: "not_shareable" }, 422, cors);
       if (kind === "story") {
         const score = Number(body.score);
@@ -248,7 +297,7 @@ export async function handleCommunity(request, env, url, cors) {
       if (kind === "story" && wordCount(body.text, clean(j.lang, 8)) < Number(env.COMMUNITY_MIN_WORDS || DEFAULT_MIN_WORDS)) {
         return jr({ error: "too short", code: "too_short" }, 422, cors);
       }
-      if (kind === "grammar" && !clean(body.markdown, 10).length) return jr({ error: "empty" }, 400, cors);
+      if (kind === "grammar" && clean(body.markdown, 40).length < 20) return jr({ error: "empty" }, 400, cors);
 
       const vis = j.visibility === "private" ? "private" : "public";
       const existing = await env.TR_DB.prepare(
@@ -268,6 +317,24 @@ export async function handleCommunity(request, env, url, cors) {
             if (dup) return jr({ error: "duplicate", code: "duplicate" }, 409, cors);
           }
         }
+        // 🔁 گرامر: همان زبان + همان عنوان + شروعِ یکسانِ توضیح؛ ویدیو: همان لینک
+        if (kind === "grammar") {
+          const mdHead = String(body.markdown || "").trim().slice(0, 120);
+          if (mdHead.length >= 20) {
+            const frag = JSON.stringify(mdHead).slice(1, -1);
+            const dup = await env.TR_DB.prepare(
+              "SELECT id FROM community_items WHERE kind = 'grammar' AND lang = ? AND lower(title) = lower(?) AND instr(body, ?) > 0 LIMIT 1"
+            ).bind(clean(j.lang, 8), title, frag).first();
+            if (dup) return jr({ error: "duplicate", code: "duplicate" }, 409, cors);
+          }
+        }
+        if (kind === "youtube") {
+          const u = JSON.stringify(clean(body.url, 500)).slice(1, -1);
+          const dup = await env.TR_DB.prepare(
+            "SELECT id FROM community_items WHERE kind = 'youtube' AND instr(body, ?) > 0 LIMIT 1"
+          ).bind(u).first();
+          if (dup) return jr({ error: "duplicate", code: "duplicate" }, 409, cors);
+        }
         // ضدِ اسپم: حداکثر ۳۰ انتشارِ تازه در ۲۴ ساعت برای هر کاربر
         const cnt = await env.TR_DB.prepare(
           "SELECT COUNT(*) AS n FROM community_items WHERE owner = ? AND created > ?"
@@ -276,8 +343,17 @@ export async function handleCommunity(request, env, url, cors) {
           return jr({ error: "too many", code: "rate_limited" }, 429, cors);
         }
       }
+      // 📚 سقفِ روزانه‌ی گرامر (کاربر دکمه را زده؛ پس خطای صریح می‌گیرد)
+      if (!existing && kind === "grammar") {
+        const gc = await env.TR_DB.prepare(
+          "SELECT COUNT(*) AS n FROM community_items WHERE owner = ? AND kind = 'grammar' AND created > ?"
+        ).bind(me, now() - DAY_S).first();
+        if ((gc && gc.n) >= Number(env.COMMUNITY_DAILY_GRAMMAR || DEFAULT_DAILY_GRAMMAR)) {
+          return jr({ error: "too many", code: "rate_limited" }, 429, cors);
+        }
+      }
       // 🌍 سقفِ روزانه‌ی انتشارِ عمومی: بیشتر از سقف منتشر/ذخیره نمی‌شود (داستان در گوشیِ کاربر می‌ماند)
-      if (!existing && vis === "public") {
+      if (!existing && vis === "public" && kind === "story") {
         const pub = await env.TR_DB.prepare(
           "SELECT COUNT(*) AS n FROM community_items WHERE owner = ? AND kind = 'story' AND visibility = 'public' AND created > ?"
         ).bind(me, now() - DAY_S).first();
@@ -287,19 +363,23 @@ export async function handleCommunity(request, env, url, cors) {
       }
       const t = now();
       const lang = clean(j.lang, 8);
-      const level = clean(j.level, 4);
-      const author = authorOf(sess, j.author);
+      const lv = clean(j.level, 4).toUpperCase();
+      const level = LEVELS.has(lv) ? lv : "";
+      const cat = clean(j.category, 24);
+      const category = /^[A-Za-z0-9:_\-\u0600-\u06FF ]*$/.test(cat) ? cat : "";
+      // 🕶 ویدیو: نام/مشخصاتِ منتشرکننده هیچ‌جا ذخیره نمی‌شود
+      const author = kind === "youtube" ? "" : authorOf(sess, j.author);
       if (existing) {
         await env.TR_DB.prepare(
-          "UPDATE community_items SET kind=?, title=?, body=?, lang=?, level=?, author=?, visibility=?, updated=? WHERE id=?"
-        ).bind(kind, title, bodyStr, lang, level, author, vis, t, existing.id).run();
+          "UPDATE community_items SET kind=?, title=?, body=?, lang=?, level=?, category=?, author=?, visibility=?, updated=? WHERE id=?"
+        ).bind(kind, title, bodyStr, lang, level, category, author, vis, t, existing.id).run();
         return jr({ ok: true, id: existing.id, visibility: vis, status: existing.status }, 200, cors);
       }
       const id = newId();
       await env.TR_DB.prepare(
-        "INSERT INTO community_items (id, owner, client_id, kind, title, body, lang, level, author, visibility, status, created, updated) " +
-        "VALUES (?,?,?,?,?,?,?,?,?,?, 'ok', ?, ?)"
-      ).bind(id, me, clientId, kind, title, bodyStr, lang, level, author, vis, t, t).run();
+        "INSERT INTO community_items (id, owner, client_id, kind, title, body, lang, level, category, author, visibility, status, created, updated) " +
+        "VALUES (?,?,?,?,?,?,?,?,?,?,?, 'ok', ?, ?)"
+      ).bind(id, me, clientId, kind, title, bodyStr, lang, level, category, author, vis, t, t).run();
       return jr({ ok: true, id, visibility: vis, status: "ok" }, 200, cors);
     }
 

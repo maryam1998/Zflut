@@ -35,6 +35,8 @@ import '../story/story_topic_cards.dart';
 import 'grammar_topic.dart';
 import '../../core/widgets/call_icon.dart';
 import '../community/community_share.dart';
+import '../community/community_share_sheet.dart' show GrammarShareRow;
+import '../community/community_grammar_widgets.dart' show CommunityGrammarSection;
 
 /// تب «گرامر» — هم‌شکل GrammarPanel در Hope.
 /// حالتِ خالی: عنوان + توضیح + «هنوز نکته‌ی گرامری‌ای ذخیره نکردی...»
@@ -523,6 +525,13 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
           ),
         if (listed.length > _shownCards)
           NearEnd(onNear: () => setState(() => _shownCards += _kCardPage)),
+        // 🌍 «از بقیه کاربران»: زیرِ لیستِ هر زبان/موضوع (وقتی همه‌ی نکته‌های خودت نمایش داده شد)
+        if (lang != null && topic != null && !_selectMode && listed.length <= _shownCards)
+          CommunityGrammarSection(
+            key: ValueKey('cm-gr-$lang-$topic'),
+            lang: lang,
+            category: (topic == kTopicAllKey || topic.startsWith('c:')) ? '' : topic,
+          ),
       ],
     );
   }
@@ -897,6 +906,9 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
                       ],
                     ),
                   ),
+
+                  // 🌍 اشتراک‌گذاری همین نکته (فقط نکته‌های خودِ کاربر؛ نه آن‌هایی که از جامعه ذخیره شده)
+                  if (!note.id.startsWith('cm:')) GrammarShareRow(note: note),
 
                   // ═══ پرسش‌وپاسخ‌های ذخیره‌شده‌ی همین یادداشت ═══
                   for (var ti = 0;

@@ -35,6 +35,9 @@ class GrammarNote {
   /// آخرین ویرایش (پرسشِ تازه، تغییرِ موضوع…)؛ null = فقط ذخیره شده
   final DateTime? updatedAt;
 
+  /// سطحِ CEFR (فقط برای نکته‌هایی که از «گرامرهای جامعه» ذخیره شده‌اند؛ خالی = نامشخص)
+  final String level;
+
   /// آخرین زمانِ افزوده/ویرایش — برای چیدنِ جدیدترین‌ها بالا
   DateTime get lastChange =>
       (updatedAt != null && updatedAt!.isAfter(savedAt)) ? updatedAt! : savedAt;
@@ -49,6 +52,7 @@ class GrammarNote {
     this.thread = const <GrammarThreadItem>[],
     this.topic = '',
     this.updatedAt,
+    this.level = '',
   });
 
   GrammarNote copyWith({
@@ -66,6 +70,7 @@ class GrammarNote {
         thread: thread ?? this.thread,
         topic: topic ?? this.topic,
         updatedAt: updatedAt ?? this.updatedAt,
+        level: level,
       );
 
   Map<String, dynamic> toJson() => {
@@ -78,6 +83,7 @@ class GrammarNote {
         'thread': thread.map((t) => t.toJson()).toList(),
         if (topic.isNotEmpty) 'topic': topic,
         if (updatedAt != null) 'updatedAt': updatedAt!.toIso8601String(),
+        if (level.isNotEmpty) 'level': level,
       };
 
   factory GrammarNote.fromJson(Map<String, dynamic> json) => GrammarNote(
@@ -89,6 +95,7 @@ class GrammarNote {
         savedAt: DateTime.parse(json['savedAt']),
         topic: (json['topic'] ?? '').toString(),
         updatedAt: DateTime.tryParse((json['updatedAt'] ?? '').toString()),
+        level: (json['level'] ?? '').toString(),
         thread: (json['thread'] is List)
             ? (json['thread'] as List)
                 .whereType<Map>()

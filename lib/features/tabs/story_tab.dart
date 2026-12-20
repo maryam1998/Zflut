@@ -76,6 +76,8 @@ import '../story/story_topic.dart';
 import '../story/share_guard.dart';
 import '../community/community_share.dart';
 import '../community/shared_strip.dart';
+import '../community/community_share_sheet.dart' show VideoShareButton;
+import '../community/community_grammar_widgets.dart' show SavedCommunityGrammarList;
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import '../story/story_topic_cards.dart';
 import '../../core/utils/link_preview.dart';
@@ -3901,6 +3903,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
       ('video', '▶️', fa ? 'ویدیو' : 'Video'),
       ('story', '📖', fa ? 'داستان' : 'Story'),
       ('text', '📝', fa ? 'متن' : 'Text'),
+      ('grammar', '🔤', fa ? 'گرامر' : 'Grammar'), // فقط گرامرهای ذخیره‌شده از جامعه
     ];
     // 🖼 آیکونِ آمادهٔ هر نوع
     const kindImg = {
@@ -3931,13 +3934,18 @@ class _StoryTabState extends ConsumerState<StoryTab> {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Image.asset(
-                        kindImg[it.$1]!,
-                        width: 28,
-                        height: 28,
-                        fit: BoxFit.contain,
-                        errorBuilder: (_, __, ___) => Text(it.$2),
-                      ),
+                      if (kindImg[it.$1] == null)
+                        Icon(Icons.text_format,
+                            size: 26,
+                            color: _libKind == it.$1 ? Colors.white : c.gold)
+                      else
+                        Image.asset(
+                          kindImg[it.$1]!,
+                          width: 28,
+                          height: 28,
+                          fit: BoxFit.contain,
+                          errorBuilder: (_, __, ___) => Text(it.$2),
+                        ),
                       const SizedBox(width: 6),
                       Text(
                         it.$3,
@@ -3960,6 +3968,16 @@ class _StoryTabState extends ConsumerState<StoryTab> {
   // ───────────── کتابخانه‌ی من ─────────────
   List<Widget> _libraryChildren(
       AppThemeColorsExt c, List<SavedStory> stories) {
+    // 🔤 چیپِ «گرامر»: فقط گرامرهایی که از جامعه ذخیره شده‌اند (بدونِ دکمه‌ی اشتراک)
+    if (_libKind == 'grammar') {
+      return [
+        _kindChips(c, Localizations.localeOf(context).languageCode),
+        const SizedBox(height: 10),
+        const SavedCommunityGrammarList(),
+      ];
+    }
+    final hasCmGrammar =
+        ref.read(grammarNotesProvider).any((n) => n.id.startsWith('cm:'));
     final q = _libSearch.text.trim().toLowerCase();
     final shown = stories.where((s) {
       if (_libFavOnly && stories.length > 1 && !s.favorite) return false;
@@ -4071,7 +4089,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
         onChanged: (v) => setState(() => _libLevels = v),
       ),
       // چیپ‌های نوع (ویدیو/داستان/متن): کنارِ آیکونِ کارت‌ها؛ اگر کارت‌ها دیده نمی‌شوند جدا
-      if (stories.length > 1 && !gridShown) kindChips,
+      if ((stories.length > 1 || hasCmGrammar) && !gridShown) kindChips,
       // 🌍 معرفی‌شده توسط کاربران دیگر (برای نوعِ انتخاب‌شده) — بالای محتوای خودِ کاربر
       if (!flat) SharedContentStrip(kind: _libKind, showToggle: false),
       if (stories.isEmpty)
@@ -4314,6 +4332,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
                           ),
                         ),
                       ),
+                      VideoShareButton(story: s), // 🎬 فقط برای مدیر
                       gi(Icons.close, () => _confirmDelete(s), c.inkSoft),
                       // 👁 بازدید و 👍 لایکِ یوتیوب (کنارِ ضربدر؛ چشم بالا، لایک زیرش)
                       if (link != null && youtubeIdOf(link) != null) ...[
@@ -4621,6 +4640,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
                     ),
                   ),
                 ),
+                VideoShareButton(story: s, size: 18), // 🎬 فقط برای مدیر
                 GestureDetector(
                   onTap: () => _confirmDelete(s),
                   child: Padding(

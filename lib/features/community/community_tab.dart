@@ -9,24 +9,38 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/community/community_api.dart';
+import '../../core/constants/supported_languages.dart';
+import '../../core/widgets/level_chips.dart';
 import '../../core/models/grammar_note.dart';
 import '../../core/native/native_bridge.dart';
 import '../../core/providers/reader_providers.dart';
 import '../../core/providers/story_library_provider.dart';
 import '../../core/theme/app_theme_colors.dart';
 import '../tabs/_hope_panel.dart';
+import '../tabs/grammar_topic.dart' show kGrammarCards, grammarCardInfo;
+import 'community_grammar_widgets.dart';
 import 'community_share.dart';
 
-const List<String> _kinds = ['', 'story', 'grammar', 'youtube', 'text'];
+/// درخواستِ بازشدنِ تبِ جامعه با فیلترِ آماده (از «همه»ی صفحه‌ی اصلی / تبِ گرامر).
+class CommunityRequest {
+  final String kind; // '' | story | grammar | youtube | text
+  final String lang;
+  const CommunityRequest({this.kind = '', this.lang = ''});
+}
+
+final communityRequestProvider = StateProvider<CommunityRequest?>((ref) => null);
+
+const int _kPageSize = 15; // در هر بار نمایش (بازه‌ی ۱۰ تا ۲۰)
+const List<String> _kinds = ['', 'youtube', 'story', 'grammar', 'text'];
 
 String _kindLabel(BuildContext c, String k) {
   switch (k) {
     case 'story':
       return ct(c, 'داستان', 'Stories');
     case 'grammar':
-      return ct(c, 'گرامر', 'Grammar');
+      return ct(c, 'گرامرهای جامعه', 'Community grammar');
     case 'youtube':
-      return ct(c, 'یوتیوب', 'YouTube');
+      return ct(c, 'ویدیو', 'Videos');
     case 'text':
       return ct(c, 'متن', 'Texts');
     case 'mine':
@@ -61,6 +75,10 @@ class _CommunityTabState extends ConsumerState<CommunityTab> {
   Timer? _debounce;
   String _kind = ''; // '' | story | grammar | youtube | text | mine
   String _q = '';
+  String _sort = 'popular'; // popular | new | saved
+  Set<String> _levels = {};
+  String _lang = '';
+  String _category = '';
   List<CommunityCard> _items = [];
   int _next = 0;
   bool _loading = true;
@@ -72,6 +90,15 @@ class _CommunityTabState extends ConsumerState<CommunityTab> {
   @override
   void initState() {
     super.initState();
+    // درخواستِ فیلترِ آماده (مثلاً «همه»ی گرامرهای برتر)
+    final req = ref.read(communityRequestProvider);
+    if (req != null) {
+      _kind = req.kind;
+      _lang = req.lang;
+      Future.microtask(() {
+        if (mounted) ref.read(communityRequestProvider.notifier).state = null;
+      });
+    }
     _load();
   }
 
@@ -99,7 +126,7 @@ class _CommunityTabState extends ConsumerState<CommunityTab> {
       });
       return;
     }
-    final r = await CommunityApi.list(kind: _kind, q: _q);
+    final r = await _fetch(0);
     if (!mounted || gen != _gen) return;
     setState(() {
       _loading = false;
@@ -109,11 +136,23 @@ class _CommunityTabState extends ConsumerState<CommunityTab> {
     });
   }
 
+  Future<CommunityResult<({List<CommunityCard> items, int next})>> _fetch(int offset) =>
+      CommunityApi.list(
+        kind: _kind,
+        q: _q,
+        lang: _lang,
+        levels: _levels.toList(),
+        category: _kind == 'grammar' ? _category : '',
+        sort: _sort,
+        offset: offset,
+        limit: _kPageSize,
+      );
+
   Future<void> _more() async {
     if (_loadingMore || _next == 0 || _kind == 'mine') return;
     final gen = _gen;
     setState(() => _loadingMore = true);
-    final r = await CommunityApi.list(kind: _kind, q: _q, before: _next);
+    final r = await _fetch(_next);
     if (!mounted || gen != _gen) return;
     setState(() {
       _loadingMore = false;
@@ -138,7 +177,121 @@ class _CommunityTabState extends ConsumerState<CommunityTab> {
   void _pickKind(String k) {
     if (k == _kind) return;
     _kind = k;
+    if (k != 'grammar') _category = '';
     _load();
+  }
+
+  Widget _filters(AppThemeColorsExt c) {
+    Widget dd<T>({required T value, required List<DropdownMenuItem<T>> items, required ValueChanged<T?> onChanged}) =>
+        Container(
+          height: 38,
+          padding: const EdgeInsets.symmetric(horizontal: 10),
+          decoration: BoxDecoration(
+            color: c.surface,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: c.cardBorder),
+          ),
+          child: DropdownButtonHideUnderline(
+            child: DropdownButton<T>(
+              value: value,
+              isDense: true,
+              isExpanded: true,
+              style: TextStyle(color: c.ink, fontSize: 12.5, fontWeight: FontWeight.w700),
+              items: items,
+              onChanged: onChanged,
+            ),
+          ),
+        );
+    final ui = Localizations.localeOf(context).languageCode;
+    final fa = ui == 'fa' || ui == 'ar';
+    final sorts = <(String, String)>[
+      ('popular', ct(context, 'محبوب‌ترین', 'Most popular')),
+      ('new', ct(context, 'جدیدترین', 'Newest')),
+      ('saved', ct(context, 'بیشترین ذخیره', 'Most saved')),
+    ];
+    final cats = [for (final k in kGrammarCards.keys) if (k != 'correction') k];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // ↕ مرتب‌سازی
+        SizedBox(
+          height: 34,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            children: [
+              for (final s0 in sorts)
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 8),
+                  child: ChoiceChip(
+                    label: Text(s0.$2,
+                        style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: _sort == s0.$1 ? Colors.white : c.ink)),
+                    selected: _sort == s0.$1,
+                    selectedColor: c.teal,
+                    backgroundColor: c.surface,
+                    side: BorderSide(color: _sort == s0.$1 ? c.teal : c.cardBorder),
+                    showCheckmark: false,
+                    visualDensity: VisualDensity.compact,
+                    onSelected: (_) {
+                      if (_sort == s0.$1) return;
+                      _sort = s0.$1;
+                      _load();
+                    },
+                  ),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 8),
+        // 🌐 زبان + 🗂 دسته
+        Row(children: [
+          Expanded(
+            child: dd<String>(
+              value: _lang,
+              items: [
+                DropdownMenuItem(value: '', child: Text(ct(context, 'همه‌ی زبان‌ها', 'All languages'))),
+                for (final l in kSupportedLanguages)
+                  DropdownMenuItem(value: l.code, child: Text(fa ? l.faLabel : l.enLabel)),
+              ],
+              onChanged: (v) {
+                _lang = v ?? '';
+                _load();
+              },
+            ),
+          ),
+          if (_kind == 'grammar') ...[
+            const SizedBox(width: 8),
+            Expanded(
+              child: dd<String>(
+                value: _category,
+                items: [
+                  DropdownMenuItem(value: '', child: Text(ct(context, 'همه‌ی دسته‌ها', 'All categories'))),
+                  for (final k in cats)
+                    DropdownMenuItem(
+                        value: k,
+                        child: Text(grammarCardInfo(k).label(ui), overflow: TextOverflow.ellipsis)),
+                ],
+                onChanged: (v) {
+                  _category = v ?? '';
+                  _load();
+                },
+              ),
+            ),
+          ],
+        ]),
+        const SizedBox(height: 4),
+        // 🎚 سطح (چندتایی؛ خالی = همه)
+        LevelChipsMulti(
+          selected: _levels,
+          onChanged: (v) {
+            _levels = v;
+            _load();
+          },
+        ),
+      ],
+    );
   }
 
   List<CommunityCard> get _shown {
@@ -170,8 +323,8 @@ class _CommunityTabState extends ConsumerState<CommunityTab> {
       title: ct(context, 'محتوای اشتراکیِ کاربران', 'Community content'),
       intro: ct(
         context,
-        'داستان، آموزشِ گرامر و لینکِ یوتیوبی که کاربرهای دیگر منتشر کرده‌اند؛ ببین، جست‌وجو کن و در کتابخانه‌ی خودت ذخیره کن — بدون مصرفِ هیچ اعتبارِ AI.',
-        'Stories, grammar lessons and YouTube links shared by other users — browse, search and save them to your library at zero AI cost.',
+        'ویدیو، داستان و گرامری که کاربرهای دیگر (و تیمِ برنامه) منتشر کرده‌اند؛ ببین، جست‌وجو کن، فیلتر کن و در کتابخانه‌ی خودت ذخیره کن — بدونِ مصرفِ هیچ اعتبارِ AI.',
+        'Videos, stories and grammar shared by other users and the team — browse, search, filter and save to your library at zero AI cost.',
       ),
       children: [
         // 🔍 جست‌وجو
@@ -218,6 +371,7 @@ class _CommunityTabState extends ConsumerState<CommunityTab> {
               ),
           ],
         ),
+        if (_kind != 'mine') _filters(c),
         if (_loading)
           const Padding(
             padding: EdgeInsets.symmetric(vertical: 40),
@@ -251,7 +405,9 @@ class _CommunityTabState extends ConsumerState<CommunityTab> {
               for (final it in list)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 10),
-                  child: _CardTile(card: it, onTap: () => _openCard(it)),
+                  child: it.kind == 'grammar' && !it.mine
+                      ? CommunityGrammarCard(card: it, onTap: () => _openCard(it))
+                      : _CardTile(card: it, onTap: () => _openCard(it)),
                 ),
               if (_next > 0 && _kind != 'mine')
                 Padding(
@@ -328,14 +484,16 @@ class _CardTile extends StatelessWidget {
             ],
             const SizedBox(height: 8),
             Row(children: [
-              Icon(Icons.person_outline, size: 14, color: c.inkSoft),
-              const SizedBox(width: 3),
-              Flexible(
-                child: Text(card.author.isEmpty ? '—' : card.author,
-                    overflow: TextOverflow.ellipsis,
-                    textDirection: TextDirection.ltr,
-                    style: TextStyle(color: c.inkSoft, fontSize: 11)),
-              ),
+              if (card.kind != 'youtube') ...[ // 🕶 ویدیو: بدونِ نامِ منتشرکننده
+                Icon(Icons.person_outline, size: 14, color: c.inkSoft),
+                const SizedBox(width: 3),
+                Flexible(
+                  child: Text(card.author.isEmpty ? '—' : card.author,
+                      overflow: TextOverflow.ellipsis,
+                      textDirection: TextDirection.ltr,
+                      style: TextStyle(color: c.inkSoft, fontSize: 11)),
+                ),
+              ],
               const Spacer(),
               Icon(Icons.bookmark_border, size: 14, color: c.inkSoft),
               const SizedBox(width: 2),
@@ -426,6 +584,7 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
             langCode: _card.lang.isEmpty ? 'en' : _card.lang,
             savedAt: DateTime.now(),
             thread: thread,
+            level: _card.level,
           ));
       // اگر همان لغت از قبل بوده، addNote چیزی اضافه نمی‌کند
       if (!ref.read(grammarNotesProvider).any((n) => n.id == id)) {
@@ -637,10 +796,12 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Row(children: [
-                Icon(Icons.person_outline, size: 14, color: c.inkSoft),
-                const SizedBox(width: 3),
-                Text(_card.author.isEmpty ? '—' : _card.author,
-                    textDirection: TextDirection.ltr, style: TextStyle(color: c.inkSoft, fontSize: 11.5)),
+                if (_card.kind != 'youtube') ...[
+                  Icon(Icons.person_outline, size: 14, color: c.inkSoft),
+                  const SizedBox(width: 3),
+                  Text(_card.author.isEmpty ? '—' : _card.author,
+                      textDirection: TextDirection.ltr, style: TextStyle(color: c.inkSoft, fontSize: 11.5)),
+                ],
                 const Spacer(),
                 Icon(Icons.bookmark_border, size: 14, color: c.inkSoft),
                 Text(' ${_card.saves}', style: TextStyle(color: c.inkSoft, fontSize: 11.5)),

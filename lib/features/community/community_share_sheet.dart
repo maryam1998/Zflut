@@ -1,0 +1,403 @@
+// 🌍 برگه‌ی تأییدِ «اشتراک‌گذاری» برای گرامر و ویدیو + دکمه‌های آن.
+//
+// جریان (یک برگه، چند حالت): تأیید → در حالِ ارسال → موفق | تکراری | محتوای نامناسب | سقفِ روزانه | خطا.
+// 💰 هیچ AI صدا زده نمی‌شود؛ فقط یک درخواستِ ساده به Worker (D1).
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/community/community_api.dart';
+import '../../core/constants/level_colors.dart';
+import '../../core/models/grammar_note.dart';
+import '../../core/providers/story_library_provider.dart';
+import '../../core/theme/app_theme_colors.dart';
+import '../tabs/_hope_panel.dart' show autoDir;
+import 'community_share.dart';
+
+/// ورودیِ برگه‌ی اشتراک.
+class ShareSpec {
+  final String kind; // grammar | youtube
+  final String clientId;
+  final String title;
+  final String lang;
+  final Map<String, dynamic> body;
+  final String category; // فقط گرامر: کلیدِ دسته
+  final String categoryLabel;
+  final String initialLevel;
+  const ShareSpec({
+    required this.kind,
+    required this.clientId,
+    required this.title,
+    required this.lang,
+    required this.body,
+    this.category = '',
+    this.categoryLabel = '',
+    this.initialLevel = '',
+  });
+}
+
+/// نتیجه: true = منتشر شد.
+Future<bool> showCommunityShareSheet(
+    BuildContext context, WidgetRef ref, ShareSpec spec) async {
+  final r = await showModalBottomSheet<bool>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: context.appColors.paper,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+    ),
+    builder: (_) => _ShareSheet(spec: spec, ref: ref),
+  );
+  return r == true;
+}
+
+enum _Phase { confirm, busy, done, error }
+
+class _ShareSheet extends StatefulWidget {
+  final ShareSpec spec;
+  final WidgetRef ref;
+  const _ShareSheet({required this.spec, required this.ref});
+
+  @override
+  State<_ShareSheet> createState() => _ShareSheetState();
+}
+
+class _ShareSheetState extends State<_ShareSheet> {
+  _Phase _phase = _Phase.confirm;
+  String _level = '';
+  String _err = '';
+  String _errCode = '';
+
+  bool get _isVideo => widget.spec.kind == 'youtube';
+
+  @override
+  void initState() {
+    super.initState();
+    _level = widget.spec.initialLevel;
+  }
+
+  Future<void> _send() async {
+    setState(() => _phase = _Phase.busy);
+    final s = widget.spec;
+    final r = await CommunityApi.publish(
+      clientId: s.clientId,
+      kind: s.kind,
+      title: s.title,
+      body: s.body,
+      lang: s.lang,
+      level: _level,
+      category: s.category,
+      public: true,
+      author: _isVideo ? '' : null, // 🕶 ویدیو: بدونِ نام
+    );
+    if (!mounted) return;
+    if (!r.ok) {
+      setState(() {
+        _phase = _Phase.error;
+        _errCode = r.error ?? '';
+        _err = CommunityShare.errorText(context, r.error);
+      });
+      return;
+    }
+    final id = (r.data?['id'] ?? '').toString();
+    final vis = (r.data?['visibility'] ?? '').toString();
+    if (id.isNotEmpty && vis == 'public') {
+      await CommunityShare.rememberPublished(widget.ref, s.clientId, id);
+    }
+    if (!mounted) return;
+    setState(() => _phase = _Phase.done);
+  }
+
+  Widget _levelPicker(AppThemeColorsExt c) {
+    const levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        for (final lv in levels)
+          GestureDetector(
+            onTap: () => setState(() => _level = _level == lv ? '' : lv),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+              decoration: BoxDecoration(
+                color: _level == lv ? levelColor(lv) : c.surface,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(
+                    color: _level == lv ? levelColor(lv) : c.cardBorder),
+              ),
+              child: Text(lv,
+                  style: TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w800,
+                      color: _level == lv ? Colors.white : c.ink)),
+            ),
+          ),
+      ],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.appColors;
+    final s = widget.spec;
+    final bottom = MediaQuery.of(context).viewInsets.bottom;
+
+    Widget content;
+    switch (_phase) {
+      case _Phase.confirm:
+        content = Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              _isVideo
+                  ? ct(context, 'این ویدیو را برای همه به اشتراک بگذاری؟',
+                      'Share this video with everyone?')
+                  : ct(context, 'این نکته‌ی گرامر را برای همه به اشتراک بگذاری؟',
+                      'Share this grammar note with everyone?'),
+              style: TextStyle(
+                  color: c.ink, fontSize: 16, fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 10),
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: c.goldSoft,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text(
+                s.title,
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+                textDirection: autoDir(s.title),
+                style: TextStyle(
+                    color: c.ink, fontSize: 14, fontWeight: FontWeight.w700),
+              ),
+            ),
+            if (s.categoryLabel.isNotEmpty) ...[
+              const SizedBox(height: 10),
+              Text(
+                ct(context, 'دسته: ${s.categoryLabel}',
+                    'Category: ${s.categoryLabel}'),
+                style: TextStyle(color: c.inkSoft, fontSize: 12.5),
+              ),
+            ],
+            const SizedBox(height: 12),
+            Text(
+              ct(context, 'سطح (اختیاری)', 'Level (optional)'),
+              style: TextStyle(
+                  color: c.inkSoft, fontSize: 12, fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: 6),
+            _levelPicker(c),
+            const SizedBox(height: 12),
+            Text(
+              _isVideo
+                  ? ct(context,
+                      'ویدیو بدونِ نامِ منتشرکننده نمایش داده می‌شود. هر کسی می‌تواند آن را ذخیره یا گزارش کند.',
+                      'The video is shown without a publisher name. Anyone can save or report it.')
+                  : ct(context,
+                      'نامِ تو به‌صورتِ ماسک‌شده کنارِ آن می‌آید. دیگران می‌توانند آن را در کتابخانه‌ی خودشان ذخیره یا گزارش کنند. هیچ اعتبارِ AI مصرف نمی‌شود.',
+                      'Your name appears masked. Others can save or report it. No AI credit is used.'),
+              style: TextStyle(color: c.inkSoft, fontSize: 12, height: 1.7),
+            ),
+            const SizedBox(height: 14),
+            Row(children: [
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: () => Navigator.of(context).pop(false),
+                  child: Text(ct(context, 'انصراف', 'Cancel')),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: FilledButton.icon(
+                  onPressed: _send,
+                  style: FilledButton.styleFrom(backgroundColor: c.gold),
+                  icon: const Icon(Icons.ios_share, size: 18),
+                  label: Text(ct(context, 'اشتراک‌گذاری', 'Share')),
+                ),
+              ),
+            ]),
+          ],
+        );
+        break;
+      case _Phase.busy:
+        content = const Padding(
+          padding: EdgeInsets.symmetric(vertical: 36),
+          child: Center(child: CircularProgressIndicator()),
+        );
+        break;
+      case _Phase.done:
+        content = _result(
+          c,
+          icon: Icons.check_circle_rounded,
+          color: c.teal,
+          title: ct(context, 'به اشتراک گذاشته شد ✓', 'Shared ✓'),
+          text: _isVideo
+              ? ct(context, 'ویدیو حالا در «کاوش جامعه» برای همه دیده می‌شود.',
+                  'The video is now visible to everyone in Community.')
+              : ct(context, 'نکته‌ی گرامرت حالا در «گرامرهای جامعه» برای همه دیده می‌شود.',
+                  'Your note is now visible to everyone in Community grammar.'),
+          ok: true,
+        );
+        break;
+      case _Phase.error:
+        final dup = _errCode == 'duplicate';
+        content = _result(
+          c,
+          icon: dup ? Icons.copy_all_rounded : Icons.error_outline_rounded,
+          color: dup ? c.gold : c.rose,
+          title: dup
+              ? ct(context, 'قبلاً منتشر شده', 'Already shared')
+              : ct(context, 'منتشر نشد', 'Not shared'),
+          text: _err,
+          ok: false,
+        );
+        break;
+    }
+
+    return SafeArea(
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(18, 18, 18, 14 + bottom),
+        child: SingleChildScrollView(child: content),
+      ),
+    );
+  }
+
+  Widget _result(AppThemeColorsExt c,
+      {required IconData icon,
+      required Color color,
+      required String title,
+      required String text,
+      required bool ok}) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SizedBox(height: 6),
+        Icon(icon, size: 46, color: color),
+        const SizedBox(height: 10),
+        Text(title,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+                color: c.ink, fontSize: 16, fontWeight: FontWeight.w800)),
+        const SizedBox(height: 6),
+        Text(text,
+            textAlign: TextAlign.center,
+            style: TextStyle(color: c.inkSoft, fontSize: 13, height: 1.7)),
+        const SizedBox(height: 16),
+        FilledButton(
+          onPressed: () => Navigator.of(context).pop(ok),
+          style: FilledButton.styleFrom(backgroundColor: c.gold),
+          child: Text(ct(context, 'باشه', 'OK')),
+        ),
+      ],
+    );
+  }
+}
+
+// ───────────────────────── دکمه‌ی داخلِ کارتِ نکته ─────────────────────────
+/// ردیفِ «اشتراک‌گذاری» داخلِ کارتِ بازِ نکته‌ی گرامر.
+/// بعد از اشتراک: «به اشتراک گذاشته شد ✓».
+class GrammarShareRow extends ConsumerStatefulWidget {
+  final GrammarNote note;
+  const GrammarShareRow({super.key, required this.note});
+
+  @override
+  ConsumerState<GrammarShareRow> createState() => _GrammarShareRowState();
+}
+
+class _GrammarShareRowState extends ConsumerState<GrammarShareRow> {
+  @override
+  Widget build(BuildContext context) {
+    final c = context.appColors;
+    final done = CommunityShare.isPublished(ref, 'grammar:${widget.note.id}');
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: done
+            ? Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                decoration: BoxDecoration(
+                  color: c.teal.withOpacity(0.14),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  Icon(Icons.check_circle, size: 16, color: c.teal),
+                  const SizedBox(width: 6),
+                  Text(ct(context, 'به اشتراک گذاشته شد', 'Shared'),
+                      style: TextStyle(
+                          color: c.teal,
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w800)),
+                ]),
+              )
+            : OutlinedButton.icon(
+                onPressed: () async {
+                  await CommunityShare.shareGrammar(
+                      context, ref, widget.note);
+                  if (mounted) setState(() {});
+                },
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: c.gold,
+                  side: BorderSide(color: c.gold),
+                  visualDensity: VisualDensity.compact,
+                ),
+                icon: const Icon(Icons.ios_share, size: 16),
+                label: Text(ct(context, 'اشتراک‌گذاری با دیگران', 'Share with others'),
+                    style: const TextStyle(fontSize: 12.5)),
+              ),
+      ),
+    );
+  }
+}
+
+// ───────────────────────── دکمه‌ی اشتراکِ ویدیو (فقط مدیر) ─────────────────────────
+/// آیکونِ اشتراکِ ویدیو در کتابخانه. برای همه‌ی کاربرانِ دیگر کاملاً نامرئی است؛
+/// تصمیم با سرور است (GET /api/community/caps).
+class VideoShareButton extends ConsumerStatefulWidget {
+  final SavedStory story;
+  final double size;
+  const VideoShareButton({super.key, required this.story, this.size = 20});
+
+  @override
+  ConsumerState<VideoShareButton> createState() => _VideoShareButtonState();
+}
+
+class _VideoShareButtonState extends ConsumerState<VideoShareButton> {
+  bool _allowed = false;
+
+  bool get _isVideo =>
+      widget.story.contentType == 'youtube' && !widget.story.id.startsWith('cm:');
+
+  @override
+  void initState() {
+    super.initState();
+    if (_isVideo) _check();
+  }
+
+  Future<void> _check() async {
+    final ok = await CommunityApi.canShareVideo();
+    if (mounted && ok != _allowed) setState(() => _allowed = ok);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_isVideo || !_allowed) return const SizedBox.shrink();
+    final c = context.appColors;
+    final done = CommunityShare.isPublished(ref, 'video:${widget.story.id}');
+    return GestureDetector(
+      onTap: () async {
+        await CommunityShare.shareVideo(context, ref, widget.story);
+        if (mounted) setState(() {});
+      },
+      child: Padding(
+        padding: const EdgeInsets.all(4),
+        child: Icon(done ? Icons.public : Icons.ios_share,
+            size: widget.size, color: c.gold),
+      ),
+    );
+  }
+}

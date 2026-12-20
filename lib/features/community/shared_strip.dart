@@ -180,15 +180,18 @@ class _SharedContentStripState extends ConsumerState<SharedContentStrip> {
 
   Widget _meta(AppThemeColorsExt c, CommunityCard it) => Row(
         children: [
-          Icon(Icons.person_outline, size: 13, color: c.inkSoft),
-          const SizedBox(width: 2),
-          Flexible(
-            child: Text(it.author.isEmpty ? '—' : it.author,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                textDirection: TextDirection.ltr,
-                style: TextStyle(color: c.inkSoft, fontSize: 11)),
-          ),
+          // 🕶 ویدیو: بدونِ نامِ منتشرکننده
+          if (it.kind != 'youtube') ...[
+            Icon(Icons.person_outline, size: 13, color: c.inkSoft),
+            const SizedBox(width: 2),
+            Flexible(
+              child: Text(it.author.isEmpty ? '—' : it.author,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textDirection: TextDirection.ltr,
+                  style: TextStyle(color: c.inkSoft, fontSize: 11)),
+            ),
+          ],
           const SizedBox(width: 6),
           Icon(Icons.bookmark_border, size: 13, color: c.inkSoft),
           Text('${it.saves}', style: TextStyle(color: c.inkSoft, fontSize: 11)),

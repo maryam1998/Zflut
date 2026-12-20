@@ -15,6 +15,7 @@ class CommunityCard {
   final String title;
   final String lang;
   final String level;
+  final String category; // دسته‌ی گرامری (کلیدِ grammarCardKey؛ فقط برای گرامر)
   final String author;
   final String preview;
   final int saves;
@@ -31,6 +32,7 @@ class CommunityCard {
     required this.title,
     required this.lang,
     required this.level,
+    this.category = '',
     required this.author,
     required this.preview,
     required this.saves,
@@ -51,6 +53,7 @@ class CommunityCard {
         title: (j['title'] ?? '').toString(),
         lang: (j['lang'] ?? '').toString(),
         level: (j['level'] ?? '').toString(),
+        category: (j['category'] ?? '').toString(),
         author: (j['author'] ?? '').toString(),
         preview: (j['preview'] ?? '').toString(),
         saves: (j['saves'] as num?)?.toInt() ?? 0,
@@ -126,18 +129,33 @@ class CommunityApi {
     }
   }
 
-  /// فهرستِ عمومی (صفحه‌بندی با [before] = created آخرین کارت).
+  /// فهرستِ عمومی. صفحه‌بندی با [offset] (یا همان [before] قدیمی)؛ `next` = offsetِ صفحه‌ی بعد (۰ = تمام).
+  /// [sort]: popular | new | saved — [levels] مثل ['A1','A2'] — [langs] چند زبان با هم.
   static Future<CommunityResult<({List<CommunityCard> items, int next})>> list({
     String kind = '',
     String q = '',
     String lang = '',
+    List<String> langs = const [],
+    List<String> levels = const [],
+    String category = '',
+    String sort = '',
     int before = 0,
+    int offset = 0,
+    int limit = 0,
+    bool excludeMine = false,
   }) async {
+    final off = offset > 0 ? offset : before;
     final r = await _call('GET', '/list', query: {
       if (kind.isNotEmpty) 'kind': kind,
       if (q.isNotEmpty) 'q': q,
       if (lang.isNotEmpty) 'lang': lang,
-      if (before > 0) 'before': before,
+      if (lang.isEmpty && langs.isNotEmpty) 'langs': langs.join(','),
+      if (levels.isNotEmpty) 'level': levels.join(','),
+      if (category.isNotEmpty) 'category': category,
+      if (sort.isNotEmpty) 'sort': sort,
+      if (off > 0) 'offset': off,
+      if (limit > 0) 'limit': limit,
+      if (excludeMine) 'exclude_mine': 1,
     });
     if (!r.ok) return CommunityResult.fail(r.error);
     final raw = r.data!['items'];
@@ -146,6 +164,31 @@ class CommunityApi {
         : <CommunityCard>[];
     return CommunityResult.ok((items: items, next: (r.data!['next'] as num?)?.toInt() ?? 0));
   }
+
+  static bool? _videoCap;
+  static String _capUser = '';
+
+  static String get _uid {
+    try {
+      return Supabase.instance.client.auth.currentUser?.id ?? '';
+    } catch (_) {
+      return '';
+    }
+  }
+
+  /// آیا این کاربر اجازه‌ی اشتراکِ ویدیو دارد؟ (فقط مدیرِ برنامه؛ تصمیم با سرور است و برای هر حساب کش می‌شود.)
+  static Future<bool> canShareVideo() async {
+    final uid = _uid;
+    if (_videoCap != null && _capUser == uid) return _videoCap!;
+    final r = await _call('GET', '/caps');
+    if (!r.ok) return false; // خطا کش نمی‌شود
+    _videoCap = r.data!['video'] == true;
+    _capUser = uid;
+    return _videoCap!;
+  }
+
+  /// بعد از خروج/ورودِ حساب دوباره از سرور پرسیده شود.
+  static void resetCaps() => _videoCap = null;
 
   /// همه‌ی منتشرشده‌های خودم (عمومی و خصوصی).
   static Future<CommunityResult<List<CommunityCard>>> mine() async {
@@ -175,7 +218,9 @@ class CommunityApi {
     required Map<String, dynamic> body,
     String lang = '',
     String level = '',
+    String category = '',
     bool public = true,
+    String? author,
   }) =>
       _call('POST', '/publish', body: {
         'client_id': clientId,
@@ -184,7 +229,8 @@ class CommunityApi {
         'body': body,
         'lang': lang,
         'level': level,
-        'author': authorName,
+        if (category.isNotEmpty) 'category': category,
+        'author': author ?? authorName,
         'visibility': public ? 'public' : 'private',
       });
 
