@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/constants/category_icons.dart' show primaryTopicImageFor;
 import '../../core/data/paid_content.dart';
 import '../../core/models/daily_word.dart';
 import '../../core/theme/app_theme_colors.dart';
@@ -199,6 +200,7 @@ class PrimarySchoolView extends ConsumerWidget {
           else if (!searching)
             CategoryBackBar(
               list: 'daily',
+              imageAsset: primaryTopicImageFor(current?.key),
               categoryKey: current?.key,
               label: current != null ? current.label(ui) : allLabel,
               onBack: () {
@@ -299,6 +301,7 @@ List<Widget> _gridSections({
     CategoryGrid(
       list: 'daily',
       viewScope: 'primary',
+      imageFor: primaryTopicImageFor,
       items: [
         allItem,
         if (showScripts)

@@ -141,7 +141,9 @@ class CategoryGrid extends StatelessWidget {
           final it = items[i];
           return _CategoryCard(
             listMode: listMode,
-            imageAsset: imageFor?.call(it.key),
+            // ✨ کارتِ «همه» همه‌جا آیکونِ شیکِ خودش را دارد
+            imageAsset: imageFor?.call(it.key) ??
+                (it.key == null ? 'assets/icons/dict_all.png' : null),
             item: it,
             visual: it.key == null
                 ? kAllCategoriesVisual
@@ -533,9 +535,9 @@ class CategoryBackBar extends StatelessWidget {
             ),
           ),
           const Spacer(),
-          if (imageAsset != null)
+          if (imageAsset != null || categoryKey == null)
             TopicImage(
-              asset: imageAsset!,
+              asset: imageAsset ?? 'assets/icons/dict_all.png',
               size: 30,
               fallbackIcon: v.icon,
               fallbackColor: v.color,
