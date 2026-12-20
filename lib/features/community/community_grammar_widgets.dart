@@ -495,10 +495,12 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
   }
 
   Future<void> _load(List<String> langs, String key) async {
+    // 👑 مدیر: داستان/گرامری که خودش به اشتراک گذاشته هم در صفحه‌ی اول دیده شود
+    final isAdm = await CommunityApi.isAdmin();
     final res = await Future.wait([
       CommunityApi.list(kind: 'youtube', sort: 'popular', limit: 8, home: true),
-      CommunityApi.list(kind: 'story', langs: langs, sort: 'popular', limit: 8, excludeMine: true, home: true),
-      CommunityApi.list(kind: 'grammar', langs: langs, sort: 'popular', limit: 3, excludeMine: true, home: true),
+      CommunityApi.list(kind: 'story', langs: langs, sort: 'popular', limit: 8, excludeMine: !isAdm, home: true),
+      CommunityApi.list(kind: 'grammar', langs: langs, sort: 'popular', limit: 3, excludeMine: !isAdm, home: true),
       CommunityApi.list(kind: 'text', sort: 'popular', limit: 8, home: true),
     ]);
     if (!mounted || key != _langKey) return;
