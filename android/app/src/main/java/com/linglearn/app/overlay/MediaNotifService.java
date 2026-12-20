@@ -141,6 +141,42 @@ public class MediaNotifService extends Service {
         return new Notification.Action.Builder(Icon.createWithResource(this, iconRes), title, pi).build();
     }
 
+    /** 🔁 آیکنِ تکرار با عددِ کوچکِ تعداد (۲..۹۹ یا ∞) بالای آیکن؛ اگر نبود آیکنِ ساده. */
+    private int repIcon(String optRepeat, boolean repOn) {
+        int def = repOn ? R.drawable.ic_np_repeat_on : R.drawable.ic_np_repeat;
+        if (!repOn || optRepeat == null) return def;
+        try {
+            String name;
+            if (optRepeat.contains("\u221E")) {
+                name = "ic_np_rep_inf";
+            } else {
+                java.util.regex.Matcher m = java.util.regex.Pattern.compile("(\\d+)").matcher(optRepeat);
+                if (!m.find()) return def;
+                int n = Integer.parseInt(m.group(1));
+                if (n < 2 || n > 99) return def;
+                name = "ic_np_rep_" + n;
+            }
+            int id = getResources().getIdentifier(name, "drawable", getPackageName());
+            return id != 0 ? id : def;
+        } catch (Throwable t) { return def; }
+    }
+
+    /** ⏩ آیکنِ سرعت با عددِ کوچکِ سرعت (مثلاً 1.25) بالای آیکن؛ گرد‌شده به مضربِ ۰٫۰۵. */
+    private int spdIcon(String optSpeed) {
+        int def = R.drawable.ic_np_speed;
+        if (optSpeed == null) return def;
+        try {
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("(\\d+(?:\\.\\d+)?)").matcher(optSpeed);
+            if (!m.find()) return def;
+            double v = Double.parseDouble(m.group(1));
+            int k = (int) (Math.round(v * 20) * 5);
+            if (k < 25) k = 25;
+            if (k > 200) k = 200;
+            int id = getResources().getIdentifier("ic_np_spd_" + k, "drawable", getPackageName());
+            return id != 0 ? id : def;
+        } catch (Throwable t) { return def; }
+    }
+
     void apply(String title, String sub, boolean playing, boolean hasPrev, boolean hasNext,
                String optRepeat, String optSpeed, String optAb) {
         try {
@@ -172,10 +208,10 @@ public class MediaNotifService extends Service {
                         .setActions(acts)
                         .addCustomAction(new PlaybackState.CustomAction.Builder(ACT_REPEAT,
                                 (optRepeat == null || optRepeat.isEmpty()) ? "Repeat" : optRepeat,
-                                repOn ? R.drawable.ic_np_repeat_on : R.drawable.ic_np_repeat).build())
+                                repIcon(optRepeat, repOn)).build())
                         .addCustomAction(new PlaybackState.CustomAction.Builder(ACT_SPEED,
                                 (optSpeed == null || optSpeed.isEmpty()) ? "Speed" : optSpeed,
-                                R.drawable.ic_np_speed).build())
+                                spdIcon(optSpeed)).build())
                         .setState(playing ? PlaybackState.STATE_PLAYING : PlaybackState.STATE_PAUSED,
                                 PlaybackState.PLAYBACK_POSITION_UNKNOWN, 1f)
                         .build());
@@ -200,9 +236,9 @@ public class MediaNotifService extends Service {
                     playing ? "Pause" : "Play", act(ACT_TOGGLE, 2)));
             b.addAction(action(android.R.drawable.ic_media_next, "Next", act(ACT_NEXT, 3)));
             // اندروید ≤۱۲ (و پلیرهای قدیمی): تکرار و سرعت هم روی همین نوتیفیکیشن (حداکثر ۵ دکمه)
-            b.addAction(action(repOn ? R.drawable.ic_np_repeat_on : R.drawable.ic_np_repeat,
+            b.addAction(action(repIcon(optRepeat, repOn),
                     (optRepeat == null || optRepeat.isEmpty()) ? "Repeat" : optRepeat, act(ACT_REPEAT, 5)));
-            b.addAction(action(R.drawable.ic_np_speed,
+            b.addAction(action(spdIcon(optSpeed),
                     (optSpeed == null || optSpeed.isEmpty()) ? "Speed" : optSpeed, act(ACT_SPEED, 6)));
             Notification.MediaStyle st = new Notification.MediaStyle().setShowActionsInCompactView(0, 1, 2);
             if (session != null) st.setMediaSession(session.getSessionToken());

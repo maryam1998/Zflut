@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_np_rep_*,@drawable/ic_np_spd_*,@drawable/ic_np_repeat,@drawable/ic_np_repeat_on,@drawable/ic_np_speed" />
