@@ -176,19 +176,37 @@ class CommunityApi {
     }
   }
 
-  /// آیا این کاربر اجازه‌ی اشتراکِ ویدیو دارد؟ (فقط مدیرِ برنامه؛ تصمیم با سرور است و برای هر حساب کش می‌شود.)
+  static int _capAt = 0; // زمانِ آخرین پاسخِ «مجاز نیست» (برای پرسیدنِ دوباره)
+  static bool _capRefreshed = false; // توکنِ نشست برای این حساب یک‌بار تازه شده؟
+
+  /// آیا این کاربر اجازه‌ی اشتراکِ ویدیو دارد؟ (فقط مدیرِ برنامه؛ تصمیم با سرور است.)
+  /// «مجاز است» برای هر حساب کش می‌شود؛ «مجاز نیست» فقط ۲ دقیقه (تا توکنِ کهنه/خطای موقت
+  /// دکمه را برای همیشه پنهان نکند). اگر توکنِ نشست ایمیل نداشته باشد، یک‌بار تازه می‌شود.
   static Future<bool> canShareVideo() async {
     final uid = _uid;
-    if (_videoCap != null && _capUser == uid) return _videoCap!;
-    final r = await _call('GET', '/caps');
+    final nowMs = DateTime.now().millisecondsSinceEpoch;
+    if (_videoCap != null && _capUser == uid) {
+      if (_videoCap == true || nowMs - _capAt < 120000) return _videoCap!;
+    }
+    var r = await _call('GET', '/caps');
     if (!r.ok) return false; // خطا کش نمی‌شود
+    if (r.data!['video'] != true && !_capRefreshed) {
+      _capRefreshed = true;
+      await WorkerAuth.refresh(); // توکنِ تازه با ایمیلِ تأییدشده
+      final r2 = await _call('GET', '/caps');
+      if (r2.ok) r = r2;
+    }
     _videoCap = r.data!['video'] == true;
     _capUser = uid;
+    _capAt = nowMs;
     return _videoCap!;
   }
 
   /// بعد از خروج/ورودِ حساب دوباره از سرور پرسیده شود.
-  static void resetCaps() => _videoCap = null;
+  static void resetCaps() {
+    _videoCap = null;
+    _capRefreshed = false;
+  }
 
   /// همه‌ی منتشرشده‌های خودم (عمومی و خصوصی).
   static Future<CommunityResult<List<CommunityCard>>> mine() async {

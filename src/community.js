@@ -189,8 +189,15 @@ function validYoutube(u) {
 
 /** فقط مدیرِ برنامه (ایمیلِ تأییدشده‌ی داخلِ نشست) می‌تواند ویدیو به اشتراک بگذارد. */
 function canShareVideo(env, sess) {
-  const want = String(env.COMMUNITY_VIDEO_EMAIL || DEFAULT_VIDEO_EMAIL).trim().toLowerCase();
-  return !!want && String(sess.em || "").toLowerCase() === want;
+  // ایمیلِ پیش‌فرضِ مدیر همیشه مجاز است؛ COMMUNITY_VIDEO_EMAIL (اختیاری، چند ایمیل با ویرگول) فقط اضافه می‌کند
+  // و دیگر جایگزینِ پیش‌فرض نمی‌شود (قبلاً یک مقدارِ اشتباه در Cloudflare دکمه را برای همه پنهان می‌کرد).
+  const allowed = new Set([DEFAULT_VIDEO_EMAIL.toLowerCase()]);
+  for (const e of String(env.COMMUNITY_VIDEO_EMAIL || "").split(/[,;\s]+/)) {
+    const v = e.trim().toLowerCase();
+    if (v) allowed.add(v);
+  }
+  const em = String(sess.em || "").trim().toLowerCase();
+  return !!em && allowed.has(em);
 }
 
 export async function handleCommunity(request, env, url, cors) {
@@ -206,7 +213,8 @@ export async function handleCommunity(request, env, url, cors) {
     // ───────────── خواندن ─────────────
     if (request.method === "GET" && path === "caps") {
       const okAdmin = canShareVideo(env, sess);
-      return jr({ video: okAdmin, text: okAdmin }, 200, cors);
+      // email_known=false → توکنِ نشست ایمیل ندارد (توکنِ قدیمی)؛ اپ یک‌بار توکن را تازه می‌کند
+      return jr({ video: okAdmin, text: okAdmin, email_known: !!sess.em }, 200, cors);
     }
 
     if (request.method === "GET" && path === "list") {
@@ -216,7 +224,12 @@ export async function handleCommunity(request, env, url, cors) {
       const levels = clean(url.searchParams.get("level"), 40).split(",").map((x) => x.trim().toUpperCase()).filter((x) => LEVELS.has(x));
       const category = clean(url.searchParams.get("category"), 24);
       const q = clean(url.searchParams.get("q"), 60);
-      const order = SORTS[url.searchParams.get("sort")] || SORTS.popular;
+      let order = SORTS[url.searchParams.get("sort")] || SORTS.popular;
+      // 📌 «محبوب‌ترین/پیشنهادی»: ویدیوها/متن‌هایی که مدیر منتشر کرده (فقط او می‌تواند) بالای فهرست، جدیدترین اول
+      if ((url.searchParams.get("sort") || "popular") === "popular") {
+        order = "(CASE WHEN kind IN ('youtube','text') THEN 1 ELSE 0 END) DESC, " +
+          "(CASE WHEN kind IN ('youtube','text') THEN created ELSE 0 END) DESC, " + order;
+      }
       // «before» نامِ قدیمیِ پارامتر است؛ حالا offset در ترتیبِ انتخابی است
       const offset = Math.min(
         Math.max(Number(url.searchParams.get("offset")) || Number(url.searchParams.get("before")) || 0, 0),
