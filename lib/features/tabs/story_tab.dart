@@ -2182,6 +2182,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     final items = <FeatureCardItem>[
       FeatureCardItem(
         icon: Icons.auto_fix_high,
+        imageAsset: 'assets/icons/sub_story.png',
         title: context.l10n.story_mode_create,
         subtitle: FeatureCardTexts.of(context, 'story_create'),
         ai: true,
