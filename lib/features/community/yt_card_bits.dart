@@ -25,7 +25,8 @@ class YtStatsLine extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.appColors;
-    final st = ref.watch(youtubeStatsProvider(url)).valueOrNull;
+    // ⚡ اول آمارِ آماده‌ی Worker (فوری)؛ وگرنه راهِ قدیمی (شبکه/کشِ محلی)
+    final st = peekYoutubeStats(url) ?? ref.watch(youtubeStatsProvider(url)).valueOrNull;
     if (st == null || st.isEmpty) return const SizedBox.shrink();
     Widget stat(IconData i, int? n) => n == null
         ? const SizedBox.shrink()

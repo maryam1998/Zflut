@@ -759,6 +759,21 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
         : ct(context, 'سنجاق برداشته شد.', 'Unpinned.'));
   }
 
+  // 👑 انتخاب/برداشتن برای «پیشنهاد برای شما» (صفحه‌ی اول)
+  Future<void> _adminHome() async {
+    setState(() => _busy = true);
+    final r = await CommunityApi.adminHome(_card.id, _card.homeRank == 0);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (!r.ok) return _say(CommunityShare.errorText(context, r.error), err: true);
+    widget.onChanged();
+    await _load();
+    _say(_card.homeRank > 0
+        ? ct(context, 'به «پیشنهاد برای شما» اضافه شد ✓ (ترتیب را در صفحه‌ی اول با کشیدن عوض کن)',
+            'Added to “Suggested for you” ✓ (drag to reorder on the home page)')
+        : ct(context, 'از «پیشنهاد برای شما» برداشته شد.', 'Removed from “Suggested for you”.'));
+  }
+
   // 👑 مخفی/آشکار کردن از صفحه‌ی اشتراک (برای صاحبِ محتوا حذف نمی‌شود)
   Future<void> _adminHide() async {
     final hide = !_card.adminHidden;
@@ -1048,49 +1063,54 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
             if (_admin && _item != null)
               Padding(
                 padding: const EdgeInsets.fromLTRB(10, 0, 10, 8),
-                child: Row(children: [
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: (_busy || _card.adminHidden) ? null : _adminPin,
-                      style: OutlinedButton.styleFrom(
-                          visualDensity: const VisualDensity(horizontal: -2, vertical: -2),
-                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
-                          minimumSize: const Size(0, 34)),
-                      icon: Icon(_card.pinned > 0 ? Icons.push_pin : Icons.push_pin_outlined, size: 15),
-                      label: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(
-                            _card.pinned > 0
-                                ? ct(context, 'برداشتنِ سنجاق', 'Unpin')
-                                : ct(context, 'سنجاق در جدیدترین و محبوب‌ترین', 'Pin to Newest & Popular'),
-                            maxLines: 1,
-                            style: const TextStyle(fontSize: 11.5)),
+                child: Builder(builder: (_) {
+                  final rose = context.appColors.rose;
+                  final st = OutlinedButton.styleFrom(
+                      visualDensity: const VisualDensity(horizontal: -2, vertical: -2),
+                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+                      minimumSize: const Size(0, 34));
+                  Widget btn(IconData ic, String t, VoidCallback? f, {Color? col}) => Expanded(
+                        child: OutlinedButton.icon(
+                          onPressed: f,
+                          style: st,
+                          icon: Icon(ic, size: 15, color: col),
+                          label: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(t, maxLines: 1, style: TextStyle(fontSize: 11.5, color: col)),
+                          ),
+                        ),
+                      );
+                  return Column(children: [
+                    Row(children: [
+                      btn(
+                        _card.pinned > 0 ? Icons.push_pin : Icons.push_pin_outlined,
+                        _card.pinned > 0
+                            ? ct(context, 'برداشتنِ سنجاق', 'Unpin')
+                            : ct(context, 'سنجاق در جدیدترین/محبوب‌ترین', 'Pin to Newest/Popular'),
+                        (_busy || _card.adminHidden) ? null : _adminPin,
                       ),
-                    ),
-                  ),
-                  const SizedBox(width: 6),
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: _busy ? null : _adminHide,
-                      style: OutlinedButton.styleFrom(
-                          visualDensity: const VisualDensity(horizontal: -2, vertical: -2),
-                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
-                          minimumSize: const Size(0, 34)),
-                      icon: Icon(_card.adminHidden ? Icons.visibility_outlined : Icons.visibility_off_outlined,
-                          size: 15, color: _card.adminHidden ? null : context.appColors.rose),
-                      label: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(
-                            _card.adminHidden
-                                ? ct(context, 'بازگرداندن به صفحه', 'Show again')
-                                : ct(context, 'حذف از صفحه‌ی اشتراک', 'Remove from community'),
-                            maxLines: 1,
-                            style: TextStyle(
-                                fontSize: 11.5, color: _card.adminHidden ? null : context.appColors.rose)),
+                      const SizedBox(width: 6),
+                      btn(
+                        _card.homeRank > 0 ? Icons.star : Icons.star_border,
+                        _card.homeRank > 0
+                            ? ct(context, 'برداشتن از صفحه‌ی اول', 'Remove from home')
+                            : ct(context, 'نمایش در صفحه‌ی اول', 'Show on home'),
+                        (_busy || _card.adminHidden) ? null : _adminHome,
                       ),
-                    ),
-                  ),
-                ]),
+                    ]),
+                    const SizedBox(height: 6),
+                    Row(children: [
+                      btn(
+                        _card.adminHidden ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+                        _card.adminHidden
+                            ? ct(context, 'بازگرداندن به صفحه', 'Show again')
+                            : ct(context, 'حذف از صفحه‌ی اشتراک', 'Remove from community'),
+                        _busy ? null : _adminHide,
+                        col: _card.adminHidden ? null : rose,
+                      ),
+                    ]),
+                  ]);
+                }),
               ),
           ]),
         ),

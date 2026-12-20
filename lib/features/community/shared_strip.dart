@@ -32,7 +32,7 @@ class SharedContentStrip extends ConsumerStatefulWidget {
 
 // کشِ کوتاه‌مدت تا با هر بار جابه‌جایی بینِ چیپ‌ها دوباره از سرور نخواهیم
 final Map<String, (DateTime, List<CommunityCard>)> _cache = {};
-const Duration _kTtl = Duration(minutes: 3);
+const Duration _kTtl = Duration(minutes: 3); // بعد از آن، لیستِ قدیمی نمایش داده می‌شود و بی‌صدا تازه می‌شود
 
 class _SharedContentStripState extends ConsumerState<SharedContentStrip> {
   List<CommunityCard> _items = const [];
@@ -77,11 +77,19 @@ class _SharedContentStripState extends ConsumerState<SharedContentStrip> {
   Future<void> _load() async {
     final key = _apiKind;
     final hit = _cache[key];
-    if (hit != null && DateTime.now().difference(hit.$1) < _kTtl) {
+    if (hit != null) {
       setState(() {
         _items = _clean(hit.$2);
         _loading = false;
       });
+      if (DateTime.now().difference(hit.$1) < _kTtl) return;
+      // ⚡ قدیمی: بدونِ چرخانک و بدونِ پرش، بی‌صدا تازه می‌شود
+      final g = ++_gen;
+      final r0 = await CommunityApi.list(kind: key);
+      if (!mounted || g != _gen || !r0.ok) return;
+      final fresh = r0.data?.items ?? const <CommunityCard>[];
+      _cache[key] = (DateTime.now(), fresh);
+      setState(() => _items = _clean(fresh));
       return;
     }
     final gen = ++_gen;
@@ -125,9 +133,9 @@ class _SharedContentStripState extends ConsumerState<SharedContentStrip> {
 
     Widget body;
     if (_loading) {
-      body = const SizedBox(
-        height: 90,
-        child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
+      body = SizedBox(
+        height: listMode ? 90 : 176, // هم‌اندازه‌ی خودِ کارت‌ها تا با رسیدنِ داده چیزی نپرد
+        child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
       );
     } else if (listMode) {
       final shown = _all ? _items : _items.take(4).toList();

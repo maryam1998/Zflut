@@ -51,11 +51,29 @@ String compactCount(int n) {
 
 final Map<String, Future<YoutubeStats?>> _inflight = {};
 
+// 📺 آمارِ آماده از سمتِ Worker (همراهِ فهرستِ کارت‌ها) — بدونِ هیچ درخواستِ جدا
+final Map<String, YoutubeStats> _memo = {};
+
+void seedYoutubeStats(String url, int? views, int? likes) {
+  final id = youtubeIdOf(url);
+  if (id == null || (views == null && likes == null)) return;
+  _memo[id] = YoutubeStats(
+      views: views, likes: likes, fetchedAtMs: DateTime.now().millisecondsSinceEpoch);
+}
+
+/// آمارِ فوری (همزمان) اگر Worker قبلاً فرستاده باشد؛ وگرنه null.
+YoutubeStats? peekYoutubeStats(String url) {
+  final id = youtubeIdOf(url);
+  return id == null ? null : _memo[id];
+}
+
 /// آمارِ یک لینکِ یوتیوب (null برای لینک‌های غیر یوتیوب).
 final youtubeStatsProvider =
     FutureProvider.family<YoutubeStats?, String>((ref, url) {
   final id = youtubeIdOf(url);
   if (id == null) return Future.value(null);
+  final seeded = _memo[id];
+  if (seeded != null) return Future.value(seeded);
   return _inflight.putIfAbsent(id, () => _load(ref, id, url));
 });
 

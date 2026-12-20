@@ -87,9 +87,13 @@ async function ensureTables(env) {
     // ستونِ «دسته‌ی گرامری» (برای جدول‌های قدیمی؛ اگر از قبل هست خطای duplicate بی‌صدا رد می‌شود)
     try { await env.TR_DB.prepare("ALTER TABLE community_items ADD COLUMN category TEXT").run(); } catch { /* exists */ }
     try { await env.TR_DB.prepare("CREATE INDEX IF NOT EXISTS idx_comm_filter ON community_items (kind, lang, level, category)").run(); } catch { /* ignore */ }
+    // 📺 آمارِ یوتیوب (بازدید/لایک) — یک‌بار سمتِ Worker گرفته و برای همه‌ی کاربران در D1 کش می‌شود
+    try { await env.TR_DB.prepare("CREATE TABLE IF NOT EXISTS yt_stats (vid TEXT PRIMARY KEY, views INTEGER, likes INTEGER, ts INTEGER NOT NULL)").run(); } catch { /* ignore */ }
     // 👑 ابزارِ مدیر: سنجاق (زمانِ سنجاق؛ ۰ = بدونِ سنجاق) و مخفی‌کردن از صفحه‌ی اشتراک (فقط از فهرستِ عمومی؛ برای صاحبِ محتوا چیزی عوض نمی‌شود)
     try { await env.TR_DB.prepare("ALTER TABLE community_items ADD COLUMN pinned INTEGER NOT NULL DEFAULT 0").run(); } catch { /* exists */ }
     try { await env.TR_DB.prepare("ALTER TABLE community_items ADD COLUMN admin_hidden INTEGER NOT NULL DEFAULT 0").run(); } catch { /* exists */ }
+    // ⭐ جایگاه در «پیشنهاد برای شما» (صفحه‌ی اول): ۰ = انتخاب نشده؛ عددِ کوچک‌تر = بالاتر
+    try { await env.TR_DB.prepare("ALTER TABLE community_items ADD COLUMN home_rank INTEGER NOT NULL DEFAULT 0").run(); } catch { /* exists */ }
   })().catch((e) => { _ready = null; throw e; });
   return _ready;
 }
@@ -140,12 +144,14 @@ function card(r, me, admin) {
   const preview = previewOf(r.body, r.kind);
   return {
     ...(r.kind === "youtube" ? { url: ytUrlOf(r.body) } : {}),
+    ...(r.kind === "youtube" && r.yt_views != null ? { yt_views: r.yt_views } : {}),
+    ...(r.kind === "youtube" && r.yt_likes != null ? { yt_likes: r.yt_likes } : {}),
     id: r.id, kind: r.kind, title: r.title, lang: r.lang || "", level: r.level || "", category: r.category || "",
     // 🕶 ویدیوها بدونِ نامِ منتشرکننده نمایش داده می‌شوند
     author: r.kind === "youtube" ? "" : (r.author || ""), saves: r.saves | 0, views: r.views | 0, created: r.created,
     preview, mine: r.owner === me,
     // 👑 فقط برای مدیر
-    ...(admin ? { pinned: r.pinned | 0, admin_hidden: (r.admin_hidden | 0) === 1 } : {}),
+    ...(admin ? { pinned: r.pinned | 0, admin_hidden: (r.admin_hidden | 0) === 1, home_rank: r.home_rank | 0 } : {}),
     ...(r.owner === me ? { visibility: r.visibility, status: r.status, client_id: r.client_id } : {}),
   };
 }
@@ -215,6 +221,117 @@ function canShareVideo(env, sess) {
   return !!em && allowed.has(em);
 }
 
+// ───────────── ⚡ کشِ مشترکِ فهرست‌ها و آمارِ یوتیوب ─────────────
+// فهرست‌های عمومی (بدونِ جست‌وجو و بدونِ مدیر) برای همه‌ی کاربران یکسان‌اند: ردیف‌های خام ۶۰ ثانیه در حافظه‌ی
+// Worker و در Cache API (اگر روی دامنه‌ی خودت فعال باشد) نگه داشته می‌شوند؛ «mine» و «exclude_mine» برای هر کاربر
+// بعد از کش اعمال می‌شود. هر نوشتن (انتشار/حذف/سنجاق/…) کشِ حافظه را پاک می‌کند.
+const LIST_TTL_MS = 60000;
+const YT_STATS_TTL_S = 86400; // آمارِ یوتیوب هر ۲۴ ساعت یک‌بار تازه می‌شود
+const _memList = new Map();
+
+async function cachedRows(key, fetcher) {
+  const t = Date.now();
+  const m = _memList.get(key);
+  if (m && t - m.t < LIST_TTL_MS) return m.rows;
+  let cache = null;
+  let req = null;
+  try {
+    cache = caches.default;
+    req = new Request("https://community-cache.internal/list/" + encodeURIComponent(key).slice(0, 1500));
+  } catch { cache = null; }
+  if (cache) {
+    try {
+      const hit = await cache.match(req);
+      if (hit) {
+        const rows = await hit.json();
+        _memList.set(key, { t, rows });
+        return rows;
+      }
+    } catch { /* ignore */ }
+  }
+  const rows = await fetcher();
+  if (_memList.size > 300) _memList.clear();
+  _memList.set(key, { t, rows });
+  if (cache) {
+    try {
+      await cache.put(req, new Response(JSON.stringify(rows), {
+        headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=60" },
+      }));
+    } catch { /* ignore */ }
+  }
+  return rows;
+}
+
+function ytIdOf(u) {
+  try {
+    const x = new URL(u);
+    const h = x.hostname.toLowerCase().replace(/^(www|m)\./, "");
+    let id = "";
+    if (h === "youtu.be") id = x.pathname.slice(1).split("/")[0];
+    else if (h === "youtube.com" || h.endsWith(".youtube.com")) {
+      id = x.searchParams.get("v") || "";
+      if (!id) {
+        const m = /^\/(?:shorts|embed|live)\/([^/?]+)/.exec(x.pathname);
+        if (m) id = m[1];
+      }
+    }
+    return /^[A-Za-z0-9_-]{6,20}$/.test(id) ? id : "";
+  } catch { return ""; }
+}
+
+async function fetchYtStats(vid) {
+  try {
+    const ctl = new AbortController();
+    const tm = setTimeout(() => ctl.abort(), 3000);
+    const r = await fetch("https://returnyoutubedislikeapi.com/votes?videoId=" + encodeURIComponent(vid), {
+      signal: ctl.signal, headers: { Accept: "application/json" },
+    });
+    clearTimeout(tm);
+    if (!r.ok) return null;
+    const d = await r.json();
+    const views = Number(d && d.viewCount);
+    const likes = Number(d && d.likes);
+    const v = Number.isFinite(views) ? Math.trunc(views) : null;
+    const l = Number.isFinite(likes) ? Math.trunc(likes) : null;
+    return v == null && l == null ? null : { views: v, likes: l };
+  } catch { return null; }
+}
+
+/** به ردیف‌های ویدیو yt_views / yt_likes می‌چسباند (از D1؛ فقط مواردِ نو/کهنه از یوتیوب گرفته می‌شود). */
+async function attachYtStats(env, rows) {
+  const byVid = new Map();
+  for (const r of rows) {
+    if (r.kind !== "youtube") continue;
+    const v = ytIdOf(ytUrlOf(r.body));
+    if (!v) continue;
+    if (!byVid.has(v)) byVid.set(v, []);
+    byVid.get(v).push(r);
+  }
+  if (!byVid.size) return;
+  try {
+    const ids = [...byVid.keys()];
+    const { results } = await env.TR_DB.prepare(
+      `SELECT vid, views, likes, ts FROM yt_stats WHERE vid IN (${ids.map(() => "?").join(",")})`
+    ).bind(...ids).all();
+    const have = new Map((results || []).map((x) => [x.vid, x]));
+    const t = now();
+    const need = ids.filter((v) => { const h = have.get(v); return !h || t - h.ts > YT_STATS_TTL_S; }).slice(0, 8);
+    await Promise.all(need.map(async (v) => {
+      const st = await fetchYtStats(v);
+      if (!st) return; // شکست: عددِ قبلی (اگر بود) می‌ماند
+      have.set(v, { vid: v, views: st.views, likes: st.likes, ts: t });
+      try {
+        await env.TR_DB.prepare("INSERT OR REPLACE INTO yt_stats (vid, views, likes, ts) VALUES (?,?,?,?)")
+          .bind(v, st.views, st.likes, t).run();
+      } catch { /* ignore */ }
+    }));
+    for (const [v, rs] of byVid) {
+      const h = have.get(v);
+      if (h) for (const r of rs) { r.yt_views = h.views; r.yt_likes = h.likes; }
+    }
+  } catch { /* آمار اختیاری است */ }
+}
+
 // 🎭 نام‌های نمایشیِ تصادفی: فقط وقتی مدیر داستان/گرامر منتشر می‌کند (برای هیچ کاربرِ دیگری اثری ندارد)
 const ADMIN_PEN_NAMES = [
   "Sara M.", "Ali R.", "Nima K.", "Mina A.", "Reza T.", "Neda S.", "Omid B.", "Shirin H.", "Arman D.", "Leila F.",
@@ -273,6 +390,10 @@ export async function handleCommunity(request, env, url, cors) {
       // 🙈 فهرستِ «مخفی‌شده‌ها» فقط برای مدیر
       const hiddenView = admin && sortKey === "hidden";
       if (hiddenView) order = "created DESC";
+      // ⭐ «پیشنهاد برای شما» (home=1): اول موردهای انتخابی‌ی مدیر به ترتیبِ او، بعد بقیه با ترتیبِ محبوب
+      if (url.searchParams.get("home") === "1" && !hiddenView) {
+        order = "(CASE WHEN home_rank > 0 THEN 0 ELSE 1 END), home_rank ASC, " + order;
+      }
       // «before» نامِ قدیمیِ پارامتر است؛ حالا offset در ترتیبِ انتخابی است
       const offset = Math.min(
         Math.max(Number(url.searchParams.get("offset")) || Number(url.searchParams.get("before")) || 0, 0),
@@ -286,17 +407,26 @@ export async function handleCommunity(request, env, url, cors) {
       else if (langs.length) { where.push(`lang IN (${langs.map(() => "?").join(",")})`); args.push(...langs); }
       if (levels.length) { where.push(`level IN (${levels.map(() => "?").join(",")})`); args.push(...levels); }
       if (category) { where.push("category = ?"); args.push(category); }
-      if (url.searchParams.get("exclude_mine") === "1") { where.push("owner != ?"); args.push(me); }
+      // «exclude_mine» بعد از کش (برای هر کاربر) اعمال می‌شود تا فهرست بینِ همه مشترک بماند
+      const excl = url.searchParams.get("exclude_mine") === "1";
       if (q) {
         where.push("(title LIKE ? ESCAPE '\\' OR author LIKE ? ESCAPE '\\' OR body LIKE ? ESCAPE '\\')");
         const like = "%" + q.replace(/[\\%_]/g, (m) => "\\" + m) + "%";
         args.push(like, like, like);
       }
-      const { results } = await env.TR_DB.prepare(
-        `SELECT id, owner, client_id, kind, title, substr(body,1,2000) AS body, lang, level, category, author, visibility, status, saves, views, created, pinned, admin_hidden ` +
-        `FROM community_items WHERE ${where.join(" AND ")} ORDER BY ${order} LIMIT ? OFFSET ?`
-      ).bind(...args, limit + 1, offset).all();
-      const rows = results || [];
+      const sqlLimit = limit + 1 + (excl ? 3 : 0); // حاشیه برای ردیف‌هایی که مالِ خودِ کاربرند
+      const sql =
+        `SELECT id, owner, client_id, kind, title, substr(body,1,2000) AS body, lang, level, category, author, visibility, status, saves, views, created, pinned, admin_hidden, home_rank ` +
+        `FROM community_items WHERE ${where.join(" AND ")} ORDER BY ${order} LIMIT ? OFFSET ?`;
+      const fetchRows = async () => {
+        const { results } = await env.TR_DB.prepare(sql).bind(...args, sqlLimit, offset).all();
+        const rs = results || [];
+        await attachYtStats(env, rs);
+        return rs;
+      };
+      // مدیر و جست‌وجو کش نمی‌شوند (تغییرِ سنجاق/مخفی فوراً دیده شود)
+      let rows = (admin || q) ? await fetchRows() : await cachedRows(JSON.stringify([sql, args, sqlLimit, offset]), fetchRows);
+      if (excl) rows = rows.filter((r) => r.owner !== me);
       const more = rows.length > limit;
       const items = rows.slice(0, limit).map((r) => card(r, me, admin));
       return jr({ items, next: more ? offset + limit : 0 }, 200, cors);
@@ -304,7 +434,7 @@ export async function handleCommunity(request, env, url, cors) {
 
     if (request.method === "GET" && path === "mine") {
       const { results } = await env.TR_DB.prepare(
-        "SELECT id, owner, client_id, kind, title, substr(body,1,2000) AS body, lang, level, category, author, visibility, status, saves, views, created, pinned, admin_hidden " +
+        "SELECT id, owner, client_id, kind, title, substr(body,1,2000) AS body, lang, level, category, author, visibility, status, saves, views, created, pinned, admin_hidden, home_rank " +
         "FROM community_items WHERE owner = ? ORDER BY updated DESC LIMIT 300"
       ).bind(me).all();
       return jr({ items: (results || []).map((r) => card(r, me, admin)) }, 200, cors);
@@ -326,10 +456,33 @@ export async function handleCommunity(request, env, url, cors) {
     if (request.method !== "POST") return jr({ error: "method not allowed" }, 405, cors);
     let j = {};
     try { j = await request.json(); } catch { return jr({ error: "bad json" }, 400, cors); }
+    if (path !== "save") _memList.clear(); // هر نوشتن، کشِ فهرستِ همین Worker را تازه می‌کند
 
     // ───────────── 👑 ابزارِ مدیر ─────────────
     // POST admin_pin  { id, pin: true|false }   سنجاق/برداشتنِ سنجاق در «جدیدترین» و «محبوب‌ترین»
     // POST admin_hide { id, hide: true|false }  مخفی/آشکار کردن در صفحه‌ی اشتراک (محتوا برای صاحبش حذف نمی‌شود)
+    // POST admin_home  { id, on }     انتخاب/برداشتنِ یک مورد برای «پیشنهاد برای شما» (آخرِ صفِ انتخاب‌ها)
+    // POST admin_order { ids:[…] }    ترتیبِ جدیدِ موردهای صفحه‌ی اول (همه‌ی ids انتخاب می‌شوند، به همین ترتیب)
+    if (path === "admin_home" || path === "admin_order") {
+      if (!admin) return jr({ error: "forbidden", code: "not_allowed" }, 403, cors);
+      if (path === "admin_home") {
+        const id = clean(j.id, 40);
+        const r = await env.TR_DB.prepare("SELECT id FROM community_items WHERE id = ?").bind(id).first();
+        if (!r) return jr({ error: "not found", code: "not_found" }, 404, cors);
+        let rank = 0;
+        if (j.on === true) {
+          const m = await env.TR_DB.prepare("SELECT COALESCE(MAX(home_rank), 0) AS m FROM community_items").first();
+          rank = ((m && m.m) | 0) + 1;
+        }
+        await env.TR_DB.prepare("UPDATE community_items SET home_rank = ? WHERE id = ?").bind(rank, id).run();
+        return jr({ ok: true, id, home_rank: rank }, 200, cors);
+      }
+      const ids = (Array.isArray(j.ids) ? j.ids : []).map((x) => clean(x, 40)).filter(Boolean).slice(0, 50);
+      if (!ids.length) return jr({ error: "bad request" }, 400, cors);
+      await env.TR_DB.batch(ids.map((id, i) =>
+        env.TR_DB.prepare("UPDATE community_items SET home_rank = ? WHERE id = ?").bind(i + 1, id)));
+      return jr({ ok: true }, 200, cors);
+    }
     if (path === "admin_pin" || path === "admin_hide") {
       if (!admin) return jr({ error: "forbidden", code: "not_allowed" }, 403, cors);
       const id = clean(j.id, 40);
@@ -341,8 +494,8 @@ export async function handleCommunity(request, env, url, cors) {
         return jr({ ok: true, id, pinned: pin }, 200, cors);
       }
       const hide = j.hide === true;
-      await env.TR_DB.prepare("UPDATE community_items SET admin_hidden = ?, pinned = CASE WHEN ? = 1 THEN 0 ELSE pinned END WHERE id = ?")
-        .bind(hide ? 1 : 0, hide ? 1 : 0, id).run();
+      await env.TR_DB.prepare("UPDATE community_items SET admin_hidden = ?, pinned = CASE WHEN ? = 1 THEN 0 ELSE pinned END, home_rank = CASE WHEN ? = 1 THEN 0 ELSE home_rank END WHERE id = ?")
+        .bind(hide ? 1 : 0, hide ? 1 : 0, hide ? 1 : 0, id).run();
       return jr({ ok: true, id, admin_hidden: hide }, 200, cors);
     }
 

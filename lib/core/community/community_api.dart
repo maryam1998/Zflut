@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../auth/worker_auth.dart';
 import '../tts/tts_config.dart';
+import '../utils/youtube_stats.dart' show seedYoutubeStats;
 
 /// کارتِ فهرست (بدونِ متنِ کامل).
 @immutable
@@ -28,6 +29,9 @@ class CommunityCard {
   final String url; // فقط ویدیوی یوتیوب
   final int pinned; // 👑 فقط برای مدیر: زمانِ سنجاق (۰ = بدونِ سنجاق)
   final bool adminHidden; // 👑 فقط برای مدیر: از صفحه‌ی اشتراک مخفی شده
+  final int homeRank; // 👑 فقط برای مدیر: جایگاه در «پیشنهاد برای شما» (۰ = انتخاب نشده)
+  final int? ytViews; // 📺 آمارِ یوتیوب که Worker برای همه کش کرده (فوری؛ بدونِ درخواستِ جدا)
+  final int? ytLikes;
 
   const CommunityCard({
     required this.id,
@@ -48,6 +52,9 @@ class CommunityCard {
     this.url = '',
     this.pinned = 0,
     this.adminHidden = false,
+    this.homeRank = 0,
+    this.ytViews,
+    this.ytLikes,
   });
 
   bool get isPublic => visibility == 'public';
@@ -72,7 +79,35 @@ class CommunityCard {
         url: (j['url'] ?? '').toString(),
         pinned: (j['pinned'] as num?)?.toInt() ?? 0,
         adminHidden: j['admin_hidden'] == true,
+        homeRank: (j['home_rank'] as num?)?.toInt() ?? 0,
+        ytViews: (j['yt_views'] as num?)?.toInt(),
+        ytLikes: (j['yt_likes'] as num?)?.toInt(),
       );
+
+  /// برای کشِ محلی (کلیدها همان کلیدهای [fromJson] هستند).
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'kind': kind,
+        'title': title,
+        'lang': lang,
+        'level': level,
+        'category': category,
+        'author': author,
+        'preview': preview,
+        'saves': saves,
+        'views': views,
+        'created': created,
+        'mine': mine,
+        'visibility': visibility,
+        'status': status,
+        'client_id': clientId,
+        'url': url,
+        'pinned': pinned,
+        'admin_hidden': adminHidden,
+        'home_rank': homeRank,
+        if (ytViews != null) 'yt_views': ytViews,
+        if (ytLikes != null) 'yt_likes': ytLikes,
+      };
 }
 
 /// محتوای کامل (برای نمایش و ذخیره در کتابخانه).
@@ -93,6 +128,15 @@ class CommunityResult<T> {
 
 class CommunityApi {
   CommunityApi._();
+
+  /// آمارِ یوتیوبِ همراهِ کارت‌ها را در حافظه می‌گذارد تا کارت بدونِ درخواستِ جدا و بدونِ پرش آمار را نشان دهد.
+  static void seedStats(Iterable<CommunityCard> cards) {
+    for (final c in cards) {
+      if (c.kind == 'youtube' && c.url.isNotEmpty && (c.ytViews != null || c.ytLikes != null)) {
+        seedYoutubeStats(c.url, c.ytViews, c.ytLikes);
+      }
+    }
+  }
 
   static final Dio _dio = Dio(BaseOptions(
     baseUrl: '${TtsConfig.backendUrl}/api/community',
@@ -152,6 +196,7 @@ class CommunityApi {
     int offset = 0,
     int limit = 0,
     bool excludeMine = false,
+    bool home = false, // ⭐ ترتیبِ «پیشنهاد برای شما» (انتخاب‌های مدیر اول)
   }) async {
     final off = offset > 0 ? offset : before;
     final r = await _call('GET', '/list', query: {
@@ -165,12 +210,14 @@ class CommunityApi {
       if (off > 0) 'offset': off,
       if (limit > 0) 'limit': limit,
       if (excludeMine) 'exclude_mine': 1,
+      if (home) 'home': 1,
     });
     if (!r.ok) return CommunityResult.fail(r.error);
     final raw = r.data!['items'];
     final items = raw is List
         ? [for (final e in raw) if (e is Map) CommunityCard.fromJson(Map<String, dynamic>.from(e))]
         : <CommunityCard>[];
+    seedStats(items);
     return CommunityResult.ok((items: items, next: (r.data!['next'] as num?)?.toInt() ?? 0));
   }
 
@@ -234,6 +281,14 @@ class CommunityApi {
   /// 👑 سنجاق/برداشتنِ سنجاق در «جدیدترین» و «محبوب‌ترین» (فقط مدیر).
   static Future<CommunityResult<Map<String, dynamic>>> adminPin(String id, bool pin) =>
       _call('POST', '/admin_pin', body: {'id': id, 'pin': pin});
+
+  /// 👑 انتخاب/برداشتنِ یک مورد برای «پیشنهاد برای شما» (فقط مدیر).
+  static Future<CommunityResult<Map<String, dynamic>>> adminHome(String id, bool on) =>
+      _call('POST', '/admin_home', body: {'id': id, 'on': on});
+
+  /// 👑 ترتیبِ جدیدِ موردهای «پیشنهاد برای شما» (فقط مدیر).
+  static Future<CommunityResult<Map<String, dynamic>>> adminOrder(List<String> ids) =>
+      _call('POST', '/admin_order', body: {'ids': ids});
 
   /// 👑 مخفی/آشکار کردن از صفحه‌ی اشتراک (فقط مدیر؛ برای صاحبِ محتوا حذف نمی‌شود).
   static Future<CommunityResult<Map<String, dynamic>>> adminHide(String id, bool hide) =>
