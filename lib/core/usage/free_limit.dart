@@ -45,6 +45,23 @@ class FreeLimit {
 
   static String message(String lang) => lang == 'fa' ? messageFa : messageEn;
 
+  /// 🔒 ترجمه‌ی زنده، ذره‌بین و ترجمه‌ی یوتیوب: ویژه‌ی Pro (رایگان فقط محتوای منتخب «پیشنهاد برای شما»).
+  static const Set<String> _proOnly = {'live', 'magnifier', 'ytsub'};
+  static const String proOnlyFa =
+      'ترجمه‌ی زنده، ذره‌بین و ترجمه‌ی ویدیوهای دلخواه از امکانات اشتراک Pro است. '
+      'با اشتراک، هر ویدیو یا محتوایی را که خودتان انتخاب می‌کنید بدون محدودیت ترجمه کنید. '
+      'در نسخه‌ی رایگان می‌توانید محتوای منتخبِ بخش «پیشنهاد برای شما» را ببینید.';
+  static const String proOnlyEn =
+      'Live translation, the magnifier and translating videos of your own choice are part of Pro. '
+      'Subscribe to translate any video or content you choose, without limits. '
+      'On the free plan you can enjoy the curated picks in “Suggested for you”.';
+
+  /// متنِ پنجره برای بخشِ مشخص.
+  static String messageFor(String feature, String lang) {
+    if (_proOnly.contains(feature)) return lang == 'fa' ? proOnlyFa : proOnlyEn;
+    return message(lang);
+  }
+
   /// محتوای قفل‌شده (لغتِ بعد از ۳۰ام، موضوعِ پولیِ مکالمه) — همان پنجره، با پیامِ «مخصوص Pro».
   static void reportLocked() => report('locked');
   static String lockedMessage(String lang) =>
@@ -227,7 +244,7 @@ class _FreeLimitHostState extends State<FreeLimitHost> {
                             Text(
                               lastLocked
                                   ? FreeLimit.lockedMessage(lang)
-                                  : FreeLimit.message(lang),
+                                  : FreeLimit.messageFor(FreeLimit.lastFeature, lang),
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 fontSize: 14,

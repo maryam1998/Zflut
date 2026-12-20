@@ -37,6 +37,7 @@
 // ---------------------------------------------------------------------------
 
 import { verifySessionToken } from "./auth.js";
+import { isPro } from "./usage.js";
 
 const KINDS = new Set(["story", "grammar", "youtube", "text"]);
 // فقط این نوع‌ها را می‌شود منتشر کرد (ویدیو/متن دیگر قابلِ اشتراک نیستند؛ قدیمی‌ها در D1 می‌مانند)
@@ -357,6 +358,8 @@ export async function handleCommunity(request, env, url, cors) {
   if (!env.TR_DB) return jr({ error: "store unavailable", code: "not_ready" }, 503, cors);
   const me = String(sess.sub);
   const admin = isAdmin(sess);
+  // 🆓 کاربرِ رایگان فقط چیزهایی را می‌بیند که مدیر برای «پیشنهاد برای شما» انتخاب کرده (home_rank > 0)
+  const freeOnly = !admin && !(await isPro(env, me, sess.em));
   const path = url.pathname.replace(/^\/api\/community\//, "");
 
   try {
@@ -402,6 +405,7 @@ export async function handleCommunity(request, env, url, cors) {
       const limit = Math.min(Math.max(Number(url.searchParams.get("limit")) || PAGE, 1), 50);
       const where = ["visibility = 'public'", "status = 'ok'", hiddenView ? "admin_hidden = 1" : "admin_hidden = 0"];
       const args = [];
+      if (freeOnly) where.push("home_rank > 0");
       if (KINDS.has(kind)) { where.push("kind = ?"); args.push(kind); }
       if (lang) { where.push("lang = ?"); args.push(lang); }
       else if (langs.length) { where.push(`lang IN (${langs.map(() => "?").join(",")})`); args.push(...langs); }
@@ -444,6 +448,7 @@ export async function handleCommunity(request, env, url, cors) {
       const id = clean(url.searchParams.get("id"), 40);
       const r = await env.TR_DB.prepare("SELECT * FROM community_items WHERE id = ?").bind(id).first();
       const visible = r && ((r.visibility === "public" && r.status === "ok" && !(r.admin_hidden | 0)) || r.owner === me || admin);
+      if (visible && freeOnly && r.owner !== me && !(r.home_rank | 0)) return jr({ error: "not found", code: "not_found" }, 404, cors);
       if (!visible) return jr({ error: "not found", code: "not_found" }, 404, cors);
       if (r.owner !== me) {
         await env.TR_DB.prepare("UPDATE community_items SET views = views + 1 WHERE id = ?").bind(id).run();

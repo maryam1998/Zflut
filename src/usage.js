@@ -49,6 +49,50 @@ const PATH_FEATURE = {
 // 🆓 بخش‌هایی که سقفِ «کل عمر» ندارند (رایگانِ همیشگی)؛ فقط سقفِ روزانه‌ی سرور روشان اعمال می‌شود.
 const LIFETIME_EXEMPT = new Set(); // ytsub دیگر معاف نیست: FREE_LIMIT_YTSUB (کل عمر)
 
+// ▶️ ویدیوهای انتخاب‌شده‌ی مدیر («پیشنهاد برای شما»): رایگان فقط برای همین‌ها اجازه‌ی زیرنویس/ترجمه دارد.
+//    /api/youtube-captions آی‌دی ویدیو را دارد → اگر ویدیو انتخابِ مدیر باشد، یک «مجوزِ ۳ ساعته» برای کاربر ثبت می‌شود؛
+//    /api/translate-subtitles آی‌دی ندارد → با داشتنِ مجوزِ معتبر اجازه می‌گیرد. بقیه‌ی ویدیوها همان قفلِ Pro (۴۰۲).
+async function isFeaturedVideo(env, videoId) {
+  if (!env.TR_DB || !/^[A-Za-z0-9_-]{5,32}$/.test(videoId || "")) return false;
+  try {
+    const r = await env.TR_DB.prepare(
+      "SELECT 1 AS x FROM community_items WHERE kind = 'youtube' AND home_rank > 0 AND status = 'ok' " +
+        "AND admin_hidden = 0 AND visibility = 'public' AND body LIKE ?1 LIMIT 1"
+    ).bind(`%${videoId}%`).first();
+    return !!r;
+  } catch {
+    return false; // جدولِ community هنوز ساخته نشده
+  }
+}
+
+const GRANT_MS = 3 * 3600 * 1000;
+async function ytsubFeaturedAllowed(env, userId, url) {
+  if (!env.TR_DB) return false;
+  try {
+    await env.TR_DB.prepare(
+      "CREATE TABLE IF NOT EXISTS ytsub_grant (user_id TEXT NOT NULL, video_id TEXT NOT NULL, exp INTEGER NOT NULL, PRIMARY KEY (user_id, video_id))"
+    ).run();
+    const now = Date.now();
+    if (url.pathname === "/api/youtube-captions") {
+      const vid = (url.searchParams.get("videoId") || "").trim();
+      if (!(await isFeaturedVideo(env, vid))) return false;
+      await env.TR_DB.prepare(
+        "INSERT INTO ytsub_grant (user_id, video_id, exp) VALUES (?1, ?2, ?3) ON CONFLICT(user_id, video_id) DO UPDATE SET exp = ?3"
+      ).bind(userId, vid, now + GRANT_MS).run();
+      if (Math.random() < 0.02) await env.TR_DB.prepare("DELETE FROM ytsub_grant WHERE exp < ?1").bind(now).run();
+      return true;
+    }
+    if (url.pathname === "/api/translate-subtitles") {
+      const r = await env.TR_DB.prepare("SELECT 1 AS x FROM ytsub_grant WHERE user_id = ?1 AND exp > ?2 LIMIT 1")
+        .bind(userId, now).first();
+      return !!r;
+    }
+  } catch (e) {
+    console.error("ytsubFeaturedAllowed error", String(e));
+  }
+  return false;
+}
+
 const MSG_FA = "سقف استفاده‌ی رایگان از این بخش تمام شده. برای استفاده‌ی نامحدود، نسخه‌ی Pro را بخرید.";
 
 function jsonResp(data, status, cors) {
@@ -516,6 +560,9 @@ export async function featureGate(request, env, url, session, cors) {
       return dailyResponse(feature, cg.limit, cors);
     }
   }
+
+  // ▶️ رایگان + ویدیوی انتخابِ مدیر → بدونِ شمارش و بدونِ قفل
+  if (!pro && feature === "ytsub" && (await ytsubFeaturedAllowed(env, session.sub, url))) return null;
 
   if (!pro && !LIFETIME_EXEMPT.has(feature)) {
     // سقفِ «کل عمر» + سقفِ طولِ جلسه (رایگان)
