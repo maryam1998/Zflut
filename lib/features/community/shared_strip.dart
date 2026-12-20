@@ -97,17 +97,17 @@ class _SharedContentStripState extends ConsumerState<SharedContentStrip> {
   String get _title {
     switch (widget.kind) {
       case 'video':
-        return ct(context, 'ویدیوهایی که دیگران معرفی کرده‌اند',
-            'Videos shared by other users');
+        return ct(context, 'ویدیوهای پیشنهادی برای شما',
+            'Suggested videos for you');
       case 'story':
-        return ct(context, 'داستان‌هایی که دیگران معرفی کرده‌اند',
-            'Stories shared by other users');
+        return ct(context, 'داستان‌های پیشنهادی برای شما',
+            'Suggested stories for you');
       case 'text':
-        return ct(context, 'متن‌هایی که دیگران معرفی کرده‌اند',
-            'Texts shared by other users');
+        return ct(context, 'متن‌های پیشنهادی برای شما',
+            'Suggested texts for you');
       default:
-        return ct(context, 'معرفی‌شده توسط کاربران دیگر',
-            'Shared by other users');
+        return ct(context, 'پیشنهاد برای شما',
+            'Suggested for you');
     }
   }
 

@@ -68,6 +68,7 @@ class _ShareSheetState extends State<_ShareSheet> {
   String _errCode = '';
 
   bool get _isVideo => widget.spec.kind == 'youtube';
+  bool get _isText => widget.spec.kind == 'text';
 
   @override
   void initState() {
@@ -152,8 +153,11 @@ class _ShareSheetState extends State<_ShareSheet> {
               _isVideo
                   ? ct(context, 'این ویدیو را برای همه به اشتراک بگذاری؟',
                       'Share this video with everyone?')
-                  : ct(context, 'این نکته‌ی گرامر را برای همه به اشتراک بگذاری؟',
-                      'Share this grammar note with everyone?'),
+                  : _isText
+                      ? ct(context, 'این متن را برای همه به اشتراک بگذاری؟',
+                          'Share this text with everyone?')
+                      : ct(context, 'این نکته‌ی گرامر را برای همه به اشتراک بگذاری؟',
+                          'Share this grammar note with everyone?'),
               style: TextStyle(
                   color: c.ink, fontSize: 16, fontWeight: FontWeight.w800),
             ),
@@ -236,8 +240,11 @@ class _ShareSheetState extends State<_ShareSheet> {
           text: _isVideo
               ? ct(context, 'ویدیو حالا در «کاوش جامعه» برای همه دیده می‌شود.',
                   'The video is now visible to everyone in Community.')
-              : ct(context, 'نکته‌ی گرامرت حالا در «گرامرهای جامعه» برای همه دیده می‌شود.',
-                  'Your note is now visible to everyone in Community grammar.'),
+              : _isText
+                  ? ct(context, 'متن حالا در «کاوش جامعه» برای همه دیده می‌شود.',
+                      'The text is now visible to everyone in Community.')
+                  : ct(context, 'نکته‌ی گرامرت حالا در «گرامرهای جامعه» برای همه دیده می‌شود.',
+                      'Your note is now visible to everyone in Community grammar.'),
           ok: true,
         );
         break;
@@ -372,10 +379,16 @@ class _VideoShareButtonState extends ConsumerState<VideoShareButton> {
   bool get _isVideo =>
       widget.story.contentType == 'youtube' && !widget.story.id.startsWith('cm:');
 
+  /// 📝 متنِ واردشده توسطِ خودِ کاربر (نه داستانِ AI، نه PDF/عکس/لینک)
+  bool get _isText =>
+      widget.story.contentType != 'youtube' &&
+      widget.story.source == 'text' &&
+      !widget.story.id.startsWith('cm:');
+
   @override
   void initState() {
     super.initState();
-    if (_isVideo) _check();
+    if (_isVideo || _isText) _check();
   }
 
   Future<void> _check() async {
@@ -385,12 +398,17 @@ class _VideoShareButtonState extends ConsumerState<VideoShareButton> {
 
   @override
   Widget build(BuildContext context) {
-    if (!_isVideo || !_allowed) return const SizedBox.shrink();
+    if ((!_isVideo && !_isText) || !_allowed) return const SizedBox.shrink();
     final c = context.appColors;
-    final done = CommunityShare.isPublished(ref, 'video:${widget.story.id}');
+    final done = CommunityShare.isPublished(
+        ref, '${_isVideo ? 'video' : 'text'}:${widget.story.id}');
     return GestureDetector(
       onTap: () async {
-        await CommunityShare.shareVideo(context, ref, widget.story);
+        if (_isVideo) {
+          await CommunityShare.shareVideo(context, ref, widget.story);
+        } else {
+          await CommunityShare.shareText(context, ref, widget.story);
+        }
         if (mounted) setState(() {});
       },
       child: Padding(

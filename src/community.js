@@ -40,7 +40,7 @@ import { verifySessionToken } from "./auth.js";
 
 const KINDS = new Set(["story", "grammar", "youtube", "text"]);
 // فقط این نوع‌ها را می‌شود منتشر کرد (ویدیو/متن دیگر قابلِ اشتراک نیستند؛ قدیمی‌ها در D1 می‌مانند)
-const PUBLISH_KINDS = new Set(["story", "grammar", "youtube"]);
+const PUBLISH_KINDS = new Set(["story", "grammar", "youtube", "text"]); // 🎬 ویدیو و 📝 متن فقط توسطِ مدیر (canShareVideo)
 const DEFAULT_VIDEO_EMAIL = "maryam.s.sharifiyan@gmail.com"; // تنها کسی که می‌تواند ویدیو به اشتراک بگذارد (COMMUNITY_VIDEO_EMAIL)
 const DEFAULT_DAILY_GRAMMAR = 10;    // سقفِ گرامرِ جدید در ۲۴ ساعت برای هر کاربر (COMMUNITY_DAILY_GRAMMAR)
 const MAX_GRAMMAR_BODY = 60000;
@@ -205,7 +205,8 @@ export async function handleCommunity(request, env, url, cors) {
 
     // ───────────── خواندن ─────────────
     if (request.method === "GET" && path === "caps") {
-      return jr({ video: canShareVideo(env, sess) }, 200, cors);
+      const okAdmin = canShareVideo(env, sess);
+      return jr({ video: okAdmin, text: okAdmin }, 200, cors);
     }
 
     if (request.method === "GET" && path === "list") {
@@ -278,7 +279,7 @@ export async function handleCommunity(request, env, url, cors) {
       if (!KINDS.has(kind) || !clientId || !title) return jr({ error: "bad request" }, 400, cors);
       if (!PUBLISH_KINDS.has(kind)) return jr({ error: "not shareable", code: "not_shareable" }, 422, cors);
       // 🎬 ویدیو فقط توسطِ مدیرِ برنامه (ایمیلِ تأییدشده در نشست) — بقیه ۴۰۳
-      if (kind === "youtube" && !canShareVideo(env, sess)) return jr({ error: "forbidden", code: "not_allowed" }, 403, cors);
+      if ((kind === "youtube" || kind === "text") && !canShareVideo(env, sess)) return jr({ error: "forbidden", code: "not_allowed" }, 403, cors);
       const body = j.body && typeof j.body === "object" ? j.body : null;
       if (!body) return jr({ error: "bad body" }, 400, cors);
       const bodyStr = JSON.stringify(body);

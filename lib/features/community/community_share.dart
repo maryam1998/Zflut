@@ -170,6 +170,28 @@ class CommunityShare {
     await showCommunityShareSheet(context, ref, spec);
   }
 
+  // ───────────── 📝 اشتراکِ متن (فقط مدیر؛ همان مجوزِ ویدیو) ─────────────
+  static Future<void> shareText(BuildContext context, WidgetRef ref, SavedStory s) async {
+    if (s.id.startsWith('cm:') || s.contentType == 'youtube' || s.source != 'text') return;
+    if (!await CommunityApi.canShareVideo()) return; // برای بقیه هیچ اتفاقی نمی‌افتد
+    if (!context.mounted) return;
+    final clientId = 'text:${s.id}';
+    if (isPublished(ref, clientId)) {
+      _snack(context, ct(context, 'این متن قبلاً به اشتراک گذاشته شده است.', 'This text is already shared.'));
+      return;
+    }
+    if (s.text.trim().isEmpty) return;
+    final spec = ShareSpec(
+      kind: 'text',
+      clientId: clientId,
+      title: s.title,
+      lang: s.langCode,
+      initialLevel: s.level,
+      body: {'text': s.text},
+    );
+    await showCommunityShareSheet(context, ref, spec);
+  }
+
   // ───────────── انتشارِ خودکار ─────────────
   /// بعد از ساختِ داستانِ AI صدا زده می‌شود. هر شکستی بی‌صدا نادیده گرفته می‌شود
   /// (داستان در هر حال در کتابخانه‌ی کاربر است).
