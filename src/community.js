@@ -147,6 +147,8 @@ function card(r, me, admin) {
   const preview = previewOf(r.body, r.kind);
   return {
     ...(r.kind === "youtube" ? { url: ytUrlOf(r.body) } : {}),
+    // 🖼 فقط «لینکِ» تصویر؛ Worker چیزی دانلود/ذخیره نمی‌کند. اپ از همین لینک می‌گیرد و روی گوشی کش می‌کند.
+    ...(r.kind === "youtube" && ytIdOf(ytUrlOf(r.body)) ? { thumb: "https://i.ytimg.com/vi/" + ytIdOf(ytUrlOf(r.body)) + "/mqdefault.jpg" } : {}),
     ...(r.kind === "youtube" && r.yt_views != null ? { yt_views: r.yt_views } : {}),
     ...(r.kind === "youtube" && r.yt_likes != null ? { yt_likes: r.yt_likes } : {}),
     id: r.id, kind: r.kind, title: r.title, lang: r.lang || "", level: r.level || "", category: r.category || "",

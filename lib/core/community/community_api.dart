@@ -10,7 +10,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../auth/worker_auth.dart';
 import '../tts/tts_config.dart';
-import '../utils/link_preview.dart' show prefetchThumbs;
+import '../utils/link_preview.dart' show prefetchThumbs, seedThumbUrl;
 import '../utils/youtube_stats.dart' show seedYoutubeStats;
 
 /// کارتِ فهرست (بدونِ متنِ کامل).
@@ -36,6 +36,7 @@ class CommunityCard {
   final bool adminHidden; // 👑 فقط برای مدیر: از صفحه‌ی اشتراک مخفی شده
   final int homeRank; // 👑 فقط برای مدیر: جایگاه در «پیشنهاد برای شما» (۰ = انتخاب نشده)
   final String audience; // 👑 فقط برای مدیر: all | free | pro
+  final String thumb; // 🖼 لینکِ تصویرِ ویدیو از Worker (فقط لینک؛ دانلود و کش روی گوشی)
   final int? ytViews; // 📺 آمارِ یوتیوب که Worker برای همه کش کرده (فوری؛ بدونِ درخواستِ جدا)
   final int? ytLikes;
 
@@ -60,6 +61,7 @@ class CommunityCard {
     this.adminHidden = false,
     this.homeRank = 0,
     this.audience = 'all',
+    this.thumb = '',
     this.ytViews,
     this.ytLikes,
   });
@@ -88,6 +90,7 @@ class CommunityCard {
         adminHidden: j['admin_hidden'] == true,
         homeRank: (j['home_rank'] as num?)?.toInt() ?? 0,
         audience: (j['audience'] ?? 'all').toString(),
+        thumb: (j['thumb'] ?? '').toString(),
         ytViews: (j['yt_views'] as num?)?.toInt(),
         ytLikes: (j['yt_likes'] as num?)?.toInt(),
       );
@@ -114,6 +117,7 @@ class CommunityCard {
         'admin_hidden': adminHidden,
         'home_rank': homeRank,
         'audience': audience,
+        if (thumb.isNotEmpty) 'thumb': thumb,
         if (ytViews != null) 'yt_views': ytViews,
         if (ytLikes != null) 'yt_likes': ytLikes,
       };
@@ -141,6 +145,7 @@ class CommunityApi {
   /// آمارِ یوتیوبِ همراهِ کارت‌ها را در حافظه می‌گذارد تا کارت بدونِ درخواستِ جدا و بدونِ پرش آمار را نشان دهد.
   static void seedStats(Iterable<CommunityCard> cards) {
     for (final c in cards) {
+      if (c.kind == 'youtube' && c.thumb.isNotEmpty) seedThumbUrl(c.url, c.thumb);
       if (c.kind == 'youtube' && c.url.isNotEmpty && (c.ytViews != null || c.ytLikes != null)) {
         seedYoutubeStats(c.url, c.ytViews, c.ytLikes);
       }

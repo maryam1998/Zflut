@@ -84,12 +84,23 @@ String _fnv(String s) {
   return '${run(0x811c9dc5).toRadixString(16)}${run(0x2545f491).toRadixString(16)}${s.length}';
 }
 
+// 🖼 لینکِ تصویری که Worker همراهِ کارت فرستاده (شناسه‌ی ویدیو ← لینک)
+final Map<String, String> _serverThumb = {};
+
+void seedThumbUrl(String videoUrl, String? thumb) {
+  final id = youtubeIdOf(videoUrl);
+  if (id == null || thumb == null || !thumb.startsWith('http')) return;
+  _serverThumb[id] = thumb;
+}
+
 /// آدرس‌های ممکنِ تصویرِ یک لینک (اولی سریع‌تر/سبک‌تر؛ بقیه جایگزین اگر نشد).
 List<String> thumbUrlsFor(String url, {String? previewImage}) {
   final yt = youtubeIdOf(url);
   if (yt != null) {
+    final srv = _serverThumb[yt];
     return [
-      'https://i.ytimg.com/vi/$yt/mqdefault.jpg',
+      if (srv != null) srv,
+      if (srv != 'https://i.ytimg.com/vi/$yt/mqdefault.jpg') 'https://i.ytimg.com/vi/$yt/mqdefault.jpg',
       'https://i.ytimg.com/vi/$yt/hqdefault.jpg',
       'https://img.youtube.com/vi/$yt/mqdefault.jpg',
     ];
