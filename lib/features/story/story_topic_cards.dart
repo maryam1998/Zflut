@@ -260,7 +260,7 @@ class TopicCardGrid extends ConsumerWidget {
                 ? Icons.apps_rounded
                 : (_kIcons[k] ?? fallbackIcon ?? Icons.label_rounded);
             final img = isAll
-                ? null
+                ? 'assets/icons/dict_all.png' // ✨ آیکونِ شیکِ «همه» (به‌جای مربع‌ها)
                 : ((scope == 'story' || scope == 'chat')
                     ? storyTopicImageFor(k)
                     : (scope == 'grammar' ? grammarTopicImageFor(k) : null));
