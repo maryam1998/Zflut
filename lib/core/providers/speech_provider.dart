@@ -7,6 +7,7 @@ import 'ai_settings_provider.dart';
 import 'language_selection_provider.dart';
 import 'translation_provider.dart';
 import '../player_sync/player_sync_provider.dart';
+import '../player_sync/player_track.dart';
 import '../tts/media_notification.dart';
 import '../tts/speech_controller.dart';
 import '../tts/speech_state.dart';
@@ -41,6 +42,32 @@ final speechControllerProvider =
   final media = MediaNotificationSync(
     ctl,
     targets: targetsFor,
+    // 📱 همان ترجمه‌ای که داخلِ اپ روی کارت/خطِ همین آیتم نشان داده شده (نه ترجمه‌ی جداگانه‌ی تکه‌جمله)
+    appTranslation: (key, offset, to) {
+      try {
+        final st = ref.read(playerSyncProvider);
+        PlayerTrack? track;
+        for (final t in [...st.tracks.values, ...st.legacy]) {
+          if (t.key == key) {
+            track = t;
+            break;
+          }
+        }
+        if (track == null) return null;
+        final span = track.spanAt(offset);
+        if (span == null) return null;
+        final n = ref.read(playerSyncProvider.notifier);
+        final tr = n.translationFor(span.id, to);
+        if (tr != null) return tr;
+        // متنِ اصلیِ اسکوپ خودش به زبانِ مقصد است (مثلاً داستانِ فارسی)
+        if (to == st.mainCode && !n.isForeignItem(span.id)) {
+          return n.itemText(span.id);
+        }
+        return null;
+      } catch (_) {
+        return null;
+      }
+    },
     // مثلِ کارت‌های برنامه: اول ترجمه‌ی ذخیره‌شده/رفرش‌شده، بعد ترجمه‌ی آماده‌ی داده‌های خودِ اپ
     peek: (text, from, to) {
       final svc = ref.read(translationServiceProvider);

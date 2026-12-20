@@ -13,12 +13,18 @@ class MediaNotificationSync {
   /// [translate]: ترجمه‌ی متنِ جمله از زبانِ [from] به زبانِ [to] — اختیاری؛ [peek]: خواندنِ فوریِ ترجمه از کش.
   /// [targets]: زبان‌های مقصدِ انتخابی برای زبانِ مبدأِ [from] (خودِ مبدأ در آن نیست).
   /// اگر داده شوند، ترجمه‌ی همه‌ی زبان‌های مقصد زیرِ جمله‌ی در حال خوانش در نوتیفیکیشن نشان داده می‌شود.
-  MediaNotificationSync(this._ctl, {this.translate, this.peek, this.targets});
+  MediaNotificationSync(this._ctl,
+      {this.translate, this.peek, this.targets, this.appTranslation});
 
   final SpeechController _ctl;
   final Future<String> Function(String text, String from, String to)? translate;
   final String? Function(String text, String from, String to)? peek;
   final List<String> Function(String from)? targets;
+
+  /// 📱 ترجمه‌ی «همان چیزی که داخلِ اپ روی کارت/خط نشان داده شده» برای آیتمی که الان خوانده می‌شود
+  /// (کلیدِ پخش، آفستِ جمله، زبانِ مقصد). اگر null برگرداند، به مسیرِ قبلی (کش/مترجم) برمی‌گردد.
+  /// نوتیفیکیشن دیگر جمله‌های کوتاهِ تکه‌شده (مثل «Genial!») را جداگانه ترجمه نمی‌کند.
+  final String? Function(String key, int offset, String to)? appTranslation;
 
   // ترجمه‌ی جمله‌های اخیر (متن مبدأ → ترجمه) + جمله‌هایی که الان در حال ترجمه‌اند
   final Map<String, String> _trCache = {};
@@ -165,7 +171,7 @@ class MediaNotificationSync {
       title = text.length > 90 ? '${text.substring(0, 90)}…' : text;
       final counter = s.total > 1 ? '${s.chunkIndex + 1} / ${s.total}' : '';
       // 🌐 ترجمه‌ی همین جمله (زیرِ جمله، همان خطی که شماره‌ی جمله بود)
-      final tr = _translationFor(text, s);
+      final tr = _appTr(s) ?? _translationFor(text, s);
       sub = tr.isEmpty ? counter : (counter.isEmpty ? tr : '$counter · $tr');
       _heldTitle = title;
       _heldSub = sub;
@@ -209,7 +215,10 @@ class MediaNotificationSync {
     final from = _langOf(s);
     if (text == _heldSrc && from == _heldFrom) {
       _heldCounter = counter;
-      if ((_heldNative ?? '').isEmpty) {
+      final app = _appTr(s);
+      if (app != null) {
+        _heldNative = app;
+      } else if ((_heldNative ?? '').isEmpty) {
         _heldNative = _translationForLang(text, from);
       }
       return;
@@ -218,7 +227,7 @@ class MediaNotificationSync {
     _heldFrom = from;
     _heldCounter = counter;
     _heldTitle = text.length > 90 ? '${text.substring(0, 90)}…' : text;
-    _heldNative = _translationForLang(text, from);
+    _heldNative = _appTr(s) ?? _translationForLang(text, from);
   }
 
   /// 🔁 تکرار از روی نوتیفیکیشن: خاموش → ۲ → ۳ → ۵ → ۱۰ → ∞ → خاموش
@@ -291,6 +300,22 @@ class MediaNotificationSync {
     final i = k.indexOf('::');
     if (i <= 0) return 'en';
     return k.substring(0, i).split('-').first.toLowerCase();
+  }
+
+  /// ترجمه‌ی همین آیتم از خودِ اپ (همانی که روی صفحه است)؛ null = پیدا نشد.
+  String? _appTr(SpeechState s) {
+    final cb = appTranslation;
+    final k = s.key;
+    if (cb == null || k == null) return null;
+    try {
+      final tos = _targetsOf(_langOf(s));
+      if (tos.isEmpty) return null;
+      final r = cb(k, s.charOffset, tos.first)?.trim() ?? '';
+      if (r.isEmpty) return null;
+      return _clip(r, 140);
+    } catch (_) {
+      return null;
+    }
   }
 
   /// ترجمه‌ی آماده‌ی همه‌ی زبان‌های مقصد (از کش) را برمی‌گرداند؛ هر کدام که نبود در پس‌زمینه
