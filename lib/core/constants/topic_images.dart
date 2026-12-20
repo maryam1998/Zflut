@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 const String _p = 'assets/icons/topic_';
 
 /// تصویرهایی که به WebP تبدیل شده‌اند (حجمِ کمتر)؛ بقیه همان PNG می‌مانند.
+// ignore: unused_element
 const Set<String> _kWebp = {
   'c1_abstract',
   'c1_accident',
@@ -171,7 +172,7 @@ const Set<String> _kWebp = {
 };
 
 String _a(String slug) =>
-    '$_p$slug.${_kWebp.contains(slug) ? 'webp' : 'png'}';
+    '$_p$slug.webp';
 
 /// نامِ دقیقِ موضوع‌های مکالمه (به حروفِ کوچک) → تصویر
 const Map<String, String> _kConvImages = {
@@ -582,7 +583,7 @@ String? storyTopicImageFor(String key) {
     'intro': 'dict_chat_greetings', // آشنایی و احوال‌پرسی (تاریخچه‌ی مکالمات)
   };
   final f = fresh[key];
-  if (f != null) return 'assets/icons/$f.png';
+  if (f != null) return 'assets/icons/$f.webp';
   // بقیه (منبع‌ها و ژانرها) همان آیکون‌های قبلی
   const m = {
     'health': 'story_health',
@@ -656,7 +657,7 @@ String? grammarTopicImageFor(String key) {
     'other': 'vocab_words',
   };
   final fr = fresh[key];
-  if (fr != null) return 'assets/icons/$fr.png';
+  if (fr != null) return 'assets/icons/$fr.webp';
   final t = topics[key];
   if (t != null) return _a(t);
   if (langs.contains(key)) return _a('lang_$key');
