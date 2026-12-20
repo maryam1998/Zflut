@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app.dart';
+import '../../core/analytics/usage_events.dart';
 import '../../core/constants/supported_languages.dart';
 import '../../core/mascot/mascot_pin_provider.dart';
 import '../../core/models/language_selection.dart';
@@ -159,6 +160,9 @@ class _AppShellState extends ConsumerState<AppShell> {
     }
     _history.remove(loc);
     _loc = loc;
+    // 📈 آمارِ استفاده از امکانات: «باز شدنِ تب» (مثلاً /words → words). فقط ثبت؛ هیچ اثری روی رفتارِ تب ندارد.
+    final tabName = loc.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '_').replaceAll(RegExp(r'^_+|_+$'), '');
+    if (tabName.isNotEmpty) UsageEvents.record('tab_' + tabName);
     _lastBack = null; // تبِ جدید = هشدارِ خروجِ قبلی باطل
     _persistNav();
   }

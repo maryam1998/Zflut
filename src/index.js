@@ -14,6 +14,7 @@ import { handlePlans } from "./plans.js";
 import { recordUsage, handleAdminReport, handleAdminCredits } from "./metrics.js";
 import { beginAi } from "./load.js";
 import { handleTrShare } from "./trshare.js";
+import { handleEvents, logServerEvent } from "./events.js";
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -95,7 +96,22 @@ export default {
       const sess = await verifySessionToken(env, request.headers.get("X-App-Token"));
       if (!sess) return new Response(JSON.stringify({ error: "login required" }), {
         status: 401, headers: { "Content-Type": "application/json", ...CORS_HEADERS } });
-      return handleUsage(request, env, url, CORS_HEADERS, sess);
+      // 📈 رویدادِ «شروعِ استفاده» برای آمارِ محبوبیتِ امکانات (فقط ثبت؛ پاسخ دست‌نخورده برمی‌گردد)
+      let useBody = null;
+      if (request.method === "POST") {
+        try { useBody = await request.clone().json(); } catch { useBody = null; }
+      }
+      const useResp = await handleUsage(request, env, url, CORS_HEADERS, sess);
+      if (useBody && typeof useBody.feature === "string" && useResp.status !== 400 && useResp.status !== 404) {
+        ctx.waitUntil(logServerEvent(env, sess.sub, String(useBody.feature).toLowerCase(), "start",
+          useResp.status === 200, String(useBody.id || "").slice(0, 64)));
+      }
+      return useResp;
+    }
+
+    // 📈 رویدادهای استفاده از امکاناتِ سمتِ گوشی (دسته‌ای، idempotent) — قبل از authGate تا سهمیه‌ی روزانه‌ی AI را مصرف نکند
+    if (url.pathname === "/api/events" && request.method === "POST") {
+      return handleEvents(request, env, CORS_HEADERS);
     }
 
     // 💎 قیمتِ پلن‌ها + وضعیتِ Early Bird (سمتِ سرور؛ اپ هیچ قیمتی هاردکد ندارد) — توکنِ نشست لازم است
@@ -233,6 +249,7 @@ export default {
       if (!prompt || typeof prompt !== "string") {
         return json({ error: "prompt (string) is required" }, 400);
       }
+      const genT0 = Date.now(); // ⏱ فقط برای ثبتِ زمانِ پاسخ در گزارشِ مصرفِ AI
       const capped = Math.min(Math.max(Number(maxTokens) || 1000, 1), 8192);
       // 🔒 سقفِ طولِ پرامپت (هزینه‌ی توکنِ ورودی). env.MAX_PROMPT_CHARS قابلِ تنظیم؛ پیش‌فرض ۳۰٬۰۰۰ نویسه.
       const maxPrompt = Number(env.MAX_PROMPT_CHARS) > 0 ? Number(env.MAX_PROMPT_CHARS) : 30000;
@@ -291,7 +308,7 @@ export default {
             if (bad) throw new Error(`unusable output (${bad})`);
             // خروجیِ مدلِ رایگان در کشِ مشترکِ همه‌ی کاربرها نوشته نمی‌شود (کیفیتِ کمتر نباید به بقیه برسد)
             if (cacheKey && !gate.degraded) ctx.waitUntil(genCachePut(env, cacheKey, text, provider));
-            ctx.waitUntil(recordUsage(env, request, { feature: "other", provider, cached: false, prompt, text }));
+            ctx.waitUntil(recordUsage(env, request, { feature: "other", provider, cached: false, prompt, text, ms: Date.now() - genT0 }));
             if (storySlot) storySlot.done = true; // ساخت موفق بود؛ از سقفِ روزانه کم نمی‌شود
             return json({ text, provider });
           } catch (e) {
@@ -299,6 +316,7 @@ export default {
           }
         }
         console.error("[AI-FAIL] /api/generate همه‌ی پرووایدرها خطا دادند:", errors.join(" | ").slice(0, 900));
+        ctx.waitUntil(recordUsage(env, request, { feature: "other", provider: "all_failed", cached: false, prompt, ok: false, ms: Date.now() - genT0 }));
         return json({ error: errors.join(" | ") }, 502);
       } finally {
         // ساخت ناموفق/ردشده → سهمیه‌ی روزانه برمی‌گردد

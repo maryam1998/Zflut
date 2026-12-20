@@ -13,6 +13,7 @@
 //   ADMIN_KEY (secret) = کلیدِ دسترسی به پنل:  /admin/usage-report?key=...   و پنلِ امتیازها:  /admin/credits?key=...
 // ---------------------------------------------------------------------------
 import { verifySessionToken } from "./auth.js";
+import { logServerEvent } from "./events.js";
 
 let ready = false;
 async function ensure(env) {
@@ -25,8 +26,39 @@ async function ensure(env) {
       "out_tok INTEGER NOT NULL DEFAULT 0, cost_micro INTEGER NOT NULL DEFAULT 0, " +
       "PRIMARY KEY (day, user_id, feature, provider, cached))"
   ).run();
+  // 🧾 دفترِ ریزِ هر درخواستِ AI (برای پنلِ All Ling One Admin): کاربر، قابلیت، ارائه‌دهنده، مدل، توکن، هزینه، زمان، موفق/ناموفق.
+  //    ai_usage_daily همان تجمیعِ قبلی می‌ماند و دست‌نخورده است.
+  await env.TR_DB.batch([
+    env.TR_DB.prepare(
+      "CREATE TABLE IF NOT EXISTS ai_request_log (" +
+        "id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER NOT NULL, day TEXT NOT NULL, " +
+        "user_id TEXT NOT NULL, email TEXT NOT NULL DEFAULT '', feature TEXT NOT NULL, " +
+        "provider TEXT NOT NULL, model TEXT NOT NULL DEFAULT '', cached INTEGER NOT NULL DEFAULT 0, " +
+        "ok INTEGER NOT NULL DEFAULT 1, in_tok INTEGER NOT NULL DEFAULT 0, out_tok INTEGER NOT NULL DEFAULT 0, " +
+        "cost_micro INTEGER NOT NULL DEFAULT 0, ms INTEGER NOT NULL DEFAULT 0)"
+    ),
+    env.TR_DB.prepare("CREATE INDEX IF NOT EXISTS idx_airl_day_feat ON ai_request_log (day, feature)"),
+    env.TR_DB.prepare("CREATE INDEX IF NOT EXISTS idx_airl_user_ts ON ai_request_log (user_id, ts)"),
+  ]);
   ready = true;
 }
+
+// نامِ مدل = «مدلِ تنظیم‌شده» برای همان ارائه‌دهنده (ارائه‌دهنده‌ها مدلِ واقعی را برنمی‌گردانند). بهترین تلاش.
+const MODEL_VARS = {
+  groq: "GROQ_MODEL", gemini: "GEMINI_MODEL", deepseek: "DEEPSEEK_MODEL", mistral: "MISTRAL_MODEL",
+  cerebras: "CEREBRAS_MODEL", nvidianim: "NVIDIA_MODEL", cloudflareai: "CF_AI_MODEL", ollamacloud: "OLLAMA_MODEL",
+  ovhcloud: "OVHCLOUD_MODEL", llm7: "LLM7_MODEL", kilocode: "KILOCODE_MODEL", siliconflow: "SILICONFLOW_MODEL",
+  zai: "ZAI_MODEL", cohere: "COHERE_MODEL", aionlabs: "AIONLABS_MODEL", modelscope: "MODELSCOPE_MODEL",
+  openrouter: "OPENROUTER_MODEL", grok: "GROK_MODEL", openai: "OPENAI_MODEL", huggingface: "HF_MODEL", avalai: "AVALAI_MODEL",
+};
+export function modelOf(env, provider) {
+  const v = MODEL_VARS[provider];
+  return v && env[v] ? String(env[v]).slice(0, 80) : "";
+}
+
+// بخش‌هایی که با /api/use «شروع» ثبت می‌شوند (usage.js FEATURES)؛ برای اینکه یک استفاده دو بار در آمارِ محبوبیت نیاید،
+// از recordUsage برای آن‌ها رویداد ساخته نمی‌شود (فقط برای بقیه، مثل translate/other).
+const START_LOGGED = new Set(["example", "grammar", "story", "chat", "videocall", "live", "magnifier", "ytsub", "import"]);
 
 export function estTokens(s) {
   const t = String(s || "");
@@ -60,19 +92,39 @@ export async function recordUsage(env, request, o) {
     if (!sess || !sess.sub) return;
     await ensure(env);
     const cached = o.cached ? 1 : 0;
+    const okReq = o.ok === false ? 0 : 1;
     const provider = String(o.provider || "n/a").slice(0, 24);
     const inTok = cached ? 0 : estTokens(o.prompt);
-    const outTok = cached ? 0 : estTokens(o.text);
+    const outTok = cached || !okReq ? 0 : estTokens(o.text);
     const [pi, po] = cached ? [0, 0] : priceOf(env, provider);
     const cost = Math.round(inTok * pi + outTok * po); // میکرو‌دلار
-    const day = new Date().toISOString().slice(0, 10);
+    const nowMs = Date.now();
+    const day = new Date(nowMs).toISOString().slice(0, 10);
     const feature = featureFrom(request, o.feature || "other");
+    const email = String(sess.em || "").toLowerCase();
+    if (okReq) {
+      // تجمیعِ قبلی (فقط درخواست‌های موفق؛ مثل همیشه)
+      await env.TR_DB.prepare(
+        "INSERT INTO ai_usage_daily (day,user_id,email,feature,provider,cached,calls,in_tok,out_tok,cost_micro) " +
+          "VALUES (?1,?2,?3,?4,?5,?6,1,?7,?8,?9) " +
+          "ON CONFLICT(day,user_id,feature,provider,cached) DO UPDATE SET " +
+          "calls=calls+1, in_tok=in_tok+?7, out_tok=out_tok+?8, cost_micro=cost_micro+?9, email=?3"
+      ).bind(day, sess.sub, email, feature, provider, cached, inTok, outTok, cost).run();
+    }
+    // دفترِ ریز: موفق و ناموفق (ناموفق: هزینه‌ی ورودی تخمینی ثبت می‌شود چون ارائه‌دهنده ممکن است صورت‌حساب کرده باشد → اینجا ۰ می‌گذاریم)
     await env.TR_DB.prepare(
-      "INSERT INTO ai_usage_daily (day,user_id,email,feature,provider,cached,calls,in_tok,out_tok,cost_micro) " +
-        "VALUES (?1,?2,?3,?4,?5,?6,1,?7,?8,?9) " +
-        "ON CONFLICT(day,user_id,feature,provider,cached) DO UPDATE SET " +
-        "calls=calls+1, in_tok=in_tok+?7, out_tok=out_tok+?8, cost_micro=cost_micro+?9, email=?3"
-    ).bind(day, sess.sub, String(sess.em || "").toLowerCase(), feature, provider, cached, inTok, outTok, cost).run();
+      "INSERT INTO ai_request_log (ts,day,user_id,email,feature,provider,model,cached,ok,in_tok,out_tok,cost_micro,ms) " +
+        "VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13)"
+    ).bind(nowMs, day, sess.sub, email, feature, provider, o.model || modelOf(env, provider), cached, okReq,
+      okReq ? inTok : 0, outTok, okReq ? cost : 0, Math.max(0, Math.min(Math.round(Number(o.ms) || 0), 600000))).run();
+    // رویدادِ استفاده (برای آمارِ محبوبیت) — فقط بخش‌هایی که با /api/use شمرده نمی‌شوند
+    if (!START_LOGGED.has(feature)) {
+      await logServerEvent(env, sess.sub, feature, "ai", !!okReq, request.headers.get("X-Use-Id") || "");
+    }
+    // نگهداری: به‌ندرت ردیف‌های قدیمی‌تر از ۴۰۰ روز پاک می‌شود
+    if (Math.random() < 0.002) {
+      await env.TR_DB.prepare("DELETE FROM ai_request_log WHERE ts < ?1").bind(nowMs - 400 * 86400000).run();
+    }
   } catch (e) {
     console.log("recordUsage error", String(e));
   }
