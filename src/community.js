@@ -509,19 +509,6 @@ export async function handleCommunity(request, env, url, cors) {
         env.TR_DB.prepare("UPDATE community_items SET home_rank = ? WHERE id = ?").bind(i + 1, id)));
       return jr({ ok: true }, 200, cors);
     }
-    // POST admin_delete { id }  حذفِ همیشگیِ هر موردِ اشتراکی (فقط مدیر)
-    if (path === "admin_delete") {
-      if (!admin) return jr({ error: "forbidden", code: "not_allowed" }, 403, cors);
-      const id = clean(j.id, 40);
-      const r = id ? await env.TR_DB.prepare("SELECT id FROM community_items WHERE id = ?").bind(id).first() : null;
-      if (!r) return jr({ error: "not found", code: "not_found" }, 404, cors);
-      await env.TR_DB.batch([
-        env.TR_DB.prepare("DELETE FROM community_items WHERE id = ?").bind(r.id),
-        env.TR_DB.prepare("DELETE FROM community_saves WHERE item_id = ?").bind(r.id),
-        env.TR_DB.prepare("DELETE FROM community_reports WHERE item_id = ?").bind(r.id),
-      ]);
-      return jr({ ok: true, id: r.id }, 200, cors);
-    }
     if (path === "admin_pin" || path === "admin_hide") {
       if (!admin) return jr({ error: "forbidden", code: "not_allowed" }, 403, cors);
       const id = clean(j.id, 40);
