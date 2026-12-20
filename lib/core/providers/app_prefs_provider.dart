@@ -53,6 +53,9 @@ class AppPrefsNotifier extends StateNotifier<AppPrefs> {
   Future<void> setCustomBgOpacity(int v) =>
       _persist(state.copyWith(customBgOpacity: v.clamp(15, 90)));
 
+  Future<void> setTopicCardScale(int v) =>
+      _persist(state.copyWith(topicCardScale: v.clamp(70, 150)));
+
   Future<void> setTabOrder(TabOrder order) =>
       _persist(state.copyWith(tabOrder: order));
 }

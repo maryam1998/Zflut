@@ -1043,10 +1043,10 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           gridDelegate: listMode
-              ? const SliverGridDelegateWithFixedCrossAxisCount(
+              ? SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 1,
                   mainAxisSpacing: 10,
-                  mainAxisExtent: kTopicRowExtent,
+                  mainAxisExtent: kTopicRowExtent * topicCardScaleOf(ref),
                 )
               : const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 3,

@@ -17,6 +17,7 @@ class AppPrefs {
   final bool customBgEnabled;
   final int customBgOpacity;         // 15..90
   final TabOrder tabOrder;
+  final int topicCardScale;          // 70..150 (٪) — اندازه‌ی کارت‌های موضوعیِ لیستی
 
   const AppPrefs({
     required this.theme,
@@ -31,6 +32,7 @@ class AppPrefs {
     required this.customBgEnabled,
     required this.customBgOpacity,
     required this.tabOrder,
+    this.topicCardScale = 100,
   });
 
   static const AppPrefs defaults = AppPrefs(
@@ -61,6 +63,7 @@ class AppPrefs {
     bool? customBgEnabled,
     int? customBgOpacity,
     TabOrder? tabOrder,
+    int? topicCardScale,
   }) {
     return AppPrefs(
       theme: theme ?? this.theme,
@@ -75,6 +78,7 @@ class AppPrefs {
       customBgEnabled: customBgEnabled ?? this.customBgEnabled,
       customBgOpacity: customBgOpacity ?? this.customBgOpacity,
       tabOrder: tabOrder ?? this.tabOrder,
+      topicCardScale: topicCardScale ?? this.topicCardScale,
     );
   }
 
@@ -91,6 +95,7 @@ class AppPrefs {
         'customBgEnabled': customBgEnabled,
         'customBgOpacity': customBgOpacity,
         'tabOrder': tabOrder.toJson(),
+        'topicCardScale': topicCardScale,
       };
 
   /// Parsing امن — همان کاری که loadAppPrefs انجام می‌داد (fallback به پیش‌فرض).
@@ -121,6 +126,9 @@ class AppPrefs {
           ? (json['customBgOpacity'] as num).clamp(15, 90).toInt()
           : 55,
       tabOrder: TabOrder.fromJson(json['tabOrder'] as Map<String, dynamic>?),
+      topicCardScale: (json['topicCardScale'] is num)
+          ? (json['topicCardScale'] as num).clamp(70, 150).toInt()
+          : 100,
     );
   }
 }

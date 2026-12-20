@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../providers/app_prefs_provider.dart';
 import '../constants/topic_images.dart';
 import '../theme/app_theme_colors.dart';
 import '../utils/num_format.dart';
@@ -7,9 +9,13 @@ import '../utils/num_format.dart';
 /// ارتفاعِ هر ردیف در نمای «ردیفی» (mainAxisExtent شبکه‌ی تک‌ستونه).
 const double kTopicRowExtent = 92;
 
+/// ضریبِ اندازه‌ی کارت‌های موضوعی (تنظیمات ← اندازه‌ی کارت‌های موضوعی)؛ ۱٫۰ = پیش‌فرض.
+double topicCardScaleOf(WidgetRef ref) =>
+    ref.watch(appPrefsProvider.select((p) => p.topicCardScale)) / 100.0;
+
 /// 📄 کارتِ ردیفی (نمای لیستی) — مشترک بینِ کارت‌های موضوعِ مکالمه و دسته‌های لغات.
 /// آیکونِ گرد در ابتدا ، عنوان + تعداد + نوارِ پیشرفت وسط ، و دایره‌ی «خوانده‌شد/قفل» بالای انتها.
-class TopicRowCard extends StatelessWidget {
+class TopicRowCard extends ConsumerWidget {
   final BoxDecoration decoration;
   final IconData icon;
   final Color iconColor;
@@ -52,35 +58,36 @@ class TopicRowCard extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final c = context.appColors;
+    final k = topicCardScaleOf(ref);
     return GestureDetector(
       onTap: onTap,
       child: Stack(
         children: [
           Positioned.fill(
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              padding: EdgeInsets.symmetric(horizontal: 12 * k, vertical: 10 * k),
               decoration: decoration,
               child: Row(
                 children: [
                   if (imageAsset != null)
                     TopicImage(
                       asset: imageAsset!,
-                      size: 58,
+                      size: 58 * k,
                       fallbackIcon: icon,
                       fallbackColor: iconColor,
                     )
                   else
                     Container(
-                      width: 58,
-                      height: 58,
+                      width: 58 * k,
+                      height: 58 * k,
                       decoration:
                           BoxDecoration(shape: BoxShape.circle, color: iconBg),
                       alignment: Alignment.center,
-                      child: Icon(icon, size: 28, color: iconColor),
+                      child: Icon(icon, size: 28 * k, color: iconColor),
                     ),
-                  const SizedBox(width: 12),
+                  SizedBox(width: 12 * k),
                   Expanded(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -88,30 +95,42 @@ class TopicRowCard extends StatelessWidget {
                       children: [
                         Padding(
                           padding: EdgeInsetsDirectional.only(
-                              end: badge != null ? 28 : 0),
+                              end: badge != null ? 28 * k : 0),
                           child: Text(
                             title,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               color: c.ink,
-                              fontSize: 14.5,
+                              fontSize: 14.5 * k,
                               fontWeight: FontWeight.w800,
                             ),
                           ),
                         ),
                         if (footer != null || dots.isNotEmpty) ...[
-                          const SizedBox(height: 4),
+                          SizedBox(height: 4 * k),
                           Row(
                             children: [
-                              if (footer != null) Flexible(child: footer!),
+                              if (footer != null)
+                                Flexible(
+                                  child: MediaQuery(
+                                    data: MediaQuery.of(context).copyWith(
+                                      textScaler: TextScaler.linear(
+                                          MediaQuery.textScalerOf(context)
+                                                  .scale(10) /
+                                              10 *
+                                              k),
+                                    ),
+                                    child: footer!,
+                                  ),
+                                ),
                               if (footer != null && dots.isNotEmpty)
-                                const SizedBox(width: 8),
+                                SizedBox(width: 8 * k),
                               for (final d in dots)
                                 Container(
-                                  width: 5,
-                                  height: 5,
-                                  margin: const EdgeInsets.symmetric(horizontal: 1.5),
+                                  width: 5 * k,
+                                  height: 5 * k,
+                                  margin: EdgeInsets.symmetric(horizontal: 1.5 * k),
                                   decoration:
                                       BoxDecoration(shape: BoxShape.circle, color: d),
                                 ),
@@ -119,14 +138,14 @@ class TopicRowCard extends StatelessWidget {
                           ),
                         ],
                         if (progress != null) ...[
-                          const SizedBox(height: 6),
+                          SizedBox(height: 6 * k),
                           Row(
                             children: [
                               Expanded(
                                 child: ClipRRect(
                                   borderRadius: BorderRadius.circular(3),
                                   child: Container(
-                                    height: 5,
+                                    height: 5 * k,
                                     color: c.inkSoft.withOpacity(0.16),
                                     alignment: AlignmentDirectional.centerStart,
                                     child: FractionallySizedBox(
@@ -136,13 +155,13 @@ class TopicRowCard extends StatelessWidget {
                                   ),
                                 ),
                               ),
-                              const SizedBox(width: 6),
+                              SizedBox(width: 6 * k),
                               Text(
                                 '${fmtCount(context, progressPct)}%',
                                 maxLines: 1,
                                 style: TextStyle(
                                   color: progressColor,
-                                  fontSize: 10.5,
+                                  fontSize: 10.5 * k,
                                   fontWeight: FontWeight.w800,
                                   height: 1.0,
                                 ),
@@ -157,7 +176,16 @@ class TopicRowCard extends StatelessWidget {
               ),
             ),
           ),
-          if (badge != null) PositionedDirectional(top: 8, end: 10, child: badge!),
+          if (badge != null)
+            PositionedDirectional(
+              top: 8 * k,
+              end: 10 * k,
+              child: Transform.scale(
+                scale: k,
+                alignment: AlignmentDirectional.topEnd,
+                child: badge!,
+              ),
+            ),
         ],
       ),
     );

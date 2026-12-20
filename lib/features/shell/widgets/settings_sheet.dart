@@ -119,6 +119,8 @@ class _SettingsSheetState extends ConsumerState<SettingsSheet> {
                   gap(),
                   const _MascotSection(),
                   gap(),
+                  const _TopicCardSizeSection(),
+                  gap(),
                   // 🔔 یادآورِ روزانه‌ی مرورِ لغات (فقط اپِ اندروید)
                   if (_isAndroidApp) ...[
                     const _ReminderSection(),
@@ -950,6 +952,87 @@ class _MascotSection extends ConsumerWidget {
             ),
           ),
         ),
+      ],
+    );
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// اندازه‌ی کارت‌های موضوعی (لیستی): ارتفاع، آیکون، نوشته‌ها، نوار پیشرفت و… با هم
+// ═══════════════════════════════════════════════════════════════════
+class _TopicCardSizeSection extends ConsumerWidget {
+  const _TopicCardSizeSection();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final scale =
+        ref.watch(appPrefsProvider.select((p) => p.topicCardScale));
+    final notifier = ref.read(appPrefsProvider.notifier);
+    final c = context.appColors;
+    final L = context.l10n;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _SectionTitle(
+            icon: Icons.view_agenda_outlined,
+            label: L.settings_topic_card_size_title),
+        const SizedBox(height: _kGapAfterTitle),
+        Row(
+          children: [
+            Expanded(
+              child: SliderTheme(
+                data: SliderTheme.of(context).copyWith(
+                  activeTrackColor: c.gold,
+                  inactiveTrackColor: c.cardBorder,
+                  thumbColor: c.gold,
+                  overlayColor: c.gold.withOpacity(0.15),
+                  trackHeight: 4,
+                  overlayShape: const RoundSliderOverlayShape(overlayRadius: 12),
+                ),
+                child: Slider(
+                  value: scale.clamp(70, 150).toDouble(),
+                  min: 70,
+                  max: 150,
+                  divisions: 16,
+                  onChanged: (v) => notifier.setTopicCardScale(v.round()),
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            SizedBox(
+              width: 40,
+              child: Text(
+                '$scale%',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: c.inkSoft, fontSize: 12),
+              ),
+            ),
+          ],
+        ),
+        if (scale != 100) ...[
+          const SizedBox(height: 4),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: GestureDetector(
+              onTap: () => notifier.setTopicCardScale(100),
+              child: Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                decoration: BoxDecoration(
+                  color: c.surface,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: c.cardBorder),
+                ),
+                child: Text(
+                  L.settings_topic_card_size_reset,
+                  style: TextStyle(
+                      color: c.ink, fontSize: 12.5, fontWeight: FontWeight.w700),
+                ),
+              ),
+            ),
+          ),
+        ],
       ],
     );
   }

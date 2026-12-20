@@ -440,6 +440,8 @@
   "settings_mascot_visible_fade": "Ausblenden",
   "settings_mascot_visible_show": "Anzeigen",
   "settings_mascot_walking_title": "Lino",
+  "settings_topic_card_size_title": "Größe der Themenkarten",
+  "settings_topic_card_size_reset": "Auf Standardgröße zurücksetzen",
   "settings_not_installed": "Nicht installiert",
   "settings_notification_access_needed": "Aktiviere für diese App den „Benachrichtigungszugriff“ und tippe danach erneut. (Falls die Option ausgegraut ist: App-Info → ⋮ → Eingeschränkte Einstellungen zulassen.)",
   "settings_off": "Aus",

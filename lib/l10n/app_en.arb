@@ -737,6 +737,8 @@
   "settings_mascot_visible_fade": "Fade out",
   "settings_mascot_visible_show": "Show",
   "settings_mascot_walking_title": "Lino",
+  "settings_topic_card_size_title": "Topic card size",
+  "settings_topic_card_size_reset": "Reset to default size",
   "settings_not_installed": "Not installed",
   "settings_notification_access_needed": "Turn on “Notification access” for this app, then come back and tap again. (If it is greyed out: App info → ⋮ → Allow restricted settings.)",
   "settings_off": "Off",

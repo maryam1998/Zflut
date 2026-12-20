@@ -440,6 +440,8 @@
   "settings_mascot_visible_fade": "Desvanecer",
   "settings_mascot_visible_show": "Mostrar",
   "settings_mascot_walking_title": "Lino",
+  "settings_topic_card_size_title": "Tamaño de las tarjetas de temas",
+  "settings_topic_card_size_reset": "Restablecer al tamaño predeterminado",
   "settings_not_installed": "No instalado",
   "settings_notification_access_needed": "Activa el «Acceso a notificaciones» para esta app y vuelve a tocar. (Si aparece en gris: Información de la app → ⋮ → Permitir ajustes restringidos.)",
   "settings_off": "Desactivado",

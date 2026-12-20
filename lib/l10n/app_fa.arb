@@ -440,6 +440,8 @@
   "settings_mascot_visible_fade": "محو بشه",
   "settings_mascot_visible_show": "نمایش داده بشه",
   "settings_mascot_walking_title": "Lino",
+  "settings_topic_card_size_title": "اندازه‌ی کارت‌های موضوعی",
+  "settings_topic_card_size_reset": "برگشت به اندازه‌ی پیش‌فرض",
   "settings_not_installed": "نصب نشده",
   "settings_notification_access_needed": "«دسترسی به اعلان‌ها» رو برای این اپ روشن کنید، بعد برگردید و دوباره بزنید. (اگه خاکستریه: اطلاعات اپ ← ⋮ ← Allow restricted settings)",
   "settings_off": "خاموش",

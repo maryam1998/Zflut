@@ -125,10 +125,10 @@ class CategoryGrid extends StatelessWidget {
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
         gridDelegate: listMode
-            ? const SliverGridDelegateWithFixedCrossAxisCount(
+            ? SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 1,
                 mainAxisSpacing: 10,
-                mainAxisExtent: kTopicRowExtent,
+                mainAxisExtent: kTopicRowExtent * topicCardScaleOf(ref),
               )
             : SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 3,

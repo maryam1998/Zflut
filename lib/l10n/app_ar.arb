@@ -440,6 +440,8 @@
   "settings_mascot_visible_fade": "إخفاء تدريجي",
   "settings_mascot_visible_show": "إظهار",
   "settings_mascot_walking_title": "Lino",
+  "settings_topic_card_size_title": "حجم بطاقات المواضيع",
+  "settings_topic_card_size_reset": "العودة إلى الحجم الافتراضي",
   "settings_not_installed": "غير مثبّتة",
   "settings_notification_access_needed": "فعّل «الوصول إلى الإشعارات» لهذا التطبيق، ثم ارجع واضغط مرة أخرى. (إذا كان الخيار باهتًا: معلومات التطبيق ⟵ ⋮ ⟵ السماح بالإعدادات المقيّدة.)",
   "settings_off": "متوقف",
