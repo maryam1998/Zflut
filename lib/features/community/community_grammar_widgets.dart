@@ -18,6 +18,7 @@ import '../../core/providers/reader_providers.dart';
 import '../../core/theme/app_theme_colors.dart';
 import '../tabs/_hope_panel.dart' show autoDir, HopeCard;
 import '../tabs/grammar_topic.dart' show grammarCardInfo;
+import 'yt_card_bits.dart';
 import 'community_share.dart' show ct;
 import 'community_tab.dart' show showCommunityDetail, communityRequestProvider, CommunityRequest;
 
@@ -87,6 +88,7 @@ class CommunityGrammarCard extends StatelessWidget {
                         textDirection: autoDir(card.preview),
                         style: TextStyle(color: c.inkSoft, fontSize: 12.5, height: 1.6)),
                   ],
+                  if (kShowCommunityCounters) ...[
                   const SizedBox(height: 6),
                   Row(children: [
                     Icon(Icons.bookmark_border, size: 14, color: c.inkSoft),
@@ -99,6 +101,7 @@ class CommunityGrammarCard extends StatelessWidget {
                     Text(ct(context, 'بازدید ${card.views}', 'Views ${card.views}'),
                         style: TextStyle(color: c.inkSoft, fontSize: 11)),
                   ]),
+                  ],
                 ],
               ),
             ),
@@ -446,7 +449,7 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> {
           ),
         ]),
         SizedBox(
-          height: 92,
+          height: kind == 'youtube' ? 196 : 92,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             itemCount: items.length,
@@ -456,14 +459,27 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> {
               return GestureDetector(
                 onTap: () => showCommunityDetail(context, it),
                 child: Container(
-                  width: 150,
+                  width: kind == 'youtube' ? 154 : 150,
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
                     color: c.surface,
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(color: c.cardBorder),
                   ),
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  child: kind == 'youtube' && isYtCardUrl(it.url)
+                      ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          ytThumb(c, it.url, width: 130, height: 73),
+                          const SizedBox(height: 6),
+                          Expanded(
+                            child: Text(it.title,
+                                maxLines: 3,
+                                overflow: TextOverflow.ellipsis,
+                                textDirection: autoDir(it.title),
+                                style: TextStyle(color: c.ink, fontSize: 12.5, fontWeight: FontWeight.w700, height: 1.3)),
+                          ),
+                          YtStatsLine(url: it.url, size: 11),
+                        ])
+                      : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(kind == 'youtube' ? '▶️' : '📖', style: const TextStyle(fontSize: 18)),
                     const SizedBox(height: 4),
                     Expanded(

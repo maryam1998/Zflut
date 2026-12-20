@@ -124,9 +124,19 @@ function previewOf(raw, kind) {
   return clean(txt, 240);
 }
 
+/** لینکِ ویدیوی یوتیوب (برای تصویرِ بندانگشتی و آمارِ یوتیوب در اپ). */
+function ytUrlOf(raw) {
+  try { return clean(JSON.parse(raw || "{}").url, 500); } catch {
+    const m = /"url":"((?:[^"\\]|\\.)*)"/.exec(String(raw || ""));
+    if (m) { try { return clean(JSON.parse('"' + m[1] + '"'), 500); } catch { return ""; } }
+    return "";
+  }
+}
+
 function card(r, me) {
   const preview = previewOf(r.body, r.kind);
   return {
+    ...(r.kind === "youtube" ? { url: ytUrlOf(r.body) } : {}),
     id: r.id, kind: r.kind, title: r.title, lang: r.lang || "", level: r.level || "", category: r.category || "",
     // 🕶 ویدیوها بدونِ نامِ منتشرکننده نمایش داده می‌شوند
     author: r.kind === "youtube" ? "" : (r.author || ""), saves: r.saves | 0, views: r.views | 0, created: r.created,

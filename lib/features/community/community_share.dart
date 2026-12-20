@@ -214,6 +214,7 @@ class CommunityShare {
         },
         lang: s.langCode,
         level: s.level,
+        category: s.contentType == 'reading' ? '' : s.contentType, // 🎭 ژانر
         public: true,
       );
       if (!r.ok) return;

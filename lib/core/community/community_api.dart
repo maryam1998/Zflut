@@ -25,6 +25,7 @@ class CommunityCard {
   final String visibility; // فقط برای مواردِ خودم: public | private
   final String status; // ok | hidden
   final String clientId;
+  final String url; // فقط ویدیوی یوتیوب
 
   const CommunityCard({
     required this.id,
@@ -42,6 +43,7 @@ class CommunityCard {
     required this.visibility,
     required this.status,
     required this.clientId,
+    this.url = '',
   });
 
   bool get isPublic => visibility == 'public';
@@ -63,6 +65,7 @@ class CommunityCard {
         visibility: (j['visibility'] ?? 'public').toString(),
         status: (j['status'] ?? 'ok').toString(),
         clientId: (j['client_id'] ?? '').toString(),
+        url: (j['url'] ?? '').toString(),
       );
 }
 

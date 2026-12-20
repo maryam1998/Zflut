@@ -13,6 +13,7 @@ import '../../core/widgets/card_view_toggle.dart';
 import '../tabs/_hope_panel.dart' show autoDir;
 import 'community_share.dart' show ct;
 import 'community_tab.dart' show showCommunityDetail;
+import 'yt_card_bits.dart';
 
 class SharedContentStrip extends ConsumerStatefulWidget {
   /// نوعِ کتابخانه: 'video' | 'story' | 'text' | null (همه)
@@ -193,9 +194,11 @@ class _SharedContentStripState extends ConsumerState<SharedContentStrip> {
                   style: TextStyle(color: c.inkSoft, fontSize: 11)),
             ),
           ],
-          const SizedBox(width: 6),
-          Icon(Icons.bookmark_border, size: 13, color: c.inkSoft),
-          Text('${it.saves}', style: TextStyle(color: c.inkSoft, fontSize: 11)),
+          if (kShowCommunityCounters) ...[
+            const SizedBox(width: 6),
+            Icon(Icons.bookmark_border, size: 13, color: c.inkSoft),
+            Text('${it.saves}', style: TextStyle(color: c.inkSoft, fontSize: 11)),
+          ],
         ],
       );
 
@@ -214,6 +217,9 @@ class _SharedContentStripState extends ConsumerState<SharedContentStrip> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            if (it.kind == 'youtube' && isYtCardUrl(it.url))
+              ytThumb(c, it.url, width: 134, height: 70)
+            else
             Container(
               height: 70,
               alignment: Alignment.center,
@@ -237,7 +243,10 @@ class _SharedContentStripState extends ConsumerState<SharedContentStrip> {
                     height: 1.3),
               ),
             ),
-            _meta(c, it),
+            if (it.kind == 'youtube' && isYtCardUrl(it.url))
+              YtStatsLine(url: it.url, size: 11)
+            else
+              _meta(c, it),
           ],
         ),
       ),
@@ -259,6 +268,9 @@ class _SharedContentStripState extends ConsumerState<SharedContentStrip> {
           ),
           child: Row(
             children: [
+              if (it.kind == 'youtube' && isYtCardUrl(it.url))
+                ytThumb(c, it.url, width: 82, height: 46)
+              else
               Container(
                 width: 46,
                 height: 46,
@@ -285,7 +297,10 @@ class _SharedContentStripState extends ConsumerState<SharedContentStrip> {
                           fontWeight: FontWeight.w700),
                     ),
                     const SizedBox(height: 3),
-                    _meta(c, it),
+                    if (it.kind == 'youtube' && isYtCardUrl(it.url))
+                      YtStatsLine(url: it.url, size: 11)
+                    else
+                      _meta(c, it),
                   ],
                 ),
               ),

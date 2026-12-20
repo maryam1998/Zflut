@@ -21,6 +21,7 @@ import '../tabs/_hope_panel.dart';
 import '../tabs/grammar_topic.dart' show kGrammarCards, grammarCardInfo;
 import 'community_grammar_widgets.dart';
 import 'community_share.dart';
+import 'yt_card_bits.dart';
 
 /// درخواستِ بازشدنِ تبِ جامعه با فیلترِ آماده (از «همه»ی صفحه‌ی اصلی / تبِ گرامر).
 class CommunityRequest {
@@ -32,6 +33,21 @@ class CommunityRequest {
 final communityRequestProvider = StateProvider<CommunityRequest?>((ref) => null);
 
 const int _kPageSize = 15; // در هر بار نمایش (بازه‌ی ۱۰ تا ۲۰)
+// 🎭 ژانرِ داستان (کلیدها = contentType سازنده‌ی داستان؛ در ستونِ category ذخیره می‌شود)
+const List<(String, String, String)> _kStoryGenres = [
+  ('general', 'عمومی', 'General'),
+  ('news', 'خبری', 'News'),
+  ('psychology', 'روان‌شناسی', 'Psychology'),
+  ('children', 'کودکانه', 'Children'),
+  ('funny', 'خنده‌دار', 'Funny'),
+  ('mystery', 'رازآلود و ترسناک', 'Mystery & horror'),
+  ('crime', 'جنایی', 'Crime'),
+  ('scientific', 'علمی', 'Science'),
+  ('conversational', 'مکالمه‌ای', 'Conversational'),
+  ('philosophical', 'فلسفی', 'Philosophy'),
+  ('metaphysical', 'متافیزیکی', 'Metaphysical'),
+];
+
 const List<String> _kinds = ['', 'youtube', 'story', 'grammar', 'text'];
 
 String _kindLabel(BuildContext c, String k) {
@@ -143,7 +159,7 @@ class _CommunityTabState extends ConsumerState<CommunityTab> {
         q: _q,
         lang: _lang,
         levels: _levels.toList(),
-        category: _kind == 'grammar' ? _category : '',
+        category: (_kind == 'grammar' || _kind == 'story') ? _category : '',
         sort: _sort,
         offset: offset,
         limit: _kPageSize,
@@ -178,7 +194,7 @@ class _CommunityTabState extends ConsumerState<CommunityTab> {
   void _pickKind(String k) {
     if (k == _kind) return;
     _kind = k;
-    if (k != 'grammar') _category = '';
+    _category = ''; // دسته‌ی گرامر و ژانرِ داستان از هم جدایند
     _load();
   }
 
@@ -208,7 +224,7 @@ class _CommunityTabState extends ConsumerState<CommunityTab> {
     final sorts = <(String, String)>[
       ('popular', ct(context, 'محبوب‌ترین', 'Most popular')),
       ('new', ct(context, 'جدیدترین', 'Newest')),
-      ('saved', ct(context, 'بیشترین ذخیره', 'Most saved')),
+      if (kShowSavedSort) ('saved', ct(context, 'بیشترین ذخیره', 'Most saved')),
     ];
     final cats = [for (final k in kGrammarCards.keys) if (k != 'correction') k];
     return Column(
@@ -262,6 +278,25 @@ class _CommunityTabState extends ConsumerState<CommunityTab> {
               },
             ),
           ),
+          if (_kind == 'story') ...[
+            const SizedBox(width: 8),
+            Expanded(
+              child: dd<String>(
+                value: _category,
+                items: [
+                  DropdownMenuItem(value: '', child: Text(ct(context, 'همه‌ی ژانرها', 'All genres'))),
+                  for (final g in _kStoryGenres)
+                    DropdownMenuItem(
+                        value: g.$1,
+                        child: Text(fa ? g.$2 : g.$3, overflow: TextOverflow.ellipsis)),
+                ],
+                onChanged: (v) {
+                  _category = v ?? '';
+                  _load();
+                },
+              ),
+            ),
+          ],
           if (_kind == 'grammar') ...[
             const SizedBox(width: 8),
             Expanded(
@@ -470,11 +505,28 @@ class _CardTile extends StatelessWidget {
                 ),
             ]),
             const SizedBox(height: 8),
-            Text(card.title,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                textDirection: autoDir(card.title),
-                style: TextStyle(color: c.ink, fontSize: 14.5, fontWeight: FontWeight.w800)),
+            if (card.kind == 'youtube' && isYtCardUrl(card.url))
+              Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                ytThumb(c, card.url),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(card.title,
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                        textDirection: autoDir(card.title),
+                        style: TextStyle(color: c.ink, fontSize: 14.5, fontWeight: FontWeight.w800)),
+                    const SizedBox(height: 6),
+                    YtStatsLine(url: card.url),
+                  ]),
+                ),
+              ])
+            else
+              Text(card.title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  textDirection: autoDir(card.title),
+                  style: TextStyle(color: c.ink, fontSize: 14.5, fontWeight: FontWeight.w800)),
             if (card.preview.isNotEmpty) ...[
               const SizedBox(height: 4),
               Text(card.preview,
@@ -496,13 +548,15 @@ class _CardTile extends StatelessWidget {
                 ),
               ],
               const Spacer(),
-              Icon(Icons.bookmark_border, size: 14, color: c.inkSoft),
-              const SizedBox(width: 2),
-              Text('${card.saves}', style: TextStyle(color: c.inkSoft, fontSize: 11)),
-              const SizedBox(width: 10),
-              Icon(Icons.remove_red_eye_outlined, size: 14, color: c.inkSoft),
-              const SizedBox(width: 2),
-              Text('${card.views}', style: TextStyle(color: c.inkSoft, fontSize: 11)),
+              if (kShowCommunityCounters) ...[
+                Icon(Icons.bookmark_border, size: 14, color: c.inkSoft),
+                const SizedBox(width: 2),
+                Text('${card.saves}', style: TextStyle(color: c.inkSoft, fontSize: 11)),
+                const SizedBox(width: 10),
+                Icon(Icons.remove_red_eye_outlined, size: 14, color: c.inkSoft),
+                const SizedBox(width: 2),
+                Text('${card.views}', style: TextStyle(color: c.inkSoft, fontSize: 11)),
+              ],
             ]),
           ],
         ),
@@ -827,8 +881,10 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
                       textDirection: TextDirection.ltr, style: TextStyle(color: c.inkSoft, fontSize: 11.5)),
                 ],
                 const Spacer(),
-                Icon(Icons.bookmark_border, size: 14, color: c.inkSoft),
-                Text(' ${_card.saves}', style: TextStyle(color: c.inkSoft, fontSize: 11.5)),
+                if (kShowCommunityCounters) ...[
+                  Icon(Icons.bookmark_border, size: 14, color: c.inkSoft),
+                  Text(' ${_card.saves}', style: TextStyle(color: c.inkSoft, fontSize: 11.5)),
+                ],
               ]),
             ),
             const Divider(height: 16),
@@ -856,43 +912,75 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
                     style: TextStyle(
                         color: _msgErr ? c.rose : c.teal, fontSize: 12.5, fontWeight: FontWeight.w700)),
               ),
+            // 🔘 دکمه‌ها: کوچک و هر سه در یک ردیف (ذخیره | خصوصی/عمومی | لغوِ انتشار)
             Padding(
-              padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-              child: Wrap(
-                spacing: 8,
-                runSpacing: 4,
-                alignment: WrapAlignment.center,
-                children: [
-                  if (!_card.mine || _item != null)
-                    FilledButton.icon(
-                      onPressed: (_item == null || _busy) ? null : _save,
-                      style: FilledButton.styleFrom(backgroundColor: c.gold),
-                      icon: Icon(_saved ? Icons.check : Icons.bookmark_add_outlined, size: 18),
-                      label: Text(_saved
-                          ? ct(context, 'در کتابخانه‌ی من', 'In my library')
-                          : ct(context, 'ذخیره در کتابخانه‌ی من', 'Save to my library')),
-                    ),
-                  if (_card.mine) ...[
-                    OutlinedButton.icon(
-                      onPressed: _busy || _card.hidden ? null : _toggleVisibility,
-                      icon: Icon(_card.isPublic ? Icons.lock_outline : Icons.public, size: 18),
-                      label: Text(_card.isPublic
-                          ? ct(context, 'خصوصی کردن', 'Make private')
-                          : ct(context, 'عمومی کردن', 'Make public')),
-                    ),
-                    OutlinedButton.icon(
-                      onPressed: _busy ? null : _unshare,
-                      icon: Icon(Icons.link_off, size: 18, color: c.rose),
-                      label: Text(ct(context, 'لغوِ انتشار', 'Unshare'), style: TextStyle(color: c.rose)),
-                    ),
-                  ] else
-                    TextButton.icon(
-                      onPressed: _busy ? null : _report,
-                      icon: Icon(Icons.flag_outlined, size: 18, color: c.inkSoft),
-                      label: Text(ct(context, 'گزارش', 'Report'), style: TextStyle(color: c.inkSoft)),
-                    ),
-                ],
-              ),
+              padding: const EdgeInsets.fromLTRB(10, 4, 10, 8),
+              child: Builder(builder: (_) {
+                Widget lbl(String t, {Color? color}) => FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(t, maxLines: 1, style: TextStyle(fontSize: 11.5, color: color)),
+                    );
+                const compact = VisualDensity(horizontal: -2, vertical: -2);
+                const pad = EdgeInsets.symmetric(horizontal: 6, vertical: 6);
+                final outStyle = OutlinedButton.styleFrom(
+                    visualDensity: compact, padding: pad, minimumSize: const Size(0, 34));
+                return Row(
+                  children: [
+                    if (!_card.mine || _item != null)
+                      Expanded(
+                        flex: 11,
+                        child: FilledButton.icon(
+                          onPressed: (_item == null || _busy) ? null : _save,
+                          style: FilledButton.styleFrom(
+                              backgroundColor: c.gold,
+                              visualDensity: compact,
+                              padding: pad,
+                              minimumSize: const Size(0, 34)),
+                          icon: Icon(_saved ? Icons.check : Icons.bookmark_add_outlined, size: 15),
+                          label: lbl(_saved
+                              ? ct(context, 'در کتابخانه‌ی من', 'In my library')
+                              : ct(context, 'ذخیره در کتابخانه‌ی من', 'Save to my library')),
+                        ),
+                      ),
+                    if (_card.mine) ...[
+                      const SizedBox(width: 6),
+                      Expanded(
+                        flex: 9,
+                        child: OutlinedButton.icon(
+                          onPressed: _busy || _card.hidden ? null : _toggleVisibility,
+                          style: outStyle,
+                          icon: Icon(_card.isPublic ? Icons.lock_outline : Icons.public, size: 15),
+                          label: lbl(_card.isPublic
+                              ? ct(context, 'خصوصی کردن', 'Make private')
+                              : ct(context, 'عمومی کردن', 'Make public')),
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        flex: 8,
+                        child: OutlinedButton.icon(
+                          onPressed: _busy ? null : _unshare,
+                          style: outStyle,
+                          icon: Icon(Icons.link_off, size: 15, color: c.rose),
+                          label: lbl(ct(context, 'لغوِ انتشار', 'Unshare'), color: c.rose),
+                        ),
+                      ),
+                    ] else ...[
+                      const SizedBox(width: 6),
+                      Expanded(
+                        flex: 6,
+                        child: TextButton.icon(
+                          onPressed: _busy ? null : _report,
+                          style: TextButton.styleFrom(
+                              visualDensity: compact, padding: pad, minimumSize: const Size(0, 34)),
+                          icon: Icon(Icons.flag_outlined, size: 15, color: c.inkSoft),
+                          label: lbl(ct(context, 'گزارش', 'Report'), color: c.inkSoft),
+                        ),
+                      ),
+                    ],
+                  ],
+                );
+              }),
             ),
           ]),
         ),
