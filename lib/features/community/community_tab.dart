@@ -16,6 +16,7 @@ import '../../core/native/native_bridge.dart';
 import '../../core/providers/reader_providers.dart';
 import '../../core/providers/story_library_provider.dart';
 import '../../core/theme/app_theme_colors.dart';
+import '../../core/utils/youtube_stats.dart';
 import '../tabs/_hope_panel.dart';
 import '../tabs/grammar_topic.dart' show kGrammarCards, grammarCardInfo;
 import 'community_grammar_widgets.dart';
@@ -702,6 +703,29 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
       return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         SelectableText(url, textDirection: TextDirection.ltr, style: TextStyle(color: c.teal, fontSize: 13)),
         const SizedBox(height: 8),
+        // 👁 بازدید و 👍 لایکِ خودِ یوتیوب
+        if (url.isNotEmpty)
+          Consumer(builder: (_, r, __) {
+            final st = r.watch(youtubeStatsProvider(url)).valueOrNull;
+            if (st == null || st.isEmpty) return const SizedBox.shrink();
+            Widget stat(IconData i, int? n) => n == null
+                ? const SizedBox.shrink()
+                : Padding(
+                    padding: const EdgeInsets.only(right: 14),
+                    child: Row(mainAxisSize: MainAxisSize.min, textDirection: TextDirection.ltr, children: [
+                      Icon(i, size: 15, color: c.inkSoft),
+                      const SizedBox(width: 4),
+                      Text(compactCount(n), style: TextStyle(color: c.inkSoft, fontSize: 12.5)),
+                    ]),
+                  );
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Row(textDirection: TextDirection.ltr, children: [
+                stat(Icons.visibility_outlined, st.views),
+                stat(Icons.thumb_up_off_alt_outlined, st.likes),
+              ]),
+            );
+          }),
         OutlinedButton.icon(
           onPressed: url.isEmpty
               ? null

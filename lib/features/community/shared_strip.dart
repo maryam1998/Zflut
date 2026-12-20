@@ -69,7 +69,8 @@ class _SharedContentStripState extends ConsumerState<SharedContentStrip> {
 
   List<CommunityCard> _clean(List<CommunityCard> l) => [
         for (final e in l)
-          if (!e.mine && e.kind != 'grammar') e,
+          // ویدیو/متنِ اشتراکی فقط از مدیر می‌آید؛ مال خودش هم در پیشنهادها بماند
+          if (e.kind != 'grammar' && (!e.mine || e.kind == 'youtube' || e.kind == 'text')) e,
       ];
 
   Future<void> _load() async {

@@ -414,7 +414,7 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> {
 
   Future<void> _load(List<String> langs) async {
     final res = await Future.wait([
-      CommunityApi.list(kind: 'youtube', sort: 'popular', limit: 8, excludeMine: true),
+      CommunityApi.list(kind: 'youtube', sort: 'popular', limit: 8),
       CommunityApi.list(kind: 'story', langs: langs, sort: 'popular', limit: 8, excludeMine: true),
       CommunityApi.list(kind: 'grammar', langs: langs, sort: 'popular', limit: 3, excludeMine: true),
     ]);
