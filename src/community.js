@@ -95,6 +95,8 @@ async function ensureTables(env) {
     try { await env.TR_DB.prepare("ALTER TABLE community_items ADD COLUMN admin_hidden INTEGER NOT NULL DEFAULT 0").run(); } catch { /* exists */ }
     // ⭐ جایگاه در «پیشنهاد برای شما» (صفحه‌ی اول): ۰ = انتخاب نشده؛ عددِ کوچک‌تر = بالاتر
     try { await env.TR_DB.prepare("ALTER TABLE community_items ADD COLUMN home_rank INTEGER NOT NULL DEFAULT 0").run(); } catch { /* exists */ }
+    // 🎯 مخاطبِ هر مورد (فقط مدیر تعیین می‌کند): all = هر دو | free = فقط رایگان | pro = فقط Pro
+    try { await env.TR_DB.prepare("ALTER TABLE community_items ADD COLUMN audience TEXT NOT NULL DEFAULT 'all'").run(); } catch { /* exists */ }
   })().catch((e) => { _ready = null; throw e; });
   return _ready;
 }
@@ -152,7 +154,7 @@ function card(r, me, admin) {
     author: r.kind === "youtube" ? "" : (r.author || ""), saves: r.saves | 0, views: r.views | 0, created: r.created,
     preview, mine: r.owner === me,
     // 👑 فقط برای مدیر
-    ...(admin ? { pinned: r.pinned | 0, admin_hidden: (r.admin_hidden | 0) === 1, home_rank: r.home_rank | 0 } : {}),
+    ...(admin ? { pinned: r.pinned | 0, admin_hidden: (r.admin_hidden | 0) === 1, home_rank: r.home_rank | 0, audience: r.audience || "all" } : {}),
     ...(r.owner === me ? { visibility: r.visibility, status: r.status, client_id: r.client_id } : {}),
   };
 }
@@ -405,7 +407,11 @@ export async function handleCommunity(request, env, url, cors) {
       const limit = Math.min(Math.max(Number(url.searchParams.get("limit")) || PAGE, 1), 50);
       const where = ["visibility = 'public'", "status = 'ok'", hiddenView ? "admin_hidden = 1" : "admin_hidden = 0"];
       const args = [];
-      if (freeOnly) where.push("home_rank > 0");
+      if (!admin) {
+        // 🎯 رایگان: فقط انتخاب‌های مدیر با مخاطبِ «همه/رایگان»؛ Pro: مخاطبِ «همه/Pro»
+        if (freeOnly) where.push("home_rank > 0 AND audience IN ('all','free')");
+        else where.push("audience IN ('all','pro')");
+      }
       if (KINDS.has(kind)) { where.push("kind = ?"); args.push(kind); }
       if (lang) { where.push("lang = ?"); args.push(lang); }
       else if (langs.length) { where.push(`lang IN (${langs.map(() => "?").join(",")})`); args.push(...langs); }
@@ -420,7 +426,7 @@ export async function handleCommunity(request, env, url, cors) {
       }
       const sqlLimit = limit + 1 + (excl ? 3 : 0); // حاشیه برای ردیف‌هایی که مالِ خودِ کاربرند
       const sql =
-        `SELECT id, owner, client_id, kind, title, substr(body,1,2000) AS body, lang, level, category, author, visibility, status, saves, views, created, pinned, admin_hidden, home_rank ` +
+        `SELECT id, owner, client_id, kind, title, substr(body,1,2000) AS body, lang, level, category, author, visibility, status, saves, views, created, pinned, admin_hidden, home_rank, audience ` +
         `FROM community_items WHERE ${where.join(" AND ")} ORDER BY ${order} LIMIT ? OFFSET ?`;
       const fetchRows = async () => {
         const { results } = await env.TR_DB.prepare(sql).bind(...args, sqlLimit, offset).all();
@@ -438,7 +444,7 @@ export async function handleCommunity(request, env, url, cors) {
 
     if (request.method === "GET" && path === "mine") {
       const { results } = await env.TR_DB.prepare(
-        "SELECT id, owner, client_id, kind, title, substr(body,1,2000) AS body, lang, level, category, author, visibility, status, saves, views, created, pinned, admin_hidden, home_rank " +
+        "SELECT id, owner, client_id, kind, title, substr(body,1,2000) AS body, lang, level, category, author, visibility, status, saves, views, created, pinned, admin_hidden, home_rank, audience " +
         "FROM community_items WHERE owner = ? ORDER BY updated DESC LIMIT 300"
       ).bind(me).all();
       return jr({ items: (results || []).map((r) => card(r, me, admin)) }, 200, cors);
@@ -448,7 +454,11 @@ export async function handleCommunity(request, env, url, cors) {
       const id = clean(url.searchParams.get("id"), 40);
       const r = await env.TR_DB.prepare("SELECT * FROM community_items WHERE id = ?").bind(id).first();
       const visible = r && ((r.visibility === "public" && r.status === "ok" && !(r.admin_hidden | 0)) || r.owner === me || admin);
-      if (visible && freeOnly && r.owner !== me && !(r.home_rank | 0)) return jr({ error: "not found", code: "not_found" }, 404, cors);
+      if (visible && !admin && r.owner !== me) {
+        const aud = r.audience || "all";
+        const okFor = freeOnly ? ((r.home_rank | 0) > 0 && aud !== "pro") : aud !== "free";
+        if (!okFor) return jr({ error: "not found", code: "not_found" }, 404, cors);
+      }
       if (!visible) return jr({ error: "not found", code: "not_found" }, 404, cors);
       if (r.owner !== me) {
         await env.TR_DB.prepare("UPDATE community_items SET views = views + 1 WHERE id = ?").bind(id).run();
@@ -468,6 +478,17 @@ export async function handleCommunity(request, env, url, cors) {
     // POST admin_hide { id, hide: true|false }  مخفی/آشکار کردن در صفحه‌ی اشتراک (محتوا برای صاحبش حذف نمی‌شود)
     // POST admin_home  { id, on }     انتخاب/برداشتنِ یک مورد برای «پیشنهاد برای شما» (آخرِ صفِ انتخاب‌ها)
     // POST admin_order { ids:[…] }    ترتیبِ جدیدِ موردهای صفحه‌ی اول (همه‌ی ids انتخاب می‌شوند، به همین ترتیب)
+    // POST admin_audience { id, audience: "all"|"free"|"pro" }  مخاطبِ مورد: هر دو / فقط رایگان / فقط Pro
+    if (path === "admin_audience") {
+      if (!admin) return jr({ error: "forbidden", code: "not_allowed" }, 403, cors);
+      const id = clean(j.id, 40);
+      const aud = String(j.audience || "");
+      if (!["all", "free", "pro"].includes(aud)) return jr({ error: "bad request" }, 400, cors);
+      const r = await env.TR_DB.prepare("SELECT id FROM community_items WHERE id = ?").bind(id).first();
+      if (!r) return jr({ error: "not found", code: "not_found" }, 404, cors);
+      await env.TR_DB.prepare("UPDATE community_items SET audience = ? WHERE id = ?").bind(aud, id).run();
+      return jr({ ok: true, id, audience: aud }, 200, cors);
+    }
     if (path === "admin_home" || path === "admin_order") {
       if (!admin) return jr({ error: "forbidden", code: "not_allowed" }, 403, cors);
       if (path === "admin_home") {

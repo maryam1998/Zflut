@@ -774,6 +774,40 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
         : ct(context, 'از «پیشنهاد برای شما» برداشته شد.', 'Removed from “Suggested for you”.'));
   }
 
+  // 👑 مخاطبِ محتوا: هر دو / فقط رایگان / فقط Pro
+  Future<void> _adminAudience() async {
+    final pick = await showDialog<String>(
+      context: context,
+      builder: (ctx) => SimpleDialog(
+        title: Text(ct(ctx, 'این محتوا برای چه کسانی نمایش داده شود؟', 'Who should see this content?')),
+        children: [
+          for (final o in [
+            ('all', ct(ctx, 'هر دو (رایگان و Pro)', 'Both (free and Pro)')),
+            ('free', ct(ctx, 'فقط کاربران رایگان', 'Free users only')),
+            ('pro', ct(ctx, 'فقط کاربران Pro', 'Pro users only')),
+          ])
+            SimpleDialogOption(
+              onPressed: () => Navigator.pop(ctx, o.$1),
+              child: Row(children: [
+                Icon(_card.audience == o.$1 ? Icons.radio_button_checked : Icons.radio_button_off, size: 18),
+                const SizedBox(width: 8),
+                Expanded(child: Text(o.$2)),
+              ]),
+            ),
+        ],
+      ),
+    );
+    if (pick == null || pick == _card.audience || !mounted) return;
+    setState(() => _busy = true);
+    final r = await CommunityApi.adminAudience(_card.id, pick);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (!r.ok) return _say(CommunityShare.errorText(context, r.error), err: true);
+    widget.onChanged();
+    await _load();
+    _say(ct(context, 'مخاطبِ محتوا ذخیره شد ✓', 'Audience saved ✓'));
+  }
+
   // 👑 مخفی/آشکار کردن از صفحه‌ی اشتراک (برای صاحبِ محتوا حذف نمی‌شود)
   Future<void> _adminHide() async {
     final hide = !_card.adminHidden;
@@ -1096,6 +1130,18 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
                             ? ct(context, 'برداشتن از صفحه‌ی اول', 'Remove from home')
                             : ct(context, 'نمایش در صفحه‌ی اول', 'Show on home'),
                         (_busy || _card.adminHidden) ? null : _adminHome,
+                      ),
+                    ]),
+                    const SizedBox(height: 6),
+                    Row(children: [
+                      btn(
+                        Icons.groups_outlined,
+                        _card.audience == 'free'
+                            ? ct(context, 'مخاطب: فقط رایگان', 'Audience: free only')
+                            : (_card.audience == 'pro'
+                                ? ct(context, 'مخاطب: فقط Pro', 'Audience: Pro only')
+                                : ct(context, 'مخاطب: هر دو', 'Audience: both')),
+                        (_busy || _card.adminHidden) ? null : _adminAudience,
                       ),
                     ]),
                     const SizedBox(height: 6),

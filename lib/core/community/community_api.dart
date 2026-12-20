@@ -30,6 +30,7 @@ class CommunityCard {
   final int pinned; // 👑 فقط برای مدیر: زمانِ سنجاق (۰ = بدونِ سنجاق)
   final bool adminHidden; // 👑 فقط برای مدیر: از صفحه‌ی اشتراک مخفی شده
   final int homeRank; // 👑 فقط برای مدیر: جایگاه در «پیشنهاد برای شما» (۰ = انتخاب نشده)
+  final String audience; // 👑 فقط برای مدیر: all | free | pro
   final int? ytViews; // 📺 آمارِ یوتیوب که Worker برای همه کش کرده (فوری؛ بدونِ درخواستِ جدا)
   final int? ytLikes;
 
@@ -53,6 +54,7 @@ class CommunityCard {
     this.pinned = 0,
     this.adminHidden = false,
     this.homeRank = 0,
+    this.audience = 'all',
     this.ytViews,
     this.ytLikes,
   });
@@ -80,6 +82,7 @@ class CommunityCard {
         pinned: (j['pinned'] as num?)?.toInt() ?? 0,
         adminHidden: j['admin_hidden'] == true,
         homeRank: (j['home_rank'] as num?)?.toInt() ?? 0,
+        audience: (j['audience'] ?? 'all').toString(),
         ytViews: (j['yt_views'] as num?)?.toInt(),
         ytLikes: (j['yt_likes'] as num?)?.toInt(),
       );
@@ -105,6 +108,7 @@ class CommunityCard {
         'pinned': pinned,
         'admin_hidden': adminHidden,
         'home_rank': homeRank,
+        'audience': audience,
         if (ytViews != null) 'yt_views': ytViews,
         if (ytLikes != null) 'yt_likes': ytLikes,
       };
@@ -285,6 +289,10 @@ class CommunityApi {
   /// 👑 انتخاب/برداشتنِ یک مورد برای «پیشنهاد برای شما» (فقط مدیر).
   static Future<CommunityResult<Map<String, dynamic>>> adminHome(String id, bool on) =>
       _call('POST', '/admin_home', body: {'id': id, 'on': on});
+
+  /// 👑 مخاطبِ یک مورد: 'all' (هر دو) | 'free' (فقط رایگان) | 'pro' (فقط Pro) — فقط مدیر.
+  static Future<CommunityResult<Map<String, dynamic>>> adminAudience(String id, String audience) =>
+      _call('POST', '/admin_audience', body: {'id': id, 'audience': audience});
 
   /// 👑 ترتیبِ جدیدِ موردهای «پیشنهاد برای شما» (فقط مدیر).
   static Future<CommunityResult<Map<String, dynamic>>> adminOrder(List<String> ids) =>

@@ -398,7 +398,8 @@ class _SuggSnap {
   final List<CommunityCard> videos;
   final List<CommunityCard> stories;
   final List<CommunityCard> grammar;
-  const _SuggSnap(this.ts, this.videos, this.stories, this.grammar);
+  final List<CommunityCard> texts;
+  const _SuggSnap(this.ts, this.videos, this.stories, this.grammar, [this.texts = const []]);
 }
 
 // ⚡ کشِ «پیشنهاد برای شما»: در حافظه + SharedPreferences (برای بازشدنِ فوریِ بعدی). تازه‌سازی بی‌صدا در پس‌زمینه.
@@ -431,6 +432,7 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
   List<CommunityCard> _videos = const [];
   List<CommunityCard> _stories = const [];
   List<CommunityCard> _grammar = const [];
+  List<CommunityCard> _texts = const [];
   bool _loaded = false;
   String _langKey = '';
 
@@ -445,7 +447,7 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
       List<CommunityCard> l(dynamic v) => v is List
           ? [for (final e in v) if (e is Map) CommunityCard.fromJson(Map<String, dynamic>.from(e))]
           : <CommunityCard>[];
-      final s = _SuggSnap((j['t'] as num?)?.toInt() ?? 0, l(j['v']), l(j['s']), l(j['g']));
+      final s = _SuggSnap((j['t'] as num?)?.toInt() ?? 0, l(j['v']), l(j['s']), l(j['g']), l(j['x']));
       CommunityApi.seedStats(s.videos);
       _suggMem[key] = s;
       return s;
@@ -465,6 +467,7 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
               'v': [for (final c in s.videos) c.toJson()],
               's': [for (final c in s.stories) c.toJson()],
               'g': [for (final c in s.grammar) c.toJson()],
+              'x': [for (final c in s.texts) c.toJson()],
             }),
           );
     } catch (_) {}
@@ -483,6 +486,7 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
         _videos = snap.videos;
         _stories = snap.stories;
         _grammar = snap.grammar;
+        _texts = snap.texts;
         _loaded = true;
       }
       final stale = snap == null || DateTime.now().millisecondsSinceEpoch - snap.ts > _kSuggFreshMs;
@@ -495,19 +499,22 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
       CommunityApi.list(kind: 'youtube', sort: 'popular', limit: 8, home: true),
       CommunityApi.list(kind: 'story', langs: langs, sort: 'popular', limit: 8, excludeMine: true, home: true),
       CommunityApi.list(kind: 'grammar', langs: langs, sort: 'popular', limit: 3, excludeMine: true, home: true),
+      CommunityApi.list(kind: 'text', sort: 'popular', limit: 8, home: true),
     ]);
     if (!mounted || key != _langKey) return;
     // شکستِ شبکه، لیستِ قبلی را پاک نکند
     final videos = res[0].ok ? (res[0].data?.items ?? const <CommunityCard>[]) : _videos;
     final stories = res[1].ok ? (res[1].data?.items ?? const <CommunityCard>[]) : _stories;
     final grammar = res[2].ok ? (res[2].data?.items ?? const <CommunityCard>[]).take(3).toList() : _grammar;
+    final texts = res[3].ok ? (res[3].data?.items ?? const <CommunityCard>[]) : _texts;
     if (res.any((r) => r.ok)) {
-      _writeSnap(key, _SuggSnap(DateTime.now().millisecondsSinceEpoch, videos, stories, grammar));
+      _writeSnap(key, _SuggSnap(DateTime.now().millisecondsSinceEpoch, videos, stories, grammar, texts));
     }
     setState(() {
       _videos = videos;
       _stories = stories;
       _grammar = grammar;
+      _texts = texts;
       _loaded = true;
     });
   }
@@ -519,15 +526,17 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
 
   // ───────────── 👑 ابزارِ مدیر ─────────────
   void _persist() => _writeSnap(
-      _langKey, _SuggSnap(DateTime.now().millisecondsSinceEpoch, _videos, _stories, _grammar));
+      _langKey, _SuggSnap(DateTime.now().millisecondsSinceEpoch, _videos, _stories, _grammar, _texts));
 
-  List<CommunityCard> _listOf(String kind) => kind == 'youtube' ? _videos : (kind == 'story' ? _stories : _grammar);
+  List<CommunityCard> _listOf(String kind) => kind == 'youtube' ? _videos : (kind == 'story' ? _stories : (kind == 'text' ? _texts : _grammar));
 
   void _setList(String kind, List<CommunityCard> l) {
     if (kind == 'youtube') {
       _videos = l;
     } else if (kind == 'story') {
       _stories = l;
+    } else if (kind == 'text') {
+      _texts = l;
     } else {
       _grammar = l;
     }
@@ -616,7 +625,7 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
                 YtStatsLine(url: it.url, size: 11),
               ])
             : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(kind == 'youtube' ? '▶️' : '📖', style: const TextStyle(fontSize: 18)),
+                Text(kind == 'youtube' ? '▶️' : (kind == 'text' ? '📝' : '📖'), style: const TextStyle(fontSize: 18)),
                 const SizedBox(height: 4),
                 Expanded(
                   child: Text(it.title,
@@ -713,7 +722,7 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    if (!_loaded || (_videos.isEmpty && _stories.isEmpty && _grammar.isEmpty)) {
+    if (!_loaded || (_videos.isEmpty && _stories.isEmpty && _grammar.isEmpty && _texts.isEmpty)) {
       return const SizedBox.shrink();
     }
     final c = context.appColors;
@@ -745,6 +754,7 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
           ),
         _row(ct(context, 'ویدیوها', 'Videos'), 'youtube', _videos),
         _row(ct(context, 'داستان‌ها', 'Stories'), 'story', _stories),
+        _row(ct(context, 'متن‌ها', 'Texts'), 'text', _texts),
         if (_grammar.isNotEmpty) ...[
           const SizedBox(height: 14),
           Row(children: [
