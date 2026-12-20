@@ -45,7 +45,7 @@ const List<(String, String, String)> _kStoryGenres = [
   ('scientific', 'علمی', 'Science'),
   ('conversational', 'مکالمه‌ای', 'Conversational'),
   ('philosophical', 'فلسفی', 'Philosophy'),
-  ('metaphysical', 'متافیزیکی', 'Metaphysical'),
+  ('metaphysical', 'ماورایی', 'Metaphysical'),
 ];
 
 const List<String> _kinds = ['', 'youtube', 'story', 'grammar', 'text'];

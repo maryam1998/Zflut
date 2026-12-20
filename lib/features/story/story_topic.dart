@@ -49,7 +49,7 @@ const Map<String, StoryCardInfo> _kSourceAndGenreCards = {
   'g:crime': StoryCardInfo('🕵️', 'جنایی', 'Crime', 0xFF374151),
   'g:scientific': StoryCardInfo('🔬', 'علمی', 'Science', 0xFF1B8578),
   'g:philosophical': StoryCardInfo('🤔', 'فلسفی', 'Philosophy', 0xFF8B5E3C),
-  'g:metaphysical': StoryCardInfo('🌀', 'متافیزیکی', 'Metaphysical', 0xFF5B4FA8),
+  'g:metaphysical': StoryCardInfo('🌀', 'ماورایی', 'Metaphysical', 0xFF5B4FA8),
 };
 
 /// مشخصاتِ کارت. موضوعِ ساخته‌ی کاربر با کلیدِ «c:نام» است.

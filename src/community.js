@@ -215,6 +215,19 @@ function canShareVideo(env, sess) {
   return !!em && allowed.has(em);
 }
 
+// 🎭 نام‌های نمایشیِ تصادفی: فقط وقتی مدیر داستان/گرامر منتشر می‌کند (برای هیچ کاربرِ دیگری اثری ندارد)
+const ADMIN_PEN_NAMES = [
+  "Sara M.", "Ali R.", "Nima K.", "Mina A.", "Reza T.", "Neda S.", "Omid B.", "Shirin H.", "Arman D.", "Leila F.",
+  "Kian P.", "Parisa N.", "Sina J.", "Roya E.", "Babak Z.", "Niloufar G.", "Darius L.", "Atefeh V.", "Hamed Y.", "Yasaman C.",
+  "Amir Hossein", "Mahsa", "Farhad", "Elham", "Kaveh", "Zahra Q.", "Payam", "Setareh", "Ramin W.", "Negar O.",
+  "Daniel", "Emma", "Lucas", "Sophia", "Noah", "Mia", "Leo", "Clara", "Adam", "Nora",
+];
+function randomPenName() {
+  const b = new Uint32Array(1);
+  crypto.getRandomValues(b);
+  return ADMIN_PEN_NAMES[b[0] % ADMIN_PEN_NAMES.length];
+}
+
 /** 👑 فقط و فقط ایمیلِ مدیر (COMMUNITY_VIDEO_EMAIL اینجا اثری ندارد): سنجاق در «جدیدترین/محبوب‌ترین» و مخفی‌کردن از صفحه‌ی اشتراک. */
 function isAdmin(sess) {
   const em = String(sess.em || "").trim().toLowerCase();
@@ -364,7 +377,7 @@ export async function handleCommunity(request, env, url, cors) {
 
       const vis = j.visibility === "private" ? "private" : "public";
       const existing = await env.TR_DB.prepare(
-        "SELECT id, status FROM community_items WHERE owner = ? AND client_id = ?"
+        "SELECT id, status, author FROM community_items WHERE owner = ? AND client_id = ?"
       ).bind(me, clientId).first();
 
       if (!existing) {
@@ -431,8 +444,11 @@ export async function handleCommunity(request, env, url, cors) {
       const cat = clean(j.category, 24);
       const category = /^[A-Za-z0-9:_\-\u0600-\u06FF ]*$/.test(cat) ? cat : "";
       // 🕶 ویدیو: نام/مشخصاتِ منتشرکننده هیچ‌جا ذخیره نمی‌شود
-      const author = kind === "youtube" ? "" : authorOf(sess, j.author);
+      // 🎭 مدیر: داستان/گرامر با نامِ تصادفی منتشر می‌شود؛ بقیه مثل قبل
+      const penName = admin && (kind === "story" || kind === "grammar");
+      let author = kind === "youtube" ? "" : (penName ? randomPenName() : authorOf(sess, j.author));
       if (existing) {
+        if (penName && existing.author) author = existing.author; // به‌روزرسانی: همان نامِ قبلی می‌ماند
         await env.TR_DB.prepare(
           "UPDATE community_items SET kind=?, title=?, body=?, lang=?, level=?, category=?, author=?, visibility=?, updated=? WHERE id=?"
         ).bind(kind, title, bodyStr, lang, level, category, author, vis, t, existing.id).run();
