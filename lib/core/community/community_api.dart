@@ -299,6 +299,10 @@ class CommunityApi {
       _call('POST', '/admin_order', body: {'ids': ids});
 
   /// 👑 مخفی/آشکار کردن از صفحه‌ی اشتراک (فقط مدیر؛ برای صاحبِ محتوا حذف نمی‌شود).
+  /// 👑 حذفِ همیشگیِ هر موردِ اشتراکی (فقط مدیر).
+  static Future<CommunityResult<Map<String, dynamic>>> adminDelete(String id) =>
+      _call('POST', '/admin_delete', body: {'id': id});
+
   static Future<CommunityResult<Map<String, dynamic>>> adminHide(String id, bool hide) =>
       _call('POST', '/admin_hide', body: {'id': id, 'hide': hide});
 

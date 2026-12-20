@@ -129,11 +129,6 @@ class ShareGuard {
   static ShareVerdict check(SharedPreferences p, SavedStory s) {
     if (isSourceBlocked(s)) return const ShareVerdict(ShareBlock.copyright);
     if (_aiMarks(p).contains(s.id)) return const ShareVerdict(ShareBlock.ai);
-    // داستانی که AI امتیازِ پایین داده (امتیازِ ثبت‌نشده = داستانِ قدیمی، مجاز)
-    final score = p.getInt('$_kScorePrefix${s.id}');
-    if (score != null && score < kMinShareScore) {
-      return const ShareVerdict(ShareBlock.lowQuality);
-    }
     if (wordCount(s.text, s.langCode) < kMinShareWords) {
       return const ShareVerdict(ShareBlock.tooShort);
     }

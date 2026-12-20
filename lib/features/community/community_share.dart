@@ -2,7 +2,7 @@
 //
 // • داستان و گرامر: دکمه‌ی اشتراک‌گذاری فقط برای کاربرِ Pro/VIP و مدیر (سرور هم بررسی می‌کند).
 //   ویدیو و متن: دکمه‌ی اشتراک فقط برای مدیرِ برنامه (سرور تصمیم می‌گیرد؛ نامِ او نمایش داده نمی‌شود).
-// • انتشارِ خودکارِ داستان حذف شده؛ فقط داستانِ ساخته‌شده با AI و با نمره ≥ ۷ قابلِ اشتراک است.
+// • انتشارِ خودکارِ داستان حذف شده؛ فقط داستانِ ساخته‌شده با AI قابلِ اشتراک است (نمره شرط نیست).
 // • سقفِ روزانه (۳ داستانِ عمومی)، تشخیصِ تکراری و فیلترِ کلماتِ رکیک سمتِ سرور (src/community.js) اعمال می‌شود.
 // • قبل از ارسال، بازبینیِ آفلاینِ ShareGuard (جنسی/سیاسی/توهین/کپی‌رایت/طول) هم اجرا می‌شود.
 // • هیچ AI اضافه‌ای صدا زده نمی‌شود.
@@ -99,10 +99,6 @@ class CommunityShare {
       return;
     }
     final score = ShareGuard.aiScoreOf(prefs, s.id);
-    if (score == null || score < kMinShareScore) {
-      _snack(context, errorText(context, 'low_score'));
-      return;
-    }
     final spec = ShareSpec(
       kind: 'story',
       clientId: clientId,
@@ -113,7 +109,7 @@ class CommunityShare {
       body: {
         'text': s.text,
         if (s.words.isNotEmpty) 'words': s.words,
-        'score': score,
+        if (score != null) 'score': score,
       },
     );
     await showCommunityShareSheet(context, ref, spec);

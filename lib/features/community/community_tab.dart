@@ -834,6 +834,29 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
     if (mounted) Navigator.of(context).pop();
   }
 
+  // 👑 حذفِ همیشگی از سرور (برای همه؛ برگشت‌ناپذیر)
+  Future<void> _adminDelete() async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        content: Text(ct(ctx, 'این محتوا برای همیشه حذف شود؟ (برگشت‌ناپذیر است.)',
+            'Delete this permanently? (This cannot be undone.)')),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(ct(ctx, 'انصراف', 'Cancel'))),
+          TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(ct(ctx, 'حذف همیشگی', 'Delete'))),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    setState(() => _busy = true);
+    final r = await CommunityApi.adminDelete(_card.id);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (!r.ok) return _say(CommunityShare.errorText(context, r.error), err: true);
+    widget.onChanged();
+    if (mounted) Navigator.of(context).pop();
+  }
+
   Future<void> _unshare() async {
     final ok = await showDialog<bool>(
       context: context,
@@ -1153,6 +1176,15 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
                             : ct(context, 'حذف از صفحه‌ی اشتراک', 'Remove from community'),
                         _busy ? null : _adminHide,
                         col: _card.adminHidden ? null : rose,
+                      ),
+                    ]),
+                    const SizedBox(height: 6),
+                    Row(children: [
+                      btn(
+                        Icons.delete_outline,
+                        ct(context, 'حذف همیشگی', 'Delete permanently'),
+                        _busy ? null : _adminDelete,
+                        col: rose,
                       ),
                     ]),
                   ]);

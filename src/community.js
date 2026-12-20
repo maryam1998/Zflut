@@ -509,6 +509,19 @@ export async function handleCommunity(request, env, url, cors) {
         env.TR_DB.prepare("UPDATE community_items SET home_rank = ? WHERE id = ?").bind(i + 1, id)));
       return jr({ ok: true }, 200, cors);
     }
+    // POST admin_delete { id }  حذفِ همیشگیِ هر موردِ اشتراکی (فقط مدیر)
+    if (path === "admin_delete") {
+      if (!admin) return jr({ error: "forbidden", code: "not_allowed" }, 403, cors);
+      const id = clean(j.id, 40);
+      const r = id ? await env.TR_DB.prepare("SELECT id FROM community_items WHERE id = ?").bind(id).first() : null;
+      if (!r) return jr({ error: "not found", code: "not_found" }, 404, cors);
+      await env.TR_DB.batch([
+        env.TR_DB.prepare("DELETE FROM community_items WHERE id = ?").bind(r.id),
+        env.TR_DB.prepare("DELETE FROM community_saves WHERE item_id = ?").bind(r.id),
+        env.TR_DB.prepare("DELETE FROM community_reports WHERE item_id = ?").bind(r.id),
+      ]);
+      return jr({ ok: true, id: r.id }, 200, cors);
+    }
     if (path === "admin_pin" || path === "admin_hide") {
       if (!admin) return jr({ error: "forbidden", code: "not_allowed" }, 403, cors);
       const id = clean(j.id, 40);
@@ -541,11 +554,7 @@ export async function handleCommunity(request, env, url, cors) {
       const bodyStr = JSON.stringify(body);
       if (bodyStr.length > (kind === "grammar" ? MAX_GRAMMAR_BODY : MAX_BODY)) return jr({ error: "too large", code: "too_large" }, 413, cors);
       if (/\[\s*NOSHARE\s*\]/i.test(bodyStr)) return jr({ error: "not shareable", code: "not_shareable" }, 422, cors);
-      if (kind === "story") {
-        const score = Number(body.score);
-        const minScore = Number(env.COMMUNITY_MIN_SCORE || DEFAULT_MIN_SCORE);
-        if (!(score >= minScore && score <= 10)) return jr({ error: "low score", code: "low_score" }, 422, cors);
-      }
+      // (شرطِ نمره‌ی AI برای اشتراکِ داستان برداشته شد؛ تصمیم با خودِ کاربر است.)
       if (hasProfanity(title, body)) return jr({ error: "not shareable", code: "not_shareable" }, 422, cors);
       if (kind === "youtube" && !validYoutube(clean(body.url, 500))) {
         return jr({ error: "bad youtube url", code: "bad_url" }, 400, cors);
