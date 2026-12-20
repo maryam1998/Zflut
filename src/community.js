@@ -37,7 +37,7 @@
 // ---------------------------------------------------------------------------
 
 import { verifySessionToken } from "./auth.js";
-import { isPro } from "./usage.js";
+import { isPro, isVipEmail } from "./usage.js";
 
 const KINDS = new Set(["story", "grammar", "youtube", "text"]);
 // فقط این نوع‌ها را می‌شود منتشر کرد (ویدیو/متن دیگر قابلِ اشتراک نیستند؛ قدیمی‌ها در D1 می‌مانند)
@@ -213,6 +213,7 @@ function validYoutube(u) {
 
 /** فقط مدیرِ برنامه (ایمیلِ تأییدشده‌ی داخلِ نشست) می‌تواند ویدیو به اشتراک بگذارد. */
 function canShareVideo(env, sess) {
+  if (isVipEmail(env, sess.em)) return true; // 👑 VIP = مدیر
   // ایمیلِ پیش‌فرضِ مدیر همیشه مجاز است؛ COMMUNITY_VIDEO_EMAIL (اختیاری، چند ایمیل با ویرگول) فقط اضافه می‌کند
   // و دیگر جایگزینِ پیش‌فرض نمی‌شود (قبلاً یک مقدارِ اشتباه در Cloudflare دکمه را برای همه پنهان می‌کرد).
   const allowed = new Set([DEFAULT_VIDEO_EMAIL.toLowerCase()]);
@@ -349,7 +350,9 @@ function randomPenName() {
 }
 
 /** 👑 فقط و فقط ایمیلِ مدیر (COMMUNITY_VIDEO_EMAIL اینجا اثری ندارد): سنجاق در «جدیدترین/محبوب‌ترین» و مخفی‌کردن از صفحه‌ی اشتراک. */
-function isAdmin(sess) {
+function isAdmin(env, sess) {
+  // 👑 ایمیل‌های VIP (VIP_EMAILS در تنظیماتِ Worker) مدیرِ کامل‌اند؛ ایمیلِ پیش‌فرض هم برای جلوگیری از قفل‌شدن می‌ماند.
+  if (isVipEmail(env, sess.em)) return true;
   const em = String(sess.em || "").trim().toLowerCase();
   return !!em && em === DEFAULT_VIDEO_EMAIL.toLowerCase();
 }
@@ -359,7 +362,7 @@ export async function handleCommunity(request, env, url, cors) {
   if (!sess) return jr({ error: "login required" }, 401, cors);
   if (!env.TR_DB) return jr({ error: "store unavailable", code: "not_ready" }, 503, cors);
   const me = String(sess.sub);
-  const admin = isAdmin(sess);
+  const admin = isAdmin(env, sess);
   // 🆓 کاربرِ رایگان فقط چیزهایی را می‌بیند که مدیر برای «پیشنهاد برای شما» انتخاب کرده (home_rank > 0)
   const freeOnly = !admin && !(await isPro(env, me, sess.em));
   const path = url.pathname.replace(/^\/api\/community\//, "");
