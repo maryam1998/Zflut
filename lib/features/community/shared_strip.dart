@@ -206,6 +206,7 @@ class _SharedContentStripState extends ConsumerState<SharedContentStrip> {
   Widget _tile(AppThemeColorsExt c, CommunityCard it) {
     return GestureDetector(
       onTap: () => showCommunityDetail(context, it),
+      onLongPress: () => showCommunityDetail(context, it, forceSheet: true),
       child: Container(
         width: 150,
         padding: const EdgeInsets.all(8),
@@ -259,6 +260,7 @@ class _SharedContentStripState extends ConsumerState<SharedContentStrip> {
       padding: const EdgeInsets.only(bottom: 8),
       child: GestureDetector(
         onTap: () => showCommunityDetail(context, it),
+        onLongPress: () => showCommunityDetail(context, it, forceSheet: true),
         child: Container(
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(

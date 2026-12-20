@@ -458,6 +458,7 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> {
               final it = items[i];
               return GestureDetector(
                 onTap: () => showCommunityDetail(context, it),
+                onLongPress: () => showCommunityDetail(context, it, forceSheet: true),
                 child: Container(
                   width: kind == 'youtube' ? 154 : 150,
                   padding: const EdgeInsets.all(10),

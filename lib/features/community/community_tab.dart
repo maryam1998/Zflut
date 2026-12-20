@@ -22,6 +22,7 @@ import '../tabs/grammar_topic.dart' show kGrammarCards, grammarCardInfo;
 import 'community_grammar_widgets.dart';
 import 'community_share.dart';
 import 'yt_card_bits.dart';
+import 'yt_launch.dart';
 
 /// درخواستِ بازشدنِ تبِ جامعه با فیلترِ آماده (از «همه»ی صفحه‌ی اصلی / تبِ گرامر).
 class CommunityRequest {
@@ -341,7 +342,16 @@ class _CommunityTabState extends ConsumerState<CommunityTab> {
     return _items.where((e) => e.title.toLowerCase().contains(q)).toList();
   }
 
+  /// ▶ ویدیو: لمس = مستقیم یوتیوب + زیرنویسِ خودکار؛ لمسِ طولانی = صفحه‌ی جزئیات (ذخیره / ابزارِ مدیر / لغوِ انتشار).
   Future<void> _openCard(CommunityCard card) async {
+    if (card.kind == 'youtube' && card.url.trim().isNotEmpty) {
+      await openYoutubeWithSubtitles(context, card.url);
+      return;
+    }
+    await _openSheet(card);
+  }
+
+  Future<void> _openSheet(CommunityCard card) async {
     _dirty = false;
     await showModalBottomSheet<void>(
       context: context,
@@ -448,7 +458,7 @@ class _CommunityTabState extends ConsumerState<CommunityTab> {
                   padding: const EdgeInsets.only(bottom: 10),
                   child: it.kind == 'grammar' && !it.mine
                       ? CommunityGrammarCard(card: it, onTap: () => _openCard(it))
-                      : _CardTile(card: it, onTap: () => _openCard(it)),
+                      : _CardTile(card: it, onTap: () => _openCard(it), onLongPress: () => _openSheet(it)),
                 ),
               if (_next > 0 && _kind != 'mine')
                 Padding(
@@ -470,7 +480,8 @@ class _CommunityTabState extends ConsumerState<CommunityTab> {
 class _CardTile extends StatelessWidget {
   final CommunityCard card;
   final VoidCallback onTap;
-  const _CardTile({required this.card, required this.onTap});
+  final VoidCallback? onLongPress;
+  const _CardTile({required this.card, required this.onTap, this.onLongPress});
 
   @override
   Widget build(BuildContext context) {
@@ -489,6 +500,7 @@ class _CardTile extends StatelessWidget {
       radius: 14,
       child: InkWell(
         onTap: onTap,
+        onLongPress: onLongPress,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -1089,7 +1101,11 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
 /// 📄 باز کردنِ جزئیاتِ یک محتوای اشتراکی (برای استفاده از بیرونِ این تب:
 /// ردیفِ «معرفی‌شده توسط کاربران» در کتابخانه). ذخیره در کتابخانه‌ی خودش انجام می‌شود.
 Future<void> showCommunityDetail(BuildContext context, CommunityCard card,
-    {VoidCallback? onChanged}) {
+    {VoidCallback? onChanged, bool forceSheet = false}) {
+  // ▶ ویدیوی یوتیوب: مستقیم یوتیوب + زیرنویسِ خودکار (لمسِ طولانی با forceSheet صفحه‌ی جزئیات را باز می‌کند)
+  if (!forceSheet && card.kind == 'youtube' && card.url.trim().isNotEmpty) {
+    return openYoutubeWithSubtitles(context, card.url);
+  }
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
