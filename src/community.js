@@ -233,7 +233,24 @@ const LIST_TTL_MS = 60000;
 const YT_STATS_TTL_S = 86400; // آمارِ یوتیوب هر ۲۴ ساعت یک‌بار تازه می‌شود
 const _memList = new Map();
 
-async function cachedRows(key, fetcher) {
+// 🔖 نسخه‌ی کشِ فهرست: هر نوشتن آن را عوض می‌کند تا Cache API (که بین Workerها مشترک است) هم فوراً کهنه شود
+const _VER_REQ = () => new Request("https://community-cache.internal/list-ver");
+async function listVer() {
+  try {
+    const h = await caches.default.match(_VER_REQ());
+    return h ? await h.text() : "0";
+  } catch { return "0"; }
+}
+async function bumpListVer() {
+  try {
+    await caches.default.put(_VER_REQ(), new Response(String(Date.now()), {
+      headers: { "Content-Type": "text/plain", "Cache-Control": "public, max-age=86400" },
+    }));
+  } catch { /* ignore */ }
+}
+
+async function cachedRows(key0, fetcher) {
+  const key = (await listVer()) + "|" + key0;
   const t = Date.now();
   const m = _memList.get(key);
   if (m && t - m.t < LIST_TTL_MS) return m.rows;
@@ -286,7 +303,7 @@ function ytIdOf(u) {
 async function fetchYtStats(vid) {
   try {
     const ctl = new AbortController();
-    const tm = setTimeout(() => ctl.abort(), 3000);
+    const tm = setTimeout(() => ctl.abort(), 1500); // لیست برای آمارِ یوتیوب زیاد منتظر نماند
     const r = await fetch("https://returnyoutubedislikeapi.com/votes?videoId=" + encodeURIComponent(vid), {
       signal: ctl.signal, headers: { Accept: "application/json" },
     });
@@ -319,7 +336,7 @@ async function attachYtStats(env, rows) {
     ).bind(...ids).all();
     const have = new Map((results || []).map((x) => [x.vid, x]));
     const t = now();
-    const need = ids.filter((v) => { const h = have.get(v); return !h || t - h.ts > YT_STATS_TTL_S; }).slice(0, 8);
+    const need = ids.filter((v) => { const h = have.get(v); return !h || t - h.ts > YT_STATS_TTL_S; }).slice(0, 4);
     await Promise.all(need.map(async (v) => {
       const st = await fetchYtStats(v);
       if (!st) return; // شکست: عددِ قبلی (اگر بود) می‌ماند
@@ -474,7 +491,7 @@ export async function handleCommunity(request, env, url, cors) {
     if (request.method !== "POST") return jr({ error: "method not allowed" }, 405, cors);
     let j = {};
     try { j = await request.json(); } catch { return jr({ error: "bad json" }, 400, cors); }
-    if (path !== "save") _memList.clear(); // هر نوشتن، کشِ فهرستِ همین Worker را تازه می‌کند
+    if (path !== "save") { _memList.clear(); await bumpListVer(); } // هر نوشتن، کشِ فهرست (حافظه + Cache API) را تازه می‌کند
 
     // ───────────── 👑 ابزارِ مدیر ─────────────
     // POST admin_pin  { id, pin: true|false }   سنجاق/برداشتنِ سنجاق در «جدیدترین» و «محبوب‌ترین»

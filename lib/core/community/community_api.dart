@@ -1,11 +1,16 @@
 // 🌍 کلاینتِ «محتوای اشتراکیِ کاربران» — فقط با Worker (D1) حرف می‌زند؛
 // هیچ AI صدا زده نمی‌شود و هیچ اعتباری مصرف نمی‌شود.
+import 'dart:async';
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../auth/worker_auth.dart';
 import '../tts/tts_config.dart';
+import '../utils/link_preview.dart' show prefetchThumbs;
 import '../utils/youtube_stats.dart' show seedYoutubeStats;
 
 /// کارتِ فهرست (بدونِ متنِ کامل).
@@ -142,6 +147,90 @@ class CommunityApi {
     }
   }
 
+  // ───────────── ⚡ کشِ فهرست‌ها (حافظه + گوشی) ─────────────
+  // «اول کش، بعد تازه‌سازیِ بی‌صدا»: صفحه فوراً آخرین فهرستِ ذخیره‌شده را نشان می‌دهد و همزمان از سرور
+  // تازه می‌شود. با هر نوشتنِ موفق [mutations] زیاد می‌شود تا بخش‌های دیگر هم کشِ خودشان را کهنه بدانند.
+  static int mutations = 0;
+  static const String _kListPref = 'zflut-comm-list-v2';
+  static const int _kListKeep = 6;
+  static final Map<String, ({int t, List<CommunityCard> items, int next})> _listMem = {};
+  static bool _prefsLoaded = false;
+  static Timer? _saveTimer;
+
+  static String _listKey(String kind, String lang, List<String> langs, List<String> levels,
+          String category, String sort, int limit, bool excludeMine) =>
+      [kind, lang, langs.join(','), levels.join(','), category, sort, limit, excludeMine ? 1 : 0, _uid].join('|');
+
+  static Future<void> _loadPrefs() async {
+    if (_prefsLoaded) return;
+    _prefsLoaded = true;
+    try {
+      final p = await SharedPreferences.getInstance();
+      final raw = p.getString(_kListPref);
+      if (raw == null || raw.isEmpty) return;
+      final m = jsonDecode(raw) as Map<String, dynamic>;
+      for (final e in m.entries) {
+        final v = e.value;
+        if (v is! Map || _listMem.containsKey(e.key)) continue;
+        final raw2 = v['i'];
+        if (raw2 is! List) continue;
+        _listMem[e.key] = (
+          t: (v['t'] as num?)?.toInt() ?? 0,
+          items: [for (final x in raw2) if (x is Map) CommunityCard.fromJson(Map<String, dynamic>.from(x))],
+          next: (v['n'] as num?)?.toInt() ?? 0,
+        );
+      }
+    } catch (_) {}
+  }
+
+  static void _persistSoon() {
+    _saveTimer?.cancel();
+    _saveTimer = Timer(const Duration(seconds: 1), _persistNow);
+  }
+
+  static void _persistNow() {
+    _saveTimer?.cancel();
+    () async {
+      try {
+        final p = await SharedPreferences.getInstance();
+        final keys = _listMem.keys.toList();
+        keys.sort((a, b) => _listMem[b]!.t.compareTo(_listMem[a]!.t));
+        await p.setString(
+          _kListPref,
+          jsonEncode({
+            for (final k in keys.take(_kListKeep))
+              k: {
+                't': _listMem[k]!.t,
+                'n': _listMem[k]!.next,
+                'i': [for (final c in _listMem[k]!.items) c.toJson()],
+              },
+          }),
+        );
+      } catch (_) {}
+    }();
+  }
+
+  /// ⚡ آخرین فهرستِ ذخیره‌شده (حافظه یا گوشی) برای نمایشِ فوری؛ null اگر نبود.
+  /// فقط برای فهرستِ اولِ بدونِ جست‌وجو. بعد از آن حتماً [list] را برای تازه‌سازی صدا بزن.
+  static Future<({List<CommunityCard> items, int next})?> peekList({
+    String kind = '',
+    String lang = '',
+    List<String> langs = const [],
+    List<String> levels = const [],
+    String category = '',
+    String sort = '',
+    int limit = 0,
+    bool excludeMine = false,
+  }) async {
+    await _loadPrefs();
+    final k = _listKey(kind, lang, langs, levels, category, sort, limit, excludeMine);
+    final m = _listMem[k];
+    if (m == null || m.items.isEmpty) return null;
+    seedStats(m.items);
+    prefetchThumbs([for (final c in m.items) if (c.kind == 'youtube') c.url]);
+    return (items: m.items, next: m.next);
+  }
+
   static final Dio _dio = Dio(BaseOptions(
     baseUrl: '${TtsConfig.backendUrl}/api/community',
     connectTimeout: const Duration(seconds: 15),
@@ -178,7 +267,15 @@ class CommunityApi {
       );
       final d = res.data;
       final map = d is Map ? Map<String, dynamic>.from(d) : <String, dynamic>{};
-      if (res.statusCode == 200) return CommunityResult.ok(map);
+      if (res.statusCode == 200) {
+        // ✍️ هر نوشتنِ موفق (انتشار/حذف/سنجاق/…): کش‌های فهرست کهنه حساب می‌شوند
+        if (method != 'GET' && path != '/save') {
+          mutations++;
+          _listMem.clear();
+          _persistNow();
+        }
+        return CommunityResult.ok(map);
+      }
       return CommunityResult.fail((map['code'] ?? 'http_${res.statusCode}').toString());
     } catch (e) {
       debugPrint('CommunityApi $path: $e');
@@ -222,7 +319,15 @@ class CommunityApi {
         ? [for (final e in raw) if (e is Map) CommunityCard.fromJson(Map<String, dynamic>.from(e))]
         : <CommunityCard>[];
     seedStats(items);
-    return CommunityResult.ok((items: items, next: (r.data!['next'] as num?)?.toInt() ?? 0));
+    // 🖼 تصویرِ ویدیوها همین حالا در پس‌زمینه گرفته می‌شود تا کارت‌ها آماده باشند
+    prefetchThumbs([for (final c in items) if (c.kind == 'youtube') c.url]);
+    final next = (r.data!['next'] as num?)?.toInt() ?? 0;
+    if (off == 0 && q.isEmpty && !home) {
+      _listMem[_listKey(kind, lang, langs, levels, category, sort, limit, excludeMine)] =
+          (t: DateTime.now().millisecondsSinceEpoch, items: items, next: next);
+      _persistSoon();
+    }
+    return CommunityResult.ok((items: items, next: next));
   }
 
   static bool? _videoCap;
@@ -259,6 +364,10 @@ class CommunityApi {
     _videoCap = r.data!['video'] == true;
     _capUser = uid;
     _capAt = nowMs;
+    // همان پاسخ، وضعیتِ مدیر را هم دارد؛ دیگر درخواستِ جدا لازم نیست
+    _adminCap = r.data!['admin'] == true;
+    _adminUser = uid;
+    _adminAt = nowMs;
     return _videoCap!;
   }
 
@@ -274,6 +383,7 @@ class CommunityApi {
       if (_adminCap == true || nowMs - _adminAt < 120000) return _adminCap!;
     }
     await canShareVideo(); // اگر توکنِ نشست ایمیل نداشت، همین‌جا تازه می‌شود
+    if (_adminCap != null && _adminUser == uid) return _adminCap!; // ⚡ از همان پاسخ
     final r = await _call('GET', '/caps');
     if (!r.ok) return false; // خطا کش نمی‌شود
     _adminCap = r.data!['admin'] == true;

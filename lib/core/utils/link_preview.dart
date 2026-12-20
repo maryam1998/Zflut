@@ -7,10 +7,14 @@
 //  ۳) نتیجه در SharedPreferences کش می‌شود (برای همیشه، هر لینک فقط یک‌بار)
 //  اگر چیزی پیدا نشد، کارت همان نمای قبلی را دارد (آیکنِ منبع روی پس‌زمینه‌ی رنگی).
 import 'dart:convert';
+import 'dart:io' show Directory, File;
+import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:path_provider/path_provider.dart';
 
 import '../auth/worker_auth.dart';
 import '../providers/ai_settings_provider.dart';
@@ -50,6 +54,123 @@ String? youtubeIdOf(String url) {
     }
   }
   return null;
+}
+
+
+// ───────────── ⚡ کشِ تصویرِ بندانگشتی (حافظه + فایلِ گوشی) ─────────────
+// قبلاً هر بار Image.network دوباره از اینترنت می‌گرفت (بدونِ کشِ دیسک) و روی شبکه‌های کند/فیلتر
+// ثانیه‌ها طول می‌کشید. حالا: اول حافظه (آنی) ← بعد فایلِ گوشی (چند میلی‌ثانیه) ← بعد شبکه
+// (یک‌بار، و برای همیشه روی گوشی می‌ماند). لیستِ کارت‌ها هم تصویرها را از قبل (پیش‌گرفتن) می‌آورد.
+final Map<String, Uint8List> _imgMem = {};
+final Map<String, Future<Uint8List?>> _imgInflight = {};
+Directory? _imgDir;
+final Dio _imgDio = Dio(BaseOptions(
+  responseType: ResponseType.bytes,
+  connectTimeout: const Duration(seconds: 6),
+  receiveTimeout: const Duration(seconds: 10),
+));
+
+String _fnv(String s) {
+  // FNV-1a ۳۲ بیتی (دو بار با دو بذرِ متفاوت؛ سازگار با وب و موبایل)
+  int run(int seed) {
+    var h = seed;
+    for (final c in s.codeUnits) {
+      h ^= c;
+      h = (h * 0x01000193) & 0xffffffff;
+    }
+    return h;
+  }
+
+  return '${run(0x811c9dc5).toRadixString(16)}${run(0x2545f491).toRadixString(16)}${s.length}';
+}
+
+/// آدرس‌های ممکنِ تصویرِ یک لینک (اولی سریع‌تر/سبک‌تر؛ بقیه جایگزین اگر نشد).
+List<String> thumbUrlsFor(String url, {String? previewImage}) {
+  final yt = youtubeIdOf(url);
+  if (yt != null) {
+    return [
+      'https://i.ytimg.com/vi/$yt/mqdefault.jpg',
+      'https://i.ytimg.com/vi/$yt/hqdefault.jpg',
+      'https://img.youtube.com/vi/$yt/mqdefault.jpg',
+    ];
+  }
+  return [if (previewImage != null && previewImage.isNotEmpty) previewImage];
+}
+
+/// اگر تصویر همین الان در حافظه باشد (همزمان) برمی‌گرداند؛ وگرنه null.
+Uint8List? peekThumb(String url, {String? previewImage}) {
+  for (final u in thumbUrlsFor(url, previewImage: previewImage)) {
+    final b = _imgMem[u];
+    if (b != null) return b;
+  }
+  return null;
+}
+
+Future<Uint8List?> _loadOne(String imgUrl) async {
+  final m = _imgMem[imgUrl];
+  if (m != null) return m;
+  File? f;
+  if (!kIsWeb) {
+    try {
+      _imgDir ??= Directory('${(await getTemporaryDirectory()).path}/thumbs');
+      if (!await _imgDir!.exists()) await _imgDir!.create(recursive: true);
+      f = File('${_imgDir!.path}/${_fnv(imgUrl)}.img');
+      if (await f.exists()) {
+        final b = await f.readAsBytes();
+        if (b.length > 200) {
+          _imgMem[imgUrl] = b;
+          return b;
+        }
+      }
+    } catch (_) {
+      f = null;
+    }
+  }
+  try {
+    final r = await _imgDio.get<List<int>>(imgUrl);
+    final data = r.data;
+    if (r.statusCode == 200 && data != null && data.length > 200) {
+      final b = Uint8List.fromList(data);
+      if (_imgMem.length > 200) _imgMem.clear();
+      _imgMem[imgUrl] = b;
+      if (f != null) {
+        try {
+          await f.writeAsBytes(b, flush: false);
+        } catch (_) {}
+      }
+      return b;
+    }
+  } catch (_) {}
+  return null;
+}
+
+/// تصویرِ لینک را (حافظه ← گوشی ← شبکه) می‌گیرد؛ هر لینک فقط یک درخواستِ هم‌زمان دارد.
+Future<Uint8List?> loadThumb(String url, {String? previewImage}) {
+  final urls = thumbUrlsFor(url, previewImage: previewImage);
+  if (urls.isEmpty) return Future.value(null);
+  final key = urls.first;
+  return _imgInflight.putIfAbsent(key, () async {
+    try {
+      for (final u in urls) {
+        final b = await _loadOne(u);
+        if (b != null) return b;
+      }
+      return null;
+    } finally {
+      // شکست را نگه نمی‌داریم تا بار بعد دوباره امتحان شود
+      Future.delayed(const Duration(seconds: 20), () => _imgInflight.remove(key));
+    }
+  });
+}
+
+/// پیش‌گرفتنِ تصویرِ ویدیوها در پس‌زمینه (با رسیدنِ لیست؛ تا کارت‌ها بسازند آماده است).
+void prefetchThumbs(Iterable<String> urls) {
+  var n = 0;
+  for (final u in urls) {
+    if (youtubeIdOf(u) == null || peekThumb(u) != null) continue;
+    if (++n > 16) break;
+    loadThumb(u);
+  }
 }
 
 String _decode(String s) => s
@@ -182,17 +303,17 @@ class LinkThumb extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final img = ref.watch(linkPreviewProvider(url)).maybeWhen(
-          data: (p) => p.image,
-          orElse: () => youtubeIdOf(url) != null
-              ? 'https://i.ytimg.com/vi/${youtubeIdOf(url)}/hqdefault.jpg'
-              : null,
-        );
+    // یوتیوب: بدونِ هیچ Provider/خواندنِ SharedPreferences؛ آدرسِ تصویر از روی شناسه معلوم است
+    final isYt = youtubeIdOf(url) != null;
+    final prev = isYt
+        ? null
+        : ref.watch(linkPreviewProvider(url)).maybeWhen(data: (p) => p.image, orElse: () => null);
     final fallback = Container(
       color: color.withOpacity(0.14),
       alignment: Alignment.center,
       child: Icon(icon, size: 28, color: color),
     );
+    final hasImg = isYt || (prev != null && prev.isNotEmpty);
     return ClipRRect(
       borderRadius: BorderRadius.circular(10),
       child: SizedBox(
@@ -201,18 +322,16 @@ class LinkThumb extends ConsumerWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            if (img == null)
+            if (!hasImg)
               fallback
             else
-              Image.network(
-                img,
-                fit: BoxFit.cover,
+              _CachedThumb(
+                url: url,
+                previewImage: prev,
                 cacheWidth: (width * 2).round(),
-                errorBuilder: (_, __, ___) => fallback,
-                loadingBuilder: (_, child, prog) =>
-                    prog == null ? child : fallback,
+                fallback: fallback,
               ),
-            if (showPlay && img != null)
+            if (showPlay && hasImg)
               Center(
                 child: Container(
                   padding: const EdgeInsets.all(4),
@@ -225,6 +344,62 @@ class LinkThumb extends ConsumerWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _CachedThumb extends StatefulWidget {
+  final String url;
+  final String? previewImage;
+  final int cacheWidth;
+  final Widget fallback;
+  const _CachedThumb({
+    required this.url,
+    required this.previewImage,
+    required this.cacheWidth,
+    required this.fallback,
+  });
+
+  @override
+  State<_CachedThumb> createState() => _CachedThumbState();
+}
+
+class _CachedThumbState extends State<_CachedThumb> {
+  Uint8List? _bytes;
+
+  @override
+  void initState() {
+    super.initState();
+    _bytes = peekThumb(widget.url, previewImage: widget.previewImage);
+    if (_bytes == null) _fetch();
+  }
+
+  @override
+  void didUpdateWidget(covariant _CachedThumb old) {
+    super.didUpdateWidget(old);
+    if (old.url != widget.url || old.previewImage != widget.previewImage) {
+      _bytes = peekThumb(widget.url, previewImage: widget.previewImage);
+      if (_bytes == null) _fetch();
+    }
+  }
+
+  Future<void> _fetch() async {
+    final u = widget.url;
+    final b = await loadThumb(u, previewImage: widget.previewImage);
+    if (!mounted || u != widget.url || b == null) return;
+    setState(() => _bytes = b);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final b = _bytes;
+    if (b == null) return widget.fallback;
+    return Image.memory(
+      b,
+      fit: BoxFit.cover,
+      cacheWidth: widget.cacheWidth,
+      gaplessPlayback: true,
+      errorBuilder: (_, __, ___) => widget.fallback,
     );
   }
 }

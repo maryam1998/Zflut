@@ -4,6 +4,8 @@
 // (همان کاری که «تنظیمات ← زیرنویس یوتیوب» می‌کند) خودکار آماده می‌شود.
 // اگر مجوزی (نمایش روی برنامه‌ها / دسترسی به اعلان‌ها) هنوز داده نشده، فقط یک‌بار پرسیده می‌شود؛
 // اگر کاربر نپذیرد، یوتیوب بدونِ زیرنویس باز می‌شود. هیچ AI/اعتباری مصرف نمی‌شود.
+import 'dart:async';
+
 import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb, TargetPlatform;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -18,15 +20,49 @@ import '../../core/storage/local_storage.dart' show sharedPrefsProvider;
 const String _kDispKey = 'phrasebook-live-display-mode';
 const String _kColorKey = 'phrasebook-bubble-panel-color';
 
+bool _opening = false; // لمسِ پشت‌سرهم، چند بار یوتیوب/حباب را باز نکند
+
 Future<void> openYoutubeWithSubtitles(BuildContext context, String url) async {
   final link = url.trim();
-  if (link.isEmpty) return;
-  if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
-    try {
-      final container = ProviderScope.containerOf(context, listen: false);
-      await _prepareSubtitles(context, container);
-    } catch (_) {/* زیرنویس نشد؛ یوتیوب در هر حال باز می‌شود */}
+  if (link.isEmpty || _opening) return;
+  _opening = true;
+  try {
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+      ProviderContainer? container;
+      try {
+        container = ProviderScope.containerOf(context, listen: false);
+      } catch (_) {}
+      if (container != null) {
+        // 🚀 اگر مجوزها داده شده و حباب روشن است، منتظرِ آماده‌سازیِ زیرنویس نمی‌مانیم:
+        //    اول همان ویدیو باز می‌شود (لمس فوراً جواب می‌دهد)، بعد زیرنویس در پس‌زمینه روشن می‌شود.
+        var fast = false;
+        try {
+          fast = container.read(bubbleProvider).running &&
+              await LinLearnBridge.canDrawOverlays() &&
+              await LinLearnBridge.ytCheckAccess();
+        } catch (_) {}
+        if (fast) {
+          await _open(link);
+          final c = container;
+          unawaited(() async {
+            try {
+              await _prepareSubtitles(context, c);
+            } catch (_) {}
+          }());
+          return;
+        }
+        try {
+          await _prepareSubtitles(context, container);
+        } catch (_) {/* زیرنویس نشد؛ یوتیوب در هر حال باز می‌شود */}
+      }
+    }
+    await _open(link);
+  } finally {
+    Future.delayed(const Duration(seconds: 2), () => _opening = false);
   }
+}
+
+Future<void> _open(String link) async {
   try {
     await NativeBridge.instance.openExternal(url: link);
   } catch (_) {}

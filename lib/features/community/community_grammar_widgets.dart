@@ -406,6 +406,7 @@ class _SuggSnap {
 final Map<String, _SuggSnap> _suggMem = {};
 const String _kSuggPrefKey = 'zflut-home-sugg-v1';
 const int _kSuggFreshMs = 90 * 1000;
+int _suggMutSeen = 0; // آخرین شمارنده‌ی «نوشتن» که این کش دیده (انتشار/حذف/سنجاق → کهنه)
 
 class HomeSuggestions extends ConsumerStatefulWidget {
   const HomeSuggestions({super.key});
@@ -489,12 +490,15 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
         _texts = snap.texts;
         _loaded = true;
       }
-      final stale = snap == null || DateTime.now().millisecondsSinceEpoch - snap.ts > _kSuggFreshMs;
+      final stale = snap == null ||
+          _suggMutSeen != CommunityApi.mutations ||
+          DateTime.now().millisecondsSinceEpoch - snap.ts > _kSuggFreshMs;
       if (stale) _load(langs, key);
     }
   }
 
   Future<void> _load(List<String> langs, String key) async {
+    _suggMutSeen = CommunityApi.mutations;
     // 👑 مدیر: داستان/گرامری که خودش به اشتراک گذاشته هم در صفحه‌ی اول دیده شود
     final isAdm = await CommunityApi.isAdmin();
     final res = await Future.wait([

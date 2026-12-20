@@ -32,6 +32,7 @@ class SharedContentStrip extends ConsumerStatefulWidget {
 
 // کشِ کوتاه‌مدت تا با هر بار جابه‌جایی بینِ چیپ‌ها دوباره از سرور نخواهیم
 final Map<String, (DateTime, List<CommunityCard>)> _cache = {};
+int _cacheMut = 0;
 const Duration _kTtl = Duration(minutes: 3); // بعد از آن، لیستِ قدیمی نمایش داده می‌شود و بی‌صدا تازه می‌شود
 
 class _SharedContentStripState extends ConsumerState<SharedContentStrip> {
@@ -76,6 +77,11 @@ class _SharedContentStripState extends ConsumerState<SharedContentStrip> {
 
   Future<void> _load() async {
     final key = _apiKind;
+    if (_cacheMut != CommunityApi.mutations) {
+      // چیزی منتشر/حذف/سنجاق شده؛ فهرست‌های قبلی کهنه‌اند (ولی هنوز برای نمایشِ فوری نگه داشته می‌شوند)
+      _cacheMut = CommunityApi.mutations;
+      _cache.updateAll((_, v) => (DateTime.fromMillisecondsSinceEpoch(0), v.$2));
+    }
     final hit = _cache[key];
     if (hit != null) {
       setState(() {

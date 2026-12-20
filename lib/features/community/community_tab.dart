@@ -148,8 +148,32 @@ class _CommunityTabState extends ConsumerState<CommunityTab> {
       });
       return;
     }
+    // ⚡ اول آخرین فهرستِ ذخیره‌شده (آنی، بدونِ چرخانک)؛ همزمان از سرور تازه می‌شود
+    var shownCache = false;
+    if (_q.isEmpty) {
+      final c = await CommunityApi.peekList(
+        kind: _kind,
+        lang: _lang,
+        levels: _levels.toList(),
+        category: (_kind == 'grammar' || _kind == 'story') ? _category : '',
+        sort: _sort,
+        limit: _kPageSize,
+      );
+      if (!mounted || gen != _gen) return;
+      if (c != null) {
+        shownCache = true;
+        setState(() {
+          _loading = false;
+          _error = null;
+          _items = c.items;
+          _next = c.next;
+        });
+      }
+    }
     final r = await _fetch(0);
     if (!mounted || gen != _gen) return;
+    // شکستِ شبکه وقتی فهرستِ ذخیره‌شده نمایش داده شده، آن را پاک نکند
+    if (shownCache && !r.ok) return;
     setState(() {
       _loading = false;
       _error = r.error;
