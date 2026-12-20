@@ -82,7 +82,80 @@ String storyKindOf(SavedStory s) {
   if (s.source.isEmpty && s.contentType != 'reading' && s.images.isEmpty) {
     return 'story'; // داستان‌های قدیمیِ AI (بدونِ فیلدِ source)
   }
+  // 📖 متنِ کپی/پیست‌شده‌ای که حالتِ داستانی دارد هم در «داستان» نشان داده می‌شود
+  final pasted = s.source == 'text' || (s.source.isEmpty && s.contentType == 'reading');
+  if (pasted && s.images.isEmpty && _looksLikeStory(s)) return 'story';
   return 'text';
+}
+
+final Map<String, (int, bool)> _storyLikeCache = {};
+
+bool _looksLikeStory(SavedStory s) {
+  final sig = s.text.length;
+  final hit = _storyLikeCache[s.id];
+  if (hit != null && hit.$1 == sig) return hit.$2;
+  final r = _computeStoryLike(s.text);
+  _storyLikeCache[s.id] = (sig, r);
+  return r;
+}
+
+/// کلمه‌های روایی (گذشته + ضمیرهای غایب) به چند زبان
+const Set<String> _kNarrPast = {
+  // en
+  'was', 'were', 'had', 'said', 'asked', 'replied', 'went', 'came', 'saw',
+  'felt', 'looked', 'walked', 'smiled', 'thought', 'knew', 'took', 'began',
+  'decided', 'opened', 'turned', 'heard', 'told', 'found', 'wanted', 'ran',
+  'suddenly', 'once',
+  // es
+  'era', 'fue', 'dijo', 'había', 'estaba', 'preguntó', 'miró', 'pensó',
+  // de
+  'war', 'waren', 'sagte', 'ging', 'kam', 'hatte', 'sah', 'fragte', 'dachte',
+  // fr
+  'était', 'étaient', 'dit', 'avait', 'alla', 'regarda', 'pensa', 'demanda',
+  // fa
+  'گفت', 'رفت', 'دید', 'بود', 'شد', 'آمد', 'کرد', 'پرسید', 'گرفت', 'خندید',
+  // ar
+  'قال', 'قالت', 'كان', 'كانت', 'ذهب', 'ذهبت', 'رأى', 'سأل', 'جاء',
+};
+
+const Set<String> _kNarrPerson = {
+  'he', 'she', 'his', 'her', 'him', 'they', 'their', 'them',
+  'él', 'ella', 'er', 'sie', 'il', 'elle', 'ils', 'elles',
+  'او', 'آنها', 'هو', 'هي',
+};
+
+bool _computeStoryLike(String text) {
+  final sample = text.length > 6000 ? text.substring(0, 6000) : text;
+  // لینک = متنِ خبری/مقاله، نه داستان
+  if (RegExp(r'https?://|www\.', caseSensitive: false).hasMatch(sample)) {
+    return false;
+  }
+  final lines = sample.split('\n').where((l) => l.trim().isNotEmpty).toList();
+  if (lines.isEmpty) return false;
+  // فهرست‌ها (• / - / 1.) داستان نیستند
+  final bullet = RegExp(r'^\s*([-•*▪●]|\d+[.)])\s');
+  final listy = lines.where((l) => bullet.hasMatch(l)).length;
+  if (listy / lines.length > 0.3) return false;
+
+  final tokens = [
+    for (final m in RegExp(r'[\p{L}\u200c]+', unicode: true)
+        .allMatches(sample.toLowerCase()))
+      m.group(0)!
+  ];
+  if (tokens.length < 40) return false;
+  final sentences = RegExp(r'[.!?؟…]+').allMatches(sample).length;
+  if (sentences < 4) return false;
+
+  var past = 0, person = 0;
+  for (final t in tokens) {
+    if (_kNarrPast.contains(t)) {
+      past++;
+    } else if (_kNarrPerson.contains(t)) {
+      person++;
+    }
+  }
+  final n = tokens.length;
+  return past / n >= 0.035 && (past + person) / n >= 0.07;
 }
 
 final Map<String, (String, int, String)> _cache = {};
