@@ -2188,20 +2188,20 @@ class _StoryTabState extends ConsumerState<StoryTab> {
       ),
       FeatureCardItem(
         icon: Icons.upload_file_outlined,
-        imageAsset: 'assets/icons/story_import_read.webp',
+        imageAsset: 'assets/icons/story_import_read.png',
         title: _importLabel(context),
         subtitle: FeatureCardTexts.of(context, 'story_import'),
       ),
       FeatureCardItem(
         icon: Icons.local_library_outlined,
-        imageAsset: 'assets/icons/story_saved.webp',
+        imageAsset: 'assets/icons/story_saved.png',
         title: context.l10n.story_mode_saved_library,
         subtitle: FeatureCardTexts.of(context, 'story_library'),
         count: count > 0 ? count : null,
       ),
       FeatureCardItem(
         icon: Icons.bookmark_outline,
-        imageAsset: 'assets/icons/story_next.webp',
+        imageAsset: 'assets/icons/story_next.png',
         title: context.l10n.story_mode_saved_words,
         subtitle: FeatureCardTexts.of(context, 'story_saved'),
       ),
@@ -3907,9 +3907,9 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     ];
     // 🖼 آیکونِ آمادهٔ هر نوع
     const kindImg = {
-      'video': 'assets/icons/topic_src_video.webp',
-      'story': 'assets/icons/story_create.webp',
-      'text': 'assets/icons/topic_p_texts.webp',
+      'video': 'assets/icons/topic_src_video.png',
+      'story': 'assets/icons/story_create.png',
+      'text': 'assets/icons/topic_p_texts.png',
     };
     return SizedBox(
       height: 40,

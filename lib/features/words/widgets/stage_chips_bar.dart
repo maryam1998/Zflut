@@ -12,19 +12,19 @@ import '../../../core/widgets/level_chips.dart' show LevelChip;
 String? stageIconAsset(String key) {
   switch (key) {
     case 'A1':
-      return 'assets/icons/stage_preschool.webp';
+      return 'assets/icons/stage_preschool.png';
     case 'A2':
-      return 'assets/icons/stage_primary.webp';
+      return 'assets/icons/stage_primary.png';
     case 'B1':
-      return 'assets/icons/stage_secondary.webp';
+      return 'assets/icons/stage_secondary.png';
     case 'B2':
     case kStageUpper:
-      return 'assets/icons/stage_college.webp';
+      return 'assets/icons/stage_college.png';
     case 'C1':
     case kStageUniversity:
-      return 'assets/icons/stage_bachelor.webp';
+      return 'assets/icons/stage_bachelor.png';
     case 'C2':
-      return 'assets/icons/stage_master_phd.webp';
+      return 'assets/icons/stage_master_phd.png';
   }
   return null;
 }

@@ -64,8 +64,8 @@ class _HeaderChip extends StatelessWidget {
   /// 🔍 هم‌اندازه‌سازیِ دیداریِ آیکون‌ها: فایل‌ها حاشیه‌ی متفاوتی دارند،
   /// پس اندازه طوری تنظیم می‌شود که نقاشی‌ی داخلشان هم‌اندازه‌ی آیکونِ «کاوش» دیده شود.
   static double _imgSize(String asset) {
-    if (asset.endsWith('words_words.webp')) return 40; // لغات
-    if (asset.endsWith('kind_interactive.webp')) return 37; // دروس
+    if (asset.endsWith('words_words.png')) return 40; // لغات
+    if (asset.endsWith('kind_interactive.png')) return 37; // دروس
     return 34; // کاوش، مرور
   }
 

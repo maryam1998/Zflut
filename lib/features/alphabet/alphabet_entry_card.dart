@@ -47,7 +47,7 @@ class AlphabetEntryCard extends ConsumerWidget {
               width: locked ? 1.1 : 1),
         ),
         icon: v.icon,
-        imageAsset: 'assets/icons/topic_pre_alphabet.webp',
+        imageAsset: 'assets/icons/topic_pre_alphabet.png',
         iconColor: v.color,
         iconBg: locked ? c.gold.withOpacity(0.14) : badgeBgColor(v.color),
         title: AlphaI18n.t(ui, 'hubTab'),
@@ -109,7 +109,7 @@ class AlphabetEntryCard extends ConsumerWidget {
               child: Column(
                 children: [
                   TopicImage(
-                    asset: 'assets/icons/topic_pre_alphabet.webp',
+                    asset: 'assets/icons/topic_pre_alphabet.png',
                     size: 56,
                     fallbackIcon: v.icon,
                     fallbackColor: v.color,

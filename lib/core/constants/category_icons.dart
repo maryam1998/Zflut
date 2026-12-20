@@ -232,8 +232,8 @@ String? dictCategoryImageFor(String? key) {
     'shopping', 'school', 'travel', 'nature', 'tech', 'leisure', 'time',
     'talk', 'actions', 'situations', 'society', 'other',
   };
-  if (key == null) return 'assets/icons/dict_all.webp';
-  return known.contains(key) ? 'assets/icons/dict_$key.webp' : null;
+  if (key == null) return 'assets/icons/dict_all.png';
+  return known.contains(key) ? 'assets/icons/dict_$key.png' : null;
 }
 
 /// 🖼 تصویرِ اختصاصیِ دسته‌های «Slang» (کلیدِ kSlangTopics؛ null = کارتِ «همه»).
@@ -257,8 +257,8 @@ String? vocabCategoryImageFor(String? key) {
     'city', 'nature', 'education', 'work', 'leisure', 'travel', 'tech',
     'society', 'numbers', 'talk', 'verbs', 'words', 'style',
   };
-  if (key == null) return 'assets/icons/vocab_all.webp';
-  return known.contains(key) ? 'assets/icons/vocab_$key.webp' : null;
+  if (key == null) return 'assets/icons/vocab_all.png';
+  return known.contains(key) ? 'assets/icons/vocab_$key.png' : null;
 }
 
 
@@ -343,7 +343,7 @@ const Map<String, String> _kPrimaryTopicImages = {
 };
 
 String? primaryTopicImageFor(String? key) {
-  if (key == null) return 'assets/icons/dict_all.webp';
+  if (key == null) return 'assets/icons/dict_all.png';
   final f = _kPrimaryTopicImages[key];
-  return f == null ? null : 'assets/icons/$f.webp';
+  return f == null ? null : 'assets/icons/$f.png';
 }

@@ -814,7 +814,7 @@ class _SpeakingTabState extends ConsumerState<SpeakingTab> {
             ),
             FeatureCardItem(
               icon: Icons.history_rounded,
-              imageAsset: 'assets/icons/words_my_dictionary.webp',
+              imageAsset: 'assets/icons/words_my_dictionary.png',
               title: context.l10n.speaking_tab_history,
               subtitle: FeatureCardTexts.of(context, 'talk_history'),
             ),
