@@ -71,3 +71,21 @@ test("موضوعِ کاربر هرگز به سرویسِ بیرونی نمی‌�
   assert.equal((await get("toString")).status, 404);
   assert.ok(Object.keys(TOPICS).length >= 20);
 });
+test("موضوعِ کاربر: اول تحلیل، بعد صحنه + سبک؛ تحلیلِ ناموفق تصویرِ عمومی نمی‌سازد", async () => {
+  db.exec("DELETE FROM topic_img_limits");
+  const orig = env.AI.run;
+  let reply = "a calm person practicing slow breathing.", prompts = [];
+  env.AI.run = async (model, input) => {
+    if (input.messages) return { response: reply };
+    prompts.push(input.prompt);
+    return { image: JPG.toString("base64") };
+  };
+  await get("c:مدیریت استرس");
+  assert.equal(prompts.length, 1);
+  assert.ok(prompts[0].startsWith("a calm person practicing slow breathing, flat vector illustration"));
+  assert.ok(prompts[0].includes("one clear centered scene"));
+  reply = "";
+  await get("c:music");
+  assert.equal(prompts.length, 1);
+  env.AI.run = orig;
+});
