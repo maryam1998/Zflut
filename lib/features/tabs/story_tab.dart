@@ -200,6 +200,30 @@ const int _kMaxWordsPerSentence = 40;
 
 List<String> _splitSentences(String text) => splitSentencesText(text);
 
+/// 🏷 خطِ اولِ متنِ پیست‌شده به شکلِ «عنوان: …» (یا Title: …) → (عنوان، بقیه‌ی متن).
+/// اگر چنین خطی نبود یا بعد از آن متنی نماند: ('', متنِ اصلی).
+(String, String) splitPastedTitle(String raw) {
+  final lines = raw.split('\n');
+  var i = 0;
+  while (i < lines.length && lines[i].trim().isEmpty) {
+    i++;
+  }
+  if (i >= lines.length) return ('', raw);
+  final m = RegExp(
+          r'^\s*(?:عنوان|العنوان|title|titel|titre|título|titulo)\s*[:：]\s*(.+?)\s*$',
+          caseSensitive: false)
+      .firstMatch(lines[i]);
+  if (m == null) return ('', raw);
+  var t = m.group(1)!
+      .replaceAll(RegExp(r'[*#_]+'), '')
+      .replaceAll(RegExp('^["“”«»\'‘’]+|["“”«»\'‘’]+\$'), '')
+      .trim();
+  final rest = lines.sublist(i + 1).join('\n').trim();
+  if (t.isEmpty || rest.isEmpty) return ('', raw);
+  if (t.length > 120) t = t.substring(0, 120).trim();
+  return (t, rest);
+}
+
 /// تشخیصِ سادته‌ی زبانِ متن از روی خطِ نوشتاری.
 String _detectLang(String text, String fallback) =>
     detectTextLang(text, fallback);
@@ -1050,12 +1074,13 @@ class _StoryTabState extends ConsumerState<StoryTab> {
       {bool progressive = false,
       String preNote = '',
       bool? aiFirst,
-      bool autoSave = false}) {
+      bool autoSave = false,
+      String title = ''}) {
     if (aiFirst != null) _readAiFirst = aiFirst; // null = ویرایشِ متنِ فعلی؛ همان حالتِ قبلی
     // متنِ بلند (مثلاً کتابِ ۴۰۰ صفحه‌ای) در isolateِ جدا آماده می‌شود تا UI قفل نشود
     if (!progressive && raw.length >= _kLongTextChars) {
-      unawaited(
-          _importLongForReading(raw, preNote: preNote, autoSave: autoSave));
+      unawaited(_importLongForReading(raw,
+          preNote: preNote, autoSave: autoSave, title: title));
       return;
     }
     var sentences = _splitSentences(raw);
@@ -1088,7 +1113,9 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     }
     final story = SavedStory(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
-      title: sentences.first.split(RegExp(r'\s+')).take(6).join(' '),
+      title: title.isNotEmpty
+          ? title
+          : sentences.first.split(RegExp(r'\s+')).take(6).join(' '),
       text: paras.join('\n\n'),
       langCode: lang,
       level: _detectCefr(raw),
@@ -1103,7 +1130,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
   /// نسخه‌ی ناهمگامِ متنِ بلند: شکستن به جمله/پاراگراف، تشخیصِ زبان و سطح
   /// همه در یک isolate انجام می‌شود؛ ترد اصلی فقط نتیجه را می‌گیرد.
   Future<void> _importLongForReading(String raw,
-      {String preNote = '', bool autoSave = false}) async {
+      {String preNote = '', bool autoSave = false, String title = ''}) async {
     final fallback = _activeLang(ref.read(languageSelectionProvider).targets);
     if (mounted) {
       setState(() {
@@ -1137,7 +1164,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     }
     final story = SavedStory(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
-      title: (r['title'] ?? '').toString(),
+      title: title.isNotEmpty ? title : (r['title'] ?? '').toString(),
       text: paras.join('\n\n'),
       langCode: (r['lang'] ?? fallback).toString(),
       level: (r['level'] ?? 'B1').toString(),
@@ -1463,10 +1490,17 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     if (!mounted) return;
     setState(() => _importError = '');
     _importSource = 'text';
+    // 🏷 اگر متنِ پیست‌شده با «عنوان: ...» شروع شده، همان اسمِ داستان است و داخلِ متن نمی‌ماند
+    final split = splitPastedTitle(raw);
+    final pastedTitle = split.$1;
+    raw = split.$2;
     final capped = !ProStatus.isPro && raw.length > kFreeImportChars;
     if (capped) raw = _freeCut(raw);
     _importForReading(raw,
-        aiFirst: true, autoSave: true, preNote: capped ? _freeCutNote : '');
+        aiFirst: true,
+        autoSave: true,
+        preNote: capped ? _freeCutNote : '',
+        title: pastedTitle);
     _pasteCtrl.clear();
     setState(() => _showPaste = false);
   }
