@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/app_prefs_provider.dart';
 import '../constants/topic_images.dart';
 import '../theme/app_theme_colors.dart';
+import '../topic_art/topic_art.dart';
 import '../utils/num_format.dart';
 
 /// ارتفاعِ هر ردیف در نمای «ردیفی» (mainAxisExtent شبکه‌ی تک‌ستونه).
@@ -55,7 +56,11 @@ class TopicRowCard extends ConsumerWidget {
     this.progressColor = const Color(0xFF3F9B72),
     this.badge,
     this.imageAsset,
+    this.artKey,
   });
+
+  /// کلیدِ موضوع برای تصویرِ AI (null = فقط [imageAsset])
+  final String? artKey;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -71,7 +76,15 @@ class TopicRowCard extends ConsumerWidget {
               decoration: decoration,
               child: Row(
                 children: [
-                  if (imageAsset != null)
+                  if (imageAsset != null && artKey != null)
+                    TopicArtImage(
+                      artKey: artKey!,
+                      asset: imageAsset!,
+                      size: 58 * k,
+                      fallbackIcon: icon,
+                      fallbackColor: iconColor,
+                    )
+                  else if (imageAsset != null)
                     TopicImage(
                       asset: imageAsset!,
                       size: 58 * k,

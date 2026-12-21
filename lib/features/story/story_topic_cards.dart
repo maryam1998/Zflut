@@ -7,6 +7,7 @@ import '../../core/providers/card_view_provider.dart';
 import '../../core/providers/read_ids_provider.dart';
 import '../../core/story/long_text_prep.dart';
 import '../../core/theme/app_theme_colors.dart';
+import '../../core/topic_art/topic_art.dart';
 import '../../core/usage/pro_i18n.dart';
 import '../../core/utils/num_format.dart';
 import '../../core/widgets/card_view_toggle.dart';
@@ -265,6 +266,9 @@ class TopicCardGrid extends ConsumerWidget {
                     ? storyTopicImageFor(k)
                     : (scope == 'grammar' ? grammarTopicImageFor(k) : null));
             final color = Color(data.color);
+            // 🎨 تصویرِ AI فقط برای کارت‌های داستان‌ساز (ویدیو/داستان/متن)
+            final artKey =
+                scope == 'story' && !isAll && topicArtEligible(k) ? k : null;
             final isRead = !isAll && ticked.contains(cardId(k));
             final sentences = items.fold<int>(0, (n, e) => n + e.sentences);
             final done = items.where((e) => seen.contains(e.id)).length;
@@ -302,6 +306,7 @@ class TopicCardGrid extends ConsumerWidget {
               return TopicRowCard(
                 decoration: deco,
                 imageAsset: img,
+                artKey: artKey,
                 icon: icon,
                 iconColor: iconColor,
                 iconBg: iconBg,
@@ -324,7 +329,15 @@ class TopicCardGrid extends ConsumerWidget {
                       decoration: deco,
                       child: Column(
                         children: [
-                          if (img != null)
+                          if (img != null && artKey != null)
+                            TopicArtImage(
+                              artKey: artKey,
+                              asset: img,
+                              size: 56,
+                              fallbackIcon: icon,
+                              fallbackColor: iconColor,
+                            )
+                          else if (img != null)
                             TopicImage(
                               asset: img,
                               size: 56,

@@ -157,6 +157,10 @@ crons = ["0 3 * * SUN"]
 [ai]
 binding = "AI"
 
+# 🎨 تبدیلِ تصویرِ کارت‌های موضوعی به WebP (پلنِ رایگان: ۵۰۰۰ تبدیل در ماه). حذفش = ذخیره‌ی فرمتِ اصلی.
+[images]
+binding = "IMAGES"
+
 # API keys are NOT set here — set them as secrets instead (see README.md
 # and DEPLOY.md), so they never end up in git or the dashboard's
 # plain-text vars. Set each one you actually have with:
