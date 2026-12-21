@@ -593,8 +593,12 @@ export async function handleCommunity(request, env, url, cors) {
 
       const vis = j.visibility === "private" ? "private" : "public";
       const existing = await env.TR_DB.prepare(
-        "SELECT id, status, author FROM community_items WHERE owner = ? AND client_id = ?"
+        "SELECT id, kind, status, author FROM community_items WHERE owner = ? AND client_id = ?"
       ).bind(me, clientId).first();
+      // 🔒 انتشار و ویرایشِ داستان فقط توسطِ مدیر (تغییرِ kind روی داستانِ موجود هم ممنوع است)
+      if (!admin && (kind === "story" || (existing && existing.kind === "story"))) {
+        return jr({ error: "forbidden", code: "not_allowed" }, 403, cors);
+      }
 
       if (!existing) {
         // 🔁 تشخیصِ تکراری: شروعِ متنِ داستان با یکی از داستان‌های موجود (هر کاربری) یکی باشد
@@ -684,9 +688,13 @@ export async function handleCommunity(request, env, url, cors) {
       const cid = clean(j.client_id, 80);
       if (!id && !cid) return jr({ error: "bad request" }, 400, cors);
       const r = id
-        ? await env.TR_DB.prepare("SELECT id, status FROM community_items WHERE id = ? AND owner = ?").bind(id, me).first()
-        : await env.TR_DB.prepare("SELECT id, status FROM community_items WHERE client_id = ? AND owner = ?").bind(cid, me).first();
+        ? await env.TR_DB.prepare("SELECT id, kind, visibility, status FROM community_items WHERE id = ? AND owner = ?").bind(id, me).first()
+        : await env.TR_DB.prepare("SELECT id, kind, visibility, status FROM community_items WHERE client_id = ? AND owner = ?").bind(cid, me).first();
       if (!r) return jr({ error: "not found", code: "not_found" }, 404, cors);
+      // 🔒 داستانِ عمومی را فقط مدیر تغییر/حذف می‌کند؛ هیچ کاربرِ دیگری داستان را عمومی نمی‌کند
+      if (!admin && r.kind === "story" && (r.visibility === "public" || (path === "visibility" && j.visibility === "public"))) {
+        return jr({ error: "forbidden", code: "not_allowed" }, 403, cors);
+      }
       if (path === "delete") {
         await env.TR_DB.batch([
           env.TR_DB.prepare("DELETE FROM community_items WHERE id = ?").bind(r.id),

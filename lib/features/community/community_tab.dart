@@ -1101,28 +1101,34 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
                         ),
                       ),
                     if (_card.mine) ...[
-                      const SizedBox(width: 6),
-                      Expanded(
-                        flex: 9,
-                        child: OutlinedButton.icon(
-                          onPressed: _busy || _card.hidden ? null : _toggleVisibility,
-                          style: outStyle,
-                          icon: Icon(_card.isPublic ? Icons.lock_outline : Icons.public, size: 15),
-                          label: lbl(_card.isPublic
-                              ? ct(context, 'خصوصی کردن', 'Make private')
-                              : ct(context, 'عمومی کردن', 'Make public')),
+                      // داستان: عمومی/خصوصی فقط برای مدیر
+                      if (_admin || _card.kind != 'story') ...[
+                        const SizedBox(width: 6),
+                        Expanded(
+                          flex: 9,
+                          child: OutlinedButton.icon(
+                            onPressed: _busy || _card.hidden ? null : _toggleVisibility,
+                            style: outStyle,
+                            icon: Icon(_card.isPublic ? Icons.lock_outline : Icons.public, size: 15),
+                            label: lbl(_card.isPublic
+                                ? ct(context, 'خصوصی کردن', 'Make private')
+                                : ct(context, 'عمومی کردن', 'Make public')),
+                          ),
                         ),
-                      ),
-                      const SizedBox(width: 6),
-                      Expanded(
-                        flex: 8,
-                        child: OutlinedButton.icon(
-                          onPressed: _busy ? null : _unshare,
-                          style: outStyle,
-                          icon: Icon(Icons.link_off, size: 15, color: c.rose),
-                          label: lbl(ct(context, 'لغوِ انتشار', 'Unshare'), color: c.rose),
+                      ],
+                      // داستانِ عمومی را فقط مدیر حذف می‌کند
+                      if (_admin || _card.kind != 'story' || !_card.isPublic) ...[
+                        const SizedBox(width: 6),
+                        Expanded(
+                          flex: 8,
+                          child: OutlinedButton.icon(
+                            onPressed: _busy ? null : _unshare,
+                            style: outStyle,
+                            icon: Icon(Icons.link_off, size: 15, color: c.rose),
+                            label: lbl(ct(context, 'لغوِ انتشار', 'Unshare'), color: c.rose),
+                          ),
                         ),
-                      ),
+                      ],
                     ] else ...[
                       const SizedBox(width: 6),
                       Expanded(

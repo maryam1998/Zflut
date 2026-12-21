@@ -453,20 +453,19 @@ class _VideoShareButtonState extends ConsumerState<VideoShareButton> {
   @override
   void initState() {
     super.initState();
-    if (_isVideo || _isText || (_isStory && !ProStatus.isPro)) _check();
+    if (_isVideo || _isText || _isStory) _check();
   }
 
   Future<void> _check() async {
-    final ok = await ShareGate.adminAllowed();
+    // داستان: فقط مدیر
+    final ok = _isStory ? await CommunityApi.isAdmin() : await ShareGate.adminAllowed();
     if (mounted && ok != _allowed) setState(() => _allowed = ok);
   }
 
   @override
   Widget build(BuildContext context) {
-    final pro = ref.watch(isProProvider);
     if (!_isVideo && !_isText && !_isStory) return const SizedBox.shrink();
-    final allowed = (_isStory && pro) || _allowed;
-    if (!allowed) return const SizedBox.shrink();
+    if (!_allowed) return const SizedBox.shrink();
     final c = context.appColors;
     final kindKey = _isVideo ? 'video' : (_isText ? 'text' : 'story');
     final done = CommunityShare.isPublished(ref, '$kindKey:${widget.story.id}');

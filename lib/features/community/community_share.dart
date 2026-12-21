@@ -84,7 +84,7 @@ class CommunityShare {
   /// 📖 اشتراکِ داستانِ AI (فقط Pro/VIP و مدیر) — با تأییدِ خودِ کاربر.
   static Future<void> shareStory(BuildContext context, WidgetRef ref, SavedStory s) async {
     if (ShareGuard.communityKind(s) != 'story') return;
-    if (!await canShareContent()) return; // برای بقیه هیچ اتفاقی نمی‌افتد
+    if (!await CommunityApi.isAdmin()) return; // داستان: فقط مدیر
     if (!context.mounted) return;
     final clientId = 'story:${s.id}';
     if (isPublished(ref, clientId)) {
