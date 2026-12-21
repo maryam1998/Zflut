@@ -57,6 +57,10 @@ tr.click{cursor:pointer}tr.click:hover{background:rgba(199,154,44,.1)}
 svg text{fill:var(--mut);font-size:10px}
 .pager{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:10px}
 @media (max-width:820px){nav{position:fixed;inset:0 0 0 auto;z-index:20;transform:translateX(100%);transition:.2s;width:78%;max-width:280px}nav.open{transform:none}.menu{display:inline-block}}
+/* مرحله ۳: فهرست‌ها در موبایل به‌صورت کارت */
+@media (max-width:600px){.t3 table,.t3 tbody,.t3 tr,.t3 td{display:block}.t3 tr:first-child{display:none}
+.t3 tr{border-bottom:1px solid var(--line);padding:8px 0}.t3 td{display:flex;justify-content:space-between;gap:10px;border:0;padding:2px 0;white-space:normal;overflow-wrap:anywhere}
+.t3 td[data-l]::before{content:attr(data-l);color:var(--mut);flex:none}}
 </style>
 </head>
 <body>
@@ -356,8 +360,8 @@ function view3(d){
     var c=com?[esc(r.title),esc(r.author||r.email||r.owner),esc(fdate(r.created)),esc(r.lang||"—"),esc(r.level||"—"),esc(r.kind),esc(pub(r)),n(r.views),n(r.saves),n(r.reports)]
       :cur==="words"?['<span dir="ltr">'+esc(r.en)+'</span>',esc(r.fa||"—"),esc(r.level),esc(r.category||"—"),esc(r.list)]
       :['<span dir="ltr">'+esc(r.title)+'</span>',esc(r.levels.join("، ")),esc(r.kind),n(r.scenarios),r.sentences==null?"—":n(r.sentences)];
-    return '<tr class="click" data-i3="'+i+'">'+c.map(function(x){return '<td>'+x+'</td>'}).join("")+'</tr>'});
-  return h+'<div class="card"><div>'+n(d.total)+' مورد · صفحه '+n(d.page)+'</div>'+tbl(head,rows,"موردی نیست")+
+    return '<tr class="click" data-i3="'+i+'">'+c.map(function(x,j){return '<td data-l="'+head[j]+'">'+x+'</td>'}).join("")+'</tr>'});
+  return h+'<div class="card"><div>'+n(d.total)+' مورد · صفحه '+n(d.page)+'</div><div class="t3">'+tbl(head,rows,"موردی نیست")+'</div>'+
     '<div class="pager"><button class="btn sec sm" data-c3="-1"'+(d.page<=1?" disabled":"")+'>قبلی</button><button class="btn sec sm" data-c3="1"'+(d.page*d.size>=d.total?" disabled":"")+'>بعدی</button></div></div>';
 }
 function pub(r){return (r.visibility==="public"?"عمومی":r.visibility)+" · "+r.status+(r.admin_hidden?" · پنهان‌شده":"")}

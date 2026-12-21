@@ -1,4 +1,6 @@
 // مرحله ۳ پنل: داستان‌ها، محتوای اشتراکی، لغات، مکالمات. فقط SELECT.
+import { FREE_WORDS } from "./admin_free_words.js";
+
 const SIZE = 30;
 const all = async (env, sql, ...a) => {
   try { return { rows: (await env.TR_DB.prepare(sql).bind(...a).all()).results || [] }; }
@@ -54,28 +56,39 @@ async function cached(env, key, build) {
   return c[key].v;
 }
 
-async function loadWords(env) {
-  const out = [], missing = [];
-  const a = await all(env, "SELECT list, data FROM paid_words ORDER BY list, chunk");
-  if (a.err) missing.push("paid_words");
-  for (const r of a.rows) for (const w of json(r.data) || []) out.push({ ...w, list: r.list });
-  const b = await all(env, "SELECT key, data FROM paid_blob ORDER BY key, chunk");
-  if (b.err) missing.push("paid_blob");
-  const blobs = {};
-  for (const r of b.rows) blobs[r.key] = (blobs[r.key] || "") + r.data;
-  for (const [key, text] of Object.entries(blobs)) {
-    if (!/^primary-[a-c][12]$/.test(key)) continue; // بقیه تمرین‌اند، نه لغت
-    for (const t of json(text)?.topics || []) for (const w of t.words || []) out.push({ ...w, list: key, category: w.category || t.fa || t.en });
-  }
-  return { out, missing };
+// لغات: فیلتر و صفحه‌بندی داخل D1 انجام می‌شود (json_each)؛ Worker فقط ۳۰ ردیف را parse می‌کند.
+async function wordSource(env) {
+  const t = await all(env, "SELECT name FROM sqlite_master WHERE type = 'table' AND name IN ('paid_words','paid_blob')");
+  const have = new Set(t.rows.map((r) => r.name));
+  const parts = [`SELECT json_extract(j.value,'$.list') AS list, j.value AS v, json_extract(j.value,'$.category') AS category FROM json_each(?1) j`];
+  if (have.has("paid_words")) parts.push(`SELECT p.list, j.value, json_extract(j.value,'$.category') FROM paid_words p, json_each(CASE WHEN json_valid(p.data) THEN p.data ELSE '[]' END) j`);
+  if (have.has("paid_blob")) parts.push(`SELECT b.key, j.value, COALESCE(json_extract(j.value,'$.category'), json_extract(t.value,'$.fa'), json_extract(t.value,'$.en'))
+    FROM (SELECT key, group_concat(data,'') AS data FROM (SELECT key, data FROM paid_blob WHERE key GLOB 'primary-[a-c][12]' ORDER BY key, chunk) GROUP BY key) b,
+    json_each(CASE WHEN json_valid(b.data) THEN b.data ELSE '{}' END, '$.topics') t, json_each(t.value, '$.words') j`);
+  return { cte: `WITH w AS (${parts.join(" UNION ALL ")}) `, missing: ["paid_words", "paid_blob"].filter((n) => !have.has(n)) };
 }
 
 export async function words(env, url) {
-  const { out, missing } = await cached(env, "words", () => loadWords(env));
+  const { cte, missing } = await wordSource(env);
   const q = P(url, "q"), list = P(url, "list"), cat = P(url, "category"), level = P(url, "level");
-  const inList = out.filter((w) => !list || w.list === list);
-  const f = inList.filter((w) => (!cat || w.category === cat) && (!level || w.level === level) && has(q, w.en, w.fa));
-  return { missing, lists: uniq(out.map((w) => w.list)), categories: uniq(inList.map((w) => w.category)), levels: uniq(out.map((w) => w.level)), ...page(url, f) };
+  const p = Math.max(1, parseInt(P(url, "page"), 10) || 1);
+  // instr به‌جای LIKE: D1 الگوی LIKE بلندتر از ۵۰ بایت را نمی‌پذیرد
+  const where = ` FROM w WHERE (?2 = '' OR list = ?2) AND (?3 = '' OR category = ?3) AND (?4 = '' OR json_extract(v,'$.level') = ?4)
+    AND (?5 = '' OR instr(lower(json_extract(v,'$.en')), lower(?5)) > 0 OR instr(lower(json_extract(v,'$.fa')), lower(?5)) > 0)`;
+  const args = [FREE_WORDS, list, cat, level, q];
+  const found = await all(env, cte + "SELECT list, v, category" + where + " ORDER BY list, json_extract(v,'$.id') LIMIT ?6 OFFSET ?7", ...args, SIZE, (p - 1) * SIZE);
+  if (found.err) return { available: false, reason: "خواندن لغات ممکن نشد" };
+  const count = await all(env, cte + "SELECT COUNT(*) AS n" + where, ...args);
+  const col = async (sql, ...a) => (await all(env, cte + sql, FREE_WORDS, ...a)).rows.map((r) => r.x).filter(Boolean).sort();
+  const facets = await cached(env, "words", async () => ({
+    lists: await col("SELECT DISTINCT list AS x FROM w"),
+    levels: await col("SELECT DISTINCT json_extract(v,'$.level') AS x FROM w"),
+  }));
+  const categories = await cached(env, "cat:" + list, () => col("SELECT DISTINCT category AS x FROM w WHERE (?2 = '' OR list = ?2)", list));
+  return {
+    missing, ...facets, categories, page: p, size: SIZE, total: count.rows[0]?.n || 0,
+    rows: found.rows.map((r) => ({ ...json(r.v), list: r.list, category: r.category })),
+  };
 }
 
 const sentences = (d) => (d?.scenarios || []).reduce((n, s) => n + (s.speakerA?.length || 0) + (s.speakerB?.length || 0), 0);
