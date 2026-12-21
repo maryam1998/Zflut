@@ -318,3 +318,6 @@ form{margin:10px 0}input,select,button{padding:5px 8px;font:inherit}a{color:#1a5
     return plain("error: " + String(e), 500);
   }
 }
+
+/** برای پنلِ مدیریت: ساختنِ جدول‌های AI در صورتِ نبودن */
+export async function ensureMetricsTables(env) { await ensure(env); }

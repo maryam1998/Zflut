@@ -15,6 +15,7 @@ import { recordUsage, handleAdminReport, handleAdminCredits } from "./metrics.js
 import { beginAi } from "./load.js";
 import { handleTrShare } from "./trshare.js";
 import { handleEvents, logServerEvent } from "./events.js";
+import { handleAdmin } from "./admin_api.js";
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -60,6 +61,11 @@ export default {
           ar: hfTtsConfigStatus(env, "ar"),
         },
       });
+    }
+
+    // 🛠 پنلِ مدیریتِ All Ling One Admin: صفحه‌ی /admin و API در /admin/api/* (ورودِ مدیر با کوکیِ امن؛ جدا از /api/*)
+    if (url.pathname === "/admin" || url.pathname === "/admin/" || url.pathname.startsWith("/admin/api/")) {
+      return handleAdmin(request, env, url);
     }
 
     // 📊 پنلِ گزارشِ مصرفِ AI (با ADMIN_KEY؛ جدا از /api/*)
