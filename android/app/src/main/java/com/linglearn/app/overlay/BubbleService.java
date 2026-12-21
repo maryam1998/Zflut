@@ -5629,6 +5629,20 @@ public class BubbleService extends Service {
         return extractText(resp);
     }
 
+    /** ✍️ ترجمه‌ی پاسخِ خودِ کاربر (ذره‌بین): زنجیره‌ی Groq ← DeepSeek؛ پیامِ خصوصی در کشِ سرور نمی‌ماند (noCache). */
+    static String aiReplyStatic(String text, String from, List<String> tgts) throws Exception {
+        String fr = LANG_NAMES.containsKey(from) ? LANG_NAMES.get(from) : "";
+        String prompt = "Translate the following " + fr + " chat message into several languages. "
+                + "Keep its tone. " + multiTail(tgts) + "\n\nText: " + text;
+        JSONObject body = new JSONObject();
+        body.put(GENERATE_PROMPT_KEY, prompt);
+        body.put("chain", "reply");
+        body.put("noCache", true);
+        String resp = postBytes(HTTP_FAST, 1, WORKER_BASE + GENERATE_PATH,
+                "application/json; charset=utf-8", body.toString().getBytes(StandardCharsets.UTF_8));
+        return extractText(resp);
+    }
+
     /** ترجمه‌ی مستقیمِ AI برای ذره‌بین (وقتی سرویس‌های رایگان جواب ندادند). */
     static String aiTranslateStatic(String text, String from, String tgt) throws Exception {
         String to = LANG_NAMES.containsKey(tgt) ? LANG_NAMES.get(tgt) : tgt;

@@ -826,6 +826,7 @@ public class MagnifierService extends Service {
             String t = prefs().getString("target", "fa");
             if (t != null && !t.isEmpty()) out.add(t);
         }
+        out.remove(src);                       // زبانِ خودِ متن دوباره نشان داده نشود
         if (out.isEmpty()) {
             // هیچ زبانِ مقصدی (غیر از زبانِ خودِ متن) نمانده → زبانِ رابطِ اپ، وگرنه انگلیسی
             String ui = prefs().getString("uiLang", null);
@@ -1653,7 +1654,7 @@ public class MagnifierService extends Service {
 
     private final class IconText extends TextView {
         private static final int I_PLAY = 4, I_STOP = 6, I_REPLAY = 8, I_DROP = 10,
-                I_SPEAKER = 14, I_DOC = 15, I_CLOSE = 16, I_PAUSE = 3, I_PIN = 11, I_TRASH = 12, I_REFRESH = 13, I_CHAT = 17, I_PLUS = 18, I_SEND = 19;
+                I_SPEAKER = 14, I_DOC = 15, I_CLOSE = 16, I_PAUSE = 3, I_PIN = 11, I_TRASH = 12, I_REFRESH = 13, I_CHAT = 17, I_PLUS = 18, I_COPY = 19;
         private int icon;
         private String suffix;
         private float iconDp = 18f;
@@ -1695,7 +1696,7 @@ public class MagnifierService extends Service {
                 case "\uD83D\uDCCC": return I_PIN;
                 case "\uD83D\uDDD1": return I_TRASH;
                 case "+": return I_PLUS;
-                case "\u27A4": return I_SEND;
+                case "\u29C9": return I_COPY;
                 case "\u21BB": return I_REFRESH;
                 case "\uD83D\uDCAC": return I_CHAT;
                 default: return 0;
@@ -1782,9 +1783,11 @@ public class MagnifierService extends Service {
                     p.moveTo(12f, 5f); p.lineTo(12f, 19f);
                     p.moveTo(5f, 12f); p.lineTo(19f, 12f);
                     break;
-                case I_SEND:
-                    p.moveTo(4f, 5f); p.lineTo(20f, 12f); p.lineTo(4f, 19f); p.lineTo(7f, 12f); p.close();
-                    p.moveTo(7f, 12f); p.lineTo(20f, 12f);
+                case I_COPY:
+                    r.set(9f, 9f, 19f, 20f);
+                    p.addRoundRect(r, 2f, 2f, Path.Direction.CW);
+                    p.moveTo(15f, 5f); p.lineTo(7f, 5f);
+                    p.quadTo(5f, 5f, 5f, 7f); p.lineTo(5f, 16f);
                     break;
                 case I_REFRESH:
                     r.set(5f, 5f, 19f, 19f);
@@ -2071,16 +2074,17 @@ public class MagnifierService extends Service {
 
     private void toggleOpacityRow() { toggleRow(opacityRow); }
 
-    // ───────── ➕ نوشتنِ پاسخ: تایپ ← ترجمه‌ی زنده ← ارسال به چتِ زیرین ─────────
+    // ───────── ➕ نوشتنِ پاسخ: تایپ ← ترجمه‌ی زنده ← کپی ─────────
     // ترجمه‌ی پیامِ خصوصیِ کاربر هیچ‌وقت در کشِ مشترک (SharedTr) ذخیره نمی‌شود.
-    private static final long COMPOSE_DEBOUNCE_MS = 600;
+    private static final long COMPOSE_DEBOUNCE_MS = 900;
     private LinearLayout composeBox;
     private EditText composeInput;
     private TextView composeOut, composeLang;
+    private LinearLayout composeMain, composeExtra;   // کادرِ زبانِ ذره‌بین · بقیه‌ی زبان‌ها (بیرون از کادر)
     private String composeTo = "en", composeDraft = "";
     private String composeSrcText = "", composeResult = "";   // آخرین متنی که ترجمه شد و ترجمه‌اش
     private int composeSeq = 0;
-    private boolean composeSendWaiting = false;
+    private boolean composeCopyWaiting = false;
     private final Runnable composeRun = () -> translateCompose();
 
     private void openCompose() {
@@ -2124,12 +2128,24 @@ public class MagnifierService extends Service {
         top.addView(x);
         composeBox.addView(top);
 
-        composeOut = txt("", Color.WHITE, 14);
-        composeOut.setPadding(dp(4), 0, dp(4), dp(4));
+        composeMain = new LinearLayout(this);
+        composeMain.setOrientation(LinearLayout.VERTICAL);
+        composeMain.setPadding(dp(8), dp(5), dp(8), dp(5));
+        GradientDrawable mbg = new GradientDrawable();
+        mbg.setCornerRadius(dp(10));
+        mbg.setColor(Color.parseColor("#14FFFFFF"));
+        mbg.setStroke(dp(1), Color.parseColor("#66C9A227"));
+        composeMain.setBackground(mbg);
+        composeOut = txt("", Color.WHITE, 15);
         composeOut.setMaxLines(4);
         composeOut.setMovementMethod(new android.text.method.ScrollingMovementMethod());
-        composeOut.setVisibility(View.GONE);
-        composeBox.addView(composeOut, matchWrap(0));
+        composeMain.addView(composeOut, matchWrap(0));
+        composeMain.setVisibility(View.GONE);
+        composeBox.addView(composeMain, matchWrap(0));
+
+        composeExtra = new LinearLayout(this);
+        composeExtra.setOrientation(LinearLayout.VERTICAL);
+        composeBox.addView(composeExtra, matchWrap(2));
 
         LinearLayout line = new LinearLayout(this);
         line.setOrientation(LinearLayout.HORIZONTAL);
@@ -2157,10 +2173,10 @@ public class MagnifierService extends Service {
             }
         });
         line.addView(composeInput, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        TextView send = headBtn("\u27A4", v -> sendCompose());
-        send.setTextColor(COLOR_GOLD);
-        send.setContentDescription(msg("ارسال", "Send"));
-        line.addView(send);
+        TextView copy = headBtn("\u29C9", v -> copyCompose());
+        copy.setTextColor(COLOR_GOLD);
+        copy.setContentDescription(msg("کپیِ ترجمه", "Copy translation"));
+        line.addView(copy);
         composeBox.addView(line, matchWrap(0));
 
         WindowManager.LayoutParams lp = new WindowManager.LayoutParams(
@@ -2189,12 +2205,13 @@ public class MagnifierService extends Service {
     private void closeCompose() {
         main.removeCallbacks(composeRun);
         composeSeq++;
-        composeSendWaiting = false;
+        composeCopyWaiting = false;
         composeSrcText = ""; composeResult = "";
         if (composeBox != null) {
             try { wm.removeViewImmediate(composeBox); } catch (Exception ignored) {}
         }
         composeBox = null; composeInput = null; composeOut = null; composeLang = null;
+        composeMain = null; composeExtra = null;
     }
 
     private void paintComposeLang() {
@@ -2214,7 +2231,7 @@ public class MagnifierService extends Service {
     private void scheduleCompose(long delay) {
         main.removeCallbacks(composeRun);
         composeSeq++;                       // ترجمه‌ی در راهِ متنِ قبلی دیگر نشان داده نشود
-        composeSendWaiting = false;
+        composeCopyWaiting = false;
         main.postDelayed(composeRun, delay);
     }
 
@@ -2223,74 +2240,100 @@ public class MagnifierService extends Service {
         if (composeInput == null) return;
         final String text = composeInput.getText().toString().trim();
         final int my = ++composeSeq;
+        composeExtra.removeAllViews();
         if (text.isEmpty()) {
             composeSrcText = ""; composeResult = "";
-            composeOut.setVisibility(View.GONE);
+            composeMain.setVisibility(View.GONE);
             return;
         }
         final String to = composeTo;
+        final ArrayList<String> picked = pickedTargets();
         final String saved = sourceLang();
         composeOut.setText("\u2026");
-        composeOut.setVisibility(View.VISIBLE);
-        bg(() -> {
-            String from = arabicScriptLang(text, saved);
-            if (from == null) from = LangDetect.detect(text);
-            if (from == null || from.isEmpty()) from = "auto";
-            String out = null;
-            if (from.equals(to)) out = text;
-            else {
-                try { out = cleanAiOut(BubbleService.aiTranslateStatic(text, from, to)); } catch (Throwable ignored) {}
-                if (out == null || out.trim().isEmpty() || LiveTranslator.isReasoningLeak(out)) {
-                    try { out = FreeTranslator.translate(http, text, from, to); } catch (Throwable ignored) { out = null; }
-                }
+        composeMain.setVisibility(View.VISIBLE);
+        aiPool.execute(() -> {
+            String det = arabicScriptLang(text, saved);
+            if (det == null) det = LangDetect.detect(text);
+            final String from = det == null || det.isEmpty() ? "auto" : det;
+            // زبانِ ذره‌بین (داخلِ کادر) + بقیه‌ی زبان‌های انتخابی؛ هر زبان فقط یک بار، زبانِ تایپ‌شده هیچ‌وقت
+            final ArrayList<String> want = new ArrayList<>();
+            want.add(to);
+            for (String t : picked) if (!want.contains(t) && !t.equals(from)) want.add(t);
+            final ArrayList<String> ask = new ArrayList<>(want);
+            ask.remove(from);
+            java.util.Map<String, String> ai = new java.util.HashMap<>();
+            if (!ask.isEmpty()) {
+                try { ai = LiveTranslator.parseMulti(BubbleService.aiReplyStatic(text, from, ask), ask, text, from); }
+                catch (Throwable ignored) {}          // Groq و DeepSeek جواب ندادند → MLKit ← رایگان
             }
-            final String res = out == null ? "" : out.trim();
-            main.post(() -> {
-                if (my != composeSeq || composeOut == null) return;
-                if (res.isEmpty()) {
-                    composeSendWaiting = false;
-                    composeOut.setText(msg("ترجمه نشد؛ اینترنت را بررسی کن و دوباره ارسال را بزن",
-                            "Translation failed; check your connection and press send again"));
-                    return;
+            final ArrayList<String[]> rows = new ArrayList<>();
+            for (String lang : want) {
+                String out = lang.equals(from) ? text : ai.get(lang);
+                if (out == null || out.trim().isEmpty()) {
+                    try { out = FreeTranslator.translate(http, text, from, lang); }   // اول MLKit، بعد رایگانِ آنلاین
+                    catch (Throwable ignored) { out = ""; }
                 }
-                composeSrcText = text; composeResult = res;
-                composeOut.setText(res);
-                if (composeSendWaiting) { composeSendWaiting = false; deliver(res); }
-            });
+                rows.add(new String[]{lang, out == null ? "" : out.trim()});
+            }
+            main.post(() -> showCompose(my, text, rows));
         });
     }
 
-    private void sendCompose() {
+    private void showCompose(int my, String text, List<String[]> rows) {
+        if (my != composeSeq || composeOut == null) return;
+        final String res = rows.get(0)[1];
+        composeExtra.removeAllViews();
+        for (int i = 1; i < rows.size(); i++) {
+            final String lang = rows.get(i)[0], t = rows.get(i)[1];
+            if (t.isEmpty()) continue;
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            TextView code = txt(lang.toUpperCase(Locale.ROOT), COLOR_GOLD, 11);
+            code.setPadding(dp(4), 0, dp(8), 0);
+            row.addView(code);
+            TextView v = txt(t, Color.parseColor("#D5D9EA"), 13);
+            v.setMaxLines(2);
+            row.addView(v, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            TextView c = headBtn("\u29C9", x -> copyText(t));
+            ((IconText) c).setIconDp(15f);
+            c.setMinHeight(dp(30));
+            row.addView(c);
+            composeExtra.addView(row, matchWrap(0));
+        }
+        if (res.isEmpty()) {
+            composeCopyWaiting = false;
+            composeOut.setText(msg("ترجمه نشد؛ اینترنت را بررسی کن و دوباره کپی را بزن",
+                    "Translation failed; check your connection and press copy again"));
+            return;
+        }
+        composeSrcText = text; composeResult = res;
+        composeOut.setText(res);
+        if (composeCopyWaiting) { composeCopyWaiting = false; copyText(res); }
+    }
+
+    private void copyCompose() {
         if (composeInput == null) return;
         String text = composeInput.getText().toString().trim();
         if (text.isEmpty()) return;
-        if (text.equals(composeSrcText) && !composeResult.isEmpty()) { deliver(composeResult); return; }
-        translateCompose();                 // هنوز ترجمه‌ی همین متن آماده نیست → بعد از آماده‌شدن فرستاده می‌شود
-        composeSendWaiting = true;
+        if (text.equals(composeSrcText) && !composeResult.isEmpty()) { copyText(composeResult); return; }
+        translateCompose();                 // ترجمه هنوز آماده نیست → به‌محضِ آماده‌شدن کپی می‌شود
+        composeCopyWaiting = true;
     }
 
-    /** کادر بسته می‌شود تا فوکوس به چت برگردد؛ اگر سرویسِ دسترسی‌پذیری روشن باشد می‌نویسد و می‌فرستد، وگرنه کپی. */
-    private void deliver(final String out) {
-        closeCompose();
-        composeDraft = "";
-        main.postDelayed(() -> {
-            if (!SpeedAccessibilityService.typeAndSend(this, out, r -> {
-                if (r == SpeedAccessibilityService.SENT) return;
-                if (r == SpeedAccessibilityService.TYPED) {
-                    toast(msg("متن در چت نوشته شد؛ دکمه‌ی ارسال را بزن", "Text is in the chat box; press send"));
-                } else copyForPaste(out);
-            })) copyForPaste(out);
-        }, 450);
-    }
-
-    private void copyForPaste(String out) {
+    /** کپی و بستنِ کادر تا کادرِ چت در دسترس باشد. */
+    private void copyText(String out) {
         try {
             ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
             cm.setPrimaryClip(ClipData.newPlainText("translation", out));
-            toast(msg("ترجمه کپی شد؛ در کادرِ چت «چسباندن» را بزن", "Translation copied; paste it into the chat"));
         } catch (Throwable e) {
             toast(msg("کپی نشد", "Could not copy"));
+            return;
         }
+        closeCompose();
+        composeDraft = "";
+        toast(msg("کپی شد؛ در کادرِ چت «چسباندن» را بزن", "Copied; paste it into the chat"));
     }
 
     /** 💬 «گفتگو درباره‌ی این متن»: متنِ خوانده‌شده‌ی ذره‌بین را به اپ می‌دهد تا در تب Talk با AI گفتگو شود. */

@@ -320,7 +320,9 @@ export default {
         // باشد همان AI_PROVIDER قبلی استفاده می‌شود (رفتارِ فعلی بدونِ تغییر).
         // 🪙 امتیازِ ماهانه تمام شده؟ (gate.degraded) → بی‌صدا فقط مدل‌های رایگان؛ بدونِ هیچ پیامی برای کاربر
         const feat = featureOf(request, url);
-        const chain = gate.degraded ? getFreeChainFor(env, feat) : getProviderChainFor(env, feat);
+        // ✍️ پاسخِ ذره‌بین: اول Groq، بعد DeepSeek (MLKit و مترجمِ رایگان در خودِ اپ‌اند)
+        const chain = gate.degraded ? getFreeChainFor(env, feat)
+          : body.chain === "reply" ? ["groq", "deepseek"] : getProviderChainFor(env, feat);
         const errors = [];
         // سقفِ زمانِ هر پرووایدر: یکی که کند/بی‌صدا شد، کلِ درخواست را معطل نکند و
         // زنجیره سریع برود سراغِ بعدی. متنِ کوتاه ≈ ۵ ثانیه؛ متنِ بلند (داستان) بیشتر.
