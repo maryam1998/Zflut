@@ -481,35 +481,25 @@ class CommunityApi {
         : <CommunityCard>[]);
   }
 
-  // ⚡ کشِ متنِ کاملِ هر مورد روی گوشی: تا ۷ روز دوباره از سرور گرفته نمی‌شود.
+  // ⚡ کشِ متنِ کاملِ هر مورد روی گوشی: دائمی؛ دوباره از سرور گرفته نمی‌شود.
   static const String _kItemPref = 'zflut-comm-item-v1:';
   static const String _kItemKeys = 'zflut-comm-item-keys-v1';
-  static const int _kItemKeep = 30;
-  static const int _kItemMaxChars = 60000;
-  static const Duration _kItemTtl = Duration(days: 7);
+  static const int _kItemKeep = 200;
+  static const int _kItemMaxChars = 200000;
 
   static Future<CommunityResult<CommunityItem>> item(String id) async {
     final key = '$_kItemPref$_uid:$id';
-    Map<String, dynamic>? cached;
-    var fresh = false;
     try {
       final p = await SharedPreferences.getInstance();
       final raw = p.getString(key);
       if (raw != null) {
         final v = jsonDecode(raw) as Map<String, dynamic>;
-        cached = Map<String, dynamic>.from(v['i'] as Map);
-        fresh = DateTime.now().millisecondsSinceEpoch - (v['t'] as int) < _kItemTtl.inMilliseconds;
+        return CommunityResult.ok(_parseItem(Map<String, dynamic>.from(v['i'] as Map)));
       }
     } catch (_) {}
-    if (cached != null && fresh) return CommunityResult.ok(_parseItem(cached));
 
     final r = await _call('GET', '/item', query: {'id': id});
-    if (!r.ok) {
-      // اتصال برقرار نشد → همان نسخه‌ی قدیمیِ ذخیره‌شده
-      if (cached != null && r.error == 'network') return CommunityResult.ok(_parseItem(cached));
-      if (r.error == 'not_found') await _dropItems(id);
-      return CommunityResult.fail(r.error);
-    }
+    if (!r.ok) return CommunityResult.fail(r.error);
     final it = r.data!['item'];
     if (it is! Map) return const CommunityResult.fail('bad_response');
     final m = Map<String, dynamic>.from(it);
@@ -519,7 +509,7 @@ class CommunityApi {
 
   static Future<void> _storeItem(String key, Map<String, dynamic> m) async {
     try {
-      final raw = jsonEncode({'t': DateTime.now().millisecondsSinceEpoch, 'i': m});
+      final raw = jsonEncode({'i': m});
       if (raw.length > _kItemMaxChars) return;
       final p = await SharedPreferences.getInstance();
       final keys = (p.getStringList(_kItemKeys) ?? <String>[]).where((k) => k != key).toList()..add(key);
