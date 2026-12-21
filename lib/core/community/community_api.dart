@@ -299,6 +299,11 @@ class CommunityApi {
       if (res.statusCode == 200) {
         // ✍️ هر نوشتنِ موفق (انتشار/حذف/سنجاق/…): کش‌های فهرست کهنه حساب می‌شوند
         if (method != 'GET' && path != '/save') {
+          // تغییرِ محتوا → کشِ همان مورد (اگر id معلوم نباشد همه) باطل شود
+          if (path != '/report' && path != '/admin_order') {
+            final changed = (body?['id'] ?? map['id'] ?? '').toString();
+            await _dropItems(changed);
+          }
           mutations++;
           _gets.clear(); // پاسخ‌های درحالِ‌راهِ قبل از نوشتن دیگر مبنا نیستند
           _listMem.clear();
@@ -476,14 +481,69 @@ class CommunityApi {
         : <CommunityCard>[]);
   }
 
+  // ⚡ کشِ متنِ کاملِ هر مورد روی گوشی: تا ۷ روز دوباره از سرور گرفته نمی‌شود.
+  static const String _kItemPref = 'zflut-comm-item-v1:';
+  static const String _kItemKeys = 'zflut-comm-item-keys-v1';
+  static const int _kItemKeep = 30;
+  static const int _kItemMaxChars = 60000;
+  static const Duration _kItemTtl = Duration(days: 7);
+
   static Future<CommunityResult<CommunityItem>> item(String id) async {
+    final key = '$_kItemPref$_uid:$id';
+    Map<String, dynamic>? cached;
+    var fresh = false;
+    try {
+      final p = await SharedPreferences.getInstance();
+      final raw = p.getString(key);
+      if (raw != null) {
+        final v = jsonDecode(raw) as Map<String, dynamic>;
+        cached = Map<String, dynamic>.from(v['i'] as Map);
+        fresh = DateTime.now().millisecondsSinceEpoch - (v['t'] as int) < _kItemTtl.inMilliseconds;
+      }
+    } catch (_) {}
+    if (cached != null && fresh) return CommunityResult.ok(_parseItem(cached));
+
     final r = await _call('GET', '/item', query: {'id': id});
-    if (!r.ok) return CommunityResult.fail(r.error);
+    if (!r.ok) {
+      // اتصال برقرار نشد → همان نسخه‌ی قدیمیِ ذخیره‌شده
+      if (cached != null && r.error == 'network') return CommunityResult.ok(_parseItem(cached));
+      if (r.error == 'not_found') await _dropItems(id);
+      return CommunityResult.fail(r.error);
+    }
     final it = r.data!['item'];
     if (it is! Map) return const CommunityResult.fail('bad_response');
     final m = Map<String, dynamic>.from(it);
+    await _storeItem(key, m);
+    return CommunityResult.ok(_parseItem(m));
+  }
+
+  static Future<void> _storeItem(String key, Map<String, dynamic> m) async {
+    try {
+      final raw = jsonEncode({'t': DateTime.now().millisecondsSinceEpoch, 'i': m});
+      if (raw.length > _kItemMaxChars) return;
+      final p = await SharedPreferences.getInstance();
+      final keys = (p.getStringList(_kItemKeys) ?? <String>[]).where((k) => k != key).toList()..add(key);
+      while (keys.length > _kItemKeep) {
+        await p.remove(keys.removeAt(0));
+      }
+      await p.setString(key, raw);
+      await p.setStringList(_kItemKeys, keys);
+    } catch (_) {}
+  }
+
+  /// حذفِ کشِ یک مورد؛ با id خالی همه‌ی موردها.
+  static Future<void> _dropItems(String id) async {
+    try {
+      final p = await SharedPreferences.getInstance();
+      for (final k in p.getStringList(_kItemKeys) ?? <String>[]) {
+        if (id.isEmpty || k.endsWith(':$id')) await p.remove(k);
+      }
+    } catch (_) {}
+  }
+
+  static CommunityItem _parseItem(Map<String, dynamic> m) {
     final body = m['body'] is Map ? Map<String, dynamic>.from(m['body'] as Map) : <String, dynamic>{};
-    return CommunityResult.ok(CommunityItem(CommunityCard.fromJson(m), body));
+    return CommunityItem(CommunityCard.fromJson(m), body);
   }
 
   /// انتشار (یا به‌روزرسانیِ) یک محتوا. نتیجه: {id, visibility, status}.
