@@ -96,6 +96,10 @@ function skuPrices(env) {
   }
 }
 
+// ترجمه فقط در «گزارش مصرف هوش مصنوعی» می‌آید، نه در رتبه‌بندیِ محبوبیت.
+// other = درخواستِ /api/generate بدونِ X-Feature (عمدتاً ترجمه/بازبینی)؛ امکانِ قابل‌مشاهده برای کاربر نیست.
+const NOT_POPULAR = " AND feature NOT IN ('translate','other')";
+
 // ───────────── Overview ─────────────
 async function overview(env, url) {
   const r = range(url);
@@ -120,7 +124,7 @@ async function overview(env, url) {
   const started = await one(env, "SELECT v FROM usage_meta WHERE k = 'events_started'");
   const activeRange = await one(env, "SELECT COUNT(DISTINCT user_id) AS n, COALESCE(SUM(n),0) AS uses FROM usage_user_daily WHERE day >= ?1 AND day <= ?2", [r.from, r.to]);
   const series = await q(env, "SELECT day, COUNT(DISTINCT user_id) AS users, SUM(n) AS uses FROM usage_user_daily WHERE day >= ?1 AND day <= ?2 GROUP BY day ORDER BY day", [r.from, r.to]);
-  const top = await q(env, "SELECT feature, SUM(n) AS uses, COUNT(DISTINCT user_id) AS users FROM usage_user_daily WHERE day >= ?1 AND day <= ?2 GROUP BY feature ORDER BY uses DESC LIMIT 6", [r.from, r.to]);
+  const top = await q(env, "SELECT feature, SUM(n) AS uses, COUNT(DISTINCT user_id) AS users FROM usage_user_daily WHERE day >= ?1 AND day <= ?2" + NOT_POPULAR + " GROUP BY feature ORDER BY uses DESC LIMIT 6", [r.from, r.to]);
 
   const ai = await one(env,
     "SELECT COUNT(*) AS requests, COALESCE(SUM(1-ok),0) AS failed, COALESCE(SUM(cached),0) AS cached, " +
@@ -217,7 +221,7 @@ async function popularity(env, url) {
   await ensureEventTables(env).catch(() => {});
   const r = range(url);
   const kind = url.searchParams.get("kind") || "all";
-  const KC = kindClause(kind);
+  const KC = NOT_POPULAR + kindClause(kind);
   const started = await one(env, "SELECT v FROM usage_meta WHERE k = 'events_started'");
   const rows = await q(env, `SELECT feature, SUM(n) AS uses, SUM(ok_n) AS ok_uses, COUNT(DISTINCT user_id) AS users FROM usage_user_daily WHERE day >= ?1 AND day <= ?2${KC} GROUP BY feature ORDER BY uses DESC`, [r.from, r.to]);
   const total = rows.rows.reduce((s, x) => s + Number(x.uses), 0);
@@ -484,10 +488,15 @@ export async function handleAdminApi(request, env, url) {
     if (path === "popularity/detail") return jr(await popularityDetail(env, url));
     const CONTENT = { stories: ["tab_story", "story"], shared: ["tab_community"], words: ["tab_words", "tab_vocab_in_use", "tab_slang"], conversations: ["tab_conversations"] };
     if (Object.hasOwn(CONTENT, path)) {
+      const extra = {};
+      if (path === "conversations") {
+        await ensureMetricsTables(env).catch(() => {});
+        extra.ai_sessions = await content.aiSessions(env, range(url));
+      }
       const d = path === "words" ? await content.wordStats(env)
         : path === "conversations" ? await content.convStats(env)
         : await content.community(env, url, (await emailMapOf(env)).map, path === "stories");
-      return jr({ ...d, usage: await content.usage(env, range(url), CONTENT[path]) });
+      return jr({ ...d, ...extra, usage: await content.usage(env, range(url), CONTENT[path]) });
     }
     if (path === "shared/item") {
       const d = await content.communityItem(env, url, (await emailMapOf(env)).map);
