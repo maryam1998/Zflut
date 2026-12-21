@@ -482,11 +482,15 @@ export async function handleAdminApi(request, env, url) {
     if (path === "credits") return jr(await creditsList(env, url));
     if (path === "popularity") return jr(await popularity(env, url));
     if (path === "popularity/detail") return jr(await popularityDetail(env, url));
-    if (path === "stories" || path === "shared") return jr(await content.community(env, url, (await emailMapOf(env)).map, path === "stories"));
-    if (path === "words") return jr(await content.words(env, url));
-    if (path === "conversations") return jr(await content.conversations(env, url));
-    if (path === "shared/item" || path === "conversations/item") {
-      const d = path === "shared/item" ? await content.communityItem(env, url, (await emailMapOf(env)).map) : await content.conversation(env, url);
+    const CONTENT = { stories: ["tab_story", "story"], shared: ["tab_community"], words: ["tab_words", "tab_vocab_in_use", "tab_slang"], conversations: ["tab_conversations"] };
+    if (Object.hasOwn(CONTENT, path)) {
+      const d = path === "words" ? await content.wordStats(env)
+        : path === "conversations" ? await content.convStats(env)
+        : await content.community(env, url, (await emailMapOf(env)).map, path === "stories");
+      return jr({ ...d, usage: await content.usage(env, range(url), CONTENT[path]) });
+    }
+    if (path === "shared/item") {
+      const d = await content.communityItem(env, url, (await emailMapOf(env)).map);
       if (!d.error) await audit(env, admin.email, "view_content", url.searchParams.get("id") || "", request);
       return jr(d, d.error ? 404 : 200);
     }
