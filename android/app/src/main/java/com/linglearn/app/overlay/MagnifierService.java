@@ -6,6 +6,8 @@ import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.app.Service;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -33,6 +35,9 @@ import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
 import android.provider.Settings;
+import android.text.Editable;
+import android.text.InputType;
+import android.text.TextWatcher;
 import android.text.Layout;
 import android.text.Spannable;
 import android.text.SpannableString;
@@ -42,8 +47,12 @@ import android.text.TextUtils;
 import android.util.DisplayMetrics;
 import android.util.Log;
 import android.util.TypedValue;
+import android.widget.EditText;
 import android.view.Display;
 import android.view.Gravity;
+import android.view.ContextThemeWrapper;
+import android.view.KeyEvent;
+import android.view.inputmethod.InputMethodManager;
 import android.view.HapticFeedbackConstants;
 import android.view.MotionEvent;
 import android.view.View;
@@ -258,6 +267,7 @@ public class MagnifierService extends Service {
         running = false;
         main.removeCallbacksAndMessages(null);
         if (dockAnim != null) dockAnim.cancel();
+        closeCompose();
         clearSelection();
         hideHilite();
         try { if (closeView != null) wm.removeViewImmediate(closeView); } catch (Exception ignored) {}
@@ -287,6 +297,7 @@ public class MagnifierService extends Service {
         try {
             DisplayMetrics dm = realMetrics();
             if (dm.widthPixels == capW && dm.heightPixels == capH) return;
+            closeCompose();
             clearSelection();
             synchronized (frameLock) {
                 if (lastImage != null) { try { lastImage.close(); } catch (Exception ignored) {} lastImage = null; }
@@ -1642,7 +1653,7 @@ public class MagnifierService extends Service {
 
     private final class IconText extends TextView {
         private static final int I_PLAY = 4, I_STOP = 6, I_REPLAY = 8, I_DROP = 10,
-                I_SPEAKER = 14, I_DOC = 15, I_CLOSE = 16, I_PAUSE = 3, I_PIN = 11, I_TRASH = 12, I_REFRESH = 13, I_CHAT = 17;
+                I_SPEAKER = 14, I_DOC = 15, I_CLOSE = 16, I_PAUSE = 3, I_PIN = 11, I_TRASH = 12, I_REFRESH = 13, I_CHAT = 17, I_PLUS = 18, I_SEND = 19;
         private int icon;
         private String suffix;
         private float iconDp = 18f;
@@ -1683,6 +1694,8 @@ public class MagnifierService extends Service {
                 case "\u2715": return I_CLOSE;
                 case "\uD83D\uDCCC": return I_PIN;
                 case "\uD83D\uDDD1": return I_TRASH;
+                case "+": return I_PLUS;
+                case "\u27A4": return I_SEND;
                 case "\u21BB": return I_REFRESH;
                 case "\uD83D\uDCAC": return I_CHAT;
                 default: return 0;
@@ -1764,6 +1777,14 @@ public class MagnifierService extends Service {
                     p.moveTo(6.5f, 7f); p.lineTo(7.5f, 19f); p.lineTo(16.5f, 19f); p.lineTo(17.5f, 7f);
                     p.moveTo(10f, 10.5f); p.lineTo(10f, 16f);
                     p.moveTo(14f, 10.5f); p.lineTo(14f, 16f);
+                    break;
+                case I_PLUS:
+                    p.moveTo(12f, 5f); p.lineTo(12f, 19f);
+                    p.moveTo(5f, 12f); p.lineTo(19f, 12f);
+                    break;
+                case I_SEND:
+                    p.moveTo(4f, 5f); p.lineTo(20f, 12f); p.lineTo(4f, 19f); p.lineTo(7f, 12f); p.close();
+                    p.moveTo(7f, 12f); p.lineTo(20f, 12f);
                     break;
                 case I_REFRESH:
                     r.set(5f, 5f, 19f, 19f);
@@ -1994,6 +2015,16 @@ public class MagnifierService extends Service {
         pinRow.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         pinRow.setGravity(Gravity.CENTER_VERTICAL);
         pinRow.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
+        TextView tvCompose = new IconText(this);
+        tvCompose.setText("+");
+        tvCompose.setTextColor(Color.WHITE);
+        tvCompose.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        tvCompose.setGravity(Gravity.CENTER);
+        tvCompose.setPadding(dp(8), dp(3), dp(8), dp(3));
+        tvCompose.setAlpha(0.8f);
+        tvCompose.setContentDescription(msg("نوشتن و ترجمه‌ی پاسخ", "Write a translated reply"));
+        tvCompose.setOnClickListener(v -> openCompose());
+        pinRow.addView(tvCompose);
         TextView tvClear = new IconText(this);
         tvClear.setText("\uD83D\uDDD1");
         tvClear.setTextColor(Color.WHITE);
@@ -2039,6 +2070,228 @@ public class MagnifierService extends Service {
     }
 
     private void toggleOpacityRow() { toggleRow(opacityRow); }
+
+    // ───────── ➕ نوشتنِ پاسخ: تایپ ← ترجمه‌ی زنده ← ارسال به چتِ زیرین ─────────
+    // ترجمه‌ی پیامِ خصوصیِ کاربر هیچ‌وقت در کشِ مشترک (SharedTr) ذخیره نمی‌شود.
+    private static final long COMPOSE_DEBOUNCE_MS = 600;
+    private LinearLayout composeBox;
+    private EditText composeInput;
+    private TextView composeOut, composeLang;
+    private String composeTo = "en", composeDraft = "";
+    private String composeSrcText = "", composeResult = "";   // آخرین متنی که ترجمه شد و ترجمه‌اش
+    private int composeSeq = 0;
+    private boolean composeSendWaiting = false;
+    private final Runnable composeRun = () -> translateCompose();
+
+    private void openCompose() {
+        final String screenLang = selSrc;
+        clearSelection();
+        closeCompose();
+        composeTo = screenLang;                               // پیش‌فرض: زبانِ متنی که روی صفحه خوانده شد
+        final Context themed = new ContextThemeWrapper(this, android.R.style.Theme_DeviceDefault);
+
+        composeBox = new LinearLayout(this) {
+            @Override public boolean dispatchKeyEvent(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.KEYCODE_BACK) {
+                    if (e.getAction() == KeyEvent.ACTION_UP) closeCompose();
+                    return true;
+                }
+                return super.dispatchKeyEvent(e);
+            }
+        };
+        composeBox.setOrientation(LinearLayout.VERTICAL);
+        composeBox.setPadding(dp(10), dp(4), dp(8), dp(6));
+        GradientDrawable bg = new GradientDrawable();
+        bg.setCornerRadius(dp(14));
+        bg.setColor(0xF2000000 | panelRgb());
+        bg.setStroke(dp(1), Color.parseColor("#66C9A227"));
+        composeBox.setBackground(bg);
+
+        LinearLayout top = new LinearLayout(this);
+        top.setOrientation(LinearLayout.HORIZONTAL);
+        top.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        composeLang = txt("", COLOR_GOLD, 11);
+        composeLang.setTypeface(Typeface.DEFAULT_BOLD);
+        composeLang.setPadding(dp(4), dp(6), dp(12), dp(6));
+        composeLang.setContentDescription(msg("زبانِ ترجمه — برای تغییر بزنید", "Translate to — tap to change"));
+        composeLang.setOnClickListener(v -> cycleComposeLang());
+        top.addView(composeLang);
+        top.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
+        TextView x = headBtn("\u2715", v -> closeCompose());
+        ((IconText) x).setIconDp(13f);
+        x.setMinHeight(dp(28));
+        top.addView(x);
+        composeBox.addView(top);
+
+        composeOut = txt("", Color.WHITE, 14);
+        composeOut.setPadding(dp(4), 0, dp(4), dp(4));
+        composeOut.setMaxLines(4);
+        composeOut.setMovementMethod(new android.text.method.ScrollingMovementMethod());
+        composeOut.setVisibility(View.GONE);
+        composeBox.addView(composeOut, matchWrap(0));
+
+        LinearLayout line = new LinearLayout(this);
+        line.setOrientation(LinearLayout.HORIZONTAL);
+        line.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        line.setGravity(Gravity.CENTER_VERTICAL);
+        composeInput = new EditText(themed);
+        composeInput.setHint(msg("پیامت را بنویس…", "Type your message…"));
+        composeInput.setTextColor(Color.WHITE);
+        composeInput.setHintTextColor(Color.parseColor("#8F98B8"));
+        composeInput.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+        composeInput.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
+        composeInput.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE
+                | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        composeInput.setMaxLines(3);
+        composeInput.setBackground(null);
+        composeInput.setPadding(dp(4), dp(6), dp(4), dp(6));
+        composeInput.setText(composeDraft);
+        composeInput.setSelection(composeInput.length());
+        composeInput.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
+            @Override public void onTextChanged(CharSequence s, int a, int b, int c) {}
+            @Override public void afterTextChanged(Editable s) {
+                composeDraft = s.toString();
+                scheduleCompose(COMPOSE_DEBOUNCE_MS);
+            }
+        });
+        line.addView(composeInput, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        TextView send = headBtn("\u27A4", v -> sendCompose());
+        send.setTextColor(COLOR_GOLD);
+        send.setContentDescription(msg("ارسال", "Send"));
+        line.addView(send);
+        composeBox.addView(line, matchWrap(0));
+
+        WindowManager.LayoutParams lp = new WindowManager.LayoutParams(
+                Math.min(capW - dp(16), dp(560)), ViewGroup.LayoutParams.WRAP_CONTENT,
+                WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+                WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,     // فوکوس‌پذیر (کیبورد)، بقیه‌ی صفحه لمس‌پذیر
+                PixelFormat.TRANSLUCENT);
+        lp.gravity = Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
+        lp.y = dp(8);
+        lp.softInputMode = WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
+                | WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE;
+        try { wm.addView(composeBox, lp); }
+        catch (Exception e) { composeBox = null; toast(msg("باز نشد", "Could not open")); return; }
+
+        paintComposeLang();
+        final EditText in = composeInput;
+        in.requestFocus();
+        main.postDelayed(() -> {
+            if (in != composeInput) return;
+            InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (imm != null) imm.showSoftInput(in, InputMethodManager.SHOW_IMPLICIT);
+        }, 200);
+        if (!composeDraft.trim().isEmpty()) scheduleCompose(0);
+    }
+
+    private void closeCompose() {
+        main.removeCallbacks(composeRun);
+        composeSeq++;
+        composeSendWaiting = false;
+        composeSrcText = ""; composeResult = "";
+        if (composeBox != null) {
+            try { wm.removeViewImmediate(composeBox); } catch (Exception ignored) {}
+        }
+        composeBox = null; composeInput = null; composeOut = null; composeLang = null;
+    }
+
+    private void paintComposeLang() {
+        if (composeLang != null) composeLang.setText("\u2192 " + composeTo.toUpperCase(Locale.ROOT) + " \u25BE");
+    }
+
+    /** ضربه روی «→ EN»: بینِ زبانِ متنِ صفحه و زبان‌های انتخابیِ کاربر می‌چرخد. */
+    private void cycleComposeLang() {
+        ArrayList<String> list = pickedTargets();
+        if (!list.contains(selSrc)) list.add(0, selSrc);
+        composeTo = list.get((list.indexOf(composeTo) + 1) % list.size());
+        composeSrcText = ""; composeResult = "";
+        paintComposeLang();
+        scheduleCompose(0);
+    }
+
+    private void scheduleCompose(long delay) {
+        main.removeCallbacks(composeRun);
+        composeSeq++;                       // ترجمه‌ی در راهِ متنِ قبلی دیگر نشان داده نشود
+        composeSendWaiting = false;
+        main.postDelayed(composeRun, delay);
+    }
+
+    private void translateCompose() {
+        main.removeCallbacks(composeRun);
+        if (composeInput == null) return;
+        final String text = composeInput.getText().toString().trim();
+        final int my = ++composeSeq;
+        if (text.isEmpty()) {
+            composeSrcText = ""; composeResult = "";
+            composeOut.setVisibility(View.GONE);
+            return;
+        }
+        final String to = composeTo;
+        final String saved = sourceLang();
+        composeOut.setText("\u2026");
+        composeOut.setVisibility(View.VISIBLE);
+        bg(() -> {
+            String from = arabicScriptLang(text, saved);
+            if (from == null) from = LangDetect.detect(text);
+            if (from == null || from.isEmpty()) from = "auto";
+            String out = null;
+            if (from.equals(to)) out = text;
+            else {
+                try { out = cleanAiOut(BubbleService.aiTranslateStatic(text, from, to)); } catch (Throwable ignored) {}
+                if (out == null || out.trim().isEmpty() || LiveTranslator.isReasoningLeak(out)) {
+                    try { out = FreeTranslator.translate(http, text, from, to); } catch (Throwable ignored) { out = null; }
+                }
+            }
+            final String res = out == null ? "" : out.trim();
+            main.post(() -> {
+                if (my != composeSeq || composeOut == null) return;
+                if (res.isEmpty()) {
+                    composeSendWaiting = false;
+                    composeOut.setText(msg("ترجمه نشد؛ اینترنت را بررسی کن و دوباره ارسال را بزن",
+                            "Translation failed; check your connection and press send again"));
+                    return;
+                }
+                composeSrcText = text; composeResult = res;
+                composeOut.setText(res);
+                if (composeSendWaiting) { composeSendWaiting = false; deliver(res); }
+            });
+        });
+    }
+
+    private void sendCompose() {
+        if (composeInput == null) return;
+        String text = composeInput.getText().toString().trim();
+        if (text.isEmpty()) return;
+        if (text.equals(composeSrcText) && !composeResult.isEmpty()) { deliver(composeResult); return; }
+        translateCompose();                 // هنوز ترجمه‌ی همین متن آماده نیست → بعد از آماده‌شدن فرستاده می‌شود
+        composeSendWaiting = true;
+    }
+
+    /** کادر بسته می‌شود تا فوکوس به چت برگردد؛ اگر سرویسِ دسترسی‌پذیری روشن باشد می‌نویسد و می‌فرستد، وگرنه کپی. */
+    private void deliver(final String out) {
+        closeCompose();
+        composeDraft = "";
+        main.postDelayed(() -> {
+            if (!SpeedAccessibilityService.typeAndSend(this, out, r -> {
+                if (r == SpeedAccessibilityService.SENT) return;
+                if (r == SpeedAccessibilityService.TYPED) {
+                    toast(msg("متن در چت نوشته شد؛ دکمه‌ی ارسال را بزن", "Text is in the chat box; press send"));
+                } else copyForPaste(out);
+            })) copyForPaste(out);
+        }, 450);
+    }
+
+    private void copyForPaste(String out) {
+        try {
+            ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+            cm.setPrimaryClip(ClipData.newPlainText("translation", out));
+            toast(msg("ترجمه کپی شد؛ در کادرِ چت «چسباندن» را بزن", "Translation copied; paste it into the chat"));
+        } catch (Throwable e) {
+            toast(msg("کپی نشد", "Could not copy"));
+        }
+    }
 
     /** 💬 «گفتگو درباره‌ی این متن»: متنِ خوانده‌شده‌ی ذره‌بین را به اپ می‌دهد تا در تب Talk با AI گفتگو شود. */
     private void openChat() {

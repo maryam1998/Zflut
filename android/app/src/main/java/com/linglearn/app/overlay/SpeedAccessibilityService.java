@@ -149,6 +149,84 @@ public class SpeedAccessibilityService extends AccessibilityService {
         }
     }
 
+    // ───────── ✍️ نوشتن و ارسالِ پاسخِ ترجمه‌شده (فقط وقتی کاربر در ذره‌بین «ارسال» را بزند) ─────────
+
+    public static final int FAILED = 0, TYPED = 1, SENT = 2;
+    public interface Typed { void onTyped(int result); }
+
+    private static final String[] SEND_WORDS = {"send", "ارسال", "إرسال", "enviar", "envoyer", "senden", "invia", "отправить", "gönder"};
+
+    /** false = سرویس وصل نیست. متن در کادرِ پیامِ برنامه‌ی روبه‌رو نوشته و دکمه‌ی ارسالش زده می‌شود. */
+    public static boolean typeAndSend(Context ctx, String text, Typed cb) {
+        SpeedAccessibilityService s = inst;
+        if (s == null) return false;
+        String pkg = null;
+        try {
+            AccessibilityNodeInfo root = s.getRootInActiveWindow();
+            AccessibilityNodeInfo box = root == null ? null : findInput(root, new int[]{2500});
+            if (box == null || root.getPackageName() == null) return false;
+            pkg = root.getPackageName().toString();
+            if (pkg.equals(ctx.getPackageName())) return false;
+            CharSequence old = box.getText();
+            boolean empty = old == null || old.length() == 0 || box.isShowingHintText();
+            android.os.Bundle b = new android.os.Bundle();
+            // پیش‌نویسِ قبلیِ کاربر در چت حفظ می‌شود و خودکار فرستاده نمی‌شود
+            b.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, empty ? text : old + " " + text);
+            if (!box.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, b)) return false;
+            if (!empty) { s.h.post(() -> cb.onTyped(TYPED)); return true; }
+        } catch (Throwable e) {
+            return false;
+        }
+        final String app = pkg;
+        // دکمه‌ی ارسال در بیشترِ چت‌ها بعد از نوشته‌شدنِ متن ظاهر می‌شود
+        s.h.postDelayed(() -> {
+            boolean sent = false;
+            try {
+                AccessibilityNodeInfo root = s.getRootInActiveWindow();
+                if (root != null && root.getPackageName() != null && app.contentEquals(root.getPackageName())) {
+                    AccessibilityNodeInfo btn = findSend(root, new int[]{2500});
+                    if (btn != null) sent = btn.performAction(AccessibilityNodeInfo.ACTION_CLICK);
+                }
+            } catch (Throwable ignored) {}
+            cb.onTyped(sent ? SENT : TYPED);
+        }, 500);
+        return true;
+    }
+
+    /** کادرِ متنِ دیده‌شده (رمز نه)؛ اگر چند تا بود، پایین‌ترینشان (کادرِ پیام). */
+    private static AccessibilityNodeInfo findInput(AccessibilityNodeInfo n, int[] budget) {
+        if (n == null || budget[0]-- <= 0) return null;
+        AccessibilityNodeInfo best = n.isEditable() && n.isVisibleToUser() && !n.isPassword() ? n : null;
+        for (int i = 0; i < n.getChildCount(); i++) {
+            AccessibilityNodeInfo c = findInput(n.getChild(i), budget);
+            if (c != null && (best == null || top(c) > top(best))) best = c;
+        }
+        return best;
+    }
+
+    private static int top(AccessibilityNodeInfo n) {
+        Rect r = new Rect();
+        n.getBoundsInScreen(r);
+        return r.top;
+    }
+
+    /** فقط دکمه‌ای که برچسبش دقیقاً «ارسال/Send» است (نه مثلاً «ارسالِ عکس»). */
+    private static AccessibilityNodeInfo findSend(AccessibilityNodeInfo n, int[] budget) {
+        if (n == null || budget[0]-- <= 0) return null;
+        if (n.isVisibleToUser() && n.isClickable() && n.isEnabled() && !n.isEditable()) {
+            CharSequence d = n.getContentDescription() != null ? n.getContentDescription() : n.getText();
+            String label = d == null ? "" : d.toString().trim().toLowerCase(Locale.ROOT);
+            String id = n.getViewIdResourceName();
+            for (String w : SEND_WORDS) if (label.equals(w)) return n;
+            if (id != null && (id.endsWith(":id/send") || id.endsWith("/send_button") || id.endsWith("composer_button_send"))) return n;
+        }
+        for (int i = 0; i < n.getChildCount(); i++) {
+            AccessibilityNodeInfo r = findSend(n.getChild(i), budget);
+            if (r != null) return r;
+        }
+        return null;
+    }
+
     // ───────── lifecycle ─────────
 
     @Override protected void onServiceConnected() { inst = this; }
