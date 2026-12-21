@@ -16,6 +16,7 @@ import '../../core/native/native_bridge.dart';
 import '../../core/providers/reader_providers.dart';
 import '../../core/providers/story_library_provider.dart';
 import '../../core/theme/app_theme_colors.dart';
+import '../../core/utils/html_entities.dart';
 import '../../core/utils/youtube_stats.dart';
 import '../tabs/_hope_panel.dart';
 import '../tabs/grammar_topic.dart' show kGrammarCards, grammarCardInfo;
@@ -907,6 +908,12 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
     if (mounted) Navigator.of(context).pop();
   }
 
+  Widget _aiBox(AppThemeColorsExt c, String md) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        decoration: BoxDecoration(color: c.goldSoft, borderRadius: BorderRadius.circular(10)),
+        child: MiniMarkdown(text: decodeHtmlEntities(md), code: _card.lang.isEmpty ? null : _card.lang),
+      );
+
   Widget _body(AppThemeColorsExt c) {
     final it = _item!;
     final b = it.body;
@@ -964,13 +971,15 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
             child: SelectableText((b['sentence']).toString(),
                 style: TextStyle(color: c.inkSoft, fontSize: 13, fontStyle: FontStyle.italic)),
           ),
-        MiniMarkdown(text: (b['markdown'] ?? '').toString(), code: _card.lang.isEmpty ? null : _card.lang),
+        // 🎨 همان کادرِ طلاییِ تبِ گرامر
+        _aiBox(c, (b['markdown'] ?? '').toString()),
         for (final t in thread) ...[
-          const Divider(height: 22),
+          const SizedBox(height: 10),
           Text((t['question'] ?? '').toString(),
-              style: TextStyle(color: c.inkSoft, fontSize: 12.5, fontWeight: FontWeight.w700)),
-          const SizedBox(height: 6),
-          MiniMarkdown(text: (t['answer'] ?? '').toString()),
+              textDirection: autoDir((t['question'] ?? '').toString()),
+              style: TextStyle(color: c.inkSoft, fontSize: 12, fontWeight: FontWeight.w700)),
+          const SizedBox(height: 4),
+          _aiBox(c, (t['answer'] ?? '').toString()),
         ],
       ]);
     }

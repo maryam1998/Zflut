@@ -130,6 +130,31 @@ class CommunityShare {
       ..showSnackBar(SnackBar(content: Text(text)));
   }
 
+  /// لغوِ اشتراکِ موردی که خودم منتشر کرده‌ام (از سرور حذف می‌شود؛ نسخه‌ی خودم می‌ماند).
+  static Future<void> _unshareOwn(BuildContext context, WidgetRef ref, String clientId) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        content: Text(ct(ctx, 'اشتراک لغو شود؟ (نسخه‌ی خودت در کتابخانه می‌ماند.)',
+            'Unshare this? (Your own copy stays in your library.)')),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(ct(ctx, 'انصراف', 'Cancel'))),
+          TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(ct(ctx, 'لغوِ اشتراک', 'Unshare'))),
+        ],
+      ),
+    );
+    if (ok != true || !context.mounted) return;
+    final prefs = ref.read(sharedPrefsProvider);
+    final r = await CommunityApi.delete(clientId: clientId);
+    // not_found = قبلاً از جای دیگری حذف شده؛ فقط وضعیتِ محلی پاک می‌شود
+    if (!r.ok && r.error != 'not_found') {
+      if (context.mounted) _snack(context, errorText(context, r.error));
+      return;
+    }
+    await _writePubP(prefs, _readPubP(prefs)..remove(clientId));
+    if (context.mounted) _snack(context, ct(context, 'اشتراک لغو شد.', 'Unshared.'));
+  }
+
   // ───────────── 📚 اشتراکِ گرامر ─────────────
   static Future<void> shareGrammar(BuildContext context, WidgetRef ref, GrammarNote n) async {
     if (n.id.startsWith('cm:')) return; // خودش از جامعه ذخیره شده
@@ -137,7 +162,7 @@ class CommunityShare {
     if (!context.mounted) return;
     final clientId = 'grammar:${n.id}';
     if (isPublished(ref, clientId)) {
-      _snack(context, ct(context, 'این نکته قبلاً به اشتراک گذاشته شده است.', 'This note is already shared.'));
+      await _unshareOwn(context, ref, clientId); // دوباره زدن = لغوِ اشتراک
       return;
     }
     // 🛡 بازبینیِ آفلاین (جنسی / سیاسی / توهین) — رایگان و بدونِ AI

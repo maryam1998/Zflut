@@ -314,10 +314,22 @@ class MiniMarkdown extends StatelessWidget {
           style: const TextStyle(fontStyle: FontStyle.italic),
         ));
       } else {
-        spans.add(TextSpan(
-          text: m.group(3),
-          style: TextStyle(fontFamily: 'monospace', backgroundColor: codeBg),
-        ));
+        // **bold** داخلِ `code`: ستاره‌ها نمایش داده نشوند
+        final parts = m.group(3)!.split('**');
+        final paired = parts.length.isOdd;
+        for (var i = 0; i < parts.length; i++) {
+          final t = paired ? parts[i] : m.group(3)!;
+          if (t.isNotEmpty) {
+            spans.add(TextSpan(
+              text: t,
+              style: TextStyle(
+                  fontFamily: 'monospace',
+                  backgroundColor: codeBg,
+                  fontWeight: paired && i.isOdd ? FontWeight.w800 : null),
+            ));
+          }
+          if (!paired) break;
+        }
       }
       last = m.end;
     }

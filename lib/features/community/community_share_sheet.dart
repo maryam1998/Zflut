@@ -9,9 +9,11 @@ import '../../core/community/community_api.dart';
 import '../../core/constants/level_colors.dart';
 import '../../core/models/grammar_note.dart';
 import '../../core/providers/story_library_provider.dart';
+import '../../core/storage/local_storage.dart' show sharedPrefsProvider;
 import '../../core/theme/app_theme_colors.dart';
 import '../../core/usage/pro_status.dart';
 import '../tabs/_hope_panel.dart' show autoDir;
+import '../story/share_guard.dart' show ShareGuard;
 import 'community_share.dart';
 
 /// ورودیِ برگه‌ی اشتراک.
@@ -341,23 +343,38 @@ class _GrammarShareRowState extends ConsumerState<GrammarShareRow> {
       child: Align(
         alignment: AlignmentDirectional.centerStart,
         child: done
-            ? Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-                decoration: BoxDecoration(
-                  color: c.teal.withOpacity(0.14),
-                  borderRadius: BorderRadius.circular(20),
+            ? Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                Container(
+                      padding:
+                          const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                      decoration: BoxDecoration(
+                        color: c.teal.withOpacity(0.14),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Row(mainAxisSize: MainAxisSize.min, children: [
+                        Icon(Icons.check_circle, size: 16, color: c.teal),
+                        const SizedBox(width: 6),
+                        Text(ct(context, 'به اشتراک گذاشته شد', 'Shared'),
+                            style: TextStyle(
+                                color: c.teal,
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w800)),
+                      ]),
+                    ),
+                OutlinedButton.icon(
+                  onPressed: () async {
+                    await CommunityShare.shareGrammar(context, ref, widget.note);
+                    if (mounted) setState(() {});
+                  },
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: c.rose,
+                    side: BorderSide(color: c.rose),
+                    visualDensity: VisualDensity.compact,
+                  ),
+                  icon: const Icon(Icons.link_off, size: 16),
+                  label: Text(ct(context, 'لغوِ اشتراک', 'Unshare'), style: const TextStyle(fontSize: 12.5)),
                 ),
-                child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  Icon(Icons.check_circle, size: 16, color: c.teal),
-                  const SizedBox(width: 6),
-                  Text(ct(context, 'به اشتراک گذاشته شد', 'Shared'),
-                      style: TextStyle(
-                          color: c.teal,
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.w800)),
-                ]),
-              )
+              ])
             : OutlinedButton.icon(
                 onPressed: () async {
                   await CommunityShare.shareGrammar(
@@ -485,6 +502,48 @@ class _VideoShareButtonState extends ConsumerState<VideoShareButton> {
         child: Icon(done ? Icons.public : Icons.ios_share,
             size: widget.size, color: c.gold),
       ),
+    );
+  }
+}
+
+// ───────────────────────── ⭐ رتبه‌ی AI داستان (فقط مدیر) ─────────────────────────
+/// رتبه‌ای که AI هنگامِ ساخت داده؛ برای تصمیم‌گیریِ مدیر درباره‌ی انتشار. بقیه چیزی نمی‌بینند.
+class StoryScoreBadge extends ConsumerStatefulWidget {
+  final SavedStory story;
+  const StoryScoreBadge({super.key, required this.story});
+
+  @override
+  ConsumerState<StoryScoreBadge> createState() => _StoryScoreBadgeState();
+}
+
+class _StoryScoreBadgeState extends ConsumerState<StoryScoreBadge> {
+  bool _admin = false;
+
+  @override
+  void initState() {
+    super.initState();
+    CommunityApi.isAdmin().then((v) {
+      if (mounted && v) setState(() => _admin = true);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_admin) return const SizedBox.shrink();
+    final score = ShareGuard.aiScoreOf(ref.read(sharedPrefsProvider), widget.story.id);
+    if (score == null) return const SizedBox.shrink();
+    final c = context.appColors;
+    final good = score >= 7;
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 2),
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      decoration: BoxDecoration(
+        color: good ? c.teal.withOpacity(0.16) : c.rose.withOpacity(0.16),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Text('$score/10',
+          textDirection: TextDirection.ltr,
+          style: TextStyle(color: good ? c.teal : c.rose, fontSize: 11, fontWeight: FontWeight.w800)),
     );
   }
 }
