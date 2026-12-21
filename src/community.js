@@ -167,12 +167,24 @@ function ytUrlOf(raw) {
   }
 }
 
+/** شناسه‌ی ویدیو از هر متنی (لینکِ دارای متنِ اضافه، یا ذخیره‌شده در فیلدِ text). */
+function ytIdInText(raw) {
+  const m = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^\s"\\#]*?&(?:amp;)?)?v=|shorts\/|embed\/|live\/|v\/))([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])/i.exec(String(raw || ""));
+  return m ? m[1] : "";
+}
+
+/** لینکِ استاندارد تا اپ همیشه تصویرِ بندانگشتی را بسازد؛ اگر شناسه پیدا نشد همان لینکِ قبلی. */
+function ytCardUrl(raw) {
+  const id = ytIdInText(ytUrlOf(raw)) || ytIdInText(raw);
+  return id ? "https://www.youtube.com/watch?v=" + id : ytUrlOf(raw);
+}
+
 function card(r, me, admin) {
   const preview = previewOf(r.body, r.kind);
   return {
-    ...(r.kind === "youtube" ? { url: ytUrlOf(r.body) } : {}),
+    ...(r.kind === "youtube" ? { url: ytCardUrl(r.body) } : {}),
     // 🖼 فقط «لینکِ» تصویر؛ Worker چیزی دانلود/ذخیره نمی‌کند. اپ از همین لینک می‌گیرد و روی گوشی کش می‌کند.
-    ...(r.kind === "youtube" && ytIdOf(ytUrlOf(r.body)) ? { thumb: "https://i.ytimg.com/vi/" + ytIdOf(ytUrlOf(r.body)) + "/mqdefault.jpg" } : {}),
+    ...(r.kind === "youtube" && ytIdOf(ytCardUrl(r.body)) ? { thumb: "https://i.ytimg.com/vi/" + ytIdOf(ytCardUrl(r.body)) + "/mqdefault.jpg" } : {}),
     ...(r.kind === "youtube" && r.yt_views != null ? { yt_views: r.yt_views } : {}),
     ...(r.kind === "youtube" && r.yt_likes != null ? { yt_likes: r.yt_likes } : {}),
     id: r.id, kind: r.kind, title: r.title, lang: r.lang || "", level: r.level || "", category: r.category || "",
@@ -349,7 +361,7 @@ async function attachYtStats(env, rows) {
   const byVid = new Map();
   for (const r of rows) {
     if (r.kind !== "youtube") continue;
-    const v = ytIdOf(ytUrlOf(r.body));
+    const v = ytIdOf(ytCardUrl(r.body));
     if (!v) continue;
     if (!byVid.has(v)) byVid.set(v, []);
     byVid.get(v).push(r);
@@ -513,6 +525,7 @@ export async function handleCommunity(request, env, url, cors) {
       }
       let body = {};
       try { body = JSON.parse(r.body); } catch { /* ignore */ }
+      if (r.kind === "youtube") body = { ...body, url: ytCardUrl(r.body) };
       return jr({ item: { ...card(r, me, admin), body } }, 200, cors);
     }
 
