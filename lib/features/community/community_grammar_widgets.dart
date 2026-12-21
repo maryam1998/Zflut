@@ -11,6 +11,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart' show SharedPreferences;
 
 import '../../core/community/community_api.dart';
 import '../../core/constants/level_colors.dart';
@@ -404,13 +405,190 @@ class _SuggSnap {
   final List<CommunityCard> grammar;
   final List<CommunityCard> texts;
   const _SuggSnap(this.ts, this.videos, this.stories, this.grammar, [this.texts = const []]);
+
+  _SuggSnap copyWith({int? ts, List<CommunityCard>? videos, List<CommunityCard>? stories, List<CommunityCard>? grammar}) =>
+      _SuggSnap(ts ?? this.ts, videos ?? this.videos, stories ?? this.stories, grammar ?? this.grammar, texts);
 }
 
-// ⚡ کشِ «پیشنهاد برای شما»: در حافظه + SharedPreferences (برای بازشدنِ فوریِ بعدی). تازه‌سازی بی‌صدا در پس‌زمینه.
+// ⚡ «پیشنهاد برای شما» — کشِ مشترکِ کلِ برنامه (نه وابسته به یک تب):
+//  • هر تب یک نمونه‌ی تازه از HomeSuggestions می‌سازد، پس فهرست‌ها و درخواست‌ها باید بیرونِ State باشند؛
+//    وگرنه هر جابه‌جایی بینِ تب‌ها دوباره از سرور می‌پرسید و صفحه را معطل می‌کرد.
+//  • اول آخرین فهرستِ ذخیره‌شده (حافظه ← گوشی) فوراً نشان داده می‌شود؛ تازه‌سازی بی‌صدا در پس‌زمینه است.
+//  • هر زبان‌کلید فقط یک درخواستِ هم‌زمان دارد؛ بعد از شکست ۳۰ ثانیه صبر می‌کند (شبکه‌ی ضعیف را نمی‌کوبد).
+//  • هر ردیف (ویدیو/داستان/گرامر) به‌محضِ رسیدنِ پاسخِ خودش نشان داده می‌شود؛ منتظرِ کندترین نمی‌ماند.
+//  • فقط روی گوشی ذخیره می‌شود (با پیشوندِ zflut-home-sugg- از همگام‌سازیِ ابری مستثناست).
 final Map<String, _SuggSnap> _suggMem = {};
-const String _kSuggPrefKey = 'zflut-home-sugg-v1';
-const int _kSuggFreshMs = 90 * 1000;
-int _suggMutSeen = 0; // آخرین شمارنده‌ی «نوشتن» که این کش دیده (انتشار/حذف/سنجاق → کهنه)
+const String _kSuggPrefKeyOld = 'zflut-home-sugg-v1'; // قالبِ قدیمی (فقط یک کلید) — فقط خوانده می‌شود
+const String _kSuggPrefKey = 'zflut-home-sugg-v2'; // {کلید: {t,v,s,g,x}} برای چند ترکیبِ زبان
+const int _kSuggKeep = 4;
+const int _kSuggFreshMs = 3 * 60 * 1000; // تا ۳ دقیقه بدونِ درخواستِ جدید (نوشتنِ مدیر زودتر کهنه‌اش می‌کند)
+const int _kSuggRetryMs = 30 * 1000; // بعد از شکست دوباره نپرس
+final Map<String, int> _suggMutAt = {}; // شمارنده‌ی «نوشتن» هنگامِ آخرین تازه‌سازیِ کامل
+final Map<String, int> _suggStartMut = {}; // شمارنده‌ی «نوشتن» هنگامِ شروعِ درخواستِ درحال‌اجرا
+final Map<String, int> _suggFailAt = {};
+final Map<String, Future<void>> _suggInflight = {};
+final Set<String> _suggDirty = {};
+final ValueNotifier<int> _suggTick = ValueNotifier<int>(0);
+SharedPreferences? _suggPrefs;
+bool _suggPrefsRead = false;
+int _suggAdminAskAt = 0;
+
+_SuggSnap? _suggFromJson(Map<String, dynamic> j) {
+  try {
+    List<CommunityCard> l(dynamic v) => v is List
+        ? [for (final e in v) if (e is Map) CommunityCard.fromJson(Map<String, dynamic>.from(e))]
+        : <CommunityCard>[];
+    final s = _SuggSnap((j['t'] as num?)?.toInt() ?? 0, l(j['v']), l(j['s']), l(j['g']), l(j['x']));
+    CommunityApi.seedStats(s.videos);
+    return s;
+  } catch (_) {
+    return null;
+  }
+}
+
+/// یک‌بار از گوشی می‌خواند (همزمان). قالبِ قدیمی هم برای کاربرانِ فعلی خوانده می‌شود تا اولین بازشدن هم فوری باشد.
+void _suggReadPrefsOnce() {
+  if (_suggPrefsRead) return;
+  final p = _suggPrefs;
+  if (p == null) return;
+  _suggPrefsRead = true;
+  try {
+    final raw = p.getString(_kSuggPrefKey);
+    if (raw != null && raw.isNotEmpty) {
+      final m = jsonDecode(raw) as Map<String, dynamic>;
+      for (final e in m.entries) {
+        final v = e.value;
+        if (v is! Map || _suggMem.containsKey(e.key)) continue;
+        final s = _suggFromJson(Map<String, dynamic>.from(v));
+        if (s != null) _suggMem[e.key] = s;
+      }
+    }
+    final old = p.getString(_kSuggPrefKeyOld);
+    if (old != null && old.isNotEmpty) {
+      final j = jsonDecode(old) as Map<String, dynamic>;
+      final k = j['k'];
+      if (k is String && !_suggMem.containsKey(k)) {
+        final s = _suggFromJson(j);
+        if (s != null) _suggMem[k] = s;
+      }
+    }
+  } catch (_) {}
+}
+
+void _suggSavePrefs() {
+  final p = _suggPrefs;
+  if (p == null) return;
+  try {
+    final keys = _suggMem.keys.toList()..sort((a, b) => _suggMem[b]!.ts.compareTo(_suggMem[a]!.ts));
+    p.setString(
+      _kSuggPrefKey,
+      jsonEncode({
+        for (final k in keys.take(_kSuggKeep))
+          k: {
+            't': _suggMem[k]!.ts,
+            'v': [for (final c in _suggMem[k]!.videos) c.toJson()],
+            's': [for (final c in _suggMem[k]!.stories) c.toJson()],
+            'g': [for (final c in _suggMem[k]!.grammar) c.toJson()],
+            'x': [for (final c in _suggMem[k]!.texts) c.toJson()],
+          },
+      }),
+    );
+  } catch (_) {}
+}
+
+void _suggPut(String key, _SuggSnap s) {
+  _suggMem[key] = s;
+  _suggSavePrefs();
+  _suggTick.value++;
+}
+
+bool _suggDue(String key) {
+  final s = _suggMem[key];
+  if (s == null) return true;
+  if ((_suggMutAt[key] ?? 0) != CommunityApi.mutations) return true; // انتشار/حذف/سنجاق شده
+  return DateTime.now().millisecondsSinceEpoch - s.ts > _kSuggFreshMs;
+}
+
+/// تازه‌سازیِ بی‌صدا. هرگز استثنا نمی‌دهد و صفحه را معطل نمی‌کند.
+/// [force] = بعد از نوشتنِ موفق (فقط اگر درخواستِ درحال‌اجرا قبل از آن شروع شده باشد دوباره می‌پرسد).
+Future<void> _suggRefresh(List<String> langs, String key, {bool force = false}) {
+  final running = _suggInflight[key];
+  if (running != null) {
+    if (force && _suggStartMut[key] != CommunityApi.mutations) _suggDirty.add(key);
+    return running;
+  }
+  if (!force) {
+    if (!_suggDue(key)) return Future<void>.value();
+    final fa = _suggFailAt[key];
+    if (fa != null && DateTime.now().millisecondsSinceEpoch - fa < _kSuggRetryMs) return Future<void>.value();
+  }
+  final f = _suggFetch(langs, key).whenComplete(() {
+    _suggInflight.remove(key);
+    if (_suggDirty.remove(key)) unawaited(_suggRefresh(langs, key, force: true));
+  });
+  _suggInflight[key] = f;
+  return f;
+}
+
+Future<void> _suggFetch(List<String> langs, String key) async {
+  _suggStartMut[key] = CommunityApi.mutations;
+  try {
+    // 👑 مدیر: داستان/گرامری که خودش به اشتراک گذاشته هم در صفحه‌ی اول دیده شود.
+    // وضعیتِ مدیر اگر قبلاً معلوم شده باشد از حافظه می‌آید (بدونِ انتظارِ شبکه) و بی‌صدا دوباره سنجیده می‌شود.
+    final known = CommunityApi.adminPeek();
+    final bool isAdm;
+    if (known != null) {
+      isAdm = known;
+      CommunityApi.isAdmin().then((v) {
+        if (v != known) {
+          _suggTick.value++;
+          unawaited(_suggRefresh(langs, key, force: true));
+        }
+      }, onError: (_) {});
+    } else {
+      isAdm = await CommunityApi.isAdmin();
+      _suggTick.value++;
+    }
+
+    var anyOk = false;
+    var allOk = true;
+    Future<void> one(Future<CommunityResult<({List<CommunityCard> items, int next})>> req, String kind) async {
+      final r = await req;
+      if (!r.ok) {
+        allOk = false; // شکستِ شبکه، لیستِ قبلی را پاک نکند
+        return;
+      }
+      anyOk = true;
+      final items = r.data?.items ?? const <CommunityCard>[];
+      final cur = _suggMem[key] ?? const _SuggSnap(0, [], [], []);
+      _suggMem[key] = kind == 'youtube'
+          ? cur.copyWith(videos: items)
+          : (kind == 'story' ? cur.copyWith(stories: items) : cur.copyWith(grammar: items));
+      _suggTick.value++; // همین ردیف همین حالا نشان داده شود
+    }
+
+    await Future.wait([
+      one(CommunityApi.list(kind: 'youtube', sort: 'popular', limit: 8, home: true), 'youtube'),
+      one(CommunityApi.list(kind: 'story', langs: langs, sort: 'popular', limit: 20, excludeMine: !isAdm, home: true, withText: true), 'story'),
+      one(CommunityApi.list(kind: 'grammar', langs: langs, sort: 'popular', limit: 20, excludeMine: !isAdm, home: true), 'grammar'),
+    ]);
+
+    if (anyOk) {
+      final cur = _suggMem[key]!;
+      _suggMem[key] = allOk ? cur.copyWith(ts: DateTime.now().millisecondsSinceEpoch) : cur;
+      _suggSavePrefs();
+      _suggTick.value++;
+    }
+    if (allOk) {
+      _suggMutAt[key] = _suggStartMut[key] ?? CommunityApi.mutations;
+      _suggFailAt.remove(key);
+    } else {
+      _suggFailAt[key] = DateTime.now().millisecondsSinceEpoch;
+    }
+  } catch (_) {
+    _suggFailAt[key] = DateTime.now().millisecondsSinceEpoch;
+  }
+}
 
 class HomeSuggestions extends ConsumerStatefulWidget {
   const HomeSuggestions({super.key});
@@ -429,23 +607,49 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
   @override
   void initState() {
     super.initState();
-    CommunityApi.isAdmin().then((v) {
-      if (mounted && v) setState(() => _admin = true);
-    });
+    _suggPrefs ??= ref.read(sharedPrefsProvider);
+    _suggReadPrefsOnce();
+    final known = CommunityApi.adminPeek();
+    if (known != null) {
+      _admin = known; // ⚡ بدونِ درخواست
+    } else {
+      final now = DateTime.now().millisecondsSinceEpoch;
+      if (now - _suggAdminAskAt > 20000) {
+        _suggAdminAskAt = now; // با شبکه‌ی ضعیف با هر جابه‌جاییِ تب دوباره نپرس
+        CommunityApi.isAdmin().then((v) {
+          if (mounted && v) setState(() => _admin = true);
+        }, onError: (_) {});
+      }
+    }
     CommunityApi.changes.addListener(_onChanged);
+    _suggTick.addListener(_onTick);
   }
 
   @override
   void dispose() {
     CommunityApi.changes.removeListener(_onChanged);
+    _suggTick.removeListener(_onTick);
     super.dispose();
   }
 
-  // بعد از انتشار/حذف/سنجاق، همین صفحه بدونِ بستنِ برنامه تازه می‌شود
+  // بعد از انتشار/حذف/سنجاق، همین صفحه بدونِ بستنِ برنامه تازه می‌شود (درخواستِ مشترک؛ نه یکی برای هر تب)
   void _onChanged() {
     if (mounted && _langKey.isNotEmpty) {
-      _load(ref.read(languageSelectionProvider).targets, _langKey);
+      unawaited(_suggRefresh(ref.read(languageSelectionProvider).targets, _langKey, force: true));
     }
+  }
+
+  // فهرستِ مشترک تغییر کرد (پاسخِ سرور / ویرایشِ مدیر در تبِ دیگر) → همین نمونه هم نشان بدهد
+  void _onTick() {
+    if (!mounted) return;
+    final s = _suggMem[_langKey];
+    final adm = CommunityApi.adminPeek() == true;
+    final changed = (s != null && !identical(s, _applied)) || adm != _admin;
+    if (!changed) return;
+    setState(() {
+      if (s != null) _apply(s);
+      _admin = adm;
+    });
   }
 
   List<CommunityCard> _videos = const [];
@@ -454,42 +658,15 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
   List<CommunityCard> _texts = const [];
   bool _loaded = false;
   String _langKey = '';
+  _SuggSnap? _applied;
 
-  _SuggSnap? _readSnap(String key) {
-    final m = _suggMem[key];
-    if (m != null) return m;
-    try {
-      final raw = ref.read(sharedPrefsProvider).getString(_kSuggPrefKey);
-      if (raw == null || raw.isEmpty) return null;
-      final j = jsonDecode(raw) as Map<String, dynamic>;
-      if (j['k'] != key) return null;
-      List<CommunityCard> l(dynamic v) => v is List
-          ? [for (final e in v) if (e is Map) CommunityCard.fromJson(Map<String, dynamic>.from(e))]
-          : <CommunityCard>[];
-      final s = _SuggSnap((j['t'] as num?)?.toInt() ?? 0, l(j['v']), l(j['s']), l(j['g']), l(j['x']));
-      CommunityApi.seedStats(s.videos);
-      _suggMem[key] = s;
-      return s;
-    } catch (_) {
-      return null;
-    }
-  }
-
-  void _writeSnap(String key, _SuggSnap s) {
-    _suggMem[key] = s;
-    try {
-      ref.read(sharedPrefsProvider).setString(
-            _kSuggPrefKey,
-            jsonEncode({
-              'k': key,
-              't': s.ts,
-              'v': [for (final c in s.videos) c.toJson()],
-              's': [for (final c in s.stories) c.toJson()],
-              'g': [for (final c in s.grammar) c.toJson()],
-              'x': [for (final c in s.texts) c.toJson()],
-            }),
-          );
-    } catch (_) {}
+  void _apply(_SuggSnap s) {
+    _applied = s;
+    _videos = s.videos;
+    _stories = s.stories;
+    _grammar = s.grammar;
+    _texts = s.texts;
+    _loaded = true;
   }
 
   @override
@@ -499,48 +676,13 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
     final key = langs.join(',');
     if (key != _langKey) {
       _langKey = key;
-      // ⚡ اول کش (فوری، بدونِ پرش)؛ بعد اگر قدیمی بود بی‌صدا تازه می‌شود
-      final snap = _readSnap(key);
-      if (snap != null) {
-        _videos = snap.videos;
-        _stories = snap.stories;
-        _grammar = snap.grammar;
-        _texts = snap.texts;
-        _loaded = true;
-      }
-      final stale = snap == null ||
-          _suggMutSeen != CommunityApi.mutations ||
-          DateTime.now().millisecondsSinceEpoch - snap.ts > _kSuggFreshMs;
-      if (stale) _load(langs, key);
+      // ⚡ اول کش (فوری، بدونِ پرش)؛ اگر لازم بود بی‌صدا و در پس‌زمینه تازه می‌شود
+      final snap = _suggMem[key];
+      if (snap != null) _apply(snap);
+      unawaited(_suggRefresh(langs, key));
     }
   }
 
-  Future<void> _load(List<String> langs, String key) async {
-    _suggMutSeen = CommunityApi.mutations;
-    // 👑 مدیر: داستان/گرامری که خودش به اشتراک گذاشته هم در صفحه‌ی اول دیده شود
-    final isAdm = await CommunityApi.isAdmin();
-    final res = await Future.wait([
-      CommunityApi.list(kind: 'youtube', sort: 'popular', limit: 8, home: true),
-      CommunityApi.list(kind: 'story', langs: langs, sort: 'popular', limit: 20, excludeMine: !isAdm, home: true, withText: true),
-      CommunityApi.list(kind: 'grammar', langs: langs, sort: 'popular', limit: 20, excludeMine: !isAdm, home: true),
-    ]);
-    if (!mounted || key != _langKey) return;
-    // شکستِ شبکه، لیستِ قبلی را پاک نکند
-    final videos = res[0].ok ? (res[0].data?.items ?? const <CommunityCard>[]) : _videos;
-    final stories = res[1].ok ? (res[1].data?.items ?? const <CommunityCard>[]) : _stories;
-    final grammar = res[2].ok ? (res[2].data?.items ?? const <CommunityCard>[]) : _grammar;
-    const texts = <CommunityCard>[]; // متن‌ها داخلِ ردیفِ داستان‌اند
-    if (res.any((r) => r.ok)) {
-      _writeSnap(key, _SuggSnap(DateTime.now().millisecondsSinceEpoch, videos, stories, grammar, texts));
-    }
-    setState(() {
-      _videos = videos;
-      _stories = stories;
-      _grammar = grammar;
-      _texts = texts;
-      _loaded = true;
-    });
-  }
 
   void _go(String kind) {
     ref.read(communityRequestProvider.notifier).state = CommunityRequest(kind: kind);
@@ -548,8 +690,11 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
   }
 
   // ───────────── 👑 ابزارِ مدیر ─────────────
-  void _persist() => _writeSnap(
-      _langKey, _SuggSnap(DateTime.now().millisecondsSinceEpoch, _videos, _stories, _grammar, _texts));
+  void _persist() {
+    final s = _SuggSnap(_suggMem[_langKey]?.ts ?? DateTime.now().millisecondsSinceEpoch, _videos, _stories, _grammar, _texts);
+    _applied = s;
+    _suggPut(_langKey, s);
+  }
 
   List<CommunityCard> _listOf(String kind) => kind == 'youtube' ? _videos : (kind == 'story' ? _stories : (kind == 'text' ? _texts : _grammar));
 
@@ -604,8 +749,8 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
     if (!r.ok) return _snack(CommunityShare.errorText(context, r.error));
     setState(() => _setList(kind, [for (final e in _listOf(kind)) if (e.id != it.id) e]));
     _persist();
-    // جایگزینِ مورد بعدی از سرور (بی‌صدا)
-    _load(ref.read(languageSelectionProvider).targets, _langKey);
+    // جایگزینِ مورد بعدی از سرور (بی‌صدا؛ با درخواستِ مشترک)
+    unawaited(_suggRefresh(ref.read(languageSelectionProvider).targets, _langKey, force: true));
   }
 
   Widget _removeBadge(String kind, CommunityCard it) => Material(
@@ -814,7 +959,10 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
       final key = next.targets.join(',');
       if (key != _langKey) {
         _langKey = key;
-        _load(next.targets, key);
+        // ⚡ اگر برای این زبان‌ها کش داریم فوراً نشان بده؛ بعد در پس‌زمینه تازه شود
+        final snap = _suggMem[key];
+        if (snap != null) setState(() => _apply(snap));
+        unawaited(_suggRefresh(next.targets, key));
       }
     });
     if (!_loaded || (_videos.isEmpty && _stories.isEmpty && _grammar.isEmpty && _texts.isEmpty)) {

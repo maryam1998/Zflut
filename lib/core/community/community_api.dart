@@ -257,7 +257,30 @@ class CommunityApi {
     }
   }
 
+  // 🔁 درخواست‌های GETِ یکسانِ هم‌زمان (مثلاً هر دو نمونه‌ی «پیشنهاد برای شما» هنگامِ جابه‌جاییِ تب‌ها)
+  // فقط یک‌بار به سرور می‌روند و همه از همان پاسخ استفاده می‌کنند. با هر نوشتنِ موفق خالی می‌شود.
+  static final Map<String, Future<CommunityResult<Map<String, dynamic>>>> _gets = {};
+
   static Future<CommunityResult<Map<String, dynamic>>> _call(
+    String method,
+    String path, {
+    Map<String, dynamic>? query,
+    Map<String, dynamic>? body,
+  }) {
+    if (method != 'GET') return _callRaw(method, path, query: query, body: body);
+    final q = query == null ? '' : (query.entries.map((e) => '${e.key}=${e.value}').toList()..sort()).join('&');
+    final k = '$_uid|$path|$q';
+    final running = _gets[k];
+    if (running != null) return running;
+    final f = _callRaw(method, path, query: query, body: body);
+    _gets[k] = f;
+    f.whenComplete(() {
+      if (identical(_gets[k], f)) _gets.remove(k);
+    });
+    return f;
+  }
+
+  static Future<CommunityResult<Map<String, dynamic>>> _callRaw(
     String method,
     String path, {
     Map<String, dynamic>? query,
@@ -277,6 +300,7 @@ class CommunityApi {
         // ✍️ هر نوشتنِ موفق (انتشار/حذف/سنجاق/…): کش‌های فهرست کهنه حساب می‌شوند
         if (method != 'GET' && path != '/save') {
           mutations++;
+          _gets.clear(); // پاسخ‌های درحالِ‌راهِ قبل از نوشتن دیگر مبنا نیستند
           _listMem.clear();
           _persistNow();
           changes.value = mutations; // صفحه‌ی اول فوراً تازه شود
@@ -384,8 +408,18 @@ class CommunityApi {
   static String _adminUser = '';
   static int _adminAt = 0;
 
+  /// ⚡ آخرین وضعیتِ مدیر که در حافظه هست (همزمان، بدونِ شبکه و بدونِ توجه به تاریخِ انقضا)؛ null = هنوز معلوم نیست.
+  static bool? adminPeek() => (_adminCap != null && _adminUser == _uid) ? _adminCap : null;
+
+  static Future<bool>? _adminInflight;
+
   /// 👑 آیا این حساب مدیرِ برنامه است؟ (فقط سرور تصمیم می‌گیرد؛ «نیست» فقط ۲ دقیقه کش می‌شود.)
-  static Future<bool> isAdmin() async {
+  static Future<bool> isAdmin() {
+    // چند صدا زدنِ هم‌زمان (چند صفحه/تب) یک پرسشِ مشترک دارند
+    return _adminInflight ??= _isAdminLoad().whenComplete(() => _adminInflight = null);
+  }
+
+  static Future<bool> _isAdminLoad() async {
     final uid = _uid;
     final nowMs = DateTime.now().millisecondsSinceEpoch;
     if (_adminCap != null && _adminUser == uid) {

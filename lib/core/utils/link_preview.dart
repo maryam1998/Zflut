@@ -155,17 +155,29 @@ Future<Uint8List?> _loadOne(String imgUrl) async {
   return null;
 }
 
+// تصویری که تازه نگرفتیم (اینترنتِ ضعیف/فیلتر) تا یک دقیقه دوباره امتحان نمی‌شود؛ وگرنه با هر جابه‌جاییِ تب
+// چند درخواستِ کند (هرکدام تا ۱۶ ثانیه) دوباره راه می‌افتاد. کارت در این مدت با آیکنِ جایگزین دیده می‌شود.
+final Map<String, int> _imgFailAt = {};
+
 /// تصویرِ لینک را (حافظه ← گوشی ← شبکه) می‌گیرد؛ هر لینک فقط یک درخواستِ هم‌زمان دارد.
 Future<Uint8List?> loadThumb(String url, {String? previewImage}) {
   final urls = thumbUrlsFor(url, previewImage: previewImage);
   if (urls.isEmpty) return Future.value(null);
   final key = urls.first;
+  final failedAt = _imgFailAt[key];
+  if (failedAt != null && DateTime.now().millisecondsSinceEpoch - failedAt < 60000) {
+    return Future.value(null);
+  }
   return _imgInflight.putIfAbsent(key, () async {
     try {
       for (final u in urls) {
         final b = await _loadOne(u);
-        if (b != null) return b;
+        if (b != null) {
+          _imgFailAt.remove(key);
+          return b;
+        }
       }
+      _imgFailAt[key] = DateTime.now().millisecondsSinceEpoch;
       return null;
     } finally {
       // شکست را نگه نمی‌داریم تا بار بعد دوباره امتحان شود

@@ -51,6 +51,8 @@ final missingPacksProvider = StateProvider<List<String>>((ref) => const <String>
 
 bool _syncable(String k) {
   if (k.startsWith('zflut-cloud-') || k.startsWith('zflut-auth-')) return false;
+  // کشِ فهرست‌های «پیشنهاد برای شما»/اشتراکی فقط محلی است؛ هر تازه‌سازیِ آن نباید کلِ داده را به ابر بفرستد
+  if (k.startsWith('zflut-home-sugg-') || k.startsWith('zflut-comm-list-')) return false;
   if (k == 'zflut-speaking-chat-v1' ||
       k == 'zflut-mascot-daily-v1' ||
       k == 'phrasebook-backend-url') {
