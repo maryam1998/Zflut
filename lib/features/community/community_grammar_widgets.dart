@@ -2,9 +2,10 @@
 //   • CommunityGrammarCard      — کارتِ فشرده‌ی گرامر (سطح، دسته، عنوان، پیش‌نمایش، ذخیره/بازدید)
 //   • CommunityGrammarSection   — «از بقیه کاربران» زیرِ لیستِ هر زبانِ تبِ گرامر (۵ مورد + نمایش بیشتر)
 //   • SavedCommunityGrammarList — چیپِ «گرامر» در کتابخانه (فقط گرامرهای ذخیره‌شده از جامعه؛ بدونِ Share)
-//   • HomeSuggestions           — «پیشنهاد برای شما» (ویدیوها، داستان‌ها، گرامرهای برتر؛ حداکثر ۳ گرامر)
+//   • HomeSuggestions           — «پیشنهاد برای شما» (ردیف‌های افقیِ خودکار: ویدیو، داستان، گرامر، متن)
 //
 // 💰 همه‌ی این‌ها فقط D1 را می‌خوانند؛ هیچ AI/اعتباری مصرف نمی‌شود.
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -13,12 +14,15 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/community/community_api.dart';
 import '../../core/constants/level_colors.dart';
+import '../../core/constants/topic_images.dart' show storyTopicImageFor, TopicImage;
 import '../../core/constants/supported_languages.dart' show langDisplayName;
 import '../../core/models/grammar_note.dart';
 import '../../core/providers/language_selection_provider.dart';
 import '../../core/providers/reader_providers.dart';
+import '../../core/providers/story_library_provider.dart' show SavedStory;
 import '../../core/storage/local_storage.dart' show sharedPrefsProvider;
 import '../../core/theme/app_theme_colors.dart';
+import '../story/story_topic.dart' show storyCardKey;
 import '../tabs/_hope_panel.dart' show autoDir, HopeCard;
 import '../tabs/grammar_topic.dart' show grammarCardInfo;
 import 'yt_card_bits.dart';
@@ -391,7 +395,7 @@ class _SavedCard extends StatelessWidget {
 }
 
 // ───────────────────────── صفحه‌ی اصلی: «پیشنهاد برای شما» ─────────────────────────
-/// ویدیوها، داستان‌ها و «گرامرهای برتر» (حداکثر ۳ مورد؛ برای زبان‌های یادگیریِ کاربر).
+/// ویدیو، داستان و گرامر (برای زبان‌های یادگیریِ کاربر).
 /// «همه» کاربر را به تبِ جامعه می‌برد. اگر هیچ محتوایی نبود (یا آفلاین)، چیزی نشان داده نمی‌شود.
 class _SuggSnap {
   final int ts;
@@ -428,6 +432,20 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
     CommunityApi.isAdmin().then((v) {
       if (mounted && v) setState(() => _admin = true);
     });
+    CommunityApi.changes.addListener(_onChanged);
+  }
+
+  @override
+  void dispose() {
+    CommunityApi.changes.removeListener(_onChanged);
+    super.dispose();
+  }
+
+  // بعد از انتشار/حذف/سنجاق، همین صفحه بدونِ بستنِ برنامه تازه می‌شود
+  void _onChanged() {
+    if (mounted && _langKey.isNotEmpty) {
+      _load(ref.read(languageSelectionProvider).targets, _langKey);
+    }
   }
 
   List<CommunityCard> _videos = const [];
@@ -503,15 +521,15 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
     final isAdm = await CommunityApi.isAdmin();
     final res = await Future.wait([
       CommunityApi.list(kind: 'youtube', sort: 'popular', limit: 8, home: true),
-      CommunityApi.list(kind: 'story', langs: langs, sort: 'popular', limit: 8, excludeMine: !isAdm, home: true),
-      CommunityApi.list(kind: 'grammar', langs: langs, sort: 'popular', limit: 3, excludeMine: !isAdm, home: true),
+      CommunityApi.list(kind: 'story', langs: langs, sort: 'popular', limit: 20, excludeMine: !isAdm, home: true),
+      CommunityApi.list(kind: 'grammar', langs: langs, sort: 'popular', limit: 20, excludeMine: !isAdm, home: true),
       CommunityApi.list(kind: 'text', sort: 'popular', limit: 8, home: true),
     ]);
     if (!mounted || key != _langKey) return;
     // شکستِ شبکه، لیستِ قبلی را پاک نکند
     final videos = res[0].ok ? (res[0].data?.items ?? const <CommunityCard>[]) : _videos;
     final stories = res[1].ok ? (res[1].data?.items ?? const <CommunityCard>[]) : _stories;
-    final grammar = res[2].ok ? (res[2].data?.items ?? const <CommunityCard>[]).take(3).toList() : _grammar;
+    final grammar = res[2].ok ? (res[2].data?.items ?? const <CommunityCard>[]) : _grammar;
     final texts = res[3].ok ? (res[3].data?.items ?? const <CommunityCard>[]) : _texts;
     if (res.any((r) => r.ok)) {
       _writeSnap(key, _SuggSnap(DateTime.now().millisecondsSinceEpoch, videos, stories, grammar, texts));
@@ -604,20 +622,119 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
         ),
       );
 
+  // 🎨 کاورِ اختصاصیِ هر داستان: رنگ از شناسه، تصویر از ژانر/موضوع (آفلاین و بدونِ AI)
+  static const List<List<Color>> _coverColors = [
+    [Color(0xFF1B8578), Color(0xFF0F4C45)],
+    [Color(0xFF7A5FA8), Color(0xFF3D3B6E)],
+    [Color(0xFFD9752E), Color(0xFF8B3E1E)],
+    [Color(0xFF3A7CA5), Color(0xFF1F3F63)],
+    [Color(0xFFB85A72), Color(0xFF6E2A42)],
+    [Color(0xFFC99A2E), Color(0xFF7A5A12)],
+    [Color(0xFF2E9E7B), Color(0xFF17543F)],
+    [Color(0xFF4B6584), Color(0xFF26324A)],
+  ];
+
+  Widget _storyBody(CommunityCard it) {
+    final c = context.appColors;
+    var hash = 0;
+    for (final u in it.id.codeUnits) {
+      hash = (hash * 31 + u) & 0x3fffffff;
+    }
+    final colors = _coverColors[hash % _coverColors.length];
+    final key = storyCardKey(SavedStory(
+      id: 'sugg:${it.id}',
+      title: it.title,
+      text: it.preview,
+      langCode: it.lang,
+      level: it.level,
+      contentType: it.category.isEmpty ? 'story' : it.category,
+      words: const [],
+      createdAt: DateTime.fromMillisecondsSinceEpoch(it.created * 1000),
+      source: 'ai',
+    ));
+    final asset = storyTopicImageFor(key) ?? storyTopicImageFor('other')!;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Container(
+        height: 108,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: colors),
+        ),
+        child: Stack(children: [
+          Positioned(
+            left: -20 + (hash % 50).toDouble(),
+            top: -30,
+            child: const CircleAvatar(radius: 46, backgroundColor: Color(0x1AFFFFFF)),
+          ),
+          Positioned(
+            right: -24,
+            bottom: -34 + (hash % 20).toDouble(),
+            child: const CircleAvatar(radius: 40, backgroundColor: Color(0x14FFFFFF)),
+          ),
+          Center(
+            child: TopicImage(asset: asset, size: 70, fallbackIcon: Icons.auto_stories, fallbackColor: Colors.white),
+          ),
+          if (it.level.isNotEmpty)
+            PositionedDirectional(bottom: 6, start: 6, child: _pill(it.level, Colors.black45, Colors.white)),
+        ]),
+      ),
+      Expanded(
+        child: Padding(
+          padding: const EdgeInsets.all(9),
+          child: Text(it.title,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+              textDirection: autoDir(it.title),
+              style: TextStyle(color: c.ink, fontSize: 12.5, fontWeight: FontWeight.w700, height: 1.3)),
+        ),
+      ),
+    ]);
+  }
+
+  // 📚 کارتِ گرامر: بدونِ کاور
+  Widget _grammarBody(CommunityCard it) {
+    final c = context.appColors;
+    final cat = it.category.isEmpty ? '' : grammarCardInfo(it.category).label(_ui(context));
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Row(children: [
+        if (it.level.isNotEmpty) ...[communityLevelPill(it.level), const SizedBox(width: 6)],
+        if (cat.isNotEmpty) Flexible(child: _pill(cat, c.goldSoft, c.ink)),
+      ]),
+      const SizedBox(height: 6),
+      Text(it.title,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          textDirection: autoDir(it.title),
+          style: TextStyle(color: c.ink, fontSize: 13.5, fontWeight: FontWeight.w800, height: 1.3)),
+      const SizedBox(height: 4),
+      Expanded(
+        child: Text(it.preview,
+            maxLines: 3,
+            overflow: TextOverflow.fade,
+            textDirection: autoDir(it.preview),
+            style: TextStyle(color: c.inkSoft, fontSize: 11.5, height: 1.5)),
+      ),
+    ]);
+  }
+
   Widget _cardBox(String kind, CommunityCard it) {
     final c = context.appColors;
     return GestureDetector(
       onTap: () => showCommunityDetail(context, it),
       onLongPress: () => showCommunityDetail(context, it, forceSheet: true),
       child: Container(
-        width: kind == 'youtube' ? 154 : 150,
-        padding: const EdgeInsets.all(10),
+        width: kind == 'youtube' ? 154 : (kind == 'grammar' ? 230 : 150),
+        padding: EdgeInsets.all(kind == 'story' ? 0 : 10),
+        clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
           color: c.surface,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: c.cardBorder),
         ),
-        child: kind == 'youtube' && isYtCardUrl(it.url)
+        child: kind == 'story'
+            ? _storyBody(it)
+            : kind == 'grammar'
+            ? _grammarBody(it)
+            : kind == 'youtube' && isYtCardUrl(it.url)
             ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 ytThumb(c, it.url, width: 130, height: 73),
                 const SizedBox(height: 6),
@@ -660,7 +777,7 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
           ),
         ]),
         SizedBox(
-          height: kind == 'youtube' ? 196 : 92,
+          height: kind == 'youtube' ? 196 : (kind == 'story' ? 180 : (kind == 'grammar' ? 140 : 92)),
           child: edit
               // 👑 نگه دار و بکش تا جابه‌جا شود
               ? ReorderableListView.builder(
@@ -680,10 +797,9 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
                     );
                   },
                 )
-              : ListView.separated(
-                  scrollDirection: Axis.horizontal,
+              : _AutoScrollRow(
                   itemCount: items.length,
-                  separatorBuilder: (_, __) => const SizedBox(width: 10),
+                  step: (kind == 'youtube' ? 154.0 : (kind == 'grammar' ? 230.0 : 150.0)) + 10,
                   itemBuilder: (_, i) => _cardBox(kind, items[i]),
                 ),
         ),
@@ -691,43 +807,17 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
     );
   }
 
-  Widget _grammarList() {
-    final edit = _admin && _edit;
-    if (!edit) {
-      return Column(children: [
-        for (var i = 0; i < _grammar.length; i++)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: CommunityGrammarCard(
-              card: _grammar[i],
-              rank: i + 1,
-              onTap: () => showCommunityDetail(context, _grammar[i]),
-            ),
-          ),
-      ]);
-    }
-    return ReorderableListView(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      onReorder: (o, n) => _reorder('grammar', o, n),
-      proxyDecorator: (child, _, __) => Material(color: Colors.transparent, elevation: 6, child: child),
-      children: [
-        for (var i = 0; i < _grammar.length; i++)
-          Padding(
-            key: ValueKey('hg-${_grammar[i].id}'),
-            padding: const EdgeInsets.only(bottom: 8),
-            child: Stack(children: [
-              AbsorbPointer(child: CommunityGrammarCard(card: _grammar[i], rank: i + 1, onTap: () {})),
-              PositionedDirectional(top: 6, end: 6, child: _removeBadge('grammar', _grammar[i])),
-            ]),
-          ),
-      ],
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    // تغییرِ زبان‌های مقصد → فهرست‌ها دوباره گرفته شوند
+    ref.listen(languageSelectionProvider, (_, next) {
+      final key = next.targets.join(',');
+      if (key != _langKey) {
+        _langKey = key;
+        _load(next.targets, key);
+      }
+    });
     if (!_loaded || (_videos.isEmpty && _stories.isEmpty && _grammar.isEmpty && _texts.isEmpty)) {
       return const SizedBox.shrink();
     }
@@ -759,37 +849,78 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
             ),
           ),
         _row(ct(context, 'ویدیوها', 'Videos'), 'youtube', _videos),
-        _row(ct(context, 'داستان‌ها', 'Stories'), 'story', _stories),
+        _row(ct(context, 'داستان', 'Stories'), 'story', _stories),
+        _row(ct(context, 'گرامر', 'Grammar'), 'grammar', _grammar),
         _row(ct(context, 'متن‌ها', 'Texts'), 'text', _texts),
-        if (_grammar.isNotEmpty) ...[
-          const SizedBox(height: 14),
-          Row(children: [
-            Expanded(
-              child: Text.rich(TextSpan(children: [
-                TextSpan(
-                    text: ct(context, 'گرامرهای برتر', 'Top grammar'),
-                    style: TextStyle(color: c.ink, fontSize: 14, fontWeight: FontWeight.w800)),
-                TextSpan(
-                    text: ct(context, '  · برای زبان‌های شما', '  · for your languages'),
-                    style: TextStyle(color: c.inkSoft, fontSize: 11.5)),
-              ])),
-            ),
-            TextButton(
-              onPressed: () => _go('grammar'),
-              child: Text(ct(context, 'همه ›', 'All ›'), style: TextStyle(color: c.gold, fontWeight: FontWeight.w800)),
-            ),
-          ]),
-          _grammarList(),
-          Text(
-            ct(context, 'حداکثر ۳ مورد · با «همه» به تبِ گرامرهای جامعه می‌روی',
-                'Up to 3 items · "All" opens Community grammar'),
-            textAlign: TextAlign.center,
-            style: TextStyle(color: c.inkSoft, fontSize: 11),
-          ),
-        ],
       ],
     );
   }
+}
+
+// ↔️ ردیفِ افقی با حرکتِ خودکار؛ با لمسِ کاربر متوقف می‌شود و بعد ادامه می‌دهد
+class _AutoScrollRow extends StatefulWidget {
+  final int itemCount;
+  final double step; // عرضِ کارت + فاصله
+  final IndexedWidgetBuilder itemBuilder;
+  const _AutoScrollRow({required this.itemCount, required this.step, required this.itemBuilder});
+
+  @override
+  State<_AutoScrollRow> createState() => _AutoScrollRowState();
+}
+
+class _AutoScrollRowState extends State<_AutoScrollRow> {
+  final ScrollController _ctrl = ScrollController();
+  Timer? _timer;
+  bool _touching = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _start();
+  }
+
+  void _start() {
+    _timer?.cancel();
+    _timer = Timer.periodic(const Duration(seconds: 3), (_) => _next());
+  }
+
+  void _next() {
+    // تبِ پنهان، صفحه‌ی زیرِ صفحه‌ی دیگر، یا «حذفِ انیمیشن» در گوشی → حرکت نکن
+    if (!mounted || _touching || !_ctrl.hasClients) return;
+    if (!TickerMode.of(context) || MediaQuery.of(context).disableAnimations) return;
+    if (ModalRoute.of(context)?.isCurrent == false) return;
+    final p = _ctrl.position;
+    if (p.maxScrollExtent <= 0 || p.isScrollingNotifier.value) return;
+    final atEnd = p.pixels >= p.maxScrollExtent - 1;
+    final target = atEnd ? 0.0 : (p.pixels + widget.step).clamp(0.0, p.maxScrollExtent).toDouble();
+    _ctrl.animateTo(target, duration: const Duration(milliseconds: 700), curve: Curves.easeInOut);
+  }
+
+  void _release() {
+    _touching = false;
+    _start(); // بعد از برداشتنِ انگشت، دوباره ۳ ثانیه صبر
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Listener(
+        onPointerDown: (_) => _touching = true,
+        onPointerUp: (_) => _release(),
+        onPointerCancel: (_) => _release(),
+        child: ListView.separated(
+          controller: _ctrl,
+          scrollDirection: Axis.horizontal,
+          itemCount: widget.itemCount,
+          separatorBuilder: (_, __) => const SizedBox(width: 10),
+          itemBuilder: widget.itemBuilder,
+        ),
+      );
 }
 
 void _goCommunity(BuildContext context) => GoRouter.of(context).go('/community');

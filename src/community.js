@@ -100,11 +100,32 @@ async function ensureTables(env) {
     try { await env.TR_DB.prepare("ALTER TABLE community_items ADD COLUMN home_rank INTEGER NOT NULL DEFAULT 0").run(); } catch { /* exists */ }
     // 🎯 مخاطبِ هر مورد (فقط مدیر تعیین می‌کند): all = هر دو | free = فقط رایگان | pro = فقط Pro
     try { await env.TR_DB.prepare("ALTER TABLE community_items ADD COLUMN audience TEXT NOT NULL DEFAULT 'all'").run(); } catch { /* exists */ }
+    // 🏠 داستان/گرامرِ مدیر یک‌بار خودکار وارد «پیشنهاد برای شما» شده؟ (برداشتنِ دستی دوباره برنمی‌گردد)
+    try { await env.TR_DB.prepare("ALTER TABLE community_items ADD COLUMN home_auto INTEGER NOT NULL DEFAULT 0").run(); } catch { /* exists */ }
   })().catch((e) => { _ready = null; throw e; });
   return _ready;
 }
 
 const now = () => Math.floor(Date.now() / 1000);
+
+/** داستان/گرامرِ عمومیِ مدیر که هنوز بررسی نشده → به ابتدای «پیشنهاد برای شما» اضافه می‌شود (رایگان‌ها هم می‌بینند). */
+async function autoHome(env, owner) {
+  const { results } = await env.TR_DB.prepare(
+    "SELECT id, home_rank FROM community_items WHERE owner = ? AND kind IN ('story','grammar') " +
+    "AND visibility = 'public' AND status = 'ok' AND admin_hidden = 0 AND home_auto = 0 ORDER BY created ASC LIMIT 40"
+  ).bind(owner).all();
+  for (const r of results || []) {
+    if ((r.home_rank | 0) > 0) {
+      await env.TR_DB.prepare("UPDATE community_items SET home_auto = 1 WHERE id = ?").bind(r.id).run();
+      continue;
+    }
+    await env.TR_DB.batch([
+      env.TR_DB.prepare("UPDATE community_items SET home_rank = home_rank + 1 WHERE home_rank > 0"),
+      env.TR_DB.prepare("UPDATE community_items SET home_rank = 1, home_auto = 1 WHERE id = ?").bind(r.id),
+    ]);
+  }
+  if (results && results.length) { _memList.clear(); await bumpListVer(); }
+}
 const clean = (s, max) => String(s == null ? "" : s).replace(/\u0000/g, "").trim().slice(0, max);
 
 function newId() {
@@ -400,6 +421,8 @@ export async function handleCommunity(request, env, url, cors) {
     }
 
     if (request.method === "GET" && path === "list") {
+      // مواردی که مدیر قبلاً منتشر کرده، با اولین بازشدنِ صفحه‌ی اول توسطِ خودش اضافه می‌شوند
+      if (admin && url.searchParams.get("home") === "1") await autoHome(env, me);
       const kind = url.searchParams.get("kind") || "";
       const lang = clean(url.searchParams.get("lang"), 8);
       const langs = clean(url.searchParams.get("langs"), 80).split(",").map((x) => clean(x, 8)).filter(Boolean).slice(0, 8);
@@ -525,7 +548,7 @@ export async function handleCommunity(request, env, url, cors) {
           const m = await env.TR_DB.prepare("SELECT COALESCE(MAX(home_rank), 0) AS m FROM community_items").first();
           rank = ((m && m.m) | 0) + 1;
         }
-        await env.TR_DB.prepare("UPDATE community_items SET home_rank = ? WHERE id = ?").bind(rank, id).run();
+        await env.TR_DB.prepare("UPDATE community_items SET home_rank = ?, home_auto = 1 WHERE id = ?").bind(rank, id).run();
         return jr({ ok: true, id, home_rank: rank }, 200, cors);
       }
       const ids = (Array.isArray(j.ids) ? j.ids : []).map((x) => clean(x, 40)).filter(Boolean).slice(0, 50);
@@ -672,6 +695,7 @@ export async function handleCommunity(request, env, url, cors) {
         await env.TR_DB.prepare(
           "UPDATE community_items SET kind=?, title=?, body=?, lang=?, level=?, category=?, author=?, visibility=?, updated=? WHERE id=?"
         ).bind(kind, title, bodyStr, lang, level, category, author, vis, t, existing.id).run();
+        if (admin) await autoHome(env, me);
         return jr({ ok: true, id: existing.id, visibility: vis, status: existing.status }, 200, cors);
       }
       const id = newId();
@@ -679,6 +703,7 @@ export async function handleCommunity(request, env, url, cors) {
         "INSERT INTO community_items (id, owner, client_id, kind, title, body, lang, level, category, author, visibility, status, created, updated) " +
         "VALUES (?,?,?,?,?,?,?,?,?,?,?, 'ok', ?, ?)"
       ).bind(id, me, clientId, kind, title, bodyStr, lang, level, category, author, vis, t, t).run();
+      if (admin) await autoHome(env, me);
       return jr({ ok: true, id, visibility: vis, status: "ok" }, 200, cors);
     }
 

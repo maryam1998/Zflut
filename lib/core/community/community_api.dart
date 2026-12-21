@@ -156,6 +156,7 @@ class CommunityApi {
   // «اول کش، بعد تازه‌سازیِ بی‌صدا»: صفحه فوراً آخرین فهرستِ ذخیره‌شده را نشان می‌دهد و همزمان از سرور
   // تازه می‌شود. با هر نوشتنِ موفق [mutations] زیاد می‌شود تا بخش‌های دیگر هم کشِ خودشان را کهنه بدانند.
   static int mutations = 0;
+  static final ValueNotifier<int> changes = ValueNotifier<int>(0);
   static const String _kListPref = 'zflut-comm-list-v2';
   static const int _kListKeep = 6;
   static final Map<String, ({int t, List<CommunityCard> items, int next})> _listMem = {};
@@ -278,6 +279,7 @@ class CommunityApi {
           mutations++;
           _listMem.clear();
           _persistNow();
+          changes.value = mutations; // صفحه‌ی اول فوراً تازه شود
         }
         return CommunityResult.ok(map);
       }
