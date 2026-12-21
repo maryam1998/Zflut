@@ -127,12 +127,10 @@ async function overview(env, url) {
   const series = await q(env, "SELECT day, COUNT(DISTINCT user_id) AS users, SUM(n) AS uses FROM usage_user_daily WHERE day >= ?1 AND day <= ?2 GROUP BY day ORDER BY day", [r.from, r.to]);
   const top = await q(env, "SELECT feature, SUM(n) AS uses, COUNT(DISTINCT user_id) AS users FROM usage_user_daily WHERE day >= ?1 AND day <= ?2" + NOT_POPULAR + " GROUP BY feature ORDER BY uses DESC LIMIT 6", [r.from, r.to]);
 
-  const ai = await one(env,
-    "SELECT COUNT(*) AS requests, COALESCE(SUM(1-ok),0) AS failed, COALESCE(SUM(cached),0) AS cached, " +
-      "COALESCE(SUM(in_tok),0) AS in_tok, COALESCE(SUM(out_tok),0) AS out_tok, COALESCE(SUM(cost_micro),0) AS cost_micro " +
-      "FROM ai_request_log WHERE ts >= ?1 AND ts <= ?2", [r.fromMs, r.toMs]);
-  const aiStart = await one(env, "SELECT MIN(ts) AS t FROM ai_request_log");
-  const aiSeries = await q(env, "SELECT day, COUNT(*) AS requests, SUM(1-ok) AS failed, SUM(cost_micro) AS cost_micro FROM ai_request_log WHERE ts >= ?1 AND ts <= ?2 GROUP BY day ORDER BY day", [r.fromMs, r.toMs]);
+  const rd = [r.from, r.to];
+  const ai = await one(env, "SELECT COALESCE(SUM(n),0) AS requests, COALESCE(SUM((1-ok)*n),0) AS failed, COALESCE(SUM(cached*n),0) AS cached, COALESCE(SUM(in_tok),0) AS in_tok, COALESCE(SUM(out_tok),0) AS out_tok, COALESCE(SUM(cost_micro),0) AS cost_micro FROM ai_rollup WHERE day >= ?1 AND day <= ?2", rd);
+  const aiStart = await one(env, "SELECT MIN(min_ts) AS t FROM ai_rollup");
+  const aiSeries = await q(env, "SELECT day, SUM(n) AS requests, SUM((1-ok)*n) AS failed, SUM(cost_micro) AS cost_micro FROM ai_rollup WHERE day >= ?1 AND day <= ?2 GROUP BY day ORDER BY day", rd);
 
   const pro = await one(env, "SELECT COUNT(*) AS n FROM entitlements WHERE plan = 'pro' AND (pro_until IS NULL OR pro_until > ?1)", [now]);
   const purch = await q(env, "SELECT sku, market, COUNT(*) AS n FROM iap_purchases WHERE granted = 1 AND created >= ?1 AND created <= ?2 GROUP BY sku, market", [r.fromMs, r.toMs]);
@@ -182,8 +180,8 @@ async function aiReport(env, url) {
   const provider = (url.searchParams.get("provider") || "").toLowerCase();
   const okf = url.searchParams.get("ok");
   const qs = (url.searchParams.get("q") || "").trim().toLowerCase().slice(0, 100);
-  const where = ["ts >= ?1", "ts <= ?2"];
-  const args = [r.fromMs, r.toMs];
+  const where = ["day >= ?1", "day <= ?2"]; // بازه همیشه روزِ کاملِ UTC است
+  const args = [r.from, r.to];
   const add = (cond, v) => { args.push(v); where.push(cond.replace("?", "?" + args.length)); };
   if (/^[a-z0-9_]{1,32}$/.test(feature)) add("feature = ?", feature);
   if (/^[a-z0-9_]{1,24}$/.test(provider)) add("provider = ?", provider);
@@ -193,7 +191,7 @@ async function aiReport(env, url) {
   const base = args.slice();
 
   if (url.searchParams.get("format") === "csv") {
-    const rows = (await q(env, `SELECT datetime(ts/1000,'unixepoch') AS time_utc, email, user_id, feature, provider, model, cached, ok, in_tok, out_tok, cost_micro, ms FROM ai_request_log WHERE ${W} ORDER BY ts DESC LIMIT 5000`, base)).rows;
+    const rows = (await q(env, `SELECT datetime(ts/1000,'unixepoch') AS time_utc, email, user_id, feature, provider, model, cached, ok, in_tok, out_tok, cost_micro, ms FROM ai_request_log WHERE ${W} ORDER BY ts DESC, id DESC LIMIT 5000`, base)).rows;
     const head = ["time_utc", "email", "user_id", "feature", "provider", "model", "cached", "ok", "in_tok", "out_tok", "cost_usd", "ms"];
     const lines = [head.join(",")].concat(rows.map((x) => [x.time_utc, x.email, x.user_id, x.feature, x.provider, x.model, x.cached, x.ok, x.in_tok, x.out_tok, (x.cost_micro / 1e6).toFixed(6), x.ms].map(csvCell).join(",")));
     return new Response("\ufeff" + lines.join("\n"), { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="ai-${r.from}_${r.to}.csv"`, "Cache-Control": "no-store" } });
@@ -201,13 +199,13 @@ async function aiReport(env, url) {
 
   const page = Math.max(1, Math.min(1000, Number(url.searchParams.get("page")) || 1));
   const limit = 50;
-  const totals = await one(env, `SELECT COUNT(*) AS requests, COALESCE(SUM(1-ok),0) AS failed, COALESCE(SUM(cached),0) AS cached, COALESCE(SUM(in_tok),0) AS in_tok, COALESCE(SUM(out_tok),0) AS out_tok, COALESCE(SUM(cost_micro),0) AS cost_micro, COALESCE(AVG(CASE WHEN ms>0 THEN ms END),0) AS avg_ms FROM ai_request_log WHERE ${W}`, base);
-  const byFeature = await q(env, `SELECT feature, COUNT(*) AS requests, SUM(1-ok) AS failed, SUM(cached) AS cached, SUM(in_tok) AS in_tok, SUM(out_tok) AS out_tok, SUM(cost_micro) AS cost_micro, COALESCE(AVG(CASE WHEN ms>0 THEN ms END),0) AS avg_ms FROM ai_request_log WHERE ${W} GROUP BY feature ORDER BY requests DESC`, base);
-  const byModel = await q(env, `SELECT provider, model, COUNT(*) AS requests, SUM(1-ok) AS failed, SUM(in_tok) AS in_tok, SUM(out_tok) AS out_tok, SUM(cost_micro) AS cost_micro FROM ai_request_log WHERE ${W} GROUP BY provider, model ORDER BY requests DESC`, base);
-  const byDay = await q(env, `SELECT day, COUNT(*) AS requests, SUM(1-ok) AS failed, SUM(cost_micro) AS cost_micro FROM ai_request_log WHERE ${W} GROUP BY day ORDER BY day`, base);
-  const byUser = await q(env, `SELECT user_id, MAX(email) AS email, COUNT(*) AS requests, SUM(cost_micro) AS cost_micro FROM ai_request_log WHERE ${W} GROUP BY user_id ORDER BY cost_micro DESC, requests DESC LIMIT 10`, base);
-  const recent = await q(env, `SELECT ts, email, user_id, feature, provider, model, cached, ok, in_tok, out_tok, cost_micro, ms FROM ai_request_log WHERE ${W} ORDER BY ts DESC LIMIT ${limit} OFFSET ${(page - 1) * limit}`, base);
-  const first = await one(env, "SELECT MIN(ts) AS t FROM ai_request_log");
+  const totals = await one(env, `SELECT COALESCE(SUM(n),0) AS requests, COALESCE(SUM((1-ok)*n),0) AS failed, COALESCE(SUM(cached*n),0) AS cached, COALESCE(SUM(in_tok),0) AS in_tok, COALESCE(SUM(out_tok),0) AS out_tok, COALESCE(SUM(cost_micro),0) AS cost_micro, COALESCE(SUM(ms_sum)*1.0/NULLIF(SUM(ms_n),0),0) AS avg_ms FROM ai_rollup WHERE ${W}`, base);
+  const byFeature = await q(env, `SELECT feature, SUM(n) AS requests, SUM((1-ok)*n) AS failed, SUM(cached*n) AS cached, SUM(in_tok) AS in_tok, SUM(out_tok) AS out_tok, SUM(cost_micro) AS cost_micro, COALESCE(SUM(ms_sum)*1.0/NULLIF(SUM(ms_n),0),0) AS avg_ms FROM ai_rollup WHERE ${W} GROUP BY feature ORDER BY requests DESC`, base);
+  const byModel = await q(env, `SELECT provider, model, SUM(n) AS requests, SUM((1-ok)*n) AS failed, SUM(in_tok) AS in_tok, SUM(out_tok) AS out_tok, SUM(cost_micro) AS cost_micro FROM ai_rollup WHERE ${W} GROUP BY provider, model ORDER BY requests DESC`, base);
+  const byDay = await q(env, `SELECT day, SUM(n) AS requests, SUM((1-ok)*n) AS failed, SUM(cost_micro) AS cost_micro FROM ai_rollup WHERE ${W} GROUP BY day ORDER BY day`, base);
+  const byUser = await q(env, `SELECT user_id, MAX(email) AS email, SUM(n) AS requests, SUM(cost_micro) AS cost_micro FROM ai_rollup WHERE ${W} GROUP BY user_id ORDER BY cost_micro DESC, requests DESC LIMIT 10`, base);
+  const recent = await q(env, `SELECT ts, email, user_id, feature, provider, model, cached, ok, in_tok, out_tok, cost_micro, ms FROM ai_request_log WHERE ${W} ORDER BY ts DESC, id DESC LIMIT ${limit} OFFSET ${(page - 1) * limit}`, base);
+  const first = await one(env, "SELECT MIN(min_ts) AS t FROM ai_rollup");
   return { range: r, since: first ? first.t : null, page, page_size: limit, totals, by_feature: byFeature.rows, by_model: byModel.rows, by_day: byDay.rows, top_users: byUser.rows, recent: recent.rows, table_missing: !totals };
 }
 
@@ -333,7 +331,7 @@ async function userDetail(env, url, admin, request) {
   const d30 = shiftDay(todayStr(), -29);
   const usage = await q(env, "SELECT feature, SUM(n) AS uses, MAX(day) AS last_day FROM usage_user_daily WHERE user_id = ?1 AND day >= ?2 GROUP BY feature ORDER BY uses DESC", [id, d30]);
   const tot = await one(env, "SELECT MAX(day) AS last_day, SUM(n) AS uses, MIN(day) AS first_day FROM usage_user_daily WHERE user_id = ?1", [id]);
-  const ai = await q(env, "SELECT feature, COUNT(*) AS requests, SUM(1-ok) AS failed, SUM(cost_micro) AS cost_micro FROM ai_request_log WHERE user_id = ?1 GROUP BY feature ORDER BY requests DESC", [id]);
+  const ai = await q(env, "SELECT feature, SUM(n) AS requests, SUM((1-ok)*n) AS failed, SUM(cost_micro) AS cost_micro FROM ai_rollup WHERE user_id = ?1 GROUP BY feature ORDER BY requests DESC", [id]);
   const devices = await q(env, "SELECT type, model, created, last_seen, revoked FROM devices WHERE user_id = ?1 ORDER BY last_seen DESC LIMIT 10", [id]);
   const community = await q(env, "SELECT kind, visibility, status, COUNT(*) AS n FROM community_items WHERE owner = ?1 GROUP BY kind, visibility, status", [id]);
   const events = await q(env, "SELECT ts, feature, op, ok, src FROM usage_events WHERE user_id = ?1 ORDER BY ts DESC LIMIT 20", [id]);

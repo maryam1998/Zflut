@@ -15,6 +15,7 @@
 import { verifySessionToken } from "./auth.js";
 import { logServerEvent } from "./events.js";
 import { recordAiKind } from "./conv_stats.js";
+import { setupRollup } from "./ai_rollup.js";
 
 let ready = false;
 async function ensure(env) {
@@ -41,7 +42,12 @@ async function ensure(env) {
     env.TR_DB.prepare("CREATE INDEX IF NOT EXISTS idx_airl_day_feat ON ai_request_log (day, feature)"),
     env.TR_DB.prepare("CREATE INDEX IF NOT EXISTS idx_airl_user_ts ON ai_request_log (user_id, ts)"),
   ]);
-  ready = true;
+  try {
+    await setupRollup(env);
+    ready = true;
+  } catch (e) {
+    console.error("rollup setup error", String(e)); // ثبتِ لاگ ادامه دارد؛ دفعه‌ی بعد دوباره تلاش می‌شود
+  }
 }
 
 // نامِ مدل = «مدلِ تنظیم‌شده» برای همان ارائه‌دهنده (ارائه‌دهنده‌ها مدلِ واقعی را برنمی‌گردانند). بهترین تلاش.
@@ -103,29 +109,27 @@ export async function recordUsage(env, request, o) {
     const day = new Date(nowMs).toISOString().slice(0, 10);
     const feature = featureFrom(request, o.feature || "other");
     const email = String(sess.em || "").toLowerCase();
+    const writes = [];
     if (okReq) {
       // تجمیعِ قبلی (فقط درخواست‌های موفق؛ مثل همیشه)
-      await env.TR_DB.prepare(
+      writes.push(env.TR_DB.prepare(
         "INSERT INTO ai_usage_daily (day,user_id,email,feature,provider,cached,calls,in_tok,out_tok,cost_micro) " +
           "VALUES (?1,?2,?3,?4,?5,?6,1,?7,?8,?9) " +
           "ON CONFLICT(day,user_id,feature,provider,cached) DO UPDATE SET " +
           "calls=calls+1, in_tok=in_tok+?7, out_tok=out_tok+?8, cost_micro=cost_micro+?9, email=?3"
-      ).bind(day, sess.sub, email, feature, provider, cached, inTok, outTok, cost).run();
+      ).bind(day, sess.sub, email, feature, provider, cached, inTok, outTok, cost));
     }
     // دفترِ ریز: موفق و ناموفق (ناموفق: هزینه‌ی ورودی تخمینی ثبت می‌شود چون ارائه‌دهنده ممکن است صورت‌حساب کرده باشد → اینجا ۰ می‌گذاریم)
-    await env.TR_DB.prepare(
+    writes.push(env.TR_DB.prepare(
       "INSERT INTO ai_request_log (ts,day,user_id,email,feature,provider,model,cached,ok,in_tok,out_tok,cost_micro,ms) " +
         "VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13)"
     ).bind(nowMs, day, sess.sub, email, feature, provider, o.model || modelOf(env, provider), cached, okReq,
-      okReq ? inTok : 0, outTok, okReq ? cost : 0, Math.max(0, Math.min(Math.round(Number(o.ms) || 0), 600000))).run();
+      okReq ? inTok : 0, outTok, okReq ? cost : 0, Math.max(0, Math.min(Math.round(Number(o.ms) || 0), 600000))));
+    await env.TR_DB.batch(writes); // یک تراکنش: آمارِ روزانه + لاگ + تجمیعی، یا هیچ‌کدام
     if (!cached) await recordAiKind(env, request, sess.sub, feature, !!okReq); // برچسبِ درخواست (جدول جدا)؛ پاسخِ کش، مصرفِ AI نیست
     // رویدادِ استفاده (برای آمارِ محبوبیت) — فقط بخش‌هایی که با /api/use شمرده نمی‌شوند
     if (!START_LOGGED.has(feature)) {
       await logServerEvent(env, sess.sub, feature, "ai", !!okReq, request.headers.get("X-Use-Id") || "");
-    }
-    // نگهداری: به‌ندرت ردیف‌های قدیمی‌تر از ۴۰۰ روز پاک می‌شود
-    if (Math.random() < 0.002) {
-      await env.TR_DB.prepare("DELETE FROM ai_request_log WHERE ts < ?1").bind(nowMs - 400 * 86400000).run();
     }
   } catch (e) {
     console.log("recordUsage error", String(e));

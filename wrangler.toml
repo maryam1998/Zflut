@@ -152,7 +152,7 @@ DEVICE_ALLOW_LEGACY = "off"
 # (@cf/openai/whisper-large-v3-turbo). رایگان: ۱۰٬۰۰۰ نورون در روز.
 # 🧹 پاک‌سازیِ هفتگیِ کش (ردیف‌های قدیمی‌تر از ۳ سال) — یکشنبه ۰۳:۰۰ UTC (Cloudflare روزِ هفته را با ۱–۷ یا SUN–SAT می‌خواهد؛ ۰ نامعتبر است)
 [triggers]
-crons = ["0 3 * * SUN"]
+crons = ["0 3 * * SUN", "30 2 * * *"]
 
 [ai]
 binding = "AI"

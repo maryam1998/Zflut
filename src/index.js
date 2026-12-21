@@ -12,6 +12,7 @@ import { handleContent } from "./content.js";
 import { handleIap } from "./iap.js";
 import { handlePlans } from "./plans.js";
 import { recordUsage, handleAdminReport, handleAdminCredits } from "./metrics.js";
+import { purgeAiLogs } from "./ai_rollup.js";
 import { beginAi } from "./load.js";
 import { handleTrShare } from "./trshare.js";
 import { handleEvents, logServerEvent } from "./events.js";
@@ -28,6 +29,11 @@ export default {
   // 🧹 پاک‌سازیِ هفتگیِ کش (cron در wrangler.toml): فقط ردیف‌های قدیمی‌تر از ۳ سال؛ ترجمه‌های اصلاح‌شده‌ی کاربرها (provider='user') هیچ‌وقت پاک نمی‌شوند.
   async scheduled(event, env, ctx) {
     if (!env.TR_DB) return;
+    // 🧾 روزانه: فقط پاک‌سازیِ لاگِ AI (با تستِ سلامت). پاک‌سازیِ کش مثل قبل هفتگی.
+    if (event.cron === "30 2 * * *") {
+      ctx.waitUntil(purgeAiLogs(env).catch((e) => console.error("[ai purge]", e && e.message)));
+      return;
+    }
     ctx.waitUntil(
       (async () => {
         try {
