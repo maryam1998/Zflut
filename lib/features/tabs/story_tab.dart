@@ -741,7 +741,10 @@ class _StoryTabState extends ConsumerState<StoryTab> {
         "don't lower the story's quality. However, at least 2 or 3 of the selected "
         "words must be used in the story so it stays connected to the user's words.\n"
         '$lenLine'
-        'Start directly with the story — no title, no notes, no word list. Plain '
+        'Output format: the very first line must be exactly "TITLE: <title>" where '
+        'the title is a short, fitting name for this story (2-6 words, written in '
+        '$langLabel, no quotes, not just its first sentence). Then a blank line, '
+        'then the story itself — no notes, no word list. Plain '
         'text only: paragraphs separated by a blank line, no markdown.'
         '$kNoShareAiHint'
         '$kQualityAiHint';

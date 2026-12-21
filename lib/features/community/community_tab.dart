@@ -13,7 +13,10 @@ import '../../core/constants/supported_languages.dart';
 import '../../core/widgets/level_chips.dart';
 import '../../core/models/grammar_note.dart';
 import '../../core/native/native_bridge.dart';
+import '../../core/providers/language_selection_provider.dart';
 import '../../core/providers/reader_providers.dart';
+import '../../core/story/long_text_prep.dart' show splitSentencesText;
+import '../story/story_reader_panel.dart';
 import '../../core/providers/story_library_provider.dart';
 import '../../core/theme/app_theme_colors.dart';
 import '../../core/utils/html_entities.dart';
@@ -983,31 +986,36 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
         ],
       ]);
     }
-    // story / text — پاراگراف‌ها + ترجمه‌ی ذخیره‌شده (اگر هست)
-    final paras = (b['text'] ?? '').toString().split(RegExp(r'\n\s*\n')).where((p) => p.trim().isNotEmpty).toList();
-    final ui = Localizations.localeOf(context).languageCode;
-    List<String> tr = const [];
+    // story / text — همان خوانشگرِ داستان‌ها (ترجمه‌ی جمله‌به‌جمله، کادرِ سفید):
+    // زبان‌های ترجمه = زبان‌های انتخابیِ کاربر (مادری + مقصدها)، به‌جز زبانِ خودِ داستان.
+    // ترجمه‌ها اول از ترجمه‌های ذخیره‌شده‌ی خودِ داستان، بعد کشِ گوشی، بعد کشِ مشترکِ همه‌ی کاربرها
+    // می‌آیند و فقط جمله‌ی بی‌ترجمه به مترجم می‌رود (همان سیستمِ کشِ تبِ داستان).
+    final sel = ref.watch(languageSelectionProvider);
+    final storyLang = _card.lang.isEmpty ? 'en' : _card.lang;
+    final langs = <String>{
+      if (sel.native.isNotEmpty && !sel.targets.contains(sel.native)) sel.native,
+      ...sel.targets,
+    }.where((l) => l != storyLang).toList();
+    final trans = <String, List<String>>{};
     final trAll = b['translations'];
-    if (trAll is Map && trAll[ui] is List) tr = [for (final x in trAll[ui] as List) x.toString()];
-    final showTr = tr.length == paras.length;
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      for (var i = 0; i < paras.length; i++)
-        Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            SelectableText(paras[i].trim(),
-                textDirection: autoDir(paras[i]),
-                style: TextStyle(color: c.ink, fontSize: 15, height: 1.8)),
-            if (showTr && tr[i].trim().isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child: SelectableText(tr[i].trim(),
-                    textDirection: autoDir(tr[i]),
-                    style: TextStyle(color: c.translationText, fontSize: 13, height: 1.7)),
-              ),
-          ]),
-        ),
-    ]);
+    if (trAll is Map) {
+      trAll.forEach((k, v) {
+        if (v is List) trans[k.toString()] = [for (final x in v) x.toString()];
+      });
+    }
+    return StoryReaderPanel(
+      key: ValueKey('cm-${_card.id}'),
+      storyId: 'cm:${_card.id}',
+      title: '', // عنوان همین‌جا بالای برگه هست
+      text: (b['text'] ?? '').toString(),
+      langCode: storyLang,
+      targetLangs: langs,
+      paraTranslations: trans,
+      highlightWords: [if (b['words'] is List) for (final w in b['words'] as List) w.toString()],
+      dialogue: _card.category == 'conversational',
+      level: _card.level.isEmpty ? 'B1' : _card.level,
+      splitSentences: splitSentencesText,
+    );
   }
 
   @override
@@ -1246,7 +1254,9 @@ Future<void> showCommunityDetail(BuildContext context, CommunityCard card,
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
-    backgroundColor: context.appColors.paper,
+    // داستان/متن: زمینه‌ی سفید (نه کرمی)
+    backgroundColor:
+        (card.kind == 'story' || card.kind == 'text') ? Colors.white : context.appColors.paper,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
     ),
