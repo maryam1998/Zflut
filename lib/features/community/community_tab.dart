@@ -803,29 +803,8 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
   }
 
   // 👑 مخاطبِ محتوا: هر دو / فقط رایگان / فقط Pro
-  Future<void> _adminAudience() async {
-    final pick = await showDialog<String>(
-      context: context,
-      builder: (ctx) => SimpleDialog(
-        title: Text(ct(ctx, 'این محتوا برای چه کسانی نمایش داده شود؟', 'Who should see this content?')),
-        children: [
-          for (final o in [
-            ('all', ct(ctx, 'هر دو (رایگان و Pro)', 'Both (free and Pro)')),
-            ('free', ct(ctx, 'فقط کاربران رایگان', 'Free users only')),
-            ('pro', ct(ctx, 'فقط کاربران Pro', 'Pro users only')),
-          ])
-            SimpleDialogOption(
-              onPressed: () => Navigator.pop(ctx, o.$1),
-              child: Row(children: [
-                Icon(_card.audience == o.$1 ? Icons.radio_button_checked : Icons.radio_button_off, size: 18),
-                const SizedBox(width: 8),
-                Expanded(child: Text(o.$2)),
-              ]),
-            ),
-        ],
-      ),
-    );
-    if (pick == null || pick == _card.audience || !mounted) return;
+  Future<void> _adminAudience(String pick) async {
+    if (_busy || pick == _card.audience) return;
     setState(() => _busy = true);
     final r = await CommunityApi.adminAudience(_card.id, pick);
     if (!mounted) return;
@@ -1113,8 +1092,8 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
                               minimumSize: const Size(0, 34)),
                           icon: Icon(_saved ? Icons.check : Icons.bookmark_add_outlined, size: 15),
                           label: lbl(_saved
-                              ? ct(context, 'در کتابخانه‌ی من', 'In my library')
-                              : ct(context, 'ذخیره در کتابخانه‌ی من', 'Save to my library')),
+                              ? ct(context, 'ذخیره شد', 'Saved')
+                              : ct(context, 'ذخیره', 'Save')),
                         ),
                       ),
                     if (_card.mine) ...[
@@ -1128,8 +1107,8 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
                             style: outStyle,
                             icon: Icon(_card.isPublic ? Icons.lock_outline : Icons.public, size: 15),
                             label: lbl(_card.isPublic
-                                ? ct(context, 'خصوصی کردن', 'Make private')
-                                : ct(context, 'عمومی کردن', 'Make public')),
+                                ? ct(context, 'خصوصی', 'Private')
+                                : ct(context, 'عمومی', 'Public')),
                           ),
                         ),
                       ],
@@ -1184,56 +1163,58 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
                           ),
                         ),
                       );
-                  return Column(children: [
+                  final gold = context.appColors.gold;
+                  ButtonSegment<String> seg(String v, String t) => ButtonSegment<String>(
+                        value: v,
+                        label: Text(t, maxLines: 1, style: const TextStyle(fontSize: 11.5)),
+                      );
+                  return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                     Row(children: [
                       btn(
                         _card.pinned > 0 ? Icons.push_pin : Icons.push_pin_outlined,
                         _card.pinned > 0
-                            ? ct(context, 'برداشتنِ سنجاق', 'Unpin')
-                            : ct(context, 'سنجاق در جدیدترین/محبوب‌ترین', 'Pin to Newest/Popular'),
+                            ? ct(context, 'برداشتن سنجاق', 'Unpin')
+                            : ct(context, 'سنجاق', 'Pin'),
                         (_busy || _card.adminHidden) ? null : _adminPin,
                       ),
                       const SizedBox(width: 6),
                       btn(
                         _card.homeRank > 0 ? Icons.star : Icons.star_border,
-                        _card.homeRank > 0
-                            ? ct(context, 'برداشتن از صفحه‌ی اول', 'Remove from home')
-                            : ct(context, 'نمایش در صفحه‌ی اول', 'Show on home'),
+                        ct(context, 'صفحه اول', 'Home'),
                         (_busy || _card.adminHidden) ? null : _adminHome,
                       ),
-                    ]),
-                    const SizedBox(height: 6),
-                    Row(children: [
-                      btn(
-                        Icons.groups_outlined,
-                        _card.audience == 'free'
-                            ? ct(context, 'مخاطب: فقط رایگان', 'Audience: free only')
-                            : (_card.audience == 'pro'
-                                ? ct(context, 'مخاطب: فقط Pro', 'Audience: Pro only')
-                                : ct(context, 'مخاطب: هر دو', 'Audience: both')),
-                        (_busy || _card.adminHidden) ? null : _adminAudience,
-                      ),
-                    ]),
-                    const SizedBox(height: 6),
-                    Row(children: [
+                      const SizedBox(width: 6),
                       btn(
                         _card.adminHidden ? Icons.visibility_outlined : Icons.visibility_off_outlined,
-                        _card.adminHidden
-                            ? ct(context, 'بازگرداندن به صفحه', 'Show again')
-                            : ct(context, 'حذف از صفحه‌ی اشتراک', 'Remove from community'),
+                        _card.adminHidden ? ct(context, 'نمایش', 'Show') : ct(context, 'پنهان', 'Hide'),
                         _busy ? null : _adminHide,
                         col: _card.adminHidden ? null : rose,
                       ),
-                    ]),
-                    const SizedBox(height: 6),
-                    Row(children: [
+                      const SizedBox(width: 6),
                       btn(
                         Icons.delete_outline,
-                        ct(context, 'حذف همیشگی', 'Delete permanently'),
+                        ct(context, 'حذف', 'Delete'),
                         _busy ? null : _adminDelete,
                         col: rose,
                       ),
                     ]),
+                    const SizedBox(height: 6),
+                    // 👥 مخاطب: هر سه گزینه همیشه دیده می‌شوند
+                    SegmentedButton<String>(
+                      segments: [
+                        seg('all', ct(context, 'هر دو', 'Both')),
+                        seg('free', ct(context, 'رایگان', 'Free')),
+                        seg('pro', 'Pro'),
+                      ],
+                      selected: {_card.audience},
+                      onSelectionChanged:
+                          (_busy || _card.adminHidden) ? null : (v) => _adminAudience(v.first),
+                      style: SegmentedButton.styleFrom(
+                        visualDensity: const VisualDensity(horizontal: -2, vertical: -2),
+                        selectedBackgroundColor: gold,
+                        selectedForegroundColor: Colors.white,
+                      ),
+                    ),
                   ]);
                 }),
               ),
@@ -1254,9 +1235,8 @@ Future<void> showCommunityDetail(BuildContext context, CommunityCard card,
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
-    // داستان/متن: زمینه‌ی سفید (نه کرمی)
-    backgroundColor:
-        (card.kind == 'story' || card.kind == 'text') ? Colors.white : context.appColors.paper,
+    // زمینه‌ی سفید برای همه‌ی انواع (نه کرمی)
+    backgroundColor: Colors.white,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
     ),
