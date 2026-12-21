@@ -10,6 +10,7 @@
 import { requireAdmin, handleLogin, handleLogout, audit } from "./admin_auth.js";
 import { ensureEventTables } from "./events.js";
 import { ensureMetricsTables } from "./metrics.js";
+import * as content from "./admin_content.js";
 import { PANEL_HTML } from "./admin_panel.js";
 
 const D = /^\d{4}-\d{2}-\d{2}$/;
@@ -481,6 +482,14 @@ export async function handleAdminApi(request, env, url) {
     if (path === "credits") return jr(await creditsList(env, url));
     if (path === "popularity") return jr(await popularity(env, url));
     if (path === "popularity/detail") return jr(await popularityDetail(env, url));
+    if (path === "stories" || path === "shared") return jr(await content.community(env, url, (await emailMapOf(env)).map, path === "stories"));
+    if (path === "words") return jr(await content.words(env, url));
+    if (path === "conversations") return jr(await content.conversations(env, url));
+    if (path === "shared/item" || path === "conversations/item") {
+      const d = path === "shared/item" ? await content.communityItem(env, url, (await emailMapOf(env)).map) : await content.conversation(env, url);
+      if (!d.error) await audit(env, admin.email, "view_content", url.searchParams.get("id") || "", request);
+      return jr(d, d.error ? 404 : 200);
+    }
     return jr({ error: "not_found" }, 404);
   } catch (e) {
     console.log("admin api error", path, String(e));

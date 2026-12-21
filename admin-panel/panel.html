@@ -78,9 +78,11 @@ svg text{fill:var(--mut);font-size:10px}
     <a data-v="users">کاربران</a>
     <a data-v="ai">هوش مصنوعی</a>
     <a data-v="pop">رتبه‌بندی محبوبیت</a>
-    <a data-v="stories" class="soon">داستان‌ها و محتوای اشتراکی<small>مرحله ۳</small></a>
-    <a data-v="words" class="soon">لغات و مکالمات<small>مرحله ۳</small></a>
     <a data-v="pay">پرداخت‌ها و اشتراک‌ها</a>
+    <a data-v="stories">داستان‌ها</a>
+    <a data-v="shared">محتوای اشتراکی</a>
+    <a data-v="words">لغات</a>
+    <a data-v="convs">مکالمات</a>
     <a data-v="fin" class="soon">گزارش‌های مالی<small>مرحله ۴</small></a>
     <div style="margin-top:16px;padding:0 8px;font-size:12px;opacity:.85" id="who"></div>
     <a id="out" style="margin-top:8px">خروج</a>
@@ -255,8 +257,8 @@ function popDetail(d){
   h+='<table style="margin-top:10px"><tr><th>پرکاربرترین کاربران</th><th>استفاده</th></tr>'+(d.top_users.map(function(u){return '<tr><td dir="ltr">'+esc(u.email||String(u.user_id).slice(0,8))+'</td><td class="num">'+n(u.uses)+'</td></tr>'}).join("")||'<tr><td colspan="2" class="empty">—</td></tr>')+'</table></div>';
   return h+'</div></div>';
 }
-var TITLES={dash:"داشبورد",ai:"گزارش مصرف هوش مصنوعی",pop:"رتبه‌بندی محبوبیت امکانات",users:"کاربران",pay:"پرداخت‌ها، اشتراک‌ها و اعتبارها"};
-var SOON={stories:["داستان‌ها و محتوای اشتراکی","مرحله ۳"],words:["لغات و مکالمات","مرحله ۳: فقط‌خواندنی با جست‌وجو و جزئیات."],fin:["گزارش‌های مالی","مرحله ۴"]};
+var TITLES={dash:"داشبورد",ai:"گزارش مصرف هوش مصنوعی",pop:"رتبه‌بندی محبوبیت امکانات",users:"کاربران",pay:"پرداخت‌ها، اشتراک‌ها و اعتبارها",stories:"داستان‌ها",shared:"محتوای اشتراکی کاربران",words:"لغات",convs:"مکالمات"};
+var SOON={fin:["گزارش‌های مالی","مرحله ۴"]};
 
 // ── مرحله ۲: کاربران و پرداخت‌ها
 var uid=null,U={q:"",status:"all",sort:"joined",page:1},payTab="tx",P={market:"",sku:"",status:"",q:"",page:1},S={status:"active",q:"",page:1},C={month:"",q:"",sort:"used",page:1},lastPay=[];
@@ -336,6 +338,46 @@ function credView(d){
   return h;
 }
 
+// ── مرحله ۳: محتوا (فقط‌خواندنی)
+var K={},last=[];
+var API3={stories:"stories",shared:"shared",words:"words",convs:"conversations"};
+function f3(){return K[cur]||(K[cur]={page:1})}
+function sel(k,label,list){var f=f3();return '<select data-f3="'+k+'" style="width:auto"><option value="">'+label+'</option>'+(list||[]).map(function(x){return '<option value="'+esc(x)+'"'+(f[k]===x?" selected":"")+'>'+esc(x)+'</option>'}).join("")+'</select>'}
+function view3(d){
+  if(d.available===false)return '<div class="note warn">'+esc(d.reason)+'</div>';
+  last=d.rows;
+  var com=cur==="stories"||cur==="shared";
+  var h=(d.missing&&d.missing.length?'<div class="note warn">جدول در دسترس نیست: '+esc(d.missing.join("، "))+'</div>':'')+
+    '<div class="bar"><input data-f3="q" placeholder="جست‌وجو" value="'+esc(f3().q||"")+'" style="width:220px">'+
+    (com?(cur==="shared"?sel("kind","همه‌ی انواع",d.kinds):"")+sel("lang","همه‌ی زبان‌ها",d.langs):cur==="words"?sel("list","همه‌ی فهرست‌ها",d.lists)+sel("category","همه‌ی دسته‌ها",d.categories):sel("kind","همه‌ی انواع",d.kinds))+
+    sel("level","همه‌ی سطح‌ها",d.levels)+'<button class="btn sm" id="go3">اعمال</button></div><div id="det3"></div>';
+  var head=com?["عنوان","سازنده","تاریخ","زبان","سطح","نوع","انتشار","بازدید","ذخیره","گزارش"]:cur==="words"?["لغت","معنی","سطح","دسته","فهرست"]:["عنوان","سطح","نوع","سناریو","جمله"];
+  var rows=d.rows.map(function(r,i){
+    var c=com?[esc(r.title),esc(r.author||r.email||r.owner),esc(fdate(r.created)),esc(r.lang||"—"),esc(r.level||"—"),esc(r.kind),esc(pub(r)),n(r.views),n(r.saves),n(r.reports)]
+      :cur==="words"?['<span dir="ltr">'+esc(r.en)+'</span>',esc(r.fa||"—"),esc(r.level),esc(r.category||"—"),esc(r.list)]
+      :['<span dir="ltr">'+esc(r.title)+'</span>',esc(r.levels.join("، ")),esc(r.kind),n(r.scenarios),r.sentences==null?"—":n(r.sentences)];
+    return '<tr class="click" data-i3="'+i+'">'+c.map(function(x){return '<td>'+x+'</td>'}).join("")+'</tr>'});
+  return h+'<div class="card"><div>'+n(d.total)+' مورد · صفحه '+n(d.page)+'</div>'+tbl(head,rows,"موردی نیست")+
+    '<div class="pager"><button class="btn sec sm" data-c3="-1"'+(d.page<=1?" disabled":"")+'>قبلی</button><button class="btn sec sm" data-c3="1"'+(d.page*d.size>=d.total?" disabled":"")+'>بعدی</button></div></div>';
+}
+function pub(r){return (r.visibility==="public"?"عمومی":r.visibility)+" · "+r.status+(r.admin_hidden?" · پنهان‌شده":"")}
+function kv(o){return tbl(["مورد","مقدار"],o.filter(function(x){return x[1]!=null&&x[1]!==""}).map(function(x){return '<tr><td>'+x[0]+'</td><td style="white-space:pre-wrap" dir="auto">'+esc(typeof x[1]==="object"?JSON.stringify(x[1],null,2):x[1])+'</td></tr>'}))}
+function show3(h){var el=$("#det3");el.innerHTML='<div class="card" style="margin-bottom:12px">'+h+'</div>';el.scrollIntoView({behavior:"smooth"})}
+function open3(r){
+  if(cur==="words")return show3(kv([["لغت",r.en],["معنی",r.fa],["تلفظ",r.ipa||r.pronunciation||"در داده ثبت نشده"],["مثال",r.example||"در داده ثبت نشده"],["هم‌آیند",r.collocation],["نقش دستوری",r.pos],["ترجمه‌ها",r.translations],["سطح",r.level],["دسته",r.category],["فهرست",r.list],["شناسه",r.id]]));
+  var v=cur;
+  api(v==="convs"?"conversations/item":"shared/item",{id:r.id}).then(function(d){
+    if(cur!==v)return;
+    if(v==="convs")return show3('<h3 dir="auto">'+esc(d.title)+'</h3>'+d.scenarios.map(function(s){
+      var A=s.speakerA||[],B=s.speakerB||[],out="";
+      for(var i=0;i<Math.max(A.length,B.length);i++)[["A",A[i]],["B",B[i]]].forEach(function(p){if(p[1])out+='<div>'+p[0]+': '+esc(p[1].en)+(p[1].fa?'<div dir="rtl">'+esc(p[1].fa)+'</div>':'')+'</div>'});
+      return '<h3>'+esc(s.scenario)+'</h3><div dir="ltr" style="text-align:left"><small>'+esc(s.context||"")+'</small>'+out+'</div>'}).join(""));
+    var b=d.body||{};
+    show3('<h3 dir="auto">'+esc(d.title)+'</h3>'+(d.email?'<a class="chip" data-u="'+esc(d.owner)+'">پروفایل سازنده</a>':'')+
+      kv([["سازنده",d.author||d.email||d.owner],["تاریخ",ftime(d.created)],["وضعیت",pub(d)],["بازدید",d.views],["ذخیره",d.saves],["گزارش",d.reports],["متن",typeof b==="string"?b:b.text||b.markdown||b]]));
+  }).catch(function(e){if(cur===v)show3('خطا: '+esc(e.message))});
+}
+
 function setView(v){
   cur=v;
   document.querySelectorAll("nav a[data-v]").forEach(function(a){a.classList.toggle("on",a.dataset.v===v)});
@@ -359,12 +401,18 @@ function load(){
     else if(payTab==="subs")p=api("subscriptions",{status:S.status,q:S.q,page:S.page}).then(subsView);
     else p=api("credits",{month:C.month,q:C.q,sort:C.sort,page:C.page}).then(credView);
   }
+  else if(API3[cur])p=api(API3[cur],f3()).then(view3);
   else p=api("popularity",{from:R.from,to:R.to,kind:popKind}).then(popView);
   p.then(function(h){if(my===busy)$("#view").innerHTML=h}).catch(function(e){if(String(e.message)!=="401"&&my===busy)$("#view").innerHTML='<div class="note warn">خطا در دریافت اطلاعات ('+esc(e.message)+')</div>'});
 }
 $("#view").addEventListener("click",function(e){
   var t=e.target;
   var uel=t.closest&&t.closest("[data-u]");
+  if(API3[cur]&&!uel){
+    if(t.id==="go3"){document.querySelectorAll("[data-f3]").forEach(function(x){f3()[x.dataset.f3]=x.value.trim()});f3().page=1;load();return}
+    if(t.dataset.c3){f3().page+=Number(t.dataset.c3);load();return}
+    var r3=t.closest("tr[data-i3]");if(r3)open3(last[Number(r3.dataset.i3)]);
+    return}
   if(uel){uid=uel.dataset.u;if(cur!=="users"){cur="users";document.querySelectorAll("nav a[data-v]").forEach(function(a){a.classList.toggle("on",a.dataset.v==="users")});$("#title").textContent=TITLES.users}load();window.scrollTo(0,0);return}
   if(t.id==="u_back"){uid=null;load();return}
   if(t.id==="u_go"){U.q=$("#u_q").value;U.sort=$("#u_sort").value;U.page=1;load();return}
