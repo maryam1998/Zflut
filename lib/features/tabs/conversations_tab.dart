@@ -48,7 +48,6 @@ import '../shell/widgets/shell_header.dart';
 import '../words/widgets/stage_chips_bar.dart' show StageChips;
 import '../shell/widgets/spotlight_tour.dart' show TourTarget, SpotlightTour;
 import '_hope_panel.dart' show uiContentDirection;
-import '../community/community_grammar_widgets.dart' show HomeSuggestions;
 import 'scenario_practice.dart' show ScenarioPracticeSection;
 
 class ConversationsTab extends ConsumerStatefulWidget {
@@ -999,11 +998,6 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
       padding: const EdgeInsets.only(bottom: 90),
       children: [
         const ShellHeader(),
-        // 🌍 «پیشنهاد برای شما» (ویدیو/داستان/گرامرهای برتر؛ اگر محتوایی نبود هیچ جایی نمی‌گیرد)
-        const Padding(
-          padding: EdgeInsets.fromLTRB(12, 8, 12, 4),
-          child: HomeSuggestions(),
-        ),
         _levelBar(),
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
@@ -1112,7 +1106,7 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
     final c = context.appColors;
     return ListView(
       children: [
-        const ShellHeader(),
+        const ShellHeader(showSuggestions: false),
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
           child: InkWell(
@@ -1251,7 +1245,7 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
       child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const ShellHeader(),
+        const ShellHeader(showSuggestions: false),
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
           child: Column(

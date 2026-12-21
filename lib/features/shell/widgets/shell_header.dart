@@ -11,6 +11,7 @@ import 'language_picker.dart';
 import 'settings_sheet.dart';
 import 'spotlight_tour.dart' show TourTarget;
 import 'sub_tabs_row.dart';
+import '../../community/community_grammar_widgets.dart' show HomeSuggestions;
 
 /// هدر + زبان‌ها + گروه‌ها + زیرتب‌ها.
 ///
@@ -19,7 +20,9 @@ import 'sub_tabs_row.dart';
 /// و فقط وقتی به ابتدای لیست برگردی دیده می‌شود. (بدون NestedScrollView،
 /// بدون شناور/snap → اسکرول روان و بدون هماهنگی‌های اضافی.)
 class ShellHeader extends StatelessWidget {
-  const ShellHeader({super.key});
+  /// «پیشنهاد برای شما» زیرِ تب‌ها؛ در صفحه‌های داخلی (مثلِ یک درسِ باز) خاموش می‌شود.
+  final bool showSuggestions;
+  const ShellHeader({super.key, this.showSuggestions = true});
 
   // بدون حساسیت به حروف: مسیر '/vocab-in-use' ↔ کلید 'vocabInUse'
   static String _normalize(String key) =>
@@ -90,6 +93,12 @@ class ShellHeader extends StatelessWidget {
             group: currentGroup,
             activeTabKey: activeTab,
             onTabSelected: (tab) => context.go(routeOf(tab)),
+          ),
+        // ⭐ روی همه‌ی تب‌ها (جز «اشتراکی» که خودش فهرستِ کامل است)
+        if (showSuggestions && loc != '/community')
+          const Padding(
+            padding: EdgeInsets.fromLTRB(12, 8, 12, 4),
+            child: HomeSuggestions(),
           ),
       ],
     ));
