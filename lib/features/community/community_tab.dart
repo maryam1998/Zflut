@@ -1006,7 +1006,7 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
     return StoryReaderPanel(
       key: ValueKey('cm-${_card.id}'),
       storyId: 'cm:${_card.id}',
-      title: '', // عنوان همین‌جا بالای برگه هست
+      title: _card.title, // عنوان بالای کادرِ سفید، مثلِ کارتِ کتابخانه
       text: (b['text'] ?? '').toString(),
       langCode: storyLang,
       targetLangs: langs,
@@ -1034,11 +1034,14 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
                 Icon(_kindIcon(_card.kind), color: c.gold, size: 20),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: Text(_card.title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      textDirection: autoDir(_card.title),
-                      style: TextStyle(color: c.ink, fontSize: 16, fontWeight: FontWeight.w800)),
+                  // داستان/متن: عنوان داخلِ کادرِ سفید است (تکراری نشود)
+                  child: (_card.kind == 'story' || _card.kind == 'text')
+                      ? const SizedBox.shrink()
+                      : Text(_card.title,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          textDirection: autoDir(_card.title),
+                          style: TextStyle(color: c.ink, fontSize: 16, fontWeight: FontWeight.w800)),
                 ),
                 IconButton(
                   icon: const Icon(Icons.close),
