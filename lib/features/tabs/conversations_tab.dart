@@ -319,7 +319,7 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
   Set<String> _levels = <String>{};
 
   /// 🎒 true = «Primary School ▸ A1» (فقط موضوع‌های kind=='primary')
-  bool _primary = true; // پیش‌فرض: مقطع تحصیلی ▸ Preschool (A1)
+  bool _primary = false; // پیش‌فرض: نمای CEFR (همه‌ی سطح‌ها)
 
   /// مقاطعِ انتخاب‌شده زیرِ Education stage (چندانتخابی): 'A1' … 'C1' (شناسه‌ی موضوع‌ها p-a1-… / p-a2-…)
   Set<String> _primaryLevels = <String>{'A1'};
