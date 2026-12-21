@@ -27,8 +27,8 @@ const String kLowerSecondaryChipLabel = 'Lower Secondary'; // B1
 const String kUpperSecondaryChipLabel = 'Upper Secondary'; // B2
 const String kUniversityChipLabel = 'University'; // C1
 
-/// پیش‌فرضِ تبِ لغات: مقطعِ Preschool (A1). لمسِ چیپ‌های CEFR آن را به null برمی‌گرداند.
-final wordsStageProvider = StateProvider<String?>((ref) => kStagePrimary);
+/// پیش‌فرضِ تبِ لغات: نمای CEFR (null). لمسِ چیپ‌های مقطع تحصیلی آن را به [kStagePrimary] می‌برد.
+final wordsStageProvider = StateProvider<String?>((ref) => null);
 
 /// سطحِ انتخاب‌شده‌ی مرحله‌ی Primary در تبِ لغات: 'A1'، 'A2' یا 'B1'
 final primaryLevelProvider = StateProvider<String>((ref) => 'A1');
