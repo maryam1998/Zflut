@@ -4095,6 +4095,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
       else if (!flat && openTopic == null)
         TopicCardGrid(
           scope: 'story',
+          art: _libKind != 'video',
           toolbar: kindChips,
           groups: {
             for (final k in counts.keys)

@@ -1,4 +1,4 @@
-// 🎨 تصویرِ AI برای کارت‌های موضوعی — یک تصویر برای هر موضوع، مشترک بینِ همه‌ی کاربران (D1).
+// 🎨 تصویرِ AI برای کارت‌های موضوعیِ داستان و گرامر — یک تصویر برای هر موضوع، مشترک بینِ همه‌ی کاربران (D1).
 //  GET /api/topic-image?key=health → 200 (بایتِ تصویر) | 202 {retry_after} (در حال ساخت) | 404
 //  زنجیره: Cloudflare Workers AI → Pollinations → AI Horde. هیچ‌کدام Groq/DeepSeek نیست.
 //  تنظیماتِ اختیاری (بدون آن‌ها هم کار می‌کند): POLLINATIONS_API_KEY ، AI_HORDE_API_KEY ، [images] binding.
@@ -15,6 +15,30 @@ export const TOPICS = {
   "g:crime": "a magnifying glass over footprints", "g:scientific": "a microscope and laboratory flasks",
   "g:philosophical": "a thinking statue with a light bulb", "g:metaphysical": "a mystical spiral galaxy portal",
   "g:conversational": "two speech bubbles between two friendly people",
+  // گرامر (پیشوندِ gr:)
+  "gr:have": "open hands holding a gift box",
+  "gr:be": "a person looking at their reflection in a mirror",
+  "gr:do": "a toolbox with tools",
+  "gr:future": "a crystal ball showing a rising sun",
+  "gr:modal": "a traffic light with three colored lamps",
+  "gr:conditional": "a road splitting into two paths",
+  "gr:usedto": "an old photo album with a circular arrow",
+  "gr:passive": "two curved arrows swapping around a box",
+  "gr:perfect": "a finished puzzle with a green check mark",
+  "gr:past": "an antique clock and a sepia photo",
+  "gr:continuous": "an hourglass with flowing sand",
+  "gr:subjunctive": "a dreamy thought cloud with stars",
+  "gr:serestar": "a balance scale with two different shapes",
+  "gr:porpara": "a target with an arrow and a signpost",
+  "gr:case": "colorful building blocks neatly sorted",
+  "gr:article": "three small gift tags on different objects",
+  "gr:preposition": "a ball placed on, under and beside a box",
+  "gr:pronoun": "simple friendly figures pointing at each other",
+  "gr:comparison": "a bar chart with a small and a tall bar",
+  "gr:question": "a big question mark with a magnifying glass",
+  "gr:correction": "a speech bubble with a pencil fixing it",
+  "gr:vocab": "a stack of books with colorful word cards without writing",
+  "gr:other": "a notebook and a pen",
 };
 // سقفِ روزانه‌ی هر سرویس (UTC). هر تصویرِ flux-schnell حدودِ ۶۰ نورون است.
 const CAPS = { cloudflare: 30, pollinations: 50, horde: 100 };

@@ -43,6 +43,13 @@ test("اول ۲۰۲، بعد تصویر از کش؛ دوباره ساخته نم
   await get("health");
   assert.deepEqual(calls, ["cf"]);
 });
+test("کلیدِ گرامر جدا از داستان است", async () => {
+  calls = [];
+  assert.equal((await get("gr:have")).status, 202);
+  assert.equal((await get("gr:have")).status, 200);
+  assert.equal((await get("have")).status, 404);
+  assert.deepEqual(calls, ["cf"]);
+});
 test("سهمیه‌ی Cloudflare تمام → Pollinations؛ Cloudflare تا فردا امتحان نمی‌شود", async () => {
   calls = []; cfError = "4006: daily free allocation of neurons";
   await get("food"); await get("travel");

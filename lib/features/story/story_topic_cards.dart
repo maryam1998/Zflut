@@ -12,6 +12,7 @@ import '../../core/usage/pro_i18n.dart';
 import '../../core/utils/num_format.dart';
 import '../../core/widgets/card_view_toggle.dart';
 import '../../core/widgets/topic_row_card.dart';
+import '../tabs/grammar_topic.dart' show kGrammarCards;
 import 'story_topic.dart';
 
 /// یک آیتمِ داخلِ کارت (داستان / یادداشت / گفتگو) و تعدادِ جمله‌هایش.
@@ -181,7 +182,11 @@ class TopicCardGrid extends ConsumerWidget {
     this.toolbar,
     this.recent,
     this.onOpenAll,
+    this.art = true,
   });
+
+  /// false = بدونِ تصویرِ AI (مثلاً فیلترِ «ویدیو»)
+  final bool art;
 
   static String _same(String k) => k;
 
@@ -266,9 +271,16 @@ class TopicCardGrid extends ConsumerWidget {
                     ? storyTopicImageFor(k)
                     : (scope == 'grammar' ? grammarTopicImageFor(k) : null));
             final color = Color(data.color);
-            // 🎨 تصویرِ AI فقط برای کارت‌های داستان‌ساز (ویدیو/داستان/متن)
-            final artKey =
-                scope == 'story' && !isAll && topicArtEligible(k) ? k : null;
+            // 🎨 تصویرِ AI فقط برای داستان و گرامر (کارت‌های زبان و فیلترِ ویدیو مثلِ قبل)
+            final String? artKey = isAll || !art || !topicArtEligible(k)
+                ? null
+                : scope == 'story'
+                    ? k
+                    : scope == 'grammar'
+                        ? (kGrammarCards.containsKey(k)
+                            ? 'gr:$k'
+                            : (k.startsWith('c:') ? k : null))
+                        : null;
             final isRead = !isAll && ticked.contains(cardId(k));
             final sentences = items.fold<int>(0, (n, e) => n + e.sentences);
             final done = items.where((e) => seen.contains(e.id)).length;
