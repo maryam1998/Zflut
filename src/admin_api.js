@@ -241,6 +241,212 @@ async function popularityDetail(env, url) {
   };
 }
 
+
+// ═════════════════════════════ مرحله ۲: کاربران، اشتراک‌ها، پرداخت‌ها، اعتبارها ═════════════════════════════
+// همه فقط‌خواندنی. منبع: Supabase Admin API (کاربران) + D1 (entitlements, iap_purchases, user_credits, devices, …).
+const UUID_RE = /^[0-9a-f-]{36}$/i;
+const PAGE = 50;
+
+function proStatus(e, now) {
+  if (!e || e.plan !== "pro") return "free";
+  return !e.pro_until || e.pro_until > now ? "pro" : "expired";
+}
+async function emailMapOf(env) {
+  const su = await supabaseUsers(env);
+  return { su, map: new Map((su.list || []).map((u) => [u.id, u.email])) };
+}
+function idsMatching(list, qs) {
+  const t = qs.toLowerCase();
+  return list.filter((u) => (u.email || "").toLowerCase().includes(t) || u.id === qs || u.id.startsWith(t)).slice(0, 300).map((u) => u.id);
+}
+async function ensureCreditTables(env) {
+  await env.TR_DB.batch([
+    env.TR_DB.prepare("CREATE TABLE IF NOT EXISTS user_credits (user_id TEXT NOT NULL, month TEXT NOT NULL, used INTEGER NOT NULL DEFAULT 0, capped_at INTEGER, PRIMARY KEY (user_id, month))"),
+    env.TR_DB.prepare("CREATE TABLE IF NOT EXISTS user_credit_features (user_id TEXT NOT NULL, month TEXT NOT NULL, feature TEXT NOT NULL, credits INTEGER NOT NULL DEFAULT 0, calls INTEGER NOT NULL DEFAULT 0, free_calls INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (user_id, month, feature))"),
+  ]).catch(() => {});
+}
+const creditCap = (env) => (Number(env.PRO_MONTHLY_CREDITS) > 0 ? Math.floor(Number(env.PRO_MONTHLY_CREDITS)) : 9000);
+
+async function usersList(env, url) {
+  await ensureEventTables(env).catch(() => {});
+  const su = await supabaseUsers(env, url.searchParams.get("refresh") === "1");
+  if (!su.available) return { available: false, reason: su.reason };
+  const now = Date.now();
+  const ent = await q(env, "SELECT user_id, plan, pro_until, source FROM entitlements");
+  const entMap = new Map(ent.rows.map((e) => [e.user_id, e]));
+  const act = await q(env, "SELECT user_id, MAX(day) AS last_day, SUM(n) AS uses FROM usage_user_daily GROUP BY user_id");
+  const actMap = new Map(act.rows.map((a) => [a.user_id, a]));
+  let rows = su.list.map((u) => {
+    const e = entMap.get(u.id);
+    const a = actMap.get(u.id);
+    return { id: u.id, email: u.email, provider: u.provider, created_at: u.created_at, last_sign_in_at: u.last_sign_in_at, banned: u.banned,
+      status: proStatus(e, now), pro_until: e ? e.pro_until : null, source: e ? e.source : null,
+      last_day: a ? a.last_day : null, uses: a ? Number(a.uses) : 0 };
+  });
+  const summary = { total: rows.length, pro: rows.filter((x) => x.status === "pro").length, expired: rows.filter((x) => x.status === "expired").length, free: rows.filter((x) => x.status === "free").length };
+  const qs = (url.searchParams.get("q") || "").trim().slice(0, 100);
+  if (qs) { const t = qs.toLowerCase(); rows = rows.filter((x) => (x.email || "").toLowerCase().includes(t) || x.id === qs || x.id.startsWith(t)); }
+  const st = url.searchParams.get("status") || "all";
+  if (["pro", "expired", "free"].includes(st)) rows = rows.filter((x) => x.status === st);
+  const sort = url.searchParams.get("sort") || "joined";
+  const ts = (x) => (x ? Date.parse(x) || 0 : 0);
+  if (sort === "signin") rows.sort((a, b) => ts(b.last_sign_in_at) - ts(a.last_sign_in_at));
+  else if (sort === "uses") rows.sort((a, b) => b.uses - a.uses);
+  else rows.sort((a, b) => ts(b.created_at) - ts(a.created_at));
+  const page = Math.max(1, Math.min(2000, Number(url.searchParams.get("page")) || 1));
+  return { available: true, cached_at: su.at, summary, matching: rows.length, page, page_size: PAGE, rows: rows.slice((page - 1) * PAGE, page * PAGE) };
+}
+
+async function userDetail(env, url, admin, request) {
+  const id = url.searchParams.get("id") || "";
+  if (!UUID_RE.test(id)) return { error: "bad_id" };
+  await ensureEventTables(env).catch(() => {});
+  await ensureMetricsTables(env).catch(() => {});
+  await ensureCreditTables(env);
+  const now = Date.now();
+  // پروفایلِ تازه از Supabase (اگر در دسترس نبود، از کشِ فهرست)
+  let profile = null, pReason = null;
+  if (env.SUPABASE_SERVICE_KEY && env.SUPABASE_URL) {
+    try {
+      const base = String(env.SUPABASE_URL).trim().replace(/\/+$/, "");
+      const key = String(env.SUPABASE_SERVICE_KEY).trim();
+      const r = await fetch(`${base}/auth/v1/admin/users/${id}`, { headers: { apikey: key, Authorization: "Bearer " + key } });
+      if (r.ok) {
+        const u = await r.json();
+        profile = { id: u.id, email: u.email || "", phone: u.phone || "", created_at: u.created_at || null, last_sign_in_at: u.last_sign_in_at || null,
+          provider: (u.app_metadata && u.app_metadata.provider) || "", providers: (u.app_metadata && u.app_metadata.providers) || [],
+          confirmed: !!(u.email_confirmed_at || u.confirmed_at), banned: !!u.banned_until };
+      } else pReason = "Supabase " + r.status;
+    } catch { pReason = "Supabase unreachable"; }
+  } else pReason = "SUPABASE_SERVICE_KEY تنظیم نشده";
+  const ent = await one(env, "SELECT plan, pro_until, source, note, updated FROM entitlements WHERE user_id = ?1", [id]);
+  const purchases = await q(env, "SELECT k, market, sku, months, purchase_time, granted, pro_until, created FROM iap_purchases WHERE user_id = ?1 ORDER BY created DESC LIMIT 100", [id]);
+  const months = await q(env, "SELECT month, used, capped_at FROM user_credits WHERE user_id = ?1 ORDER BY month DESC LIMIT 6", [id]);
+  const lastMonth = months.rows[0] ? months.rows[0].month : null;
+  const cfeat = lastMonth ? await q(env, "SELECT feature, credits, calls, free_calls FROM user_credit_features WHERE user_id = ?1 AND month = ?2 ORDER BY credits DESC", [id, lastMonth]) : { rows: [] };
+  const d30 = shiftDay(todayStr(), -29);
+  const usage = await q(env, "SELECT feature, SUM(n) AS uses, MAX(day) AS last_day FROM usage_user_daily WHERE user_id = ?1 AND day >= ?2 GROUP BY feature ORDER BY uses DESC", [id, d30]);
+  const tot = await one(env, "SELECT MAX(day) AS last_day, SUM(n) AS uses, MIN(day) AS first_day FROM usage_user_daily WHERE user_id = ?1", [id]);
+  const ai = await q(env, "SELECT feature, COUNT(*) AS requests, SUM(1-ok) AS failed, SUM(cost_micro) AS cost_micro FROM ai_request_log WHERE user_id = ?1 GROUP BY feature ORDER BY requests DESC", [id]);
+  const devices = await q(env, "SELECT type, model, created, last_seen, revoked FROM devices WHERE user_id = ?1 ORDER BY last_seen DESC LIMIT 10", [id]);
+  const community = await q(env, "SELECT kind, visibility, status, COUNT(*) AS n FROM community_items WHERE owner = ?1 GROUP BY kind, visibility, status", [id]);
+  const events = await q(env, "SELECT ts, feature, op, ok, src FROM usage_events WHERE user_id = ?1 ORDER BY ts DESC LIMIT 20", [id]);
+  if (!profile && !ent && !purchases.rows.length && !tot && !months.rows.length) return { error: "not_found", reason: pReason };
+  await audit(env, admin.email, "view_user", id, request);
+  return {
+    id, profile, profile_reason: pReason,
+    subscription: { status: proStatus(ent, now), plan: ent ? ent.plan : null, pro_until: ent ? ent.pro_until : null, source: ent ? ent.source : null, note: ent ? ent.note : null, updated: ent ? ent.updated : null },
+    purchases: purchases.rows.map((p) => ({ ...p, k: String(p.k).slice(0, 10) + "…" })),
+    credits: { cap: creditCap(env), months: months.rows, features: cfeat.rows, features_month: lastMonth },
+    activity: { first_day: tot ? tot.first_day : null, last_day: tot ? tot.last_day : null, uses: tot ? Number(tot.uses || 0) : 0, by_feature_30d: usage.rows, recent: events.rows },
+    ai: ai.rows, devices: devices.rows, community: community.rows,
+  };
+}
+
+async function paymentsList(env, url) {
+  const r = range(url);
+  const where = ["created >= ?1", "created <= ?2"];
+  const args = [r.fromMs, r.toMs];
+  const add = (cond, v) => { args.push(v); where.push(cond.replace("?", "?" + args.length)); };
+  const market = url.searchParams.get("market") || "";
+  if (market === "bazaar" || market === "myket") add("market = ?", market);
+  const sku = url.searchParams.get("sku") || "";
+  if (/^[A-Za-z0-9_.-]{1,40}$/.test(sku)) add("sku = ?", sku);
+  const st = url.searchParams.get("status");
+  if (st === "1" || st === "0") add("granted = ?", Number(st));
+  const { su, map } = await emailMapOf(env);
+  const qs = (url.searchParams.get("q") || "").trim().slice(0, 100);
+  if (qs) {
+    const ids = UUID_RE.test(qs) ? [qs] : idsMatching(su.list || [], qs);
+    if (!ids.length) return { range: r, page: 1, page_size: PAGE, totals: { count: 0, granted: 0, pending: 0 }, by_sku: [], rows: [], revenue: { configured: !!skuPrices(env) }, users_available: su.available };
+    const ph = ids.map((x) => { args.push(x); return "?" + args.length; }).join(",");
+    where.push(`user_id IN (${ph})`);
+  }
+  const W = where.join(" AND ");
+  const base = args.slice();
+  const tot = await one(env, `SELECT COUNT(*) AS count, COALESCE(SUM(granted),0) AS granted FROM iap_purchases WHERE ${W}`, base);
+  const bySku = await q(env, `SELECT sku, market, COUNT(*) AS n, SUM(granted) AS granted, MAX(months) AS months FROM iap_purchases WHERE ${W} GROUP BY sku, market ORDER BY n DESC`, base);
+  const prices = skuPrices(env);
+  const revenue = { configured: !!prices, total: null, currency: "", unpriced: [] };
+  if (prices) {
+    let t = 0; const cur = new Set();
+    for (const x of bySku.rows) { const pr = prices[x.sku]; if (!pr) { if (!revenue.unpriced.includes(x.sku)) revenue.unpriced.push(x.sku); continue; } t += pr.price * Number(x.granted); if (pr.currency) cur.add(pr.currency); }
+    revenue.total = t; revenue.currency = [...cur].join("/");
+  }
+  const sel = "k, user_id, market, sku, months, purchase_time, granted, pro_until, created";
+  if (url.searchParams.get("format") === "csv") {
+    const rows = (await q(env, `SELECT ${sel} FROM iap_purchases WHERE ${W} ORDER BY created DESC LIMIT 5000`, base)).rows;
+    const head = ["created_utc", "email", "user_id", "market", "sku", "months", "purchase_time_utc", "granted", "pro_until_utc"];
+    const iso = (ms) => (ms ? new Date(Number(ms)).toISOString() : "");
+    const lines = [head.join(",")].concat(rows.map((x) => [iso(x.created), map.get(x.user_id) || "", x.user_id, x.market, x.sku, x.months, iso(x.purchase_time), x.granted, iso(x.pro_until)].map(csvCell).join(",")));
+    return new Response("\ufeff" + lines.join("\n"), { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="payments-${r.from}_${r.to}.csv"`, "Cache-Control": "no-store" } });
+  }
+  const page = Math.max(1, Math.min(1000, Number(url.searchParams.get("page")) || 1));
+  const rows = await q(env, `SELECT ${sel} FROM iap_purchases WHERE ${W} ORDER BY created DESC LIMIT ${PAGE} OFFSET ${(page - 1) * PAGE}`, base);
+  return {
+    range: r, page, page_size: PAGE, users_available: su.available,
+    totals: { count: tot ? Number(tot.count) : 0, granted: tot ? Number(tot.granted) : 0, pending: tot ? Number(tot.count) - Number(tot.granted) : 0 },
+    by_sku: bySku.rows, revenue,
+    rows: rows.rows.map((x) => ({ ...x, k: String(x.k).slice(0, 10) + "…", email: map.get(x.user_id) || "" })),
+  };
+}
+
+async function subsList(env, url) {
+  const now = Date.now();
+  const { su, map } = await emailMapOf(env);
+  const st = url.searchParams.get("status") || "active";
+  let cond = "plan = 'pro'";
+  const args = [];
+  if (st === "active") { args.push(now); cond += " AND (pro_until IS NULL OR pro_until > ?1)"; }
+  else if (st === "expired") { args.push(now); cond += " AND pro_until IS NOT NULL AND pro_until <= ?1"; }
+  const qs = (url.searchParams.get("q") || "").trim().slice(0, 100);
+  if (qs) {
+    const ids = UUID_RE.test(qs) ? [qs] : idsMatching(su.list || [], qs);
+    if (!ids.length) return { users_available: su.available, page: 1, page_size: PAGE, total: 0, sources: [], rows: [] };
+    const ph = ids.map((x) => { args.push(x); return "?" + args.length; }).join(",");
+    cond += ` AND user_id IN (${ph})`;
+  }
+  const total = await one(env, `SELECT COUNT(*) AS n FROM entitlements WHERE ${cond}`, args);
+  const sources = await q(env, `SELECT COALESCE(source,'') AS source, COUNT(*) AS n FROM entitlements WHERE ${cond} GROUP BY source ORDER BY n DESC`, args);
+  const page = Math.max(1, Math.min(1000, Number(url.searchParams.get("page")) || 1));
+  const rows = await q(env, `SELECT user_id, plan, pro_until, source, note, updated FROM entitlements WHERE ${cond} ORDER BY updated DESC LIMIT ${PAGE} OFFSET ${(page - 1) * PAGE}`, args);
+  return { users_available: su.available, status: st, page, page_size: PAGE, total: total ? Number(total.n) : 0, sources: sources.rows, rows: rows.rows.map((x) => ({ ...x, email: map.get(x.user_id) || "" })) };
+}
+
+async function creditsList(env, url) {
+  await ensureCreditTables(env);
+  const month = /^\d{4}-\d{2}$/.test(url.searchParams.get("month") || "") ? url.searchParams.get("month") : new Date().toISOString().slice(0, 7);
+  const cap = creditCap(env);
+  const { su, map } = await emailMapOf(env);
+  const sort = url.searchParams.get("sort") || "used";
+  const order = sort === "capped" ? "capped_at IS NULL, capped_at ASC" : "used DESC";
+  const args = [month];
+  let cond = "month = ?1";
+  const qs = (url.searchParams.get("q") || "").trim().slice(0, 100);
+  if (qs) {
+    const ids = UUID_RE.test(qs) ? [qs] : idsMatching(su.list || [], qs);
+    if (!ids.length) return { month, cap, users_available: su.available, page: 1, page_size: PAGE, total: 0, rows: [], totals: {}, feature_totals: [] };
+    const ph = ids.map((x) => { args.push(x); return "?" + args.length; }).join(",");
+    cond += ` AND user_id IN (${ph})`;
+  }
+  const tot = await one(env, `SELECT COUNT(*) AS users, COALESCE(SUM(used),0) AS used, COALESCE(SUM(capped_at IS NOT NULL),0) AS capped FROM user_credits WHERE ${cond}`, args);
+  const page = Math.max(1, Math.min(1000, Number(url.searchParams.get("page")) || 1));
+  const rows = await q(env, `SELECT user_id, used, capped_at FROM user_credits WHERE ${cond} ORDER BY ${order} LIMIT ${PAGE} OFFSET ${(page - 1) * PAGE}`, args);
+  const ids = rows.rows.map((x) => x.user_id);
+  let feats = [];
+  if (ids.length) feats = (await q(env, `SELECT user_id, feature, credits, calls, free_calls FROM user_credit_features WHERE month = ?1 AND user_id IN (${ids.map((_, i) => "?" + (i + 2)).join(",")})`, [month, ...ids])).rows;
+  const byUser = new Map();
+  for (const f of feats) { if (!byUser.has(f.user_id)) byUser.set(f.user_id, []); byUser.get(f.user_id).push(f); }
+  const ft = await q(env, "SELECT feature, SUM(credits) AS credits, SUM(calls) AS calls, SUM(free_calls) AS free_calls FROM user_credit_features WHERE month = ?1 GROUP BY feature ORDER BY credits DESC", [month]);
+  return {
+    month, cap, users_available: su.available, page, page_size: PAGE, total: tot ? Number(tot.users) : 0,
+    totals: { used: tot ? Number(tot.used) : 0, capped: tot ? Number(tot.capped) : 0 },
+    feature_totals: ft.rows,
+    rows: rows.rows.map((x) => ({ user_id: x.user_id, email: map.get(x.user_id) || "", used: x.used, pct: Math.round((x.used / cap) * 100), capped_at: x.capped_at,
+      features: (byUser.get(x.user_id) || []).sort((a, b) => b.credits - a.credits) })),
+  };
+}
+
 // ───────────── Router ─────────────
 export async function handleAdminApi(request, env, url) {
   const path = url.pathname.replace(/^\/admin\/api\//, "");
@@ -264,6 +470,15 @@ export async function handleAdminApi(request, env, url) {
       if (res instanceof Response) { await audit(env, admin.email, "export_csv", "ai", request); return res; }
       return jr(res);
     }
+    if (path === "users") return jr(await usersList(env, url));
+    if (path === "user") { const d = await userDetail(env, url, admin, request); return jr(d, d.error === "bad_id" ? 400 : d.error === "not_found" ? 404 : 200); }
+    if (path === "payments") {
+      const res = await paymentsList(env, url);
+      if (res instanceof Response) { await audit(env, admin.email, "export_csv", "payments", request); return res; }
+      return jr(res);
+    }
+    if (path === "subscriptions") return jr(await subsList(env, url));
+    if (path === "credits") return jr(await creditsList(env, url));
     if (path === "popularity") return jr(await popularity(env, url));
     if (path === "popularity/detail") return jr(await popularityDetail(env, url));
     return jr({ error: "not_found" }, 404);

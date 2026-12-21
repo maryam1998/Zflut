@@ -75,12 +75,12 @@ svg text{fill:var(--mut);font-size:10px}
   <nav id="nav">
     <h2>All Ling One Admin</h2>
     <a data-v="dash">داشبورد</a>
-    <a data-v="users" class="soon">کاربران<small>مرحله ۲</small></a>
+    <a data-v="users">کاربران</a>
     <a data-v="ai">هوش مصنوعی</a>
     <a data-v="pop">رتبه‌بندی محبوبیت</a>
     <a data-v="stories" class="soon">داستان‌ها و محتوای اشتراکی<small>مرحله ۳</small></a>
     <a data-v="words" class="soon">لغات و مکالمات<small>مرحله ۳</small></a>
-    <a data-v="pay" class="soon">پرداخت‌ها و اشتراک‌ها<small>مرحله ۲</small></a>
+    <a data-v="pay">پرداخت‌ها و اشتراک‌ها</a>
     <a data-v="fin" class="soon">گزارش‌های مالی<small>مرحله ۴</small></a>
     <div style="margin-top:16px;padding:0 8px;font-size:12px;opacity:.85" id="who"></div>
     <a id="out" style="margin-top:8px">خروج</a>
@@ -255,8 +255,86 @@ function popDetail(d){
   h+='<table style="margin-top:10px"><tr><th>پرکاربرترین کاربران</th><th>استفاده</th></tr>'+(d.top_users.map(function(u){return '<tr><td dir="ltr">'+esc(u.email||String(u.user_id).slice(0,8))+'</td><td class="num">'+n(u.uses)+'</td></tr>'}).join("")||'<tr><td colspan="2" class="empty">—</td></tr>')+'</table></div>';
   return h+'</div></div>';
 }
-var TITLES={dash:"داشبورد",ai:"گزارش مصرف هوش مصنوعی",pop:"رتبه‌بندی محبوبیت امکانات"};
-var SOON={users:["کاربران","مرحله ۲: لیست و جزئیات کاربران از Supabase Admin API، وضعیت اشتراک و فعالیت."],stories:["داستان‌ها و محتوای اشتراکی","مرحله ۳"],words:["لغات و مکالمات","مرحله ۳: فقط‌خواندنی با جست‌وجو و جزئیات."],pay:["پرداخت‌ها و اشتراک‌ها","مرحله ۲: تراکنش‌ها، اشتراک‌ها و اعتبارها."],fin:["گزارش‌های مالی","مرحله ۴"]};
+var TITLES={dash:"داشبورد",ai:"گزارش مصرف هوش مصنوعی",pop:"رتبه‌بندی محبوبیت امکانات",users:"کاربران",pay:"پرداخت‌ها، اشتراک‌ها و اعتبارها"};
+var SOON={stories:["داستان‌ها و محتوای اشتراکی","مرحله ۳"],words:["لغات و مکالمات","مرحله ۳: فقط‌خواندنی با جست‌وجو و جزئیات."],fin:["گزارش‌های مالی","مرحله ۴"]};
+
+// ── مرحله ۲: کاربران و پرداخت‌ها
+var uid=null,U={q:"",status:"all",sort:"joined",page:1},payTab="tx",P={market:"",sku:"",status:"",q:"",page:1},S={status:"active",q:"",page:1},C={month:"",q:"",sort:"used",page:1},lastPay=[];
+function iso(t){return t?new Date(t).toLocaleString("fa-IR"):"—"}
+function pill(st){var m={pro:["ok","Pro فعال"],expired:["bad","Pro منقضی"],free:["","رایگان"]}[st]||["",st];return '<span class="pill '+m[0]+'">'+m[1]+'</span>'}
+function pager(pg,size,len){return '<div class="pager"><button class="btn sec sm" data-pg="-1"'+(pg<=1?" disabled":"")+'>قبلی</button><span>صفحه '+n(pg)+'</span><button class="btn sec sm" data-pg="1"'+(len<size?" disabled":"")+'>بعدی</button></div>'}
+function chips(list,cur,attr){return '<div class="bar">'+list.map(function(x){return '<span class="chip'+(cur===x[0]?" on":"")+'" '+attr+'="'+x[0]+'">'+x[1]+'</span>'}).join("")+'</div>'}
+function usersView(d){
+  if(!d.available)return '<div class="note warn">فهرست کاربران در دسترس نیست: '+esc(d.reason||"")+'<br>برای نمایش کاربران، Secret با نام SUPABASE_SERVICE_KEY را روی Worker تنظیم کنید.</div>';
+  var sm=d.summary;
+  var h='<div class="grid">'+stat("کل کاربران",n(sm.total))+stat("Pro فعال",n(sm.pro))+stat("Pro منقضی",n(sm.expired))+stat("رایگان",n(sm.free))+'</div>';
+  h+='<div class="bar"><input id="u_q" placeholder="جست‌وجوی ایمیل یا شناسه" value="'+esc(U.q)+'" style="width:240px" dir="ltr"><button class="btn sm" id="u_go">جست‌وجو</button>'+
+   '<select id="u_sort" style="width:auto"><option value="joined"'+(U.sort==="joined"?" selected":"")+'>جدیدترین عضو</option><option value="signin"'+(U.sort==="signin"?" selected":"")+'>آخرین ورود</option><option value="uses"'+(U.sort==="uses"?" selected":"")+'>بیشترین استفاده</option></select>'+
+   '<button class="btn sec sm" id="u_refresh">تازه‌سازی از Supabase</button></div>';
+  h+=chips([["all","همه"],["pro","Pro فعال"],["expired","Pro منقضی"],["free","رایگان"]],U.status,"data-us");
+  h+='<div class="card tw"><div style="color:var(--mut);font-size:12.5px;margin-bottom:6px">'+n(d.matching)+' کاربر مطابق فیلتر. برای جزئیات روی ردیف بزنید.</div><table><tr><th>ایمیل</th><th>روش ورود</th><th>تاریخ عضویت</th><th>آخرین ورود</th><th>آخرین فعالیت (رویداد)</th><th>تعداد استفاده</th><th>اشتراک</th><th>پایان Pro</th></tr>'+
+   (d.rows.map(function(r){return '<tr class="click" data-u="'+esc(r.id)+'"><td dir="ltr">'+esc(r.email||r.id.slice(0,8))+(r.banned?' <span class="pill bad">مسدود</span>':'')+'</td><td>'+esc(r.provider||"—")+'</td><td>'+esc(r.created_at?new Date(r.created_at).toLocaleDateString("fa-IR"):"—")+'</td><td>'+esc(r.last_sign_in_at?new Date(r.last_sign_in_at).toLocaleDateString("fa-IR"):"—")+'</td><td>'+esc(r.last_day||"—")+'</td><td class="num">'+n(r.uses)+'</td><td>'+pill(r.status)+'</td><td>'+(r.status==="free"?"—":(r.pro_until?esc(fdate(r.pro_until)):"نامحدود"))+'</td></tr>'}).join("")||'<tr><td colspan="8" class="empty">کاربری پیدا نشد</td></tr>')+'</table>'+pager(d.page,d.page_size,d.rows.length)+'</div>';
+  return h;
+}
+function tbl(head,rows,empty){return '<div class="tw"><table><tr>'+head.map(function(x){return '<th>'+x+'</th>'}).join("")+'</tr>'+(rows.join("")||'<tr><td colspan="'+head.length+'" class="empty">'+(empty||"داده‌ای نیست")+'</td></tr>')+'</table></div>'}
+function userDetailView(d){
+  if(d.error)return '<button class="btn sec sm" id="u_back">← بازگشت</button><div class="note warn" style="margin-top:10px">کاربر پیدا نشد'+(d.reason?" ("+esc(d.reason)+")":"")+'</div>';
+  var p=d.profile||{},sb=d.subscription,a=d.activity;
+  var h='<button class="btn sec sm" id="u_back">← بازگشت به فهرست</button><h2 dir="ltr" style="margin:10px 0 2px;text-align:right">'+esc(p.email||d.id)+'</h2><div style="color:var(--mut);font-size:12px;direction:ltr;text-align:right;margin-bottom:10px">'+esc(d.id)+'</div>';
+  if(!d.profile)h+='<div class="note warn">اطلاعات حساب از Supabase در دسترس نیست: '+esc(d.profile_reason||"")+'</div>';
+  h+='<div class="grid">'+stat("تاریخ عضویت",esc(p.created_at?new Date(p.created_at).toLocaleDateString("fa-IR"):"—"))+stat("آخرین ورود",esc(p.last_sign_in_at?new Date(p.last_sign_in_at).toLocaleString("fa-IR"):"—"))+stat("روش ورود",esc(p.provider||"—"),p.confirmed?"ایمیل تأییدشده":"")+
+    stat("اشتراک",pill(sb.status),sb.status==="free"?"":(sb.pro_until?"تا "+esc(fdate(sb.pro_until)):"نامحدود")+(sb.source?" · منبع: "+esc(sb.source):""))+
+    stat("اولین/آخرین فعالیت",esc(a.first_day||"—")+" / "+esc(a.last_day||"—"),"از رویدادها")+stat("مجموع استفاده",n(a.uses))+'</div>';
+  if(sb.note)h+='<div class="note">یادداشت اشتراک: '+esc(sb.note)+'</div>';
+  h+='<div class="cols"><div class="card"><h3>سوابق خرید اشتراک</h3>'+tbl(["ثبت","مارکت","بسته","ماه","وضعیت","پایان Pro"],d.purchases.map(function(x){return '<tr><td>'+esc(ftime(x.created))+'</td><td>'+esc(x.market)+'</td><td dir="ltr">'+esc(x.sku)+'</td><td class="num">'+n(x.months)+'</td><td><span class="pill '+(x.granted?"ok":"bad")+'">'+(x.granted?"اعمال‌شده":"در انتظار")+'</span></td><td>'+(x.pro_until?esc(fdate(x.pro_until)):"—")+'</td></tr>'}),"خریدی ثبت نشده")+'</div>';
+  h+='<div class="card"><h3>اعتبار ماهانه (سقف '+n(d.credits.cap)+')</h3>'+tbl(["ماه","مصرف","درصد","رسیدن به سقف"],d.credits.months.map(function(m){return '<tr><td>'+esc(m.month)+'</td><td class="num">'+n(m.used)+'</td><td class="num">'+n(m.used*100/d.credits.cap)+'٪</td><td>'+(m.capped_at?esc(ftime(m.capped_at)):"—")+'</td></tr>'}),"مصرفی ثبت نشده")+
+    (d.credits.features.length?'<h3 style="margin-top:12px">مصرف '+esc(d.credits.features_month)+' به تفکیک قابلیت</h3>'+tbl(["قابلیت","اعتبار","تماس","رایگان پس از سقف"],d.credits.features.map(function(f){return '<tr><td>'+esc(fname(f.feature))+'</td><td class="num">'+n(f.credits)+'</td><td class="num">'+n(f.calls)+'</td><td class="num">'+n(f.free_calls)+'</td></tr>'})):'')+'</div></div>';
+  h+='<div class="cols"><div class="card"><h3>استفاده در ۳۰ روز اخیر</h3>'+tbl(["امکان","تعداد","آخرین روز"],a.by_feature_30d.map(function(x){return '<tr><td>'+esc(fname(x.feature))+'</td><td class="num">'+n(x.uses)+'</td><td>'+esc(x.last_day)+'</td></tr>'}))+'</div>';
+  h+='<div class="card"><h3>مصرف AI (از شروع ثبت)</h3>'+tbl(["قابلیت","درخواست","ناموفق","هزینه"],d.ai.map(function(x){return '<tr><td>'+esc(fname(x.feature))+'</td><td class="num">'+n(x.requests)+'</td><td class="num">'+n(x.failed)+'</td><td class="num">'+usd(x.cost_micro)+'</td></tr>'}))+'</div></div>';
+  h+='<div class="cols"><div class="card"><h3>دستگاه‌ها</h3>'+tbl(["نوع","مدل","اولین","آخرین ارتباط","وضعیت"],d.devices.map(function(x){return '<tr><td>'+esc(x.type||"—")+'</td><td dir="ltr">'+esc(x.model||"—")+'</td><td>'+esc(fdate(x.created))+'</td><td>'+esc(ftime(x.last_seen))+'</td><td>'+(x.revoked?'<span class="pill bad">خارج‌شده</span>':'<span class="pill ok">فعال</span>')+'</td></tr>'}))+'</div>';
+  h+='<div class="card"><h3>محتوای اشتراکی</h3>'+tbl(["نوع","نمایش","وضعیت","تعداد"],d.community.map(function(x){return '<tr><td>'+esc(x.kind)+'</td><td>'+esc(x.visibility)+'</td><td>'+esc(x.status)+'</td><td class="num">'+n(x.n)+'</td></tr>'}),"محتوایی اشتراک نگذاشته")+'</div></div>';
+  h+='<div class="card"><h3>۲۰ رویداد اخیر</h3>'+tbl(["زمان","امکان","عملیات","نتیجه","منبع"],a.recent.map(function(x){return '<tr><td>'+esc(ftime(x.ts))+'</td><td>'+esc(fname(x.feature))+'</td><td>'+esc(OPS[x.op]||x.op)+'</td><td><span class="pill '+(x.ok?"ok":"bad")+'">'+(x.ok?"موفق":"ناموفق")+'</span></td><td>'+(x.src==="app"?"اپ":"سرور")+'</td></tr>'}))+'</div>';
+  return h;
+}
+function payTabs(){return chips([["tx","تراکنش‌ها"],["subs","اشتراک‌ها"],["cred","اعتبارها"]],payTab,"data-pt")}
+function payView(d){
+  var h=payTabs();
+  if(!d.users_available)h+='<div class="note warn">ایمیل کاربران در دسترس نیست (SUPABASE_SERVICE_KEY)؛ شناسه نمایش داده می‌شود.</div>';
+  h+='<div class="note">فقط خریدهایی که مارکت (بازار/مایکت) برای آن‌ها تأیید داده و سرور ثبت کرده نمایش داده می‌شود؛ پرداخت‌های ناموفق یا لغوشده‌ی داخلِ مارکت در دیتابیس ثبت نمی‌شوند. «در انتظار» یعنی خرید تأیید شده ولی اشتراک هنوز اعمال نشده است.</div>';
+  h+='<div class="bar"><select id="p_market" style="width:auto"><option value="">همه‌ی مارکت‌ها</option><option value="bazaar"'+(P.market==="bazaar"?" selected":"")+'>بازار</option><option value="myket"'+(P.market==="myket"?" selected":"")+'>مایکت</option></select>'+
+    '<select id="p_status" style="width:auto"><option value="">همه‌ی وضعیت‌ها</option><option value="1"'+(P.status==="1"?" selected":"")+'>اعمال‌شده</option><option value="0"'+(P.status==="0"?" selected":"")+'>در انتظار</option></select>'+
+    '<input id="p_sku" placeholder="بسته (مثلاً pro_1m)" value="'+esc(P.sku)+'" style="width:150px" dir="ltr"><input id="p_q" placeholder="ایمیل یا شناسه" value="'+esc(P.q)+'" style="width:190px" dir="ltr"><button class="btn sm" id="p_go">فیلتر</button><button class="btn sec sm" id="p_csv">خروجی CSV</button></div>';
+  var rv=d.revenue||{};
+  h+='<div class="grid">'+stat("تعداد خرید",n(d.totals.count))+stat("اعمال‌شده",n(d.totals.granted))+stat("در انتظار",n(d.totals.pending))+
+     stat("درآمد تخمینی",rv.configured?(rv.total==null?"—":n(rv.total)+" "+esc(rv.currency||"")):"—",rv.configured?(rv.unpriced&&rv.unpriced.length?"قیمتِ تنظیم‌نشده: "+esc(rv.unpriced.join("، ")):"خریدهای اعمال‌شده × قیمتِ تنظیم‌شده"):"SKU_PRICES تنظیم نشده")+'</div>';
+  h+='<div class="cols"><div class="card"><h3>به تفکیک بسته و مارکت</h3>'+tbl(["بسته","مارکت","تعداد","اعمال‌شده"],d.by_sku.map(function(x){return '<tr><td dir="ltr">'+esc(x.sku)+'</td><td>'+esc(x.market)+'</td><td class="num">'+n(x.n)+'</td><td class="num">'+n(x.granted)+'</td></tr>'}))+'</div><div class="card" id="pdet"><h3>جزئیات پرداخت</h3><div class="empty">روی یک تراکنش بزنید</div></div></div>';
+  lastPay=d.rows;
+  h+='<div class="card tw"><h3>تراکنش‌ها</h3><table><tr><th>زمان ثبت</th><th>کاربر</th><th>مارکت</th><th>بسته</th><th>ماه</th><th>وضعیت</th><th>پایان Pro</th></tr>'+
+   (d.rows.map(function(x,i){return '<tr class="click" data-pi="'+i+'"><td>'+esc(ftime(x.created))+'</td><td dir="ltr">'+esc(x.email||x.user_id.slice(0,8))+'</td><td>'+esc(x.market)+'</td><td dir="ltr">'+esc(x.sku)+'</td><td class="num">'+n(x.months)+'</td><td><span class="pill '+(x.granted?"ok":"bad")+'">'+(x.granted?"اعمال‌شده":"در انتظار")+'</span></td><td>'+(x.pro_until?esc(fdate(x.pro_until)):"—")+'</td></tr>'}).join("")||'<tr><td colspan="7" class="empty">در این بازه خریدی ثبت نشده</td></tr>')+'</table>'+pager(d.page,d.page_size,d.rows.length)+'</div>';
+  return h;
+}
+function payDetail(x){
+  return '<h3>جزئیات پرداخت</h3>'+tbl(["مورد","مقدار"],[
+   ["کاربر",'<span dir="ltr">'+esc(x.email||"—")+'</span> <a class="chip" data-u="'+esc(x.user_id)+'">پروفایل</a>'],["شناسه‌ی کاربر",'<span dir="ltr">'+esc(x.user_id)+'</span>'],["مارکت",esc(x.market)],["بسته",'<span dir="ltr">'+esc(x.sku)+'</span>'],["مدت",n(x.months)+" ماه"],
+   ["زمان خرید (طبق مارکت)",esc(x.purchase_time?ftime(x.purchase_time):"—")],["زمان ثبت در سرور",esc(ftime(x.created))],["وضعیت",x.granted?"اشتراک اعمال شده":"تأییدشده، هنوز اعمال نشده"],["پایان Pro پس از این خرید",x.pro_until?esc(fdate(x.pro_until)):"—"],["کلید تراکنش (کوتاه‌شده)",'<span dir="ltr">'+esc(x.k)+'</span>']
+  ].map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'}));
+}
+function subsView(d){
+  var h=payTabs()+chips([["active","فعال"],["expired","منقضی"],["all","همه"]],S.status,"data-ss");
+  h+='<div class="bar"><input id="s_q" placeholder="ایمیل یا شناسه" value="'+esc(S.q)+'" style="width:220px" dir="ltr"><button class="btn sm" id="s_go">جست‌وجو</button></div>';
+  h+='<div class="grid">'+stat("تعداد (طبق فیلتر)",n(d.total))+d.sources.map(function(x){return stat("منبع: "+(x.source||"نامشخص"),n(x.n))}).join("")+'</div>';
+  h+='<div class="card tw"><table><tr><th>کاربر</th><th>پایان اعتبار</th><th>منبع</th><th>یادداشت</th><th>آخرین تغییر</th></tr>'+
+    (d.rows.map(function(x){return '<tr class="click" data-u="'+esc(x.user_id)+'"><td dir="ltr">'+esc(x.email||x.user_id.slice(0,8))+'</td><td>'+(x.pro_until?esc(fdate(x.pro_until)):"نامحدود")+'</td><td>'+esc(x.source||"—")+'</td><td>'+esc(x.note||"—")+'</td><td>'+esc(x.updated?ftime(x.updated):"—")+'</td></tr>'}).join("")||'<tr><td colspan="5" class="empty">موردی نیست</td></tr>')+'</table>'+pager(d.page,d.page_size,d.rows.length)+'</div>';
+  return h;
+}
+function credView(d){
+  var h=payTabs()+'<div class="bar"><input type="month" id="c_m" value="'+esc(d.month)+'" style="width:auto"><input id="c_q" placeholder="ایمیل یا شناسه" value="'+esc(C.q)+'" style="width:200px" dir="ltr"><select id="c_sort" style="width:auto"><option value="used"'+(C.sort==="used"?" selected":"")+'>بیشترین مصرف</option><option value="capped"'+(C.sort==="capped"?" selected":"")+'>زودتر به سقف رسیده</option></select><button class="btn sm" id="c_go">اعمال</button></div>';
+  h+='<div class="grid">'+stat("کاربران با مصرف",n(d.total))+stat("جمع اعتبار مصرف‌شده",n(d.totals.used))+stat("رسیده به سقف",n(d.totals.capped),"سقف ماهانه: "+n(d.cap))+'</div>';
+  h+='<div class="cols"><div class="card"><h3>اعتبار به تفکیک قابلیت</h3>'+hbars(d.feature_totals.map(function(x){return{l:fname(x.feature),v:x.credits}}))+'</div></div>';
+  h+='<div class="card tw"><table><tr><th>کاربر</th><th>مصرف</th><th>درصد سقف</th><th>رسیدن به سقف</th><th>قابلیت‌ها</th></tr>'+
+    (d.rows.map(function(x){return '<tr class="click" data-u="'+esc(x.user_id)+'"><td dir="ltr">'+esc(x.email||x.user_id.slice(0,8))+'</td><td class="num">'+n(x.used)+" / "+n(d.cap)+'</td><td class="num">'+n(x.pct)+'٪</td><td>'+(x.capped_at?esc(ftime(x.capped_at)):"—")+'</td><td>'+(x.features.map(function(f){return esc(fname(f.feature))+": "+n(f.credits)}).join(" · ")||"—")+'</td></tr>'}).join("")||'<tr><td colspan="5" class="empty">مصرفی در این ماه ثبت نشده</td></tr>')+'</table>'+pager(d.page,d.page_size,d.rows.length)+'</div>';
+  return h;
+}
 
 function setView(v){
   cur=v;
@@ -267,17 +345,43 @@ function setView(v){
   if(SOON[v]){$("#rbar").innerHTML="";$("#view").innerHTML='<div class="card empty">'+esc(SOON[v][1])+'<br>این بخش در مرحله‌ی بعدی ساخته می‌شود و فعلاً داده‌ی نمایشی ندارد.</div>';return}
   renderBar();load();
 }
+function needsBar(){return cur==="dash"||cur==="ai"||cur==="pop"||(cur==="pay"&&payTab==="tx")}
 function load(){
   var my=++busy;
+  $("#rbar").style.display=needsBar()?"":"none";
   $("#view").innerHTML='<div class="empty">در حال بارگذاری…</div>';
   var p;
   if(cur==="dash")p=api("overview",{from:R.from,to:R.to}).then(dash);
   else if(cur==="ai")p=api("ai",{from:R.from,to:R.to,feature:aiF.feature,provider:aiF.provider,ok:aiF.ok,q:aiF.q,page:aiF.page}).then(aiView);
+  else if(cur==="users"){p=uid?api("user",{id:uid}).then(userDetailView,function(e){if(String(e.message)==="HTTP 404")return userDetailView({error:"not_found"});throw e}):api("users",{q:U.q,status:U.status,sort:U.sort,page:U.page,refresh:U.refresh?1:""}).then(usersView);U.refresh=false}
+  else if(cur==="pay"){
+    if(payTab==="tx")p=api("payments",{from:R.from,to:R.to,market:P.market,sku:P.sku,status:P.status,q:P.q,page:P.page}).then(payView);
+    else if(payTab==="subs")p=api("subscriptions",{status:S.status,q:S.q,page:S.page}).then(subsView);
+    else p=api("credits",{month:C.month,q:C.q,sort:C.sort,page:C.page}).then(credView);
+  }
   else p=api("popularity",{from:R.from,to:R.to,kind:popKind}).then(popView);
   p.then(function(h){if(my===busy)$("#view").innerHTML=h}).catch(function(e){if(String(e.message)!=="401"&&my===busy)$("#view").innerHTML='<div class="note warn">خطا در دریافت اطلاعات ('+esc(e.message)+')</div>'});
 }
 $("#view").addEventListener("click",function(e){
   var t=e.target;
+  var uel=t.closest&&t.closest("[data-u]");
+  if(uel){uid=uel.dataset.u;if(cur!=="users"){cur="users";document.querySelectorAll("nav a[data-v]").forEach(function(a){a.classList.toggle("on",a.dataset.v==="users")});$("#title").textContent=TITLES.users}load();window.scrollTo(0,0);return}
+  if(t.id==="u_back"){uid=null;load();return}
+  if(t.id==="u_go"){U.q=$("#u_q").value;U.sort=$("#u_sort").value;U.page=1;load();return}
+  if(t.id==="u_refresh"){U.refresh=true;load();return}
+  if(t.dataset&&t.dataset.us){U.status=t.dataset.us;U.page=1;load();return}
+  if(t.dataset&&t.dataset.pt){payTab=t.dataset.pt;load();$("#rbar").style.display=needsBar()?"":"none";return}
+  if(t.dataset&&t.dataset.ss){S.status=t.dataset.ss;S.page=1;load();return}
+  if(t.dataset&&t.dataset.pg){var dl=Number(t.dataset.pg);
+    if(cur==="users")U.page=Math.max(1,U.page+dl);else if(payTab==="tx")P.page=Math.max(1,P.page+dl);else if(payTab==="subs")S.page=Math.max(1,S.page+dl);else C.page=Math.max(1,C.page+dl);
+    load();return}
+  if(t.id==="p_go"){P.market=$("#p_market").value;P.status=$("#p_status").value;P.sku=$("#p_sku").value.trim();P.q=$("#p_q").value.trim();P.page=1;load();return}
+  if(t.id==="s_go"){S.q=$("#s_q").value.trim();S.page=1;load();return}
+  if(t.id==="c_go"){C.month=$("#c_m").value;C.q=$("#c_q").value.trim();C.sort=$("#c_sort").value;C.page=1;load();return}
+  if(t.id==="p_csv"){var q2="from="+R.from+"&to="+R.to+"&format=csv&market="+$("#p_market").value+"&status="+$("#p_status").value+"&sku="+encodeURIComponent($("#p_sku").value)+"&q="+encodeURIComponent($("#p_q").value);
+    fetch("/admin/api/payments?"+q2,{headers:{"X-Admin-Req":"1"},credentials:"same-origin"}).then(function(r){return r.blob()}).then(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="payments-"+R.from+"_"+R.to+".csv";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},3000)});return}
+  var pr=t.closest&&t.closest("tr[data-pi]");
+  if(pr){$("#pdet").innerHTML=payDetail(lastPay[Number(pr.dataset.pi)]);return}
   if(t.dataset&&t.dataset.k){popKind=t.dataset.k;load();return}
   var tr=t.closest&&t.closest("tr[data-f]");
   if(tr){api("popularity/detail",{feature:tr.dataset.f,from:R.from,to:R.to}).then(function(d){$("#pdet").innerHTML=popDetail(d);$("#pdet").scrollIntoView({behavior:"smooth"})});return}
@@ -287,7 +391,7 @@ $("#view").addEventListener("click",function(e){
   if(t.id==="f_csv"){var qs="from="+R.from+"&to="+R.to+"&format=csv&feature="+encodeURIComponent($("#f_feature").value)+"&ok="+$("#f_ok").value+"&q="+encodeURIComponent($("#f_q").value);
     fetch("/admin/api/ai?"+qs,{headers:{"X-Admin-Req":"1"},credentials:"same-origin"}).then(function(r){return r.blob()}).then(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="ai-"+R.from+"_"+R.to+".csv";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},3000)})}
 });
-$("#nav").addEventListener("click",function(e){var a=e.target.closest("a[data-v]");if(a)setView(a.dataset.v)});
+$("#nav").addEventListener("click",function(e){var a=e.target.closest("a[data-v]");if(a){uid=null;setView(a.dataset.v)}});
 $("#mb").addEventListener("click",function(){$("#nav").classList.toggle("open")});
 $("#out").addEventListener("click",function(){fetch("/admin/api/logout",{method:"POST",headers:{"X-Admin-Req":"1"},credentials:"same-origin"}).then(showLogin)});
 
