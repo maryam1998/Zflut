@@ -22,6 +22,7 @@ import 'dart:math' show Random;
 
 import 'package:dio/dio.dart';
 
+import '../analytics/ai_kind.dart';
 import '../auth/worker_auth.dart';
 import '../storage/translation_cache_db.dart';
 import 'back_translate_check.dart';
@@ -256,6 +257,7 @@ class AiFirstTranslator {
   static final Dio _dio = _makeDio();
   static Dio _makeDio() {
     final d = Dio(BaseOptions(validateStatus: (_) => true));
+    d.interceptors.add(AiKindInterceptor(WorkerAuth.isWorkerUrl));
     d.interceptors.add(WorkerAuthInterceptor(d));
     return d;
   }

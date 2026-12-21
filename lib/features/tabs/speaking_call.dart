@@ -14,6 +14,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
 
+import '../../core/analytics/ai_kind.dart';
 import '../../core/native/native_bridge.dart';
 import '../../core/providers/speech_provider.dart';
 import '../../core/providers/ai_settings_provider.dart';
@@ -4131,7 +4132,10 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
   }
 
   /// ترجمه‌ی یک جمله‌ی زیرنویس به زبانِ مادری (با اولویتِ ترجمه‌ی متنِ اصلی).
-  Future<String> _calcTr(String txt, String native) async {
+  Future<String> _calcTr(String txt, String native) =>
+      withAiKind('translate', () => _calcTrRaw(txt, native));
+
+  Future<String> _calcTrRaw(String txt, String native) async {
     String r = '';
     try {
       final host = widget.nativeTr;

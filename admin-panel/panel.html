@@ -361,7 +361,7 @@ function stats3(d){
   return h+'<div class="cols"><div class="card"><h3>لغاتِ دارای متن در هر زبان</h3>'+tbl(["زبان","تعداد"],d.languages.map(function(x){return '<tr><td>'+esc(LANGS[x.lang]||x.lang)+'</td><td>'+n(x.n)+'</td></tr>'}))+'</div>'+
     '<div class="card"><h3>به تفکیک سطح</h3>'+tbl(["سطح","رایگان","پولی"],d.levels.map(function(x){return '<tr><td>'+esc(x.level)+'</td><td>'+n(x.free)+'</td><td>'+n(x.paid)+'</td></tr>'}))+'</div></div>';
 }
-var KINDS={reply:"پاسخ پیام",regen:"پاسخ دوباره / ویرایش",hint:"راهنمای مکالمه",translate:"ترجمه‌ی جمله‌ی کاربر",opener:"شروع‌کننده‌ی خودکار",summary:"خلاصه‌سازی حافظه",fix:"اصلاح خودکار ترجمه"};
+var KINDS={reply:"پاسخ پیام",regen:"پاسخ دوباره / ویرایش",hint:"راهنمای مکالمه",translate:"ترجمه‌ی AI در مکالمه",opener:"شروع‌کننده‌ی خودکار",summary:"خلاصه‌سازی حافظه",fix:"اصلاح خودکار ترجمه"};
 function mins(ms){return n(ms/60000)+" دقیقه"}
 function convView(d){
   var u=d.usage||{},s=d.ai_sessions||{};

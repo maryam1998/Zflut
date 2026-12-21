@@ -4,6 +4,20 @@ import 'package:zflut/core/analytics/conv_turns.dart';
 void main() {
   String newId() => 'new-id';
 
+  test('صف: رویدادِ کاربرِ دیگر فرستاده نمی‌شود و فقط ارسال‌شده‌ها حذف می‌شوند', () {
+    final a = <String, dynamic>{'id': '1', 'a': 'u1'};
+    final b = <String, dynamic>{'id': '2', 'a': 'u2'};
+    final c = <String, dynamic>{'id': '3'};
+    final q = [a, b, c];
+    final sent = nextEventBatch(q, 'u1', 50);
+    expect(sent, [a, c]);
+    q.remove(a); // سرریزِ صف وسطِ ارسال
+    final d = <String, dynamic>{'id': '4'};
+    q.add(d);
+    removeSentEvents(q, sent);
+    expect(q, [b, d]);
+  });
+
   test('پیامِ تازه هنوز شمرده نشده', () {
     expect(const ConvTurn('a').counted, isFalse);
   });

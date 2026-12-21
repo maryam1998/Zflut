@@ -15,9 +15,11 @@ import 'dart:math' as math;
 import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../auth/worker_auth.dart';
 import '../tts/tts_config.dart';
+import 'conv_turns.dart';
 
 class UsageEvents with WidgetsBindingObserver {
   UsageEvents._();
@@ -58,9 +60,12 @@ class UsageEvents with WidgetsBindingObserver {
       if (raw != null && raw.isNotEmpty) {
         final l = jsonDecode(raw);
         if (l is List) {
-          for (final e in l) {
-            if (e is Map) _q.add(Map<String, dynamic>.from(e));
-          }
+          // رویدادهای ذخیره‌شده قدیمی‌ترند → ابتدای صف (تا سرریز، قدیمی‌ترها را حذف کند)
+          _q.insertAll(0, [
+            for (final e in l)
+              if (e is Map) Map<String, dynamic>.from(e),
+          ]);
+          if (_q.length > _maxQueue) _q.removeRange(0, _q.length - _maxQueue);
         }
       }
       WidgetsBinding.instance.addObserver(this);
@@ -87,11 +92,21 @@ class UsageEvents with WidgetsBindingObserver {
     required bool isNewTurn,
   }) {
     try {
+      final uid = _userId();
       instance._add({
+        if (uid != null) 'a': uid,
         'id': replyId, 'f': mode, 'op': 'conv', 's': sessionId, 'u': turnId,
         'n': isNewTurn ? 1 : 0, 't': DateTime.now().millisecondsSinceEpoch,
       });
     } catch (_) {}
+  }
+
+  static String? _userId() {
+    try {
+      return Supabase.instance.client.auth.currentUser?.id;
+    } catch (_) {
+      return null;
+    }
   }
 
   void _record(String feature, String op, bool ok) {
@@ -126,7 +141,8 @@ class UsageEvents with WidgetsBindingObserver {
     _sending = true;
     try {
       while (_q.isNotEmpty) {
-        final part = _q.take(_batch).toList();
+        final part = nextEventBatch(_q, _userId(), _batch);
+        if (part.isEmpty) break;
         final r = await _dio.post<dynamic>(
           '/api/events',
           data: {'events': part},
@@ -135,7 +151,7 @@ class UsageEvents with WidgetsBindingObserver {
         final code = r.statusCode ?? 0;
         // موفق، یا خطای دائمی (۴۰۰) → از صف حذف؛ ۴۰۱/۵۰۰/شبکه → برای بعد می‌ماند
         if (code == 200 || code == 400) {
-          _q.removeRange(0, part.length);
+          removeSentEvents(_q, part);
           _save();
         } else {
           break;

@@ -1,3 +1,4 @@
+import '../analytics/ai_kind.dart';
 import '../../app.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -52,7 +53,11 @@ class AiAnswerTools extends ConsumerStatefulWidget {
       required this.text,
       this.sourceLang,
       this.onSpeak,
-      this.autoOpenLang});
+      this.autoOpenLang,
+      this.aiKind});
+
+  /// 📈 فقط در مکالمه: برچسبِ آماریِ ترجمه‌های این ردیف.
+  final String? aiKind;
 
   @override
   ConsumerState<AiAnswerTools> createState() => _AiAnswerToolsState();
@@ -148,7 +153,13 @@ class _AiAnswerToolsState extends ConsumerState<AiAnswerTools> {
   /// ترجمه با همان سرویسِ ترجمه‌ی برنامه (Google/MyMemory/Lingva/Libre + کشِ
   /// دائمی + بررسیِ AI) — مثلِ ترجمه‌ی لغت‌ها و مثال‌ها؛ خط‌به‌خط/بخش‌به‌بخش.
   /// force = رفرش: بدونِ کش، اول AI.
-  Future<void> _translate(String lang, {bool force = false}) async {
+  Future<void> _translate(String lang, {bool force = false}) {
+    final kind = widget.aiKind;
+    Future<void> run() => _translateRaw(lang, force: force);
+    return kind == null ? run() : withAiKind(kind, run);
+  }
+
+  Future<void> _translateRaw(String lang, {bool force = false}) async {
     if (_loading.contains(lang)) return;
     if (!force && _results.containsKey(lang)) return;
     setState(() {

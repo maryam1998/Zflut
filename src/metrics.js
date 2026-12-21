@@ -118,7 +118,7 @@ export async function recordUsage(env, request, o) {
         "VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13)"
     ).bind(nowMs, day, sess.sub, email, feature, provider, o.model || modelOf(env, provider), cached, okReq,
       okReq ? inTok : 0, outTok, okReq ? cost : 0, Math.max(0, Math.min(Math.round(Number(o.ms) || 0), 600000))).run();
-    await recordAiKind(env, request, sess.sub, feature, !!okReq); // برچسبِ درخواست (جدول جدا)
+    if (!cached) await recordAiKind(env, request, sess.sub, feature, !!okReq); // برچسبِ درخواست (جدول جدا)؛ پاسخِ کش، مصرفِ AI نیست
     // رویدادِ استفاده (برای آمارِ محبوبیت) — فقط بخش‌هایی که با /api/use شمرده نمی‌شوند
     if (!START_LOGGED.has(feature)) {
       await logServerEvent(env, sess.sub, feature, "ai", !!okReq, request.headers.get("X-Use-Id") || "");

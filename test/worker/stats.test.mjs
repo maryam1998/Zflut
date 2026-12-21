@@ -130,3 +130,23 @@ test("رندر صفحه‌ی پنل", async () => {
   assert.ok(h.includes("نوبت رفت‌وبرگشت") && h.includes("راهنمای مکالمه") && !/undefined|NaN/.test(h));
   assert.ok(ctx.render({ ...d, ai_sessions: { available: false } }).includes("در دسترس نیست"));
 });
+
+test("ترجمه‌ی AI برچسب می‌خورد ولی نوبت نمی‌سازد؛ پاسخ کش برچسب AI نیست", async () => {
+  const count = async () => (await report()).kinds.filter((x) => x.mode === "translate").reduce((s, x) => s + x.n, 0);
+  const turns = (await report()).total.turns, req = (await get("ai?" + Q)).totals.requests;
+  const tr = (cached) => metrics.recordUsage(env,
+    new Request("https://x/api/translate-text", { headers: { "X-App-Token": "u1", "X-Ai-Kind": "translate" } }),
+    { feature: "translate", provider: cached ? "cache" : "groq", cached, prompt: "salam", text: "hi" });
+  await tr(false); await tr(true);
+  assert.equal(await count(), 1);
+  assert.equal((await report()).total.turns, turns);
+  assert.equal((await get("ai?" + Q)).totals.requests, req + 2); // گزارش مصرف هر دو را مثل قبل دارد
+});
+
+test("ویدیوکال: تلاش دوباره، پاسخ دوباره و ارسال دوباره‌ی صف فقط یک نوبت", async () => {
+  const base = (await report()).features.find((f) => f.feature === "videocall");
+  const first = ev("call-9", "turn-9", "videocall"), regen = ev("call-9", "turn-9", "videocall", 0);
+  await post([first]); await post([first, regen]); await post([regen]);
+  const now = (await report()).features.find((f) => f.feature === "videocall");
+  assert.deepEqual([now.turns - base.turns, now.replies - base.replies, now.sessions - base.sessions], [1, 2, 1]);
+});

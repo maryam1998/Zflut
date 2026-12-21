@@ -5,6 +5,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
+import '../analytics/ai_kind.dart';
 import '../auth/worker_auth.dart';
 import '../native/native_bridge.dart';
 import '../storage/translation_cache_db.dart';
@@ -535,6 +536,7 @@ class TranslationService {
           validateStatus: (_) => true,
         )) {
     // 🔐 هدرِ X-App-Token برای Worker (و تازه‌سازیِ خودکار با 401)
+    _aiDio.interceptors.add(AiKindInterceptor(WorkerAuth.isWorkerUrl));
     _aiDio.interceptors.add(WorkerAuthInterceptor(_aiDio));
   }
 

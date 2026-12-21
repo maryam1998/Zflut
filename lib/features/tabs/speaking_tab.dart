@@ -1,4 +1,5 @@
 import '../../core/usage/free_limit.dart';
+import '../../core/analytics/ai_kind.dart';
 import '../../core/analytics/conv_turns.dart';
 import '../../core/analytics/usage_events.dart';
 import '../../core/usage/pro_status.dart';
@@ -2651,15 +2652,15 @@ Now respond to: "$sentence"
       // فارسی نوشته → فقط ترجمه است؛ اول ترجمه‌ی رایگان (بدون توکنِ AI)
       var translated = '';
       try {
-        translated = decodeHtmlEntities((await ref
-                .read(translationServiceProvider)
-                .translate(
-                  text: text,
-                  targetLang: lang,
-                  sourceLang: native,
-                  aiSettings: ref.read(aiSettingsProvider),
-                  aiOnlyIfSuspicious: true,
-                ))
+        translated = decodeHtmlEntities((await withAiKind(
+                'translate',
+                () => ref.read(translationServiceProvider).translate(
+                      text: text,
+                      targetLang: lang,
+                      sourceLang: native,
+                      aiSettings: ref.read(aiSettingsProvider),
+                      aiOnlyIfSuspicious: true,
+                    )))
             .trim());
       } catch (_) {
         translated = '';
@@ -3224,8 +3225,10 @@ Now respond to: "$sentence"
         : _chatLang;
     // 🔗 همان ترجمه‌ی زیرِ پیام (کشِ ترجمه‌های اصلی/اصلاح‌شده؛ خط‌به‌خط مثلِ چیپِ ترجمه)
     try {
-      return await inTextTranslate(
-          svc: svc, ai: ai, text: src, from: from, to: to);
+      return await withAiKind(
+          'translate',
+          () => inTextTranslate(
+              svc: svc, ai: ai, text: src, from: from, to: to));
     } catch (_) {
       return src;
     }
@@ -4519,6 +4522,7 @@ Now respond to: "$sentence"
           ),
           // خطِ‌چین + چیپ‌های ترجمه داخلِ کادر
           AiAnswerTools(
+                aiKind: 'translate',
                 text: m.text,
                 sourceLang: _activeLang(),
                 // 🔊 ترجمه هم با صدای شخصیت
