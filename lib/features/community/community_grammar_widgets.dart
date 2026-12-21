@@ -521,16 +521,15 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
     final isAdm = await CommunityApi.isAdmin();
     final res = await Future.wait([
       CommunityApi.list(kind: 'youtube', sort: 'popular', limit: 8, home: true),
-      CommunityApi.list(kind: 'story', langs: langs, sort: 'popular', limit: 20, excludeMine: !isAdm, home: true),
+      CommunityApi.list(kind: 'story', langs: langs, sort: 'popular', limit: 20, excludeMine: !isAdm, home: true, withText: true),
       CommunityApi.list(kind: 'grammar', langs: langs, sort: 'popular', limit: 20, excludeMine: !isAdm, home: true),
-      CommunityApi.list(kind: 'text', sort: 'popular', limit: 8, home: true),
     ]);
     if (!mounted || key != _langKey) return;
     // شکستِ شبکه، لیستِ قبلی را پاک نکند
     final videos = res[0].ok ? (res[0].data?.items ?? const <CommunityCard>[]) : _videos;
     final stories = res[1].ok ? (res[1].data?.items ?? const <CommunityCard>[]) : _stories;
     final grammar = res[2].ok ? (res[2].data?.items ?? const <CommunityCard>[]) : _grammar;
-    final texts = res[3].ok ? (res[3].data?.items ?? const <CommunityCard>[]) : _texts;
+    const texts = <CommunityCard>[]; // متن‌ها داخلِ ردیفِ داستان‌اند
     if (res.any((r) => r.ok)) {
       _writeSnap(key, _SuggSnap(DateTime.now().millisecondsSinceEpoch, videos, stories, grammar, texts));
     }
@@ -851,7 +850,6 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
         _row(ct(context, 'ویدیوها', 'Videos'), 'youtube', _videos),
         _row(ct(context, 'داستان', 'Stories'), 'story', _stories),
         _row(ct(context, 'گرامر', 'Grammar'), 'grammar', _grammar),
-        _row(ct(context, 'متن‌ها', 'Texts'), 'text', _texts),
       ],
     );
   }

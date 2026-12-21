@@ -305,6 +305,7 @@ class CommunityApi {
     int limit = 0,
     bool excludeMine = false,
     bool home = false, // ⭐ ترتیبِ «پیشنهاد برای شما» (انتخاب‌های مدیر اول)
+    bool withText = false, // داستان + متن‌ها در یک فهرست (صفحه‌ی اول)
   }) async {
     final off = offset > 0 ? offset : before;
     final r = await _call('GET', '/list', query: {
@@ -319,6 +320,7 @@ class CommunityApi {
       if (limit > 0) 'limit': limit,
       if (excludeMine) 'exclude_mine': 1,
       if (home) 'home': 1,
+      if (withText) 'with_text': 1,
     });
     if (!r.ok) return CommunityResult.fail(r.error);
     final raw = r.data!['items'];

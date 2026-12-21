@@ -111,7 +111,7 @@ const now = () => Math.floor(Date.now() / 1000);
 /** داستان/گرامرِ عمومیِ مدیر که هنوز بررسی نشده → به ابتدای «پیشنهاد برای شما» اضافه می‌شود (رایگان‌ها هم می‌بینند). */
 async function autoHome(env, owner) {
   const { results } = await env.TR_DB.prepare(
-    "SELECT id, home_rank FROM community_items WHERE owner = ? AND kind IN ('story','grammar') " +
+    "SELECT id, home_rank FROM community_items WHERE owner = ? AND kind IN ('story','grammar','text') " +
     "AND visibility = 'public' AND status = 'ok' AND admin_hidden = 0 AND home_auto = 0 ORDER BY created ASC LIMIT 40"
   ).bind(owner).all();
   for (const r of results || []) {
@@ -472,7 +472,9 @@ export async function handleCommunity(request, env, url, cors) {
         if (freeOnly) where.push("home_rank > 0 AND audience IN ('all','free')");
         else where.push("audience IN ('all','pro')");
       }
-      if (KINDS.has(kind)) { where.push("kind = ?"); args.push(kind); }
+      // ردیفِ «داستان»ِ صفحه‌ی اول متن‌های مدیر را هم دارد (with_text=1)
+      if (kind === "story" && url.searchParams.get("with_text") === "1") where.push("kind IN ('story','text')");
+      else if (KINDS.has(kind)) { where.push("kind = ?"); args.push(kind); }
       if (lang) { where.push("lang = ?"); args.push(lang); }
       else if (langs.length) { where.push(`lang IN (${langs.map(() => "?").join(",")})`); args.push(...langs); }
       if (levels.length) { where.push(`level IN (${levels.map(() => "?").join(",")})`); args.push(...levels); }
@@ -608,7 +610,9 @@ export async function handleCommunity(request, env, url, cors) {
       if (!KINDS.has(kind) || !clientId || !title) return jr({ error: "bad request" }, 400, cors);
       if (!PUBLISH_KINDS.has(kind)) return jr({ error: "not shareable", code: "not_shareable" }, 422, cors);
       // 🎬 ویدیو فقط توسطِ مدیرِ برنامه (ایمیلِ تأییدشده در نشست) — بقیه ۴۰۳
-      if ((kind === "youtube" || kind === "text") && !canShareVideo(env, sess)) return jr({ error: "forbidden", code: "not_allowed" }, 403, cors);
+      if (kind === "youtube" && !canShareVideo(env, sess)) return jr({ error: "forbidden", code: "not_allowed" }, 403, cors);
+      // 📝 متن فقط توسطِ مدیر
+      if (kind === "text" && !admin) return jr({ error: "forbidden", code: "not_allowed" }, 403, cors);
       // 🌍 داستان و گرامر فقط توسطِ کاربرِ Pro/VIP یا مدیر — بقیه ۴۰۳
       if ((kind === "story" || kind === "grammar") && freeOnly && !canShareVideo(env, sess)) return jr({ error: "forbidden", code: "not_allowed" }, 403, cors);
       const body = j.body && typeof j.body === "object" ? j.body : null;
@@ -701,7 +705,7 @@ export async function handleCommunity(request, env, url, cors) {
       const category = /^[A-Za-z0-9:_\-\u0600-\u06FF ]*$/.test(cat) ? cat : "";
       // 🕶 ویدیو: نام/مشخصاتِ منتشرکننده هیچ‌جا ذخیره نمی‌شود
       // 🎭 مدیر: داستان/گرامر با نامِ تصادفی منتشر می‌شود؛ بقیه مثل قبل
-      const penName = admin && (kind === "story" || kind === "grammar");
+      const penName = admin && (kind === "story" || kind === "grammar" || kind === "text");
       let author = kind === "youtube" ? "" : (penName ? randomPenName() : authorOf(sess, j.author));
       if (existing) {
         if (penName && existing.author) author = existing.author; // به‌روزرسانی: همان نامِ قبلی می‌ماند

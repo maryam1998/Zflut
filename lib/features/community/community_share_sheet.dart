@@ -458,11 +458,11 @@ class _VideoShareButtonState extends ConsumerState<VideoShareButton> {
   bool get _isVideo =>
       widget.story.contentType == 'youtube' && !widget.story.id.startsWith('cm:');
 
-  /// 📝 متنِ واردشده توسطِ خودِ کاربر (نه داستانِ AI، نه PDF/عکس/لینک)
+  /// 📝 هر متنِ غیرِ داستانِ AI: خوانش، کپی/پیست، لینک، PDF، عکس (فقط مدیر)
   bool get _isText =>
       widget.story.contentType != 'youtube' &&
-      widget.story.source == 'text' &&
-      !widget.story.id.startsWith('cm:');
+      !widget.story.id.startsWith('cm:') &&
+      !_isStory;
 
   /// 📖 داستانِ ساخته‌شده با AI (Pro/VIP و مدیر)
   bool get _isStory => CommunityShare.canShareStory(widget.story);
@@ -474,8 +474,8 @@ class _VideoShareButtonState extends ConsumerState<VideoShareButton> {
   }
 
   Future<void> _check() async {
-    // داستان: فقط مدیر
-    final ok = _isStory ? await CommunityApi.isAdmin() : await ShareGate.adminAllowed();
+    // داستان و متن: فقط مدیر
+    final ok = _isVideo ? await ShareGate.adminAllowed() : await CommunityApi.isAdmin();
     if (mounted && ok != _allowed) setState(() => _allowed = ok);
   }
 
