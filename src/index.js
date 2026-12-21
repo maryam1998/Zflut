@@ -21,7 +21,7 @@ import { handleResetPassword } from "./reset_password.js";
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type, X-App-Token, Authorization, X-Feature, X-Use-Id, X-Device-Id, X-Device-Type, X-Device-Model",
+  "Access-Control-Allow-Headers": "Content-Type, X-App-Token, Authorization, X-Feature, X-Use-Id, X-Ai-Kind, X-Device-Id, X-Device-Type, X-Device-Model",
 };
 
 export default {

@@ -870,7 +870,11 @@ class CallTurn {
 
   /// 🎧 فقط در «حالتِ گوش‌دادن»: true = این جمله نقشِ «کاربر» در مکالمه است (با صدای دوم و حبابِ کاربر).
   final bool asUser;
-  const CallTurn(this.spoken, this.fixes, {this.lang, this.asUser = false});
+
+  /// 📈 وقتی پاسخ واقعاً در تماس مصرف شد صدا زده می‌شود (پاسخِ از قبل گرفته‌شده‌ی پیشنهاد).
+  final void Function()? onDelivered;
+  const CallTurn(this.spoken, this.fixes,
+      {this.lang, this.asUser = false, this.onDelivered});
 }
 
 /// یک خط از تاریخچه‌ی زیرنویسِ تماس (برای کادر شیشه‌ای اسکرول‌پذیر)
@@ -5134,6 +5138,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
       return;
     }
     final res = turn;
+    res.onDelivered?.call();
     setState(() {
       _fixes = res.fixes;
       _aiLine = res.spoken;

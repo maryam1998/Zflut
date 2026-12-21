@@ -1,4 +1,6 @@
 import '../../core/usage/free_limit.dart';
+import '../../core/analytics/conv_turns.dart';
+import '../../core/analytics/usage_events.dart';
 import '../../core/usage/pro_status.dart';
 import 'dart:async';
 import 'dart:math' as math;
@@ -345,6 +347,8 @@ class _Msg {
   final List<_Correction> corrections;
   final bool savedToGrammar;
   final bool welcome; // پیامِ ثابتِ معرفیِ Jimmy — وارد تاریخچه نمی‌شود
+  final String turnId; // 📈 فقط پیامِ کاربر: شناسه‌ی یکتای نوبت
+  final bool counted; // 📈 نوبتِ این پیام ثبت شده
 
   const _Msg({
     required this.role,
@@ -352,6 +356,8 @@ class _Msg {
     this.corrections = const [],
     this.savedToGrammar = false,
     this.welcome = false,
+    this.turnId = '',
+    this.counted = false,
   });
 
   bool get isWelcome =>
@@ -360,12 +366,14 @@ class _Msg {
               (text.startsWith("Hey there! I'm Sara") ||
                   text.startsWith("Hey there! I'm Jimmy")));
 
-  _Msg copyWith({bool? savedToGrammar}) => _Msg(
+  _Msg copyWith({bool? savedToGrammar, bool? counted}) => _Msg(
         role: role,
         text: text,
         corrections: corrections,
         savedToGrammar: savedToGrammar ?? this.savedToGrammar,
         welcome: welcome,
+        turnId: turnId,
+        counted: counted ?? this.counted,
       );
 
   Map<String, dynamic> toJson() => {
@@ -374,6 +382,8 @@ class _Msg {
         'corrections': corrections.map((c) => c.toJson()).toList(),
         'savedToGrammar': savedToGrammar,
         if (welcome) 'welcome': true,
+        if (turnId.isNotEmpty) 'turnId': turnId,
+        if (counted) 'counted': true,
       };
 
   factory _Msg.fromJson(Map<String, dynamic> j) {
@@ -394,6 +404,8 @@ class _Msg {
       corrections: cs,
       savedToGrammar: j['savedToGrammar'] == true,
       welcome: j['welcome'] == true,
+      turnId: (j['turnId'] ?? '').toString(),
+      counted: j['counted'] == true,
     );
   }
 }
@@ -1636,7 +1648,8 @@ class _ChatPaneState extends ConsumerState<_ChatPane> {
           'chat, about: $topic. One sentence only, natural and friendly. Do '
           'not introduce yourself and do not explain. Plain text only, no '
           'markdown, no emojis.',
-          80);
+          80,
+          'opener');
       final t = _normalizeAiText(r).trim();
       return t.isEmpty ? null : t;
     } catch (_) {
@@ -2501,6 +2514,7 @@ class _ChatPaneState extends ConsumerState<_ChatPane> {
             retries: 0,
             settings: ref.read(aiSettingsProvider),
             feature: null, // از سقفِ نوبت‌های کاربر کم نمی‌شود
+            aiKind: 'summary',
             reportLimit: false,
           );
       var t = cleanAiText(_stripThink(r)).trim();
@@ -2517,7 +2531,7 @@ class _ChatPaneState extends ConsumerState<_ChatPane> {
   }
 
   // ───────────── AI ─────────────
-  Future<String> _callAi(String prompt, int maxTokens) async {
+  Future<String> _callAi(String prompt, int maxTokens, String kind) async {
     final svc = ref.read(translationServiceProvider);
     final ai = ref.read(aiSettingsProvider);
 
@@ -2529,6 +2543,7 @@ class _ChatPaneState extends ConsumerState<_ChatPane> {
         settings: ai,
         // 💎 سقفِ «کل عمر» نسخه‌ی رایگان: تماس جدا از چت شمرده می‌شود
         feature: _callMode ? Feature.videocall : Feature.chat,
+        aiKind: kind,
       );
       return cleanAiText(_stripThink(r));
     }
@@ -2575,6 +2590,7 @@ class _ChatPaneState extends ConsumerState<_ChatPane> {
     required String native,
     required List<_Msg> history,
     required bool writtenInNative,
+    required String kind,
   }) async {
     final langLabel = _enName(lang);
     final nativeLabel = _enName(native);
@@ -2595,11 +2611,12 @@ ${_ctx(history)}
 
 Now respond to: "$sentence"
 ''';
-    final result = await _callAi(prompt, 400);
+    final result = await _callAi(prompt, 400, kind);
     return _extractCorrections(result);
   }
 
   Future<String> _askContinuation({
+    required String kind,
     required String translated,
     required String lang,
     required String native,
@@ -2616,12 +2633,12 @@ Now respond to: "$sentence"
         '${_levelPrompt()}'
         '${_questionStyle()}'
         'Recent conversation:\n${_ctx(history)}\n';
-    final result = await _callAi(prompt, 160);
+    final result = await _callAi(prompt, 160, kind);
     return _normalizeAiText(result);
   }
 
   Future<_Reply> _coachReply(
-      String text, List<_Msg> history, String lang) async {
+      String text, List<_Msg> history, String lang, String kind) async {
     final native = ref.read(languageSelectionProvider).native;
     final writtenInNative = (native == 'fa' || native == 'ar' || native == 'ckb') &&
         native != lang &&
@@ -2654,9 +2671,11 @@ Now respond to: "$sentence"
           native: native,
           history: history,
           writtenInNative: true,
+          kind: kind,
         );
       }
       final continuation = await _askContinuation(
+        kind: kind,
         translated: translated,
         lang: lang,
         native: native,
@@ -2689,11 +2708,50 @@ Now respond to: "$sentence"
       native: native,
       history: history,
       writtenInNative: false,
+      kind: kind,
     );
   }
 
-  Future<void> _ask(String text, List<_Msg> history) async {
+  // ───────────── 📈 آمارِ نوبت ─────────────
+  ConvTurn? _failedTurn; // نوبتِ درخواستِ ناموفق (برای تلاشِ دوباره)
+  void Function()? _pendingDelivery; // پاسخِ پیشنهادِ تماس که هنوز مصرف نشده
+
+  /// مشخصاتِ نوبتِ پیامِ کاربر در جای i (برای ویرایش و پاسخ دوباره).
+  ConvTurn _turnOf(int i) => ConvTurn.resend(
+        turnId: _messages[i].turnId,
+        counted: _messages[i].counted,
+        answered: i + 1 < _messages.length && _messages[i + 1].role == 'ai',
+        newId: UsageEvents.newId,
+      );
+
+  /// ثبتِ «تحویلِ پاسخ»؛ فقط یک بار اجرا می‌شود.
+  void Function() _delivery(String sessionId, ConvTurn turn, String mode) {
+    final replyId = UsageEvents.newId();
+    var done = false;
+    return () {
+      if (done) return;
+      done = true;
+      final i = _messages.indexWhere((m) => m.turnId == turn.id);
+      final counted = turn.counted || (i >= 0 && _messages[i].counted);
+      UsageEvents.recordConv(
+          mode: mode,
+          sessionId: sessionId,
+          turnId: turn.id,
+          replyId: replyId,
+          isNewTurn: !counted);
+      if (i >= 0 && !_messages[i].counted) {
+        _messages = [..._messages]..[i] = _messages[i].copyWith(counted: true);
+        _persist();
+      }
+    };
+  }
+
+  Future<void> _ask(String text, List<_Msg> history, {ConvTurn? prior}) async {
     if (FreeLimit.blockUnlessPro()) return; // 🔒 فقط Pro
+    final turn = prior ?? ConvTurn(UsageEvents.newId());
+    final sid = _sessionId;
+    final mode = _callMode ? 'videocall' : 'chat';
+    _pendingDelivery = null;
     final lang = _activeLang();
     // آیا این نوبت همان جمله‌ی راهنماست؟ (ویرایش‌شده = از خودِ کاربر)
     final viaHint = _hintPicked != null && _hintPicked == text.trim();
@@ -2705,13 +2763,17 @@ Now respond to: "$sentence"
       _error = '';
       _corrections = [];
       _correctionsSaved = false;
-      _messages = [...history, _Msg(role: 'user', text: text)];
+      _messages = [
+        ...history,
+        _Msg(role: 'user', text: text, turnId: turn.id, counted: turn.counted),
+      ];
       _loading = true;
     });
     _persist();
     _scrollDown();
     try {
-      final r = await _coachReply(text, history, lang);
+      final r = await _coachReply(
+          text, history, lang, turn.counted ? 'regen' : 'reply');
       if (!mounted) return;
       setState(() {
         if (r.corrections.isNotEmpty) _corrections = r.corrections;
@@ -2721,7 +2783,15 @@ Now respond to: "$sentence"
         ];
         _failedText = null;
         _failedHistory = null;
+        _failedTurn = null;
       });
+      final deliver = _delivery(sid, turn, mode);
+      // پیشنهادِ تماس پیش از گفتنِ کاربر ارسال می‌شود → فقط هنگامِ مصرف ثبت شود
+      if (mode == 'videocall' && viaHint) {
+        _pendingDelivery = deliver;
+      } else {
+        deliver();
+      }
       _trackLevelProgress(r.corrections, viaHint: viaHint);
       _autoRead(r.text);
       unawaited(_maybeSummarize()); // 🧠 پس‌زمینه؛ جوابِ کاربر را معطل نمی‌کند
@@ -2730,6 +2800,7 @@ Now respond to: "$sentence"
       setState(() {
         _failedText = text;
         _failedHistory = history;
+        _failedTurn = turn;
         _error = context.l10n.speaking_ai_no_response;
       });
     } finally {
@@ -2777,12 +2848,13 @@ Now respond to: "$sentence"
       return;
     }
     final history = _messages.sublist(0, idx);
+    final prior = _turnOf(idx);
     setState(() {
       _editIdx = null;
       _failedText = null;
       _failedHistory = null;
     });
-    await _ask(text, history);
+    await _ask(text, history, prior: prior);
   }
 
   /// رفرشِ آخرین پاسخِ AI: همان پیامِ کاربر دوباره فرستاده می‌شود.
@@ -2791,14 +2863,14 @@ Now respond to: "$sentence"
     if (_messages[idx].role != 'ai' || _messages[idx - 1].role != 'user') return;
     final text = _messages[idx - 1].text;
     final history = _messages.sublist(0, idx - 1);
-    unawaited(_ask(text, history));
+    unawaited(_ask(text, history, prior: _turnOf(idx - 1)));
   }
 
   void _retry() {
     final t = _failedText;
     final h = _failedHistory;
     if (t == null || h == null || _loading) return;
-    unawaited(_ask(t, h));
+    unawaited(_ask(t, h, prior: _failedTurn));
   }
 
   void _clearChat() {
@@ -3604,7 +3676,7 @@ Now respond to: "$sentence"
           'mood, weather...). Each is ONE natural sentence of 3-12 words, '
           'varied in wording and topic. Do not introduce yourself, no names, '
           'no emojis, no numbering, no markdown. Output exactly one per line.',
-          1500);
+          1500, 'opener');
       final seen = <String>{};
       final out = <String>[];
       for (final line in _normalizeAiText(r).split('\n')) {
@@ -3748,7 +3820,7 @@ Now respond to: "$sentence"
           'A live video call with a $langLabel learner (native language: $native) '
           'has just connected. ${videoPersona ? 'Do not give a generic greeting. Open directly inside the situation described above, in character, in 1-2 short spoken sentences, and ask one simple question about that topic. ' : 'Greet them warmly in $langLabel in 1-2 short spoken sentences, say your name, and ask one simple question to start the conversation. '}'
           'Speak in $langLabel. Plain text only, no markdown, no emojis.',
-          140);
+          140, 'opener');
       final t = _normalizeAiText(r).trim();
       if (!mounted) return null;
       if (t.isEmpty) return fallback;
@@ -3768,7 +3840,7 @@ Now respond to: "$sentence"
     final ft = _failedText;
     final fh = _failedHistory;
     if (retry && ft != null && fh != null) {
-      await _ask(ft, fh);
+      await _ask(ft, fh, prior: _failedTurn);
     } else {
       await _ask(text, _messages);
     }
@@ -3784,7 +3856,7 @@ Now respond to: "$sentence"
       spoken = '${fixes.first.corrected}. $spoken';
     }
     _prefetchHints(); // ⚡ تا لامپِ راهنما فوراً جواب بدهد
-    return CallTurn(spoken, fixes);
+    return CallTurn(spoken, fixes, onDelivered: _pendingDelivery);
   }
 
   // ───────────── UI ─────────────
@@ -4707,7 +4779,7 @@ Now respond to: "$sentence"
           'No numbering, no markdown, no extra text.\n'
           'Recent conversation:\n${_ctx(_messages)}\n'
           '${_hintLastLine()}',
-          200);
+          200, 'hint');
       for (final line in _normalizeAiText(r).split('\n')) {
         final parts = line.split('|||');
         if (parts.length < 2) continue;
@@ -4946,7 +5018,7 @@ Now respond to: "$sentence"
           'Output ONLY the $langLabel translation: one line, no quotes, no '
           'notes, no markdown, no transliteration.\n'
           '<text>\n$input\n</text>',
-          300);
+          300, 'translate');
       var t = _normalizeAiText(r).trim();
       t = t
           .split('\n')

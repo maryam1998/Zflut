@@ -81,43 +81,6 @@ export async function wordStats(env) {
   };
 }
 
-// ───── جلسه‌های مکالمه‌ی هوشمند (چت/ویدیوکال) — تخمینی از ai_request_log ─────
-// سرور هنوز شناسه‌ی جلسه دریافت نمی‌کند (X-Use-Id شناسه‌ی هر «نوبت» است)، پس فاصله‌ی بیش از ۳۰ دقیقه = جلسه‌ی تازه.
-// فقط درخواست‌های موفق؛ جلسه به روزِ «شروعِ» آن تعلق دارد (UTC). ترجمه و ورود به تب هرگز جلسه نیستند.
-const GAP_MS = 30 * 60 * 1000;
-const DAY_MS = 86400000;
-const AI_SESSION_FEATURES = ["videocall", "chat"];
-export async function aiSessions(env, r) {
-  const day = (ms) => new Date(ms).toISOString().slice(0, 10);
-  const lo = r.fromMs - GAP_MS, hi = r.toMs + DAY_MS; // حاشیه: جلسه‌ای که از قبل شروع شده / بعد از بازه ادامه دارد
-  const res = await all(env, `
-    WITH x AS (
-      SELECT id, user_id, feature, ts, LAG(ts) OVER (PARTITION BY user_id, feature ORDER BY ts, id) AS prev
-      FROM ai_request_log
-      WHERE day >= ?1 AND day <= ?2 AND feature IN ('videocall','chat') AND ok = 1 AND ts >= ?3 AND ts <= ?4),
-    y AS (
-      SELECT user_id, feature, ts, SUM(prev IS NULL OR ts - prev > ?5) OVER (PARTITION BY user_id, feature ORDER BY ts, id) AS s
-      FROM x),
-    z AS (
-      SELECT user_id, feature, MIN(ts) AS st, MAX(ts) AS en, COUNT(*) AS turns FROM y GROUP BY user_id, feature, s),
-    w AS (SELECT * FROM z WHERE st >= ?6 AND st <= ?7)
-    SELECT feature, COUNT(*) AS sessions, COUNT(DISTINCT user_id) AS users, SUM(en - st) AS ms, SUM(turns) AS requests FROM w GROUP BY feature
-    UNION ALL
-    SELECT '*', COUNT(*), COUNT(DISTINCT user_id), SUM(en - st), SUM(turns) FROM w`,
-    day(lo), day(hi), lo, hi, GAP_MS, r.fromMs, r.toMs);
-  if (res.err) return { available: false };
-  const first = await all(env, "SELECT MIN(ts) AS t FROM ai_request_log WHERE feature IN ('videocall','chat') AND ok = 1");
-  const pick = (f) => {
-    const x = res.rows.find((v) => v.feature === f) || {};
-    return { sessions: Number(x.sessions || 0), users: Number(x.users || 0), ms: Number(x.ms || 0), requests: Number(x.requests || 0) };
-  };
-  return {
-    available: true, from: r.from, to: r.to, estimated: true, gap_min: GAP_MS / 60000,
-    since: first.rows[0] ? first.rows[0].t : null,
-    total: pick("*"), features: AI_SESSION_FEATURES.map((f) => ({ feature: f, ...pick(f) })),
-  };
-}
-
 // ───── آمارِ کلیِ مکالمات: فقط شمارشِ موضوع‌ها؛ متنِ مکالمه خوانده نمی‌شود ─────
 export async function convStats(env) {
   const free = JSON.stringify(convIndex.freeTopics || []);

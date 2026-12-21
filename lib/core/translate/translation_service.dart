@@ -1400,6 +1400,8 @@ class TranslationService {
     // 💎 نسخه‌ی رایگان: نامِ بخش (برای سقفِ «کل عمر») — null = شمرده نمی‌شود (مثلاً ترجمه)
     String? feature,
     String? useId,
+    // 🏷️ نوعِ درخواست فقط برای آمار (reply/hint/opener/…)؛ سهمیه و هزینه را تغییر نمی‌دهد
+    String? aiKind,
     // false = پنجره‌ی «سقف تمام شد» خودکار نشان داده نشود (مثلاً ساختِ خودکارِ مثال)
     bool reportLimit = true,
   }) async {
@@ -1419,6 +1421,7 @@ class TranslationService {
                 headers: {
                   if (feature != null) 'X-Feature': feature,
                   if (fUseId != null) 'X-Use-Id': fUseId,
+              if (aiKind != null) 'X-Ai-Kind': aiKind,
                 },
                 sendTimeout: Duration(milliseconds: timeoutMs),
                 receiveTimeout: Duration(milliseconds: timeoutMs),

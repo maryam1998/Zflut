@@ -11,6 +11,7 @@ import { requireAdmin, handleLogin, handleLogout, audit } from "./admin_auth.js"
 import { ensureEventTables } from "./events.js";
 import { ensureMetricsTables } from "./metrics.js";
 import * as content from "./admin_content.js";
+import { convReport } from "./conv_stats.js";
 import { PANEL_HTML } from "./admin_panel.js";
 
 const D = /^\d{4}-\d{2}-\d{2}$/;
@@ -490,8 +491,7 @@ export async function handleAdminApi(request, env, url) {
     if (Object.hasOwn(CONTENT, path)) {
       const extra = {};
       if (path === "conversations") {
-        await ensureMetricsTables(env).catch(() => {});
-        extra.ai_sessions = await content.aiSessions(env, range(url));
+        extra.ai_sessions = await convReport(env, range(url));
       }
       const d = path === "words" ? await content.wordStats(env)
         : path === "conversations" ? await content.convStats(env)

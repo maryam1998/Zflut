@@ -747,6 +747,7 @@ class _SyncTranslationRowState extends ConsumerState<SyncTranslationRow> {
           retries: 1,
           timeoutMs: 25000,
           feature: Feature.chat,
+          aiKind: 'fix',
           reportLimit: false,
         ))
             .trim();

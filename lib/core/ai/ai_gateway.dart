@@ -74,6 +74,7 @@ Future<String> aiGenerate({
   // 💎 نسخه‌ی رایگان: نامِ بخش برای سقفِ «کل عمر» (null = شمرده نمی‌شود)
   String? feature,
   bool reportLimit = true,
+  String? aiKind,
 }) async {
   String? problem;
   var text = '';
@@ -90,6 +91,7 @@ Future<String> aiGenerate({
       feature: feature,
       useId: useId,
       reportLimit: reportLimit,
+      aiKind: aiKind,
     );
     text = cleanAiText(raw);
     problem = aiOutputProblem(text);

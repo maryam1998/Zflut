@@ -362,6 +362,7 @@ function stats3(d){
   return h+'<div class="cols"><div class="card"><h3>لغاتِ دارای متن در هر زبان</h3>'+tbl(["زبان","تعداد"],d.languages.map(function(x){return '<tr><td>'+esc(LANGS[x.lang]||x.lang)+'</td><td>'+n(x.n)+'</td></tr>'}))+'</div>'+
     '<div class="card"><h3>به تفکیک سطح</h3>'+tbl(["سطح","رایگان","پولی"],d.levels.map(function(x){return '<tr><td>'+esc(x.level)+'</td><td>'+n(x.free)+'</td><td>'+n(x.paid)+'</td></tr>'}))+'</div></div>';
 }
+var KINDS={reply:"پاسخ پیام",regen:"پاسخ دوباره / ویرایش",hint:"راهنمای مکالمه",translate:"ترجمه‌ی جمله‌ی کاربر",opener:"شروع‌کننده‌ی خودکار",summary:"خلاصه‌سازی حافظه",fix:"اصلاح خودکار ترجمه"};
 function mins(ms){return n(ms/60000)+" دقیقه"}
 function convView(d){
   var u=d.usage||{},s=d.ai_sessions||{};
@@ -373,11 +374,12 @@ function convView(d){
   else h+='<div class="card" style="margin-bottom:12px"><h3>موضوع‌های موجود (فهرست محتوا، نه آمار استفاده)</h3><div class="grid">'+stat("کل موضوع‌ها",n(d.total))+stat("رایگان",n(d.free))+stat("پولی",n(d.paid))+'</div>'+
     tbl(["نوع","سطح","موضوع","رایگان"],d.groups.map(function(x){return '<tr><td>'+esc(CK[x.kind]||x.kind)+'</td><td>'+esc(x.level||"—")+'</td><td>'+n(x.n)+'</td><td>'+n(x.free)+'</td></tr>'}))+'</div>';
   h+='<h3>۲) مکالمات هوشمند</h3>';
-  if(!s.available)return h+'<div class="note warn">آمار جلسه‌های AI در دسترس نیست</div>';
-  h+='<div class="grid">'+stat("جلسه‌های تخمینی",n(s.total.sessions))+stat("کاربران یکتا",n(s.total.users))+stat("مدت تقریبی استفاده",mins(s.total.ms))+'</div>';
-  h+='<div class="card">'+tbl(["نوع","جلسه (تخمینی)","کاربران یکتا","مدت تقریبی","درخواست موفق"],s.features.map(function(x){return '<tr><td>'+esc(fname(x.feature))+'</td><td>'+n(x.sessions)+'</td><td>'+n(x.users)+'</td><td>'+mins(x.ms)+'</td><td>'+n(x.requests)+'</td></tr>'}))+'</div>';
-  h+='<div class="note" style="margin-top:12px">شناسه‌ی جلسه هنوز ثبت نمی‌شود؛ فاصله‌ی بیش از '+n(s.gap_min)+' دقیقه جلسه‌ی تازه حساب شده است. مدت = فاصله‌ی اولین تا آخرین پاسخ (جلسه‌ی تک‌درخواستی صفر است). روزها UTC هستند. '+(s.since?'داده از '+esc(fdate(s.since))+' موجود است.':'هنوز داده‌ای ثبت نشده است.')+'</div>';
-  h+='<div class="note warn">«چت AI» ممکن است بیشتر از واقع باشد: اصلاح خودکار ترجمه (کاربران Pro) هنوز با برچسب چت ثبت می‌شود.</div>';
+  if(!s.available)return h+'<div class="note warn">آمار مکالمه‌ی AI در دسترس نیست</div>';
+  var t=s.total;
+  h+='<div class="grid">'+stat("جلسه",n(t.sessions))+stat("کاربران یکتا",n(t.users))+stat("نوبت رفت‌وبرگشت",n(t.turns))+stat("پاسخ موفق AI",n(t.replies),"شامل پاسخ دوباره و ویرایش")+stat("مدت تقریبی (فرعی)",mins(t.ms))+'</div>';
+  h+='<div class="card tw">'+tbl(["نوع","جلسه","کاربران","نوبت","پاسخ موفق","مدت تقریبی"],s.features.map(function(x){return '<tr><td>'+esc(fname(x.feature))+'</td><td>'+n(x.sessions)+'</td><td>'+n(x.users)+'</td><td>'+n(x.turns)+'</td><td>'+n(x.replies)+'</td><td>'+mins(x.ms)+'</td></tr>'}))+'</div>';
+  h+='<div class="note" style="margin-top:12px">'+(s.since?'ثبت نوبت‌ها از '+esc(fdate(s.since))+' شروع شده؛':'هنوز نوبتی ثبت نشده؛')+' فقط نسخه‌ی جدید اپ آن را می‌فرستد و گذشته بازسازی نمی‌شود. گفتگویی که هم چت و هم تماس داشته در هر دو ردیف می‌آید ولی در جمع یک جلسه است. مدت: جمع فاصله‌ی پاسخ‌ها، بدون مکث‌های بیش از '+n(s.idle_min)+' دقیقه.</div>';
+  h+='<div class="card tw"><h3>درخواست‌های AI به تفکیک نوع (هزینه در گزارش مصرف AI)</h3>'+tbl(["نوع","زیر قابلیت","درخواست","موفق"],s.kinds.map(function(x){return '<tr><td>'+esc(KINDS[x.kind]||x.kind)+'</td><td>'+esc(fname(x.mode))+'</td><td>'+n(x.n)+'</td><td>'+n(x.ok_n)+'</td></tr>'}))+'</div>';
   return h;
 }
 function view3(d){

@@ -10,6 +10,7 @@
 //  • هر خطا فقط لاگ می‌شود؛ هرگز پاسخِ اپ را خراب یا کند نمی‌کند (ctx.waitUntil).
 // ---------------------------------------------------------------------------
 import { verifySessionToken } from "./auth.js";
+import { parseConvEvent, writeConvEvents } from "./conv_stats.js";
 
 const MAX_BATCH = 50;
 const MAX_PER_USER_DAY = 3000; // سقفِ محافظتی در برابر اسپم (بیشتر از این در همان روز نادیده گرفته می‌شود)
@@ -106,8 +107,14 @@ export async function handleEvents(request, env, cors) {
   const now = Date.now();
   const events = [];
   const seen = new Set();
+  const conv = []; // 💬 نوبت/پاسخِ مکالمه → جدول‌های جدا (نه usage_events / محبوبیت)
   for (const e of raw) {
     if (!e || typeof e !== "object") continue;
+    if (e.op === "conv") {
+      const c = parseConvEvent(e, now);
+      if (c) conv.push(c);
+      continue;
+    }
     const id = String(e.id || "").slice(0, 40);
     const feature = String(e.f || "").toLowerCase();
     const op = String(e.op || "use").toLowerCase();
@@ -119,7 +126,16 @@ export async function handleEvents(request, env, cors) {
     if (!Number.isFinite(ts) || Math.abs(ts - now) > 2 * 86400000) ts = now;
     events.push({ ev: "a:" + sess.sub + ":" + id, feature, op, ok: e.ok !== false && e.ok !== 0, ts });
   }
-  if (!events.length) return json({ ok: true, n: 0 });
+  let convN = 0;
+  if (conv.length) {
+    try {
+      convN = await writeConvEvents(env, String(sess.sub), conv);
+    } catch (e) {
+      console.log("conv events error", String(e));
+      return json({ ok: false }, 503); // غیر از ۲۰۰/۴۰۰ → اپ رویداد را در صف نگه می‌دارد
+    }
+  }
+  if (!events.length) return json({ ok: true, n: convN });
   try {
     await ensureEventTables(env);
     // سقفِ محافظتیِ روزانه برای هر کاربر

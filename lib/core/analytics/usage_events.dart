@@ -75,6 +75,25 @@ class UsageEvents with WidgetsBindingObserver {
     } catch (_) {}
   }
 
+  static String newId() => instance._newId();
+
+  /// 💬 یک پاسخِ موفقِ AI که به کاربر رسید (بدونِ هیچ متنی). بدونِ فاصله‌گذاریِ ۳ ثانیه‌ای؛
+  /// سرور با replyId و turnId تکراری‌ها را نادیده می‌گیرد. [mode]: chat | videocall
+  static void recordConv({
+    required String mode,
+    required String sessionId,
+    required String turnId,
+    required String replyId,
+    required bool isNewTurn,
+  }) {
+    try {
+      instance._add({
+        'id': replyId, 'f': mode, 'op': 'conv', 's': sessionId, 'u': turnId,
+        'n': isNewTurn ? 1 : 0, 't': DateTime.now().millisecondsSinceEpoch,
+      });
+    } catch (_) {}
+  }
+
   void _record(String feature, String op, bool ok) {
     final f = feature.toLowerCase().replaceAll(RegExp(r'[^a-z0-9_]'), '_');
     if (f.isEmpty || f.length > 32) return;
@@ -83,7 +102,11 @@ class UsageEvents with WidgetsBindingObserver {
     final last = _lastAt[k];
     if (last != null && now - last < 3000) return; // پرشِ پشتِ‌هم
     _lastAt[k] = now;
-    _q.add({'id': _newId(), 'f': f, 'op': op, 'ok': ok, 't': now});
+    _add({'id': _newId(), 'f': f, 'op': op, 'ok': ok, 't': now});
+  }
+
+  void _add(Map<String, dynamic> event) {
+    _q.add(event);
     if (_q.length > _maxQueue) _q.removeRange(0, _q.length - _maxQueue);
     unawaited(_init().then((_) {
       _save();
