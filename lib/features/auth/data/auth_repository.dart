@@ -5,6 +5,8 @@ import 'package:flutter/services.dart' show PlatformException;
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/config/backend_config.dart' show kBackendBaseUrl;
+
 /// Web Client ID گوگل (همان که در Supabase → Google گذاشته‌ای) — از --dart-define می‌آید.
 const String _googleWebClientId = String.fromEnvironment('GOOGLE_WEB_CLIENT_ID');
 
@@ -53,8 +55,9 @@ class AuthRepository {
   }
 
   /// ارسال لینک بازیابی رمز عبور به ایمیل.
-  Future<void> resetPassword(String email) =>
-      _client.auth.resetPasswordForEmail(email);
+  /// لینکِ ایمیل به صفحه‌ی /reset-password روی Worker می‌رسد (verifyOtp + updateUser سمتِ مرورگر).
+  Future<void> resetPassword(String email) => _client.auth
+      .resetPasswordForEmail(email, redirectTo: '$kBackendBaseUrl/reset-password');
 
   bool _cleared = false; // قبلاً signOut شده → قبل از هر ورود دوباره لازم نیست
 
