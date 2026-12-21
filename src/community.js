@@ -34,6 +34,9 @@
 // پس از COMMUNITY_REPORT_HIDE (پیش‌فرض ۳) گزارشِ «متفاوت»، محتوا خودکار مخفی می‌شود (status='hidden').
 // بازبینیِ دستی:  SELECT id,title,reports FROM community_items WHERE status='hidden';
 //   بازگرداندن:   UPDATE community_items SET status='ok', reports=0 WHERE id='…';
+//   (ردیف‌های community_reports عمداً پاک نمی‌شوند تا سابقه بماند؛ شمارنده‌ی reports است که تصمیم می‌گیرد،
+//    پس گزارش‌های قبلی بعد از بازگرداندن دوباره مخفی‌اش نمی‌کنند. هر کاربر برای هر مورد فقط یک‌بار شمرده می‌شود.)
+// POST admin_delete { id } → حذفِ همیشگیِ مورد (فقط مدیر؛ غیرِ مدیر ۴۰۳).
 // ---------------------------------------------------------------------------
 
 import { verifySessionToken } from "./auth.js";
@@ -531,6 +534,20 @@ export async function handleCommunity(request, env, url, cors) {
         env.TR_DB.prepare("UPDATE community_items SET home_rank = ? WHERE id = ?").bind(i + 1, id)));
       return jr({ ok: true }, 200, cors);
     }
+    // POST admin_delete { id }  حذفِ همیشگیِ هر موردِ اشتراکی (فقط مدیر؛ همان پاک‌سازیِ «delete» صاحبِ محتوا)
+    if (path === "admin_delete") {
+      if (!admin) return jr({ error: "forbidden", code: "not_allowed" }, 403, cors);
+      const id = clean(j.id, 40);
+      if (!id) return jr({ error: "bad request" }, 400, cors);
+      const r = await env.TR_DB.prepare("SELECT id FROM community_items WHERE id = ?").bind(id).first();
+      if (!r) return jr({ error: "not found", code: "not_found" }, 404, cors);
+      await env.TR_DB.batch([
+        env.TR_DB.prepare("DELETE FROM community_items WHERE id = ?").bind(r.id),
+        env.TR_DB.prepare("DELETE FROM community_saves WHERE item_id = ?").bind(r.id),
+        env.TR_DB.prepare("DELETE FROM community_reports WHERE item_id = ?").bind(r.id),
+      ]);
+      return jr({ ok: true, id: r.id }, 200, cors);
+    }
     if (path === "admin_pin" || path === "admin_hide") {
       if (!admin) return jr({ error: "forbidden", code: "not_allowed" }, 403, cors);
       const id = clean(j.id, 40);
@@ -710,15 +727,24 @@ export async function handleCommunity(request, env, url, cors) {
       const r = await env.TR_DB.prepare("SELECT id, owner FROM community_items WHERE id = ?").bind(id).first();
       if (!r) return jr({ error: "not found", code: "not_found" }, 404, cors);
       if (r.owner === me) return jr({ error: "own item", code: "own_item" }, 400, cors);
-      await env.TR_DB.prepare(
-        "INSERT OR REPLACE INTO community_reports (item_id, user_id, reason, note, ts) VALUES (?,?,?,?,?)"
+      // 🧾 سابقه‌ی گزارش‌ها هیچ‌وقت پاک نمی‌شود. شمارنده‌ی «reports» در خودِ مورد نگه داشته می‌شود (نه COUNT(*) از
+      // کلِ سابقه)، پس بعد از بازگرداندنِ دستی (reports=0) گزارش‌های قبلی دوباره مخفی‌اش نمی‌کنند؛ فقط
+      // گزارشِ «تازه» از کاربرِ «جدید» یکی به شمارنده اضافه می‌کند.
+      const ins = await env.TR_DB.prepare(
+        "INSERT OR IGNORE INTO community_reports (item_id, user_id, reason, note, ts) VALUES (?,?,?,?,?)"
       ).bind(id, me, reason, note, now()).run();
-      const c = await env.TR_DB.prepare("SELECT COUNT(*) AS n FROM community_reports WHERE item_id = ?").bind(id).first();
-      const n = (c && c.n) | 0;
-      const limit = Math.max(1, Number(env.COMMUNITY_REPORT_HIDE || 3));
-      await env.TR_DB.prepare(
-        "UPDATE community_items SET reports = ?, status = CASE WHEN ? >= ? THEN 'hidden' ELSE status END WHERE id = ?"
-      ).bind(n, n, limit, id).run();
+      if (ins && ins.meta && ins.meta.changes > 0) {
+        const limit = Math.max(1, Number(env.COMMUNITY_REPORT_HIDE || 3));
+        // سمتِ راستِ UPDATE مقدارِ «قبلی» را می‌بیند؛ پس شرطِ مخفی‌شدن با reports + 1 سنجیده می‌شود
+        await env.TR_DB.prepare(
+          "UPDATE community_items SET reports = reports + 1, status = CASE WHEN reports + 1 >= ? THEN 'hidden' ELSE status END WHERE id = ?"
+        ).bind(limit, id).run();
+      } else {
+        // همین کاربر قبلاً گزارش داده: فقط دلیل/یادداشت/زمانِ گزارشش تازه می‌شود؛ شمارنده تغییر نمی‌کند
+        await env.TR_DB.prepare(
+          "UPDATE community_reports SET reason = ?, note = ?, ts = ? WHERE item_id = ? AND user_id = ?"
+        ).bind(reason, note, now(), id, me).run();
+      }
       return jr({ ok: true }, 200, cors);
     }
 
