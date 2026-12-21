@@ -13,6 +13,7 @@ import { handleIap } from "./iap.js";
 import { handlePlans } from "./plans.js";
 import { recordUsage, handleAdminReport, handleAdminCredits } from "./metrics.js";
 import { purgeAiLogs } from "./ai_rollup.js";
+import { handleTopicImage } from "./topic_images.js";
 import { beginAi } from "./load.js";
 import { handleTrShare } from "./trshare.js";
 import { handleEvents, logServerEvent } from "./events.js";
@@ -159,6 +160,14 @@ export default {
     // 🌍 محتوای اشتراکیِ کاربران — فقط D1؛ هیچ AI/اعتباری مصرف نمی‌شود (قبل از authGate/featureGate)
     if (url.pathname.startsWith("/api/community/")) {
       return handleCommunity(request, env, url, CORS_HEADERS);
+    }
+
+    // 🎨 تصویرِ کارت‌های موضوعی — قبل از authGate تا سهمیه‌ی AIِ کاربر مصرف نشود
+    if (url.pathname === "/api/topic-image" && request.method === "GET") {
+      const sess = await verifySessionToken(env, request.headers.get("X-App-Token"));
+      if (!sess) return new Response(JSON.stringify({ error: "login required" }), {
+        status: 401, headers: { "Content-Type": "application/json", ...CORS_HEADERS } });
+      return handleTopicImage(request, env, ctx, url, CORS_HEADERS, sess);
     }
 
     // 🔐 همه‌ی بقیه‌ی /api/* نیاز به توکنِ نشست + سهمیه‌ی روزانه‌ی هر کاربر دارند
