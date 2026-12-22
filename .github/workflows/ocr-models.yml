@@ -31,7 +31,15 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y fonts-noto-core fonts-noto-cjk libfribidi0 time
           pip install pillow==11.3.0
-          curl -fsSL --retry 3 -o ort.jar https://repo1.maven.org/maven2/com/microsoft/onnxruntime/onnxruntime/1.27.0/onnxruntime-1.27.0.jar
+          # Maven Central به رانرهای گیت‌هاب گاهی 429 می‌دهد: اول آینه‌ی گوگل، بعد خودِ Maven، با مکث و تکرار
+          P=com/microsoft/onnxruntime/onnxruntime/1.27.0/onnxruntime-1.27.0.jar
+          for i in 1 2 3 4; do
+            for base in https://maven-central.storage-download.googleapis.com/maven2 https://repo.maven.apache.org/maven2 https://repo1.maven.org/maven2; do
+              if curl -fsSL -o ort.jar "$base/$P" && unzip -tq ort.jar; then break 2; fi
+            done
+            sleep $((i * 30))
+          done
+          unzip -tq ort.jar
           javac -encoding utf-8 -cp ort.jar -d classes android/app/src/main/java/com/linglearn/app/overlay/ocr/*.java scripts/ocr/*.java
           java -cp classes:ort.jar UnitTest
       - name: Download models and verify SHA-256
