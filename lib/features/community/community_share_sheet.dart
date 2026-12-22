@@ -262,8 +262,8 @@ class _ShareSheetState extends State<_ShareSheet> {
                   : _isStory
                   ? ct(context, 'داستانت حالا در «کاوش جامعه» برای همه دیده می‌شود.',
                       'Your story is now visible to everyone in Community.')
-                  : ct(context, 'نکته‌ی گرامرت حالا در «گرامرهای جامعه» برای همه دیده می‌شود.',
-                      'Your note is now visible to everyone in Community grammar.'),
+                  : ct(context, 'نکته‌ی گرامرت حالا در «گرامر» محتوای پیشنهادی برای همه دیده می‌شود.',
+                      'Your note is now visible to everyone under Grammar in Suggested content.'),
           ok: true,
         );
         break;

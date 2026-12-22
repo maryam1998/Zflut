@@ -310,8 +310,8 @@ class _SavedCommunityGrammarListState extends ConsumerState<SavedCommunityGramma
           child: Text(
             ct(
               context,
-              'فقط گرامرهایی که از «گرامرهای جامعه» ذخیره کرده‌ای اینجا می‌آید. نکته‌های خودت در تبِ گرامر هستند و از همان‌جا به اشتراک گذاشته می‌شوند.',
-              'Only grammar notes you saved from Community appear here. Your own notes live in the Grammar tab, where you can share them.',
+              'فقط گرامرهایی که از «محتوای پیشنهادی» ذخیره کرده‌ای اینجا می‌آید. نکته‌های خودت در تبِ گرامر هستند و از همان‌جا به اشتراک گذاشته می‌شوند.',
+              'Only grammar notes you saved from Suggested content appear here. Your own notes live in the Grammar tab, where you can share them.',
             ),
             style: TextStyle(color: c.inkSoft, fontSize: 12, height: 1.7),
           ),

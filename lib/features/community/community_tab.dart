@@ -61,7 +61,7 @@ String _kindLabel(BuildContext c, String k) {
     case 'story':
       return ct(c, 'داستان', 'Stories');
     case 'grammar':
-      return ct(c, 'گرامرهای جامعه', 'Community grammar');
+      return ct(c, 'گرامر', 'Grammar');
     case 'youtube':
       return ct(c, 'ویدیو', 'Videos');
     case 'text':
@@ -400,12 +400,7 @@ class _CommunityTabState extends ConsumerState<CommunityTab> {
     final list = _shown;
 
     return HopePanel(
-      title: ct(context, 'محتوای اشتراکیِ کاربران', 'Community content'),
-      intro: ct(
-        context,
-        'ویدیو، داستان و گرامری که کاربرهای دیگر (و تیمِ برنامه) منتشر کرده‌اند؛ ببین، جست‌وجو کن، فیلتر کن و در کتابخانه‌ی خودت ذخیره کن — بدونِ مصرفِ هیچ اعتبارِ AI.',
-        'Videos, stories and grammar shared by other users and the team — browse, search, filter and save to your library at zero AI cost.',
-      ),
+      title: ct(context, 'محتوای پیشنهادی', 'Suggested content'),
       children: [
         // 🔍 جست‌وجو
         TextField(
@@ -415,7 +410,7 @@ class _CommunityTabState extends ConsumerState<CommunityTab> {
           style: TextStyle(color: c.ink, fontSize: 14),
           decoration: InputDecoration(
             isDense: true,
-            hintText: ct(context, 'جست‌وجو در محتوای اشتراکی…', 'Search shared content…'),
+            hintText: ct(context, 'جست‌وجو در محتوای پیشنهادی…', 'Search suggested content…'),
             hintStyle: TextStyle(color: c.inkSoft, fontSize: 13),
             prefixIcon: Icon(Icons.search, color: c.inkSoft, size: 20),
             filled: true,
