@@ -157,31 +157,9 @@ class CommunityShare {
   }
 
   // ───────────── 📚 اشتراکِ گرامر ─────────────
-  /// 🛡 بازبینیِ خودکار: نامناسب/توهین/سیاسی، اسپم، خیلی کوتاه یا تکراری → دکمه‌ی اشتراک غیرفعال.
-  static bool grammarShareable(WidgetRef ref, GrammarNote n) {
-    final all = [
-      n.word,
-      n.sentence,
-      n.markdown,
-      for (final t in n.thread) ...[t.question, t.answer],
-    ].join('\n');
-    if (ShareGuard.scanText(all) != ShareBlock.none) return false;
-    if (n.markdown.trim().length < 20) return false;
-    // اسپم: لینک، ایمیل، شماره‌تلفن، آیدی یا تکرارِ پشتِ‌سرِهم
-    final typed = [n.word, n.sentence, for (final t in n.thread) t.question].join('\n');
-    if (_spam.hasMatch(typed)) return false;
-    // تکراری: همین واژه و جمله قبلاً منتشر شده
-    String key(GrammarNote g) =>
-        '${g.langCode}|${g.word}|${g.sentence}'.toLowerCase().replaceAll(RegExp(r'\s+'), ' ').trim();
-    final mine = key(n);
-    return !ref
-        .read(grammarNotesProvider)
-        .any((o) => o.id != n.id && key(o) == mine && isPublished(ref, 'grammar:${o.id}'));
-  }
-
-  static final RegExp _spam = RegExp(
-      r'(https?://|www\.|t\.me/|[\w.+-]+@[\w-]+\.\w+|@\w{4,}|\+?\d[\d \-]{8,}\d|(\S)\1{7,}|\b(\w+)(\s+\2\b){4,})',
-      caseSensitive: false);
+  /// 👑 اشتراکِ گرامر فقط برای مدیر است؛ بازبینیِ خودکار (سیاسی/اسپم/تکراری) دکمه‌ی او را غیرفعال نمی‌کند.
+  /// فقط نکته‌ی تقریباً خالی رد می‌شود (سرور هم حداقل ۲۰ نویسه توضیح می‌خواهد).
+  static bool grammarShareable(WidgetRef ref, GrammarNote n) => n.markdown.trim().length >= 20;
 
   static Future<void> shareGrammar(BuildContext context, WidgetRef ref, GrammarNote n) async {
     if (n.id.startsWith('cm:')) return; // خودش از جامعه ذخیره شده
