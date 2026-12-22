@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/providers/app_prefs_provider.dart';
 import '../../../core/theme/app_theme_colors.dart';
 import '../../../core/widgets/call_icon.dart' show SetIcon;
+import 'onboarding_overlay.dart';
 
 // ═══════════════════════════════════════════════════════════════════
 // مرکز راهنما — دسته‌بندی + جستجو. متن‌ها فارسی/انگلیسی‌اند؛
@@ -349,6 +350,36 @@ class _HelpCenterPageState extends ConsumerState<HelpCenterPage> {
         ),
         body: Column(
           children: [
+            // 🎓 دیدنِ دوباره‌ی اسلایدهای آشنایی
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              child: SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: c.ink,
+                    side: BorderSide(color: c.gold),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14)),
+                  ),
+                  icon: Icon(Icons.slideshow_rounded, color: c.gold),
+                  label: Text(t(const {
+                    'en': 'Replay intro slides',
+                    'fa': 'دیدن دوباره‌ی اسلایدهای آشنایی',
+                    'es': 'Ver de nuevo la introducción',
+                    'de': 'Einführung erneut ansehen',
+                    'fr': 'Revoir l’introduction',
+                    'ar': 'إعادة عرض شرائح التعريف',
+                  })),
+                  onPressed: () {
+                    // مرکزِ راهنما و پنلِ تنظیمات بسته شوند، بعد اسلایدها نشان داده شوند
+                    Navigator.of(context, rootNavigator: true)
+                        .popUntil((r) => r.isFirst);
+                    OnboardingOverlay.replay();
+                  },
+                ),
+              ),
+            ),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
               child: TextField(

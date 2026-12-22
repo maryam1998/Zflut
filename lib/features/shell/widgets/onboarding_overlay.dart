@@ -21,26 +21,40 @@ const Map<String, List<String>> _s = {
   'native': ['What is your native language?', 'زبان مادری شما چیست؟', '¿Cuál es tu lengua materna?', 'Was ist deine Muttersprache?', 'Quelle est votre langue maternelle ?', 'ما هي لغتك الأم؟'],
   'search': ['Search for a language', 'جست‌وجوی زبان', 'Buscar un idioma', 'Sprache suchen', 'Rechercher une langue', 'ابحث عن لغة'],
   'ui': ['Preferred app language?', 'زبان دلخواه برنامه؟', '¿Idioma de la aplicación?', 'Sprache der App?', 'Langue de l’application ?', 'لغة التطبيق المفضلة؟'],
+  'skip': ['Skip', 'رد کردن', 'Omitir', 'Überspringen', 'Passer', 'تخطي'],
   't1': ['Choose your languages', 'زبان‌هایت را انتخاب کن', 'Elige tus idiomas', 'Wähle deine Sprachen', 'Choisissez vos langues', 'اختر لغاتك'],
-  'b1': ['At the top of the screen, pick your native language and the languages you are learning.', 'بالای صفحه زبان مادری و زبان‌هایی را که یاد می‌گیری انتخاب کن.', 'Arriba, elige tu lengua materna y los idiomas que aprendes.', 'Wähle oben deine Muttersprache und deine Lernsprachen.', 'En haut, choisissez votre langue maternelle et les langues apprises.', 'في أعلى الشاشة اختر لغتك الأم واللغات التي تتعلمها.'],
-  't2': ['Tap any word', 'روی هر کلمه بزن', 'Toca cualquier palabra', 'Tippe auf ein Wort', 'Touchez un mot', 'اضغط على أي كلمة'],
-  'b2': ['See its translation, hear it and save it for review.', 'ترجمه‌اش را ببین، تلفظش را بشنو و برای مرور ذخیره کن.', 'Mira la traducción, escúchala y guárdala.', 'Sieh die Übersetzung, höre es und speichere es.', 'Voyez la traduction, écoutez-le et enregistrez-le.', 'شاهد ترجمتها واستمع إليها واحفظها.'],
-  't3': ['Create your own story', 'داستان خودت را بساز', 'Crea tu historia', 'Erstelle deine Geschichte', 'Créez votre histoire', 'أنشئ قصتك'],
-  'b3': ['In Story, choose a level and topic to get a story with translation and audio.', 'در بخش داستان، سطح و موضوع را انتخاب کن و داستانی با ترجمه و صدا بگیر.', 'En Historia, elige nivel y tema: con traducción y audio.', 'Wähle Niveau und Thema: mit Übersetzung und Audio.', 'Choisissez niveau et sujet : avec traduction et audio.', 'اختر المستوى والموضوع لتحصل على قصة مع ترجمة وصوت.'],
-  't4': ['Review and remember', 'مرور کن و به خاطر بسپار', 'Repasa y recuerda', 'Wiederholen und merken', 'Révisez et retenez', 'راجع وتذكر'],
-  'b4': ['Saved words return in Practice at the right time (Leitner box).', 'لغت‌های ذخیره‌شده در بخش تمرین در زمان مناسب (لایتنر) برمی‌گردند.', 'Las palabras vuelven en Práctica (caja Leitner).', 'Gespeicherte Wörter kommen in Übungen wieder (Leitner).', 'Les mots reviennent dans Pratique (boîte de Leitner).', 'تعود الكلمات في التمرين في الوقت المناسب (لايتنر).'],
+  'b1': ['At the top of the screen, tap the circles and pick one or more languages to learn. Translations follow your choice.', 'بالای صفحه روی دایره‌ها بزن و یک یا چند زبان برای یادگیری انتخاب کن. ترجمه‌ها طبق همین انتخاب نشان داده می‌شوند.', 'Arriba, toca los círculos y elige uno o más idiomas para aprender. Las traducciones siguen tu elección.', 'Tippe oben auf die Kreise und wähle eine oder mehrere Lernsprachen. Die Übersetzungen richten sich danach.', 'En haut de l’écran, touchez les cercles et choisissez une ou plusieurs langues à apprendre. Les traductions suivent votre choix.', 'في أعلى الشاشة المس الدوائر واختر لغة أو أكثر لتتعلمها. تتبع الترجمات اختيارك.'],
+  't2': ['Four main sections', 'چهار بخش اصلی', 'Cuatro secciones', 'Vier Hauptbereiche', 'Quatre sections', 'أربعة أقسام رئيسية'],
+  'b2': ['Lessons: ready-made everyday conversations.\nWords: My dictionary, Vocab in use and Slang.\nExplore: Story, Grammar and Talk.\nPractice: Review and Favorites.', 'دروس: مکالمه‌های آماده‌ی روزمره\nلغات: دیکشنری من، لغات کاربردی و اسلنگ\nکاوش: داستان‌ساز، گرامر و تمرین مکالمه\nمرور: مرور لغت‌ها و علاقه‌مندی‌ها', 'Lecciones: diálogos cotidianos.\nPalabras: Mi diccionario, vocabulario y expresiones coloquiales.\nExplorar: relatos, gramática y práctica oral.\nRepaso: repaso y destacados.', 'Lektionen: Alltagsdialoge.\nWörter: Mein Wörterbuch, Wortschatz und Umgangssprache.\nEntdecken: Geschichten, Grammatik und Sprechübung.\nWiederholen: Wiederholung und Markiertes.', 'Leçons : dialogues du quotidien.\nMots : Mon dictionnaire, vocabulaire et expressions familières.\nExplorer : histoires, grammaire et oral.\nRévision : révision et favoris.', 'دروس: حوارات يومية جاهزة.\nالكلمات: قاموسي والمفردات والعبارات العامية.\nاستكشاف: القصص والقواعد والتحدّث.\nالمراجعة: المراجعة والمفضّلة.'],
+  't3': ['Tap any word', 'روی هر کلمه بزن', 'Toca cualquier palabra', 'Tippe auf ein Wort', 'Touchez un mot', 'المس أي كلمة'],
+  'b3': ['A card opens with the translation. You can hear the word and save it.', 'کارتی با ترجمه‌ی کلمه باز می‌شود. می‌توانی تلفظش را بشنوی و ذخیره‌اش کنی.', 'Se abre una tarjeta con la traducción. Puedes escuchar la palabra y guardarla.', 'Eine Karte mit der Übersetzung öffnet sich. Du kannst das Wort anhören und speichern.', 'Une carte s’ouvre avec la traduction. Vous pouvez écouter le mot et l’enregistrer.', 'تظهر بطاقة بالترجمة. يمكنك سماع الكلمة وحفظها.'],
+  't4': ['Build your own story', 'داستان خودت را بساز', 'Crea tu propia historia', 'Erstelle deine Geschichte', 'Créez votre histoire', 'أنشئ قصتك'],
+  'b4': ['In Explore › Story, choose a level and topic, add your own words, and get a story with translation and audio.', 'در «کاوش ← داستان‌ساز» سطح و موضوع را انتخاب کن، لغت‌های خودت را اضافه کن و داستانی با ترجمه و صدا بگیر.', 'En Explorar, abre el generador de relatos: elige nivel y tema, añade tus palabras y recibe una historia con traducción y audio.', 'Unter Entdecken, Geschichten: Niveau und Thema wählen, eigene Wörter hinzufügen und eine Geschichte mit Übersetzung und Audio erhalten.', 'Dans Explorer, ouvrez les histoires : choisissez niveau et thème, ajoutez vos mots et obtenez une histoire avec traduction et audio.', 'في استكشاف ثم القصص اختر المستوى والموضوع وأضف كلماتك لتحصل على قصة مع الترجمة والصوت.'],
+  't5': ['Review and remember', 'مرور کن و به خاطر بسپار', 'Repasa y recuerda', 'Wiederholen und merken', 'Révisez et retenez', 'راجع وتذكر'],
+  'b5': ['Words you add to review come back in Practice after 1, 3, 7, 14 and 30 days (Leitner box). Forgotten ones return sooner.', 'لغت‌هایی که به مرور اضافه می‌کنی در بخش «مرور» بعد از ۱، ۳، ۷، ۱۴ و ۳۰ روز برمی‌گردند (لایتنر). اگر فراموش کنی، زودتر می‌آیند.', 'Las palabras que añades al repaso vuelven a los 1, 3, 7, 14 y 30 días (caja de Leitner). Las olvidadas vuelven antes.', 'Wörter im Training kommen nach 1, 3, 7, 14 und 30 Tagen zurück (Leitner-Box). Vergessene früher.', 'Les mots ajoutés à la révision reviennent après 1, 3, 7, 14 et 30 jours (boîte de Leitner). Les mots oubliés reviennent plus tôt.', 'تعود الكلمات المضافة للمراجعة بعد 1 و3 و7 و14 و30 يوماً (صندوق لايتنر). والمنسية تعود أسرع.'],
+  't6': ['Settings and help', 'تنظیمات و راهنما', 'Ajustes y ayuda', 'Einstellungen und Hilfe', 'Réglages et aide', 'الإعدادات والمساعدة'],
+  'b6': ['The ☰ menu at the top right holds themes, fonts, voices, your account and the Help center. You can replay these slides from there.', 'منوی ☰ در بالا سمت راست: تم، فونت، صدا، حساب کاربری و مرکز راهنما. همین اسلایدها را هم از مرکز راهنما می‌توانی دوباره ببینی.', 'El menú ☰ arriba a la derecha reúne temas, fuentes, voces, tu cuenta y el centro de ayuda. Desde allí puedes volver a ver estas pantallas.', 'Das Menü ☰ oben rechts enthält Designs, Schriften, Stimmen, dein Konto und die Hilfe. Dort kannst du diese Seiten erneut ansehen.', 'Le menu ☰ en haut à droite contient thèmes, polices, voix, compte et centre d’aide. Vous pouvez y revoir ces écrans.', 'قائمة ☰ أعلى اليمين تضم السمات والخطوط والأصوات وحسابك ومركز المساعدة. ويمكنك إعادة عرض هذه الشرائح من هناك.'],
 };
 
 /// آنبوردینگِ اولین اجرا: خوش‌آمد ← زبان مادری ← زبان برنامه ← راهنما
 class OnboardingOverlay extends ConsumerStatefulWidget {
   const OnboardingOverlay({super.key});
+
+  static final ValueNotifier<int> _replayTick = ValueNotifier<int>(0);
+
+  /// دیدنِ دوباره‌ی اسلایدهای آشنایی (از مرکز راهنما) — بدونِ انتخابِ زبان.
+  static void replay() => _replayTick.value++;
+
   @override
   ConsumerState<OnboardingOverlay> createState() => _OnboardingState();
 }
 
 class _OnboardingState extends ConsumerState<OnboardingOverlay> {
   bool _visible = false;
-  int _step = 0; // 0 خوش‌آمد، 1 مادری، 2 زبان برنامه، 3..6 راهنما
+  int _step = 0; // 0 خوش‌آمد، 1 مادری، 2 زبان برنامه، 3..8 راهنما
+  bool _replay = false;
+  static const int _firstSlide = 3;
+  static const int _lastStep = 8;
   String _query = '';
 
   @override
@@ -50,6 +64,22 @@ class _OnboardingState extends ConsumerState<OnboardingOverlay> {
       final p = ref.read(sharedPrefsProvider);
       _visible = !(p.getBool(_kDoneKey) ?? false) && !(p.getBool(_kOldTourKey) ?? false);
     } catch (_) {}
+    OnboardingOverlay._replayTick.addListener(_onReplay);
+  }
+
+  void _onReplay() {
+    if (!mounted) return;
+    setState(() {
+      _visible = true;
+      _replay = true;
+      _step = _firstSlide;
+    });
+  }
+
+  @override
+  void dispose() {
+    OnboardingOverlay._replayTick.removeListener(_onReplay);
+    super.dispose();
   }
 
   void _finish() {
@@ -58,7 +88,10 @@ class _OnboardingState extends ConsumerState<OnboardingOverlay> {
       final sel = ref.read(languageSelectionProvider);
       MlKitPrefetch.schedule(sel.native, sel.targets);
     } catch (_) {}
-    setState(() => _visible = false);
+    setState(() {
+      _visible = false;
+      _replay = false;
+    });
   }
 
   @override
@@ -145,16 +178,29 @@ class _OnboardingState extends ConsumerState<OnboardingOverlay> {
       ]);
     } else {
       final n = _step - 2;
-      const icons = [Icons.language, Icons.touch_app_rounded, Icons.auto_stories_rounded, Icons.school_rounded];
-      body = Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-        CircleAvatar(radius: 56, backgroundColor: c.goldSoft, child: Icon(icons[n - 1], size: 54, color: c.gold)),
-        const SizedBox(height: 24),
-        title(t('t$n')),
-        const SizedBox(height: 12),
-        Text(t('b$n'),
-            textAlign: TextAlign.center,
-            style: TextStyle(color: c.inkSoft, fontSize: 15.5, height: 1.7)),
-      ]);
+      const icons = [
+        Icons.language,
+        Icons.dashboard_rounded,
+        Icons.touch_app_rounded,
+        Icons.auto_stories_rounded,
+        Icons.school_rounded,
+        Icons.menu_rounded,
+      ];
+      // اسکرول‌پذیر تا روی گوشیِ کوچک یا فونتِ بزرگ سرریز نکند
+      body = Center(
+        child: SingleChildScrollView(
+          key: ValueKey(_step),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            CircleAvatar(radius: 56, backgroundColor: c.goldSoft, child: Icon(icons[n - 1], size: 54, color: c.gold)),
+            const SizedBox(height: 24),
+            title(t('t$n')),
+            const SizedBox(height: 12),
+            Text(t('b$n'),
+                textAlign: TextAlign.center,
+                style: TextStyle(color: c.inkSoft, fontSize: 15.5, height: 1.8)),
+          ]),
+        ),
+      );
     }
 
     return Positioned.fill(
@@ -171,12 +217,26 @@ class _OnboardingState extends ConsumerState<OnboardingOverlay> {
                   child: _step == 0
                       ? null
                       : Row(children: [
-                          BackButton(color: c.ink, onPressed: () => setState(() => _step--)),
+                          if (_replay && _step == _firstSlide)
+                            const SizedBox(width: 48)
+                          else
+                            BackButton(color: c.ink, onPressed: () => setState(() => _step--)),
                           Expanded(
                             child: LinearProgressIndicator(
-                                value: _step / 6, minHeight: 8, color: c.gold, backgroundColor: c.goldSoft),
+                                value: _replay
+                                    ? (_step - _firstSlide + 1) / (_lastStep - _firstSlide + 1)
+                                    : _step / _lastStep,
+                                minHeight: 8,
+                                color: c.gold,
+                                backgroundColor: c.goldSoft),
                           ),
-                          const SizedBox(width: 48),
+                          if (_step >= _firstSlide)
+                            TextButton(
+                              onPressed: _finish,
+                              child: Text(t('skip'), style: TextStyle(color: c.inkSoft)),
+                            )
+                          else
+                            const SizedBox(width: 48),
                         ]),
                 ),
                 const SizedBox(height: 12),
@@ -187,8 +247,8 @@ class _OnboardingState extends ConsumerState<OnboardingOverlay> {
                   height: 52,
                   child: FilledButton(
                     style: FilledButton.styleFrom(backgroundColor: c.gold),
-                    onPressed: () => _step == 6 ? _finish() : setState(() => _step++),
-                    child: Text(t(_step == 0 || _step == 6 ? 'start' : 'next')),
+                    onPressed: () => _step == _lastStep ? _finish() : setState(() => _step++),
+                    child: Text(t(_step == 0 || _step == _lastStep ? 'start' : 'next')),
                   ),
                 ),
               ]),
