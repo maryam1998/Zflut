@@ -279,7 +279,7 @@ const Map<String, Map<String, String>> _kRoute = {
     '/conversations': 'مکالمه',
     '/story': 'داستان',
     '/review': 'مرور',
-    '/speaking': 'تمرین مکالمه',
+    '/speaking': 'مکالمه',
     '/grammar': 'گرامر',
     '/words-edu': 'مقطع تحصیلی',
   },

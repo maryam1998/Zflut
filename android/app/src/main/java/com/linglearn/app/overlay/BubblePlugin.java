@@ -407,7 +407,7 @@ public class BubblePlugin extends Plugin {
     public void setPanelColor(PluginCall call) {
         String c = call.getString("color");
         try {
-            int rgb = android.graphics.Color.parseColor(c == null ? "#1C2541" : c.trim()) & 0xFFFFFF;
+            int rgb = android.graphics.Color.parseColor(c == null ? "#F4E9C6" : c.trim()) & 0xFFFFFF;
             BubbleService.savePanelColor(getContext(), rgb);
             BubbleService.settingsChanged();
             call.resolve();

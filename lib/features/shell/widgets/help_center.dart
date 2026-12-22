@@ -128,7 +128,7 @@ const List<_Article> _articles = [
     {'en': 'App voice vs Phone’s voice', 'fa': 'صدای برنامه یا صدای گوشی؟'},
     {
       'en': 'Settings › Reading voice. “App voice” is higher quality and needs a one-time download per language; “Phone’s voice” uses the voice installed on your device. When App voice is on, tapping 🔊 on a language that is not installed starts its download automatically (the phone voice is used until it finishes). Voices marked High have a larger download size.',
-      'fa': 'تنظیمات › صدای خوانش. «صدای برنامه» کیفیت بهتری دارد و برای هر زبان یک‌بار دانلود می‌شود؛ «صدای گوشی» از صدای نصب‌شده روی دستگاهت استفاده می‌کند. وقتی صدای برنامه فعال است، با زدن 🔊 روی زبانی که نصب نیست، دانلودش خودکار شروع می‌شود (تا آماده شدن با صدای گوشی خوانده می‌شود). صداهای High حجم بیشتری دارند.',
+      'fa': 'تنظیمات › تلفظ. «صدای برنامه» کیفیت بهتری دارد و برای هر زبان یک‌بار دانلود می‌شود؛ «صدای گوشی» از صدای نصب‌شده روی دستگاهت استفاده می‌کند. وقتی صدای برنامه فعال است، با زدن 🔊 روی زبانی که نصب نیست، دانلودش خودکار شروع می‌شود (تا آماده شدن با صدای گوشی خوانده می‌شود). صداهای High حجم بیشتری دارند.',
     },
     'tts voice download offline piper صدا دانلود آفلاین',
   ),
@@ -225,7 +225,7 @@ const List<_Article> _articles = [
     {'en': 'No sound', 'fa': 'صدا پخش نمی‌شود'},
     {
       'en': 'Check the phone volume and silent mode. In Settings › Reading voice, see whether the language is still downloading (percentage shown) or try switching to Phone’s voice.',
-      'fa': 'صدای گوشی و حالت بی‌صدا را چک کن. در تنظیمات › صدای خوانش ببین دانلود آن زبان هنوز در جریان است (درصد نشان داده می‌شود) یا موقتاً «صدای گوشی» را انتخاب کن.',
+      'fa': 'صدای گوشی و حالت بی‌صدا را چک کن. در تنظیمات › تلفظ ببین دانلود آن زبان هنوز در جریان است (درصد نشان داده می‌شود) یا موقتاً «صدای گوشی» را انتخاب کن.',
     },
     'no sound silent mute بی صدا صدا نمیاد',
   ),
