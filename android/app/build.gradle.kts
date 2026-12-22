@@ -127,8 +127,11 @@ android {
         }
         // Sherpa و Vosk هر دو ممکنه libc++_shared.so بیاورند؛ اولی برداشته شود تا بیلد روی تکراری نشکند
         jniLibs {
-            // libonnxruntime.so هم در Sherpa 1.13.4 است و هم در onnxruntime-android (هر دو 1.27.0): فقط یکی بماند
-            pickFirsts += listOf("**/libc++_shared.so", "**/libonnxruntime.so")
+            // libonnxruntime.so هم در Sherpa 1.13.4 است و هم در onnxruntime-android (هر دو 1.27.0): فقط یکی بماند.
+            // ⚠️ pickFirsts بر excludes اولویت دارد؛ پس در بیلدِ arm64 فقط مسیرِ arm64 را بگیرد،
+            //    وگرنه نسخه‌های armeabi-v7a و x86_64 هم داخلِ خروجی می‌مانند.
+            val abiGlob = if (targetPlatform == "android-arm64") "lib/arm64-v8a" else "**"
+            pickFirsts += listOf("$abiGlob/libc++_shared.so", "$abiGlob/libonnxruntime.so")
         }
         resources {
             excludes += listOf(
