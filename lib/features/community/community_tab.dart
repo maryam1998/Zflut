@@ -583,7 +583,7 @@ class _CardTile extends StatelessWidget {
             ],
             const SizedBox(height: 8),
             Row(children: [
-              if (card.kind != 'youtube') ...[ // 🕶 ویدیو: بدونِ نامِ منتشرکننده
+              if (card.kind != 'youtube' && card.kind != 'grammar') ...[ // 🕶 ویدیو: بدونِ نامِ منتشرکننده
                 Icon(Icons.person_outline, size: 14, color: c.inkSoft),
                 const SizedBox(width: 3),
                 Flexible(
@@ -1028,7 +1028,7 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Row(children: [
-                if (_card.kind != 'youtube') ...[
+                if (_card.kind != 'youtube' && _card.kind != 'grammar') ...[
                   Icon(Icons.person_outline, size: 14, color: c.inkSoft),
                   const SizedBox(width: 3),
                   Text(_card.author.isEmpty ? '—' : _card.author,
@@ -1068,7 +1068,7 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
               ),
             // 🔘 دکمه‌ها: کوچک و هر سه در یک ردیف (ذخیره | خصوصی/عمومی | لغوِ انتشار)
             Padding(
-              padding: const EdgeInsets.fromLTRB(10, 4, 10, 8),
+              padding: EdgeInsets.fromLTRB(10, 4, 10, _card.kind == 'grammar' ? 0 : 8),
               child: Builder(builder: (_) {
                 Widget lbl(String t, {Color? color}) => FittedBox(
                       fit: BoxFit.scaleDown,
@@ -1079,8 +1079,20 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
                 final outStyle = OutlinedButton.styleFrom(
                     visualDensity: compact, padding: pad, minimumSize: const Size(0, 34));
                 return Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    if (!_card.mine || _item != null)
+                    // 📚 گرامر: ذخیره فقط یک آیکونِ کوچک
+                    if (_card.kind == 'grammar' && (!_card.mine || _item != null))
+                      IconButton(
+                        onPressed: (_item == null || _busy) ? null : _save,
+                        visualDensity: compact,
+                        tooltip: _saved
+                            ? ct(context, 'ذخیره شد', 'Saved')
+                            : ct(context, 'ذخیره', 'Save'),
+                        icon: Icon(_saved ? Icons.bookmark : Icons.bookmark_add_outlined,
+                            size: 22, color: c.gold),
+                      ),
+                    if (_card.kind != 'grammar' && (!_card.mine || _item != null))
                       Expanded(
                         flex: 11,
                         child: FilledButton.icon(
@@ -1098,7 +1110,7 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
                       ),
                     if (_card.mine) ...[
                       // داستان: عمومی/خصوصی فقط برای مدیر
-                      if (_admin || _card.kind != 'story') ...[
+                      if (_admin || (_card.kind != 'story' && _card.kind != 'grammar')) ...[
                         const SizedBox(width: 6),
                         Expanded(
                           flex: 9,
@@ -1125,7 +1137,7 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
                           ),
                         ),
                       ],
-                    ] else ...[
+                    ] else if (_card.kind != 'grammar') ...[
                       const SizedBox(width: 6),
                       Expanded(
                         flex: 6,

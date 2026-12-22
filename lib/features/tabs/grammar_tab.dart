@@ -828,11 +828,15 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
                     ),
                   if (!note.id.startsWith('cm:'))
                     ShareGate(
+                      adminOnly: true,
                       child: GestureDetector(
-                        onTap: () async {
-                          await CommunityShare.shareGrammar(context, ref, note);
-                          if (mounted) setState(() {});
-                        },
+                        onTap: !CommunityShare.isPublished(ref, 'grammar:${note.id}') &&
+                                !CommunityShare.grammarShareable(ref, note)
+                            ? null
+                            : () async {
+                                await CommunityShare.shareGrammar(context, ref, note);
+                                if (mounted) setState(() {});
+                              },
                         child: Padding(
                           padding: const EdgeInsets.all(4),
                           child: Icon(
@@ -840,7 +844,10 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
                                 ? Icons.public
                                 : Icons.ios_share,
                             size: 18,
-                            color: c.gold,
+                            color: CommunityShare.isPublished(ref, 'grammar:${note.id}') ||
+                                    CommunityShare.grammarShareable(ref, note)
+                                ? c.gold
+                                : c.inkSoft.withOpacity(0.35),
                           ),
                         ),
                       ),

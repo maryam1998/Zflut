@@ -338,7 +338,7 @@ class _GrammarShareRowState extends ConsumerState<GrammarShareRow> {
   Widget build(BuildContext context) {
     final c = context.appColors;
     final done = CommunityShare.isPublished(ref, 'grammar:${widget.note.id}');
-    return ShareGate(child: Padding(
+    return ShareGate(adminOnly: true, child: Padding(
       padding: const EdgeInsets.only(top: 10),
       child: Align(
         alignment: AlignmentDirectional.centerStart,
@@ -376,11 +376,13 @@ class _GrammarShareRowState extends ConsumerState<GrammarShareRow> {
                 ),
               ])
             : OutlinedButton.icon(
-                onPressed: () async {
-                  await CommunityShare.shareGrammar(
-                      context, ref, widget.note);
-                  if (mounted) setState(() {});
-                },
+                onPressed: !CommunityShare.grammarShareable(ref, widget.note)
+                    ? null
+                    : () async {
+                        await CommunityShare.shareGrammar(
+                            context, ref, widget.note);
+                        if (mounted) setState(() {});
+                      },
                 style: OutlinedButton.styleFrom(
                   foregroundColor: c.gold,
                   side: BorderSide(color: c.gold),
@@ -399,7 +401,9 @@ class _GrammarShareRowState extends ConsumerState<GrammarShareRow> {
 /// فرزند را فقط برای کاربرِ Pro/VIP یا مدیر نشان می‌دهد؛ برای بقیه کاملاً نامرئی است.
 class ShareGate extends ConsumerStatefulWidget {
   final Widget child;
-  const ShareGate({super.key, required this.child});
+  /// true = فقط مدیر (Pro/VIP هم دکمه را نمی‌بینند).
+  final bool adminOnly;
+  const ShareGate({super.key, required this.child, this.adminOnly = false});
 
   static Future<bool>? _adminF;
   static int _adminAt = 0;
@@ -424,18 +428,18 @@ class _ShareGateState extends ConsumerState<ShareGate> {
   @override
   void initState() {
     super.initState();
-    if (!ProStatus.isPro) _check();
+    if (widget.adminOnly || !ProStatus.isPro) _check();
   }
 
   Future<void> _check() async {
-    final ok = await ShareGate.adminAllowed();
+    final ok = widget.adminOnly ? await CommunityApi.isAdmin() : await ShareGate.adminAllowed();
     if (mounted && ok != _admin) setState(() => _admin = ok);
   }
 
   @override
   Widget build(BuildContext context) {
     final pro = ref.watch(isProProvider);
-    if (!pro && !_admin) return const SizedBox.shrink();
+    if ((widget.adminOnly || !pro) && !_admin) return const SizedBox.shrink();
     return widget.child;
   }
 }

@@ -197,7 +197,7 @@ class _SharedContentStripState extends ConsumerState<SharedContentStrip> {
   Widget _meta(AppThemeColorsExt c, CommunityCard it) => Row(
         children: [
           // 🕶 ویدیو: بدونِ نامِ منتشرکننده
-          if (it.kind != 'youtube') ...[
+          if (it.kind != 'youtube' && it.kind != 'grammar') ...[
             Icon(Icons.person_outline, size: 13, color: c.inkSoft),
             const SizedBox(width: 2),
             Flexible(

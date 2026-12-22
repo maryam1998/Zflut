@@ -636,7 +636,7 @@ export async function handleCommunity(request, env, url, cors) {
         "SELECT id, kind, status, author FROM community_items WHERE owner = ? AND client_id = ?"
       ).bind(me, clientId).first();
       // 🔒 انتشار و ویرایشِ داستان فقط توسطِ مدیر (تغییرِ kind روی داستانِ موجود هم ممنوع است)
-      if (!admin && (kind === "story" || (existing && existing.kind === "story"))) {
+      if (!admin && (kind === "story" || kind === "grammar" || (existing && (existing.kind === "story" || existing.kind === "grammar")))) {
         return jr({ error: "forbidden", code: "not_allowed" }, 403, cors);
       }
 
@@ -735,6 +735,10 @@ export async function handleCommunity(request, env, url, cors) {
       if (!r) return jr({ error: "not found", code: "not_found" }, 404, cors);
       // 🔒 داستانِ عمومی را فقط مدیر تغییر/حذف می‌کند؛ هیچ کاربرِ دیگری داستان را عمومی نمی‌کند
       if (!admin && r.kind === "story" && (r.visibility === "public" || (path === "visibility" && j.visibility === "public"))) {
+        return jr({ error: "forbidden", code: "not_allowed" }, 403, cors);
+      }
+      // 🔒 گرامر را هم فقط مدیر عمومی می‌کند (لغو/حذفِ موردِ خودِ کاربر آزاد است)
+      if (!admin && r.kind === "grammar" && path === "visibility" && j.visibility === "public") {
         return jr({ error: "forbidden", code: "not_allowed" }, 403, cors);
       }
       if (path === "delete") {

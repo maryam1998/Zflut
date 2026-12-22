@@ -14,6 +14,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/community/community_api.dart';
 import '../../core/models/grammar_note.dart';
+import '../../core/providers/reader_providers.dart' show grammarNotesProvider;
 import '../../core/providers/story_library_provider.dart';
 import '../../core/storage/local_storage.dart' show sharedPrefsProvider;
 import '../../core/usage/pro_status.dart';
@@ -156,32 +157,42 @@ class CommunityShare {
   }
 
   // ───────────── 📚 اشتراکِ گرامر ─────────────
-  static Future<void> shareGrammar(BuildContext context, WidgetRef ref, GrammarNote n) async {
-    if (n.id.startsWith('cm:')) return; // خودش از جامعه ذخیره شده
-    if (!await canShareContent()) return; // فقط Pro/VIP و مدیر
-    if (!context.mounted) return;
-    final clientId = 'grammar:${n.id}';
-    if (isPublished(ref, clientId)) {
-      await _unshareOwn(context, ref, clientId); // دوباره زدن = لغوِ اشتراک
-      return;
-    }
-    // 🛡 بازبینیِ آفلاین (جنسی / سیاسی / توهین) — رایگان و بدونِ AI
+  /// 🛡 بازبینیِ خودکار: نامناسب/توهین/سیاسی، اسپم، خیلی کوتاه یا تکراری → دکمه‌ی اشتراک غیرفعال.
+  static bool grammarShareable(WidgetRef ref, GrammarNote n) {
     final all = [
       n.word,
       n.sentence,
       n.markdown,
       for (final t in n.thread) ...[t.question, t.answer],
     ].join('\n');
-    final block = ShareGuard.scanText(all);
-    if (block != ShareBlock.none) {
-      final ui = Localizations.localeOf(context).languageCode;
-      _snack(context, ShareVerdict(block).label(ui));
+    if (ShareGuard.scanText(all) != ShareBlock.none) return false;
+    if (n.markdown.trim().length < 20) return false;
+    // اسپم: لینک، ایمیل، شماره‌تلفن، آیدی یا تکرارِ پشتِ‌سرِهم
+    final typed = [n.word, n.sentence, for (final t in n.thread) t.question].join('\n');
+    if (_spam.hasMatch(typed)) return false;
+    // تکراری: همین واژه و جمله قبلاً منتشر شده
+    String key(GrammarNote g) =>
+        '${g.langCode}|${g.word}|${g.sentence}'.toLowerCase().replaceAll(RegExp(r'\s+'), ' ').trim();
+    final mine = key(n);
+    return !ref
+        .read(grammarNotesProvider)
+        .any((o) => o.id != n.id && key(o) == mine && isPublished(ref, 'grammar:${o.id}'));
+  }
+
+  static final RegExp _spam = RegExp(
+      r'(https?://|www\.|t\.me/|[\w.+-]+@[\w-]+\.\w+|@\w{4,}|\+?\d[\d \-]{8,}\d|(\S)\1{7,}|\b(\w+)(\s+\2\b){4,})',
+      caseSensitive: false);
+
+  static Future<void> shareGrammar(BuildContext context, WidgetRef ref, GrammarNote n) async {
+    if (n.id.startsWith('cm:')) return; // خودش از جامعه ذخیره شده
+    if (!await CommunityApi.isAdmin()) return; // گرامر: فقط مدیر
+    if (!context.mounted) return;
+    final clientId = 'grammar:${n.id}';
+    if (isPublished(ref, clientId)) {
+      await _unshareOwn(context, ref, clientId); // دوباره زدن = لغوِ اشتراک
       return;
     }
-    if (n.markdown.trim().length < 20) {
-      _snack(context, ct(context, 'این نکته برای اشتراک خیلی کوتاه است.', 'This note is too short to share.'));
-      return;
-    }
+    if (!grammarShareable(ref, n)) return;
     final ui = Localizations.localeOf(context).languageCode;
     var key = grammarCardKey(n);
     if (key.startsWith('c:')) key = 'other'; // موضوعِ دستیِ کاربر برای دیگران معنا ندارد
