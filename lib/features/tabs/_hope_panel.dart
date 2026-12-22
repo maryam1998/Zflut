@@ -321,15 +321,163 @@ class MiniMarkdown extends StatelessWidget {
     return spans;
   }
 
+  static final RegExp _tableSep =
+      RegExp(r'^\s*\|?(\s*:?-+:?\s*\|)+(\s*:?-+:?\s*)?$');
+
+  static List<String> _cells(String line) {
+    var t = line.trim().replaceAll(r'\|', '\u0001');
+    if (t.startsWith('|')) t = t.substring(1);
+    if (t.endsWith('|')) t = t.substring(0, t.length - 1);
+    return [for (final x in t.split('|')) x.replaceAll('\u0001', '|').trim()];
+  }
+
+  /// متنِ یک خط/خانه با قالب‌بندی، جهت و (در صورتِ [code]) انتخابِ لغت.
+  Widget _rich(String body, TextDirection dir, TextStyle style, String id,
+      Color codeBg) {
+    if (body.isEmpty) return const SizedBox.shrink();
+    final inline = _inline(body, codeBg);
+    if (code != null) {
+      final runs = <SelectableRun>[
+        for (final s in inline)
+          if (s is TextSpan) SelectableRun(s.text ?? '', s.style),
+      ];
+      return SelectableSyncText(
+        code: code!,
+        id: id,
+        text: runs.map((r) => r.text).join(),
+        runs: runs,
+        autoLang: true,
+        style: style,
+        textDirection: dir,
+        textAlign: TextAlign.start,
+      );
+    }
+    return Text.rich(
+      TextSpan(children: [
+        for (final s in inline)
+          s is TextSpan && s.text != null
+              ? TextSpan(text: bidiIsolate(s.text!, dir), style: s.style)
+              : s,
+      ], style: style),
+      textDirection: dir,
+      textAlign: TextAlign.start,
+    );
+  }
+
+  /// جدولِ مارک‌داون؛ ترتیبِ ستون‌ها از جهتِ کلِ جدول، متنِ هر خانه جدا.
+  Widget _table(BuildContext context, List<List<String>> rows, int at) {
+    final c = context.appColors;
+    final cols = rows.first.length;
+    final dir = autoDir(rows.map((r) => r.join(' ')).join(' '));
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Directionality(
+        textDirection: dir,
+        child: LayoutBuilder(builder: (_, box) {
+          final fit = box.maxWidth / cols;
+          final width = fit < 110 ? 120.0 : fit;
+          final table = Table(
+            defaultColumnWidth: FixedColumnWidth(width - 0.5),
+            border: TableBorder.all(color: c.cardBorder),
+            children: [
+              for (var r = 0; r < rows.length; r++)
+                TableRow(
+                  decoration:
+                      r == 0 ? BoxDecoration(color: c.goldSoft) : null,
+                  children: [
+                    for (var k = 0; k < cols; k++)
+                      Padding(
+                        padding: const EdgeInsets.all(6),
+                        child: Builder(builder: (_) {
+                          final cell = k < rows[r].length ? rows[r][k] : '';
+                          final d = cell.isEmpty ? dir : autoDir(cell);
+                          return Directionality(
+                            textDirection: d,
+                            child: _rich(
+                                cell,
+                                d,
+                                TextStyle(
+                                    color: c.ink,
+                                    fontSize: fontSize - 1,
+                                    height: 1.6,
+                                    fontWeight: r == 0
+                                        ? FontWeight.w800
+                                        : FontWeight.w400),
+                                'md-${text.hashCode}-t$at-$r-$k',
+                                c.paperDark),
+                          );
+                        }),
+                      ),
+                  ],
+                ),
+            ],
+          );
+          return SingleChildScrollView(
+              scrollDirection: Axis.horizontal, child: table);
+        }),
+      ),
+    );
+  }
+
+  /// بلوکِ کد: همیشه چپ‌به‌راست، بدونِ تغییرِ فاصله‌ها.
+  Widget _codeBlock(BuildContext context, String body) {
+    final c = context.appColors;
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.symmetric(vertical: 6),
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: c.paperDark,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Directionality(
+        textDirection: TextDirection.ltr,
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: SelectableText(body,
+              style: TextStyle(
+                  color: c.ink,
+                  fontFamily: 'monospace',
+                  fontSize: fontSize - 1,
+                  height: 1.5)),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = context.appColors;
     final lines = text.split(RegExp(r'\r?\n'));
     final out = <Widget>[];
     var lineNo = 0;
-    for (final raw in lines) {
+    for (var i = 0; i < lines.length; i++) {
       lineNo++;
-      final line = raw.trimRight();
+      final line = lines[i].trimRight();
+      // ``` بلوکِ کد
+      if (line.trimLeft().startsWith('```')) {
+        final block = <String>[];
+        for (i++; i < lines.length; i++) {
+          if (lines[i].trimLeft().startsWith('```')) break;
+          block.add(lines[i]);
+        }
+        out.add(_codeBlock(context, block.join('\n')));
+        continue;
+      }
+      // | جدول | (خطِ دوم: |---|---|)
+      if (line.contains('|') &&
+          i + 1 < lines.length &&
+          lines[i + 1].contains('|') &&
+          _tableSep.hasMatch(lines[i + 1].trim())) {
+        final rows = <List<String>>[_cells(line)];
+        final at = i;
+        for (i += 2; i < lines.length && lines[i].contains('|'); i++) {
+          rows.add(_cells(lines[i]));
+        }
+        i--;
+        out.add(_table(context, rows, at));
+        continue;
+      }
       if (line.trim().isEmpty) {
         out.add(const SizedBox(height: 6));
         continue;
@@ -362,39 +510,16 @@ class MiniMarkdown extends StatelessWidget {
         height: 1.7,
         fontWeight: weight,
       );
-      final inline = _inline(body, c.paperDark);
-      final Widget rich;
-      if (code != null) {
-        final runs = <SelectableRun>[
-          for (final s in inline)
-            if (s is TextSpan) SelectableRun(s.text ?? '', s.style),
-        ];
-        final plain = runs.map((r) => r.text).join();
-        rich = SelectableSyncText(
-          code: code!,
-          id: 'md-${text.hashCode}-$lineNo',
-          text: plain,
-          runs: runs,
-          autoLang: true,
-          style: lineStyle,
-          textDirection: dir,
-          textAlign: TextAlign.start,
-        );
-      } else {
-        rich = Text.rich(
-          TextSpan(children: [
-            for (final s in inline)
-              s is TextSpan && s.text != null
-                  ? TextSpan(text: bidiIsolate(s.text!, dir), style: s.style)
-                  : s,
-          ], style: lineStyle),
-          textDirection: dir,
-          textAlign: TextAlign.start,
-        );
-      }
+      final rich = _rich(
+          body, dir, lineStyle, 'md-${text.hashCode}-$lineNo', c.paperDark);
       final Widget lineWidget = bullet
           ? Directionality(
               textDirection: dir,
+              child: Padding(
+              padding: EdgeInsetsDirectional.only(
+                  start: (line.length - line.trimLeft().length)
+                          .clamp(0, 8) *
+                      5.0),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -412,6 +537,7 @@ class MiniMarkdown extends StatelessWidget {
                   const SizedBox(width: 4),
                   Expanded(child: rich),
                 ],
+              ),
               ),
             )
           : Align(

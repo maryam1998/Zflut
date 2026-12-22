@@ -84,8 +84,8 @@ class _AskSheetState extends ConsumerState<_AskSheet> {
         'Give a clear grammar analysis or answer in $native. Examples must be '
         'in $target, each with a short $native translation. Use simple '
         'Markdown: ## headings, numbered points, bullet lists (- ) and **bold** '
-        'for key structures. No tables, no code blocks. Be concise (under '
-        '~250 words) and finish every sentence.';
+        'for key structures. Use a small Markdown table when comparing forms. '
+        'No code blocks. Be concise (under ~250 words) and finish every sentence.';
     try {
       Future<String> ask(int maxTokens, int retries) => aiGenerate(
             svc: svc,
