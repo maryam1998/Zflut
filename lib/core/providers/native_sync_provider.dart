@@ -263,6 +263,11 @@ class NativeSync with WidgetsBindingObserver {
       if (key.isEmpty) continue;
       acked.add(<String, dynamic>{'key': key, 'rev': it['rev'] ?? 0});
 
+      if (it['lens'] == true) {
+        _importLens(lib, it);
+        continue;
+      }
+
       final id = 'yt:$key';
       final live = it['live'] == true;
       final url = (it['url'] ?? '').toString();
@@ -335,6 +340,74 @@ class NativeSync with WidgetsBindingObserver {
         await NativeBridge.instance.ytSavedAck(items: acked);
       } catch (_) {}
     }
+  }
+
+  // ───────────── 🔍 متن‌های ذره‌بین + پاسخ‌های کاربر ─────────────
+  // پاراگرافِ اول = متنِ ذره‌بین؛ بقیه = متن‌هایی که کاربر تایپ کرده. ترجمه‌ها هم‌ردیف ذخیره می‌شوند.
+  void _importLens(StoryLibraryNotifier lib, Map<String, dynamic> it) {
+    String one(Object? v) => (v ?? '').toString().replaceAll(RegExp(r'\s+'), ' ').trim();
+    final text = one(it['text']);
+    final reply = one(it['reply']);
+    if (text.isEmpty || reply.isEmpty) return;
+    final id = 'lens:${it['sid']}';
+    final found = _ref.read(storyLibraryProvider).where((x) => x.id == id);
+    final old = found.isEmpty ? null : found.first;
+
+    final paras = old == null ? <String>[text] : old.text.split('\n\n');
+    final tr = <String, List<String>>{
+      for (final e in (old?.translations ?? const <String, List<String>>{}).entries)
+        e.key: List<String>.from(e.value),
+    };
+    void setTr(Object? m, int i) {
+      if (m is! Map) return;
+      for (final e in m.entries) {
+        final list = tr.putIfAbsent(e.key.toString(), () => <String>[]);
+        while (list.length <= i) {
+          list.add('');
+        }
+        list[i] = one(e.value);
+      }
+    }
+
+    setTr(it['tr'], 0);
+    var i = paras.indexOf(reply, 1);
+    if (i < 0) {
+      // ادامه‌ی همان پیشِ‌نویسِ قبلی → جایگزین می‌شود، نه ردیفِ تازه
+      if (paras.length > 1 && reply.startsWith(paras.last)) {
+        i = paras.length - 1;
+        paras[i] = reply;
+        for (final list in tr.values) {
+          if (list.length > i) list[i] = '';
+        }
+      } else {
+        i = paras.length;
+        paras.add(reply);
+      }
+    }
+    setTr(it['replyTr'], i);
+    for (final list in tr.values) {
+      while (list.length < paras.length) {
+        list.add('');
+      }
+    }
+
+    final body = paras.join('\n\n');
+    if (old != null) {
+      lib.update(old.copyWith(text: body, translations: tr));
+      return;
+    }
+    lib.add(SavedStory(
+      id: id,
+      title: text.length > 48 ? '${text.substring(0, 48)}…' : text,
+      text: body,
+      langCode: (it['lang'] ?? 'en').toString(),
+      level: 'B1',
+      contentType: 'general',
+      source: 'lens',
+      words: const <String>[],
+      translations: tr,
+      createdAt: DateTime.now(),
+    ));
   }
 }
 

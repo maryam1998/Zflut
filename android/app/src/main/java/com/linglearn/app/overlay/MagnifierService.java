@@ -2172,8 +2172,15 @@ public class MagnifierService extends Service {
 
     private void openCompose() {
         final String screenLang = selSrc;
+        // 🔖 متنِ زیرِ ذره‌بین و ترجمه‌هایش پیش از پاک‌شدنِ انتخاب نگه داشته می‌شود
+        final String lensText = selOrig == null ? "" : selOrig.replaceAll("\\s+", " ").trim();
+        final JSONObject lensTr = new JSONObject();
+        for (String[] r : wholeResults) putTr(lensTr, r[0], r[1]);
         clearSelection();
         closeCompose();
+        composeLensText = lensText;
+        composeLensLang = screenLang;
+        composeLensTr = lensTr;
         composeTo = screenLang;                               // پیش‌فرض: زبانِ متنی که روی صفحه خوانده شد
         final Context themed = new ContextThemeWrapper(this, android.R.style.Theme_DeviceDefault);
 
@@ -2290,7 +2297,45 @@ public class MagnifierService extends Service {
         if (!composeDraft.trim().isEmpty()) scheduleCompose(0);
     }
 
+    private String composeLensText = "", composeLensLang = "en";
+    private JSONObject composeLensTr = new JSONObject();
+    private List<String[]> composeRows;
+
+    private static void putTr(JSONObject o, String lang, String text) {
+        String t = text == null ? "" : text.trim();
+        if (lang == null || lang.isEmpty() || t.isEmpty() || "—".equals(t) || "…".equals(t)) return;
+        try { o.put(lang, t); } catch (Exception ignored) {}
+    }
+
+    /** ذخیره‌ی خودکار در «ذخیره‌شده‌ها ← متن»: متنِ ذره‌بین + متنی که کاربر واقعاً تایپ کرده + ترجمه‌ها. */
+    private void saveLensReply() {
+        if (composeInput == null || composeLensText.isEmpty()) return;
+        final String typed = composeInput.getText().toString().replaceAll("\\s+", " ").trim();
+        if (typed.isEmpty()) return;
+        try {
+            JSONObject tr = new JSONObject();
+            if (typed.equals(composeSrcText.replaceAll("\\s+", " ").trim()) && composeRows != null)
+                for (String[] r : composeRows) putTr(tr, r[0], r[1]);
+            String lang = composeLensLang == null || composeLensLang.isEmpty() || "auto".equals(composeLensLang)
+                    ? "en" : composeLensLang;
+            String sid = Integer.toHexString(composeLensText.hashCode());
+            JSONObject item = new JSONObject()
+                    .put("key", "lens|" + sid + "|" + Integer.toHexString(typed.hashCode()))
+                    .put("lens", true)
+                    .put("sid", sid)
+                    .put("lang", lang)
+                    .put("text", composeLensText)
+                    .put("tr", composeLensTr)
+                    .put("reply", typed)
+                    .put("replyTr", tr)
+                    .put("rev", System.currentTimeMillis());
+            if (YtSaved.add(this, item)) BubblePlugin.notifyWordQueued();
+        } catch (Throwable ignored) {}
+    }
+
     private void closeCompose() {
+        saveLensReply();
+        composeRows = null;
         main.removeCallbacks(composeRun);
         composeSeq++;
         composeCopyWaiting = false;
@@ -2402,6 +2447,7 @@ public class MagnifierService extends Service {
             return;
         }
         composeSrcText = text; composeResult = res;
+        composeRows = rows;
         composeOut.setText(res);
         if (composeCopyWaiting) { composeCopyWaiting = false; copyText(res); }
     }

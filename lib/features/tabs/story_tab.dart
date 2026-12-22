@@ -72,6 +72,7 @@ import '../story/story_page_images.dart';
 import '../../core/storage/story_page_store.dart';
 import '../story/srt_translator_tool.dart';
 import '../story/story_audio_bar.dart';
+import '../../core/constants/topic_images.dart';
 import '../story/story_topic.dart';
 import '../story/share_guard.dart';
 import '../community/shared_strip.dart';
@@ -4293,6 +4294,14 @@ class _StoryTabState extends ConsumerState<StoryTab> {
                               showPlay: youtubeIdOf(link) != null,
                             ),
                           ),
+                        )
+                      else if (s.source == 'lens' &&
+                          storyTopicImageFor(storyCardKey(s)) != null)
+                        // 🔍 متنِ ذره‌بین: فقط آیکونِ موضوعیِ آماده
+                        SizedBox(
+                          height: 64,
+                          child: Image.asset(
+                              storyTopicImageFor(storyCardKey(s))!),
                         )
                       else
                         Container(

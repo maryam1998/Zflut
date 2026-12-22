@@ -9,6 +9,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app.dart';
 import 'core/auth/worker_auth.dart';
+import 'core/bridge/linlearn_bridge.dart';
 import 'core/config/app_config.dart';
 import 'core/data/paid_content.dart' show PaidContent;
 import 'core/storage/durable_store.dart';
@@ -93,6 +94,13 @@ Future<void> main() async {
     // نسخه‌ی دائمیِ داده‌های کاربر (IndexedDB روی وب / فایل روی موبایل):
     // اگر prefs خالی/پاک شده باشد، لغات و داستان‌ها و ... از این‌جا برمی‌گردند.
     await DurableStore.instance.init(prefs);
+
+    // 🎨 یک‌بار: رنگِ کادرِ ذره‌بین/ترجمه به پیش‌فرضِ سورمه‌ای برمی‌گردد (بعد از آن انتخابِ کاربر می‌ماند)
+    if (prefs.getBool('zflut-panel-navy-v1') != true) {
+      await prefs.remove('phrasebook-bubble-panel-color');
+      await prefs.setBool('zflut-panel-navy-v1', true);
+      unawaited(LinLearnBridge.setBubbleOptions(panelColor: '#1C2541'));
+    }
 
     // کشِ دائمیِ ترجمه‌ها (IndexedDB / فایل) — قبل از ساخته شدنِ کارت‌ها لود می‌شود
     // تا ترجمه‌های رفرش‌شده (🔒 قفل‌شده) بعد از باز کردنِ دوباره‌ی اپ هم فوراً نشان داده شوند.

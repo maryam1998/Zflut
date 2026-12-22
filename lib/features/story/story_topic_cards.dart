@@ -272,7 +272,11 @@ class TopicCardGrid extends ConsumerWidget {
                     : (scope == 'grammar' ? grammarTopicImageFor(k) : null));
             final color = Color(data.color);
             // 🎨 تصویرِ AI فقط برای داستان و گرامر (کارت‌های زبان و فیلترِ ویدیو مثلِ قبل)
-            final String? artKey = isAll || !art || !topicArtEligible(k)
+            // 🔍 کارتی که فقط متنِ ذره‌بین دارد → آیکونِ آماده، بدونِ تصویرِ AI
+            final String? artKey = isAll ||
+                    !art ||
+                    !topicArtEligible(k) ||
+                    items.every((e) => e.id.startsWith('lens:'))
                 ? null
                 : scope == 'story'
                     ? k
