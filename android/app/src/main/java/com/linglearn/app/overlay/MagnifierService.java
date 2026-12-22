@@ -67,8 +67,6 @@ import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.google.mlkit.vision.common.InputImage;
-import com.google.mlkit.vision.text.Text;
 import com.google.mlkit.vision.text.TextRecognition;
 import com.google.mlkit.vision.text.TextRecognizer;
 import com.google.mlkit.vision.text.devanagari.DevanagariTextRecognizerOptions;
@@ -160,6 +158,12 @@ public class MagnifierService extends Service {
     private boolean busy = false;
 
     private TextRecognizer latinRec, devaRec;
+    private PaddleOcr paddle;
+
+    private PaddleOcr paddle() {
+        if (paddle == null) paddle = new PaddleOcr(this);
+        return paddle;
+    }
 
     // انتخابِ فعلی
     private static final class ElemInfo {
@@ -326,6 +330,7 @@ public class MagnifierService extends Service {
         if (projectionRetained) { projectionRetained = false; ProjectionHolder.release(); }
         try { if (latinRec != null) latinRec.close(); } catch (Exception ignored) {}
         try { if (devaRec != null) devaRec.close(); } catch (Exception ignored) {}
+        if (paddle != null) paddle.close();
         worker.shutdownNow();
         trPool.shutdownNow();
         super.onDestroy();
@@ -779,14 +784,15 @@ public class MagnifierService extends Service {
                         if (eb == null) { endPreview(tok, extA); return; }
                         TextRecognizer er = recognizerFor(sourceLang());
                         if (er == null) er = recognizerFor("en");
-                        er.process(InputImage.fromBitmap(eb, 0))
-                                .addOnSuccessListener(text -> runSafe(() -> {
+                        final TextRecognizer erf = er;
+                        main.post(() -> paddle().read(eb, sourceLang(), erf, cx, cy,
+                                (int) Math.min(extA.top, cy) - dp(40), (int) Math.max(extA.bottom, cy) + dp(40),
+                                text -> runSafe(() -> {
                                     RangeSel rs = computeRange(text, extA11, extA, cx, cy);
                                     Rect u = new Rect(extA);
                                     if (rs != null && rs.box != null) u.union(rs.box);
                                     endPreview(tok, u);
-                                }))
-                                .addOnFailureListener(e -> endPreview(tok, extA));
+                                })));
                         return;
                     }
                     final SpeedAccessibilityService.ScreenText a = pickScreenText(cx, cy);
@@ -796,8 +802,10 @@ public class MagnifierService extends Service {
                     if (bmp == null) { endPreview(tok, ar); return; }
                     TextRecognizer rec = recognizerFor(sourceLang());
                     if (rec == null) rec = recognizerFor("en");
-                    rec.process(InputImage.fromBitmap(bmp, 0))
-                            .addOnSuccessListener(text -> {
+                    final TextRecognizer prec = rec;
+                    main.post(() -> paddle().read(bmp, sourceLang(), prec, cx, cy, (int) cy - dp(80), (int) cy + dp(80),
+                            text -> {
+                                if (text == null) { endPreview(tok, ar); return; }
                                 Rect box = null; double bd = Double.MAX_VALUE;
                                 Text.TextBlock boxBlk = null;
                                 for (Text.TextBlock b : text.getTextBlocks()) {
@@ -813,8 +821,7 @@ public class MagnifierService extends Service {
                                 // 🔤 لغت‌اول: ذره‌بین روی یک لغتِ OCR است → فقط همان لغت (نگه‌داشتن = کلِ بلوک)
                                 Rect wordR = (pick != null && !previewA11y && boxBlk != null) ? wordRectIn(boxBlk, cx, cy, dp(12)) : null;
                                 endPreview(tok, pick, wordR);
-                            })
-                            .addOnFailureListener(e -> endPreview(tok, ar));
+                            }));
                 } catch (Throwable t) {
                     endPreview(tok, null);
                 }
@@ -936,9 +943,10 @@ public class MagnifierService extends Service {
         final boolean ext = extendMode && extendAnchor != null && !extendAnchor.contains((int) x, (int) y);
         // 🔤 لغت‌اول: رها کردن روی یک لغت = فقط همان لغت؛ اگر ذره‌بین نگه داشته شده بود (extendMode) و جابه‌جا نشد = کلِ بلوک
         final boolean wordFirst = !(extendMode && extendAnchor != null);
-        rec.process(InputImage.fromBitmap(bmp, 0))
-                .addOnSuccessListener(text -> runSafe(() -> { if (ext) handleRange(text, src, x, y); else handleText(text, src, x, y, wordFirst); }))
-                .addOnFailureListener(e -> runSafe(() -> { if (ext) handleRange(null, src, x, y); else handleText(null, src, x, y, wordFirst); }));
+        final int top = ext ? (int) Math.min(extendAnchor.top, y) - dp(40) : (int) y - dp(180);
+        final int bottom = ext ? (int) Math.max(extendAnchor.bottom, y) + dp(40) : (int) y + dp(180);
+        main.post(() -> paddle().read(bmp, src, rec, x, y, top, bottom,
+                text -> runSafe(() -> { if (ext) handleRange(text, src, x, y); else handleText(text, src, x, y, wordFirst); })));
     }
 
     // ───────────────────────── ↧ گسترشِ انتخاب (محدوده‌ی چندخطی/چندپاراگرافی) ─────────────────────────
@@ -1169,7 +1177,10 @@ public class MagnifierService extends Service {
         boolean ocrGarbage = a == null && best != null && ocrLooksGarbage(best, orig);
         boolean ocrOnlyClock = !orig.isEmpty() && TIME_TOK.matcher(orig.trim()).matches() && !hasLetterChar(orig);
         if (elems.isEmpty() || box == null || orig.isEmpty() || ocrGarbage || (ocrOnlyClock && (a == null || !hasLetterChar(cleanScreenText(a.t))))) {
-            if (!SpeedAccessibilityService.isEnabled(this)) {
+            if (PaddleOcr.pending(src)) {
+                finish(msg("مدلِ خواندنِ متن هنوز در حال دانلود است؛ کمی بعد دوباره رها کنید",
+                        "The text-reading model is still downloading — try again shortly"));
+            } else if (!SpeedAccessibilityService.isEnabled(this)) {
                 final boolean noA11y = !SpeedAccessibilityService.isAvailable(this);   // این نسخه سرویسِ دسترسی‌پذیری ندارد
                 if (ocrGarbage) {
                     // OCR چیزِ بی‌معنی خواند → احتمالاً فارسی/عربی است
@@ -1324,6 +1335,7 @@ public class MagnifierService extends Service {
      * متنِ قاطی (فارسی + انگلیسی، مثلِ «روزت مبارک … Sent at») قبلاً «en» تشخیص داده می‌شد و ترجمه نمی‌شد.
      */
     static String arabicScriptLang(String t, String saved) {
+        if (t.matches("(?s).*[\\u0695\\u06B5\\u06CE\\u06C6].*")) return "ckb";   // حرف‌های ویژه‌ی سورانی: ڕ ڵ ێ ۆ
         int ar = 0, other = 0;
         StringBuilder arOnly = new StringBuilder();
         for (int i = 0; i < t.length(); ) {
