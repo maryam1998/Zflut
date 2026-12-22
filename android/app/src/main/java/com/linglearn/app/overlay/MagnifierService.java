@@ -2201,7 +2201,9 @@ public class MagnifierService extends Service {
         composeBox.addView(top);
 
         composeMain = new LinearLayout(this);
-        composeMain.setOrientation(LinearLayout.VERTICAL);
+        composeMain.setOrientation(LinearLayout.HORIZONTAL);
+        composeMain.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        composeMain.setGravity(Gravity.CENTER_VERTICAL);
         composeMain.setPadding(dp(8), dp(5), dp(8), dp(5));
         GradientDrawable mbg = new GradientDrawable();
         mbg.setCornerRadius(dp(10));
@@ -2211,7 +2213,13 @@ public class MagnifierService extends Service {
         composeOut = txt("", Color.WHITE, 15);
         composeOut.setMaxLines(4);
         composeOut.setMovementMethod(new android.text.method.ScrollingMovementMethod());
-        composeMain.addView(composeOut, matchWrap(0));
+        composeMain.addView(composeOut, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        // کپیِ ترجمه‌ی اصلی، کنارِ خودِ ترجمه (نه کنارِ متنِ تایپ‌شده)
+        TextView copy = headBtn("\u29C9", v -> copyCompose());
+        ((IconText) copy).setIconDp(17f);
+        copy.setTextColor(COLOR_GOLD);
+        copy.setContentDescription(msg("کپیِ ترجمه", "Copy translation"));
+        composeMain.addView(copy);
         composeMain.setVisibility(View.GONE);
         composeBox.addView(composeMain, matchWrap(0));
 
@@ -2245,10 +2253,6 @@ public class MagnifierService extends Service {
             }
         });
         line.addView(composeInput, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        TextView copy = headBtn("\u29C9", v -> copyCompose());
-        copy.setTextColor(COLOR_GOLD);
-        copy.setContentDescription(msg("کپیِ ترجمه", "Copy translation"));
-        line.addView(copy);
         composeBox.addView(line, matchWrap(0));
 
         WindowManager.LayoutParams lp = new WindowManager.LayoutParams(
