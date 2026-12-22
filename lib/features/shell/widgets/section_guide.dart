@@ -18,7 +18,7 @@ const String _kSeenPrefix = 'zflut-guide-seen-';
 
 typedef _T = List<String>;
 
-enum _Visual { topics, search, card, actions, range }
+enum _Visual { topics, search, card, actions, range, grid, rows }
 
 class _Step {
   final _Visual visual;
@@ -26,7 +26,11 @@ class _Step {
   final _T title;
   final _T body;
   final _T? tip;
-  const _Step(this.visual, this.icon, this.title, this.body, {this.tip});
+
+  /// آیکون + برچسب برای تصویرهای grid و rows
+  final List<(IconData, _T)> items;
+  const _Step(this.visual, this.icon, this.title, this.body,
+      {this.tip, this.items = const []});
 }
 
 class _Guide {
@@ -91,6 +95,140 @@ const _Step _practice = _Step(
   ['Set the range you want to study, tick ○ on words you have learned, and press Practice for a video-call drill with those words.', 'بازه‌ی دلخواهت را مشخص کن، کنار لغت‌های یادگرفته‌شده ○ را بزن و با دکمه‌ی «تمرین» همان لغت‌ها را در تماس تصویری تمرین کن.', 'Elige el rango, marca ○ en las aprendidas y pulsa Practicar para ejercitarlas en videollamada.', 'Bereich festlegen, Gelerntes mit ○ abhaken und per Üben im Videoanruf trainieren.', 'Choisissez la plage, cochez ○ les mots acquis et lancez l’entraînement en appel vidéo.', 'حدّد النطاق وعلّم ○ على ما تعلمته واضغط تمرين للتدرّب عليها في مكالمة فيديو.'],
 );
 
+const _Step _stModes = _Step(
+  _Visual.grid,
+  Icons.auto_stories_rounded,
+  ['Four tools in one place', 'چهار ابزار در یک جا', 'Cuatro herramientas en una', 'Vier Werkzeuge an einem Ort', 'Quatre outils en un', 'أربع أدوات في مكان واحد'],
+  ['Create a story with your own words, import your own texts to read, open your saved stories, or see the words waiting for the next story.', 'با لغت‌های خودت داستان بساز، متن دلخواهت را وارد کن و بخوان، داستان‌های ذخیره‌شده را باز کن، یا لغت‌های منتظرِ داستان بعدی را ببین.', 'Crea una historia con tus palabras, importa textos para leer, abre tus historias guardadas o revisa las palabras para la próxima.', 'Erstelle eine Geschichte mit deinen Wörtern, importiere Texte, öffne gespeicherte Geschichten oder sieh die vorgemerkten Wörter.', 'Créez une histoire avec vos mots, importez des textes, rouvrez vos histoires ou voyez les mots prévus pour la prochaine.', 'أنشئ قصة بكلماتك، أو استورد نصوصاً للقراءة، أو افتح قصصك المحفوظة، أو اطّلع على كلمات القصة القادمة.'],
+  items: [
+    (Icons.auto_fix_high, ['Create story', 'ساخت داستان', 'Crear historia', 'Geschichte erstellen', 'Créer une histoire', 'إنشاء قصة']),
+    (Icons.upload_file_outlined, ['Import & read', 'ایمپورت و خواندن', 'Importar y leer', 'Import & Lesen', 'Importer & lire', 'استيراد وقراءة']),
+    (Icons.local_library_outlined, ['Saved', 'ذخیره‌شده‌ها', 'Guardado', 'Gespeichert', 'Enregistré', 'المحفوظات']),
+    (Icons.bookmark_outline, ['Saved for next story', 'ذخیره برای داستان بعدی', 'Para la próxima historia', 'Für die nächste Geschichte', 'Pour la prochaine histoire', 'محفوظ للقصة القادمة']),
+  ],
+);
+
+const _Step _stSettings = _Step(
+  _Visual.rows,
+  Icons.tune_rounded,
+  ['Shape your story', 'داستان را تنظیم کن', 'Configura tu historia', 'Geschichte einstellen', 'Réglez votre histoire', 'اضبط قصتك'],
+  ['In Create story, choose the language, your level (A1–C2), the type of content and the length.', 'در «ساخت داستان» زبان داستان، سطح خودت (A1 تا C2)، نوع محتوا و طول داستان را انتخاب کن.', 'En Crear historia elige el idioma, tu nivel (A1–C2), el tipo de contenido y la longitud.', 'Wähle unter „Geschichte erstellen“ Sprache, Niveau (A1–C2), Inhaltsart und Länge.', 'Dans Créer une histoire, choisissez la langue, le niveau (A1–C2), le type de contenu et la longueur.', 'في إنشاء قصة اختر اللغة ومستواك (A1–C2) ونوع المحتوى وطول القصة.'],
+  items: [
+    (Icons.language_rounded, ['Language', 'زبان داستان', 'Idioma', 'Sprache', 'Langue', 'اللغة']),
+    (Icons.bar_chart_rounded, ['Level A1–C2', 'سطح A1 تا C2', 'Nivel A1–C2', 'Niveau A1–C2', 'Niveau A1–C2', 'المستوى A1–C2']),
+    (Icons.category_rounded, ['Content type', 'نوع محتوا', 'Tipo de contenido', 'Inhaltsart', 'Type de contenu', 'نوع المحتوى']),
+    (Icons.straighten_rounded, ['Length', 'طول داستان', 'Longitud', 'Länge', 'Longueur', 'الطول']),
+  ],
+);
+
+const _Step _stCreate = _Step(
+  _Visual.rows,
+  Icons.edit_note_rounded,
+  ['Add your words and create', 'لغت‌هایت را اضافه کن و بساز', 'Añade palabras y crea', 'Wörter hinzufügen und erstellen', 'Ajoutez vos mots et créez', 'أضف كلماتك وأنشئ'],
+  ['Type the words you want to learn or pick from your saved ones, choose the translation languages, then create. Read it, listen to it and save it.', 'لغت‌هایی که می‌خواهی یاد بگیری را بنویس یا از ذخیره‌شده‌ها انتخاب کن، زبان‌های ترجمه را مشخص کن و داستان را بساز. بعد بخوان، گوش بده و ذخیره کن.', 'Escribe las palabras o elígelas de las guardadas, selecciona los idiomas de traducción y crea. Luego lee, escucha y guarda.', 'Wörter eintippen oder aus gespeicherten wählen, Übersetzungssprachen festlegen, erstellen. Dann lesen, hören, speichern.', 'Saisissez vos mots ou choisissez-les, sélectionnez les langues de traduction puis créez. Lisez, écoutez et enregistrez.', 'اكتب الكلمات أو اخترها من المحفوظة وحدد لغات الترجمة ثم أنشئ. بعدها اقرأ واستمع واحفظ.'],
+  items: [
+    (Icons.add_circle_outline_rounded, ['Your words', 'لغت‌های تو', 'Tus palabras', 'Deine Wörter', 'Vos mots', 'كلماتك']),
+    (Icons.translate_rounded, ['Translation languages', 'زبان‌های ترجمه', 'Idiomas de traducción', 'Übersetzungssprachen', 'Langues de traduction', 'لغات الترجمة']),
+    (Icons.auto_awesome_rounded, ['Create story', 'ساخت داستان', 'Crear historia', 'Geschichte erstellen', 'Créer une histoire', 'إنشاء قصة']),
+  ],
+  tip: ['Add at least one word before creating.', 'برای ساخت داستان حداقل یک لغت لازم است.', 'Añade al menos una palabra.', 'Füge mindestens ein Wort hinzu.', 'Ajoutez au moins un mot.', 'أضف كلمة واحدة على الأقل.'],
+);
+
+const _Step _stImport = _Step(
+  _Visual.grid,
+  Icons.upload_file_rounded,
+  ['Read your own content', 'متن خودت را بخوان', 'Lee tu propio contenido', 'Eigene Inhalte lesen', 'Lisez vos contenus', 'اقرأ محتواك'],
+  ['In Import & read, open a PDF, a photo, a web link or pasted text. Tap any word to see its translation. You can also translate SRT subtitle files.', 'در «ایمپورت و خواندن» PDF، عکس، لینک وب یا متنِ کپی‌شده را باز کن و روی هر لغت بزن تا ترجمه‌اش را ببینی. فایل زیرنویس SRT هم ترجمه می‌شود.', 'En Importar y leer abre un PDF, una foto, un enlace o texto pegado. Toca cualquier palabra para traducirla. También traduce subtítulos SRT.', 'Unter Import & Lesen: PDF, Foto, Weblink oder eingefügten Text öffnen. Jedes Wort antippen. Auch SRT-Untertitel übersetzbar.', 'Dans Importer & lire, ouvrez un PDF, une photo, un lien ou un texte collé. Touchez un mot pour le traduire. Les sous-titres SRT aussi.', 'في استيراد وقراءة افتح ملف PDF أو صورة أو رابطاً أو نصاً ملصقاً. المس أي كلمة لترجمتها. ويمكنك ترجمة ملفات SRT.'],
+  items: [
+    (Icons.picture_as_pdf_rounded, ['PDF', 'PDF', 'PDF', 'PDF', 'PDF', 'PDF']),
+    (Icons.image_rounded, ['Photo', 'عکس', 'Foto', 'Foto', 'Photo', 'صورة']),
+    (Icons.link_rounded, ['Link', 'لینک', 'Enlace', 'Link', 'Lien', 'رابط']),
+    (Icons.content_paste_rounded, ['Paste text', 'متن دلخواه', 'Pegar texto', 'Text einfügen', 'Coller du texte', 'لصق نص']),
+  ],
+);
+
+const _Step _grAdd = _Step(
+  _Visual.rows,
+  Icons.extension_rounded,
+  ['Collect grammar notes', 'نکته‌های گرامری را جمع کن', 'Reúne notas de gramática', 'Grammatiknotizen sammeln', 'Rassemblez des notes', 'اجمع ملاحظات القواعد'],
+  ['While reading, tap a word or select a sentence and choose “Add to Grammar”. The explanation is saved here.', 'وقتی متنی می‌خوانی، روی لغت بزن یا جمله را انتخاب کن و «افزودن به گرامر» را بزن. توضیحش همین‌جا ذخیره می‌شود.', 'Al leer, toca una palabra o selecciona una frase y elige «Añadir a Gramática». La explicación se guarda aquí.', 'Beim Lesen ein Wort antippen oder einen Satz markieren und „Zur Grammatik“ wählen. Die Erklärung landet hier.', 'En lisant, touchez un mot ou sélectionnez une phrase puis « Ajouter à la grammaire ». L’explication est enregistrée ici.', 'أثناء القراءة المس كلمة أو حدّد جملة واختر إضافة للقواعد، فيُحفظ الشرح هنا.'],
+  items: [
+    (Icons.touch_app_rounded, ['Tap a word', 'روی لغت بزن', 'Toca una palabra', 'Wort antippen', 'Touchez un mot', 'المس كلمة']),
+    (Icons.extension_rounded, ['Add to Grammar', 'افزودن به گرامر', 'Añadir a Gramática', 'Zur Grammatik', 'Ajouter à la grammaire', 'إضافة للقواعد']),
+  ],
+  tip: ['Adding your own notes is a Pro feature.', 'افزودن نکته‌ی جدید مخصوص نسخه‌ی Pro است.', 'Añadir notas es una función Pro.', 'Eigene Notizen sind eine Pro-Funktion.', 'L’ajout de notes est réservé à Pro.', 'إضافة الملاحظات ميزة Pro.'],
+);
+
+const _Step _grBrowse = _Step(
+  _Visual.grid,
+  Icons.folder_open_rounded,
+  ['Neatly organised', 'مرتب و دسته‌بندی‌شده', 'Todo ordenado', 'Übersichtlich sortiert', 'Bien organisé', 'منظّم ومرتّب'],
+  ['Open a language card, then a topic card to see your notes, newest first. Use “Select / delete” to clean up.', 'اول کارت زبان و بعد کارت موضوع را باز کن تا نکته‌ها را از جدیدترین ببینی. برای پاک‌سازی از «انتخاب / حذف» استفاده کن.', 'Abre el idioma y luego el tema para ver tus notas, las nuevas primero. Usa Seleccionar/eliminar para limpiar.', 'Erst Sprache, dann Thema öffnen: neueste Notizen zuerst. Mit Auswählen/Löschen aufräumen.', 'Ouvrez la langue puis le thème pour voir vos notes, les plus récentes d’abord. Sélectionner/supprimer pour trier.', 'افتح بطاقة اللغة ثم الموضوع لرؤية ملاحظاتك، الأحدث أولاً. استخدم تحديد/حذف للتنظيف.'],
+  items: [
+    (Icons.public_rounded, ['Language', 'زبان', 'Idioma', 'Sprache', 'Langue', 'اللغة']),
+    (Icons.topic_rounded, ['Topic', 'موضوع', 'Tema', 'Thema', 'Thème', 'الموضوع']),
+  ],
+);
+
+const _Step _grAsk = _Step(
+  _Visual.rows,
+  Icons.forum_rounded,
+  ['Ask your AI teacher', 'از معلم هوشمند بپرس', 'Pregunta a tu profesor IA', 'Frag deine KI-Lehrkraft', 'Interrogez votre prof IA', 'اسأل معلمك الذكي'],
+  ['Under each note, type a follow-up question. You can edit your question or refresh the latest answer.', 'زیر هر نکته سؤال بعدی‌ات را بنویس. می‌توانی سؤال را ویرایش کنی یا آخرین جواب را رفرش کنی.', 'Debajo de cada nota escribe otra pregunta. Puedes editarla o regenerar la última respuesta.', 'Unter jeder Notiz nachfragen. Frage bearbeiten oder letzte Antwort neu laden.', 'Sous chaque note, posez une question. Modifiez-la ou actualisez la dernière réponse.', 'اكتب سؤالاً تحت كل ملاحظة. يمكنك تعديله أو تحديث آخر إجابة.'],
+  items: [
+    (Icons.send_rounded, ['Ask', 'بپرس', 'Preguntar', 'Fragen', 'Demander', 'اسأل']),
+    (Icons.edit_outlined, ['Edit question', 'ویرایش سؤال', 'Editar pregunta', 'Frage bearbeiten', 'Modifier', 'تعديل السؤال']),
+    (Icons.refresh_rounded, ['Refresh answer', 'رفرش جواب', 'Regenerar', 'Neu laden', 'Actualiser', 'تحديث الإجابة']),
+  ],
+);
+
+const _Step _spSetup = _Step(
+  _Visual.rows,
+  Icons.record_voice_over_rounded,
+  ['Set up your partner', 'هم‌صحبتت را آماده کن', 'Prepara a tu compañero', 'Gesprächspartner wählen', 'Préparez votre partenaire', 'جهّز شريك المحادثة'],
+  ['Choose the practice language, a character and your level. The partner speaks to match them.', 'زبان تمرین، شخصیت و سطح خودت را انتخاب کن تا هم‌صحبت متناسب با آن حرف بزند.', 'Elige el idioma, un personaje y tu nivel. Tu compañero se adapta.', 'Übungssprache, Figur und Niveau wählen. Der Partner passt sich an.', 'Choisissez la langue, un personnage et votre niveau. Le partenaire s’adapte.', 'اختر لغة التمرين والشخصية ومستواك ليتحدث الشريك بما يناسبك.'],
+  items: [
+    (Icons.translate_rounded, ['Practice language', 'زبان تمرین', 'Idioma', 'Übungssprache', 'Langue', 'لغة التمرين']),
+    (Icons.face_rounded, ['Character', 'شخصیت', 'Personaje', 'Figur', 'Personnage', 'الشخصية']),
+    (Icons.bar_chart_rounded, ['Level', 'سطح', 'Nivel', 'Niveau', 'Niveau', 'المستوى']),
+  ],
+);
+
+const _Step _spTalk = _Step(
+  _Visual.grid,
+  Icons.videocam_rounded,
+  ['Chat or video call', 'چت یا تماس تصویری', 'Chat o videollamada', 'Chat oder Videoanruf', 'Chat ou appel vidéo', 'دردشة أو مكالمة فيديو'],
+  ['Write a sentence and send it, or switch to the video call and simply speak.', 'جمله‌ات را بنویس و بفرست، یا به حالت تماس تصویری برو و راحت حرف بزن.', 'Escribe y envía una frase o cambia a videollamada y habla.', 'Satz schreiben und senden oder in den Videoanruf wechseln und sprechen.', 'Écrivez et envoyez, ou passez en appel vidéo et parlez.', 'اكتب جملة وأرسلها، أو انتقل إلى مكالمة الفيديو وتحدّث.'],
+  items: [
+    (Icons.chat_bubble_rounded, ['Chat', 'چت', 'Chat', 'Chat', 'Chat', 'دردشة']),
+    (Icons.videocam_rounded, ['Video call', 'تماس تصویری', 'Videollamada', 'Videoanruf', 'Appel vidéo', 'مكالمة فيديو']),
+  ],
+  tip: ['The free version has a usage limit.', 'نسخه‌ی رایگان سقف استفاده دارد.', 'La versión gratuita tiene un límite.', 'Die Gratisversion ist begrenzt.', 'La version gratuite est limitée.', 'للنسخة المجانية حد استخدام.'],
+);
+
+const _Step _spHelp = _Step(
+  _Visual.rows,
+  Icons.lightbulb_rounded,
+  ['Corrections and hints', 'اصلاح اشتباه و راهنمایی', 'Correcciones y pistas', 'Korrekturen und Tipps', 'Corrections et indices', 'التصحيح والتلميحات'],
+  ['Your mistakes are corrected and explained as you go. Stuck? Tap “Hint: what do I say?” and pick a suggested sentence.', 'اشتباه‌هایت همان لحظه اصلاح و توضیح داده می‌شوند. گیر کردی؟ «راهنما: چی بگم؟» را بزن و یکی از جمله‌های پیشنهادی را انتخاب کن.', 'Tus errores se corrigen y explican al momento. ¿Atascado? Toca la pista y elige una frase.', 'Fehler werden sofort korrigiert und erklärt. Hängst du? Tipp antippen und Satz wählen.', 'Vos erreurs sont corrigées et expliquées. Bloqué ? Touchez l’indice et choisissez une phrase.', 'تُصحَّح أخطاؤك وتُشرح فوراً. تعثّرت؟ المس التلميح واختر جملة.'],
+  items: [
+    (Icons.edit_rounded, ['Corrections', 'تصحیحات', 'Correcciones', 'Korrekturen', 'Corrections', 'التصحيحات']),
+    (Icons.lightbulb_outline_rounded, ['Hint: what do I say?', 'راهنما: چی بگم؟', 'Pista: ¿qué digo?', 'Tipp: Was sage ich?', 'Indice : que dire ?', 'تلميح: ماذا أقول؟']),
+    (Icons.volume_up_rounded, ['Auto-read', 'خوانش خودکار', 'Lectura automática', 'Vorlesen', 'Lecture auto', 'قراءة تلقائية']),
+  ],
+);
+
+const _Step _spKeep = _Step(
+  _Visual.rows,
+  Icons.history_rounded,
+  ['Keep and continue', 'ذخیره کن و ادامه بده', 'Guarda y continúa', 'Speichern und fortsetzen', 'Gardez et continuez', 'احفظ وتابع'],
+  ['Save a chat to History to continue it later, or save a correction to Grammar.', 'گفتگو را در تاریخچه ذخیره کن تا بعداً ادامه‌اش بدهی، یا تصحیح‌ها را به گرامر ببر.', 'Guarda el chat en el historial para seguir luego o lleva una corrección a Gramática.', 'Chat im Verlauf speichern und später fortsetzen oder Korrekturen in die Grammatik übernehmen.', 'Enregistrez la discussion dans l’historique ou une correction dans la grammaire.', 'احفظ المحادثة في السجل لمتابعتها لاحقاً أو احفظ التصحيح في القواعد.'],
+  items: [
+    (Icons.history_rounded, ['Save to history', 'ذخیره در تاریخچه', 'Guardar en historial', 'Im Verlauf speichern', 'Enregistrer dans l’historique', 'حفظ في السجل']),
+    (Icons.extension_rounded, ['Save to grammar', 'ذخیره در گرامر', 'Guardar en gramática', 'In Grammatik speichern', 'Enregistrer en grammaire', 'حفظ في القواعد']),
+  ],
+);
+
 /// کلید = مسیرِ تب
 const Map<String, _Guide> _guides = {
   '/words': _Guide('words', Icons.menu_book_rounded,
@@ -102,6 +240,15 @@ const Map<String, _Guide> _guides = {
   '/slang': _Guide('slang', Icons.format_quote_rounded,
       ['Slang', 'اسلنگ', 'Expresiones coloquiales', 'Umgangssprache', 'Expressions familières', 'عبارات عامية'],
       [_pickSlang, _search, _listen, _save, _practice]),
+  '/story': _Guide('story', Icons.auto_stories_rounded,
+      ['Story builder', 'داستان‌ساز', 'Creador de historias', 'Geschichten-Generator', 'Créateur d’histoires', 'صانع القصص'],
+      [_stModes, _stSettings, _stCreate, _stImport]),
+  '/grammar': _Guide('grammar', Icons.text_format_rounded,
+      ['Grammar', 'گرامر', 'Gramática', 'Grammatik', 'Grammaire', 'القواعد'],
+      [_grAdd, _grBrowse, _grAsk]),
+  '/speaking': _Guide('speaking', Icons.mic_rounded,
+      ['Talk', 'مکالمه', 'Práctica oral', 'Sprechübung', 'Oral', 'التحدّث'],
+      [_spSetup, _spTalk, _spHelp, _spKeep]),
 };
 
 const Map<String, _T> _ui = {
@@ -407,7 +554,7 @@ class _StepView extends StatelessWidget {
               ),
               borderRadius: BorderRadius.circular(22),
             ),
-            child: ExcludeSemantics(child: _Mock(step.visual)),
+            child: ExcludeSemantics(child: _Mock(step.visual, step.items)),
           ),
           const SizedBox(height: 18),
           Text(
@@ -465,7 +612,8 @@ class _StepView extends StatelessWidget {
 /// نمونه‌های تصویریِ دکمه‌های واقعیِ صفحه (فقط نمایشی).
 class _Mock extends StatelessWidget {
   final _Visual visual;
-  const _Mock(this.visual);
+  final List<(IconData, _T)> items;
+  const _Mock(this.visual, this.items);
 
   @override
   Widget build(BuildContext context) {
@@ -489,6 +637,44 @@ class _Mock extends StatelessWidget {
                 fontWeight: weight ?? FontWeight.w700));
 
     switch (visual) {
+      case _Visual.grid:
+        return LayoutBuilder(
+          builder: (_, cons) => Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            alignment: WrapAlignment.center,
+            children: [
+              for (final it in items)
+                SizedBox(
+                  width: (cons.maxWidth - 10) / 2,
+                  child: box(Column(mainAxisSize: MainAxisSize.min, children: [
+                    Icon(it.$1, color: c.teal, size: 28),
+                    const SizedBox(height: 6),
+                    Text(_pick(context, it.$2),
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                            color: c.ink,
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w700)),
+                  ])),
+                ),
+            ],
+          ),
+        );
+
+      case _Visual.rows:
+        return Column(mainAxisSize: MainAxisSize.min, children: [
+          for (final it in items)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: box(Row(children: [
+                Icon(it.$1, size: 19, color: c.gold),
+                const SizedBox(width: 10),
+                Expanded(child: label(_pick(context, it.$2))),
+              ])),
+            ),
+        ]);
+
       case _Visual.topics:
         Widget tile(IconData i) => Container(
               width: 74,
