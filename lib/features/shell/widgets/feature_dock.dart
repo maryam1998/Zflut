@@ -487,7 +487,7 @@ class _FeatureDockState extends ConsumerState<FeatureDock>
     final sp = ref.read(sharedPrefsProvider);
     var color = sp.getString(_kColorKey);
     if (color == null || !RegExp(r'^#[0-9A-Fa-f]{6}$').hasMatch(color)) {
-      color = '#F4E9C6';
+      color = '#1C2541';
     }
     var disp = sp.getString(_kDispKey);
     if (disp != 'both' && disp != 'translation' && disp != 'original') {

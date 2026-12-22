@@ -1153,9 +1153,9 @@ class _FloatingBubbleSectionState
   static const String _kDispKey = 'phrasebook-live-display-mode';
   static const String _kColorKey = 'phrasebook-bubble-panel-color';
 
-  static const String _defaultColor = '#F4E9C6';
+  static const String _defaultColor = '#1C2541';
   static const List<String> _colors = [
-    '#F4E9C6', '#1C2541', '#14342B', '#3A1F2B', '#2B2B33', '#2E2352', '#0F3A44',
+    '#1C2541', '#F4E9C6', '#14342B', '#3A1F2B', '#2B2B33', '#2E2352', '#0F3A44',
   ];
 
   static const List<String> _kinds = ['magnifier', 'live', 'both'];

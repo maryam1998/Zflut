@@ -3898,7 +3898,7 @@ public class BubbleService extends Service {
     }
 
     private int panelRgb() {
-        return getSharedPreferences(PREFS, MODE_PRIVATE).getInt("panelColor", 0xF4E9C6) & 0xFFFFFF;
+        return getSharedPreferences(PREFS, MODE_PRIVATE).getInt("panelColor", 0x1C2541) & 0xFFFFFF;
     }
 
     /** رنگِ کادرِ لغتِ داخلِ پنل: پیش‌فرض همان #26335F؛ برای رنگ‌های دیگر کمی روشن‌تر از رنگِ پنل. */

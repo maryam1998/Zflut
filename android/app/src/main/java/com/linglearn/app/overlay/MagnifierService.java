@@ -1697,7 +1697,7 @@ public class MagnifierService extends Service {
     }
 
     /** رنگِ کادر (قابلِ تنظیم در اپ، مشترک با حبابِ ترجمه‌ی زنده)؛ پیش‌فرض سورمه‌ای. */
-    private int panelRgb() { return prefs().getInt("panelColor", 0xF4E9C6) & 0xFFFFFF; }
+    private int panelRgb() { return prefs().getInt("panelColor", 0x1C2541) & 0xFFFFFF; }
 
     /** رنگِ کادرِ لغت: همان منطقِ حبابِ ترجمه‌ی زنده. */
     private int wordCardBgColor() {
