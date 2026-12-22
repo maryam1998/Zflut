@@ -39,7 +39,7 @@ class LingoLearnApp extends ConsumerWidget {
     ref.read(listeningStatsProvider.notifier);
     final prefs = ref.watch(appPrefsProvider);
     final router = ref.watch(appRouterProvider);
-    final themePreset = kAppThemes[prefs.theme]!;
+    final themePreset = themePresetFor(prefs.theme);
     final fontPreset = kAppFonts[prefs.font]!;
     final sizePreset = kAppFontSizes[prefs.fontSize]!;
 

@@ -484,13 +484,38 @@ class _ThemeSection extends ConsumerWidget {
         Wrap(
           spacing: 4,
           runSpacing: 4,
-          children: kAppThemes.values
-              .map((t) => _Swatch(
-                    color: t.swatch,
-                    selected: t.key == prefs.theme,
-                    onTap: () => notifier.setTheme(t.key),
-                  ))
-              .toList(),
+          children: [
+            for (final t in kAppThemes.values)
+              _Swatch(
+                color: t.swatch,
+                selected: t.key == prefs.theme,
+                onTap: () => notifier.setTheme(t.key),
+              ),
+            // رنگِ دلخواهِ انتخاب‌شده از پالت
+            if (customThemeHex(prefs.theme) != null)
+              _Swatch(
+                color: themePresetFor(prefs.theme).swatch,
+                selected: true,
+                tooltip: customThemeHex(prefs.theme),
+                onTap: () {},
+              ),
+            // 🎨 پالت: انتخابِ رنگِ دلخواهِ تم
+            _Swatch(
+              color: Colors.white,
+              selected: false,
+              tooltip: context.l10n.settings_bubble_color_custom,
+              onTap: () async {
+                final v = await showColorPaletteDialog(
+                  context,
+                  initial: customThemeHex(prefs.theme) ??
+                      colorToHex(themePresetFor(prefs.theme).swatch),
+                  title: context.l10n.settings_theme_title,
+                );
+                if (v != null) notifier.setTheme(customThemeKey(v));
+              },
+              child: const Icon(Icons.palette_outlined, size: 18, color: Colors.black87),
+            ),
+          ],
         ),
       ],
     );

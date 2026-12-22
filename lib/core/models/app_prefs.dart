@@ -100,7 +100,8 @@ class AppPrefs {
 
   /// Parsing امن — همان کاری که loadAppPrefs انجام می‌داد (fallback به پیش‌فرض).
   factory AppPrefs.fromJson(Map<String, dynamic> json) {
-    final theme = kAppThemes.containsKey(json['theme']) ? json['theme'] as String : 'vintage';
+    final rawTheme = json['theme'];
+    final theme = rawTheme is String && isValidThemeKey(rawTheme) ? rawTheme : 'vintage';
 
     CalendarSystem cal = CalendarSystem.jalali;
     final calName = json['calendarSystem'] as String?;

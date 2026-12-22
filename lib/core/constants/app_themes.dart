@@ -343,3 +343,53 @@ const Map<String, AppThemePreset> kAppThemes = {
     ),
   ),
 };
+
+// ───────────── 🎨 تمِ دلخواه (از پالت) ─────────────
+// کلیدِ ذخیره: 'custom:#RRGGBB'
+const String _kCustomPrefix = 'custom:';
+final RegExp _customKey = RegExp(r'^custom:#[0-9a-fA-F]{6}$');
+
+String customThemeKey(String hex) => '$_kCustomPrefix$hex';
+
+/// رنگِ انتخابیِ تمِ دلخواه ('#RRGGBB')؛ اگر تم دلخواه نیست null.
+String? customThemeHex(String key) =>
+    _customKey.hasMatch(key) ? key.substring(_kCustomPrefix.length) : null;
+
+bool isValidThemeKey(String key) => kAppThemes.containsKey(key) || _customKey.hasMatch(key);
+
+AppThemePreset themePresetFor(String key) {
+  final hex = customThemeHex(key);
+  if (hex == null) return kAppThemes[key] ?? kAppThemes['vintage']!;
+  final seed = Color(int.parse('FF${hex.substring(1)}', radix: 16));
+  final hsl = HSLColor.fromColor(seed);
+  Color tone(double l, [double maxS = 1]) => hsl
+      .withSaturation(hsl.saturation > maxS ? maxS : hsl.saturation)
+      .withLightness(l.clamp(0.0, 1.0))
+      .toColor();
+  // رنگِ خیلی روشن (مثلِ زرد یا سفید) تیره‌تر می‌شود تا نوشته‌ها خوانا بمانند
+  var accent = seed;
+  var l = hsl.lightness;
+  while (accent.computeLuminance() > 0.22 && l > 0.05) {
+    l -= 0.02;
+    accent = tone(l);
+  }
+  return AppThemePreset(
+    key: key,
+    label: const {'fa': 'دلخواه', 'en': 'Custom'},
+    swatch: seed,
+    colors: AppThemeColors(
+      paper: tone(0.95, 0.45),
+      paperDark: tone(0.89, 0.45),
+      ink: tone(0.14, 0.5),
+      inkSoft: tone(0.28, 0.4),
+      gold: accent,
+      goldSoft: tone(0.78, 0.65),
+      teal: accent,
+      rose: const Color(0xFF9E3B3B),
+      cardBorder: tone(0.83, 0.4),
+      headerFrom: accent,
+      headerTo: Color.lerp(accent, Colors.black, 0.3)!,
+      headerText: tone(0.97, 0.4),
+    ),
+  );
+}
