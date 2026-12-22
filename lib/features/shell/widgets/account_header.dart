@@ -5,6 +5,7 @@ import '../../../app.dart';
 import '../../../core/constants/supported_languages.dart' show langDisplayName;
 import '../../../core/providers/language_selection_provider.dart';
 import '../../../core/theme/app_theme_colors.dart';
+import 'section_guide.dart';
 
 class AccountHeader extends ConsumerWidget {
   final VoidCallback onMenuTap;
@@ -103,6 +104,8 @@ class AccountHeader extends ConsumerWidget {
                 ),
               ),
 
+              // ═══ «؟» راهنمای همین بخش — سمتِ چپ ═══
+              const SectionHelpButton(),
             ],
           ),
           ),
