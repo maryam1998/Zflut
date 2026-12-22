@@ -26,6 +26,7 @@ import '../grammar/widgets/practice_sheet.dart';
 import 'widgets/feature_dock.dart';
 import 'widgets/lingova_mascot.dart';
 import 'widgets/player_bar.dart';
+import 'widgets/onboarding_overlay.dart';
 import 'widgets/spotlight_tour.dart';
 
 /// 🔕 پنل «تمرین جمله‌سازی و گرامر» فعلاً مخفی است. کدش (PracticeSheet در
@@ -274,6 +275,8 @@ class _AppShellState extends ConsumerState<AppShell> {
               const FeatureDock(),
               // ═══ تورِ معرفیِ بار اول (نورافکن + حلقه‌ی چشمک‌زن) — همیشه آخرین لایه ═══
               const SpotlightTour(),
+              // آنبوردینگِ اولین اجرا
+              const OnboardingOverlay(),
             ],
           ),
         ),

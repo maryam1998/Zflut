@@ -838,13 +838,7 @@ class _SpotlightTourState extends ConsumerState<SpotlightTour>
   @override
   void initState() {
     super.initState();
-    var seen = true;
-    try {
-      seen = ref.read(sharedPrefsProvider).getBool(_kTourSeenKey) ?? false;
-    } catch (_) {}
-    if (!seen) {
-      _startTimer = Timer(const Duration(milliseconds: 2200), _begin);
-    }
+    // تورِ خودکارِ بار اول جای خود را به آنبوردینگ داده؛ دکمه‌ی «دوباره» همچنان کار می‌کند.
     SpotlightTour._replayTick.addListener(_onReplay);
     SpotlightTour._importTick.addListener(_onImportTick);
     SpotlightTour._storyTick.addListener(_onStoryTick);
