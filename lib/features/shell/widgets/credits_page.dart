@@ -116,6 +116,19 @@ const List<_Credit> _credits = [
     author: 'Alpha Cephei Inc.',
     asset: 'assets/licenses/vosk-apache-2.0.txt',
   ),
+  // ── خواندنِ متن (OCR) ──
+  _Credit(
+    'PaddleOCR (PP-OCR)',
+    'Apache 2.0',
+    author: 'PaddlePaddle Authors',
+    asset: 'assets/licenses/paddleocr-apache-2.0.txt',
+  ),
+  _Credit(
+    'ONNX Runtime',
+    'MIT',
+    author: 'Microsoft Corporation',
+    asset: 'assets/licenses/onnxruntime-mit.txt',
+  ),
   _Credit(
     'Streaming Zipformer (EN)',
     'Apache 2.0',

@@ -45,3 +45,6 @@
 # هر flavor فقط یکی از دو کتابخانه را دارد؛ ارجاعِ پلاگینِ دیگر نباید R8 را بشکند
 -dontwarn ir.myket.billingclient.**
 -dontwarn com.android.vending.billing.**
+
+# ONNX Runtime (PaddleOCR): کدِ native کلاس‌ها را با نام پیدا می‌کند
+-keep class ai.onnxruntime.** { *; }

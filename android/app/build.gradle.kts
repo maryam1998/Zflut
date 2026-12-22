@@ -27,6 +27,11 @@ android {
         versionCode = appVersionCode
         versionName = "1.0.$appVersionCode"
 
+        // 🔤 مدل‌های OCR از Release همین ریپو دانلود می‌شوند (GITHUB_REPOSITORY را Actions خودش می‌دهد)
+        val ocrRepo = System.getenv("GITHUB_REPOSITORY") ?: ""
+        buildConfigField("String", "OCR_MODEL_BASE",
+            if (ocrRepo.isEmpty()) "\"\"" else "\"https://github.com/$ocrRepo/releases/download/ocr-models-v1/\"")
+
         // 🛒 پلاگین‌های myket_iap و flutter_poolakey در همه‌ی flavorها کامپایل می‌شوند؛
         //    placeholderهای مایکت باید همیشه مقدار داشته باشند (پیش‌فرض = مایکت). bazaar آن‌ها را override می‌کند.
         manifestPlaceholders.putAll(
@@ -39,6 +44,10 @@ android {
 
         // معماری‌ها: دستیِ abiFilters نداریم؛ از روشِ استانداردِ Flutter استفاده می‌شه:
         //   flutter build ... --target-platform android-arm64   (ورک‌فلو: build-apk.yml)
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 
     testOptions {
@@ -118,7 +127,8 @@ android {
         }
         // Sherpa و Vosk هر دو ممکنه libc++_shared.so بیاورند؛ اولی برداشته شود تا بیلد روی تکراری نشکند
         jniLibs {
-            pickFirsts += listOf("**/libc++_shared.so")
+            // libonnxruntime.so هم در Sherpa 1.13.4 است و هم در onnxruntime-android (هر دو 1.27.0): فقط یکی بماند
+            pickFirsts += listOf("**/libc++_shared.so", "**/libonnxruntime.so")
         }
         resources {
             excludes += listOf(
@@ -151,6 +161,9 @@ dependencies {
     implementation("com.google.mlkit:translate:17.0.3")
     implementation("com.google.mlkit:text-recognition:16.0.1")             // OCR لاتین
     implementation("com.google.mlkit:text-recognition-devanagari:16.0.1")  // OCR هندی
+
+    // PaddleOCR (فارسی/عربی/کردی/چینی/ژاپنی/کره‌ای). نسخه باید با ONNX Runtimeِ داخلِ Sherpa یکی بماند.
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.27.0")
 
     // تست‌های JVM
     testImplementation("junit:junit:4.13.2")
