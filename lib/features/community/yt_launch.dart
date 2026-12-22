@@ -37,7 +37,7 @@ Future<void> openYoutubeWithSubtitles(BuildContext context, String url) async {
         //    اول همان ویدیو باز می‌شود (لمس فوراً جواب می‌دهد)، بعد زیرنویس در پس‌زمینه روشن می‌شود.
         var fast = false;
         try {
-          fast = container.read(bubbleProvider).running &&
+          fast = await _liveBubbleRunning() &&
               await LinLearnBridge.canDrawOverlays() &&
               await LinLearnBridge.ytCheckAccess();
         } catch (_) {}
@@ -59,6 +59,15 @@ Future<void> openYoutubeWithSubtitles(BuildContext context, String url) async {
     await _open(link);
   } finally {
     Future.delayed(const Duration(seconds: 2), () => _opening = false);
+  }
+}
+
+/// فقط حبابِ «ترجمه‌ی زنده»؛ bubbleProvider وقتی تنها ذره‌بین روشن است هم running=true می‌دهد.
+Future<bool> _liveBubbleRunning() async {
+  try {
+    return (await NativeBridge.instance.isRunning())['running'] == true;
+  } catch (_) {
+    return false;
   }
 }
 
@@ -130,7 +139,7 @@ Future<bool> _prepareSubtitles(BuildContext context, ProviderContainer container
     panelColor: (color != null && RegExp(r'^#[0-9A-Fa-f]{6}$').hasMatch(color)) ? color.toUpperCase() : null,
     displayMode: const ['both', 'translation', 'original'].contains(disp) ? disp : null,
   );
-  if (!container.read(bubbleProvider).running) {
+  if (!await _liveBubbleRunning()) {
     // زیرنویسِ یوتیوب «ترجمه‌ی زنده» حساب نمی‌شود
     await container.read(bubbleProvider.notifier).start(mode: 'translator', countLive: false);
   }
