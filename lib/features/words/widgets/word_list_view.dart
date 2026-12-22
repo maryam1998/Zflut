@@ -84,7 +84,7 @@ class WordListView extends ConsumerStatefulWidget {
   /// true = چیپ‌های سطحِ A1…C2 پنهان می‌شوند (مثلاً در نمای Primary School)
   final bool hideLevelChips;
 
-  /// false = زیرِ کادرِ جستجو دکمه‌ی نمای کارت‌ها نیاید
+  /// false = کنارِ کادرِ جستجو دکمه‌ی نمای کارت‌ها نیاید
   final bool showViewToggle;
 
   const WordListView({
@@ -392,49 +392,54 @@ class _WordListViewState extends ConsumerState<WordListView> {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 8),
-                  Container(
-                    height: 46,
-                    decoration: BoxDecoration(
-                      color: c.surface,
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: c.cardBorder, width: 1),
-                    ),
-                    child: TextField(
-                      controller: _searchCtrl,
-                      onChanged: notifier.setQuery,
-                      textAlign: TextAlign.start,
-                      style: TextStyle(color: c.ink, fontSize: 13.5),
-                      decoration: InputDecoration(
-                        hintText: L.phrasebook_search_words,
-                        hintStyle: TextStyle(
-                            color: c.inkSoft.withOpacity(0.55), fontSize: 13.5),
-                        // ✕ همیشه سمتِ چپِ کادر (در LTR جای 🔍 می‌نشیند، در RTL کنارِ آن)
-                        prefixIcon: _searchSide(
-                            c, notifier, Directionality.of(context), true),
-                        suffixIcon: _searchSide(
-                            c, notifier, Directionality.of(context), false),
-                        border: InputBorder.none,
-                        isDense: true,
-                        contentPadding:
-                            const EdgeInsets.symmetric(vertical: 13),
+                  // فاصله‌ی بالای جستجو فقط وقتی دکمه‌ی مرتب‌سازی دیده می‌شود
+                  if (!widget.gridMode) const SizedBox(height: 8),
+                  // 🗂️ دکمه‌ی نمای کارت‌ها (فقط در شبکه‌ی دسته‌ها) قبل از کادرِ جستجو
+                  Row(
+                    children: [
+                      if (widget.gridMode && widget.showViewToggle) ...[
+                        CardViewToggle(
+                          size: 46,
+                          scope: widget.listId.startsWith('words_primary')
+                              ? 'primary'
+                              : (widget.listId == 'vocab-in-use'
+                                  ? 'vocab'
+                                  : widget.listId),
+                        ),
+                        const SizedBox(width: 8),
+                      ],
+                      Expanded(
+                        child: Container(
+                                height: 46,
+                                decoration: BoxDecoration(
+                                  color: c.surface,
+                                  borderRadius: BorderRadius.circular(12),
+                                  border: Border.all(color: c.cardBorder, width: 1),
+                                ),
+                                child: TextField(
+                                  controller: _searchCtrl,
+                                  onChanged: notifier.setQuery,
+                                  textAlign: TextAlign.start,
+                                  style: TextStyle(color: c.ink, fontSize: 13.5),
+                                  decoration: InputDecoration(
+                                    hintText: L.phrasebook_search_words,
+                                    hintStyle: TextStyle(
+                                        color: c.inkSoft.withOpacity(0.55), fontSize: 13.5),
+                                    // ✕ همیشه سمتِ چپِ کادر (در LTR جای 🔍 می‌نشیند، در RTL کنارِ آن)
+                                    prefixIcon: _searchSide(
+                                        c, notifier, Directionality.of(context), true),
+                                    suffixIcon: _searchSide(
+                                        c, notifier, Directionality.of(context), false),
+                                    border: InputBorder.none,
+                                    isDense: true,
+                                    contentPadding:
+                                        const EdgeInsets.symmetric(vertical: 13),
+                                  ),
+                                ),
+                              ),
                       ),
-                    ),
+                    ],
                   ),
-                  // 🗂️ نمای کارت‌ها (فقط وقتی شبکه‌ی دسته‌ها دیده می‌شود)
-                  if (widget.gridMode && widget.showViewToggle) ...[
-                    const SizedBox(height: 8),
-                    Align(
-                      alignment: AlignmentDirectional.centerStart,
-                      child: CardViewToggle(
-                        scope: widget.listId.startsWith('words_primary')
-                            ? 'primary'
-                            : (widget.listId == 'vocab-in-use'
-                                ? 'vocab'
-                                : widget.listId),
-                      ),
-                    ),
-                  ],
                 ],
               ),
             );

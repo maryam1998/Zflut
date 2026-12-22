@@ -123,6 +123,8 @@ class CategoryGrid extends StatelessWidget {
       padding: EdgeInsets.fromLTRB(12, 6, 12, bottomPadding),
       child: GridView.builder(
         shrinkWrap: true,
+        // بدونِ این، GridView فاصله‌ی نوارِ وضعیتِ گوشی را بالای کارت‌ها اضافه می‌کند
+        padding: EdgeInsets.zero,
         physics: const NeverScrollableScrollPhysics(),
         gridDelegate: listMode
             ? SliverGridDelegateWithFixedCrossAxisCount(

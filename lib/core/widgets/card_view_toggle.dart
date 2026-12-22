@@ -9,7 +9,10 @@ import '../theme/app_theme_colors.dart';
 class CardViewToggle extends ConsumerWidget {
   /// هر تب scope خودش را می‌دهد تا نمایشِ کارت‌ها مستقل باشد
   final String scope;
-  const CardViewToggle({super.key, required this.scope});
+
+  /// اگر داده شود دکمه مربعی با همین اندازه می‌شود (هم‌قدِ کادرِ جستجو)
+  final double? size;
+  const CardViewToggle({super.key, required this.scope, this.size});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -18,7 +21,7 @@ class CardViewToggle extends ConsumerWidget {
     return Material(
       color: c.surface,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(size == null ? 10 : 12),
         side: BorderSide(color: c.cardBorder),
       ),
       child: InkWell(
@@ -27,8 +30,8 @@ class CardViewToggle extends ConsumerWidget {
             .read(cardViewForProvider(scope).notifier)
             .set(list ? CardViewMode.grid : CardViewMode.list),
         child: SizedBox(
-          width: 40,
-          height: 36,
+          width: size ?? 40,
+          height: size ?? 36,
           child: Icon(
             list ? Icons.grid_view_rounded : Icons.view_list_rounded,
             size: 20,

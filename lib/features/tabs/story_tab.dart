@@ -75,7 +75,6 @@ import '../story/story_audio_bar.dart';
 import '../../core/constants/topic_images.dart';
 import '../story/story_topic.dart';
 import '../story/share_guard.dart';
-import '../community/shared_strip.dart';
 import '../community/community_share_sheet.dart' show VideoShareButton;
 import '../community/community_grammar_widgets.dart' show SavedCommunityGrammarList;
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
@@ -4124,8 +4123,6 @@ class _StoryTabState extends ConsumerState<StoryTab> {
       ),
       // چیپ‌های نوع (ویدیو/داستان/متن): کنارِ آیکونِ کارت‌ها؛ اگر کارت‌ها دیده نمی‌شوند جدا
       if ((stories.length > 1 || hasCmGrammar) && !gridShown) kindChips,
-      // 🌍 معرفی‌شده توسط کاربران دیگر (برای نوعِ انتخاب‌شده) — بالای محتوای خودِ کاربر
-      if (!flat) SharedContentStrip(kind: _libKind, showToggle: false),
       if (stories.isEmpty)
         HopeEmptyText(context.l10n.library_empty)
       else if (shown.isEmpty)
