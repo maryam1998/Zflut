@@ -87,11 +87,16 @@ jobs:
           set -e
           for f in build/app/outputs/flutter-apk/app-store-release.apk \
                    build/app/outputs/bundle/storeRelease/app-store-release.aab; do
-            [ -f "$f" ] || continue
+            [ -f "$f" ] || { echo "::error::missing output $f"; exit 1; }
             echo "=== $f ($(du -h "$f" | cut -f1))"
-            if unzip -l "$f" | grep -E "(^|/)lib/(armeabi-v7a|x86|x86_64)/"; then
-              echo "::error::non-arm64 native libs found in $f"; exit 1
+            names="$(unzip -Z1 "$f")"   # فقط مسیرها؛ APK: lib/… و AAB: base/lib/…
+            bad="$(grep -E '(^|/)lib/[^/]+/' <<<"$names" | grep -vE '(^|/)lib/arm64-v8a/' || true)"
+            if [ -n "$bad" ]; then
+              echo "$bad"; echo "::error::non-arm64 native libs found in $f"; exit 1
             fi
+            for so in libapp libflutter libonnxruntime libonnxruntime4j_jni libsherpa-onnx-jni libvosk libtesseract libleptonica libtranslate_jni libmlkit_google_ocr_pipeline; do
+              grep -qE "(^|/)lib/arm64-v8a/$so\.so$" <<<"$names" || { echo "::error::$so.so (arm64) missing in $f"; exit 1; }
+            done
             echo "--- 25 biggest entries (compressed size)"
             unzip -lv "$f" | awk 'NR>3 && $1 ~ /^[0-9]+$/ {printf "%7.1f MB (raw %6.1f MB)  %s\n", $3/1048576, $1/1048576, $8}' | sort -rn | head -25 || true
             echo "--- total by group (compressed)"
