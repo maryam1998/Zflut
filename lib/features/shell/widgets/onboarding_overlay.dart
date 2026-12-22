@@ -10,7 +10,6 @@ import '../../../core/constants/supported_languages.dart';
 import '../../../core/widgets/lang_flag.dart';
 
 const String _kDoneKey = 'zflut-onboarding-v1';
-const String _kOldTourKey = 'zflut-tour-seen-v1'; // کاربرانِ قدیمی دوباره نبینند
 
 // ترتیبِ متن‌ها: en, fa, es, de, fr, ar
 const List<String> _codes = ['en', 'fa', 'es', 'de', 'fr', 'ar'];
@@ -33,7 +32,7 @@ const Map<String, List<String>> _s = {
   't5': ['Review and remember', 'مرور کن و به خاطر بسپار', 'Repasa y recuerda', 'Wiederholen und merken', 'Révisez et retenez', 'راجع وتذكر'],
   'b5': ['Words you add to review come back in Practice after 1, 3, 7, 14 and 30 days (Leitner box). Forgotten ones return sooner.', 'لغت‌هایی که به مرور اضافه می‌کنی در بخش «مرور» بعد از ۱، ۳، ۷، ۱۴ و ۳۰ روز برمی‌گردند (لایتنر). اگر فراموش کنی، زودتر می‌آیند.', 'Las palabras que añades al repaso vuelven a los 1, 3, 7, 14 y 30 días (caja de Leitner). Las olvidadas vuelven antes.', 'Wörter im Training kommen nach 1, 3, 7, 14 und 30 Tagen zurück (Leitner-Box). Vergessene früher.', 'Les mots ajoutés à la révision reviennent après 1, 3, 7, 14 et 30 jours (boîte de Leitner). Les mots oubliés reviennent plus tôt.', 'تعود الكلمات المضافة للمراجعة بعد 1 و3 و7 و14 و30 يوماً (صندوق لايتنر). والمنسية تعود أسرع.'],
   't6': ['Settings and help', 'تنظیمات و راهنما', 'Ajustes y ayuda', 'Einstellungen und Hilfe', 'Réglages et aide', 'الإعدادات والمساعدة'],
-  'b6': ['Tap “?” at the top to learn the section you are in. The ☰ menu holds themes, voices, your account and the Help center.', 'در هر بخش، دکمه‌ی «؟» بالای صفحه آموزش همان قسمت را نشان می‌دهد. منوی ☰ هم تم، صدا، حساب کاربری و مرکز راهنما را دارد.', 'Toca «?» arriba para aprender la sección en la que estás. El menú ☰ tiene temas, voces, tu cuenta y la ayuda.', 'Tippe oben auf „?“, um den aktuellen Bereich kennenzulernen. Im Menü ☰: Designs, Stimmen, Konto und Hilfe.', 'Touchez « ? » en haut pour découvrir la section ouverte. Le menu ☰ contient thèmes, voix, compte et aide.', 'المس «؟» في الأعلى لتتعلم القسم الحالي. وقائمة ☰ تضم السمات والأصوات وحسابك والمساعدة.'],
+  'b6': ['The ☰ menu holds themes, voices, your account and the Help center.', 'منوی ☰ تم، صدا، حساب کاربری و مرکز راهنما را دارد.', 'El menú ☰ tiene temas, voces, tu cuenta y la ayuda.', 'Im Menü ☰ findest du Designs, Stimmen, Konto und Hilfe.', 'Le menu ☰ contient thèmes, voix, compte et aide.', 'قائمة ☰ تضم السمات والأصوات وحسابك والمساعدة.'],
 };
 
 /// آنبوردینگِ اولین اجرا: خوش‌آمد ← زبان مادری ← زبان برنامه ← راهنما
@@ -62,7 +61,7 @@ class _OnboardingState extends ConsumerState<OnboardingOverlay> {
     super.initState();
     try {
       final p = ref.read(sharedPrefsProvider);
-      _visible = !(p.getBool(_kDoneKey) ?? false) && !(p.getBool(_kOldTourKey) ?? false);
+      _visible = !(p.getBool(_kDoneKey) ?? false);
     } catch (_) {}
     OnboardingOverlay._replayTick.addListener(_onReplay);
   }
@@ -210,7 +209,8 @@ class _OnboardingState extends ConsumerState<OnboardingOverlay> {
           color: c.paper,
           child: SafeArea(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+              // روی صفحه‌ی ورود Scaffold نیست؛ دکمه‌ی پایین زیرِ کیبورد نماند
+              padding: EdgeInsets.fromLTRB(20, 8, 20, 16 + MediaQuery.of(context).viewInsets.bottom),
               child: Column(children: [
                 SizedBox(
                   height: 48,

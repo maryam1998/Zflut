@@ -8,6 +8,7 @@ import '../config/app_config.dart';
 import '../storage/local_storage.dart' show sharedPrefsProvider;
 import '../../features/auth/ui/login_screen.dart';
 import '../../features/shell/app_shell.dart';
+import '../../features/shell/widgets/onboarding_overlay.dart';
 import '../../features/tabs/conversations_tab.dart';
 import '../../features/tabs/favorites_tab.dart';
 import '../../features/tabs/grammar_tab.dart';
@@ -94,7 +95,14 @@ GoRoute _tab(String path, Widget Function() build) => GoRoute(
     );
 
 final List<RouteBase> _routes = [
-  GoRoute(path: '/login', builder: (_, __) => const LoginScreen()),
+  // بارِ اول: انتخابِ زبان (آنبوردینگ) روی صفحه‌ی ورود، یعنی قبل از هر چیز دیگر
+  GoRoute(
+    path: '/login',
+    builder: (_, __) => const Stack(
+      fit: StackFit.expand,
+      children: [LoginScreen(), OnboardingOverlay()],
+    ),
+  ),
   ShellRoute(
     builder: (context, state, child) => AppShell(child: child),
     routes: [
