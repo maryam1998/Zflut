@@ -528,6 +528,10 @@ class _CardTile extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            if (card.audience == 'admin') ...[
+              Align(alignment: AlignmentDirectional.centerStart, child: adminOnlyBadge(context)),
+              const SizedBox(height: 6),
+            ],
             Row(children: [
               Icon(_kindIcon(card.kind), size: 16, color: c.gold),
               const SizedBox(width: 6),
@@ -1214,6 +1218,7 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
                         seg('all', ct(context, 'هر دو', 'Both')),
                         seg('free', ct(context, 'رایگان', 'Free')),
                         seg('pro', 'Pro'),
+                        seg('admin', ct(context, 'مدیر', 'Admin')),
                       ],
                       selected: {_card.audience},
                       onSelectionChanged:

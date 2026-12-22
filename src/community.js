@@ -42,6 +42,7 @@
 import { verifySessionToken } from "./auth.js";
 import { isPro, isVipEmail } from "./usage.js";
 
+const AUDIENCES = ["all", "free", "pro", "admin"]; // admin = فقط مدیر
 const KINDS = new Set(["story", "grammar", "youtube", "text"]);
 // فقط این نوع‌ها را می‌شود منتشر کرد (ویدیو/متن دیگر قابلِ اشتراک نیستند؛ قدیمی‌ها در D1 می‌مانند)
 const PUBLISH_KINDS = new Set(["story", "grammar", "youtube", "text"]); // 🎬 ویدیو و 📝 متن فقط توسطِ مدیر (canShareVideo)
@@ -518,7 +519,7 @@ export async function handleCommunity(request, env, url, cors) {
       const visible = r && ((r.visibility === "public" && r.status === "ok" && !(r.admin_hidden | 0)) || r.owner === me || admin);
       if (visible && !admin && r.owner !== me) {
         const aud = r.audience || "all";
-        const okFor = freeOnly ? ((r.home_rank | 0) > 0 && aud !== "pro") : aud !== "free";
+        const okFor = aud !== "admin" && (freeOnly ? ((r.home_rank | 0) > 0 && aud !== "pro") : aud !== "free");
         if (!okFor) return jr({ error: "not found", code: "not_found" }, 404, cors);
       }
       if (!visible) return jr({ error: "not found", code: "not_found" }, 404, cors);
@@ -546,7 +547,7 @@ export async function handleCommunity(request, env, url, cors) {
       if (!admin) return jr({ error: "forbidden", code: "not_allowed" }, 403, cors);
       const id = clean(j.id, 40);
       const aud = String(j.audience || "");
-      if (!["all", "free", "pro"].includes(aud)) return jr({ error: "bad request" }, 400, cors);
+      if (!AUDIENCES.includes(aud)) return jr({ error: "bad request" }, 400, cors);
       const r = await env.TR_DB.prepare("SELECT id FROM community_items WHERE id = ?").bind(id).first();
       if (!r) return jr({ error: "not found", code: "not_found" }, 404, cors);
       await env.TR_DB.prepare("UPDATE community_items SET audience = ? WHERE id = ?").bind(aud, id).run();
@@ -707,21 +708,33 @@ export async function handleCommunity(request, env, url, cors) {
       // 🎭 مدیر: داستان/گرامر با نامِ تصادفی منتشر می‌شود؛ بقیه مثل قبل
       const penName = admin && (kind === "story" || kind === "grammar" || kind === "text");
       let author = kind === "youtube" ? "" : (penName ? randomPenName() : authorOf(sess, j.author));
+      // 👥 مخاطب: فقط مدیر تعیین می‌کند. انتشارِ تازه‌ی مدیر بدونِ انتخاب → «فقط مدیر» (خودکار عمومی نمی‌شود)
+      const aud = !admin ? "" : AUDIENCES.includes(j.audience) ? j.audience : existing ? "" : "admin";
+      // مخاطب ثبت می‌شود و مورد اولِ «پیشنهاد برای شما» می‌نشیند (برای هر چهار نوع یکسان)
+      const applyAudience = async (itemId) => {
+        if (!aud) return;
+        await env.TR_DB.batch([
+          env.TR_DB.prepare("UPDATE community_items SET home_rank = home_rank + 1 WHERE home_rank > 0"),
+          env.TR_DB.prepare("UPDATE community_items SET audience = ?, home_rank = 1, home_auto = 1 WHERE id = ?").bind(aud, itemId),
+        ]);
+      };
       if (existing) {
         if (penName && existing.author) author = existing.author; // به‌روزرسانی: همان نامِ قبلی می‌ماند
         await env.TR_DB.prepare(
           "UPDATE community_items SET kind=?, title=?, body=?, lang=?, level=?, category=?, author=?, visibility=?, updated=? WHERE id=?"
         ).bind(kind, title, bodyStr, lang, level, category, author, vis, t, existing.id).run();
+        await applyAudience(existing.id);
         if (admin) await autoHome(env, me);
-        return jr({ ok: true, id: existing.id, visibility: vis, status: existing.status }, 200, cors);
+        return jr({ ok: true, id: existing.id, audience: aud, visibility: vis, status: existing.status }, 200, cors);
       }
       const id = newId();
       await env.TR_DB.prepare(
-        "INSERT INTO community_items (id, owner, client_id, kind, title, body, lang, level, category, author, visibility, status, created, updated) " +
-        "VALUES (?,?,?,?,?,?,?,?,?,?,?, 'ok', ?, ?)"
-      ).bind(id, me, clientId, kind, title, bodyStr, lang, level, category, author, vis, t, t).run();
+        "INSERT INTO community_items (id, owner, client_id, kind, title, body, lang, level, category, author, visibility, status, created, updated, audience) " +
+        "VALUES (?,?,?,?,?,?,?,?,?,?,?, 'ok', ?, ?, ?)"
+      ).bind(id, me, clientId, kind, title, bodyStr, lang, level, category, author, vis, t, t, aud || "all").run();
+      await applyAudience(id);
       if (admin) await autoHome(env, me);
-      return jr({ ok: true, id, visibility: vis, status: "ok" }, 200, cors);
+      return jr({ ok: true, id, audience: aud, visibility: vis, status: "ok" }, 200, cors);
     }
 
     // ───────────── عمومی/خصوصی / لغو ─────────────

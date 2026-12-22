@@ -11,7 +11,7 @@ import '../../core/providers/card_view_provider.dart';
 import '../../core/theme/app_theme_colors.dart';
 import '../../core/widgets/card_view_toggle.dart';
 import '../tabs/_hope_panel.dart' show autoDir;
-import 'community_share.dart' show ct;
+import 'community_share.dart' show ct, adminOnlyBadge;
 import 'community_tab.dart' show showCommunityDetail;
 import 'yt_card_bits.dart';
 
@@ -221,6 +221,15 @@ class _SharedContentStripState extends ConsumerState<SharedContentStrip> {
 
   // کارتِ افقی (نمای کارتی)
   Widget _tile(AppThemeColorsExt c, CommunityCard it) {
+    final body = _tileBody(c, it);
+    if (it.audience != 'admin') return body;
+    return Stack(fit: StackFit.passthrough, children: [
+      body,
+      PositionedDirectional(top: 2, end: 2, child: adminOnlyBadge(context)),
+    ]);
+  }
+
+  Widget _tileBody(AppThemeColorsExt c, CommunityCard it) {
     return GestureDetector(
       onTap: () => showCommunityDetail(context, it),
       onLongPress: () => showCommunityDetail(context, it, forceSheet: true),
@@ -273,6 +282,15 @@ class _SharedContentStripState extends ConsumerState<SharedContentStrip> {
 
   // ردیفِ فشرده (نمای ردیفی)
   Widget _row(AppThemeColorsExt c, CommunityCard it) {
+    final body = _rowBody(c, it);
+    if (it.audience != 'admin') return body;
+    return Stack(fit: StackFit.passthrough, children: [
+      body,
+      PositionedDirectional(top: 2, end: 2, child: adminOnlyBadge(context)),
+    ]);
+  }
+
+  Widget _rowBody(AppThemeColorsExt c, CommunityCard it) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: GestureDetector(

@@ -28,7 +28,7 @@ import '../story/story_topic.dart' show storyCardKey;
 import '../tabs/_hope_panel.dart' show autoDir, HopeCard;
 import '../tabs/grammar_topic.dart' show grammarCardInfo;
 import 'yt_card_bits.dart';
-import 'community_share.dart' show ct, CommunityShare;
+import 'community_share.dart' show ct, CommunityShare, adminOnlyBadge;
 import 'community_tab.dart' show showCommunityDetail, communityRequestProvider, CommunityRequest;
 
 String _ui(BuildContext c) => Localizations.localeOf(c).languageCode;
@@ -79,6 +79,7 @@ class CommunityGrammarCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Wrap(spacing: 6, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                    if (card.audience == 'admin') adminOnlyBadge(context),
                     if (card.level.isNotEmpty) communityLevelPill(card.level),
                     if (cat.isNotEmpty) _pill(cat, c.goldSoft, c.ink),
                     if (card.lang.isNotEmpty) _pill(langDisplayName(context, card.lang), c.surfaceRead, c.inkSoft),
@@ -866,7 +867,7 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
     return GestureDetector(
       onTap: () => showCommunityDetail(context, it),
       onLongPress: () => showCommunityDetail(context, it, forceSheet: true),
-      child: Container(
+      child: Stack(fit: StackFit.passthrough, children: [Container(
         width: kind == 'youtube' ? 154 : (kind == 'grammar' ? 230 : 150),
         padding: EdgeInsets.all(kind == 'story' ? 0 : 10),
         clipBehavior: Clip.antiAlias,
@@ -904,6 +905,8 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
                 ),
               ]),
       ),
+        if (it.audience == 'admin') PositionedDirectional(top: 4, start: 4, child: adminOnlyBadge(context)),
+      ]),
     );
   }
 

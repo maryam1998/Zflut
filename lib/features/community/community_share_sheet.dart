@@ -69,6 +69,8 @@ class _ShareSheetState extends State<_ShareSheet> {
   String _level = '';
   String _err = '';
   String _errCode = '';
+  bool? _admin; // null = هنوز معلوم نیست (دکمه‌ی اشتراک تا آن موقع غیرفعال است)
+  String _audience = 'admin'; // 👑 پیش‌فرض: فقط مدیر
 
   bool get _isVideo => widget.spec.kind == 'youtube';
   bool get _isText => widget.spec.kind == 'text';
@@ -78,6 +80,9 @@ class _ShareSheetState extends State<_ShareSheet> {
   void initState() {
     super.initState();
     _level = widget.spec.initialLevel;
+    CommunityApi.isAdmin().then((v) {
+      if (mounted) setState(() => _admin = v);
+    });
   }
 
   Future<void> _send() async {
@@ -93,6 +98,7 @@ class _ShareSheetState extends State<_ShareSheet> {
       category: s.category,
       public: true,
       author: _isVideo ? '' : null, // 🕶 ویدیو: بدونِ نام
+      audience: _admin == true ? _audience : '',
     );
     if (!mounted) return;
     if (!r.ok) {
@@ -105,6 +111,18 @@ class _ShareSheetState extends State<_ShareSheet> {
     }
     final id = (r.data?['id'] ?? '').toString();
     final vis = (r.data?['visibility'] ?? '').toString();
+    // 🛡 سرورِ قدیمی انتخابِ مخاطب را نمی‌شناسد و برای همه منتشر می‌کند → فوراً خصوصی شود
+    if (_admin == true && id.isNotEmpty && vis == 'public' && r.data?['audience'] != _audience) {
+      await CommunityApi.setVisibility(id: id, public: false);
+      if (!mounted) return;
+      setState(() {
+        _phase = _Phase.error;
+        _errCode = 'old_server';
+        _err = ct(context, 'سرور به‌روز نیست؛ Deploy Worker را اجرا کن. (محتوا خصوصی ماند.)',
+            'The server is out of date; run Deploy Worker. (The item was kept private.)');
+      });
+      return;
+    }
     // سقفِ روزانه‌ی داستان پر بوده → سرور چیزی منتشر نکرده
     if (_isStory && (id.isEmpty || vis != 'public')) {
       setState(() {
@@ -164,16 +182,16 @@ class _ShareSheetState extends State<_ShareSheet> {
           children: [
             Text(
               _isVideo
-                  ? ct(context, 'این ویدیو را برای همه به اشتراک بگذاری؟',
-                      'Share this video with everyone?')
+                  ? ct(context, 'این ویدیو را به اشتراک بگذاری؟',
+                      'Share this video?')
                   : _isText
-                      ? ct(context, 'این متن را برای همه به اشتراک بگذاری؟',
-                          'Share this text with everyone?')
+                      ? ct(context, 'این متن را به اشتراک بگذاری؟',
+                          'Share this text?')
                       : _isStory
-                      ? ct(context, 'این داستان را برای همه به اشتراک بگذاری؟',
-                          'Share this story with everyone?')
-                      : ct(context, 'این نکته‌ی گرامر را برای همه به اشتراک بگذاری؟',
-                          'Share this grammar note with everyone?'),
+                      ? ct(context, 'این داستان را به اشتراک بگذاری؟',
+                          'Share this story?')
+                      : ct(context, 'این نکته‌ی گرامر را به اشتراک بگذاری؟',
+                          'Share this grammar note?'),
               style: TextStyle(
                   color: c.ink, fontSize: 16, fontWeight: FontWeight.w800),
             ),
@@ -220,6 +238,25 @@ class _ShareSheetState extends State<_ShareSheet> {
                       'Your name appears masked. Others can save or report it. No AI credit is used.'),
               style: TextStyle(color: c.inkSoft, fontSize: 12, height: 1.7),
             ),
+            if (_admin == true) ...[
+              const SizedBox(height: 12),
+              Text(ct(context, 'نمایش برای', 'Visible to'),
+                  style: TextStyle(color: c.inkSoft, fontSize: 12, fontWeight: FontWeight.w700)),
+              const SizedBox(height: 6),
+              Wrap(spacing: 8, runSpacing: 8, children: [
+                for (final o in [
+                  ('admin', ct(context, 'فقط مدیر', 'Admin only')),
+                  ('free', ct(context, 'رایگان', 'Free')),
+                  ('pro', 'Pro'),
+                  ('all', ct(context, 'هر دو', 'Both')),
+                ])
+                  ChoiceChip(
+                    label: Text(o.$2),
+                    selected: _audience == o.$1,
+                    onSelected: (_) => setState(() => _audience = o.$1),
+                  ),
+              ]),
+            ],
             const SizedBox(height: 14),
             Row(children: [
               Expanded(
@@ -231,7 +268,7 @@ class _ShareSheetState extends State<_ShareSheet> {
               const SizedBox(width: 10),
               Expanded(
                 child: FilledButton.icon(
-                  onPressed: _send,
+                  onPressed: _admin == null ? null : _send,
                   style: FilledButton.styleFrom(backgroundColor: c.gold),
                   icon: const Icon(Icons.ios_share, size: 18),
                   label: Text(ct(context, 'اشتراک‌گذاری', 'Share')),
@@ -253,17 +290,10 @@ class _ShareSheetState extends State<_ShareSheet> {
           icon: Icons.check_circle_rounded,
           color: c.teal,
           title: ct(context, 'به اشتراک گذاشته شد ✓', 'Shared ✓'),
-          text: _isVideo
-              ? ct(context, 'ویدیو حالا در «کاوش جامعه» برای همه دیده می‌شود.',
-                  'The video is now visible to everyone in Community.')
-              : _isText
-                  ? ct(context, 'متن حالا در «کاوش جامعه» برای همه دیده می‌شود.',
-                      'The text is now visible to everyone in Community.')
-                  : _isStory
-                  ? ct(context, 'داستانت حالا در «کاوش جامعه» برای همه دیده می‌شود.',
-                      'Your story is now visible to everyone in Community.')
-                  : ct(context, 'نکته‌ی گرامرت حالا در «گرامر» محتوای پیشنهادی برای همه دیده می‌شود.',
-                      'Your note is now visible to everyone under Grammar in Suggested content.'),
+          text: _admin == true && _audience == 'admin'
+              ? ct(context, 'فعلاً فقط مدیر آن را می‌بیند. هر وقت خواستی مخاطبش را در «محتوای پیشنهادی» عوض کن.',
+                  'Only the admin can see it for now. You can change its audience in Suggested content.')
+              : ct(context, 'حالا در «محتوای پیشنهادی» دیده می‌شود.', 'It is now visible in Suggested content.'),
           ok: true,
         );
         break;

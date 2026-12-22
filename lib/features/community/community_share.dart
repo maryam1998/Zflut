@@ -275,3 +275,11 @@ class CommunityShare {
     }
   }
 }
+
+/// 👑 برچسبِ خاکستریِ «مدیر» روی محتوایی که فعلاً فقط مدیر می‌بیند.
+Widget adminOnlyBadge(BuildContext context) => Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      decoration: BoxDecoration(color: Colors.grey.shade600, borderRadius: BorderRadius.circular(20)),
+      child: Text(ct(context, 'مدیر', 'Admin'),
+          style: const TextStyle(color: Colors.white, fontSize: 10.5, fontWeight: FontWeight.w700)),
+    );

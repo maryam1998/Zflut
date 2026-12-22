@@ -35,7 +35,7 @@ class CommunityCard {
   final int pinned; // 👑 فقط برای مدیر: زمانِ سنجاق (۰ = بدونِ سنجاق)
   final bool adminHidden; // 👑 فقط برای مدیر: از صفحه‌ی اشتراک مخفی شده
   final int homeRank; // 👑 فقط برای مدیر: جایگاه در «پیشنهاد برای شما» (۰ = انتخاب نشده)
-  final String audience; // 👑 فقط برای مدیر: all | free | pro
+  final String audience; // 👑 فقط برای مدیر: all | free | pro | admin
   final String thumb; // 🖼 لینکِ تصویرِ ویدیو از Worker (فقط لینک؛ دانلود و کش روی گوشی)
   final int? ytViews; // 📺 آمارِ یوتیوب که Worker برای همه کش کرده (فوری؛ بدونِ درخواستِ جدا)
   final int? ytLikes;
@@ -547,8 +547,10 @@ class CommunityApi {
     String category = '',
     bool public = true,
     String? author,
+    String audience = '',
   }) =>
       _call('POST', '/publish', body: {
+        if (audience.isNotEmpty) 'audience': audience,
         'client_id': clientId,
         'kind': kind,
         'title': title,

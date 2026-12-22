@@ -57,7 +57,7 @@ async function isFeaturedVideo(env, videoId) {
   try {
     const r = await env.TR_DB.prepare(
       "SELECT 1 AS x FROM community_items WHERE kind = 'youtube' AND home_rank > 0 AND status = 'ok' " +
-        "AND admin_hidden = 0 AND visibility = 'public' AND body LIKE ?1 LIMIT 1"
+        "AND admin_hidden = 0 AND visibility = 'public' AND audience IN ('all','free') AND body LIKE ?1 LIMIT 1"
     ).bind(`%${videoId}%`).first();
     return !!r;
   } catch {
