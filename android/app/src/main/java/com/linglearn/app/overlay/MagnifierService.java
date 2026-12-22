@@ -2169,6 +2169,22 @@ public class MagnifierService extends Service {
     private int composeSeq = 0;
     private boolean composeCopyWaiting = false;
     private final Runnable composeRun = () -> translateCompose();
+    private String composeResultLang = "";                     // زبانِ ترجمه‌ی داخلِ کادر (برای 🔊)
+    private static final String COMPOSE_SPEAK_TAG = "composeSpeak";
+
+    /** 🔊 کنارِ جمله‌های چتِ ذره‌بین. */
+    private TextView composeSpeakBtn(float iconDp) {
+        TextView b = speakBtn();
+        ((IconText) b).setIconDp(iconDp);
+        b.setTag(COMPOSE_SPEAK_TAG);
+        b.setContentDescription(msg("خواندن", "Read aloud"));
+        return b;
+    }
+
+    /** اگر یکی از 🔊های چت در حالِ خواندن است، قطع شود (ردیف عوض یا بسته می‌شود). */
+    private void stopComposeSpeech() {
+        if (speakingBtn != null && COMPOSE_SPEAK_TAG.equals(speakingBtn.getTag())) stopSpeech();
+    }
 
     private void openCompose() {
         final String screenLang = selSrc;
@@ -2239,6 +2255,13 @@ public class MagnifierService extends Service {
         copy.setTextColor(COLOR_GOLD);
         copy.setContentDescription(msg("کپیِ ترجمه", "Copy translation"));
         composeMain.addView(copy);
+        final TextView mainSp = composeSpeakBtn(18f);
+        mainSp.setOnClickListener(v -> {
+            // فقط وقتی ترجمه‌ی نمایش‌داده‌شده آماده است
+            if (composeOut != null && composeResult.contentEquals(composeOut.getText()))
+                toggleSpeak(mainSp, composeResult, composeResultLang);
+        });
+        composeMain.addView(mainSp);
         composeMain.setVisibility(View.GONE);
         composeBox.addView(composeMain, matchWrap(0));
 
@@ -2272,6 +2295,17 @@ public class MagnifierService extends Service {
             }
         });
         line.addView(composeInput, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        final TextView inSp = composeSpeakBtn(18f);
+        inSp.setOnClickListener(v -> {
+            if (composeInput == null) return;
+            String typed = composeInput.getText().toString().trim();
+            if (typed.isEmpty()) return;
+            String lang = arabicScriptLang(typed, sourceLang());
+            if (lang == null) lang = LangDetect.detect(typed);
+            if (lang == null || lang.isEmpty() || "auto".equals(lang)) lang = composeTo;
+            toggleSpeak(inSp, typed, lang);
+        });
+        line.addView(inSp);
         composeBox.addView(line, matchWrap(0));
 
         WindowManager.LayoutParams lp = new WindowManager.LayoutParams(
@@ -2334,6 +2368,7 @@ public class MagnifierService extends Service {
     }
 
     private void closeCompose() {
+        stopComposeSpeech();
         saveLensReply();
         composeRows = null;
         main.removeCallbacks(composeRun);
@@ -2374,6 +2409,7 @@ public class MagnifierService extends Service {
         if (composeInput == null) return;
         final String text = composeInput.getText().toString().trim();
         final int my = ++composeSeq;
+        stopComposeSpeech();
         composeExtra.removeAllViews();
         if (text.isEmpty()) {
             composeSrcText = ""; composeResult = "";
@@ -2438,6 +2474,10 @@ public class MagnifierService extends Service {
             ((IconText) c).setIconDp(15f);
             c.setMinHeight(dp(30));
             row.addView(c);
+            final TextView sp = composeSpeakBtn(16f);
+            sp.setMinHeight(dp(30));
+            sp.setOnClickListener(x -> toggleSpeak(sp, t, lang));
+            row.addView(sp);
             composeExtra.addView(row, matchWrap(0));
         }
         if (res.isEmpty()) {
@@ -2447,6 +2487,7 @@ public class MagnifierService extends Service {
             return;
         }
         composeSrcText = text; composeResult = res;
+        composeResultLang = rows.get(0)[0];
         composeRows = rows;
         composeOut.setText(res);
         if (composeCopyWaiting) { composeCopyWaiting = false; copyText(res); }
