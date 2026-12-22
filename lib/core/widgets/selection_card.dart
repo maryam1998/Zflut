@@ -1,3 +1,4 @@
+import '../text/bidi.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -1680,7 +1681,7 @@ class _SelectableSyncTextState extends ConsumerState<SelectableSyncText> {
           child: SelectableText.rich(
             span,
             key: ValueKey('sel-$_gen'),
-            textDirection: widget.textDirection,
+            textDirection: widget.textDirection ?? textDir(widget.text),
             textAlign: widget.textAlign ?? TextAlign.start,
             // منوی پیش‌فرضِ سیستم (Copy / Select all) نشان داده نشود؛
             // به‌جایش کارتِ مشترکِ خودمان باز می‌شود.

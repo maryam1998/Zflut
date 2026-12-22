@@ -1,3 +1,4 @@
+import '../../core/text/bidi.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -1302,7 +1303,7 @@ class _StoryReaderPanelState extends ConsumerState<StoryReaderPanel> {
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
-                          h.text,
+                          bidiIsolate(h.text),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           textDirection: autoDir(h.text),

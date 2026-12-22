@@ -1,3 +1,4 @@
+import '../../../core/text/bidi.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -468,7 +469,8 @@ class _WordBox extends StatelessWidget {
             ),
             const SizedBox(height: 1),
             Text(
-              item.meaning.isEmpty ? '—' : item.meaning,
+              item.meaning.isEmpty ? '—' : bidiIsolate(item.meaning),
+              textDirection: textDir(item.meaning),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(color: c.inkSoft, fontSize: 11),
