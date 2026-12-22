@@ -1,3 +1,4 @@
+import '../../core/text/bidi.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_theme_colors.dart';
@@ -252,24 +253,7 @@ class HopeTextAction extends StatelessWidget {
 }
 
 /// جهتِ خودکار (مثل dir="auto" در وب): اولین حرفِ قوی تعیین می‌کند.
-TextDirection autoDir(String s) {
-  for (final r in s.runes) {
-    if ((r >= 0x0590 && r <= 0x08FF) ||
-        (r >= 0xFB1D && r <= 0xFDFF) ||
-        (r >= 0xFE70 && r <= 0xFEFF)) {
-      return TextDirection.rtl;
-    }
-    if ((r >= 0x41 && r <= 0x5A) ||
-        (r >= 0x61 && r <= 0x7A) ||
-        (r >= 0xC0 && r <= 0x24F) ||
-        (r >= 0x400 && r <= 0x4FF) ||
-        (r >= 0x3040 && r <= 0x9FFF) ||
-        (r >= 0xAC00 && r <= 0xD7AF)) {
-      return TextDirection.ltr;
-    }
-  }
-  return TextDirection.rtl;
-}
+TextDirection autoDir(String s) => textDir(s);
 
 /// آیا متن عمدتاً با حروفِ فارسی/عربی نوشته شده؟
 bool isMostlyArabicScript(String s) {
@@ -398,7 +382,12 @@ class MiniMarkdown extends StatelessWidget {
         );
       } else {
         rich = Text.rich(
-          TextSpan(children: inline, style: lineStyle),
+          TextSpan(children: [
+            for (final s in inline)
+              s is TextSpan && s.text != null
+                  ? TextSpan(text: bidiIsolate(s.text!, dir), style: s.style)
+                  : s,
+          ], style: lineStyle),
           textDirection: dir,
           textAlign: TextAlign.start,
         );

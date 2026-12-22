@@ -5,6 +5,7 @@
 //   • HomeSuggestions           — «پیشنهاد برای شما» (ردیف‌های افقیِ خودکار: ویدیو، داستان، گرامر، متن)
 //
 // 💰 همه‌ی این‌ها فقط D1 را می‌خوانند؛ هیچ AI/اعتباری مصرف نمی‌شود.
+import '../../core/text/bidi.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -83,14 +84,14 @@ class CommunityGrammarCard extends StatelessWidget {
                     if (card.lang.isNotEmpty) _pill(langDisplayName(context, card.lang), c.surfaceRead, c.inkSoft),
                   ]),
                   const SizedBox(height: 6),
-                  Text(card.title,
+                  Text(bidiIsolate(card.title),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       textDirection: autoDir(card.title),
                       style: TextStyle(color: c.ink, fontSize: 14.5, fontWeight: FontWeight.w800)),
                   if (card.preview.isNotEmpty) ...[
                     const SizedBox(height: 3),
-                    Text(card.preview,
+                    Text(bidiIsolate(grammarOrder(card.preview), autoDir(card.preview)),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         textDirection: autoDir(card.preview),
@@ -844,14 +845,14 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
         if (cat.isNotEmpty) Flexible(child: _pill(cat, c.goldSoft, c.ink)),
       ]),
       const SizedBox(height: 6),
-      Text(it.title,
+      Text(bidiIsolate(it.title),
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           textDirection: autoDir(it.title),
           style: TextStyle(color: c.ink, fontSize: 13.5, fontWeight: FontWeight.w800, height: 1.3)),
       const SizedBox(height: 4),
       Expanded(
-        child: Text(it.preview,
+        child: Text(bidiIsolate(grammarOrder(it.preview), autoDir(it.preview)),
             maxLines: 3,
             overflow: TextOverflow.fade,
             textDirection: autoDir(it.preview),

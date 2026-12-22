@@ -3,6 +3,7 @@
 // آن را عمومی/خصوصی یا لغو می‌کند.
 //
 // 💰 دیدن/جست‌وجو/ذخیره = فقط خواندنِ دیتابیس (D1)؛ هیچ AI و هیچ اعتباری مصرف نمی‌شود.
+import '../../core/text/bidi.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -575,7 +576,7 @@ class _CardTile extends StatelessWidget {
                   style: TextStyle(color: c.ink, fontSize: 14.5, fontWeight: FontWeight.w800)),
             if (card.preview.isNotEmpty) ...[
               const SizedBox(height: 4),
-              Text(card.preview,
+              Text(bidiIsolate(card.kind == 'grammar' ? grammarOrder(card.preview) : card.preview, autoDir(card.preview)),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   textDirection: autoDir(card.preview),
@@ -951,10 +952,11 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: SelectableText((b['sentence']).toString(),
+                textDirection: autoDir((b['sentence']).toString()),
                 style: TextStyle(color: c.inkSoft, fontSize: 13, fontStyle: FontStyle.italic)),
           ),
         // 🎨 همان کادرِ طلاییِ تبِ گرامر
-        _aiBox(c, (b['markdown'] ?? '').toString()),
+        _aiBox(c, grammarOrder((b['markdown'] ?? '').toString())),
         for (final t in thread) ...[
           const SizedBox(height: 10),
           Text((t['question'] ?? '').toString(),
