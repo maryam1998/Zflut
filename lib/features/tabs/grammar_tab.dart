@@ -29,6 +29,7 @@ import '../../core/neural/neural_dates.dart'
     show faDigits, gregorianToJalali, kPersianMonths, kPersianMonthsLatin;
 import '../../core/providers/app_prefs_provider.dart';
 import '_hope_panel.dart';
+import '../grammar/widgets/grammar_home.dart';
 import '../../core/router/back_handlers.dart';
 import '../story/story_topic.dart' show StoryCardInfo;
 import '../story/story_topic_cards.dart';
@@ -54,6 +55,11 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
   // 🗂 مسیرِ کارت‌ها: اول زبان، بعد موضوع (null = هنوز انتخاب نشده)
   String? _lang;
   String? _topic;
+  // 🏠 نمای پیش‌فرض: فهرستِ «گرامرهای من»؛ true = کارت‌های زبان/موضوع
+  bool _byCategory = false;
+  final _search = TextEditingController();
+  String? _fLang; // فیلترِ زبان
+  bool? _fUser; // فیلترِ منبع: true = واردشده، false = تولیدشده
   static const int _kCardPage = 12;
   int _shownCards = _kCardPage; // ⚡ کارت‌ها با اسکرول اضافه می‌شوند
 
@@ -69,6 +75,7 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
   @override
   void dispose() {
     BackHandlers.remove(_handleBack);
+    _search.dispose();
     super.dispose();
   }
 
@@ -78,9 +85,170 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
       _exitSelect();
       return true;
     }
-    if (_lang == null) return false;
+    if (_lang == null) {
+      if (!_byCategory) return false;
+      _toggleCategory();
+      return true;
+    }
     _up();
     return true;
+  }
+
+  void _toggleCategory() => setState(() {
+        _byCategory = !_byCategory;
+        _lang = null;
+        _topic = null;
+        _expanded = null;
+        _shownCards = _kCardPage;
+        _selectMode = false;
+        _selected.clear();
+      });
+
+  void _snack(String text) => ScaffoldMessenger.of(context)
+      .showSnackBar(SnackBar(content: Text(text)));
+
+  Future<void> _pasteNew() async {
+    final targets = ref.read(languageSelectionProvider).targets;
+    final d = await showGrammarEditor(context,
+        langCode: _fLang ?? (targets.isEmpty ? 'en' : targets.first));
+    if (d == null || !mounted) return;
+    final now = DateTime.now();
+    final ok = ref.read(grammarNotesProvider.notifier).importNote(GrammarNote(
+          id: now.microsecondsSinceEpoch.toString(),
+          word: '',
+          sentence: d.title,
+          markdown: d.text,
+          langCode: d.langCode,
+          savedAt: now,
+          title: d.title,
+          source: 'user',
+        ));
+    if (ok) {
+      // تازه‌ذخیره‌شده حتماً دیده شود
+      _search.clear();
+      setState(() {
+        _byCategory = false;
+        _lang = null;
+        _topic = null;
+        _fLang = null;
+        _fUser = null;
+      });
+    }
+    _snack(ok
+        ? ct(context, 'ذخیره شد ✓', 'Saved ✓')
+        : ct(context, 'این متن قبلاً ذخیره شده است.', 'This text is already saved.'));
+  }
+
+  Future<void> _editNote(GrammarNote n) async {
+    final d = await showGrammarEditor(context,
+        title: _noteTitle(context, n),
+        text: n.markdown,
+        langCode: n.langCode,
+        editing: true);
+    if (d == null || !mounted) return;
+    ref
+        .read(grammarNotesProvider.notifier)
+        .editNote(n.id, title: d.title, markdown: d.text);
+  }
+
+  void _showFromAppHelp() => showDialog<void>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(ct(context, 'افزودن از داخل اپ', 'Add from the app'),
+              style: const TextStyle(fontSize: 16)),
+          content: Text(ct(
+              context,
+              'در درس‌ها، داستان‌ها یا هر متنِ اپ، روی یک کلمه بزن یا جمله‌ای را انتخاب کن و «🧩 گرامر» را بزن. نتیجه همین‌جا ذخیره می‌شود.',
+              'In any lesson or story, tap a word or select a sentence, then tap “🧩 Grammar”. It is saved here.')),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(),
+              child: Text(MaterialLocalizations.of(ctx).okButtonLabel),
+            ),
+          ],
+        ),
+      );
+
+  List<Widget> _homeHeader(List<GrammarNote> notes) {
+    final c = context.appColors;
+    final langs = {for (final n in notes) n.langCode}.toList();
+    Widget chip(String label, bool active, VoidCallback onTap) =>
+        HopeChoiceChip(
+          label: label,
+          active: active,
+          activeBorder: c.gold,
+          activeFill: c.gold,
+          activeText: c.headerTo,
+          onTap: () => setState(() {
+            onTap();
+            _shownCards = _kCardPage;
+          }),
+        );
+    OutlineInputBorder border(Color col) => OutlineInputBorder(
+        borderRadius: BorderRadius.circular(14),
+        borderSide: BorderSide(color: col));
+    return [
+      GrammarEntryCards(
+        onAskAi: () => _snack(ct(context, 'این بخش در مرحله‌ی بعد فعال می‌شود.',
+            'Coming in the next step.')),
+        onPaste: _pasteNew,
+        onFromApp: _showFromAppHelp,
+      ),
+      Row(
+        children: [
+          Text(ct(context, 'گرامرهای من', 'My grammar'),
+              style: TextStyle(
+                  color: c.ink, fontSize: 16, fontWeight: FontWeight.w800)),
+          const SizedBox(width: 8),
+          GrammarBadge(label: '${notes.length}'),
+          const Spacer(),
+          if (notes.isNotEmpty)
+            HopeTextAction(
+              icon: _byCategory ? Icons.view_list_rounded : Icons.grid_view_rounded,
+              label: _byCategory
+                  ? ct(context, 'نمای فهرست', 'List view')
+                  : ct(context, 'زبان / دسته‌بندی', 'Languages / topics'),
+              color: c.teal,
+              onTap: _toggleCategory,
+            ),
+        ],
+      ),
+      if (!_byCategory && notes.isNotEmpty) ...[
+        TextField(
+          controller: _search,
+          onChanged: (_) => setState(() => _shownCards = _kCardPage),
+          style: TextStyle(color: c.ink, fontSize: 13),
+          decoration: InputDecoration(
+            isDense: true,
+            filled: true,
+            fillColor: Colors.white,
+            prefixIcon: Icon(Icons.search, size: 20, color: c.inkSoft),
+            hintText: ct(context, 'جست‌وجو در گرامرها…', 'Search grammar…'),
+            hintStyle: TextStyle(color: c.inkSoft, fontSize: 12.5),
+            enabledBorder: border(c.cardBorder),
+            focusedBorder: border(c.gold),
+          ),
+        ),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            chip(context.l10n.review_filter_all, _fLang == null && _fUser == null,
+                () {
+              _fLang = null;
+              _fUser = null;
+            }),
+            for (final code in langs)
+              chip(langDisplayName(context, code), _fLang == code,
+                  () => _fLang = _fLang == code ? null : code),
+            chip(ct(context, 'واردشده توسط کاربر', 'Added by you'), _fUser == true,
+                () => _fUser = _fUser == true ? null : true),
+            chip(ct(context, 'تولیدشده با ALL LING ONE', 'Made with ALL LING ONE'),
+                _fUser == false, () => _fUser = _fUser == false ? null : false),
+          ],
+        ),
+      ],
+    ];
   }
 
   void _up() => setState(() {
@@ -201,6 +369,16 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
     return cs == CalendarSystem.both ? '$jal ($greg)' : jal;
   }
 
+  String _dateLabel(DateTime d) {
+    final now = DateTime.now();
+    final days = DateTime.utc(now.year, now.month, now.day)
+        .difference(DateTime.utc(d.year, d.month, d.day))
+        .inDays;
+    if (days == 0) return ct(context, 'امروز', 'Today');
+    if (days == 1) return ct(context, 'دیروز', 'Yesterday');
+    return _dayLabel(d);
+  }
+
   String _timeLabel(DateTime d) {
     final loc = Localizations.localeOf(context).toString();
     try {
@@ -267,7 +445,24 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
     final topic = (lang != null && _topic == kTopicAllKey && keys.isNotEmpty)
         ? kTopicAllKey
         : (topicCounts.containsKey(_topic) ? _topic : null);
-    final listed = topic == null
+    // 🏠 فهرستِ اصلی: فیلترها + جست‌وجو، جدیدترین بالا
+    final fLang = langCounts.containsKey(_fLang) ? _fLang : null;
+    final q = _search.text.trim().toLowerCase();
+    final homeList = _byCategory
+        ? const <GrammarNote>[]
+        : ([
+            for (final n in notes)
+              if ((fLang == null || n.langCode == fLang) &&
+                  (_fUser == null || n.fromUser == _fUser) &&
+                  (q.isEmpty ||
+                      '${n.title}\n${n.word}\n${n.sentence}\n${n.markdown}'
+                          .toLowerCase()
+                          .contains(q)))
+                n,
+          ]..sort((a, b) => b.savedAt.compareTo(a.savedAt)));
+    final listed = !_byCategory
+        ? homeList
+        : topic == null
         ? const <GrammarNote>[]
         : topic == kTopicAllKey
             ? [for (final n in notes) if (keys.containsKey(n.id)) n]
@@ -300,20 +495,63 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
     final labels = groups.keys.toList()..sort((a, b) => b.compareTo(a));
 
     // فقط [_shownCards] کارتِ اول ساخته می‌شود
+    final showList = !_byCategory || topic != null;
     var room = _shownCards;
     final visible = <String, List<GrammarNote>>{};
-    for (final label in labels) {
+    for (final label in _byCategory ? labels : const <String>[]) {
       if (room <= 0) break;
       final part = groups[label]!.take(room).toList();
       visible[label] = part;
       room -= part.length;
     }
 
+    Widget noteCard(GrammarNote n) => _NoteCard(
+                    key: ValueKey(n.id),
+                    onTopic: () => _changeTopic(n),
+        onEdit: () => _editNote(n),
+                    note: n,
+                    timeLabel: _byCategory ? _timeLabel(n.savedAt) : _dateLabel(n.savedAt),
+                    open: _expanded == n.id && !_selectMode,
+                    selectMode: _selectMode,
+                    selected: _selected.contains(n.id),
+                    wordSaved: n.word.trim().isNotEmpty &&
+                        savedWords.any((w) =>
+                            w.langCode == n.langCode &&
+                            normWord(w.word) == normWord(n.word)),
+                    onTap: () {
+                      if (!_selectMode && _expanded != n.id) {
+                        markTopicItemRead(ref, 'grammar', n.id,
+                            [n.langCode, '${n.langCode}/${keys[n.id] ?? grammarCardKey(n)}']);
+                      }
+                      setState(() {
+                        if (_selectMode) {
+                          if (!_selected.add(n.id)) _selected.remove(n.id);
+                        } else {
+                          _expanded = _expanded == n.id ? null : n.id;
+                        }
+                      });
+                    },
+                    onToggleSaved: () {
+                      if (n.word.trim().isEmpty) return;
+                      ref.read(savedWordsProvider.notifier).toggleSave(
+                            SavedWord(
+                              word: n.word,
+                              langCode: n.langCode,
+                              meaning: '',
+                              savedAt: DateTime.now(),
+                            ),
+                          );
+                    },
+                    onDelete: () =>
+                        ref.read(grammarNotesProvider.notifier).removeNote(n.id),
+                  );
+
     return HopePanel(
       contentDirection: uiContentDirection(context),
       title: context.l10n.grammar_title,
       intro: context.l10n.grammar_intro,
       children: [
+        ..._homeHeader(notes),
         if (notes.isEmpty)
           HopeEmptyText(context.l10n.grammar_empty_notes),
         if (lang != null)
@@ -327,7 +565,7 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
                   : '${langDisplayName(context, lang)} › ${topic == kTopicAllKey ? context.l10n.review_filter_all : grammarCardInfo(topic).label(ui)}'),
             ),
           ),
-        if (notes.isNotEmpty && lang == null)
+        if (_byCategory && notes.isNotEmpty && lang == null)
           TopicCardGrid(
             scope: 'grammar',
             fallbackIcon: Icons.translate_rounded,
@@ -343,7 +581,7 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
             order: (k) => langCounts.keys.toList().indexOf(k),
             onOpen: (k) => setState(() => _lang = k),
           ),
-        if (lang != null && topic == null)
+        if (_byCategory && lang != null && topic == null)
           TopicCardGrid(
             scope: 'grammar',
             cardId: (k) => '$lang/$k',
@@ -366,7 +604,7 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
               _shownCards = _kCardPage;
             }),
           ),
-        if (topic != null && !_selectMode)
+        if (showList && listed.isNotEmpty && !_selectMode)
           Align(
             alignment: AlignmentDirectional.centerEnd,
             child: HopeTextAction(
@@ -377,7 +615,7 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
               onTap: () => setState(() => _selectMode = true),
             ),
           ),
-        if (topic != null && _selectMode)
+        if (showList && _selectMode)
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
             decoration: BoxDecoration(
@@ -481,48 +719,14 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
               for (final n in visible[label]!)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),
-                  child: _NoteCard(
-                    key: ValueKey(n.id),
-                    onTopic: () => _changeTopic(n),
-                    note: n,
-                    timeLabel: _timeLabel(n.savedAt),
-                    open: _expanded == n.id && !_selectMode,
-                    selectMode: _selectMode,
-                    selected: _selected.contains(n.id),
-                    wordSaved: n.word.trim().isNotEmpty &&
-                        savedWords.any((w) =>
-                            w.langCode == n.langCode &&
-                            normWord(w.word) == normWord(n.word)),
-                    onTap: () {
-                      if (!_selectMode && _expanded != n.id) {
-                        markTopicItemRead(ref, 'grammar', n.id,
-                            [n.langCode, '${n.langCode}/${keys[n.id] ?? topic}']);
-                      }
-                      setState(() {
-                        if (_selectMode) {
-                          if (!_selected.add(n.id)) _selected.remove(n.id);
-                        } else {
-                          _expanded = _expanded == n.id ? null : n.id;
-                        }
-                      });
-                    },
-                    onToggleSaved: () {
-                      if (n.word.trim().isEmpty) return;
-                      ref.read(savedWordsProvider.notifier).toggleSave(
-                            SavedWord(
-                              word: n.word,
-                              langCode: n.langCode,
-                              meaning: '',
-                              savedAt: DateTime.now(),
-                            ),
-                          );
-                    },
-                    onDelete: () =>
-                        ref.read(grammarNotesProvider.notifier).removeNote(n.id),
-                  ),
+                  child: noteCard(n),
                 ),
             ],
           ),
+        if (!_byCategory)
+          for (final n in homeList.take(_shownCards)) noteCard(n),
+        if (!_byCategory && notes.isNotEmpty && homeList.isEmpty)
+          HopeEmptyText(ct(context, 'موردی پیدا نشد.', 'Nothing found.')),
         if (listed.length > _shownCards)
           NearEnd(onNear: () => setState(() => _shownCards += _kCardPage)),
         // 🌍 «از بقیه کاربران»: زیرِ لیستِ هر زبان/موضوع (وقتی همه‌ی نکته‌های خودت نمایش داده شد)
@@ -532,9 +736,42 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
             lang: lang,
             category: (topic == kTopicAllKey || topic.startsWith('c:')) ? '' : topic,
           ),
+        if (!_byCategory &&
+            fLang != null &&
+            _fUser == null &&
+            q.isEmpty &&
+            !_selectMode &&
+            listed.length <= _shownCards)
+          CommunityGrammarSection(
+            key: ValueKey('cm-gr-home-$fLang'),
+            lang: fLang,
+            category: '',
+          ),
       ],
     );
   }
+}
+
+String _noteTitle(BuildContext context, GrammarNote n) {
+  if (n.title.trim().isNotEmpty) return n.title.trim();
+  if (n.word.trim().isNotEmpty) return n.word;
+  if (n.sentence.trim().isNotEmpty) return n.sentence.trim();
+  return context.l10n.grammar_conversation_correction;
+}
+
+/// خلاصه‌ی ساده‌ی متن برای کارتِ بسته.
+String _preview(GrammarNote n) {
+  final lines = <String>[];
+  for (final raw in n.markdown.split('\n')) {
+    final t = raw
+        .replaceAll(RegExp(r'\*\*|__|`|^\s*#{1,6}\s*|\|'), ' ')
+        .trim();
+    if (t.isEmpty || RegExp(r'^[-: ]+$').hasMatch(t)) continue;
+    if (lines.isEmpty && t == n.title.trim()) continue;
+    lines.add(t);
+    if (lines.length == 3) break;
+  }
+  return lines.join('\n');
 }
 
 class _NoteCard extends ConsumerStatefulWidget {
@@ -548,10 +785,12 @@ class _NoteCard extends ConsumerStatefulWidget {
   final VoidCallback onToggleSaved;
   final VoidCallback onDelete;
   final VoidCallback onTopic;
+  final VoidCallback onEdit;
 
   const _NoteCard({
     super.key,
     required this.onTopic,
+    required this.onEdit,
     required this.note,
     required this.timeLabel,
     required this.open,
@@ -582,8 +821,13 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
 
   /// زبانِ متنِ اصلیِ یادداشت: تصحیحِ مکالمه (بدون لغت) به زبانِ تمرین است،
   /// توضیحِ لغت به زبانِ مادری.
-  String? get _mdLang =>
-      widget.note.word.trim().isEmpty ? widget.note.langCode : null;
+  String? get _mdLang {
+    final n = widget.note;
+    if (n.fromUser) {
+      return isMostlyArabicScript(n.markdown) ? null : n.langCode;
+    }
+    return n.word.trim().isEmpty ? n.langCode : null;
+  }
 
   /// ویرایشِ درجا (مثل تبِ مکالمه): پرسش در همان جا به کادرِ ویرایش تبدیل
   /// می‌شود؛ چیزی حذف نمی‌شود تا «ذخیره و ارسالِ مجدد» زده شود.
@@ -764,9 +1008,8 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
     final open = widget.open;
     final selectMode = widget.selectMode;
     final selected = widget.selected;
-    final title = note.word.trim().isEmpty
-        ? context.l10n.grammar_conversation_correction
-        : note.word;
+    final title = _noteTitle(context, note);
+    final preview = open ? '' : _preview(note);
 
     return Container(
       padding: const EdgeInsets.all(12),
@@ -780,103 +1023,162 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
         children: [
           InkWell(
             onTap: widget.onTap,
-            child: Row(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (selectMode)
-                  Padding(
-                    padding: const EdgeInsetsDirectional.only(end: 8),
-                    child: Icon(
-                      selected ? Icons.check_box : Icons.check_box_outline_blank,
-                      size: 18,
-                      color: selected ? c.gold : c.inkSoft,
-                    ),
-                  ),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title,
-                        textDirection: autoDir(title),
-                        style: TextStyle(
-                          color: c.ink,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
+                Row(
+                  children: [
+                    if (selectMode)
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(end: 8),
+                        child: Icon(
+                          selected
+                              ? Icons.check_box
+                              : Icons.check_box_outline_blank,
+                          size: 18,
+                          color: selected ? c.gold : c.inkSoft,
                         ),
                       ),
-                      Text(
-                        '${langDisplayName(context, note.langCode)} · ${widget.timeLabel}',
-                        style: TextStyle(color: c.inkSoft, fontSize: 11),
+                    Expanded(
+                      child: Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: GrammarBadge(
+                          icon: note.fromUser
+                              ? Icons.person_outline_rounded
+                              : Icons.auto_awesome,
+                          label: note.id.startsWith('cm:')
+                              ? ct(context, 'از کاربران', 'From the community')
+                              : note.fromUser
+                                  ? ct(context, 'واردشده توسط کاربر',
+                                      'Added by you')
+                                  : ct(context, 'تولیدشده با ALL LING ONE',
+                                      'Made with ALL LING ONE'),
+                        ),
                       ),
-                    ],
+                    ),
+                    const SizedBox(width: 6),
+                    GrammarBadge(
+                        label: langDisplayName(context, note.langCode)),
+                    const SizedBox(width: 6),
+                    Text(widget.timeLabel,
+                        style: TextStyle(color: c.inkSoft, fontSize: 10.5)),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  title,
+                  textDirection: autoDir(title),
+                  textAlign: TextAlign.start,
+                  style: TextStyle(
+                    color: c.ink,
+                    fontSize: 14.5,
+                    height: 1.6,
+                    fontWeight: FontWeight.w800,
                   ),
                 ),
-                if (!selectMode) ...[
-                  if (note.word.trim().isNotEmpty)
-                    GestureDetector(
-                      onTap: widget.onToggleSaved,
-                      child: Padding(
-                        padding: const EdgeInsets.all(4),
-                        child: Icon(
-                          widget.wordSaved
-                              ? Icons.bookmark
-                              : Icons.bookmark_border,
-                          size: 18,
-                          color: widget.wordSaved ? c.gold : c.inkSoft,
-                        ),
-                      ),
-                    ),
-                  if (!note.id.startsWith('cm:'))
-                    ShareGate(
-                      adminOnly: true,
-                      child: GestureDetector(
-                        onTap: !CommunityShare.isPublished(ref, 'grammar:${note.id}') &&
-                                !CommunityShare.grammarShareable(ref, note)
-                            ? null
-                            : () async {
-                                await CommunityShare.shareGrammar(context, ref, note);
-                                if (mounted) setState(() {});
-                              },
-                        child: Padding(
-                          padding: const EdgeInsets.all(4),
-                          child: Icon(
-                            CommunityShare.isPublished(ref, 'grammar:${note.id}')
-                                ? Icons.public
-                                : Icons.ios_share,
-                            size: 18,
-                            color: CommunityShare.isPublished(ref, 'grammar:${note.id}') ||
-                                    CommunityShare.grammarShareable(ref, note)
-                                ? c.gold
-                                : c.inkSoft.withOpacity(0.35),
-                          ),
-                        ),
-                      ),
-                    ),
-                  TopicItemTick(scope: 'grammar', id: note.id),
-                  GestureDetector(
-                    onTap: widget.onTopic,
-                    child: Padding(
-                      padding: const EdgeInsets.all(4),
-                      child: Icon(Icons.sell_outlined,
-                          size: 18, color: c.inkSoft),
-                    ),
+                if (preview.isNotEmpty)
+                  Text(
+                    preview,
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                    textDirection: autoDir(preview),
+                    style: TextStyle(
+                        color: c.inkSoft, fontSize: 12, height: 1.7),
                   ),
-                  GestureDetector(
-                    onTap: widget.onDelete,
-                    child: Padding(
-                      padding: const EdgeInsets.all(4),
-                      child: Icon(Icons.close, size: 18, color: c.inkSoft),
-                    ),
-                  ),
-                  Icon(
-                    open ? Icons.keyboard_arrow_down : Icons.chevron_left,
-                    size: 20,
-                    color: c.inkSoft,
-                  ),
-                ],
               ],
             ),
           ),
+          if (!selectMode)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Wrap(
+                    children: [
+                      _MiniAction(
+                        icon: open ? Icons.expand_less : Icons.open_in_new,
+                        label: open
+                            ? ct(context, 'بستن', 'Close')
+                            : ct(context, 'مشاهده', 'View'),
+                        color: c.teal,
+                        onTap: widget.onTap,
+                      ),
+                      _MiniAction(
+                        icon: Icons.edit_outlined,
+                        label: context.l10n.grammar_edit,
+                        color: c.teal,
+                        onTap: _loading ? null : widget.onEdit,
+                      ),
+                    ],
+                  ),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (note.word.trim().isNotEmpty)
+                        GestureDetector(
+                          onTap: widget.onToggleSaved,
+                          child: Padding(
+                            padding: const EdgeInsets.all(4),
+                            child: Icon(
+                              widget.wordSaved
+                                  ? Icons.bookmark
+                                  : Icons.bookmark_border,
+                              size: 18,
+                              color: widget.wordSaved ? c.gold : c.inkSoft,
+                            ),
+                          ),
+                        ),
+                      // 👑 اشتراک فقط برای مدیر
+                      if (!note.id.startsWith('cm:'))
+                        ShareGate(
+                          adminOnly: true,
+                          child: GestureDetector(
+                            onTap: !CommunityShare.isPublished(ref, 'grammar:${note.id}') &&
+                                    !CommunityShare.grammarShareable(ref, note)
+                                ? null
+                                : () async {
+                                    await CommunityShare.shareGrammar(
+                                        context, ref, note);
+                                    if (mounted) setState(() {});
+                                  },
+                            child: Padding(
+                              padding: const EdgeInsets.all(4),
+                              child: Icon(
+                                CommunityShare.isPublished(ref, 'grammar:${note.id}') ? Icons.public : Icons.ios_share,
+                                size: 18,
+                                color: CommunityShare.isPublished(ref, 'grammar:${note.id}') ||
+                                        CommunityShare.grammarShareable(
+                                            ref, note)
+                                    ? c.gold
+                                    : c.inkSoft.withOpacity(0.35),
+                              ),
+                            ),
+                          ),
+                        ),
+                      TopicItemTick(scope: 'grammar', id: note.id),
+                      GestureDetector(
+                        onTap: widget.onTopic,
+                        child: Padding(
+                          padding: const EdgeInsets.all(4),
+                          child: Icon(Icons.sell_outlined,
+                              size: 18, color: c.inkSoft),
+                        ),
+                      ),
+                      GestureDetector(
+                        onTap: widget.onDelete,
+                        child: Padding(
+                          padding: const EdgeInsets.all(4),
+                          child:
+                              Icon(Icons.close, size: 18, color: c.inkSoft),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
           if (open)
             Container(
               margin: const EdgeInsets.only(top: 8),
@@ -906,7 +1208,9 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
                             Expanded(
                                 child: MiniMarkdown(
                                     code: _mdLang ?? note.langCode,
-                                    text: decodeHtmlEntities(note.markdown))),
+                                    text: note.fromUser
+                                        ? note.markdown
+                                        : decodeHtmlEntities(note.markdown))),
                             AiBubbleActions(
                                 text: note.markdown, sourceLang: _mdLang),
                           ],

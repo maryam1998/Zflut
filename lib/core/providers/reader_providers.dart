@@ -156,6 +156,26 @@ class GrammarNotesNotifier extends StateNotifier<List<GrammarNote>> {
     _set([note, ...state]);
   }
 
+  /// متنِ واردشده توسطِ کاربر؛ همان متن در همان زبان دوباره ذخیره نمی‌شود.
+  bool importNote(GrammarNote note) {
+    String key(String s) => s.replaceAll(RegExp(r'\s+'), ' ').trim();
+    final k = key(note.markdown);
+    if (state.any((n) => n.langCode == note.langCode && key(n.markdown) == k)) {
+      return false;
+    }
+    _set([note, ...state]);
+    return true;
+  }
+
+  void editNote(String id, {required String title, required String markdown}) =>
+      _set([
+        for (final n in state)
+          n.id == id
+              ? n.copyWith(
+                  title: title, markdown: markdown, updatedAt: DateTime.now())
+              : n,
+      ]);
+
   void removeNote(String id) => _set(state.where((n) => n.id != id).toList());
 
   void setTopic(String id, String topic) => _set([

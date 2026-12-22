@@ -172,7 +172,8 @@ String grammarCardKey(GrammarNote n) => _keyCache[n] ??= _computeCardKey(n);
 
 String _computeCardKey(GrammarNote n) {
   if (n.topic.isNotEmpty) return n.topic;
-  final word = n.word.trim();
+  // متنِ واردشده لغت ندارد؛ موضوع از روی عنوان تشخیص داده می‌شود
+  final word = (n.word.trim().isEmpty && n.fromUser ? n.title : n.word).trim();
   if (word.isEmpty) return 'correction';
   final lang = n.langCode.split(RegExp('[-_]')).first;
   final norm = _norm(word);

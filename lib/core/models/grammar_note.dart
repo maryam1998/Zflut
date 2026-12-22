@@ -38,6 +38,14 @@ class GrammarNote {
   /// سطحِ CEFR (فقط برای نکته‌هایی که از «گرامرهای جامعه» ذخیره شده‌اند؛ خالی = نامشخص)
   final String level;
 
+  /// عنوانِ دلخواه (خالی = از روی لغت/جمله)
+  final String title;
+
+  /// منبع: خالی = تولیدشده با اپ، 'user' = واردشده توسط کاربر
+  final String source;
+
+  bool get fromUser => source == 'user';
+
   /// آخرین زمانِ افزوده/ویرایش — برای چیدنِ جدیدترین‌ها بالا
   DateTime get lastChange =>
       (updatedAt != null && updatedAt!.isAfter(savedAt)) ? updatedAt! : savedAt;
@@ -53,24 +61,30 @@ class GrammarNote {
     this.topic = '',
     this.updatedAt,
     this.level = '',
+    this.title = '',
+    this.source = '',
   });
 
   GrammarNote copyWith({
     List<GrammarThreadItem>? thread,
     String? topic,
     DateTime? updatedAt,
+    String? title,
+    String? markdown,
   }) =>
       GrammarNote(
         id: id,
         word: word,
         sentence: sentence,
-        markdown: markdown,
+        markdown: markdown ?? this.markdown,
         langCode: langCode,
         savedAt: savedAt,
         thread: thread ?? this.thread,
         topic: topic ?? this.topic,
         updatedAt: updatedAt ?? this.updatedAt,
         level: level,
+        title: title ?? this.title,
+        source: source,
       );
 
   Map<String, dynamic> toJson() => {
@@ -84,6 +98,8 @@ class GrammarNote {
         if (topic.isNotEmpty) 'topic': topic,
         if (updatedAt != null) 'updatedAt': updatedAt!.toIso8601String(),
         if (level.isNotEmpty) 'level': level,
+        if (title.isNotEmpty) 'title': title,
+        if (source.isNotEmpty) 'source': source,
       };
 
   factory GrammarNote.fromJson(Map<String, dynamic> json) => GrammarNote(
@@ -96,6 +112,8 @@ class GrammarNote {
         topic: (json['topic'] ?? '').toString(),
         updatedAt: DateTime.tryParse((json['updatedAt'] ?? '').toString()),
         level: (json['level'] ?? '').toString(),
+        title: (json['title'] ?? '').toString(),
+        source: (json['source'] ?? '').toString(),
         thread: (json['thread'] is List)
             ? (json['thread'] as List)
                 .whereType<Map>()
