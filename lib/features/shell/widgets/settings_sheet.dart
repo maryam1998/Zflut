@@ -1247,26 +1247,6 @@ class _FloatingBubbleSectionState
         'original': L.settings_display_original_only,
       };
 
-  /// رنگ‌های روشن را تیره می‌کند تا متن سفیدِ حباب خوانا بماند (مثل Hope).
-  String _ensureDark(String hex) {
-    try {
-      var r = int.parse(hex.substring(1, 3), radix: 16);
-      var g = int.parse(hex.substring(3, 5), radix: 16);
-      var b = int.parse(hex.substring(5, 7), radix: 16);
-      final lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-      if (lum > 0.42) {
-        final k = 0.42 / lum;
-        r = (r * k).round();
-        g = (g * k).round();
-        b = (b * k).round();
-      }
-      String h(int x) => x.toRadixString(16).padLeft(2, '0');
-      return '#${h(r)}${h(g)}${h(b)}'.toUpperCase();
-    } catch (_) {
-      return _defaultColor;
-    }
-  }
-
   void _toast(String msg) {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
@@ -1279,7 +1259,7 @@ class _FloatingBubbleSectionState
       LinLearnBridge.setBubbleOptions(panelColor: _color, displayMode: _disp);
 
   void _setColor(String hex) {
-    final v = _ensureDark(hex);
+    final v = hex.toUpperCase();
     setState(() => _color = v);
     _save(_kColorKey, v);
     _pushOptions();

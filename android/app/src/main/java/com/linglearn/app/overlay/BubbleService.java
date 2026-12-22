@@ -1782,6 +1782,7 @@ public class BubbleService extends Service {
         bg.setStroke(dp(1), Color.parseColor("#40FFFFFF"));
         panel.setBackground(bg);
         panelBgDrawable = bg;
+        PanelContrast.watch(panel, this::panelRgb);
         applyPanelAlpha();
 
         gripTop = makeGrip(false);

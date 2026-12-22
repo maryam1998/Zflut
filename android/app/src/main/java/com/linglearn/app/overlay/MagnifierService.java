@@ -1966,6 +1966,7 @@ public class MagnifierService extends Service {
         popupBg.setCornerRadius(dp(16));
         popupBg.setStroke(dp(1), COLOR_GOLD);
         popup.setBackground(popupBg);
+        PanelContrast.watch(popup, this::panelRgb);
         applyPopupAlpha();
         popup.setPadding(dp(12), dp(4), dp(10), dp(12));
         popup.setClipToPadding(false);               // نوارِ دستگیره تا لبه‌ها (بیرون از padding) کشیده می‌شود
@@ -2180,6 +2181,7 @@ public class MagnifierService extends Service {
         bg.setColor(0xF2000000 | panelRgb());
         bg.setStroke(dp(1), Color.parseColor("#66C9A227"));
         composeBox.setBackground(bg);
+        PanelContrast.watch(composeBox, this::panelRgb);
 
         LinearLayout top = new LinearLayout(this);
         top.setOrientation(LinearLayout.HORIZONTAL);
