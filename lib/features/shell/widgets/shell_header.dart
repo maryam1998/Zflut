@@ -94,8 +94,8 @@ class ShellHeader extends StatelessWidget {
             activeTabKey: activeTab,
             onTabSelected: (tab) => context.go(routeOf(tab)),
           ),
-        // ⭐ روی همه‌ی تب‌ها (جز «اشتراکی» که خودش فهرستِ کامل است)
-        if (showSuggestions && loc != '/community')
+        // ⭐ فقط در تبِ «دروس»
+        if (showSuggestions && loc == '/conversations')
           const Padding(
             padding: EdgeInsets.fromLTRB(12, 8, 12, 4),
             child: HomeSuggestions(),
