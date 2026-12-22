@@ -259,10 +259,24 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
             for (final code in langs)
               chip(langDisplayName(context, code), _fLang == code,
                   () => _fLang = _fLang == code ? null : code),
-            chip(ct(context, 'واردشده توسط کاربر', 'Added by you'), _fUser == true,
-                () => _fUser = _fUser == true ? null : true),
-            chip(ct(context, 'تولیدشده با ALL LING ONE', 'Made with ALL LING ONE'),
-                _fUser == false, () => _fUser = _fUser == false ? null : false),
+            _SourceIcon(
+              asset: 'assets/icons/story_import.png',
+              tooltip: ct(context, 'واردشده توسط کاربر', 'Added by you'),
+              active: _fUser == true,
+              onTap: () => setState(() {
+                _fUser = _fUser == true ? null : true;
+                _shownCards = _kCardPage;
+              }),
+            ),
+            _SourceIcon(
+              asset: 'assets/icons/logo_mark.png',
+              tooltip: ct(context, 'تولیدشده با ALL LING ONE', 'Made with ALL LING ONE'),
+              active: _fUser == false,
+              onTap: () => setState(() {
+                _fUser = _fUser == false ? null : false;
+                _shownCards = _kCardPage;
+              }),
+            ),
           ],
         ),
       ],
@@ -1059,18 +1073,22 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
                     Expanded(
                       child: Align(
                         alignment: AlignmentDirectional.centerStart,
-                        child: GrammarBadge(
-                          icon: note.fromUser
-                              ? Icons.person_outline_rounded
-                              : Icons.auto_awesome,
-                          label: note.id.startsWith('cm:')
-                              ? ct(context, 'از کاربران', 'From the community')
-                              : note.fromUser
-                                  ? ct(context, 'واردشده توسط کاربر',
-                                      'Added by you')
-                                  : ct(context, 'تولیدشده با ALL LING ONE',
-                                      'Made with ALL LING ONE'),
-                        ),
+                        child: note.id.startsWith('cm:')
+                            ? GrammarBadge(
+                                icon: Icons.people_outline_rounded,
+                                label: ct(context, 'از کاربران',
+                                    'From the community'),
+                              )
+                            : _SourceIcon(
+                                asset: note.fromUser
+                                    ? 'assets/icons/story_import.png'
+                                    : 'assets/icons/logo_mark.png',
+                                tooltip: note.fromUser
+                                    ? ct(context, 'واردشده توسط کاربر',
+                                        'Added by you')
+                                    : ct(context, 'تولیدشده با ALL LING ONE',
+                                        'Made with ALL LING ONE'),
+                              ),
                       ),
                     ),
                     const SizedBox(width: 6),
@@ -1617,5 +1635,46 @@ class _TurnAnswerState extends State<_TurnAnswer> {
       );
     }
     return _cache!;
+  }
+}
+
+/// آیکونِ منبعِ گرامر (به‌جای متنِ بلند)؛ با onTap نقشِ فیلتر دارد.
+class _SourceIcon extends StatelessWidget {
+  final String asset;
+  final String tooltip;
+  final bool active;
+  final VoidCallback? onTap;
+  const _SourceIcon({
+    required this.asset,
+    required this.tooltip,
+    this.active = false,
+    this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.appColors;
+    final size = onTap == null ? 26.0 : 34.0;
+    final icon = Semantics(
+      label: tooltip,
+      button: onTap != null,
+      child: Container(
+        width: size,
+        height: size,
+        padding: const EdgeInsets.all(2),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(10),
+          border: onTap == null
+              ? null
+              : Border.all(
+                  color: active ? c.gold : c.cardBorder,
+                  width: active ? 2 : 1),
+        ),
+        child: Image.asset(asset, fit: BoxFit.contain),
+      ),
+    );
+    if (onTap == null) return icon;
+    return GestureDetector(onTap: onTap, child: icon);
   }
 }

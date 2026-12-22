@@ -27,15 +27,17 @@ class GrammarEntryCards extends StatelessWidget {
         const SizedBox(height: 10),
         IntrinsicHeight(
           child: Row(
+            // «افزودن از داخل اپ» در همه‌ی زبان‌ها سمتِ راست
+            textDirection: TextDirection.rtl,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Expanded(
                 child: _EntryCard(
-                  icon: Icons.auto_awesome,
-                  title: ct(context, 'تحلیل گرامر با AI اپ', 'Analyze with app AI'),
-                  subtitle: ct(context, 'نوشتن یا پرسیدنِ سؤالِ گرامری',
-                      'Write or ask a grammar question'),
-                  onTap: onAskAi,
+                  icon: Icons.text_fields_rounded,
+                  title: ct(context, 'افزودن از داخل اپ', 'Add from the app'),
+                  subtitle: ct(context, 'انتخابِ جمله از درس‌ها و محتوا',
+                      'Pick a sentence from lessons'),
+                  onTap: onFromApp,
                 ),
               ),
               const SizedBox(width: 8),
@@ -45,18 +47,17 @@ class GrammarEntryCards extends StatelessWidget {
                   title: ct(context, 'وارد کردن متن آماده', 'Paste ready text'),
                   subtitle: ct(context, 'ذخیره‌ی متنِ خودت، بدون نیاز به اینترنت',
                       'Save your own text, works offline'),
-                  highlight: true,
                   onTap: onPaste,
                 ),
               ),
               const SizedBox(width: 8),
               Expanded(
                 child: _EntryCard(
-                  icon: Icons.text_fields_rounded,
-                  title: ct(context, 'افزودن از داخل اپ', 'Add from the app'),
-                  subtitle: ct(context, 'انتخابِ جمله از درس‌ها و محتوا',
-                      'Pick a sentence from lessons'),
-                  onTap: onFromApp,
+                  icon: Icons.auto_awesome,
+                  title: ct(context, 'تحلیل گرامر با AI اپ', 'Analyze with app AI'),
+                  subtitle: ct(context, 'نوشتن یا پرسیدنِ سؤالِ گرامری',
+                      'Write or ask a grammar question'),
+                  onTap: onAskAi,
                 ),
               ),
             ],
