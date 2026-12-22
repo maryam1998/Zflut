@@ -88,7 +88,7 @@
             android:name=".overlay.ProcessTextActivity"
             android:excludeFromRecents="true"
             android:exported="true"
-            android:label="ترجمه با AllLingOne"
+            android:label="Translate · AllLingOne"
             android:launchMode="singleTask"
             android:noHistory="true"
             android:taskAffinity=""
@@ -166,7 +166,11 @@
         <service
             android:name=".overlay.MagnifierService"
             android:exported="false"
-            android:foregroundServiceType="mediaProjection" />
+            android:foregroundServiceType="mediaProjection|specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Shows a floating translation panel over other apps for text the user selected or copied; the user opens and closes it" />
+        </service>
 
         <service
             android:name=".overlay.BubbleService"

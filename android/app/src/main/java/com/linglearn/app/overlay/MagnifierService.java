@@ -114,6 +114,11 @@ public class MagnifierService extends Service {
 
     static volatile boolean running = false;
 
+    /** ✂️ نمایشِ کادر برای متنِ انتخاب‌شده (بدونِ ذره‌بین و بدونِ مجوزِ ضبطِ صفحه). */
+    static final String ACTION_SHOW_TEXT = "com.linglearn.app.overlay.MAG_SHOW_TEXT";
+    static final String EXTRA_TEXT = "text";
+    static final String EXTRA_SRC = "src";
+
     private static final String PREFS = "bubble_prefs";   // همان فایلِ تنظیماتِ BubbleService
     private static final String CHANNEL_ID = "magnifier_channel";
     private static final int NOTIF_ID = 4720;
@@ -215,6 +220,10 @@ public class MagnifierService extends Service {
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         String action = intent != null ? intent.getAction() : null;
+        if (ACTION_SHOW_TEXT.equals(action)) {
+            showText(intent.getStringExtra(EXTRA_TEXT), intent.getStringExtra(EXTRA_SRC));
+            return START_NOT_STICKY;
+        }
         if (ACTION_STOP.equals(action) || !ACTION_START.equals(action)) {
             stopSelf();
             return START_NOT_STICKY;
@@ -262,6 +271,38 @@ public class MagnifierService extends Service {
         return START_NOT_STICKY;
     }
 
+    private void showText(String text, String src) {
+        if (!running) {                                          // فقط کادر: سرویس بدونِ ضبطِ صفحه
+            try {
+                if (Build.VERSION.SDK_INT >= 34) {
+                    startForeground(NOTIF_ID, buildNotification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
+                } else {
+                    startForeground(NOTIF_ID, buildNotification());
+                }
+            } catch (Exception e) {
+                Log.w(TAG, "panel-only start failed", e);
+                stopSelf();
+                return;
+            }
+            wm = (WindowManager) getSystemService(WINDOW_SERVICE);
+            DisplayMetrics dm = realMetrics();
+            capW = dm.widthPixels; capH = dm.heightPixels; dpiVal = dm.densityDpi;
+            createCloseTarget();
+        }
+        if (text == null || text.trim().isEmpty() || src == null) { stopIfIdle(); return; }
+        closeCompose();
+        ArrayList<String[]> wait = new ArrayList<>();
+        for (String t : targets(src)) wait.add(new String[]{t, "\u2026"});
+        RectF anchor = new RectF(capW / 2f - 1, capH * 0.18f, capW / 2f + 1, capH * 0.18f);
+        showSelection(anchor, null, text, src, wait);
+        retranslateAll();
+    }
+
+    /** حالتِ «فقط کادر»: وقتی کادر و نوشتن هر دو بسته شدند، سرویس خاموش شود. */
+    private void stopIfIdle() {
+        main.post(() -> { if (!running && popup == null && composeBox == null) stopSelf(); });
+    }
+
     @Override
     public void onDestroy() {
         running = false;
@@ -293,7 +334,11 @@ public class MagnifierService extends Service {
     @Override
     public void onConfigurationChanged(Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
-        if (vd == null) return;
+        if (vd == null) {
+            DisplayMetrics m = realMetrics();
+            capW = m.widthPixels; capH = m.heightPixels;
+            return;
+        }
         try {
             DisplayMetrics dm = realMetrics();
             if (dm.widthPixels == capW && dm.heightPixels == capH) return;
@@ -473,6 +518,8 @@ public class MagnifierService extends Service {
         docked = true;
         lens.setOnTouchListener(new View.OnTouchListener() {
             float dx, dy, startX, startY; boolean moved; boolean wasDocked;
+            boolean held;
+            final Runnable hold = () -> { held = true; translateCopied(); };
             @Override public boolean onTouch(View v, MotionEvent e) {
                 switch (e.getActionMasked()) {
                     case MotionEvent.ACTION_DOWN:
@@ -481,11 +528,15 @@ public class MagnifierService extends Service {
                         startX = e.getRawX(); startY = e.getRawY();
                         dx = lensLp.x - startX; dy = lensLp.y - startY;
                         moved = false; wasDocked = docked;
+                        held = false;
+                        main.postDelayed(hold, ViewConfiguration.getLongPressTimeout());
                         extendMode = false; extendAnchor = null; dwellRect = null;
                         lens.setAlpha(1f);
                         return true;
                     case MotionEvent.ACTION_MOVE:
+                        if (held) return true;
                         if (!moved && Math.hypot(e.getRawX() - startX, e.getRawY() - startY) > dp(8)) {
+                            main.removeCallbacks(hold);
                             moved = true;
                             docked = false;
                             setLensMode(true);
@@ -502,6 +553,8 @@ public class MagnifierService extends Service {
                         return true;
                     case MotionEvent.ACTION_UP:
                     case MotionEvent.ACTION_CANCEL:
+                        main.removeCallbacks(hold);
+                        if (held) { scheduleDock(600); return true; }
                         boolean up = e.getActionMasked() == MotionEvent.ACTION_UP;
                         boolean onX = overTarget;
                         hideCloseTarget();
@@ -531,6 +584,19 @@ public class MagnifierService extends Service {
             }
         });
         wm.addView(lens, lensLp);
+    }
+
+    /** نگه‌داشتنِ ذره‌بین: متنِ کپی‌شده (مثلاً از تلگرام) در کادر ترجمه شود. */
+    private void translateCopied() {
+        if (lens != null) lens.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+        try {
+            ProcessTextActivity.clipboardAskedAt = android.os.SystemClock.elapsedRealtime();
+            startActivity(new Intent(this, ProcessTextActivity.class)
+                    .setAction(ProcessTextActivity.ACTION_CLIPBOARD)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        } catch (Throwable e) {
+            toast(msg("باز نشد", "Could not open"));
+        }
     }
 
     private void setLensMode(boolean on) {
@@ -579,6 +645,7 @@ public class MagnifierService extends Service {
 
     // ✕ی خروج: یک بار (نامرئی) قبل از ذره‌بین ساخته می‌شود تا زیرِ آن بماند؛ هنگامِ کشیدن ظاهر می‌شود.
     private void createCloseTarget() {
+        if (closeView != null) return;
         int sz = dp(84);
         closeView = new CloseTargetView(this);
         WindowManager.LayoutParams lp = closeLp = new WindowManager.LayoutParams(sz, sz,
@@ -1534,6 +1601,7 @@ public class MagnifierService extends Service {
         langRow = null; fontRow = null; tvLangPill = null; tvFontBtn = null; opacityBar = null; bodyScroll = null;
         langChips.clear(); appFontChips.clear(); readChips = null;
         cardTerm = null; termSpeak = null; wordTerm = null; wordSpeak = null; tvRepeat = null; popupBg = null;
+        stopIfIdle();
     }
 
     private void showSelection(RectF box, ArrayList<ElemInfo> elems, String orig, String src, List<String[]> results) {
@@ -1548,6 +1616,7 @@ public class MagnifierService extends Service {
 
         // پنجره‌ی هایلایت: فقط به‌اندازه‌ی متن، تا بقیه‌ی صفحه لمس‌پذیر بماند
         int pad = dp(6);
+        if (elems != null) {                       // متنِ انتخاب‌شده هایلایتی روی صفحه ندارد
         selView = new SelView(this, elems, (int) box.left - pad, (int) box.top - pad);
         selLp = new WindowManager.LayoutParams(
                 (int) box.width() + 2 * pad, (int) box.height() + 2 * pad,
@@ -1559,6 +1628,7 @@ public class MagnifierService extends Service {
         selLp.x = (int) box.left - pad;
         selLp.y = (int) box.top - pad;
         try { wm.addView(selView, selLp); } catch (Exception ex) { selView = null; }
+        }
 
         popupFree = false;
         buildPopup();
@@ -1576,7 +1646,7 @@ public class MagnifierService extends Service {
         } catch (Exception ex) { popup = null; }
         bringLensToFront();
         armPopupTimer();
-        startWholeReview(results);
+        if (elems != null) startWholeReview(results);
         // کادرِ «ذخیره برای داستان بعدی / گرامر / لایتنر» فقط وقتی باز می‌شود که کاربر روی لغت یا محدوده بزند (یا 📄)
     }
 
@@ -2212,6 +2282,7 @@ public class MagnifierService extends Service {
         }
         composeBox = null; composeInput = null; composeOut = null; composeLang = null;
         composeMain = null; composeExtra = null;
+        stopIfIdle();
     }
 
     private void paintComposeLang() {
@@ -2256,8 +2327,12 @@ public class MagnifierService extends Service {
             if (det == null) det = LangDetect.detect(text);
             final String from = det == null || det.isEmpty() ? "auto" : det;
             // زبانِ ذره‌بین (داخلِ کادر) + بقیه‌ی زبان‌های انتخابی؛ هر زبان فقط یک بار، زبانِ تایپ‌شده هیچ‌وقت
+            String primary = to;
+            if (primary.equals(from)) {
+                for (String t : picked) if (!t.equals(from)) { primary = t; break; }
+            }
             final ArrayList<String> want = new ArrayList<>();
-            want.add(to);
+            want.add(primary);
             for (String t : picked) if (!want.contains(t) && !t.equals(from)) want.add(t);
             final ArrayList<String> ask = new ArrayList<>(want);
             ask.remove(from);

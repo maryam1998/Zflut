@@ -13,6 +13,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.provider.Settings;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -54,6 +55,11 @@ public class ProcessTextActivity extends Activity {
             .readTimeout(12, TimeUnit.SECONDS)
             .build();
 
+    static final String ACTION_CLIPBOARD = "com.linglearn.app.overlay.TRANSLATE_CLIPBOARD";
+    /** فقط ذره‌بینِ خودِ برنامه این را می‌گذارد؛ برنامه‌ی دیگری نمی‌تواند خواندنِ کلیپ‌بورد را راه بیندازد. */
+    static volatile long clipboardAskedAt = 0;
+    private boolean waitingClipboard = false;
+
     private String ui = "en";
     private String text = "", src = "en";
     private String firstTr = "", firstTrLang = "fa";
@@ -67,8 +73,35 @@ public class ProcessTextActivity extends Activity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         ui = NativeI18n.lang(this);
-        CharSequence cs = getIntent() == null ? null
-                : getIntent().getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT);
+        if (getIntent() != null && ACTION_CLIPBOARD.equals(getIntent().getAction())) {
+            boolean ours = clipboardAskedAt != 0
+                    && android.os.SystemClock.elapsedRealtime() - clipboardAskedAt < 5000;
+            clipboardAskedAt = 0;
+            if (ours) waitingClipboard = true;                 // کلیپ‌بورد فقط بعد از گرفتنِ فوکوس خوانده می‌شود
+            else finish();
+            return;
+        }
+        open(getIntent() == null ? null : getIntent().getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT));
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (!hasFocus || !waitingClipboard) return;
+        waitingClipboard = false;
+        CharSequence cs = null;
+        try {
+            ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+            ClipData c = cm == null ? null : cm.getPrimaryClip();
+            if (c != null && c.getItemCount() > 0) cs = c.getItemAt(0).coerceToText(this);
+        } catch (Throwable ignored) { }
+        if (cs == null || cs.toString().trim().isEmpty()) {
+            Toast.makeText(this, L("اول متن را کپی کن", "Copy some text first"), Toast.LENGTH_SHORT).show();
+        }
+        open(cs);
+    }
+
+    private void open(CharSequence cs) {
         String t = cs == null ? "" : cs.toString().replaceAll("\\s+", " ").trim();
         if (t.isEmpty()) { finish(); return; }
         if (t.length() > MAX_CHARS) t = t.substring(0, MAX_CHARS);
@@ -78,9 +111,27 @@ public class ProcessTextActivity extends Activity {
         String saved = sp.getString("source", "en");
         if (saved == null || saved.isEmpty() || "auto".equals(saved)) saved = "en";
         src = detectSource(text, saved);
+        if (openPanel()) { finish(); return; }
+        // مجوزِ «نمایش روی برنامه‌ها» نیست → همان پنجره‌ی ساده‌ی قبلی
         final List<String> targets = targets(sp, src);
         buildDialog(targets);
         translateAll(targets);
+    }
+
+    /** همان کادرِ ذره‌بین، با همه‌ی امکاناتش (از جمله ➕). */
+    private boolean openPanel() {
+        if (!Settings.canDrawOverlays(this)) return false;
+        try {
+            Intent i = new Intent(this, MagnifierService.class)
+                    .setAction(MagnifierService.ACTION_SHOW_TEXT)
+                    .putExtra(MagnifierService.EXTRA_TEXT, text)
+                    .putExtra(MagnifierService.EXTRA_SRC, src);
+            if (MagnifierService.running) startService(i);
+            else startForegroundService(i);
+            return true;
+        } catch (Throwable e) {
+            return false;
+        }
     }
 
     private static String detectSource(String t, String saved) {
