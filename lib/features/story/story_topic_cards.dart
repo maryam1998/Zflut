@@ -215,6 +215,8 @@ class TopicCardGrid extends ConsumerWidget {
         }
         return order(a).compareTo(order(b));
       });
+    // 📏 «اندازه‌ی کارت‌های موضوعی» روی شبکه‌ی سه‌تاییِ ذخیره‌شده‌ها
+    final gridScale = scope == 'story' ? topicCardScaleOf(ref) : 1.0;
     final hasAll = onOpenAll != null && keys.isNotEmpty;
     if (hasAll) keys.insert(0, kTopicAllKey);
     final allItems = hasAll
@@ -247,11 +249,11 @@ class TopicCardGrid extends ConsumerWidget {
                   mainAxisSpacing: 10,
                   mainAxisExtent: kTopicRowExtent * topicCardScaleOf(ref),
                 )
-              : const SliverGridDelegateWithFixedCrossAxisCount(
+              : SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 3,
                   crossAxisSpacing: 10,
                   mainAxisSpacing: 10,
-                  childAspectRatio: 0.58,
+                  childAspectRatio: 0.58 / gridScale,
                 ),
           itemCount: keys.length,
           itemBuilder: (_, i) {
@@ -335,7 +337,7 @@ class TopicCardGrid extends ConsumerWidget {
                 onTap: () => isAll ? onOpenAll!() : onOpen(k),
               );
             }
-            return GestureDetector(
+            final card = GestureDetector(
               onTap: () => isAll ? onOpenAll!() : onOpen(k),
               child: Stack(
                 children: [
@@ -427,6 +429,18 @@ class TopicCardGrid extends ConsumerWidget {
                   ),
                   if (tick != null) Positioned(top: 4, right: 4, child: tick),
                 ],
+              ),
+            );
+            if (gridScale == 1.0) return card;
+            // کلِ کارت (تصویر، متن، تیک) به یک نسبت بزرگ/کوچک می‌شود
+            return LayoutBuilder(
+              builder: (_, box) => FittedBox(
+                fit: BoxFit.fill,
+                child: SizedBox(
+                  width: box.maxWidth / gridScale,
+                  height: box.maxHeight / gridScale,
+                  child: card,
+                ),
               ),
             );
           },
