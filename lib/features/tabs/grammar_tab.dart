@@ -211,13 +211,9 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
         onFromApp: _showFromAppHelp,
       ),
       Row(
+        // دکمه‌ی نمای کارتی در همه‌ی زبان‌ها سمتِ راست
+        textDirection: TextDirection.rtl,
         children: [
-          Text(ct(context, 'گرامرهای من', 'My grammar'),
-              style: TextStyle(
-                  color: c.ink, fontSize: 16, fontWeight: FontWeight.w800)),
-          const SizedBox(width: 8),
-          GrammarBadge(label: '${notes.length}'),
-          const Spacer(),
           if (notes.isNotEmpty)
             HopeTextAction(
               icon: _byCategory ? Icons.view_list_rounded : Icons.grid_view_rounded,
@@ -227,6 +223,12 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
               color: c.teal,
               onTap: _toggleCategory,
             ),
+          const Spacer(),
+          GrammarBadge(label: '${notes.length}'),
+          const SizedBox(width: 8),
+          Text(ct(context, 'گرامرهای من', 'My grammar'),
+              style: TextStyle(
+                  color: c.ink, fontSize: 16, fontWeight: FontWeight.w800)),
         ],
       ),
       if (!_byCategory && notes.isNotEmpty) ...[
@@ -621,7 +623,7 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
           ),
         if (showList && listed.isNotEmpty && !_selectMode)
           Align(
-            alignment: AlignmentDirectional.centerEnd,
+            alignment: Alignment.centerRight,
             child: HopeTextAction(
               icon: Icons.checklist_rounded,
               img: 'select_delete',

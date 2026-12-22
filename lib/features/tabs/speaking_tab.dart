@@ -1115,7 +1115,7 @@ class _HistoryListState extends ConsumerState<_HistoryList> {
               ),
             if (topic != null && !_selectMode)
               Align(
-                alignment: AlignmentDirectional.centerEnd,
+                alignment: Alignment.centerRight,
                 child: HopeTextAction(
                   icon: Icons.checklist_rounded,
                   label: context.l10n.grammar_select_delete,
@@ -3961,9 +3961,12 @@ Now respond to: "$sentence"
           if ((hasReal && !_selectMode && !_loading && !_practiceMode) ||
               (!_embedded && !_callMode) ||
               (!_embedded && _messages.isNotEmpty))
-            Padding(
+            Container(
+              width: double.infinity,
               padding: EdgeInsets.only(top: _embedded ? 0 : 10),
               child: Wrap(
+                // چیپ‌ها از سمتِ راست
+                textDirection: TextDirection.rtl,
                 spacing: 8,
                 runSpacing: 8,
                 children: [
