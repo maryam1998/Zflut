@@ -29,6 +29,7 @@ import '../../core/neural/neural_dates.dart'
     show faDigits, gregorianToJalali, kPersianMonths, kPersianMonthsLatin;
 import '../../core/providers/app_prefs_provider.dart';
 import '_hope_panel.dart';
+import '../grammar/widgets/grammar_ask.dart';
 import '../grammar/widgets/grammar_home.dart';
 import '../../core/router/back_handlers.dart';
 import '../story/story_topic.dart' show StoryCardInfo;
@@ -139,6 +140,22 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
         : ct(context, 'این متن قبلاً ذخیره شده است.', 'This text is already saved.'));
   }
 
+  Future<void> _askAi() async {
+    final targets = ref.read(languageSelectionProvider).targets;
+    final id = await showGrammarAsk(context,
+        langCode: _fLang ?? (targets.isEmpty ? 'en' : targets.first));
+    if (id == null || !mounted) return;
+    _search.clear();
+    setState(() {
+      _byCategory = false;
+      _lang = null;
+      _topic = null;
+      _fLang = null;
+      _fUser = null;
+      _expanded = id;
+    });
+  }
+
   Future<void> _editNote(GrammarNote n) async {
     final d = await showGrammarEditor(context,
         title: _noteTitle(context, n),
@@ -189,8 +206,7 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
         borderSide: BorderSide(color: col));
     return [
       GrammarEntryCards(
-        onAskAi: () => _snack(ct(context, 'این بخش در مرحله‌ی بعد فعال می‌شود.',
-            'Coming in the next step.')),
+        onAskAi: _askAi,
         onPaste: _pasteNew,
         onFromApp: _showFromAppHelp,
       ),

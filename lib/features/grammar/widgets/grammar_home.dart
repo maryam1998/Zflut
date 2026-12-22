@@ -35,7 +35,6 @@ class GrammarEntryCards extends StatelessWidget {
                   title: ct(context, 'تحلیل گرامر با AI اپ', 'Analyze with app AI'),
                   subtitle: ct(context, 'نوشتن یا پرسیدنِ سؤالِ گرامری',
                       'Write or ask a grammar question'),
-                  badge: ct(context, 'به‌زودی', 'Soon'),
                   onTap: onAskAi,
                 ),
               ),
