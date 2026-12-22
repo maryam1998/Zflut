@@ -1,0 +1,9 @@
+<!-- Supabase → Authentication → Email Templates → Reset Password  (Subject: Reset your AllLingOne password) -->
+<!-- لینک به صفحه‌ی /reset-password روی Worker می‌رود و token_hash + type=recovery را همراه دارد؛ صفحه با verifyOtp تأیید و با updateUser رمز را عوض می‌کند. -->
+<!-- آدرسِ Worker عمداً ثابت است تا به Site URL / Redirect URLs وابسته نباشد. از ConfirmationURL استفاده نکنید (در PKCE از مرورگر قابلِ تأیید نیست). -->
+<div dir="ltr" style="font-family:Arial,Helvetica,sans-serif;max-width:420px;margin:auto;padding:24px;background:#f5efdc;border-radius:16px;color:#0f3d2e;text-align:center">
+  <h2 style="margin:0 0 8px">AllLingOne</h2>
+  <p style="margin:0 0 16px">We received a request to reset your password. Tap the button below to choose a new one:</p>
+  <p style="margin:0 0 16px"><a href="https://phrasebook-api.phrasebookapp.workers.dev/reset-password?token_hash={{ .TokenHash }}&amp;type=recovery" style="display:inline-block;background:#0f3d2e;color:#ffffff;text-decoration:none;font-weight:700;padding:14px 28px;border-radius:12px">Reset password</a></p>
+  <p style="font-size:13px;margin:0;color:#555">This link expires shortly and can only be used once. If you didn't request it, you can safely ignore this email — your password won't change.</p>
+</div>
