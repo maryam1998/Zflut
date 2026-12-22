@@ -1,9 +1,55 @@
-<!-- Supabase → Authentication → Email Templates → Reset Password  (Subject: Reset your AllLingOne password) -->
-<!-- لینک به صفحه‌ی /reset-password روی Worker می‌رود و token_hash + type=recovery را همراه دارد؛ صفحه با verifyOtp تأیید و با updateUser رمز را عوض می‌کند. -->
-<!-- آدرسِ Worker عمداً ثابت است تا به Site URL / Redirect URLs وابسته نباشد. از ConfirmationURL استفاده نکنید (در PKCE از مرورگر قابلِ تأیید نیست). -->
-<div dir="ltr" style="font-family:Arial,Helvetica,sans-serif;max-width:420px;margin:auto;padding:24px;background:#f5efdc;border-radius:16px;color:#0f3d2e;text-align:center">
-  <h2 style="margin:0 0 8px">AllLingOne</h2>
-  <p style="margin:0 0 16px">We received a request to reset your password. Tap the button below to choose a new one:</p>
-  <p style="margin:0 0 16px"><a href="https://phrasebook-api.phrasebookapp.workers.dev/reset-password?token_hash={{ .TokenHash }}&amp;type=recovery" style="display:inline-block;background:#0f3d2e;color:#ffffff;text-decoration:none;font-weight:700;padding:14px 28px;border-radius:12px">Reset password</a></p>
-  <p style="font-size:13px;margin:0;color:#555">This link expires shortly and can only be used once. If you didn't request it, you can safely ignore this email — your password won't change.</p>
-</div>
+# مدل‌های OCR: تست، تأییدِ SHA-256، سنجشِ CER و انتشار در Release «ocr-models-v1»
+name: OCR models
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/ocr-models.yml"
+      - "scripts/ocr/**"
+      - "android/app/src/main/java/com/linglearn/app/overlay/ocr/**"
+
+permissions:
+  contents: write
+
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile (same OCR code as the app) and unit tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-core fonts-noto-cjk libfribidi0 time
+          pip install pillow==11.3.0
+          curl -fsSL --retry 3 -o ort.jar https://repo1.maven.org/maven2/com/microsoft/onnxruntime/onnxruntime/1.27.0/onnxruntime-1.27.0.jar
+          javac -encoding utf-8 -cp ort.jar -d classes android/app/src/main/java/com/linglearn/app/overlay/ocr/*.java scripts/ocr/*.java
+          java -cp classes:ort.jar UnitTest
+      - name: Download models and verify SHA-256
+        run: java -cp classes:ort.jar E2E fetch models
+      - name: Accuracy (true CER), speed, peak memory
+        run: |
+          python scripts/ocr/render.py images
+          for d in images images/real; do
+            [ -n "$(find $d -maxdepth 1 -name '*.png' -o -maxdepth 1 -iname '*.jp*g')" ] || continue
+            echo "### $d" >> "$GITHUB_STEP_SUMMARY"
+            /usr/bin/time -v -o mem.txt java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -cp classes:ort.jar E2E eval models $d | tee -a "$GITHUB_STEP_SUMMARY"
+            grep "Maximum resident" mem.txt | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+      - name: Publish to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp assets/licenses/paddleocr-apache-2.0.txt models/LICENSE-PaddleOCR.txt
+          gh release view ocr-models-v1 >/dev/null 2>&1 || gh release create ocr-models-v1 --latest=false --target "$GITHUB_SHA" \
+            --title "OCR models v1" --notes "Unmodified official PaddleOCR ONNX models (Apache-2.0). Downloaded by the app; do not delete."
+          gh release upload ocr-models-v1 models/*.onnx models/*.yml models/LICENSE-PaddleOCR.txt --clobber
