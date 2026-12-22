@@ -1,6 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show Supabase;
+
+import '../../features/auth/providers/auth_provider.dart' show authStateProvider;
 
 import '../models/grammar_note.dart';
 import '../models/saved_word.dart';
@@ -18,6 +21,23 @@ import '../translate/translation_service.dart' show looksLikeGuardOutput;
 const String _kSavedKey = 'zflut-saved-story-words-v1';
 const String _kGrammarKey = 'zflut-grammar-notes-v1';
 const String _kLeitnerKey = 'zflut-leitner-words-v1';
+
+/// 👤 شناسه‌ی کاربرِ واردشده (خالی = مهمان / خارج‌شده).
+String _currentUid() {
+  try {
+    return Supabase.instance.client.auth.currentUser?.id ?? '';
+  } catch (_) {
+    return '';
+  }
+}
+
+/// گرامرها برای هر حساب جدا ذخیره می‌شوند؛ کلیدِ بدونِ پسوند = مهمان.
+String _grammarKey(String uid) =>
+    uid.isEmpty ? _kGrammarKey : '$_kGrammarKey::$uid';
+
+/// کلیدِ گرامرِ یک حسابِ دیگر؟ (نباید به ابرِ حسابِ فعلی برود)
+bool isOtherUsersGrammarKey(String k) =>
+    k.startsWith('$_kGrammarKey::') && k != _grammarKey(_currentUid());
 
 /// جوابِ خالی / خروجیِ گارد (مثل «User Safety: safe») جواب حساب نمی‌شود و
 /// هرگز در یادداشت‌های گرامر ذخیره نمی‌شود.
@@ -123,11 +143,30 @@ final savedWordsProvider =
 class GrammarNotesNotifier extends StateNotifier<List<GrammarNote>> {
   final LocalStorage _storage;
 
-  GrammarNotesNotifier(this._storage) : super(_read(_storage));
+  final String _uid;
 
-  static List<GrammarNote> _read(LocalStorage s) {
+  GrammarNotesNotifier(this._storage, [this._uid = ''])
+      : super(_read(_storage, _uid));
+
+  /// یادداشت‌های مهمان/نسخه‌ی قبلی، یک‌بار به اولین حسابِ واردشده منتقل می‌شوند.
+  static void _claimGuestNotes(LocalStorage s, String uid) {
+    if (uid.isEmpty || !s.containsKey(_kGrammarKey)) return;
+    final mine = _readItems(s, _grammarKey(uid));
+    final ids = {for (final m in mine) m['id']};
+    unawaited(s.writeJson(_grammarKey(uid), {
+      'items': [
+        ...mine,
+        for (final m in _readItems(s, _kGrammarKey))
+          if (!ids.contains(m['id'])) m,
+      ],
+    }));
+    unawaited(s.remove(_kGrammarKey));
+  }
+
+  static List<GrammarNote> _read(LocalStorage s, String uid) {
+    _claimGuestNotes(s, uid);
     final out = <GrammarNote>[];
-    for (final m in _readItems(s, _kGrammarKey)) {
+    for (final m in _readItems(s, _grammarKey(uid))) {
       try {
         final n = GrammarNote.fromJson(m);
         // پرسش‌وپاسخ‌های خراب/بی‌جوابِ ذخیره‌شده‌ی قبلی پاک می‌شوند
@@ -141,7 +180,7 @@ class GrammarNotesNotifier extends StateNotifier<List<GrammarNote>> {
   void _set(List<GrammarNote> next) {
     state = next;
     unawaited(_storage.writeJson(
-        _kGrammarKey, {'items': next.map((e) => e.toJson()).toList()}));
+        _grammarKey(_uid), {'items': next.map((e) => e.toJson()).toList()}));
   }
 
   bool hasNote(String word, String langCode) => state.any(
@@ -214,7 +253,11 @@ class GrammarNotesNotifier extends StateNotifier<List<GrammarNote>> {
 
 final grammarNotesProvider =
     StateNotifierProvider<GrammarNotesNotifier, List<GrammarNote>>(
-  (ref) => GrammarNotesNotifier(ref.read(localStorageProvider)),
+  (ref) {
+    // با ورود/خروج/تعویضِ حساب، فهرست دوباره خوانده می‌شود
+    ref.watch(authStateProvider.select((s) => s.valueOrNull?.session?.user.id));
+    return GrammarNotesNotifier(ref.read(localStorageProvider), _currentUid());
+  },
 );
 
 // ───────────────────────── جعبه‌ی لایتنر (ساده) ─────────────────────────

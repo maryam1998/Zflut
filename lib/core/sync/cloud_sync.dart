@@ -22,6 +22,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../bridge/linlearn_bridge.dart';
 import '../constants/supported_languages.dart';
+import '../providers/reader_providers.dart' show isOtherUsersGrammarKey;
 import '../native/native_bridge.dart';
 import '../ai/word_examples.dart' show kWordExamplesKey;
 import '../storage/durable_store.dart';
@@ -44,7 +45,8 @@ const bool _kSyncUserData = true;
 const Set<String> _kAlwaysSyncKeys = {kWordExamplesKey};
 
 bool _shouldSync(String k) =>
-    _kSyncUserData ? _syncable(k) : _kAlwaysSyncKeys.contains(k);
+    !isOtherUsersGrammarKey(k) &&
+    (_kSyncUserData ? _syncable(k) : _kAlwaysSyncKeys.contains(k));
 
 /// مدل‌هایی که در حساب هستند ولی روی این دستگاه دانلود نشده‌اند (برای دیالوگِ بازیابی).
 final missingPacksProvider = StateProvider<List<String>>((ref) => const <String>[]);
