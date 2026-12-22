@@ -28,9 +28,8 @@ android {
         versionName = "1.0.$appVersionCode"
 
         // 🔤 مدل‌های OCR از Release همین ریپو دانلود می‌شوند (GITHUB_REPOSITORY را Actions خودش می‌دهد)
-        val ocrRepo = System.getenv("GITHUB_REPOSITORY") ?: ""
         buildConfigField("String", "OCR_MODEL_BASE",
-            if (ocrRepo.isEmpty()) "\"\"" else "\"https://github.com/$ocrRepo/releases/download/ocr-models-v1/\"")
+            "\"https://github.com/shmra/modow/releases/download/ocr-models-v1/\"")
 
         // 🛒 پلاگین‌های myket_iap و flutter_poolakey در همه‌ی flavorها کامپایل می‌شوند؛
         //    placeholderهای مایکت باید همیشه مقدار داشته باشند (پیش‌فرض = مایکت). bazaar آن‌ها را override می‌کند.
