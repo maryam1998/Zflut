@@ -4154,6 +4154,8 @@ class _StoryTabState extends ConsumerState<StoryTab> {
       else ...[
         if (openTopic != null)
           Row(children: [
+            // 🗂 کارتیِ دوستونه ⇄ ردیفی (همان کلیدِ سراسریِ cardViewProvider)
+            const CardViewToggle(scope: 'story'),
             Expanded(
               child: Align(
             alignment: AlignmentDirectional.centerStart,
@@ -4169,8 +4171,6 @@ class _StoryTabState extends ConsumerState<StoryTab> {
                       : '${storyCardInfo(openTopic).emoji} ${storyCardInfo(openTopic).label(ui)} (${listed.length})'),
             ),
           )),
-            // 🗂 کارتیِ دوستونه ⇄ ردیفی (همان کلیدِ سراسریِ cardViewProvider)
-            const CardViewToggle(scope: 'story'),
           ]),
         // ⚡ هر کارت یک فرزندِ جدا در لیستِ اسکرول است و فقط وقتی روی صفحه می‌آید ساخته
         // می‌شود (قبلاً همه‌ی کارت‌ها یک‌جا در یک Column ساخته می‌شدند → کندی با ۴۰+ متن).

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../app.dart';
 import '../theme/app_theme_colors.dart';
+import 'card_view_toggle.dart';
 
 /// کارتِ بازه‌ی «از # تا #» + نوار پیشرفتِ خوانده‌شده + دکمه‌های
 /// «علامت‌گذاری همه / پاک‌کردن» — پورتِ RangeSliderFilter.jsx در Hope.
@@ -284,11 +285,14 @@ class _RangeCardState extends State<RangeCard> {
           spacing: 8,
           runSpacing: 8,
           children: [
+            // 🗂 انتخابِ نمای کارت‌ها اولین دکمه (سمتِ راست)
+            if (w.extraAction is CardViewToggle) w.extraAction!,
             actionBtn(L.dialogs_mark_range_read, w.onMarkRead,
                 const Color(0xFFEAF4F1), const Color(0xFFCFE6DF)),
             actionBtn(L.dialogs_clear_range, w.onClear, c.paper,
                 c.cardBorder),
-            if (w.extraAction != null) w.extraAction!,
+            if (w.extraAction != null && w.extraAction is! CardViewToggle)
+              w.extraAction!,
           ],
         ),
       ],

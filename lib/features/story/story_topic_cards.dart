@@ -225,7 +225,7 @@ class TopicCardGrid extends ConsumerWidget {
       children: [
         if (toolbar == null)
           Align(
-            alignment: AlignmentDirectional.centerEnd,
+            alignment: AlignmentDirectional.centerStart,
             child: CardViewToggle(scope: scope),
           )
         else

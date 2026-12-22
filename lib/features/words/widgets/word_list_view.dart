@@ -425,7 +425,7 @@ class _WordListViewState extends ConsumerState<WordListView> {
                   if (widget.gridMode && widget.showViewToggle) ...[
                     const SizedBox(height: 8),
                     Align(
-                      alignment: AlignmentDirectional.centerEnd,
+                      alignment: AlignmentDirectional.centerStart,
                       child: CardViewToggle(
                         scope: widget.listId.startsWith('words_primary')
                             ? 'primary'

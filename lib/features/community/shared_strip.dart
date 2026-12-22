@@ -177,6 +177,10 @@ class _SharedContentStripState extends ConsumerState<SharedContentStrip> {
         children: [
           Row(
             children: [
+              if (widget.showToggle) ...[
+                const CardViewToggle(scope: SharedContentStrip.viewScope),
+                const SizedBox(width: 8),
+              ],
               Expanded(
                 child: Text(
                   _title,
@@ -184,7 +188,6 @@ class _SharedContentStripState extends ConsumerState<SharedContentStrip> {
                       color: c.ink, fontSize: 14, fontWeight: FontWeight.w800),
                 ),
               ),
-              if (widget.showToggle) const CardViewToggle(scope: SharedContentStrip.viewScope),
             ],
           ),
           const SizedBox(height: 8),
