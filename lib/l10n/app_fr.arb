@@ -610,7 +610,7 @@
   "story_mode_saved_library": "Enregistré",
   "story_mode_saved_words": "Enregistré pour la prochaine histoire",
   "story_remove": "Retirer",
-  "story_translate_langs_question": "Dans quelles langues traduire l'histoire en même temps ? (Tu peux en choisir plusieurs — maintiens et fais glisser pour réorganiser)",
+  "story_translate_langs_question": "Dans quelles langues traduire en même temps ? (Tu peux en choisir plusieurs — maintiens et fais glisser pour réorganiser)",
   "story_try_again": "Réessayer",
   "story_vocab_search_placeholder": "Ou cherche dans le vocabulaire, les dialogues du quotidien, les mots et actualités, les expressions d'argot, les mots enregistrés...",
   "story_word_input_placeholder": "Écris un mot (dans n'importe quelle langue) — il sera traduit en {lang} et ajouté...",

@@ -1002,7 +1002,7 @@
   "story_mode_saved_library": "Saved",
   "story_mode_saved_words": "Saved for next story",
   "story_remove": "Remove",
-  "story_translate_langs_question": "Translate the story into which languages at once? (You can pick several — hold and drag to reorder)",
+  "story_translate_langs_question": "Translate into which languages at once? (You can pick several — hold and drag to reorder)",
   "story_try_again": "Try again",
   "story_vocab_search_placeholder": "Or search vocab, daily dialogues, words & news, slang expressions, saved words...",
   "story_word_input_placeholder": "Type a word (in any language) — it'll be translated and added to {lang}...",

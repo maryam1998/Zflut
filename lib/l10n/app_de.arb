@@ -610,7 +610,7 @@
   "story_mode_saved_library": "Gespeichert",
   "story_mode_saved_words": "Für die nächste Geschichte gespeichert",
   "story_remove": "Entfernen",
-  "story_translate_langs_question": "In welche Sprachen soll die Geschichte gleichzeitig übersetzt werden? (Du kannst mehrere wählen – zum Umsortieren gedrückt halten und ziehen)",
+  "story_translate_langs_question": "In welche Sprachen soll gleichzeitig übersetzt werden? (Du kannst mehrere wählen – zum Umsortieren gedrückt halten und ziehen)",
   "story_try_again": "Erneut versuchen",
   "story_vocab_search_placeholder": "Oder suche in Vokabeln, Alltagsdialogen, Wörtern & Nachrichten, Slang-Ausdrücken, gespeicherten Wörtern ...",
   "story_word_input_placeholder": "Gib ein Wort ein (in beliebiger Sprache) – es wird nach {lang} übersetzt und hinzugefügt ...",

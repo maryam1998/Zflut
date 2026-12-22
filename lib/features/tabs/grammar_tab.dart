@@ -565,7 +565,6 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
     return HopePanel(
       contentDirection: uiContentDirection(context),
       title: context.l10n.grammar_title,
-      intro: context.l10n.grammar_intro,
       children: [
         ..._homeHeader(notes),
         if (notes.isEmpty)

@@ -610,7 +610,7 @@
   "story_mode_saved_library": "Guardado",
   "story_mode_saved_words": "Guardado para la próxima historia",
   "story_remove": "Quitar",
-  "story_translate_langs_question": "¿A qué idiomas traducir la historia a la vez? (Puedes elegir varios; mantén pulsado y arrastra para reordenar)",
+  "story_translate_langs_question": "¿A qué idiomas traducir a la vez? (Puedes elegir varios; mantén pulsado y arrastra para reordenar)",
   "story_try_again": "Intentar de nuevo",
   "story_vocab_search_placeholder": "O busca en vocabulario, diálogos diarios, palabras y noticias, expresiones coloquiales, palabras guardadas...",
   "story_word_input_placeholder": "Escribe una palabra (en cualquier idioma): se traducirá a {lang} y se añadirá...",
