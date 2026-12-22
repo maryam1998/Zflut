@@ -229,6 +229,115 @@ const _Step _spKeep = _Step(
   ],
 );
 
+const _Step _lsTopic = _Step(
+  _Visual.grid,
+  Icons.forum_rounded,
+  ['Pick a situation', 'یک موقعیت انتخاب کن', 'Elige una situación', 'Situation wählen', 'Choisissez une situation', 'اختر موقفاً'],
+  ['Filter by level or school stage, or search. Then open a topic card to see ready-made everyday conversations.', 'با سطح یا مقطع تحصیلی فیلتر کن یا جست‌وجو کن، بعد کارت یک موضوع را باز کن تا مکالمه‌های آماده‌ی روزمره را ببینی.', 'Filtra por nivel o etapa, o busca. Abre un tema para ver diálogos cotidianos.', 'Nach Niveau oder Stufe filtern oder suchen, dann ein Thema mit Alltagsdialogen öffnen.', 'Filtrez par niveau ou cycle, ou cherchez, puis ouvrez un thème de dialogues du quotidien.', 'صفِّ حسب المستوى أو المرحلة أو ابحث، ثم افتح موضوعاً لترى حوارات يومية جاهزة.'],
+  items: [
+    (Icons.bar_chart_rounded, ['Level', 'سطح', 'Nivel', 'Niveau', 'Niveau', 'المستوى']),
+    (Icons.school_rounded, ['School stage', 'مقطع تحصیلی', 'Etapa escolar', 'Schulstufe', 'Cycle', 'المرحلة']),
+    (Icons.search_rounded, ['Search', 'جست‌وجو', 'Buscar', 'Suchen', 'Chercher', 'بحث']),
+    (Icons.grid_view_rounded, ['Topics', 'موضوع‌ها', 'Temas', 'Themen', 'Thèmes', 'المواضيع']),
+  ],
+  tip: ['A 🔒 lock marks Pro content.', 'علامت 🔒 یعنی محتوای نسخه‌ی Pro.', 'El 🔒 indica contenido Pro.', 'Das 🔒 markiert Pro-Inhalte.', 'Le 🔒 indique du contenu Pro.', 'علامة 🔒 تعني محتوى Pro.'],
+);
+
+const _Step _lsRead = _Step(
+  _Visual.rows,
+  Icons.chat_rounded,
+  ['Read and listen', 'بخوان و گوش بده', 'Lee y escucha', 'Lesen und hören', 'Lisez et écoutez', 'اقرأ واستمع'],
+  ['Each conversation shows what you hear and what you say, with translations. Tap a word for its card, or 🔊 to hear a line.', 'هر مکالمه جمله‌های «می‌شنوی» و «می‌گی» را با ترجمه نشان می‌دهد. برای کارت ترجمه روی لغت و برای شنیدن روی 🔊 بزن.', 'Cada diálogo muestra lo que oyes y lo que dices, con traducción. Toca una palabra o 🔊.', 'Jeder Dialog zeigt, was du hörst und sagst, mit Übersetzung. Wort antippen oder 🔊.', 'Chaque dialogue montre ce que vous entendez et dites, avec traduction. Touchez un mot ou 🔊.', 'يعرض كل حوار ما تسمعه وما تقوله مع الترجمة. المس كلمة أو 🔊.'],
+  items: [
+    (Icons.hearing_rounded, ['You hear', 'می‌شنوی', 'Oyes', 'Du hörst', 'Vous entendez', 'تسمع']),
+    (Icons.record_voice_over_rounded, ['You say', 'می‌گی', 'Dices', 'Du sagst', 'Vous dites', 'تقول']),
+    (Icons.volume_up_rounded, ['Listen', 'شنیدن', 'Escuchar', 'Anhören', 'Écouter', 'استماع']),
+  ],
+);
+
+const _Step _lsPractice = _Step(
+  _Visual.grid,
+  Icons.videocam_rounded,
+  ['Practise it out loud', 'بلند تمرینش کن', 'Practícalo en voz alta', 'Laut üben', 'Entraînez-vous à voix haute', 'تدرّب بصوت عالٍ'],
+  ['Open a conversation and tap “Practice this conversation” to act it out in a video call. You can swap roles or just listen.', 'مکالمه را باز کن و «تمرین این مکالمه» را بزن تا در تماس تصویری اجرایش کنی. می‌توانی نقش‌ها را جابه‌جا کنی یا فقط گوش بدهی.', 'Abre un diálogo y toca practicar para representarlo en videollamada. Puedes cambiar de rol o solo escuchar.', 'Dialog öffnen und üben: im Videoanruf nachspielen, Rollen tauschen oder nur zuhören.', 'Ouvrez un dialogue et lancez l’entraînement en appel vidéo. Inversez les rôles ou écoutez seulement.', 'افتح حواراً وابدأ التمرين في مكالمة فيديو. يمكنك تبديل الأدوار أو الاستماع فقط.'],
+  items: [
+    (Icons.videocam_rounded, ['Video call', 'تماس تصویری', 'Videollamada', 'Videoanruf', 'Appel vidéo', 'مكالمة فيديو']),
+    (Icons.swap_horiz_rounded, ['Swap roles', 'جابجایی نقش‌ها', 'Cambiar roles', 'Rollen tauschen', 'Inverser les rôles', 'تبديل الأدوار']),
+    (Icons.headphones_rounded, ['Listen only', 'فقط گوش بده', 'Solo escuchar', 'Nur zuhören', 'Écouter seulement', 'استماع فقط']),
+  ],
+);
+
+const _Step _lsProgress = _Step(
+  _Visual.rows,
+  Icons.check_circle_rounded,
+  ['See your progress', 'پیشرفتت را ببین', 'Mira tu progreso', 'Fortschritt sehen', 'Suivez vos progrès', 'تابع تقدّمك'],
+  ['Tick ○ on what you have finished. Topic cards show how far you have come.', 'کنار هر چیزی که تمام کرده‌ای ○ را بزن. کارت موضوع‌ها نشان می‌دهد چقدر جلو رفته‌ای.', 'Marca ○ lo terminado. Las tarjetas muestran tu avance.', 'Fertiges mit ○ abhaken. Die Karten zeigen deinen Stand.', 'Cochez ○ ce qui est terminé. Les cartes montrent votre avancée.', 'علّم ○ على ما أنهيته، وتُظهر بطاقات المواضيع مدى تقدّمك.'],
+  items: [
+    (Icons.check_circle_rounded, ['Finished', 'تمام‌شده', 'Terminado', 'Fertig', 'Terminé', 'منتهٍ']),
+    (Icons.trending_up_rounded, ['Topic progress', 'پیشرفت موضوع', 'Progreso del tema', 'Themenfortschritt', 'Progression', 'تقدّم الموضوع']),
+  ],
+);
+
+const _Step _rvAdd = _Step(
+  _Visual.rows,
+  Icons.style_rounded,
+  ['Fill your Leitner box', 'جعبه‌ی لایتنر را پر کن', 'Llena tu caja Leitner', 'Leitner-Box füllen', 'Remplissez votre boîte', 'املأ صندوق لايتنر'],
+  ['Tap any word in a text and choose “Add to Leitner”. It will come back here when it is time.', 'روی هر لغت در متن بزن و «افزودن به لایتنر» را انتخاب کن. سر موعد همین‌جا برمی‌گردد.', 'Toca una palabra y elige «Añadir a Leitner». Volverá a su debido tiempo.', 'Wort antippen und „Zu Leitner“ wählen. Es kommt zur richtigen Zeit zurück.', 'Touchez un mot puis « Ajouter à Leitner ». Il reviendra au bon moment.', 'المس أي كلمة واختر إضافة إلى لايتنر لتعود في موعدها.'],
+  items: [
+    (Icons.touch_app_rounded, ['Tap a word', 'روی لغت بزن', 'Toca una palabra', 'Wort antippen', 'Touchez un mot', 'المس كلمة']),
+    (Icons.style_outlined, ['Add to Leitner', 'افزودن به لایتنر', 'Añadir a Leitner', 'Zu Leitner', 'Ajouter à Leitner', 'إضافة إلى لايتنر']),
+  ],
+  tip: ['Adding words to the box is a Pro feature.', 'افزودن لغت به جعبه مخصوص نسخه‌ی Pro است.', 'Añadir a la caja es función Pro.', 'Das Hinzufügen ist eine Pro-Funktion.', 'L’ajout est réservé à Pro.', 'الإضافة إلى الصندوق ميزة Pro.'],
+);
+
+const _Step _rvToday = _Step(
+  _Visual.grid,
+  Icons.play_arrow_rounded,
+  ['Today’s review', 'مرور امروز', 'Repaso de hoy', 'Heutige Wiederholung', 'Révision du jour', 'مراجعة اليوم'],
+  ['Start the review, recall the meaning, show the answer, then rate it: Hard, Good or Easy.', '«شروع مرور» را بزن، معنی را به یاد بیاور، «نمایش جواب» را بزن و بعد بگو سخت بود، خوب بود یا آسان.', 'Empieza, recuerda el significado, muestra la respuesta y califica: difícil, bien o fácil.', 'Starten, Bedeutung erinnern, Antwort zeigen und bewerten: schwer, gut oder leicht.', 'Commencez, rappelez-vous le sens, affichez la réponse et notez : difficile, bien ou facile.', 'ابدأ المراجعة وتذكّر المعنى ثم أظهر الإجابة وقيّمها: صعب أو جيد أو سهل.'],
+  items: [
+    (Icons.visibility_rounded, ['Show answer', 'نمایش جواب', 'Ver respuesta', 'Antwort zeigen', 'Voir la réponse', 'إظهار الإجابة']),
+    (Icons.sentiment_very_dissatisfied_rounded, ['Hard', 'سخت', 'Difícil', 'Schwer', 'Difficile', 'صعب']),
+    (Icons.sentiment_satisfied_rounded, ['Good', 'خوب', 'Bien', 'Gut', 'Bien', 'جيد']),
+    (Icons.sentiment_very_satisfied_rounded, ['Easy', 'آسان', 'Fácil', 'Leicht', 'Facile', 'سهل']),
+  ],
+);
+
+const _Step _rvTrack = _Step(
+  _Visual.rows,
+  Icons.local_fire_department_rounded,
+  ['Keep the streak going', 'زنجیره را حفظ کن', 'Mantén la racha', 'Serie halten', 'Gardez votre série', 'حافظ على السلسلة'],
+  ['Watch your weekly chart, Leitner boxes and daily streak. Use filters to review hard or new words only.', 'نمودار هفتگی، جعبه‌های لایتنر و زنجیره‌ی روزانه را دنبال کن. با فیلترها فقط سخت‌ها یا جدیدها را مرور کن.', 'Consulta el gráfico semanal, las cajas y tu racha. Filtra palabras difíciles o nuevas.', 'Wochendiagramm, Boxen und Serie im Blick. Nach schweren oder neuen Wörtern filtern.', 'Suivez le graphique, les boîtes et votre série. Filtrez les mots difficiles ou nouveaux.', 'تابع المخطط الأسبوعي والصناديق وسلسلتك اليومية، وصفِّ الكلمات الصعبة أو الجديدة.'],
+  items: [
+    (Icons.bar_chart_rounded, ['Weekly progress', 'پیشرفت هفتگی', 'Progreso semanal', 'Wochenfortschritt', 'Progrès hebdo', 'التقدّم الأسبوعي']),
+    (Icons.inventory_2_rounded, ['Leitner boxes', 'جعبه‌های لایتنر', 'Cajas Leitner', 'Leitner-Boxen', 'Boîtes de Leitner', 'صناديق لايتنر']),
+    (Icons.filter_alt_rounded, ['Filter', 'فیلتر', 'Filtro', 'Filter', 'Filtre', 'تصفية']),
+  ],
+);
+
+const _Step _fvAdd = _Step(
+  _Visual.rows,
+  Icons.star_rounded,
+  ['Tap the star', 'ستاره را بزن', 'Toca la estrella', 'Stern antippen', 'Touchez l’étoile', 'المس النجمة'],
+  ['Press ⭐ on any word, expression or example. It appears here at once.', 'روی ⭐ کنار هر لغت، عبارت یا مثال بزن تا همین‌جا اضافه شود.', 'Pulsa ⭐ en cualquier palabra, expresión o ejemplo y aparecerá aquí.', 'Bei jedem Wort, Ausdruck oder Beispiel ⭐ antippen, schon steht es hier.', 'Touchez ⭐ sur un mot, une expression ou un exemple : il apparaît ici.', 'المس ⭐ بجانب أي كلمة أو عبارة أو مثال لتظهر هنا.'],
+  items: [
+    (Icons.star_rounded, ['Words', 'لغت‌ها', 'Palabras', 'Wörter', 'Mots', 'الكلمات']),
+    (Icons.format_quote_rounded, ['Expressions', 'عبارت‌ها', 'Expresiones', 'Ausdrücke', 'Expressions', 'العبارات']),
+    (Icons.auto_awesome_rounded, ['Examples', 'مثال‌ها', 'Ejemplos', 'Beispiele', 'Exemples', 'الأمثلة']),
+  ],
+);
+
+const _Step _fvUse = _Step(
+  _Visual.rows,
+  Icons.headphones_rounded,
+  ['Your personal list', 'فهرست شخصی تو', 'Tu lista personal', 'Deine persönliche Liste', 'Votre liste personnelle', 'قائمتك الخاصة'],
+  ['Listen to your favourites with the player, and tap ⭐ again to remove one.', 'علاقه‌مندی‌هایت را با پلیر گوش بده و برای حذف، دوباره روی ⭐ بزن.', 'Escucha tus favoritos con el reproductor y toca ⭐ otra vez para quitarlos.', 'Favoriten mit dem Player anhören; erneut ⭐ antippen zum Entfernen.', 'Écoutez vos favoris avec le lecteur ; touchez ⭐ à nouveau pour retirer.', 'استمع إلى مفضلتك بالمشغّل والمس ⭐ مجدداً للإزالة.'],
+  items: [
+    (Icons.play_arrow_rounded, ['Play', 'پخش', 'Reproducir', 'Abspielen', 'Lire', 'تشغيل']),
+    (Icons.star_border_rounded, ['Remove', 'حذف', 'Quitar', 'Entfernen', 'Retirer', 'إزالة']),
+  ],
+);
+
 /// کلید = مسیرِ تب
 const Map<String, _Guide> _guides = {
   '/words': _Guide('words', Icons.menu_book_rounded,
@@ -249,6 +358,15 @@ const Map<String, _Guide> _guides = {
   '/speaking': _Guide('speaking', Icons.mic_rounded,
       ['Talk', 'مکالمه', 'Práctica oral', 'Sprechübung', 'Oral', 'التحدّث'],
       [_spSetup, _spTalk, _spHelp, _spKeep]),
+  '/conversations': _Guide('conversations', Icons.chat_bubble_rounded,
+      ['Lessons', 'دروس', 'Lecciones', 'Lektionen', 'Leçons', 'دروس'],
+      [_lsTopic, _lsRead, _lsPractice, _lsProgress]),
+  '/review': _Guide('review', Icons.task_alt_rounded,
+      ['Review', 'مرور', 'Repaso', 'Wiederholen', 'Révision', 'المراجعة'],
+      [_rvAdd, _rvToday, _rvTrack]),
+  '/favorites': _Guide('favorites', Icons.favorite_rounded,
+      ['Favorites', 'علاقه‌مندی‌ها', 'Favoritos', 'Favoriten', 'Favoris', 'المفضّلة'],
+      [_fvAdd, _fvUse]),
 };
 
 const Map<String, _T> _ui = {
