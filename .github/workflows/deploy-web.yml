@@ -1,4 +1,4 @@
-name: Deploy Web to GitHub Pages
+name: Deploy Web to Cloudflare Pages
 
 on:
   push:
@@ -9,8 +9,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: "pages"
@@ -19,9 +17,6 @@ concurrency:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -62,22 +57,21 @@ jobs:
 
       - name: Build web
         run: >
-          flutter build web --release --base-href "/Zflut/"
+          flutter build web --release --base-href "/"
           --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }}
           --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }}
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v4
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Create Pages project (first run only)
+        continue-on-error: true
+        uses: cloudflare/wrangler-action@v3
         with:
-          name: pages-${{ github.run_id }}-${{ github.run_attempt }}
-          path: build/web
-          retention-days: 1   # بعد از دیپلوی لازم نیست؛ حداقلِ مجاز
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages project create all-ling-one --production-branch=main
 
       - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v4
+        uses: cloudflare/wrangler-action@v3
         with:
-          artifact_name: pages-${{ github.run_id }}-${{ github.run_attempt }}
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy build/web --project-name=all-ling-one --branch=main
