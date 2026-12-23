@@ -13,6 +13,7 @@ import { ensureMetricsTables } from "./metrics.js";
 import * as content from "./admin_content.js";
 import { financeReport, saveFinance } from "./admin_finance.js";
 import { aiConfigReport, saveAiConfig } from "./ai_config.js";
+import { subReport, saveSub } from "./admin_subs.js";
 import { convReport } from "./conv_stats.js";
 import { PANEL_HTML } from "./admin_panel.js";
 
@@ -474,11 +475,19 @@ export async function handleAdminApi(request, env, url) {
     const d = await saveAiConfig(request, env, admin.email);
     return jr(d, d.error ? 400 : 200);
   }
+  if (path === "user-sub" && request.method === "POST") {
+    const d = await saveSub(request, env, admin.email, (await supabaseUsers(env)).list);
+    return jr(d, d.error ? 400 : 200);
+  }
   if (request.method !== "GET") return jr({ error: "method_not_allowed" }, 405);
 
   try {
     if (path === "me") return jr({ email: admin.email, users_api: !!env.SUPABASE_SERVICE_KEY });
     if (path === "ai-config") return jr(await aiConfigReport(env));
+    if (path === "user-sub") {
+      const su = await supabaseUsers(env);
+      return jr({ users_available: su.available, ...(await subReport(env, url.searchParams.get("q"), su.list)) });
+    }
     if (path === "finance") return jr(await financeReport(env, range(url)));
     if (path === "overview") return jr(await overview(env, url));
     if (path === "ai") {
