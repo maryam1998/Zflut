@@ -126,6 +126,9 @@ class NativeBridge {
 
   Future<Map<String, dynamic>> cancelModelDownload() => _call('cancelModelDownload');
 
+  /// 👄 مدلِ Lip Sync لازم شد (اگر روی گوشی نباشد دانلود می‌شود)
+  Future<Map<String, dynamic>> ensureLipSync() => _call('ensureLipSync');
+
   Future<Map<String, dynamic>> downloadModel({String? lang}) =>
       _call('downloadModel', {if (lang != null) 'lang': lang});
 

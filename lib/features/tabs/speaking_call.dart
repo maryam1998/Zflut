@@ -2988,12 +2988,24 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
 
   bool get _sttSupported => !kIsWeb && NativeBridge.instance.isSupported;
 
+  /// 👄 مدلِ Lip Sync فقط وقتی لازم است: تماسِ واقعی با صدای خودِ اپ (نه صدای گوشی)
+  void _prepareLipSync() {
+    if (widget.startEnded || kIsWeb || !NativeBridge.instance.isSupported) return;
+    if (ref.read(sharedPrefsProvider).getString('voiceEnginePref') == 'phone') {
+      return;
+    }
+    unawaited(NativeBridge.instance
+        .ensureLipSync()
+        .then((_) {}, onError: (_) {}));
+  }
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _neutralizeRepeat();
     _restoreCamChoice();
+    _prepareLipSync();
     _showTyping = !_sttSupported;
     // CC پیش‌فرض روشن است؛ میزبان (مثلاً تمرینِ لغات) هم باید خبردار شود
     if (widget.onCcChanged != null) {

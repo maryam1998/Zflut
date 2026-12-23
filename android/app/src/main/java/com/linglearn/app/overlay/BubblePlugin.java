@@ -614,6 +614,13 @@ public class BubblePlugin extends Plugin {
         call.resolve();
     }
 
+    // ensureLipSync() — تماس با صدای اپ باز شد؛ اگر مدلِ Lip Sync نیست، دانلودش شروع شود
+    @PluginMethod
+    public void ensureLipSync(PluginCall call) {
+        LipSyncModel.ensure(getContext().getApplicationContext());
+        call.resolve();
+    }
+
     // downloadModel({ lang: "en" })
     @PluginMethod
     public void downloadModel(PluginCall call) {
