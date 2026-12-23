@@ -54,6 +54,7 @@ class StoryAiFirst {
     required String Function(String src, String out) accept,
     required void Function(int index, String text) onResult,
     bool Function()? cancelled,
+    bool freeOnly = false,
   }) async {
     final resolved = <int>{};
     final answered = <int>{};
@@ -135,6 +136,7 @@ class StoryAiFirst {
           from: from,
           to: to,
           texts: [for (final k in grp) text[k]!],
+          freeOnly: freeOnly,
         );
       } catch (_) {
         outs = const <String?>[];

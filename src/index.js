@@ -779,7 +779,12 @@ async function handleTranslateBatch(request, env, ctx) {
     Math.max(totalLen * (romanTarget ? 3 : 1) + (romanTarget ? 120 : 64) * miss.length, 400),
     Math.max(1000, numVar(env, "TB_MAX_TOKENS", 6000)) + (romanTarget ? 2000 : 0)
   );
-  const { chain: trChain, env: trEnv, strong } = translateSetup(env);
+  const setup = translateSetup(env);
+  const { env: trEnv, strong } = setup;
+  // 📄 PDF و SRT (free_only): حجمِ زیاد → DeepSeek و پرووایدرهای پولی هرگز
+  const trChain = body?.free_only === true
+    ? setup.chain.filter((p) => !["deepseek", "openai", "avalai", "grok", "openrouter"].includes(p))
+    : setup.chain;
   const perProviderMs = Math.min(30000, 8000 + maxTokens * 8);
   const deadline = Date.now() + numVar(env, "TB_TOTAL_BUDGET_MS", Math.max(22000, numVar(env, "TR_TOTAL_BUDGET_MS", 22000)));
   const errors = [];

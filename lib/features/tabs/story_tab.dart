@@ -954,8 +954,10 @@ class _StoryTabState extends ConsumerState<StoryTab> {
         // ۰) 🧠 اولِ AI (DeepSeek): تکراری‌ها یک‌بار، کشِ گوشی رایگان، بقیه دسته‌ای در کمترین درخواست
         final aiDone = <int>{};
         final aiAsked = <int>{};
-        if (aiFirst && ai.baseUrl.isNotEmpty) {
+        final freeOnly = !aiFirst || story.source == 'pdf'; // 📄 PDF/عکس
+        if (ai.baseUrl.isNotEmpty) {
           final r0 = await StoryAiFirst.run(
+            freeOnly: freeOnly,
             svc: svc,
             base: ai.baseUrl,
             from: story.langCode,
@@ -1026,6 +1028,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
               from: story.langCode,
               to: code,
               texts: [for (final i in idxs) paras[i]],
+              freeOnly: freeOnly,
             );
           } catch (_) {
             break;
@@ -1305,8 +1308,10 @@ class _StoryTabState extends ConsumerState<StoryTab> {
         // 🧠 متنِ کپی‌پیست/لینک: اولِ AI (DeepSeek) — تکراری‌ها یک‌بار، کشِ گوشی رایگان، بقیه دسته‌ای
         final aiDone = <int>{};
         final aiAsked = <int>{};
-        if (_readAiFirst && ai.baseUrl.isNotEmpty) {
+        final freeOnly = !_readAiFirst || s.source == 'pdf';
+        if (ai.baseUrl.isNotEmpty) {
           final r0 = await StoryAiFirst.run(
+            freeOnly: freeOnly,
             svc: svc,
             base: ai.baseUrl,
             from: s.langCode,
@@ -1334,7 +1339,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
                 text: p,
                 targetLang: code,
                 sourceLang: s.langCode,
-                aiSettings: aiAsked.contains(i) ? null : ai,
+                aiSettings: (freeOnly || aiAsked.contains(i)) ? null : ai,
               );
               return _okTr(p, r, code, s.langCode);
             } catch (_) {
@@ -1434,6 +1439,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
           targetLangs: langs,
           paraTranslations: trans,
           highlightWords: s.words,
+          freeAiOnly: s.source == 'pdf',
           dialogue: s.contentType == 'conversational', // 🎭 دو صدا (مرد/زن)
           enablePractice: true,
           level: s.level,
@@ -1882,16 +1888,32 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     final target = (_pdfViewLang != null && targets.contains(_pdfViewLang))
         ? _pdfViewLang!
         : targets.first;
+    // 📄 اول AIِ رایگان (دسته‌ای)، باقی‌مانده با ML Kit/آنلاین
+    final freeAi = List<String>.filled(blocks.length, '');
+    await StoryAiFirst.run(
+      svc: svc,
+      base: ai.baseUrl,
+      from: pageLang,
+      to: target,
+      paras: [for (final b in blocks) b.text],
+      accept: (s, o) => _okTr(s, o, target, pageLang),
+      onResult: (n, t) => freeAi[n] = t,
+      cancelled: () => !mounted || _pdfDoc != doc,
+      freeOnly: true,
+    );
+    var n = 0;
+    final slots = {for (final b in blocks) b: n++};
     final trs = await runWithConcurrencyLimit<OcrBlock, String>(
       blocks,
       3,
       (b, _) async {
+        final ready = freeAi[slots[b]!];
+        if (ready.isNotEmpty) return ready;
         try {
           final t = (await svc.translate(
             text: b.text,
             targetLang: target,
             sourceLang: pageLang,
-            aiSettings: ai,
           ))
               .trim();
           return t == b.text.trim() ? '' : t;
@@ -2846,6 +2868,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
               return StoryReaderPanel(
                 key: ValueKey('pdf-${_pdfTitle.hashCode}-$i'),
                 storyId: 'pdf${_pdfTitle.hashCode}-$i',
+                freeAiOnly: true,
                 title: stTr(context, 'pageText', n: i + 1),
                 text: _chunkParas(orig),
                 langCode: pageLang,

@@ -130,6 +130,7 @@ class StoryReaderPanel extends ConsumerStatefulWidget {
 
   /// 🎙️ دکمه‌ی «حالتِ تمرین» (ویدیو کالِ AI) نشان داده شود؟ (داستان‌ساز و داستان‌های ذخیره‌شده)
   final bool enablePractice;
+  final bool freeAiOnly; // PDF: بدونِ DeepSeek
 
   /// سطحِ داستان و انتخابِ سطحِ بعدی بعد از «چند درصد فهمیدی؟» (اختیاری)
   final String level;
@@ -157,6 +158,7 @@ class StoryReaderPanel extends ConsumerStatefulWidget {
     this.highlightWords = const [],
     this.dialogue = false,
     this.enablePractice = false,
+    this.freeAiOnly = false,
     this.level = 'B1',
     this.onLevelUp,
   });
@@ -856,6 +858,7 @@ class _StoryReaderPanelState extends ConsumerState<StoryReaderPanel> {
       var done = <int>{};
       try {
         final res = await StoryAiFirst.run(
+          freeOnly: widget.freeAiOnly,
           svc: svc,
           base: ai.baseUrl,
           from: widget.langCode,

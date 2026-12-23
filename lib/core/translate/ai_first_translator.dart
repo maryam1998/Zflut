@@ -946,6 +946,7 @@ class AiFirstTranslator {
     required String from,
     required String to,
     required List<String> texts,
+    bool freeOnly = false, // PDF/SRT: سرور DeepSeek را صدا نمی‌زند
   }) async {
     final out = List<String?>.filled(texts.length, null);
     if (texts.isEmpty || _paused() || _batchOff) return out;
@@ -989,7 +990,7 @@ class AiFirstTranslator {
     for (final idxs in chunks) {
       if (_paused() || _batchOff) break;
       final res = await _askStoryChunk(
-          base, from, to, [for (final i in idxs) flat[i]]);
+          base, from, to, [for (final i in idxs) flat[i]], freeOnly);
       if (res == null) continue;
       for (var k = 0; k < idxs.length; k++) {
         flatOut[idxs[k]] = res[k];
@@ -1011,7 +1012,7 @@ class AiFirstTranslator {
   }
 
   static Future<List<String?>?> _askStoryChunk(
-      String base, String from, String to, List<String> items) {
+      String base, String from, String to, List<String> items, bool freeOnly) {
     return _aiGate.run<List<String?>?>(() async {
       if (_paused()) return null;
       try {
@@ -1022,6 +1023,7 @@ class AiFirstTranslator {
                 'items': items,
                 'source_lang_code': from.isEmpty ? 'auto' : from,
                 'target_lang_code': to,
+                if (freeOnly) 'free_only': true,
               },
               options: Options(
                 contentType: 'application/json',

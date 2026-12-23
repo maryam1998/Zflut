@@ -12,8 +12,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app.dart';
 import '../../core/audio/srt_utils.dart';
 import '../../core/constants/supported_languages.dart';
+import '../../core/providers/ai_settings_provider.dart';
 import '../../core/providers/language_selection_provider.dart';
 import '../../core/providers/translation_provider.dart';
+import '../../core/translate/story_ai_first.dart';
 import '../../core/theme/app_theme_colors.dart';
 
 class SrtTranslatorTool extends ConsumerStatefulWidget {
@@ -101,12 +103,40 @@ class _SrtTranslatorToolState extends ConsumerState<SrtTranslatorTool> {
       _runLangs = langs;
     });
     final svc = ref.read(translationServiceProvider);
+    final ai = ref.read(aiSettingsProvider);
+    final freeAi = <String, Map<int, String>>{for (final l in langs) l: {}};
+    const block = 40; // خط‌ها دسته‌ای به AIِ رایگان می‌روند (هرگز DeepSeek)
     for (var i = 0; i < _entries.length; i++) {
       if (_cancel || !mounted) break;
+      if (i % block == 0 && ai.baseUrl.isNotEmpty) {
+        final slice = [
+          for (final e in _entries.skip(i).take(block))
+            e.text.replaceAll('\n', ' ').trim()
+        ];
+        for (final l in langs) {
+          await StoryAiFirst.run(
+            svc: svc,
+            base: ai.baseUrl,
+            from: 'auto',
+            to: l,
+            paras: slice,
+            accept: (s, o) => o.trim(),
+            onResult: (k, t) => freeAi[l]![i + k] = t,
+            cancelled: () => _cancel || !mounted,
+            freeOnly: true,
+          );
+        }
+        if (_cancel || !mounted) break;
+      }
       final plain = _entries[i].text.replaceAll('\n', ' ').trim();
       final row = <String, String>{};
       if (plain.isNotEmpty) {
         await Future.wait(langs.map((l) async {
+          final ready = freeAi[l]![i];
+          if (ready != null) {
+            row[l] = ready;
+            return;
+          }
           try {
             // aiSettings: null → فقط سرویس‌های رایگان (بدونِ AI)
             final r = await svc.translate(
@@ -214,7 +244,7 @@ class _SrtTranslatorToolState extends ConsumerState<SrtTranslatorTool> {
             Text(
               _t(
                 'یه فایلِ srt وارد کن، یک یا چند زبانِ مقصد رو انتخاب کن و ترجمه کن. هر لحظه می‌تونی همون خط‌هایی که تا الان ترجمه شده رو دانلود کنی — لازم نیست تا آخر صبر کنی. ترجمه رایگانه (بدونِ هوش مصنوعی).',
-                'Upload an srt file, pick one or more target languages and translate. You can download the lines translated so far at any moment — no need to wait for the end. Translation is free (no AI).',
+                'Upload an srt file, pick one or more target languages and translate. You can download the lines translated so far at any moment — no need to wait for the end. Translation uses free services only.',
               ),
               style: TextStyle(color: c.inkSoft, fontSize: 12),
             ),
