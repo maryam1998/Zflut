@@ -72,6 +72,7 @@ import '../story/story_page_images.dart';
 import '../../core/storage/story_page_store.dart';
 import '../story/srt_translator_tool.dart';
 import '../story/story_audio_bar.dart';
+import '../../core/topic_art/story_cover.dart';
 import '../../core/constants/topic_images.dart';
 import '../story/story_topic.dart';
 import '../story/share_guard.dart';
@@ -4301,20 +4302,13 @@ class _StoryTabState extends ConsumerState<StoryTab> {
                               storyTopicImageFor(storyCardKey(s))!),
                         )
                       else
-                        Container(
-                          height: 64,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: c.goldSoft,
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: Icon(
-                            isText
-                                ? Icons.description_outlined
-                                : Icons.menu_book_outlined,
-                            size: 28,
-                            color: c.gold,
-                          ),
+                        StoryCover(
+                          title: t,
+                          background: c.goldSoft,
+                          iconColor: c.gold,
+                          icon: isText
+                              ? Icons.description_outlined
+                              : Icons.menu_book_outlined,
                         ),
                       const SizedBox(height: 6),
                       Text(
