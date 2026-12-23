@@ -28,6 +28,9 @@ class TopicArtStore {
   final Map<String, ValueNotifier<Blob?>> _art = {};
   final Set<String> _busy = {};
   final Map<String, DateTime> _notBefore = {};
+  final Set<String> _peeking = {}; // درخواستِ «فقط از کش» در جریان
+  final Set<String> _wanted = {}; // وسطِ آن، درخواستِ عادی (ساخت) هم رسیده
+  final Map<String, DateTime> _peekNotBefore = {};
   final List<String> _queue = [];
   int _running = 0;
 
@@ -50,11 +53,22 @@ class TopicArtStore {
 
   /// بی‌صدا و بدونِ انتظار؛ هرگز خطا پرتاب نمی‌کند.
   void request(String key, {int attempt = 0}) {
+    if (_peeking.contains(key)) _wanted.add(key);
     if (watch(key).value != null || _busy.contains(key)) return;
     final wait = _notBefore[key];
     if (wait != null && DateTime.now().isBefore(wait)) return;
     _busy.add(key);
     unawaited(_load(key, attempt));
+  }
+
+  /// فقط تصویرِ آماده (دستگاه یا سرور)؛ هرگز ساختِ تازه درخواست نمی‌کند.
+  void peek(String key) {
+    if (watch(key).value != null || _busy.contains(key)) return;
+    final wait = _peekNotBefore[key];
+    if (wait != null && DateTime.now().isBefore(wait)) return;
+    _busy.add(key);
+    _peeking.add(key);
+    unawaited(_load(key, 0));
   }
 
   Future<void> _load(String key, int attempt) async {
@@ -64,6 +78,8 @@ class TopicArtStore {
       if (saved != null) {
         watch(key).value = saved;
         _busy.remove(key);
+        _peeking.remove(key);
+        _wanted.remove(key);
         return;
       }
     } catch (_) {
@@ -91,7 +107,10 @@ class TopicArtStore {
     try {
       final r = await _dio.get<List<int>>(
         '${TtsConfig.backendUrl}/api/topic-image',
-        queryParameters: {'key': key},
+        queryParameters: {
+          'key': key,
+          if (_peeking.contains(key)) 'cached': '1',
+        },
         options: Options(responseType: ResponseType.bytes),
       );
       final bytes = r.data;
@@ -109,7 +128,14 @@ class TopicArtStore {
       // آفلاین → PNGِ آماده می‌ماند
     }
     _busy.remove(key);
+    final wasPeek = _peeking.remove(key);
+    final wanted = _wanted.remove(key);
     if (watch(key).value != null) return;
+    if (wasPeek) {
+      _peekNotBefore[key] = DateTime.now().add(const Duration(minutes: 10));
+      if (wanted) request(key);
+      return;
+    }
     if (pending && attempt < _retrySeconds.length) {
       _busy.add(key); // تا زمانِ تلاشِ بعدی دوباره درخواست نشود
       Timer(Duration(seconds: _retrySeconds[attempt]), () {

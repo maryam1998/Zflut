@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/community/community_api.dart';
+import '../../core/topic_art/story_cover.dart';
 import '../../core/constants/supported_languages.dart';
 import '../../core/widgets/level_chips.dart';
 import '../../core/models/grammar_note.dart';
@@ -551,6 +552,7 @@ class _CardTile extends StatelessWidget {
                 ),
             ]),
             const SizedBox(height: 8),
+            SharedArt(kind: card.kind, title: card.title, category: card.category),
             if (card.kind == 'youtube' && isYtCardUrl(card.url))
               Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 ytThumb(c, card.url),

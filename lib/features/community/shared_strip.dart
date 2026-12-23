@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/community/community_api.dart';
+import '../../core/topic_art/story_cover.dart';
 import '../../core/providers/card_view_provider.dart';
 import '../../core/theme/app_theme_colors.dart';
 import '../../core/widgets/card_view_toggle.dart';
@@ -308,15 +309,22 @@ class _SharedContentStripState extends ConsumerState<SharedContentStrip> {
               if (it.kind == 'youtube' && isYtCardUrl(it.url))
                 ytThumb(c, it.url, width: 82, height: 46)
               else
-              Container(
+              SharedArt(
+                kind: it.kind,
+                title: it.title,
+                category: it.category,
                 width: 46,
                 height: 46,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: c.goldSoft,
-                  borderRadius: BorderRadius.circular(10),
+                fallback: Container(
+                  width: 46,
+                  height: 46,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: c.goldSoft,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Text(_emoji(it.kind), style: const TextStyle(fontSize: 22)),
                 ),
-                child: Text(_emoji(it.kind), style: const TextStyle(fontSize: 22)),
               ),
               const SizedBox(width: 10),
               Expanded(

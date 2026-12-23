@@ -245,6 +245,8 @@ export async function handleTopicImage(request, env, ctx, url, cors, sess) {
     const key = custom ? (story ? "v1:s:" : "v1:c:") + bytesToB64(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(name)))) : "v1:" + raw;
     const row = await env.TR_DB.prepare("SELECT mime, data FROM topic_images WHERE k = ?1").bind(key).first();
     if (row?.data) return new Response(b64ToBytes(row.data), { status: 200, headers: { "Content-Type": row.mime, "Cache-Control": "private, max-age=31536000", ...cors } });
+    // فقط از کش: دیدنِ محتوای اشتراکی هیچ تصویرِ تازه‌ای نمی‌سازد
+    if (url.searchParams.get("cached") === "1") return json({ error: "not cached" }, 404);
     if (!row) {
       if (custom && !(await take(env, (story ? "us:" : "u:") + sess.sub, CUSTOM_PER_USER_DAY, Date.now()))) return json({ error: "daily limit" }, 404);
       await env.TR_DB.prepare("INSERT OR IGNORE INTO topic_images (k) VALUES (?1)").bind(key).run();

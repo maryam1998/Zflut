@@ -13,6 +13,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/community/community_api.dart';
+import '../../core/topic_art/story_cover.dart';
+import '../../core/topic_art/topic_art.dart';
 import '../../core/models/grammar_note.dart';
 import '../../core/providers/reader_providers.dart' show grammarNotesProvider;
 import '../../core/providers/story_library_provider.dart';
@@ -100,6 +102,7 @@ class CommunityShare {
       return;
     }
     final score = ShareGuard.aiScoreOf(prefs, s.id);
+    _warmArt(s.title); // تصویر پیش از انتشار ساخته/کش شود
     final spec = ShareSpec(
       kind: 'story',
       clientId: clientId,
@@ -122,6 +125,11 @@ class CommunityShare {
     final m = _readPubP(p);
     m[clientId] = _Pub(serverId, true);
     await _writePubP(p, m);
+  }
+
+  static void _warmArt(String title) {
+    final key = storyArtKey(title);
+    if (key != null) TopicArtStore.instance.request(key);
   }
 
   static void _snack(BuildContext context, String text) {
@@ -235,6 +243,7 @@ class CommunityShare {
       return;
     }
     if (s.text.trim().isEmpty) return;
+    _warmArt(s.title); // تصویر پیش از انتشار ساخته/کش شود
     final spec = ShareSpec(
       kind: 'text',
       clientId: clientId,
