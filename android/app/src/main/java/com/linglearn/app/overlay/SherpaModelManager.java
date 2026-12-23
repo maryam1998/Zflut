@@ -952,52 +952,18 @@ final class SherpaModelManager {
         t.start();
     }
 
-    /** یک فایلِ بسته‌ی STT رو با امکانِ ادامه (Range) و توقفِ کاربر می‌گیره. done[0] = مجموعِ بایت‌های همه‌ی فایل‌ها. */
+    /** یک فایلِ بسته‌ی STT از مسیرِ مرکزی. done[0] = مجموعِ بایت‌های همه‌ی فایل‌ها. */
     private static void downloadSttFile(String url, File target, ProgressCallback cb, String l, long[] done) throws Exception {
-        File part = new File(target.getParentFile(), target.getName() + ".part");
-        long existing = part.isFile() ? part.length() : 0;
-        Request.Builder rb = new Request.Builder().url(url);
-        if (existing > 0) rb.header("Range", "bytes=" + existing + "-");
-        try (Response r = HTTP.newCall(rb.build()).execute()) {
-            if (r.code() == 416) {
-                // بخشِ قبلی با فایلِ سرور نمی‌خونه؛ از اول می‌گیریم
-                part.delete();
-                downloadSttFile(url, target, cb, l, done);
-                return;
+        final long before = done[0];
+        ModelDownloadManager.fetchFile(ModelCatalog.sttUrls(url), target, new ModelDownloadManager.Transfer() {
+            @Override public void checkCancelled() throws java.io.IOException {
+                if (STT_CANCEL) throw new DownloadCancelled();
             }
-            if (!r.isSuccessful() || r.body() == null) {
-                throw new java.io.IOException("HTTP " + r.code() + " for " + target.getName());
+            @Override public void onBytes(long d, long total) {
+                if (cb != null) cb.onProgress(l, before + d, -1);
             }
-            String ctype = r.header("Content-Type");
-            if (ctype != null && ctype.toLowerCase(Locale.ROOT).startsWith("text/html")) {
-                part.delete();
-                throw new java.io.IOException("server returned HTML instead of " + target.getName());
-            }
-            boolean resumed = r.code() == 206 && existing > 0;
-            long base = resumed ? existing : 0;
-            long len = r.body().contentLength();
-            long total = len > 0 ? base + len : -1;
-            done[0] += base;
-            long lastEmit = 0;
-            try (InputStream in = r.body().byteStream();
-                 OutputStream out = new FileOutputStream(part, resumed)) {
-                byte[] buf = new byte[64 * 1024];
-                int n;
-                while ((n = in.read(buf)) > 0) {
-                    if (STT_CANCEL) throw new DownloadCancelled();
-                    out.write(buf, 0, n);
-                    done[0] += n;
-                    if (cb != null) {
-                        long now = System.currentTimeMillis();
-                        if (now - lastEmit > 300) { lastEmit = now; cb.onProgress(l, done[0], -1); }
-                    }
-                }
-            }
-            if (cb != null) cb.onProgress(l, done[0], -1);
-            if (total > 0 && part.length() != total) throw new java.io.IOException("incomplete download: " + target.getName());
-        }
-        if (target.exists()) target.delete();
-        if (!part.renameTo(target)) throw new java.io.IOException("rename failed: " + target.getName());
+        });
+        done[0] = before + target.length();
     }
 
     // ============ دانلود TTS ============
@@ -1458,6 +1424,9 @@ final class SherpaModelManager {
             }
             @Override public void onBytes(long done, long total) {
                 if (cb != null) cb.onProgress(l, done, total);
+            }
+            @Override public long minBytes() {
+                return target.getName().endsWith(".onnx") ? 2_000_000L : 0;
             }
         });
     }

@@ -11,12 +11,8 @@ import java.io.OutputStream;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-import okhttp3.OkHttpClient;
-import okhttp3.Request;
-import okhttp3.Response;
 
 /**
  * بسته‌های Whisper (MIT) برای تشخیص گفتارِ آهنگ‌ها — کاملاً جدا از SherpaModelManager.
@@ -60,11 +56,6 @@ final class WhisperModelManager {
         m.put("small", new Spec("csukuangfj/sherpa-onnx-whisper-small", "small", 360));
         SPECS = Collections.unmodifiableMap(m);
     }
-
-    private static final OkHttpClient HTTP = new OkHttpClient.Builder()
-            .connectTimeout(15, TimeUnit.SECONDS)
-            .readTimeout(30, TimeUnit.SECONDS)
-            .build();
 
     private static final AtomicBoolean DOWNLOADING = new AtomicBoolean(false);
     private static volatile boolean CANCEL = false;
@@ -187,41 +178,16 @@ final class WhisperModelManager {
             File target = new File(dir, name);
             if (target.isFile() && target.length() > 0) { doneBefore += target.length(); continue; }
 
-            File part = new File(dir, name + ".part");
-            long have = part.isFile() ? part.length() : 0;
-            String url = HF_BASE + s.repo + "/resolve/main/" + name;
-            Request.Builder rb = new Request.Builder().url(url);
-            if (have > 0) rb.header("Range", "bytes=" + have + "-");
-
-            try (Response r = HTTP.newCall(rb.build()).execute()) {
-                if (r.code() == 416) {                       // .part قبلاً کامل بوده
-                    if (!part.renameTo(target)) throw new IOException("rename failed: " + name);
-                    doneBefore += target.length();
-                    continue;
+            final long before = doneBefore;
+            ModelDownloadManager.fetchFile(ModelCatalog.sttUrls(HF_BASE + s.repo + "/resolve/main/" + name),
+                    target, new ModelDownloadManager.Transfer() {
+                @Override public void checkCancelled() throws IOException {
+                    if (CANCEL) throw new Cancelled();
                 }
-                if (!r.isSuccessful() || r.body() == null) throw new IOException("HTTP " + r.code() + " for " + name);
-                boolean resumed = r.code() == 206 && have > 0;
-                if (!resumed) have = 0;                      // سرور Range رو نپذیرفت → از صفر
-                long len = r.body().contentLength();
-                long fileTotal = len > 0 ? have + len : -1;
-
-                long done = doneBefore + have;
-                try (InputStream in = r.body().byteStream();
-                     OutputStream out = new FileOutputStream(part, resumed)) {
-                    byte[] buf = new byte[64 * 1024];
-                    int n;
-                    while ((n = in.read(buf)) > 0) {
-                        if (CANCEL) throw new Cancelled();
-                        out.write(buf, 0, n);
-                        done += n;
-                        if (cb != null) cb.onProgress(model, done, -1);
-                    }
+                @Override public void onBytes(long done, long total) {
+                    if (cb != null) cb.onProgress(model, before + done, -1);
                 }
-                if (fileTotal > 0 && part.length() != fileTotal) {
-                    throw new IOException("incomplete download: " + name);
-                }
-            }
-            if (!part.renameTo(target)) throw new IOException("rename failed: " + name);
+            });
             doneBefore += target.length();
         }
     }

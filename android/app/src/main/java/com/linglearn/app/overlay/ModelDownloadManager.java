@@ -48,6 +48,8 @@ final class ModelDownloadManager {
     interface Transfer {
         void checkCancelled() throws IOException;
         void onBytes(long done, long total);
+        /** کمتر از این = فایلِ خراب (۰ = بررسی نمی‌شود) */
+        default long minBytes() { return 0; }
     }
 
     private static final Transfer SILENT = new Transfer() {
@@ -219,7 +221,7 @@ final class ModelDownloadManager {
             }
             t.onBytes(done, total);
             if (total > 0 && part.length() != total) throw new IOException("incomplete download");
-            if (target.getName().endsWith(".onnx") && part.length() < 2_000_000L) {
+            if (part.length() < t.minBytes()) {
                 part.delete();
                 throw new IOException("model file too small");
             }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""مدل‌های TTS را از Hugging Face می‌گیرد و در Release مخزن می‌گذارد (اجرا در GitHub Actions).
+"""مدل‌های TTS و STT را از Hugging Face می‌گیرد و در Release مخزن می‌گذارد (اجرا در GitHub Actions).
 
 فایلی که قبلاً منتشر شده دوباره آپلود نمی‌شود (نسخه ثابت می‌ماند).
 """
@@ -29,6 +29,25 @@ for v in PIPER:
 DIRS = [("csukuangfj/kokoro-multi-lang-v1_0", "dict"), (ESPEAK_REPO, "espeak-ng-data")]
 
 
+# ───── STT (هم‌سان با ModelCatalog.STT_MIRROR) ─────
+STT_TAG = "stt-models-v1"
+STT_FILES = {}
+for size in ("tiny", "base", "small"):
+    STT_FILES["csukuangfj/sherpa-onnx-whisper-" + size] = [
+        size + "-encoder.int8.onnx", size + "-decoder.int8.onnx", size + "-tokens.txt"]
+STT_FILES["csukuangfj/sherpa-onnx-streaming-zipformer-en-2023-06-26"] = [
+    "encoder-epoch-99-avg-1-chunk-16-left-128.int8.onnx", "decoder-epoch-99-avg-1-chunk-16-left-128.onnx",
+    "joiner-epoch-99-avg-1-chunk-16-left-128.int8.onnx", "tokens.txt"]
+for repo in ("csukuangfj/sherpa-onnx-streaming-zipformer-bilingual-zh-en-2023-02-20",
+             "k2-fsa/sherpa-onnx-streaming-zipformer-korean-2024-06-16"):
+    STT_FILES[repo] = ["encoder-epoch-99-avg-1.int8.onnx", "decoder-epoch-99-avg-1.onnx",
+                       "joiner-epoch-99-avg-1.int8.onnx", "tokens.txt"]
+STT_FILES["csukuangfj/sherpa-onnx-streaming-zipformer-small-ru-vosk-2025-08-16"] = [
+    "encoder.onnx", "decoder.onnx", "joiner.onnx", "tokens.txt"]
+VOSK_BASE = "https://alphacephei.com/vosk/models/"
+VOSK = ["vosk-model-small-fr-0.22.zip", "vosk-model-small-de-0.15.zip", "vosk-model-small-es-0.42.zip"]
+
+
 def asset_name(path):
     """⚠️ همین قانون در ModelCatalog.assetName هم هست"""
     return "".join(chr(b) if re.match(rb"[A-Za-z0-9.\-]", bytes([b])) else "_%02x" % b
@@ -50,7 +69,7 @@ def gh(*args, check=True):
     return subprocess.run(["gh", *args], check=check, capture_output=True, text=True)
 
 
-def upload(paths, clobber=False):
+def upload(TAG, paths):
     for i in range(0, len(paths), 20):
         batch = paths[i:i + 20]
         for attempt in range(5):
@@ -74,10 +93,10 @@ def tree(repo, rev, sub):
     return out
 
 
-def main():
+def publish(TAG, title, FILES, DIRS, direct):
     if gh("release", "view", TAG, check=False).returncode != 0:
-        gh("release", "create", TAG, "--latest=false", "--title", "TTS models v1", "--notes",
-           "Unmodified copies of third-party TTS models. Each keeps the license of its source repo "
+        gh("release", "create", TAG, "--latest=false", "--title", title, "--notes",
+           "Unmodified copies of third-party models. Each keeps the license of its source repo "
            "(see VERSIONS.txt). Downloaded by the app; do not delete.")
     repo_name = os.environ["GITHUB_REPOSITORY"]
     rid = gh("api", f"repos/{repo_name}/releases/tags/{TAG}", "--jq", ".id").stdout.strip()
@@ -115,8 +134,21 @@ def main():
         sums[name] = digest.hexdigest()
         pending.append(local)
 
+    def direct_file(url, key):
+        name = asset_name(key)
+        if name in have:
+            return
+        local = os.path.join(work, name)
+        digest = hashlib.sha256()
+        with http(url) as r, open(local, "wb") as out:
+            while chunk := r.read(1 << 20):
+                out.write(chunk)
+                digest.update(chunk)
+        sums[name] = digest.hexdigest()
+        pending.append(local)
+
     def flush():
-        upload(pending)
+        upload(TAG, pending)
         for p in pending:
             os.remove(p)
         pending.clear()
@@ -124,7 +156,7 @@ def main():
             p = os.path.join(work, fname)
             with open(p, "w", encoding="utf-8") as f:
                 f.writelines(f"{v}  {k}\n" for k, v in sorted(data.items()))
-            upload([p])
+            upload(TAG, [p])
 
     pending = []
     for repo, files in FILES.items():
@@ -145,8 +177,17 @@ def main():
         listing = os.path.join(work, "list-" + asset_name(f"{repo}/{sub}") + ".json")
         with open(listing, "w", encoding="utf-8") as f:
             json.dump([{"path": o["path"], "size": o.get("size", 0)} for o in entries], f)
-        upload([listing])
-    print("done")
+        upload(TAG, [listing])
+    for url, key in direct:
+        direct_file(url, key)
+        flush()
+    print("done", TAG)
+
+
+def main():
+    publish(TAG, "TTS models v1", FILES, DIRS, [])
+    publish(STT_TAG, "STT models v1", STT_FILES, [],
+            [(VOSK_BASE + z, "vosk/" + z) for z in VOSK])
 
 
 if __name__ == "__main__":

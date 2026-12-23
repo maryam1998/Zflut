@@ -76,6 +76,24 @@ final class ModelCatalog {
         return s.toString();
     }
 
+    // ───────────── 🎙️ STT (Whisper، Vosk، Sherpa) ─────────────
+    /** آینه‌ی نسخه‌ی ثابتِ مدل‌های STT؛ همان قانونِ آینه‌ی TTS */
+    static final String STT_MIRROR = "https://github.com/shmra/modow/releases/download/stt-models-v1/";
+    private static final String VOSK = "https://alphacephei.com/vosk/models/";
+
+    /** لینک‌های یک فایلِ STT به ترتیبِ امتحان: آینه و بعد اصلی */
+    static String[] sttUrls(String url) {
+        int i = url.indexOf(HF_MAIN);
+        if (url.startsWith(HF) && i >= 0) {
+            String path = url.substring(HF.length(), i) + "/" + url.substring(i + HF_MAIN.length());
+            return new String[]{STT_MIRROR + assetName(path), url};
+        }
+        if (url.startsWith(VOSK)) {
+            return new String[]{STT_MIRROR + assetName("vosk/" + url.substring(VOSK.length())), url};
+        }
+        return new String[]{url};
+    }
+
     /** 👄 Lip Sync: ZIPA small (چندزبانه، خروجیِ IPA) — مجوز CC BY 4.0 — https://github.com/lingjzhu/zipa */
     static final Entry LIPSYNC_ZIPA = new Entry(
             "lipsync-zipa",

@@ -12,14 +12,10 @@ import java.io.OutputStream;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
-import okhttp3.OkHttpClient;
-import okhttp3.Request;
-import okhttp3.Response;
 
 /**
  * بسته‌های تشخیص گفتارِ «سریع و سبک» (فرانسوی / آلمانی / اسپانیایی) — مجوز Apache 2.0.
@@ -53,11 +49,6 @@ final class VoskModelManager {
         m.put("es", new Spec("vosk-model-small-es-0.42.zip", 39));
         SPECS = Collections.unmodifiableMap(m);
     }
-
-    private static final OkHttpClient HTTP = new OkHttpClient.Builder()
-            .connectTimeout(15, TimeUnit.SECONDS)
-            .readTimeout(30, TimeUnit.SECONDS)
-            .build();
 
     private static final AtomicBoolean DOWNLOADING = new AtomicBoolean(false);
     private static volatile boolean CANCEL = false;
@@ -170,37 +161,17 @@ final class VoskModelManager {
         if (getModelDir(app, l) != null) return;
 
         File zip = new File(dir, s.zip);
-        File part = new File(dir, s.zip + ".part");
 
         if (!(zip.isFile() && zip.length() > 0)) {
-            long have = part.isFile() ? part.length() : 0;
-            Request.Builder rb = new Request.Builder().url(BASE + s.zip);
-            if (have > 0) rb.header("Range", "bytes=" + have + "-");
-            try (Response r = HTTP.newCall(rb.build()).execute()) {
-                if (r.code() == 416) {                        // .part قبلاً کامل بوده
-                    if (!part.renameTo(zip)) throw new IOException("rename failed: " + s.zip);
-                } else {
-                    if (!r.isSuccessful() || r.body() == null) throw new IOException("HTTP " + r.code() + " for " + s.zip);
-                    boolean resumed = r.code() == 206 && have > 0;
-                    if (!resumed) have = 0;                   // سرور Range را نپذیرفت → از صفر
-                    long len = r.body().contentLength();
-                    long total = len > 0 ? have + len : -1;
-                    long done = have;
-                    try (InputStream in = r.body().byteStream();
-                         OutputStream out = new FileOutputStream(part, resumed)) {
-                        byte[] buf = new byte[64 * 1024];
-                        int n;
-                        while ((n = in.read(buf)) > 0) {
-                            if (CANCEL) throw new Cancelled();
-                            out.write(buf, 0, n);
-                            done += n;
-                            if (cb != null) cb.onProgress(l, done, total);
-                        }
-                    }
-                    if (total > 0 && part.length() != total) throw new IOException("incomplete download: " + s.zip);
-                    if (!part.renameTo(zip)) throw new IOException("rename failed: " + s.zip);
+            ModelDownloadManager.fetchFile(ModelCatalog.sttUrls(BASE + s.zip), zip,
+                    new ModelDownloadManager.Transfer() {
+                @Override public void checkCancelled() throws IOException {
+                    if (CANCEL) throw new Cancelled();
                 }
-            }
+                @Override public void onBytes(long done, long total) {
+                    if (cb != null) cb.onProgress(l, done, total);
+                }
+            });
         }
 
         if (CANCEL) throw new Cancelled();
