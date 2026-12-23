@@ -1,0 +1,19 @@
+# مدل‌های TTS را در Release «tts-models-v1» می‌گذارد. یک بار دستی اجرا کنید (Actions → TTS models → Run).
+name: TTS models
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mirror models to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/mirror_tts_models.py
