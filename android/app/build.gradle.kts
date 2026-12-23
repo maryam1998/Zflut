@@ -158,6 +158,8 @@ dependencies {
 
     implementation("androidx.core:core:1.13.1")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    // باز کردنِ آرشیوِ tar.bz2 مدلِ Lip Sync
+    implementation("org.apache.commons:commons-compress:1.21")
     // Vosk (Apache-2.0): موتورِ «سرعت بالا» برای فرانسوی/آلمانی/اسپانیایی (بسته‌ی مدل داخل APK نیست؛ کاربر دانلود می‌کند)
     implementation("com.alphacephei:vosk-android:0.3.75")
     implementation("com.google.mlkit:translate:17.0.3")

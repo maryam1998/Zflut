@@ -5466,7 +5466,11 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     _pmLastMs = ms;
     var tOpen = 0.0, tRound = 0.0;
     final level = speaking ? _ctl.voiceLevel : null;
-    if (speaking) {
+    final pose = speaking ? _visemePose() : null;
+    if (pose != null) {
+      tOpen = 0.8 * pose.$1;
+      tRound = 0.6 * pose.$2;
+    } else if (speaking) {
       final seg = ms ~/ 210;
       final e = math.sin((ms % 210) / 210 * math.pi);
       if (level != null) {
@@ -5479,7 +5483,8 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
       }
       if (_visemeHash(seg + 5) % 5 == 0) tRound = 0.25 * e;
     }
-    final tau = tOpen > _pmOpen ? 35.0 : 65.0;
+    // بسته شدنِ لب برای p/b/m باید سریع باشد
+    final tau = tOpen > _pmOpen ? 35.0 : (pose != null && pose.$1 == 0 ? 25.0 : 65.0);
     final a = 1 - math.exp(-dt / tau);
     _pmOpen += (tOpen - _pmOpen) * a;
     _pmRound += (tRound - _pmRound) * (1 - math.exp(-dt / 140.0));
@@ -5489,6 +5494,40 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
       return null;
     }
     return MouthShape(_pmOpen, _pmRound);
+  }
+
+  // ── Phoneme/Viseme: (باز بودن، گردی، کشیدگی) به ترتیبِ شماره‌های LipSync.java ──
+  static const List<(double, double, double)> _kVisemePose = [
+    (0.0, 0.0, 0.5), // 0 نامعلوم
+    (0.0, 0.0, 0.5), // 1 سکوت
+    (0.0, 0.0, 0.4), // 2 p b m — لبِ بسته
+    (0.12, 0.0, 0.5), // 3 f v
+    (1.0, 0.0, 0.35), // 4 a
+    (0.45, 0.0, 1.0), // 5 e i
+    (0.70, 0.75, 0.05), // 6 o
+    (0.35, 1.0, 0.0), // 7 u w
+    (0.25, 0.0, 0.6), // 8 t d n l s z
+    (0.28, 0.55, 0.15), // 9 sh ch r
+    (0.40, 0.0, 0.4), // 10 k g h
+    (0.50, 0.15, 0.4), // 11 ə
+  ];
+  double _vOpen = 0, _vRound = 0, _vSmile = 0.5;
+  int _vLastMs = 0;
+
+  /// حالتِ نرم‌شده‌ی دهان از روی آوا؛ null = مدل/صدای اپ در دسترس نیست (روشِ قبلی).
+  (double, double, double)? _visemePose() {
+    final v = _ctl.viseme;
+    if (v == null || v >= _kVisemePose.length) return null;
+    final t = _kVisemePose[v];
+    final loud = 0.65 + 0.35 * (_ctl.voiceLevel ?? 1.0);
+    final ms = DateTime.now().millisecondsSinceEpoch;
+    final dt = _vLastMs == 0 ? 16 : (ms - _vLastMs).clamp(1, 80);
+    _vLastMs = ms;
+    final a = 1 - math.exp(-dt / (t.$1 == 0 ? 18.0 : 35.0));
+    _vOpen += (t.$1 * loud - _vOpen) * a;
+    _vRound += (t.$2 - _vRound) * a;
+    _vSmile += (t.$3 - _vSmile) * a;
+    return (_vOpen, _vRound, _vSmile);
   }
 
   static const List<_Viseme> _visemes = [
@@ -5510,6 +5549,12 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
   /// گاهی هم مکث می‌کند و روی لبخندِ بسته می‌ماند. null = ساکت.
   _Viseme? _mouthViseme(bool speaking) {
     if (!speaking) return null;
+    final pose = _visemePose();
+    if (pose != null) {
+      final (open, round, smile) = pose;
+      return _Viseme(0.26 + 0.08 * (smile - 0.4) - 0.13 * round,
+          0.012 + 0.105 * open, smile);
+    }
     final ms = DateTime.now().millisecondsSinceEpoch;
     const seg = 140;
     final i = ms ~/ seg;
@@ -5529,6 +5574,8 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
   /// متفاوت (آ، ای، ایی، او، اوو) و شدتِ متفاوت دارد و هر چند هجا یک مکثِ کوتاه می‌آید. null = ساکت.
   _Talk? _talkShape(bool speaking) {
     if (!speaking) return null;
+    final pose = _visemePose();
+    if (pose != null) return _Talk(pose.$1, pose.$2, pose.$3);
     final ms = DateTime.now().millisecondsSinceEpoch;
     const syl = 180;
     final i = ms ~/ syl;

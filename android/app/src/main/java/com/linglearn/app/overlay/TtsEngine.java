@@ -1548,6 +1548,8 @@ final class TtsEngine {
         final AtomicBoolean pollStop = new AtomicBoolean(false);
         final AtomicBoolean playingFlag = new AtomicBoolean(false);
         final Runnable startHook = () -> { playingFlag.set(true); firePlayStart(psCb); };
+        // 👄 Phoneme → Viseme (فقط وقتی آواتار منتظرِ حرکتِ لب است)
+        final LipSync.Session lip = pstCb != null ? LipSync.session(dbgCtx, sampleRate) : null;
         try {
             track = takeTrack();
             headBase = track.getPlaybackHeadPosition() & 0xFFFFFFFFL;
@@ -1562,6 +1564,7 @@ final class TtsEngine {
                 Thread poller = new Thread(() -> {
                     boolean last = true; // رویدادِ شروعِ پخش قبلاً on=true فرستاده
                     float lastLevel = -1f;
+                    int lastViseme = LipSync.NONE;
                     long lastSent = 0, lastHead = 0, lastMoved = SystemClock.uptimeMillis();
                     while (!pollStop.get()) {
                         try { Thread.sleep(15); } catch (InterruptedException ie) { return; }
@@ -1588,12 +1591,16 @@ final class TtsEngine {
                             for (long w = Math.max(0, idx - 2); w <= idx + 2 && w < vCount[0]; w++) m = Math.max(m, vRms[0][(int) w]);
                             level = (float) Math.min(1.0, m / (vMax[0] * 0.75));
                         }
-                        if (voiced != last || (voiced && now - lastSent >= 40 && Math.abs(level - lastLevel) > 0.05f)) {
+                        final int viseme = lip == null || !voiced ? LipSync.NONE : lip.visemeAt(head);
+                        if (voiced != last || viseme != lastViseme
+                                || (voiced && now - lastSent >= 40 && Math.abs(level - lastLevel) > 0.05f)) {
+                            lastViseme = viseme;
                             last = voiced;
                             lastLevel = level;
                             lastSent = now;
                             if (pollStop.get()) return;
-                            try { pstCb.onState(voiced, level); } catch (Throwable ignored) {}
+                            // ویزیم داخلِ همان عددِ level: viseme*2 + level (در speech_controller.dart باز می‌شود)
+                            try { pstCb.onState(voiced, viseme * 2 + level); } catch (Throwable ignored) {}
                         }
                     }
                 }, "tts-lipsync");
@@ -1611,6 +1618,7 @@ final class TtsEngine {
                 short[] c = q.poll(40, TimeUnit.MILLISECONDS);
                 if (c == null) continue;
                 if (c == END) break;
+                if (lip != null) lip.submit(c, frames);
                 int off = 0;
                 while (off < c.length) {
                     if (epoch.get() != myEpoch || released) { cancelled = true; break loop; }
@@ -1700,6 +1708,7 @@ final class TtsEngine {
                 giveBackTrack(track, ok && !cancelled);   // خطا/لغو → آزاد؛ پخشِ سالم → برای جمله‌ی بعد نگه دار
             }
             pollStop.set(true);
+            if (lip != null) lip.close();
             once.onDone(cancelled || ok);
         }
     }

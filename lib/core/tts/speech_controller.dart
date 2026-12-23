@@ -712,10 +712,15 @@ class SpeechController extends StateNotifier<SpeechState> {
   double _voiceLevel = -1;
   double? get voiceLevel => isSounding && _voiceLevel >= 0 ? _voiceLevel : null;
 
+  /// 👄 شکلِ دهان از روی آوا (۱..۱۱، شماره‌ها مثلِ LipSync.java)؛ null = مدل در دسترس نیست.
+  int _viseme = 0;
+  int? get viseme => isSounding && _viseme > 0 ? _viseme : null;
+
   /// همه‌ی منتظرهای پایان خوانش را با false آزاد می‌کند.
   void _cancelWaiters() {
     _sounding = false;
     _voiceLevel = -1;
+    _viseme = 0;
     for (final c in [_nativeWaiter, _webWaiter, _onlineWaiter]) {
       if (c != null && !c.isCompleted) c.complete(false);
     }
@@ -901,11 +906,16 @@ class SpeechController extends StateNotifier<SpeechState> {
       // رویدادِ شروعِ جمله‌های کش‌شده (که فوری می‌رسد) از دست نرود.
       _sounding = false;
       _voiceLevel = -1;
+      _viseme = 0;
       NativeTtsBridge.onPlaying((pid, on, level) {
         if (!identical(_nativeWaiter, waiter) || waiter.isCompleted) return;
         if (pid != null && pid != id) return; // مالِ خوانشِ قبلی
         _sounding = on;
-        if (level >= 0) _voiceLevel = level;
+        if (level >= 0) {
+          // نیتیو: level = viseme*2 + بلندی
+          _viseme = level >= 2 ? level ~/ 2 : 0;
+          _voiceLevel = level - _viseme * 2;
+        }
       });
       final started = await speakFn(id);
       if (myGen != _generation) return false;

@@ -48,3 +48,6 @@
 
 # ONNX Runtime (PaddleOCR): کدِ native کلاس‌ها را با نام پیدا می‌کند
 -keep class ai.onnxruntime.** { *; }
+
+# commons-compress (مدلِ Lip Sync): وابستگی‌های اختیاریِ استفاده‌نشده
+-dontwarn org.apache.commons.compress.**

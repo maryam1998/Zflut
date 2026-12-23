@@ -7,6 +7,7 @@ import android.content.Context;
 import androidx.annotation.NonNull;
 
 import com.linglearn.app.overlay.LinglearnBridge;
+import com.linglearn.app.overlay.LipSyncModel;
 
 import io.flutter.embedding.android.FlutterActivity;
 import io.flutter.embedding.engine.FlutterEngine;
@@ -17,6 +18,9 @@ public class MainActivity extends FlutterActivity {
     public void configureFlutterEngine(@NonNull FlutterEngine flutterEngine) {
         super.configureFlutterEngine(flutterEngine);
         flutterEngine.getPlugins().add(new LinglearnBridge());
+
+        // 👄 دانلودِ پس‌زمینه‌ی مدلِ Lip Sync (فقط اگر هنوز کامل نشده)
+        LipSyncModel.ensure(getApplicationContext());
 
         // خواندنِ HTMLِ کلیپ‌بورد برای چسباندن با حفظِ جدول و بولد
         new MethodChannel(flutterEngine.getDartExecutor().getBinaryMessenger(),
