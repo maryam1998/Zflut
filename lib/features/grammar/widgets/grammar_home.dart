@@ -6,17 +6,19 @@ import '../../../core/theme/app_theme_colors.dart';
 import '../../community/community_share.dart' show ct;
 import '../../tabs/_hope_panel.dart';
 
-/// سه کارتِ «ایجاد گرامر جدید».
+/// چهار کارتِ «ایجاد گرامر جدید».
 class GrammarEntryCards extends StatelessWidget {
   final VoidCallback onAskAi;
   final VoidCallback onPaste;
   final VoidCallback onSaved;
+  final VoidCallback onAppSentences;
   final int savedCount;
   const GrammarEntryCards({
     super.key,
     required this.onAskAi,
     required this.onPaste,
     required this.onSaved,
+    required this.onAppSentences,
     this.savedCount = 0,
   });
 
@@ -46,6 +48,24 @@ class GrammarEntryCards extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: _EntryCard(
+                  asset: 'assets/icons/grammar_app_sentence.png',
+                  title: ct(context, 'گرامرِ جمله‌های اپ', 'From app sentences'),
+                  subtitle: ct(context, 'جمله‌هایی که به یادگیریِ گرامر افزوده‌ای',
+                      'Sentences you added to grammar'),
+                  onTap: onAppSentences,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 8),
+        IntrinsicHeight(
+          child: Row(
+            textDirection: TextDirection.rtl,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: _EntryCard(
                   asset: 'assets/icons/grammar_user_write.png',
                   title: ct(context, 'وارد کردن متن آماده', 'Paste ready text'),
                   subtitle: ct(context, 'ذخیره‌ی متنِ خودت، بدون نیاز به اینترنت',
@@ -56,7 +76,7 @@ class GrammarEntryCards extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: _EntryCard(
-                  icon: Icons.auto_awesome,
+                  asset: 'assets/icons/grammar_ai_ask.png',
                   title: ct(context, 'تحلیل گرامر با AI اپ', 'Analyze with app AI'),
                   subtitle: ct(context, 'نوشتن یا پرسیدنِ سؤالِ گرامری',
                       'Write or ask a grammar question'),

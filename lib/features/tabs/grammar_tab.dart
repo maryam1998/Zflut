@@ -42,6 +42,33 @@ import '../community/community_grammar_widgets.dart' show CommunityGrammarSectio
 
 /// تب «گرامر» — هم‌شکل GrammarPanel در Hope.
 /// حالتِ خالی: عنوان + توضیح + «هنوز نکته‌ی گرامری‌ای ذخیره نکردی...»
+/// چهار منبعِ گرامر
+enum _Src { saved, app, user, ai }
+
+_Src _srcOf(GrammarNote n) {
+  if (n.id.startsWith('cm:')) return _Src.saved;
+  if (n.fromUser) return _Src.user;
+  // سؤالِ پرسیده‌شده از AI: لغت ندارد ولی پرسش و عنوان دارد
+  if (n.word.isEmpty && n.title.isNotEmpty && n.sentence.isNotEmpty) {
+    return _Src.ai;
+  }
+  return _Src.app;
+}
+
+const Map<_Src, String> _srcAsset = {
+  _Src.saved: 'assets/icons/story_saved.png',
+  _Src.app: 'assets/icons/grammar_app_sentence.png',
+  _Src.user: 'assets/icons/grammar_user_write.png',
+  _Src.ai: 'assets/icons/grammar_ai_ask.png',
+};
+
+String _srcLabel(BuildContext context, _Src s) => switch (s) {
+      _Src.saved => ct(context, 'گرامرهای ذخیره‌شده', 'Saved grammar'),
+      _Src.app => ct(context, 'جمله‌های داخل اپ', 'Sentences from the app'),
+      _Src.user => ct(context, 'واردشده توسط کاربر', 'Added by you'),
+      _Src.ai => ct(context, 'سؤال‌های گرامر با AI', 'AI grammar questions'),
+    };
+
 class GrammarTab extends ConsumerStatefulWidget {
   const GrammarTab({super.key});
 
@@ -60,7 +87,8 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
   bool _byCategory = false;
   final _search = TextEditingController();
   String? _fLang; // فیلترِ زبان
-  bool? _fUser; // فیلترِ منبع: true = واردشده، false = تولیدشده
+  _Src? _fSrc; // فیلترِ منبع
+  final _listKey = GlobalKey();
   static const int _kCardPage = 12;
   int _shownCards = _kCardPage; // ⚡ کارت‌ها با اسکرول اضافه می‌شوند
 
@@ -132,7 +160,7 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
         _lang = null;
         _topic = null;
         _fLang = null;
-        _fUser = null;
+        _fSrc = null;
       });
     }
     _snack(ok
@@ -151,7 +179,7 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
       _lang = null;
       _topic = null;
       _fLang = null;
-      _fUser = null;
+      _fSrc = null;
       _expanded = id;
     });
   }
@@ -189,6 +217,25 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
         ),
       );
 
+  void _showAppSentences() {
+    _search.clear();
+    setState(() {
+      _byCategory = false;
+      _lang = null;
+      _topic = null;
+      _fLang = null;
+      _fSrc = _Src.app;
+      _shownCards = _kCardPage;
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final ctx = _listKey.currentContext;
+      if (ctx != null) {
+        Scrollable.ensureVisible(ctx,
+            duration: const Duration(milliseconds: 350));
+      }
+    });
+  }
+
   List<Widget> _homeHeader(List<GrammarNote> notes) {
     final c = context.appColors;
     final langs = {for (final n in notes) n.langCode}.toList();
@@ -212,7 +259,8 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
         onAskAi: _askAi,
         onPaste: _pasteNew,
         onSaved: _showSaved,
-        savedCount: notes.where((n) => n.id.startsWith('cm:')).length,
+        onAppSentences: _showAppSentences,
+        savedCount: notes.where((n) => _srcOf(n) == _Src.saved).length,
       ),
       Row(
         // دکمه‌ی نمای کارتی در همه‌ی زبان‌ها سمتِ راست
@@ -237,6 +285,7 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
       ),
       if (!_byCategory && notes.isNotEmpty) ...[
         TextField(
+          key: _listKey,
           controller: _search,
           onChanged: (_) => setState(() => _shownCards = _kCardPage),
           style: TextStyle(color: c.ink, fontSize: 13),
@@ -255,32 +304,24 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
           spacing: 8,
           runSpacing: 8,
           children: [
-            chip(context.l10n.review_filter_all, _fLang == null && _fUser == null,
+            chip(context.l10n.review_filter_all, _fLang == null && _fSrc == null,
                 () {
               _fLang = null;
-              _fUser = null;
+              _fSrc = null;
             }),
             for (final code in langs)
               chip(langDisplayName(context, code), _fLang == code,
                   () => _fLang = _fLang == code ? null : code),
-            _SourceIcon(
-              asset: 'assets/icons/grammar_user_write.png',
-              tooltip: ct(context, 'واردشده توسط کاربر', 'Added by you'),
-              active: _fUser == true,
-              onTap: () => setState(() {
-                _fUser = _fUser == true ? null : true;
-                _shownCards = _kCardPage;
-              }),
-            ),
-            _SourceIcon(
-              asset: 'assets/icons/logo_mark.png',
-              tooltip: ct(context, 'تولیدشده با ALL LING ONE', 'Made with ALL LING ONE'),
-              active: _fUser == false,
-              onTap: () => setState(() {
-                _fUser = _fUser == false ? null : false;
-                _shownCards = _kCardPage;
-              }),
-            ),
+            for (final s in _Src.values)
+              _SourceIcon(
+                asset: _srcAsset[s]!,
+                tooltip: _srcLabel(context, s),
+                active: _fSrc == s,
+                onTap: () => setState(() {
+                  _fSrc = _fSrc == s ? null : s;
+                  _shownCards = _kCardPage;
+                }),
+              ),
           ],
         ),
       ],
@@ -489,7 +530,7 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
         : ([
             for (final n in notes)
               if ((fLang == null || n.langCode == fLang) &&
-                  (_fUser == null || n.fromUser == _fUser) &&
+                  (_fSrc == null || _srcOf(n) == _fSrc) &&
                   (q.isEmpty ||
                       '${n.title}\n${n.word}\n${n.sentence}\n${n.markdown}'
                           .toLowerCase()
@@ -773,7 +814,7 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
           ),
         if (!_byCategory &&
             fLang != null &&
-            _fUser == null &&
+            _fSrc == null &&
             q.isEmpty &&
             !_selectMode &&
             listed.length <= _shownCards)
@@ -1084,14 +1125,8 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
                                     'From the community'),
                               )
                             : _SourceIcon(
-                                asset: note.fromUser
-                                    ? 'assets/icons/grammar_user_write.png'
-                                    : 'assets/icons/logo_mark.png',
-                                tooltip: note.fromUser
-                                    ? ct(context, 'واردشده توسط کاربر',
-                                        'Added by you')
-                                    : ct(context, 'تولیدشده با ALL LING ONE',
-                                        'Made with ALL LING ONE'),
+                                asset: _srcAsset[_srcOf(note)]!,
+                                tooltip: _srcLabel(context, _srcOf(note)),
                               ),
                       ),
                     ),
