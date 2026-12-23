@@ -16,6 +16,8 @@ import { aiConfigReport, saveAiConfig } from "./ai_config.js";
 import { subReport, saveSub } from "./admin_subs.js";
 import { readPromo, savePromo } from "./promo.js";
 import { convReport } from "./conv_stats.js";
+import { supabaseUsage } from "./admin_supabase.js";
+import { cfUsageReport } from "./cf_usage.js";
 import { PANEL_HTML } from "./admin_panel.js";
 
 const D = /^\d{4}-\d{2}-\d{2}$/;
@@ -489,11 +491,13 @@ export async function handleAdminApi(request, env, url) {
   try {
     if (path === "me") return jr({ email: admin.email, users_api: !!env.SUPABASE_SERVICE_KEY });
     if (path === "ai-config") return jr(await aiConfigReport(env));
+    if (path === "cf-usage") return jr(await cfUsageReport(env, url.searchParams.get("refresh") === "1"));
     if (path === "user-sub") {
       const su = await supabaseUsers(env);
       return jr({ users_available: su.available, ...(await subReport(env, url.searchParams.get("q"), su.list)) });
     }
     if (path === "promo") return jr(await readPromo(env));
+    if (path === "supabase") return jr(await supabaseUsage(env, await supabaseUsers(env), url.searchParams.get("refresh") === "1"));
     if (path === "finance") return jr(await financeReport(env, range(url)));
     if (path === "overview") return jr(await overview(env, url));
     if (path === "ai") {

@@ -64,6 +64,7 @@ svg text{fill:var(--mut);font-size:10px}
 .t3 td[data-l]::before{content:attr(data-l);color:var(--mut);flex:none}}
 .xs{overflow-x:auto}
 .wide{width:100%;max-width:520px}
+.cfb{display:block;width:100%;height:14px;margin:10px 0 2px;border-radius:6px}.cfs{color:var(--mut);font-size:12.5px;margin:4px 0 6px}.cfm{margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -87,6 +88,8 @@ svg text{fill:var(--mut);font-size:10px}
     <a data-v="subman">مدیریت اشتراک</a>
     <a data-v="promo">تبلیغات</a>
     <a data-v="limits">سقف‌های مصرف</a>
+    <a data-v="supa">مصرف Supabase</a>
+    <a data-v="cf">مصرف Cloudflare</a>
     <a data-v="aicfg">مدل‌ها و زنجیره‌ها</a>
     <a data-v="pop">رتبه‌بندی محبوبیت</a>
     <a data-v="pay">پرداخت‌ها و اشتراک‌ها</a>
@@ -268,7 +271,7 @@ function popDetail(d){
   h+='<table style="margin-top:10px"><tr><th>پرکاربرترین کاربران</th><th>استفاده</th></tr>'+(d.top_users.map(function(u){return '<tr><td dir="ltr">'+esc(u.email||String(u.user_id).slice(0,8))+'</td><td class="num">'+n(u.uses)+'</td></tr>'}).join("")||'<tr><td colspan="2" class="empty">—</td></tr>')+'</table></div>';
   return h+'</div></div>';
 }
-var TITLES={dash:"داشبورد",ai:"گزارش مصرف هوش مصنوعی",pop:"رتبه‌بندی محبوبیت امکانات",users:"کاربران",pay:"پرداخت‌ها، اشتراک‌ها و اعتبارها",stories:"داستان‌ها",shared:"محتوای اشتراکی کاربران",words:"آمار لغات",convs:"آمار مکالمات",fin:"گزارش‌های مالی",aicfg:"مدل‌ها و زنجیره‌ها",subman:"مدیریت اشتراک",promo:"تبلیغات",limits:"سقف‌های مصرف"};
+var TITLES={dash:"داشبورد",ai:"گزارش مصرف هوش مصنوعی",pop:"رتبه‌بندی محبوبیت امکانات",users:"کاربران",pay:"پرداخت‌ها، اشتراک‌ها و اعتبارها",stories:"داستان‌ها",shared:"محتوای اشتراکی کاربران",words:"آمار لغات",convs:"آمار مکالمات",fin:"گزارش‌های مالی",aicfg:"مدل‌ها و زنجیره‌ها",subman:"مدیریت اشتراک",promo:"تبلیغات",limits:"سقف‌های مصرف",cf:"مصرف Cloudflare",supa:"مصرف Supabase"};
 var SOON={};
 
 // ── مرحله ۲: کاربران و پرداخت‌ها
@@ -491,6 +494,100 @@ $("#view").addEventListener("click",function(e){
   var body=k==="rate"?{usd_toman:$("#fin_rate").value}:{sku:k,price:document.querySelector('[data-price="'+k+'"]').value};
   fetch("/admin/api/finance",{method:"POST",headers:{"X-Admin-Req":"1","Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw 0;load()}).catch(function(){alert("ذخیره نشد")});
 });
+// ── مصرف Cloudflare
+var cfForce=false;
+function size(b){b=Number(b)||0;var u=b>=1073741824?[1073741824," GB"]:b>=1048576?[1048576," MB"]:[1024," KB"];return (b/u[0]).toLocaleString("fa-IR",{maximumFractionDigits:2})+u[1]}
+function cfBar(used,max){
+  var p=max?used*100/max:0,c=p>=90?"var(--bad)":p>=70?"var(--acc)":"var(--ok)",w=Math.min(100,used?Math.max(1,p):0);
+  // SVG: چون CSP پنل استایلِ درون‌خطی (style="") را اجرا نمی‌کند
+  return '<svg class="cfb" viewBox="0 0 100 10" preserveAspectRatio="none"><rect width="100" height="10" fill="var(--line)"/><rect x="'+(100-w)+'" width="'+w+'" height="10" fill="'+c+'"/></svg><div class="cfs">'+p.toFixed(p<10?2:0)+'٪ مصرف شده</div>';
+}
+function cfCard(title,m,max,fmt,period,freeInfo,paidInfo){
+  var h='<div class="card"><h3>'+title+'</h3>';
+  if(m.used==null)return h+'<div class="note warn" dir="auto">دریافت نشد: '+esc(m.err)+'</div></div>';
+  var over=m.used>max,near=!over&&m.used>=max*0.7;
+  h+='<span class="pill '+(over||near?"bad":"ok")+'">'+(over?"از سقف گذشته":near?"نزدیک سقف":"در محدوده‌ی سقف")+'</span>'+cfBar(m.used,max);
+  h+='<div>مصرف‌شده: <b>'+fmt(m.used)+'</b> از '+fmt(max)+'</div><div>باقی‌مانده: <b>'+fmt(Math.max(0,max-m.used))+'</b></div>';
+  h+='<div class="cfs">'+period+'<br>'+freeInfo+'<br>'+paidInfo+'</div>';
+  return h+'</div>';
+}
+function cfView(d){
+  if(!d.available)return '<div class="note warn">برای دیدن مصرف، این Secretها روی Worker تنظیم نیست: <bdi>'+esc(d.missing.join(", "))+'</bdi><br>توکن باید دسترسی <bdi>Account Analytics: Read</bdi> داشته باشد.</div>';
+  var L=d.limits,M=d.meters,paid=d.plan==="paid";
+  var daily="سهمیه‌ی روزانه؛ ساعت ۰۰:۰۰ UTC (۳:۳۰ بامداد تهران) صفر می‌شود.";
+  var period=paid?"سهمیه‌ی همین ماه":daily;
+  var stop=function(x){return paid?"بیشتر از سقف: خودکار شارژ می‌شود.":"رایگان: اگر تمام شود، "+x+" تا روز بعد (هزینه‌ای کم نمی‌شود)."};
+  var price=function(x){return (paid?"قیمت مازاد: ":"با پلن پولی (حداقل ۵$ در ماه): ")+x};
+  var errs=["requests","rowsRead","neurons","storage"].some(function(k){return M[k].err});
+  var h='<div class="note">پلن فعلی: <b>'+(paid?"پولی (Workers Paid)":"رایگان")+'</b> · اعداد مربوط به کل اکانت Cloudflare است و ممکن است چند دقیقه تأخیر داشته باشد. دریافت: '+esc(ftime(d.at))+' <button class="btn sec sm" id="cf_refresh">تازه‌سازی</button></div>';
+  if(errs)h+='<div class="note warn">بعضی آمارها دریافت نشد. اگر خطا مربوط به دسترسی است، در Cloudflare به توکن <bdi>CF_API_TOKEN</bdi> دسترسی <bdi>Account → Account Analytics → Read</bdi> بدهید.</div>';
+  h+='<div class="cols">';
+  h+=cfCard("درخواست‌های Worker",M.requests,L.requests,n,period,stop("اپ خطا می‌دهد"),price("۰٫۳۰$ هر یک میلیون"));
+  h+=cfCard("Workers AI (نورون)",M.neurons,L.neurons,n,daily,paid?"تا ۱۰ هزار در روز رایگان است.":stop("مدل‌های Cloudflare جواب نمی‌دهند"),price("۰٫۰۱۱$ هر ۱۰۰۰ نورون"));
+  h+=cfCard("دیتابیس D1: ردیف خوانده‌شده",M.rowsRead,L.rowsRead,n,period,stop("دیتابیس خطا می‌دهد"),price("۰٫۰۰۱$ هر یک میلیون"));
+  h+=cfCard("دیتابیس D1: ردیف نوشته‌شده",M.rowsWritten,L.rowsWritten,n,period,stop("ذخیره در دیتابیس خطا می‌دهد"),price("۱$ هر یک میلیون"));
+  h+=cfCard("فضای دیتابیس D1",M.storage,L.storage,size,"فضای ذخیره‌شده (صفر نمی‌شود)",paid?"تا ۵ گیگ شامل پلن است.":"رایگان تا ۵ گیگ؛ هر دیتابیس حداکثر ۵۰۰ مگابایت.",price("۰٫۷۵$ هر گیگ در ماه"));
+  h+=cfCard("تعداد دیتابیس‌ها",M.databases,L.databases,n,"دیتابیس‌هایی که در ۷ روز اخیر آمار داشته‌اند","رایگان تا ۱۰ دیتابیس.","");
+  h+=cfCard("متغیرها و Secretهای Worker",M.envVars,L.envVars,n,"سقف تعداد برای هر Worker","اگر پر شود، دیپلوی شکست می‌خورد.",paid?"":"پلن پولی: تا ۱۲۸ عدد");
+  h+='<div class="card"><h3>تبدیل تصویر (Images)</h3><p>سقف رایگان: <b>'+n(L.images)+'</b> تبدیل در ماه</p><div class="cfs">مصرف این بخش اینجا خوانده نمی‌شود؛ در داشبورد Cloudflare بخش Images ببینید.<br>'+price("۰٫۵۰$ هر ۱۰۰۰ تبدیل")+'</div></div></div>';
+  var lines=function(title,m,color){return '<div class="card"><h3>'+title+'</h3>'+(m.err?'<div class="empty">—</div>':line([{label:title,color:color,pts:m.series}]))+'</div>'};
+  h+='<div class="cols">'+lines("درخواست‌ها (۷ روز)",M.requests,"var(--c3)")+lines("نورون AI (۷ روز)",M.neurons,"var(--c4)")+lines("ردیف خوانده‌شده (۷ روز)",M.rowsRead,"var(--c2)")+lines("ردیف نوشته‌شده (۷ روز)",M.rowsWritten,"var(--c1)")+'</div>';
+  h+='<div class="card cfm"><h3>امروز به تفکیک Worker</h3>'+tbl(["Worker","درخواست","خطا","CPU میانه","CPU صدک ۹۹"],d.scripts.map(function(x){return '<tr><td dir="ltr">'+esc(x.name)+'</td><td>'+n(x.requests)+'</td><td>'+n(x.errors)+'</td><td dir="ltr">'+x.cpu50.toFixed(1)+' ms</td><td dir="ltr">'+x.cpu99.toFixed(1)+' ms</td></tr>'}))+
+    '<div class="cfs">سقف CPU در پلن '+(paid?"پولی ۳۰ ثانیه":"رایگان ۱۰ میلی‌ثانیه")+' برای هر درخواست است.</div></div>';
+  h+='<div class="cols"><div class="card"><h3>حجم هر دیتابیس</h3>'+tbl(["شناسه","حجم","سقف هر دیتابیس"],d.databases.map(function(x){return '<tr><td dir="ltr">'+esc(String(x.id).slice(0,8))+'</td><td>'+size(x.bytes)+'</td><td>'+size(L.dbSize)+'</td></tr>'}))+'</div>';
+  h+='<div class="card"><h3>نورون امروز به تفکیک مدل</h3>'+tbl(["مدل","نورون"],d.models.map(function(x){return '<tr><td dir="ltr">'+esc(x.model)+'</td><td>'+n(x.neurons)+'</td></tr>'}))+'</div></div>';
+  return h;
+}
+$("#view").addEventListener("click",function(e){if(e.target.id==="cf_refresh"&&cur==="cf"){cfForce=true;load()}});
+// ── مصرف Supabase (سهمیه‌ها طبق صفحه‌ی قیمتِ Supabase؛ اگر تغییر کرد همین‌جا عوض کن)
+var SUPA={free:{name:"رایگان",db:500*1048576,storage:1073741824,mau:50000,egress:5},pro:{name:"Pro",db:8*1073741824,storage:100*1073741824,mau:100000,egress:250}};
+var SUPA_PRICE={base:25,db:0.125,storage:0.0213,mau:0.00325,egress:0.09};
+var supaPlan="free",supaRefresh=false,supaLast=null;
+try{if(localStorage.getItem("supaPlan")==="pro")supaPlan="pro"}catch(e){}
+function bytes(b){if(b==null)return "—";var u=["B","KB","MB","GB","TB"],i=0;b=Number(b);while(b>=1024&&i<4){b/=1024;i++}return new Intl.NumberFormat("fa-IR",{maximumFractionDigits:i>1?2:0}).format(b)+" "+u[i]}
+function meter(pct){var c=pct>=95?"var(--bad)":pct>=80?"var(--acc)":"var(--ok)";return '<svg width="100%" height="10" style="display:block;direction:ltr"><rect width="100%" height="10" rx="5" fill="var(--line)"/><rect width="'+Math.min(100,pct).toFixed(1)+'%" height="10" rx="5" fill="'+c+'"/></svg>'}
+function supaCard(title,used,quota,fmt,overUnit,price){
+  var h='<div class="card"><h3>'+title+'</h3>';
+  if(used==null)return h+'<div class="empty">در دسترس نیست</div></div>';
+  var pct=used*100/quota,over=used-quota;
+  var st=over>0?["bad","از سهمیه گذشته"]:pct>=80?["bad","نزدیک سقف"]:["ok","داخل سهمیه"];
+  h+=meter(pct)+'<p>مصرف‌شده: <b>'+fmt(used)+'</b> از '+fmt(quota)+' ('+new Intl.NumberFormat("fa-IR",{maximumFractionDigits:1}).format(pct)+'٪)<br>باقی‌مانده: <b>'+fmt(Math.max(0,-over))+'</b></p><span class="pill '+st[0]+'">'+st[1]+'</span>';
+  if(over>0)h+=supaPlan==="free"?'<p>برای ادامه باید Pro بخرید (از $'+SUPA_PRICE.base+' در ماه).</p>':'<p>هزینه‌ی اضافه‌ی تقریبی: <b>$'+(over/overUnit*price).toFixed(2)+'</b> در ماه</p>';
+  return h+'</div>';
+}
+function supaView(d){
+  supaLast=d;
+  if(!d.available)return '<div class="note warn">'+esc(d.reason||"در دسترس نیست")+'</div>';
+  var s=d.sql||{},m=d.metrics||{},q=SUPA[supaPlan];
+  var h='<div class="bar">'+Object.keys(SUPA).map(function(k){return '<span class="chip'+(supaPlan===k?" on":"")+'" data-sp="'+k+'">پلن '+SUPA[k].name+'</span>'}).join("")+' <button class="btn sec sm" id="sp_ref">به‌روزرسانی</button></div>';
+  h+='<div class="note">پلنِ پروژه‌ی خودتان را انتخاب کنید (از Supabase خوانده نمی‌شود). آخرین دریافت: '+esc(ftime(d.at))+'</div>';
+  if(!s.available)h+='<div class="note warn">'+(s.reason==="no_sql"?"فایل supabase/admin_usage.sql را یک‌بار در Supabase → SQL Editor اجرا کنید تا حجم فایل‌ها، کاربر فعال ماه و اتصال‌ها دیده شود.":"آمار دیتابیس دریافت نشد: "+esc(s.reason))+'</div>';
+  if(!m.available)h+='<div class="note warn">آمار رم و دیسک دریافت نشد: '+esc(m.reason||"")+'</div>';
+  var db=s.available?s.db_bytes:(m.available?m.db_bytes:null);
+  var mau=s.available?s.mau:(d.users?d.users.signed_in_month:null);
+  h+='<div class="cols">'+supaCard("حجم دیتابیس",db,q.db,bytes,1073741824,SUPA_PRICE.db)+
+    supaCard("فضای فایل‌ها (Storage)",s.available?s.storage_bytes:null,q.storage,bytes,1073741824,SUPA_PRICE.storage)+
+    supaCard("کاربران فعال این ماه (تقریبی)",mau,q.mau,n,1,SUPA_PRICE.mau)+'</div>';
+  var res=function(t,total,free){if(total==null||free==null)return stat(t,"—");return '<div class="card stat"><span>'+t+'</span><b>'+bytes(total-free)+'</b><small>از '+bytes(total)+' · باقی‌مانده '+bytes(free)+'</small>'+meter((total-free)*100/total)+'</div>'};
+  h+='<div class="grid">'+res("رم",m.mem_total,m.mem_available)+res("دیسک",m.disk_total,m.disk_available)+
+    stat("بار CPU (۵ دقیقه)",m.load5!=null&&m.cpus?n(m.load5*100/m.cpus)+"٪":"—",m.cpus?n(m.cpus)+" هسته":"")+
+    stat("اتصال‌های دیتابیس",s.available?n(s.connections):"—",s.available?"از "+n(s.max_connections):"")+
+    stat("کل کاربران",d.users?n(d.users.total):s.available?n(s.users_total):"—")+
+    stat("تعداد فایل‌ها",s.available?n(s.storage_files):"—")+'</div>';
+  var link="https://supabase.com/dashboard/project/"+(d.ref||"_")+"/settings/billing/usage";
+  h+='<div class="card" style="margin-bottom:12px"><h3>ترافیک خروجی (Egress)</h3>Supabase این عدد را از طریق API نمی‌دهد. سهمیه‌ی پلن '+q.name+': '+n(q.egress)+' گیگابایت در ماه'+(supaPlan==="pro"?"، بیشتر از آن هر گیگ $"+SUPA_PRICE.egress:"")+'.<br><a href="'+esc(link)+'" target="_blank" rel="noopener">دیدن مصرف واقعی و صورت‌حساب در داشبورد Supabase</a></div>';
+  h+='<div class="card tw" style="margin-bottom:12px"><h3>کجا رایگان است و کجا شارژ می‌خواهد</h3><table><tr><th>منبع</th><th>رایگان</th><th>Pro ($'+SUPA_PRICE.base+' در ماه)</th><th>بیشتر از سهمیه‌ی Pro</th></tr>'+
+    [["دیتابیس","500 MB","8 GB دیسک","$"+SUPA_PRICE.db+" / GB"],["فایل‌ها","1 GB","100 GB","$"+SUPA_PRICE.storage+" / GB"],["کاربر فعال ماهانه","50,000","100,000","$"+SUPA_PRICE.mau+" / کاربر"],["ترافیک خروجی","5 GB","250 GB","$"+SUPA_PRICE.egress+" / GB"]].map(function(r){return '<tr>'+r.map(function(c,i){return '<td'+(i?' dir="ltr"':'')+'>'+c+'</td>'}).join("")+'</tr>'}).join("")+'</table><p>پروژه‌ی رایگان بعد از حدود یک هفته بی‌فعالیتی متوقف می‌شود. ارتقای رم و CPU فقط در پلن پولی ممکن است.</p></div>';
+  if(s.available&&s.tables)h+='<div class="card tw"><h3>بزرگ‌ترین جدول‌ها</h3>'+tbl(["جدول","حجم"],s.tables.map(function(t){return '<tr><td dir="ltr">'+esc(t.name)+'</td><td class="num">'+bytes(t.bytes)+'</td></tr>'}))+'</div>';
+  return h;
+}
+$("#view").addEventListener("click",function(e){
+  if(cur!=="supa")return;
+  if(e.target.id==="sp_ref"){supaRefresh=true;load();return}
+  var k=e.target.dataset&&e.target.dataset.sp;if(!k)return;
+  supaPlan=k;try{localStorage.setItem("supaPlan",k)}catch(x){}
+  $("#view").innerHTML=supaView(supaLast);
+});
 function load(){
   var my=++busy;
   $("#rbar").style.display=needsBar()?"":"none";
@@ -507,7 +604,9 @@ function load(){
   else if(cur==="subman")p=api("user-sub",{q:subQ}).then(subView);
   else if(cur==="promo")p=api("promo").then(promoView);
   else if(cur==="limits")p=api("ai-config").then(limView);
+  else if(cur==="supa"){p=api("supabase",{refresh:supaRefresh?1:""}).then(supaView);supaRefresh=false}
   else if(cur==="aicfg")p=api("ai-config").then(cfgView);
+  else if(cur==="cf"){p=api("cf-usage",{refresh:cfForce?1:""}).then(cfView);cfForce=false}
   else if(cur==="fin")p=api("finance",{from:R.from,to:R.to}).then(finView);
   else if(API3[cur])p=api(API3[cur],Object.assign({from:R.from,to:R.to},f3())).then(view3);
   else p=api("popularity",{from:R.from,to:R.to,kind:popKind}).then(popView);
