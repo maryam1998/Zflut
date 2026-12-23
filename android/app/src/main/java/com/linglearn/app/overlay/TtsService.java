@@ -272,7 +272,7 @@ public class TtsService extends Service {
             }
             engine.playStartCb = () -> { if (mySeq == speakSeq.get()) replyPlay(reqLang, id, true); };
             // 👄 مکث‌های وسطِ جمله/افتِ بافر: لب بسته؛ ادامه‌ی صدا: لب باز
-            engine.playStateCb = on -> { if (mySeq == speakSeq.get()) replyPlay(reqLang, id, on); };
+            engine.playStateCb = (on, level) -> { if (mySeq == speakSeq.get()) replyPlay(reqLang, id, on, level); };
             engine.speakAsync(s.text, speed, sidFor(s.lang, reqLang, voice), s.lang, ok -> {
                 if (!ok) { replyFail(reqLang, id, segs, i, null); return; }
                 if (i + 1 >= segs.size()) { replyDone(reqLang, id, true, null); return; }
@@ -434,6 +434,10 @@ public class TtsService extends Service {
     }
 
     private void replyPlay(String lang, String id, boolean on) {
+        replyPlay(lang, id, on, -1f);
+    }
+
+    private void replyPlay(String lang, String id, boolean on, float level) {
         Messenger c = client;
         if (c == null || id == null || id.isEmpty()) return;
         try {
@@ -442,6 +446,7 @@ public class TtsService extends Service {
             b.putString("lang", lang);
             b.putString("id", id);
             b.putBoolean("on", on);
+            b.putFloat("level", level);
             r.setData(b);
             c.send(r);
         } catch (Throwable ignored) {}

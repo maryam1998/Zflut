@@ -39,10 +39,15 @@ public class BubblePlugin extends Plugin {
 
     /** 🔊 «صدا واقعاً شروع شد / مکث شد» → رویداد ttsPlaying با { id, on } (برای لبِ آواتارِ ویدیوکال). */
     private void emitSpeakPlaying(String id, boolean on) {
+        emitSpeakPlaying(id, on, -1f);
+    }
+
+    private void emitSpeakPlaying(String id, boolean on, float level) {
         if (id == null || id.isEmpty()) return;
         JSObject ret = new JSObject();
         ret.put("id", id);
         ret.put("on", on);
+        ret.put("level", (double) level);
         notifyListeners("ttsPlaying", ret);
     }
 
@@ -175,7 +180,7 @@ public class BubblePlugin extends Plugin {
         try {
             TtsClient.init(getContext(), (lang, text, id, ok) ->
                     emitSpeakDone(lang, text, id.isEmpty() ? null : id, ok));
-            TtsClient.setPlayListener((lang, id, on) -> emitSpeakPlaying(id, on));
+            TtsClient.setPlayListener((lang, id, on, level) -> emitSpeakPlaying(id, on, level));
         } catch (Throwable ignored) {}
         try {
             if (getActivity() != null) dispatchAuthIntent(getActivity().getIntent());

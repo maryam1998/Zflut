@@ -38,7 +38,7 @@ final class TtsClient {
     interface Listener { void onDone(String lang, String text, String id, boolean ok); }
 
     /** 🔊 «الان واقعاً صدا پخش می‌شود؟» (on=true شروعِ پخش، on=false مکثِ بینِ تکه‌ها) — برای لبِ آواتار. */
-    interface PlayListener { void onPlay(String lang, String id, boolean on); }
+    interface PlayListener { void onPlay(String lang, String id, boolean on, float level); }
 
     private static volatile PlayListener playListener;
 
@@ -372,7 +372,7 @@ final class TtsClient {
             PlayListener pl = playListener;
             if (pb != null && pl != null) {
                 try {
-                    pl.onPlay(pb.getString("lang", ""), pb.getString("id", ""), pb.getBoolean("on", false));
+                    pl.onPlay(pb.getString("lang", ""), pb.getString("id", ""), pb.getBoolean("on", false), pb.getFloat("level", -1f));
                 } catch (Throwable t) { Log.w(TAG, "play listener failed", t); }
             }
             return true;

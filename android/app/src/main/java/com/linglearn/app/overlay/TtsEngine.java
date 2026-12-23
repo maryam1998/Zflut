@@ -85,7 +85,7 @@ final class TtsEngine {
     /** 🔊 وضعیتِ «الان واقعاً صدا شنیده می‌شود؟» در طولِ پخش (با تحلیلِ انرژیِ نمونه‌ها نسبت به موقعیتِ پخش).
      *  مکث‌های وسطِ جمله (بعد از ویرگول/نقطه)، سکوتِ آخرِ جمله و افتِ بافر → on=false؛ ادامه‌ی صدا → on=true.
      *  TtsService درست قبل از speakAsync ست می‌کند؛ speakAsync همان لحظه برش می‌دارد و null می‌کند. */
-    interface PlayStateCb { void onState(boolean on); }
+    interface PlayStateCb { void onState(boolean on, float level); } // level: بلندیِ لحظه‌ای ۰..۱
     volatile PlayStateCb playStateCb = null;
 
     private static void firePlayStart(Runnable r) {
@@ -1540,6 +1540,8 @@ final class TtsEngine {
         final Object vLock = new Object();
         final boolean[][] vFlags = { new boolean[1024] };
         final int[] vCount = { 0 };
+        final float[][] vRms = { new float[1024] };
+        final double[] vMax = { 1.0 };
         double vAcc = 0;
         int vAccN = 0;
         int vPeak = 0;
@@ -1559,6 +1561,8 @@ final class TtsEngine {
                 final long pBase = headBase;
                 Thread poller = new Thread(() -> {
                     boolean last = true; // رویدادِ شروعِ پخش قبلاً on=true فرستاده
+                    float lastLevel = -1f;
+                    long lastSent = 0, lastHead = 0, lastMoved = SystemClock.uptimeMillis();
                     while (!pollStop.get()) {
                         try { Thread.sleep(15); } catch (InterruptedException ie) { return; }
                         if (!playingFlag.get() || pollStop.get()) continue;
@@ -1567,18 +1571,29 @@ final class TtsEngine {
                         try { head = (pTrack.getPlaybackHeadPosition() & 0xFFFFFFFFL) - pBase; }
                         catch (Throwable t) { return; }
                         if (head < 0) head = 0;
+                        // بعضی گوشی‌ها بعد از stop() (خالی‌شدنِ بافرِ آخرِ جمله) موقعیت را صفر می‌کنند
+                        // و لب آخرِ جمله بسته می‌ماند → ادامه‌ی موقعیت از روی زمان تخمین زده می‌شود
+                        final long now = SystemClock.uptimeMillis();
+                        if (head < lastHead) head = lastHead + (long) ((now - lastMoved) * sampleRate * rateNow / 1000f);
+                        else { lastHead = head; lastMoved = now; }
                         final long idx = head / vWin;
                         boolean voiced = false;
+                        float level = 0f;
                         synchronized (vLock) {
                             // ~۸۰ms اخیر تا پنجره‌ی فعلی؛ جلوتر از این هنوز نوشته نشده (افتِ بافر = سکوت)
                             for (long w = Math.max(0, idx - 8); w <= idx && w < vCount[0]; w++) {
                                 if (vFlags[0][(int) w]) { voiced = true; break; }
                             }
+                            double m = 0;
+                            for (long w = Math.max(0, idx - 2); w <= idx + 2 && w < vCount[0]; w++) m = Math.max(m, vRms[0][(int) w]);
+                            level = (float) Math.min(1.0, m / (vMax[0] * 0.75));
                         }
-                        if (voiced != last) {
+                        if (voiced != last || (voiced && now - lastSent >= 40 && Math.abs(level - lastLevel) > 0.05f)) {
                             last = voiced;
+                            lastLevel = level;
+                            lastSent = now;
                             if (pollStop.get()) return;
-                            try { pstCb.onState(voiced); } catch (Throwable ignored) {}
+                            try { pstCb.onState(voiced, level); } catch (Throwable ignored) {}
                         }
                     }
                 }, "tts-lipsync");
@@ -1621,6 +1636,9 @@ final class TtsEngine {
                                     // آستانه نسبت به بلندیِ خودِ صدا (مثلِ trimSilence)، با کفِ ثابت برای نویزِ مدل
                                     double th = Math.max(110.0, Math.min(500.0, vPeak * 0.03));
                                     if (vCount[0] >= vFlags[0].length) vFlags[0] = java.util.Arrays.copyOf(vFlags[0], vFlags[0].length * 2);
+                                    if (vCount[0] >= vRms[0].length) vRms[0] = java.util.Arrays.copyOf(vRms[0], vRms[0].length * 2);
+                                    vRms[0][vCount[0]] = (float) rms;
+                                    vMax[0] = Math.max(vMax[0], rms);
                                     vFlags[0][vCount[0]++] = rms > th;
                                     vAcc = 0;
                                     vAccN = 0;

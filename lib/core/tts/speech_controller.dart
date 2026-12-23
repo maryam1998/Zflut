@@ -708,9 +708,14 @@ class SpeechController extends StateNotifier<SpeechState> {
   bool _sounding = false;
   bool get isSounding => _sounding && state.status == SpeechStatus.playing;
 
+  /// بلندیِ واقعیِ صدای در حالِ پخش (۰..۱)؛ null = موتور آن را گزارش نمی‌کند.
+  double _voiceLevel = -1;
+  double? get voiceLevel => isSounding && _voiceLevel >= 0 ? _voiceLevel : null;
+
   /// همه‌ی منتظرهای پایان خوانش را با false آزاد می‌کند.
   void _cancelWaiters() {
     _sounding = false;
+    _voiceLevel = -1;
     for (final c in [_nativeWaiter, _webWaiter, _onlineWaiter]) {
       if (c != null && !c.isCompleted) c.complete(false);
     }
@@ -895,10 +900,12 @@ class SpeechController extends StateNotifier<SpeechState> {
       // (و آماده‌شدنِ جمله‌ی بعد) هم تکان می‌خورد. handler باید قبل از speak ثبت شود تا
       // رویدادِ شروعِ جمله‌های کش‌شده (که فوری می‌رسد) از دست نرود.
       _sounding = false;
-      NativeTtsBridge.onPlaying((pid, on) {
+      _voiceLevel = -1;
+      NativeTtsBridge.onPlaying((pid, on, level) {
         if (!identical(_nativeWaiter, waiter) || waiter.isCompleted) return;
         if (pid != null && pid != id) return; // مالِ خوانشِ قبلی
         _sounding = on;
+        if (level >= 0) _voiceLevel = level;
       });
       final started = await speakFn(id);
       if (myGen != _generation) return false;

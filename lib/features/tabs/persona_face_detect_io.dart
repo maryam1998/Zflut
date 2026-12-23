@@ -55,10 +55,9 @@ Future<({String file, Map<String, double> face})?> detectPersonaFace(
       ),
     );
     final faces = await detector.processImage(InputImage.fromFilePath(out.path));
-    if (faces.isEmpty) {
-      await _safeDelete(out);
-      return null;
-    }
+    // چهره‌ی انسان پیدا نشد (حیوان و …) → عکس می‌ماند و کاربر جای لب را خودش مشخص می‌کند
+    final manual = (file: name, face: <String, double>{'manual': 1, 'w': w, 'h': h});
+    if (faces.isEmpty) return manual;
     // بزرگ‌ترین چهره
     faces.sort((a, b) => (b.boundingBox.width * b.boundingBox.height)
         .compareTo(a.boundingBox.width * a.boundingBox.height));
@@ -70,10 +69,7 @@ Future<({String file, Map<String, double> face})?> detectPersonaFace(
     final ub = pts(FaceContourType.upperLipBottom);
     final lt = pts(FaceContourType.lowerLipTop);
     final lb = pts(FaceContourType.lowerLipBottom);
-    if (up.isEmpty || ub.isEmpty || lt.isEmpty || lb.isEmpty) {
-      await _safeDelete(out);
-      return null;
-    }
+    if (up.isEmpty || ub.isEmpty || lt.isEmpty || lb.isEmpty) return manual;
     final all = [...up, ...ub, ...lt, ...lb];
 
     var minX = all.first.x.toDouble(), maxX = minX;
@@ -87,10 +83,7 @@ Future<({String file, Map<String, double> face})?> detectPersonaFace(
       topY = math.min(topY, p.y.toDouble());
     }
     final hw = (maxX - minX) / 2;
-    if (hw < 8) {
-      await _safeDelete(out);
-      return null; // دهان آن‌قدر کوچک است که حرکتش دیده نمی‌شود
-    }
+    if (hw < 8) return manual; // دهان خیلی کوچک تشخیص داده شد
     final mouthX = (minX + maxX) / 2;
     final cornerY = (left.y + right.y) / 2;
 

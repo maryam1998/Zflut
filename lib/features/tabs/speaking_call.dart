@@ -42,6 +42,7 @@ import '../../core/tts/tts_config.dart';
 import '../../core/tts/voice_slots.dart';
 import '../shell/widgets/spotlight_tour.dart' show SpotlightTour, TourTarget;
 import 'persona_face_detect.dart';
+import 'persona_mouth_editor.dart';
 import 'photo_talking_face.dart';
 import 'self_camera_view.dart';
 
@@ -2406,8 +2407,23 @@ class _PersonaEditorState extends State<_PersonaEditor> {
     } else if (orig != null) {
       // 👄 عکسِ تازه: لب‌ها خودکار تشخیص داده می‌شوند (آفلاین، روی گوشی)
       setState(() => _saving = true);
-      final r = await detectPersonaFace(orig);
+      var r = await detectPersonaFace(orig);
       if (!mounted) return;
+      // 👄 تأیید/تنظیمِ جای لب روی خودِ عکس (سگ، گربه و … هم)
+      if (r != null) {
+        final bytes = await loadPersonaPhotoBytes(r.file);
+        if (!mounted) return;
+        final face = bytes == null
+            ? null
+            : await editPersonaMouth(context, bytes, r.face);
+        if (!mounted) return;
+        if (face != null) {
+          r = (file: r.file, face: face);
+        } else if (r.face.containsKey('manual')) {
+          unawaited(deletePersonaPhoto(r.file));
+          r = null;
+        }
+      }
       if (_photo.isNotEmpty) unawaited(deletePersonaPhoto(_photo));
       if (r != null) {
         photo = r.file;
@@ -5373,7 +5389,15 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
               clipBehavior: Clip.antiAlias,
               child: Transform.scale(
                 scale: 1.0, // صورت ثابت می‌ماند؛ فقط دهان حرکت می‌کند
-                child: photo != null
+                child: p.photoFace != null && !kIsWeb && p.photo.isNotEmpty
+                    ? _photoFace(p.photoFace!, active: active)
+                    : photo != null && !kIsWeb
+                    ? Image.memory(photo,
+                        width: 104,
+                        height: 104,
+                        fit: BoxFit.cover,
+                        gaplessPlayback: true)
+                    : photo != null
                     ? _TalkingJaw(
                         size: 104,
                         viseme: mouth,
@@ -5420,7 +5444,6 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
       builder: (_, __) {
         final speaking = _phase == _Phase.speaking && active;
         final talking = speaking && _ctl.isSounding; // 👄 لب فقط با صدای واقعی
-        final talk = _talkShape(talking);
         return PhotoTalkingFace(
           spec: spec,
           mouth: active ? _photoMouth(talking) : null,
@@ -5442,31 +5465,21 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     final dt = _pmLastMs == 0 ? 16 : (ms - _pmLastMs).clamp(1, 80);
     _pmLastMs = ms;
     var tOpen = 0.0, tRound = 0.0;
+    final level = speaking ? _ctl.voiceLevel : null;
     if (speaking) {
-      // هر عبارت ~۲٫۴–۳٫۸ ثانیه؛ ته‌ش یک مکثِ ~۳۵۰ms
-      final phrase = _visemeHash(ms ~/ 3100 + 7) % 1400; // ۰..۱۴۰۰ → طولِ ۲٫۴–۳٫۸s
-      final phraseLen = 2400 + phrase;
-      final pos = ms % phraseLen;
-      if (pos < phraseLen - 350) {
-        // هجاها: طولِ ~۱۵۰–۲۴۰ms (تقریباً ۴–۶ هجا در ثانیه)
-        final k = ms ~/ 230;
-        final h = _visemeHash(k);
-        final span = 1 + (h % 3 == 0 ? 1 : 0); // بعضی هجاها کشیده‌ترند
-        final seg = ((ms ~/ 230) ~/ span);
-        final hs = _visemeHash(seg + 31);
-        final dur = 230.0 * span;
-        final ph = (ms % (230 * span)) / dur;
-        const amps = [0.24, 0.34, 0.20, 0.38, 0.28, 0.16, 0.32];
-        final amp = amps[hs % amps.length];
-        final e = math.pow(math.sin(ph * math.pi), 1.0).toDouble();
-        const lo = 0.05; // بینِ هجاها کاملاً بسته نمی‌شود
-        tOpen = lo + (amp - lo) * e;
-        // «او/وو» فقط گاهی و ملایم
-        const rounds = [0.0, 0.0, 0.18, 0.0, 0.08, 0.0, 0.0];
-        tRound = rounds[(hs >> 4) % rounds.length] * e;
+      final seg = ms ~/ 210;
+      final e = math.sin((ms % 210) / 210 * math.pi);
+      if (level != null) {
+        // دهان مستقیم از بلندیِ همین لحظه‌ی صدا (تا آخرِ جمله)
+        tOpen = 0.10 + 0.70 * math.pow(level, 0.8).toDouble();
+      } else {
+        // صدای گوشی/مرورگر بلندی نمی‌دهد: هجاهای پیوسته، بدونِ مکثِ ساختگی
+        const amps = [0.48, 0.66, 0.42, 0.72, 0.54, 0.38, 0.60];
+        tOpen = 0.12 + (amps[_visemeHash(seg + 31) % amps.length] - 0.12) * e;
       }
+      if (_visemeHash(seg + 5) % 5 == 0) tRound = 0.25 * e;
     }
-    final tau = tOpen > _pmOpen ? 85.0 : 130.0;
+    final tau = tOpen > _pmOpen ? 35.0 : 65.0;
     final a = 1 - math.exp(-dt / tau);
     _pmOpen += (tOpen - _pmOpen) * a;
     _pmRound += (tRound - _pmRound) * (1 - math.exp(-dt / 140.0));
@@ -5498,8 +5511,6 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
   _Viseme? _mouthViseme(bool speaking) {
     if (!speaking) return null;
     final ms = DateTime.now().millisecondsSinceEpoch;
-    final t = ms / 1000.0;
-    if (math.sin(t * 2 * math.pi * 0.45) > 0.85) return _visemes[0]; // مکث
     const seg = 140;
     final i = ms ~/ seg;
     var f = (ms % seg) / seg;
@@ -5507,7 +5518,11 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     final a = _visemes[_visemeHash(i) % _visemes.length];
     var bi = _visemeHash(i + 1) % _visemes.length;
     if (_visemes[bi] == a) bi = (bi + 1) % _visemes.length;
-    return _Viseme.lerp(a, _visemes[bi], f);
+    final v = _Viseme.lerp(a, _visemes[bi], f);
+    final level = _ctl.voiceLevel;
+    return level == null
+        ? v
+        : _Viseme(v.w, 0.012 + 0.11 * level, v.smile);
   }
 
   /// حالتِ دهانِ ایموجی: هجا‌به‌هجا (~۵.۵ هجا در ثانیه) باز و بسته می‌شود؛ هر هجا یک واکه‌ی
@@ -5518,7 +5533,6 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     const syl = 180;
     final i = ms ~/ syl;
     final ph = (ms % syl) / syl;
-    if (i % 7 == 6 && _visemeHash(i ~/ 7 + 91) % 3 != 0) return _Talk.rest;
     final h = _visemeHash(i);
     const opens = [0.95, 0.55, 0.30, 0.70, 0.40];
     const rounds = [0.0, 0.10, 0.0, 0.85, 1.0];
@@ -5526,7 +5540,10 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     final v = h % 5;
     final stress = 0.7 + 0.3 * ((h >> 5) % 4) / 3;
     final e = math.pow(math.sin(ph * math.pi), 0.8).toDouble();
-    return _Talk(opens[v] * e * stress, rounds[v] * e, smiles[v] * e + 0.5 * (1 - e));
+    final level = _ctl.voiceLevel;
+    final open = level ?? e * stress;
+    return _Talk((0.35 + 0.65 * opens[v]) * open, rounds[v] * e,
+        smiles[v] * e + 0.5 * (1 - e));
   }
 
   /// پلک‌زدن: هر ~۳٫۵ ثانیه برای ~۱۲۰ میلی‌ثانیه
