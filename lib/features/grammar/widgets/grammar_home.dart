@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/text/rich_paste.dart';
+import 'package:flutter/services.dart';
 
 import '../../../core/constants/supported_languages.dart';
 import '../../../core/theme/app_theme_colors.dart';
@@ -258,6 +259,33 @@ class _EditorSheetState extends State<_EditorSheet> {
   late final _title = TextEditingController(text: widget.title);
   late final _text = TextEditingController(text: widget.text);
   late String _lang = widget.langCode;
+  late String _prev = widget.text;
+
+  @override
+  void initState() {
+    super.initState();
+    _text.addListener(_onTextChanged);
+  }
+
+  /// چسباندن از خودِ کیبورد از _paste رد نمی‌شود؛ قالبِ همان متن اینجا برگردانده می‌شود.
+  Future<void> _onTextChanged() async {
+    final old = _prev;
+    final now = _text.text;
+    _prev = now;
+    if (now.length - old.length < 20) return;
+    final clip =
+        (await Clipboard.getData(Clipboard.kTextPlain))?.text?.trim() ?? '';
+    if (clip.length < 20 || old.contains(clip) || !now.contains(clip)) return;
+    final md = await readClipboardAsMarkdown();
+    if (!mounted || _text.text != now || md.isEmpty || md.trim() == clip) return;
+    final end = now.indexOf(clip) + md.length;
+    final next = now.replaceFirst(clip, md);
+    _prev = next;
+    _text.value = TextEditingValue(
+      text: next,
+      selection: TextSelection.collapsed(offset: end),
+    );
+  }
 
   @override
   void dispose() {
@@ -288,6 +316,10 @@ class _EditorSheetState extends State<_EditorSheet> {
     if (t.isEmpty || !mounted) return;
     final v = _text.value;
     final sel = v.selection;
+    // این تغییر خودش قالب دارد؛ دوباره بررسی نشود
+    _prev = sel.isValid
+        ? v.text.replaceRange(sel.start, sel.end, t)
+        : (v.text.isEmpty ? t : '${v.text}\n$t');
     if (sel.isValid) {
       _text.value = TextEditingValue(
         text: v.text.replaceRange(sel.start, sel.end, t),

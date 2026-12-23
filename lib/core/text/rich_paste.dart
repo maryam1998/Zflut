@@ -10,7 +10,7 @@ Future<String> readClipboardAsMarkdown() async {
   // متنی که خودش مارک‌داون است دست نمی‌خورد
   if (RegExp(r'\*\*[^*\n]+\*\*|^\s*\|?\s*:?-{3,}:?\s*\|', multiLine: true)
       .hasMatch(plain)) {
-    return plain;
+    return tabsToTable(plain); // مارک‌داون می‌ماند؛ ستون‌های Tab‌دار هم جدول می‌شوند
   }
   String? html;
   try {
