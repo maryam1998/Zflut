@@ -10,6 +10,8 @@ import '../../../core/providers/language_selection_provider.dart';
 import '../../../core/storage/local_storage.dart' show sharedPrefsProvider;
 import '../../../core/theme/app_theme_colors.dart';
 import '../../../core/widgets/call_icon.dart' show SetIcon;
+import 'settings_sheet.dart';
+import 'tour_extras.dart';
 
 // ═══════════════════════════════════════════════════════════════════
 // تورِ معرفیِ برنامه (نورافکن + حلقه‌ی چشمک‌زن)
@@ -125,8 +127,8 @@ const List<_Step> _steps = [
     Icons.translate_rounded,
     {'en': 'Your languages', 'fa': 'زبان‌های تو'},
     {
-      'en': 'Pick your native language, then tap the circles to choose one or more languages to learn. Translations appear in all of them, side by side.',
-      'fa': 'زبان مادری‌ات را انتخاب کن، بعد روی دایره‌ها بزن و یک یا چند زبان برای یادگیری انتخاب کن. ترجمه‌ها به همه‌ی آن زبان‌ها، کنار هم نشان داده می‌شود.',
+      'en': 'Manage languages here in the header. Tap circles to select several target languages at once; tap a selected one again to deselect it.',
+      'fa': 'زبان‌ها از همین بالای صفحه مدیریت می‌شوند. با لمس دایره‌ها چند زبان مقصد را هم‌زمان انتخاب کن؛ با لمس دوباره، انتخاب آن حذف می‌شود.',
     },
   ),
   _Step(
@@ -380,15 +382,6 @@ const List<_Step> _transSteps = [
       'fa': 'پلیر ترجمه‌ها را هم می‌خواند. اگر ترجمه‌ای اشتباه بود، دکمه‌ی رفرش کنارش را بزن تا دوباره ترجمه شود. نسخه‌ی بهتر ذخیره می‌شود.',
     },
   ),
-  _Step(
-    'account',
-    Icons.volume_off_rounded,
-    {'en': 'Turn off translation reading', 'fa': 'خاموش کردن خواندن ترجمه'},
-    {
-      'en': "Don't want translations read aloud? Open Settings from here and turn off «Read translations inside the app».",
-      'fa': 'نمی‌خواهی ترجمه‌ها خوانده شوند؟ از اینجا تنظیمات را باز کن و گزینه‌ی «خواندن ترجمه‌ها داخل برنامه» را خاموش کن.',
-    },
-  ),
 ];
 
 /// تورِ کارتِ ترجمه (پاپ‌آپی که با لمسِ لغت یا انتخابِ عبارت باز می‌شود) — بارِ اول.
@@ -608,12 +601,12 @@ const List<_Step> _practiceSteps = [
 ];
 
 const Map<String, Map<String, String>> _ui = {
-  'skip': {'en': 'Skip', 'fa': 'رد کردن'},
-  'next': {'en': 'Next', 'fa': 'بعدی'},
-  'prev': {'en': 'Back', 'fa': 'قبلی'},
-  'done': {'en': 'Got it', 'fa': 'فهمیدم'},
-  'replay': {'en': 'App tour', 'fa': 'معرفیِ برنامه'},
-  'hold': {'en': 'Long-press', 'fa': 'لمس طولانی'},
+  'skip': {'en': 'Skip', 'fa': 'رد کردن', 'es': 'Omitir', 'de': 'Überspringen', 'fr': 'Passer', 'ar': 'تخطي'},
+  'next': {'en': 'Next', 'fa': 'بعدی', 'es': 'Siguiente', 'de': 'Weiter', 'fr': 'Suivant', 'ar': 'التالي'},
+  'prev': {'en': 'Back', 'fa': 'قبلی', 'es': 'Atrás', 'de': 'Zurück', 'fr': 'Retour', 'ar': 'السابق'},
+  'done': {'en': 'Got it', 'fa': 'فهمیدم', 'es': 'Entendido', 'de': 'Verstanden', 'fr': 'Compris', 'ar': 'فهمت'},
+  'replay': {'en': 'App tour', 'fa': 'معرفیِ برنامه', 'es': 'Tour de la app', 'de': 'App-Tour', 'fr': 'Visite guidée', 'ar': 'جولة في التطبيق'},
+  'hold': {'en': 'Long-press', 'fa': 'لمس طولانی', 'es': 'Mantener pulsado', 'de': 'Lange drücken', 'fr': 'Appui long', 'ar': 'ضغط مطوّل'},
 };
 
 class SpotlightTour extends ConsumerStatefulWidget {
@@ -623,6 +616,12 @@ class SpotlightTour extends ConsumerStatefulWidget {
 
   /// نمایشِ دوباره‌ی تور (از تنظیمات).
   static void replay() => _replayTick.value++;
+
+  static final ValueNotifier<int> _onboardTick = ValueNotifier<int>(0);
+  static void startAfterOnboarding() => _onboardTick.value++;
+
+  /// هایلایتِ گزینه‌ی «خواندن ترجمه‌ها» در تنظیمات
+  static final ValueNotifier<bool> highlightReadTrans = ValueNotifier<bool>(false);
 
   static final ValueNotifier<int> _storyTick = ValueNotifier<int>(0);
   static bool _storyForce = false;
@@ -817,7 +816,19 @@ class _SpotlightTourState extends ConsumerState<SpotlightTour>
           ? _storySteps
           : (_group == 'trans'
               ? _transSteps
-              : (_group == 'conv' ? _convSteps : _steps)));
+              : (_group == 'conv' ? _convSteps : _mainSteps)));
+
+  /// متنِ تورِ اصلی برای es/de/fr/ar (از tour_extras.dart)
+  List<_Step> get _mainSteps {
+    final lang = ref.read(appPrefsProvider).uiLang;
+    return [
+      for (final s in _steps)
+        kTourText[lang]?[s.id] == null
+            ? s
+            : _Step(s.id, s.icon, {lang: kTourText[lang]![s.id]![0], 'en': s.title['en']!},
+                {lang: kTourText[lang]![s.id]![1], 'en': s.body['en']!}, null, s.target),
+    ];
+  }
   int _i = -1;
   Rect? _prev;
   Rect? _last;
@@ -840,6 +851,8 @@ class _SpotlightTourState extends ConsumerState<SpotlightTour>
     super.initState();
     // تورِ خودکارِ بار اول جای خود را به آنبوردینگ داده؛ دکمه‌ی «دوباره» همچنان کار می‌کند.
     SpotlightTour._replayTick.addListener(_onReplay);
+    SpotlightTour._onboardTick.addListener(_onPending);
+    _onPending();
     SpotlightTour._importTick.addListener(_onImportTick);
     SpotlightTour._storyTick.addListener(_onStoryTick);
     SpotlightTour._transTick.addListener(_onTransTick);
@@ -850,6 +863,7 @@ class _SpotlightTourState extends ConsumerState<SpotlightTour>
   void dispose() {
     _startTimer?.cancel();
     SpotlightTour._replayTick.removeListener(_onReplay);
+    SpotlightTour._onboardTick.removeListener(_onPending);
     SpotlightTour._importTick.removeListener(_onImportTick);
     SpotlightTour._storyTick.removeListener(_onStoryTick);
     SpotlightTour._transTick.removeListener(_onTransTick);
@@ -863,6 +877,23 @@ class _SpotlightTourState extends ConsumerState<SpotlightTour>
     _pulse.dispose();
     _move.dispose();
     super.dispose();
+  }
+
+  /// شروعِ خودکار بعد از انتخابِ زبان؛ کمی صبر تا زبانِ رابط کامل عوض شود.
+  void _onPending([int tries = 0]) {
+    try {
+      final p = ref.read(sharedPrefsProvider);
+      if (!(p.getBool(kTourPendingKey) ?? false) ||
+          (p.getBool(_kTourSeenKey) ?? false)) return;
+    } catch (_) {
+      return;
+    }
+    _startTimer?.cancel();
+    _startTimer = Timer(const Duration(milliseconds: 1200), () {
+      if (!mounted || _active) return;
+      _begin();
+      if (!_active && tries < 5) _onPending(tries + 1);
+    });
   }
 
   void _onReplay() {
@@ -879,11 +910,24 @@ class _SpotlightTourState extends ConsumerState<SpotlightTour>
     if (seen && !SpotlightTour._transForce) return;
     // کمی صبر تا ردیفِ ترجمه‌ی در حال خوانش روی صفحه بنشیند
     _transTimer?.cancel();
-    _transTimer = Timer(const Duration(milliseconds: 900), () {
-      if (!mounted || _active) return;
-      _begin(group: 'trans');
+    _transTimer = Timer(const Duration(milliseconds: 900), () async {
+      if (!mounted || _active || _guiding) return;
+      _guiding = true;
+      try {
+        ref.read(sharedPrefsProvider).setBool(_kTransTourSeenKey, true);
+      } catch (_) {}
+      final go = await showTtsIntro(context, ref.read(appPrefsProvider).uiLang);
+      if (go && mounted) {
+        SpotlightTour.highlightReadTrans.value = true;
+        await SettingsSheet.show(context);
+        SpotlightTour.highlightReadTrans.value = false;
+      }
+      _guiding = false;
+      if (go && mounted && !_active) _begin(group: 'trans');
     });
   }
+
+  bool _guiding = false;
 
   void _onConvTick() {
     if (_active) return;

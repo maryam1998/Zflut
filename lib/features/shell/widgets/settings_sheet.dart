@@ -1,3 +1,5 @@
+import 'spotlight_tour.dart' show SpotlightTour;
+import 'tour_extras.dart';
 import 'dart:async';
 
 import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
@@ -99,6 +101,8 @@ class _SettingsSheetState extends ConsumerState<SettingsSheet> {
               borderRadius: BorderRadius.circular(26),
               child: ListView(
                 shrinkWrap: true,
+                // تا بخشِ هدفِ راهنما ساخته شود و بتوان تا آن اسکرول کرد
+                cacheExtent: SpotlightTour.highlightReadTrans.value ? 4000 : null,
                 padding: const EdgeInsets.fromLTRB(14, 16, 14, 18),
                 children: [
                   const _AccountSection(),
@@ -2775,39 +2779,41 @@ class _ReadTransFgSectionState extends ConsumerState<_ReadTransFgSection> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      '🌐 ${fa ? 'خواندن ترجمه‌ها داخل برنامه' : 'Read translations inside the app'}',
-                      style: TextStyle(
-                          color: c.ink,
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.w700),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      fa
-                          ? 'هنگام پخش داخل برنامه، بعد از هر لغت/مثال، ترجمه‌ی همه‌ی زبان‌هایی که انتخاب کرده‌ای (مبدأ و مقصدها) به‌ترتیب خوانده می‌شود.'
-                          : 'While playing inside the app, after each word/example the translations in all your selected languages (source and targets) are read in order.',
-                      style: TextStyle(
-                          color: c.inkSoft, fontSize: 11, height: 1.6),
-                    ),
-                  ],
+          TtsGuideFrame(
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '🌐 ${fa ? 'خواندن ترجمه‌ها داخل برنامه' : 'Read translations inside the app'}',
+                        style: TextStyle(
+                            color: c.ink,
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w700),
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        fa
+                            ? 'هنگام پخش داخل برنامه، بعد از هر لغت/مثال، ترجمه‌ی همه‌ی زبان‌هایی که انتخاب کرده‌ای (مبدأ و مقصدها) به‌ترتیب خوانده می‌شود.'
+                            : 'While playing inside the app, after each word/example the translations in all your selected languages (source and targets) are read in order.',
+                        style: TextStyle(
+                            color: c.inkSoft, fontSize: 11, height: 1.6),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              Switch(
-                value: _on,
-                activeColor: c.gold,
-                onChanged: (v) {
-                  setState(() => _on = v);
-                  ref.read(sharedPrefsProvider).setBool(_key, v);
-                },
-              ),
-            ],
+                Switch(
+                  value: _on,
+                  activeColor: c.gold,
+                  onChanged: (v) {
+                    setState(() => _on = v);
+                    ref.read(sharedPrefsProvider).setBool(_key, v);
+                  },
+                ),
+              ],
+            ),
           ),
           // ⚙️ گزینه‌های فرعیِ مثال‌ساز: تورفته با خطِ کناری تا شلوغ نشود
           Padding(

@@ -1,3 +1,4 @@
+import '../../features/shell/widgets/tour_extras.dart';
 import 'dart:async' show Completer, Timer, unawaited;
 import 'dart:math' as math;
 
@@ -1649,7 +1650,10 @@ class SyncSpeakButton extends ConsumerWidget {
     final isPlaying = mode == 2;
 
     return InkWell(
-      onTap: () => syncSpeak(ref, code, id, text),
+      onTap: () {
+        syncSpeak(ref, code, id, text);
+        maybeShowSpeakDelayHint(context, ref); // 🎓 فقط اولین بار
+      },
       borderRadius: BorderRadius.circular(20),
       child: Padding(
         padding: padding,
