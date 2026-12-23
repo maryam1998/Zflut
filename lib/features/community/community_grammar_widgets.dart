@@ -21,6 +21,7 @@ import '../../core/constants/supported_languages.dart' show langDisplayName;
 import '../../core/models/grammar_note.dart';
 import '../../core/providers/language_selection_provider.dart';
 import '../../core/providers/reader_providers.dart';
+import '../../core/providers/speech_provider.dart';
 import '../../core/providers/story_library_provider.dart' show SavedStory;
 import '../../core/storage/local_storage.dart' show sharedPrefsProvider;
 import '../../core/theme/app_theme_colors.dart';
@@ -836,30 +837,137 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
     ]);
   }
 
-  // 📚 کارتِ گرامر: بدونِ کاور
+  // 📚 کارتِ گرامر: دسته ← جمله + 🔊 ← ترجمه ← پرسش ← سطح و ذخیره
   Widget _grammarBody(CommunityCard it) {
     final c = context.appColors;
     final cat = it.category.isEmpty ? '' : grammarCardInfo(it.category).label(_ui(context));
+    final parts = _grammarParts(it.preview);
+    final body = TextStyle(color: c.inkSoft, fontSize: 11.5, height: 1.6);
+
+    Widget line(String label, String value) => Padding(
+          padding: const EdgeInsets.only(top: 3),
+          child: Text.rich(
+            TextSpan(children: [
+              TextSpan(text: '$label: ', style: TextStyle(color: c.ink, fontWeight: FontWeight.w800)),
+              TextSpan(text: bidiIsolate(value)),
+            ]),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            textDirection: autoDir(value),
+            style: body,
+          ),
+        );
+
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Row(children: [
-        if (it.level.isNotEmpty) ...[communityLevelPill(it.level), const SizedBox(width: 6)],
-        if (cat.isNotEmpty) Flexible(child: _pill(cat, c.goldSoft, c.ink)),
-      ]),
+      if (cat.isNotEmpty)
+        Align(alignment: AlignmentDirectional.centerStart, child: _pill(cat, c.goldSoft, c.ink)),
       const SizedBox(height: 6),
-      Text(bidiIsolate(it.title),
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          textDirection: autoDir(it.title),
-          style: TextStyle(color: c.ink, fontSize: 13.5, fontWeight: FontWeight.w800, height: 1.3)),
-      const SizedBox(height: 4),
       Expanded(
-        child: Text(bidiIsolate(grammarOrder(it.preview), autoDir(it.preview)),
-            maxLines: 3,
-            overflow: TextOverflow.fade,
-            textDirection: autoDir(it.preview),
-            style: TextStyle(color: c.inkSoft, fontSize: 11.5, height: 1.5)),
+        child: SingleChildScrollView(
+          physics: const NeverScrollableScrollPhysics(),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Row(textDirection: autoDir(it.title), children: [
+              Flexible(
+                child: Text(bidiIsolate(it.title),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    textDirection: autoDir(it.title),
+                    style: TextStyle(color: c.ink, fontSize: 13.5, fontWeight: FontWeight.w800, height: 1.3)),
+              ),
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => ref
+                    .read(speechControllerProvider.notifier)
+                    .toggle(it.title, it.lang.isEmpty ? 'en' : it.lang),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  child: Icon(Icons.volume_up_outlined, size: 18, color: c.inkSoft),
+                ),
+              ),
+            ]),
+            if (parts.translation.isNotEmpty) line(ct(context, 'ترجمه', 'Translation'), parts.translation),
+            if (parts.question.isNotEmpty) line(ct(context, 'پرسش', 'Question'), parts.question),
+            if (parts.translation.isEmpty && parts.question.isEmpty)
+              Text(bidiIsolate(it.preview),
+                  maxLines: 4,
+                  overflow: TextOverflow.ellipsis,
+                  textDirection: autoDir(it.preview),
+                  style: body),
+          ]),
+        ),
       ),
+      const SizedBox(height: 4),
+      Row(children: [
+        if (it.level.isNotEmpty) communityLevelPill(it.level),
+        const Spacer(),
+        Consumer(builder: (context, ref, _) {
+          final saved = ref.watch(grammarNotesProvider).any((n) => n.id == 'cm:${it.id}');
+          return GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => _saveGrammar(it),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 3),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                Icon(saved ? Icons.check_rounded : Icons.bookmark_add_outlined,
+                    size: 15, color: saved ? c.gold : c.inkSoft),
+                const SizedBox(width: 3),
+                Text(saved ? ct(context, 'ذخیره شد', 'Saved') : ct(context, 'ذخیره', 'Save'),
+                    style: TextStyle(color: c.inkSoft, fontSize: 11)),
+              ]),
+            ),
+          );
+        }),
+      ]),
     ]);
+  }
+
+  /// ترجمه و پرسش را از پیش‌نمایشِ کارت جدا می‌کند.
+  ({String translation, String question}) _grammarParts(String s) {
+    final marks = RegExp(r'(?:💬\s*)?(?:🧩\s*)?(پرسش|Question|ترجمه|Translation|جمله|Sentence|پاسخ|جواب|Answer)\s*:')
+        .allMatches(s)
+        .toList();
+    var translation = '';
+    var question = '';
+    for (var i = 0; i < marks.length; i++) {
+      final kind = marks[i][1]!;
+      final value = s.substring(marks[i].end, i + 1 < marks.length ? marks[i + 1].start : s.length).trim();
+      if (translation.isEmpty && (kind == 'ترجمه' || kind == 'Translation')) {
+        translation = value.replaceFirst(RegExp(r'^[A-Z]{2}\s*:\s*'), '');
+      } else if (question.isEmpty && (kind == 'پرسش' || kind == 'Question')) {
+        question = value;
+      }
+    }
+    return (translation: translation, question: question);
+  }
+
+  // 💾 همان ذخیره‌ی صفحه‌ی جزئیات (محلی، بدونِ AI)
+  Future<void> _saveGrammar(CommunityCard it) async {
+    final id = 'cm:${it.id}';
+    bool has() => ref.read(grammarNotesProvider).any((n) => n.id == id);
+    if (has()) return;
+    final r = await CommunityApi.item(it.id);
+    if (!mounted || has()) return;
+    if (!r.ok) return _snack(CommunityShare.errorText(context, r.error));
+    final b = r.data!.body;
+    ref.read(grammarNotesProvider.notifier).addNote(GrammarNote(
+          id: id,
+          word: (b['word'] ?? '').toString(),
+          sentence: (b['sentence'] ?? '').toString(),
+          markdown: (b['markdown'] ?? '').toString(),
+          langCode: it.lang.isEmpty ? 'en' : it.lang,
+          savedAt: DateTime.now(),
+          thread: [
+            if (b['thread'] is List)
+              for (final t in b['thread'] as List)
+                if (t is Map) GrammarThreadItem.fromJson(Map<String, dynamic>.from(t)),
+          ],
+          level: it.level,
+        ));
+    if (!has()) {
+      return _snack(ct(context, 'این لغت/عبارت از قبل در یادداشت‌های گرامرت هست.',
+          'This word is already in your grammar notes.'));
+    }
+    unawaited(CommunityApi.markSaved(it.id));
   }
 
   Widget _cardBox(String kind, CommunityCard it) {
@@ -868,7 +976,7 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
       onTap: () => showCommunityDetail(context, it),
       onLongPress: () => showCommunityDetail(context, it, forceSheet: true),
       child: Stack(fit: StackFit.passthrough, children: [Container(
-        width: kind == 'youtube' ? 154 : (kind == 'grammar' ? 230 : 150),
+        width: kind == 'youtube' ? 154 : (kind == 'grammar' ? 250 : 150),
         padding: EdgeInsets.all(kind == 'story' ? 0 : 10),
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
@@ -925,7 +1033,7 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
           ),
         ]),
         SizedBox(
-          height: kind == 'youtube' ? 196 : (kind == 'story' ? 180 : (kind == 'grammar' ? 140 : 92)),
+          height: kind == 'youtube' ? 196 : (kind == 'story' ? 180 : (kind == 'grammar' ? 212 : 92)),
           child: edit
               // 👑 نگه دار و بکش تا جابه‌جا شود
               ? ReorderableListView.builder(
@@ -947,7 +1055,7 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
                 )
               : _AutoScrollRow(
                   itemCount: items.length,
-                  step: (kind == 'youtube' ? 154.0 : (kind == 'grammar' ? 230.0 : 150.0)) + 10,
+                  step: (kind == 'youtube' ? 154.0 : (kind == 'grammar' ? 250.0 : 150.0)) + 10,
                   itemBuilder: (_, i) => _cardBox(kind, items[i]),
                 ),
         ),
