@@ -1,3 +1,4 @@
+import '../shell/widgets/tour_extras.dart';
 import '../../core/text/bidi.dart';
 import 'dart:async';
 
@@ -1681,6 +1682,7 @@ class _StoryReaderPanelState extends ConsumerState<StoryReaderPanel> {
       AppThemeColorsExt c, TargetTextPrefs tp, String lang, String src, String id, int? paraIdx) {
     final key = _k(lang, src);
     final t = _tr[key];
+    if (t != null && t.isNotEmpty) noteTranslationShown(); // 🎓
     final eqRuns = t == null ? null : _eqRuns(lang, src, t);
     final failed = _failed.contains(key);
     final busy = _retrying.contains(key);

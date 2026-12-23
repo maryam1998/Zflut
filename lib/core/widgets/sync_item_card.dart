@@ -1,3 +1,4 @@
+import '../../features/shell/widgets/tour_extras.dart';
 import '../../features/shell/widgets/spotlight_tour.dart' show TourTarget;
 import '../translate/known_translations.dart';
 import 'package:flutter/material.dart';
@@ -849,6 +850,7 @@ class _SyncTranslationRowState extends ConsumerState<SyncTranslationRow> {
     final tp = ref.watch(textPrefsProvider);
     final text = _text;
     final loading = text == null && !_failed;
+    if (text != null && text.isNotEmpty) noteTranslationShown(); // 🎓
     final rtl = dirFor(widget.langCode) == TextDirection.rtl;
 
     if (text != null) {

@@ -29,7 +29,7 @@ import 'tour_extras.dart';
 const String _kTourSeenKey = 'zflut-tour-seen-v1';
 const String _kImportTourSeenKey = 'zflut-tour-import-seen-v1';
 const String _kStoryTourSeenKey = 'zflut-tour-story-seen-v1';
-const String _kTransTourSeenKey = 'zflut-tour-trans-seen-v1';
+const String _kTransTourSeenKey = 'zflut-tour-trans-seen-v2';
 const String _kPopupTourSeenKey = 'zflut-tour-popup-seen-v1';
 const String _kConvTourSeenKey = 'zflut-tour-conv-seen-v1';
 const String _kPracticeTourSeenKey = 'zflut-tour-practice-seen-v2';
@@ -902,29 +902,44 @@ class _SpotlightTourState extends ConsumerState<SpotlightTour>
   }
 
   void _onTransTick() {
-    if (_active) return;
+    // هر ردیفِ ترجمه خبر می‌دهد؛ تایمرِ در جریان دوباره از اول شروع نشود
+    if (_active || _guiding || (_transTimer?.isActive ?? false)) return;
     var seen = true;
     try {
       seen = ref.read(sharedPrefsProvider).getBool(_kTransTourSeenKey) ?? false;
     } catch (_) {}
     if (seen && !SpotlightTour._transForce) return;
-    // کمی صبر تا ردیفِ ترجمه‌ی در حال خوانش روی صفحه بنشیند
-    _transTimer?.cancel();
-    _transTimer = Timer(const Duration(milliseconds: 900), () async {
-      if (!mounted || _active || _guiding) return;
-      _guiding = true;
-      try {
-        ref.read(sharedPrefsProvider).setBool(_kTransTourSeenKey, true);
-      } catch (_) {}
-      final go = await showTtsIntro(context, ref.read(appPrefsProvider).uiLang);
-      if (go && mounted) {
-        SpotlightTour.highlightReadTrans.value = true;
-        await SettingsSheet.show(context);
-        SpotlightTour.highlightReadTrans.value = false;
-      }
-      _guiding = false;
-      if (go && mounted && !_active) _begin(group: 'trans');
-    });
+    // کمی صبر تا ردیفِ ترجمه روی صفحه بنشیند
+    _transTimer = Timer(const Duration(milliseconds: 900), _showTransGuide);
+  }
+
+  Future<void> _showTransGuide() async {
+    if (!mounted || _guiding) return;
+    // تا زبان انتخاب نشده یا تورِ دیگری باز است، صبر کن
+    var wait = _active;
+    try {
+      final p = ref.read(sharedPrefsProvider);
+      wait = wait ||
+          !(p.getBool('zflut-onboarding-v1') ?? false) ||
+          ((p.getBool(kTourPendingKey) ?? false) &&
+              !(p.getBool(_kTourSeenKey) ?? false));
+    } catch (_) {}
+    if (wait) {
+      _transTimer = Timer(const Duration(milliseconds: 1500), _showTransGuide);
+      return;
+    }
+    _guiding = true;
+    try {
+      ref.read(sharedPrefsProvider).setBool(_kTransTourSeenKey, true);
+    } catch (_) {}
+    final go = await showTtsIntro(context, ref.read(appPrefsProvider).uiLang);
+    if (go && mounted) {
+      SpotlightTour.highlightReadTrans.value = true;
+      await SettingsSheet.show(context);
+      SpotlightTour.highlightReadTrans.value = false;
+    }
+    _guiding = false;
+    if (go && mounted && !_active) _begin(group: 'trans');
   }
 
   bool _guiding = false;

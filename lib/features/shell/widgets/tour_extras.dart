@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../core/providers/app_prefs_provider.dart';
 import '../../../core/storage/local_storage.dart' show sharedPrefsProvider;
@@ -25,10 +24,8 @@ List<String> _text(String lang) => _m[lang] ?? _m['en']!;
 TextDirection _dir(String lang) =>
     lang == 'fa' || lang == 'ar' ? TextDirection.rtl : TextDirection.ltr;
 
-/// فقط اولین لمسِ بلندگو در کارت‌های موضوعی
+/// فقط اولین لمسِ بلندگو، در هر بخشی که جمله دارد
 void maybeShowSpeakDelayHint(BuildContext context, WidgetRef ref) {
-  final path = GoRouter.maybeOf(context)?.routeInformationProvider.value.uri.path;
-  if (path != '/conversations') return;
   final p = ref.read(sharedPrefsProvider);
   if (p.getBool(_kSpeakHintKey) ?? false) return;
   p.setBool(_kSpeakHintKey, true);
@@ -45,6 +42,12 @@ void maybeShowSpeakDelayHint(BuildContext context, WidgetRef ref) {
       ),
     ),
   );
+}
+
+/// هر جا ترجمه‌ی جمله روی صفحه آمد (راهنما فقط بارِ اول نشان داده می‌شود)
+void noteTranslationShown() {
+  WidgetsBinding.instance
+      .addPostFrameCallback((_) => SpotlightTour.startTranslationReading());
 }
 
 /// true = برو به تنظیمات

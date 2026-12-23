@@ -1,3 +1,4 @@
+import '../../features/shell/widgets/tour_extras.dart';
 import 'dart:async';
 import '../usage/free_limit.dart';
 import '../usage/pro_status.dart';
@@ -730,6 +731,7 @@ class _ExampleTranslationState extends ConsumerState<_ExampleTranslation> {
 
   @override
   Widget build(BuildContext context) {
+    if (_text.isNotEmpty) noteTranslationShown(); // 🎓
     final c = context.appColors;
     String abbr = widget.target.toUpperCase();
     bool rtl = widget.target == 'fa' ||
