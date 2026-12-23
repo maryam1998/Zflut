@@ -2121,6 +2121,14 @@ public class MagnifierService extends Service {
         tvClear.setContentDescription(msg("بستنِ کادر", "Close"));
         tvClear.setOnClickListener(v -> clearSelection());
         pinRow.addView(tvClear);
+        TextView tvSave = new IconText(this);
+        tvSave.setText("\uD83D\uDD16");
+        tvSave.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        tvSave.setGravity(Gravity.CENTER);
+        tvSave.setPadding(dp(8), dp(3), dp(8), dp(3));
+        tvSave.setContentDescription(msg("ذخیره‌ی متن", "Save text"));
+        tvSave.setOnClickListener(v -> saveLensText());
+        pinRow.addView(tvSave);
         tvPin = new IconText(this);
         tvPin.setText("\uD83D\uDCCC");
         tvPin.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
@@ -2365,6 +2373,30 @@ public class MagnifierService extends Service {
                     .put("rev", System.currentTimeMillis());
             if (YtSaved.add(this, item)) BubblePlugin.notifyWordQueued();
         } catch (Throwable ignored) {}
+    }
+
+    /** 🔖 متنِ ذره‌بین و ترجمه‌هایش → «ذخیره‌شده‌ها ← متن» روی همین گوشی (بدونِ اشتراک‌گذاری). */
+    private void saveLensText() {
+        final String text = selOrig == null ? "" : selOrig.replaceAll("\\s+", " ").trim();
+        boolean ok = false;
+        if (!text.isEmpty()) {
+            try {
+                JSONObject tr = new JSONObject();
+                for (String[] r : wholeResults) putTr(tr, r[0], r[1]);
+                String sid = Integer.toHexString(text.hashCode());
+                ok = YtSaved.add(this, new JSONObject()
+                        .put("key", "lens|" + sid + "|save")
+                        .put("lens", true)
+                        .put("save", true)
+                        .put("sid", sid)
+                        .put("lang", selSrc == null || selSrc.isEmpty() || "auto".equals(selSrc) ? "en" : selSrc)
+                        .put("text", text)
+                        .put("tr", tr)
+                        .put("rev", System.currentTimeMillis()));
+                if (ok) BubblePlugin.notifyWordQueued();
+            } catch (Throwable ignored) {}
+        }
+        toast(ok ? msg("ذخیره شد", "Saved") : msg("ذخیره نشد", "Save failed"));
     }
 
     private void closeCompose() {

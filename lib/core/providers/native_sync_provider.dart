@@ -348,7 +348,8 @@ class NativeSync with WidgetsBindingObserver {
     String one(Object? v) => (v ?? '').toString().replaceAll(RegExp(r'\s+'), ' ').trim();
     final text = one(it['text']);
     final reply = one(it['reply']);
-    if (text.isEmpty || reply.isEmpty) return;
+    // save = دکمه‌ی ذخیره‌ی ذره‌بین (متنِ بدونِ پاسخ)
+    if (text.isEmpty || (reply.isEmpty && it['save'] != true)) return;
     final id = 'lens:${it['sid']}';
     final found = _ref.read(storyLibraryProvider).where((x) => x.id == id);
     final old = found.isEmpty ? null : found.first;
@@ -370,7 +371,7 @@ class NativeSync with WidgetsBindingObserver {
     }
 
     setTr(it['tr'], 0);
-    var i = paras.indexOf(reply, 1);
+    var i = reply.isEmpty ? 0 : paras.indexOf(reply, 1);
     if (i < 0) {
       // ادامه‌ی همان پیشِ‌نویسِ قبلی → جایگزین می‌شود، نه ردیفِ تازه
       if (paras.length > 1 && reply.startsWith(paras.last)) {
@@ -384,7 +385,7 @@ class NativeSync with WidgetsBindingObserver {
         paras.add(reply);
       }
     }
-    setTr(it['replyTr'], i);
+    if (reply.isNotEmpty) setTr(it['replyTr'], i);
     for (final list in tr.values) {
       while (list.length < paras.length) {
         list.add('');
