@@ -39,6 +39,21 @@ final class ModelDownloadManager {
     private static final Object WAKE = new Object();
     private static final Set<String> RUNNING = new HashSet<>();
     private static boolean watching = false;
+    private static final OkHttpClient HTTP = new OkHttpClient.Builder()
+            .connectTimeout(15, TimeUnit.SECONDS)
+            .readTimeout(30, TimeUnit.SECONDS)
+            .build();
+
+    /** پیشرفت و توقف. checkCancelled برای توقف IOException پرتاب می‌کند. */
+    interface Transfer {
+        void checkCancelled() throws IOException;
+        void onBytes(long done, long total);
+    }
+
+    private static final Transfer SILENT = new Transfer() {
+        @Override public void checkCancelled() {}
+        @Override public void onBytes(long done, long total) {}
+    };
 
     private ModelDownloadManager() {}
 
@@ -99,13 +114,11 @@ final class ModelDownloadManager {
 
     private static void loop(ModelCatalog.Entry e, File dir) {
         long delay = 15_000;
-        int attempt = 0;
         while (!isCurrent(dir, e)) {
             try {
-                install(e, dir, e.urls[attempt % e.urls.length]);
+                install(e, dir);
             } catch (Throwable ex) {
                 Log.w(TAG, e.id + " paused: " + ex);
-                attempt++;
                 synchronized (WAKE) {
                     try { WAKE.wait(delay); } catch (InterruptedException ie) { return; }
                 }
@@ -115,12 +128,12 @@ final class ModelDownloadManager {
         Log.i(TAG, e.id + " ready");
     }
 
-    private static void install(ModelCatalog.Entry e, File dir, String url) throws IOException {
+    private static void install(ModelCatalog.Entry e, File dir) throws IOException {
         if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException("mkdir failed");
         File archive = new File(dir, e.archiveName);
         if (!archive.exists()) {
             if (dir.getUsableSpace() < e.minFreeBytes) throw new IOException("not enough space");
-            download(url, new File(dir, e.archiveName + ".part"), archive);
+            fetchFile(e.urls, archive, SILENT);
         }
         try {
             if (!e.sha256.isEmpty() && !e.sha256.equalsIgnoreCase(sha256(archive))) {
@@ -136,33 +149,83 @@ final class ModelDownloadManager {
         }
     }
 
-    private static void download(String url, File part, File target) throws IOException {
-        OkHttpClient client = new OkHttpClient.Builder()
-                .connectTimeout(30, TimeUnit.SECONDS)
-                .readTimeout(60, TimeUnit.SECONDS)
-                .build();
-        long have = part.length();
+    /**
+     * یک فایل را از اولین لینکِ سالم می‌گیرد؛ دانلودِ نیمه‌کاره (.part) ادامه پیدا می‌کند.
+     * فایلِ نهایی فقط بعد از کامل شدن ساخته می‌شود.
+     */
+    static void fetchFile(String[] urls, File target, Transfer t) throws IOException {
+        IOException last = new IOException("no url");
+        for (String url : urls) {
+            t.checkCancelled();
+            try {
+                fetchOne(url, target, t);
+                return;
+            } catch (IOException ex) {
+                t.checkCancelled();
+                Log.w(TAG, target.getName() + " failed: " + ex);
+                last = ex;
+            }
+        }
+        throw last;
+    }
+
+    /** متنِ کوچک (فهرستِ فایل‌ها)؛ null = در دسترس نیست */
+    static String fetchText(String url) {
+        try (Response r = HTTP.newCall(new Request.Builder().url(url).build()).execute()) {
+            return r.isSuccessful() && r.body() != null ? r.body().string() : null;
+        } catch (IOException ex) {
+            return null;
+        }
+    }
+
+    private static void fetchOne(String url, File target, Transfer t) throws IOException {
+        File part = new File(target.getParentFile(), target.getName() + ".part");
+        long existing = part.isFile() ? part.length() : 0;
         Request.Builder rb = new Request.Builder().url(url);
-        if (have > 0) rb.header("Range", "bytes=" + have + "-");
-        try (Response r = client.newCall(rb.build()).execute()) {
-            if (r.code() == 416 && have > 0) {
-                // .part کامل است یا با فایلِ سرور نمی‌خواند؛ استخراج درستی‌اش را معلوم می‌کند
-                if (!part.renameTo(target)) throw new IOException("rename failed");
+        if (existing > 0) rb.header("Range", "bytes=" + existing + "-");
+        try (Response r = HTTP.newCall(rb.build()).execute()) {
+            if (r.code() == 416 && existing > 0) {
+                // بخشِ قبلی با فایلِ سرور نمی‌خواند؛ از اول
+                if (!part.delete()) throw new IOException("cannot delete part");
+                fetchOne(url, target, t);
                 return;
             }
-            if (!r.isSuccessful() || r.body() == null) throw new IOException("HTTP " + r.code());
-            boolean resumed = r.code() == 206 && have > 0;
+            if (!r.isSuccessful() || r.body() == null) {
+                throw new IOException("HTTP " + r.code() + " for " + target.getName());
+            }
+            // صفحه‌ی خطا (HTML) به‌جای فایل → ردش کن
+            String type = r.header("Content-Type");
+            if (type != null && type.toLowerCase(java.util.Locale.ROOT).startsWith("text/html")) {
+                part.delete();
+                throw new IOException("server returned HTML instead of " + target.getName());
+            }
+            boolean resumed = r.code() == 206 && existing > 0;
+            long base = resumed ? existing : 0;
             long length = r.body().contentLength();
-            long total = length < 0 ? -1 : length + (resumed ? have : 0);
+            long total = length > 0 ? base + length : -1;
+            long done = base;
+            long lastEmit = 0;
             try (InputStream in = r.body().byteStream();
                  OutputStream out = new FileOutputStream(part, resumed)) {
                 byte[] buf = new byte[64 * 1024];
                 int n;
-                while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+                while ((n = in.read(buf)) > 0) {
+                    t.checkCancelled();
+                    out.write(buf, 0, n);
+                    done += n;
+                    long now = System.currentTimeMillis();
+                    if (now - lastEmit > 300) { lastEmit = now; t.onBytes(done, total); }
+                }
             }
-            if (total > 0 && part.length() < total) throw new IOException("incomplete");
+            t.onBytes(done, total);
+            if (total > 0 && part.length() != total) throw new IOException("incomplete download");
+            if (target.getName().endsWith(".onnx") && part.length() < 2_000_000L) {
+                part.delete();
+                throw new IOException("model file too small");
+            }
         }
-        if (!part.renameTo(target)) throw new IOException("rename failed");
+        if (target.exists()) target.delete();
+        if (!part.renameTo(target)) throw new IOException("rename failed: " + target.getName());
     }
 
     private static void extract(ModelCatalog.Entry e, File archive, File dir) throws IOException {

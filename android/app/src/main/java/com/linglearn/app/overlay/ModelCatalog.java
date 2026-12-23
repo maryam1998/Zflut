@@ -35,6 +35,47 @@ final class ModelCatalog {
         }
     }
 
+    // ───────────── 🔊 TTS ─────────────
+    /**
+     * آینه‌ی نسخه‌ی ثابتِ مدل‌های TTS در Release همین مخزن (workflow: tts-models.yml).
+     * فایل‌های این Release هرگز بازنویسی نمی‌شوند؛ برای نسخه‌ی تازه tag جدید (v2) بسازید.
+     * اگر فایلی در آینه نبود، از لینکِ اصلی (Hugging Face) گرفته می‌شود.
+     */
+    static final String TTS_MIRROR = "https://github.com/shmra/modow/releases/download/tts-models-v1/";
+    private static final String HF = "https://huggingface.co/";
+    private static final String HF_MAIN = "/resolve/main/";
+    /** espeak-ng-data در همه‌ی مخزن‌های Piper یکی است؛ فقط یک نسخه در آینه است */
+    private static final String ESPEAK_REPO = "csukuangfj/vits-piper-en_US-amy-low";
+
+    /** لینک‌های یک فایلِ TTS به ترتیبِ امتحان: آینه و بعد اصلی */
+    static String[] ttsUrls(String url) {
+        int i = url.indexOf(HF_MAIN);
+        if (!url.startsWith(HF) || i < 0) return new String[]{url};
+        String repo = url.substring(HF.length(), i);
+        String path = url.substring(i + HF_MAIN.length());
+        if (path.startsWith("espeak-ng-data/")) repo = ESPEAK_REPO;
+        return new String[]{TTS_MIRROR + assetName(repo + "/" + path), url};
+    }
+
+    /** فهرستِ فایل‌های یک پوشه در آینه */
+    static String ttsListUrl(String repo, String sub) {
+        if ("espeak-ng-data".equals(sub)) repo = ESPEAK_REPO;
+        return TTS_MIRROR + "list-" + assetName(repo + "/" + sub) + ".json";
+    }
+
+    /** ⚠️ همین قانون در scripts/mirror_tts_models.py هم هست */
+    private static String assetName(String path) {
+        StringBuilder s = new StringBuilder();
+        for (byte b : path.getBytes(java.nio.charset.StandardCharsets.UTF_8)) {
+            char c = (char) (b & 0xff);
+            boolean plain = c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9'
+                    || c == '.' || c == '-';
+            if (plain) s.append(c);
+            else s.append('_').append(String.format(java.util.Locale.ROOT, "%02x", b & 0xff));
+        }
+        return s.toString();
+    }
+
     /** 👄 Lip Sync: ZIPA small (چندزبانه، خروجیِ IPA) — مجوز CC BY 4.0 — https://github.com/lingjzhu/zipa */
     static final Entry LIPSYNC_ZIPA = new Entry(
             "lipsync-zipa",

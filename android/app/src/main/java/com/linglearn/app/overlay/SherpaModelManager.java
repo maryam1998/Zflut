@@ -1341,6 +1341,20 @@ final class SherpaModelManager {
         List<Long> sizes = new ArrayList<>();
         String next = HF_BASE + "api/models/" + repo + "/tree/main/" + sub + "?recursive=true";
         int guard = 0;
+        // اول فهرستِ آینه (بدونِ نیاز به Hugging Face)
+        String mirrored = ModelDownloadManager.fetchText(ModelCatalog.ttsListUrl(repo, sub));
+        if (mirrored != null) {
+            JSONArray arr = new JSONArray(mirrored);
+            for (int i = 0; i < arr.length(); i++) {
+                JSONObject o = arr.getJSONObject(i);
+                String p = o.optString("path");
+                if (p.startsWith(prefix)) {
+                    paths.add(p);
+                    sizes.add(o.optLong("size", 0));
+                }
+            }
+            if (!paths.isEmpty()) next = null;
+        }
         while (next != null && guard++ < 20) {
             checkCancel(l);
             Request req = new Request.Builder().url(next).build();
@@ -1436,57 +1450,16 @@ final class SherpaModelManager {
         return null;
     }
 
-    /** دانلودِ فایل با امکانِ ادامه از نقطه‌ی توقف (Range) و توقفِ کاربر. */
+    /** دانلودِ یک فایلِ TTS از مسیرِ مرکزی (آینه و بعد لینکِ اصلی)، با توقفِ کاربر. */
     private static void downloadFile(String url, File target, ProgressCallback cb, String l) throws Exception {
-        File part = new File(target.getParentFile(), target.getName() + ".part");
-        long existing = part.isFile() ? part.length() : 0;
-        Request.Builder rb = new Request.Builder().url(url);
-        if (existing > 0) rb.header("Range", "bytes=" + existing + "-");
-        try (Response r = HTTP.newCall(rb.build()).execute()) {
-            if (r.code() == 416) {
-                // بخشِ قبلی با فایلِ سرور نمی‌خونه؛ از اول می‌گیریم
-                part.delete();
-                downloadFile(url, target, cb, l);
-                return;
+        ModelDownloadManager.fetchFile(ModelCatalog.ttsUrls(url), target, new ModelDownloadManager.Transfer() {
+            @Override public void checkCancelled() throws java.io.IOException {
+                checkCancel(l);
             }
-            if (!r.isSuccessful() || r.body() == null) {
-                throw new java.io.IOException("HTTP " + r.code() + " for " + target.getName());
+            @Override public void onBytes(long done, long total) {
+                if (cb != null) cb.onProgress(l, done, total);
             }
-            // صفحه‌ی خطای آینه (HTML) به‌جای فایل → خرابِ بی‌صدا؛ همین‌جا ردش کن
-            String ctype = r.header("Content-Type");
-            if (ctype != null && ctype.toLowerCase(Locale.ROOT).startsWith("text/html")) {
-                part.delete();
-                throw new java.io.IOException("server returned HTML instead of " + target.getName());
-            }
-            boolean resumed = r.code() == 206 && existing > 0;
-            long base = resumed ? existing : 0;
-            long len = r.body().contentLength();
-            long total = len > 0 ? base + len : -1;
-            long done = base;
-            long lastEmit = 0;
-            try (InputStream in = r.body().byteStream();
-                 OutputStream out = new FileOutputStream(part, resumed)) {
-                byte[] buf = new byte[64 * 1024];
-                int n;
-                while ((n = in.read(buf)) > 0) {
-                    checkCancel(l);
-                    out.write(buf, 0, n);
-                    done += n;
-                    if (cb != null) {
-                        long now = System.currentTimeMillis();
-                        if (now - lastEmit > 300) { lastEmit = now; cb.onProgress(l, done, total); }
-                    }
-                }
-            }
-            if (cb != null) cb.onProgress(l, done, total);
-            if (total > 0 && part.length() != total) throw new java.io.IOException("incomplete download");
-            if (target.getName().endsWith(".onnx") && part.length() < 2_000_000L) {
-                part.delete();
-                throw new java.io.IOException("model file too small: " + part.length());
-            }
-        }
-        if (target.exists()) target.delete();
-        if (!part.renameTo(target)) throw new java.io.IOException("rename failed: " + target.getName());
+        });
     }
 
     // ============ حذف ============
