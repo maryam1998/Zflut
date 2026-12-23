@@ -1,3 +1,4 @@
+import '../../core/text/paste_format.dart';
 import '../shell/widgets/tour_extras.dart';
 import '../../core/text/bidi.dart';
 import 'dart:async';
@@ -448,6 +449,9 @@ class _StoryReaderPanelState extends ConsumerState<StoryReaderPanel> {
   @override
   void initState() {
     super.initState();
+    PasteFormat.load().then((_) {
+      if (mounted) setState(() {});
+    });
     _pc = ProviderScope.containerOf(context, listen: false);
     WidgetsBinding.instance.addPostFrameCallback((_) => _registerAudio());
     try {
@@ -1606,6 +1610,26 @@ class _StoryReaderPanelState extends ConsumerState<StoryReaderPanel> {
   }) {
     final dir = autoDir(src);
     final rtl = dir == TextDirection.rtl;
+    final shownText = _tidy(src);
+    // 🅱️ متنِ پیست‌شده: فقط همان جاهایی بولد که در متنِ اصلی بولد بود
+    final fmt = PasteFormat.ranges(shownText);
+    List<SelectableRun>? pasteRuns;
+    if (fmt != null && fmt.isNotEmpty) {
+      pasteRuns = [];
+      var at = 0;
+      for (final r in fmt) {
+        if (r[0] < at || r[1] > shownText.length) continue;
+        if (r[0] > at) {
+          pasteRuns.add(SelectableRun(shownText.substring(at, r[0])));
+        }
+        pasteRuns.add(SelectableRun(shownText.substring(r[0], r[1]),
+            const TextStyle(fontWeight: FontWeight.w800)));
+        at = r[1];
+      }
+      if (at < shownText.length) {
+        pasteRuns.add(SelectableRun(shownText.substring(at)));
+      }
+    }
     return SyncAnchor(
       code: widget.langCode,
       id: id,
@@ -1629,15 +1653,17 @@ class _StoryReaderPanelState extends ConsumerState<StoryReaderPanel> {
                   child: SelectableSyncText(
                     code: widget.langCode,
                     id: id,
-                    text: _tidy(src),
-                    sentence: _tidy(src),
+                    text: shownText,
+                    sentence: shownText,
                     // ⛔ بولدِ خودکارِ لغت‌های داستان برداشته شد
-                    runs: null,
+                    runs: pasteRuns,
                     style: TextStyle(
                       color: c.ink,
                       fontSize: 15 * tp.scaleFactor,
                       height: 1.9,
-                      fontWeight: boldText ? FontWeight.w700 : FontWeight.w400,
+                      fontWeight: fmt == null && boldText
+                          ? FontWeight.w700
+                          : FontWeight.w400,
                     ),
                     textDirection: dir,
                     textAlign: TextAlign.justify,

@@ -158,8 +158,15 @@ Map<String, Object?> prepareLongText(Map<String, Object?> args) {
     sentences = sentences.sublist(0, maxSentences);
     truncated = true;
   }
-  final paras = <String>[];
-  for (var i = 0; i < sentences.length; i += kSentencesPerParagraph) {
+  final keepLines = args['keepLines'] == true;
+  final paras = <String>[
+    if (keepLines)
+      for (final l in raw.split('\n\n'))
+        if (l.trim().isNotEmpty) l.trim(),
+  ];
+  for (var i = 0;
+      !keepLines && i < sentences.length;
+      i += kSentencesPerParagraph) {
     final end = math.min(i + kSentencesPerParagraph, sentences.length);
     paras.add(sentences.sublist(i, end).join(' '));
   }

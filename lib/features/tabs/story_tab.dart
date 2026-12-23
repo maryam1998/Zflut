@@ -61,6 +61,8 @@ import '../../core/widgets/feature_coach.dart';
 import '../../core/widgets/feature_switch_cards.dart';
 import '../story/story_i18n.dart';
 import '../story/dialogue_detect.dart';
+import '../../core/text/paste_format.dart';
+import '../../core/text/rich_paste.dart';
 import '../story/book_translate_bar.dart';
 import '../story/page_translate_render.dart';
 import '../story/pdf_combined_image.dart';
@@ -235,9 +237,10 @@ List<String> _splitSentences(String text) => splitSentencesText(text);
 /// خطِ [i] تیتر است؟ کوتاه، بدونِ نقطه‌ی پایانِ جمله، و جدا از متنِ بعدش
 /// (خطِ خالی، یا طولِ خیلی متفاوت؛ تا خطِ شکسته‌ی PDF عنوان حساب نشود).
 bool _looksLikeHeading(List<String> lines, int i) {
-  final line = lines[i].trim();
+  var line = lines[i].trim();
   // تیترِ مارک‌داون
   if (RegExp(r'^#{1,6}\s+\S').hasMatch(line)) return true;
+  line = line.replaceAll('*', '').trim();
   if (line.length > 100 || line.split(RegExp(r'\s+')).length > 14) return false;
   final endsLikeSentence = RegExp(r'[.!?؟。！？…,،;؛:：]["”»’)]*$');
   if (endsLikeSentence.hasMatch(line)) return false;
@@ -246,7 +249,7 @@ bool _looksLikeHeading(List<String> lines, int i) {
     j++;
   }
   if (j >= lines.length) return false;
-  final next = lines[j].trim();
+  final next = lines[j].replaceAll('*', '').trim();
   if (RegExp(r'^[a-z]').hasMatch(next)) return false; // ادامه‌ی همان جمله
   if (j > i + 1) return true; // بعدش خطِ خالی است
   return next.length > line.length * 1.5 ||
@@ -409,6 +412,30 @@ class _StoryTabState extends ConsumerState<StoryTab> {
   List<String> _sentCache = const [];
   final _linkCtrl = TextEditingController();
   final _pasteCtrl = TextEditingController();
+  String _pastePrev = '';
+
+  /// مثلِ بخشِ گرامر: بعد از چسباندن، قالبِ کلیپ‌بورد (بولد/تیتر/خط‌ها) برگردانده می‌شود.
+  Future<void> _onPasteChanged() async {
+    final old = _pastePrev;
+    final now = _pasteCtrl.text;
+    _pastePrev = now;
+    setState(() {});
+    if (now.length - old.length < 20) return;
+    final clip =
+        (await Clipboard.getData(Clipboard.kTextPlain))?.text?.trim() ?? '';
+    if (clip.length < 20 || old.contains(clip) || !now.contains(clip)) return;
+    final md = await readClipboardAsMarkdown();
+    if (!mounted || _pasteCtrl.text != now || md.isEmpty || md.trim() == clip) {
+      return;
+    }
+    final end = now.indexOf(clip) + md.length;
+    final next = now.replaceFirst(clip, md);
+    _pastePrev = next;
+    _pasteCtrl.value = TextEditingValue(
+      text: next,
+      selection: TextSelection.collapsed(offset: end),
+    );
+  }
 
   // صوتِ آپلودیِ هر داستان (کلید = id داستان) + همگام‌سازیِ هایلایت با متن
   final Map<String, StoryAudioController> _audioCtrls = {};
@@ -1107,12 +1134,25 @@ class _StoryTabState extends ConsumerState<StoryTab> {
       String preNote = '',
       bool? aiFirst,
       bool autoSave = false,
-      String title = ''}) {
+      String title = '',
+      bool keepLines = false}) {
+    var bold = <String, List<List<int>>>{};
+    var lines = <String>[];
+    if (keepLines) {
+      final parsed = PasteFormat.parse(raw);
+      lines = parsed.$1;
+      bold = parsed.$2;
+      raw = lines.join('\n\n');
+    }
     if (aiFirst != null) _readAiFirst = aiFirst; // null = ویرایشِ متنِ فعلی؛ همان حالتِ قبلی
     // متنِ بلند (مثلاً کتابِ ۴۰۰ صفحه‌ای) در isolateِ جدا آماده می‌شود تا UI قفل نشود
     if (!progressive && raw.length >= _kLongTextChars) {
       unawaited(_importLongForReading(raw,
-          preNote: preNote, autoSave: autoSave, title: title));
+          preNote: preNote,
+          autoSave: autoSave,
+          title: title,
+          keepLines: keepLines,
+          bold: bold));
       return;
     }
     var sentences = _splitSentences(raw);
@@ -1135,6 +1175,8 @@ class _StoryTabState extends ConsumerState<StoryTab> {
       for (final t in dlg.take(_kMaxImportSentences)) {
         paras.add('${t.name}: ${t.text}');
       }
+    } else if (keepLines) {
+      paras.addAll(lines); // هر خط همان‌طور که پیست شده
     } else {
       for (var i = 0; i < sentences.length; i += _kSentencesPerParagraph) {
         final end = i + _kSentencesPerParagraph > sentences.length
@@ -1155,6 +1197,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
       words: const [],
       createdAt: DateTime.now(),
     );
+    if (keepLines) unawaited(PasteFormat.register(paras, bold));
     _beginReading(story, note.isEmpty ? preNote : note,
         progressive: progressive, autoSave: autoSave);
   }
@@ -1162,7 +1205,11 @@ class _StoryTabState extends ConsumerState<StoryTab> {
   /// نسخه‌ی ناهمگامِ متنِ بلند: شکستن به جمله/پاراگراف، تشخیصِ زبان و سطح
   /// همه در یک isolate انجام می‌شود؛ ترد اصلی فقط نتیجه را می‌گیرد.
   Future<void> _importLongForReading(String raw,
-      {String preNote = '', bool autoSave = false, String title = ''}) async {
+      {String preNote = '',
+      bool autoSave = false,
+      String title = '',
+      bool keepLines = false,
+      Map<String, List<List<int>>> bold = const {}}) async {
     final fallback = _activeLang(ref.read(languageSelectionProvider).targets);
     if (mounted) {
       setState(() {
@@ -1176,6 +1223,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
         'raw': raw,
         'fallback': fallback,
         'maxSentences': _kMaxImportSentences,
+        'keepLines': keepLines,
       });
     } catch (_) {
       if (mounted) {
@@ -1194,6 +1242,8 @@ class _StoryTabState extends ConsumerState<StoryTab> {
       setState(() => _importError = 'متنی برای خوندن پیدا نشد');
       return;
     }
+    if (keepLines) await PasteFormat.register(paras, bold);
+    if (!mounted) return;
     final story = SavedStory(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
       title: title.isNotEmpty ? title : (r['title'] ?? '').toString(),
@@ -1478,7 +1528,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
           audioBar: bar,
           saved: _readSaved,
           onSave: _readSaved ? null : _readingSave,
-          onTextEdited: (t) => _importForReading(t),
+          onTextEdited: (t) => _importForReading(t, keepLines: true),
           notes: _readNotes,
           onNotesChanged: (v) {
             _readNotes = v;
@@ -1534,6 +1584,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     _importForReading(raw,
         aiFirst: true,
         autoSave: true,
+        keepLines: true,
         preNote: capped ? _freeCutNote : '',
         title: pastedTitle);
     _pasteCtrl.clear();
@@ -3540,7 +3591,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
               textDirection: TextDirection.ltr,
               style: TextStyle(color: c.ink, fontSize: 13, height: 1.6),
               decoration: _fieldDeco(c, L.story_paste_hint),
-              onChanged: (_) => setState(() {}),
+              onChanged: (_) => _onPasteChanged(),
             ),
             const SizedBox(height: 6),
             _primaryBtn(

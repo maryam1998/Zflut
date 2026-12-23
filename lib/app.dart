@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'core/admin/admin_copy.dart';
 import 'core/constants/app_font_sizes.dart';
 import 'core/constants/app_fonts.dart';
 import 'core/constants/app_themes.dart';
@@ -76,9 +77,12 @@ class LingoLearnApp extends ConsumerWidget {
             ),
             // 💎 پنجره‌ی «سقف استفاده‌ی رایگان تمام شده» (روی کلِ اپ)
             // 🎥 پنجره‌ی «تمرین از این ویدیو» (از کادرِ شناور)
-            child: VideoPracticeHost(
-              router: router,
-              child: FreeLimitHost(child: child ?? const SizedBox.shrink()),
+            // 👑 دکمه‌ی کپی فقط برای مدیر
+            child: AdminCopyHost(
+              child: VideoPracticeHost(
+                router: router,
+                child: FreeLimitHost(child: child ?? const SizedBox.shrink()),
+              ),
             ),
           ),
         );
