@@ -19,6 +19,7 @@ import { convReport } from "./conv_stats.js";
 import { supabaseUsage } from "./admin_supabase.js";
 import { cfUsageReport } from "./cf_usage.js";
 import { PANEL_HTML } from "./admin_panel.js";
+import { imageReport, saveImageCharge } from "./admin_images.js";
 
 const D = /^\d{4}-\d{2}-\d{2}$/;
 const DAY_MS = 86400000;
@@ -486,12 +487,17 @@ export async function handleAdminApi(request, env, url) {
     const d = await savePromo(request, env, admin.email);
     return jr(d, d.error ? 400 : 200);
   }
+  if (path === "images" && request.method === "POST") {
+    const d = await saveImageCharge(request, env, admin.email);
+    return jr(d, d.error ? 400 : 200);
+  }
   if (request.method !== "GET") return jr({ error: "method_not_allowed" }, 405);
 
   try {
     if (path === "me") return jr({ email: admin.email, users_api: !!env.SUPABASE_SERVICE_KEY });
     if (path === "ai-config") return jr(await aiConfigReport(env));
     if (path === "cf-usage") return jr(await cfUsageReport(env, url.searchParams.get("refresh") === "1"));
+    if (path === "images") return jr(await imageReport(env, url.searchParams.get("refresh") === "1"));
     if (path === "user-sub") {
       const su = await supabaseUsers(env);
       return jr({ users_available: su.available, ...(await subReport(env, url.searchParams.get("q"), su.list)) });

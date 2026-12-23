@@ -90,6 +90,7 @@ svg text{fill:var(--mut);font-size:10px}
     <a data-v="limits">سقف‌های مصرف</a>
     <a data-v="supa">مصرف Supabase</a>
     <a data-v="cf">مصرف Cloudflare</a>
+    <a data-v="img">تصویرسازهای AI</a>
     <a data-v="aicfg">مدل‌ها و زنجیره‌ها</a>
     <a data-v="pop">رتبه‌بندی محبوبیت</a>
     <a data-v="pay">پرداخت‌ها و اشتراک‌ها</a>
@@ -271,7 +272,7 @@ function popDetail(d){
   h+='<table style="margin-top:10px"><tr><th>پرکاربرترین کاربران</th><th>استفاده</th></tr>'+(d.top_users.map(function(u){return '<tr><td dir="ltr">'+esc(u.email||String(u.user_id).slice(0,8))+'</td><td class="num">'+n(u.uses)+'</td></tr>'}).join("")||'<tr><td colspan="2" class="empty">—</td></tr>')+'</table></div>';
   return h+'</div></div>';
 }
-var TITLES={dash:"داشبورد",ai:"گزارش مصرف هوش مصنوعی",pop:"رتبه‌بندی محبوبیت امکانات",users:"کاربران",pay:"پرداخت‌ها، اشتراک‌ها و اعتبارها",stories:"داستان‌ها",shared:"محتوای اشتراکی کاربران",words:"آمار لغات",convs:"آمار مکالمات",fin:"گزارش‌های مالی",aicfg:"مدل‌ها و زنجیره‌ها",subman:"مدیریت اشتراک",promo:"تبلیغات",limits:"سقف‌های مصرف",cf:"مصرف Cloudflare",supa:"مصرف Supabase"};
+var TITLES={dash:"داشبورد",ai:"گزارش مصرف هوش مصنوعی",pop:"رتبه‌بندی محبوبیت امکانات",users:"کاربران",pay:"پرداخت‌ها، اشتراک‌ها و اعتبارها",stories:"داستان‌ها",shared:"محتوای اشتراکی کاربران",words:"آمار لغات",convs:"آمار مکالمات",fin:"گزارش‌های مالی",aicfg:"مدل‌ها و زنجیره‌ها",subman:"مدیریت اشتراک",promo:"تبلیغات",limits:"سقف‌های مصرف",cf:"مصرف Cloudflare",supa:"مصرف Supabase",img:"تصویرسازهای AI"};
 var SOON={};
 
 // ── مرحله ۲: کاربران و پرداخت‌ها
@@ -588,6 +589,50 @@ $("#view").addEventListener("click",function(e){
   supaPlan=k;try{localStorage.setItem("supaPlan",k)}catch(x){}
   $("#view").innerHTML=supaView(supaLast);
 });
+// ── تصویرسازهای AI
+var imgForce=false;
+var IMG={cloudflare:"Cloudflare (Flux)",pollinations:"Pollinations",horde:"AI Horde"};
+function imgDec(x){return new Intl.NumberFormat("fa-IR",{maximumFractionDigits:4}).format(Number(x)||0)}
+function imgView(d){
+  var P=d.pollinations,H=d.horde,C=d.cloudflare;
+  var h='<div class="note">روزها و سقف‌ها به وقت UTC هستند (۳:۳۰ بامداد تهران صفر می‌شوند). دریافت: '+esc(ftime(d.at))+' <button class="btn sec sm" id="img_refresh">تازه‌سازی</button></div>';
+  if(P.configured&&P.balance!=null&&P.images_left<50)h+='<div class="note warn">موجودی Pollinations رو به پایان است؛ حدود '+n(P.images_left)+' عکس دیگر.</div>';
+  h+='<div class="grid">'+stat("عکس ساخته‌شده امروز",n(d.totals.today))+stat("این ماه",n(d.totals.month))+stat("کل عکس‌ها",n(d.totals.total),"حجم تقریبی "+size(d.totals.bytes))+
+    stat("موضوع‌های ثابت بدون عکس",n(d.fixed.left),n(d.fixed.done)+" از "+n(d.fixed.total)+" ساخته شده")+
+    stat("درخواست‌های در انتظار",n(d.pending.n),n(d.pending.failed)+" مورد با خطا")+'</div>';
+  h+='<div class="cols">'+d.providers.map(function(p){
+    var st=!p.enabled?["bad","غیرفعال"]:p.resting?["bad","در استراحت تا "+esc(ftime(p.resting))]:p.left===0?["bad","امروز تمام شده"]:["ok","فعال"];
+    var x='<div class="card"><h3>'+IMG[p.name]+'</h3><span class="pill '+st[0]+'">'+st[1]+'</span>'+cfBar(p.tried,p.cap)+
+      '<div>تلاش امروز: <b>'+n(p.tried)+'</b> از سقف '+n(p.cap)+'</div><div>عکس قابل ساخت امروز (تقریبی): <b>'+n(p.left)+'</b></div>'+
+      '<div>ساخته‌شده: امروز '+n(p.today)+' · ماه '+n(p.month)+' · کل '+n(p.total)+'</div>';
+    if(p.name==="cloudflare")x+='<div class="cfs">'+(C.neurons_used==null?"مصرف نورون دریافت نشد (بخش مصرف Cloudflare را ببینید).":"نورون امروز کل اکانت: "+n(C.neurons_used)+" از "+n(C.neurons_max)+"؛ کافی برای حدود "+n(C.images_left_neurons)+" عکس.")+'</div>';
+    if(p.name==="pollinations"){
+      if(!P.configured)x+='<div class="cfs">Secret با نام <bdi>POLLINATIONS_API_KEY</bdi> تنظیم نشده است.</div>';
+      else if(P.balance==null)x+='<div class="note warn">'+(P.err==="no_permission"?"کلید دسترسی <bdi>account:balance</bdi> ندارد.":"موجودی دریافت نشد: "+esc(P.err||""))+'</div>';
+      else x+='<p>موجودی: <b>'+imgDec(P.balance)+'</b> Pollen'+(P.account?'<br>رایگان: '+imgDec(P.account.tier)+' · خریداری‌شده: '+imgDec(P.account.paid):"")+'<br>عکس باقی‌مانده با این موجودی: <b>'+n(P.images_left)+'</b></p>';
+      x+='<div class="cfs">هر عکس تقریباً '+imgDec(P.price)+' Pollen · هزینه‌ی تخمینی عکس‌های ساخته‌شده: '+imgDec(P.spent_est)+' Pollen</div>';
+    }
+    if(p.name==="horde")x+='<div class="cfs">'+(!H.configured?"حساب ناشناس (رایگان، صف کندتر).":H.kudos==null?"کودوس دریافت نشد: "+esc(H.err||""):"کودوس حساب "+esc(H.username)+": "+n(H.kudos))+'<br>رایگان است و شارژ پولی ندارد.</div>';
+    return x+'</div>';
+  }).join("")+'</div>';
+  h+='<div class="card cfm"><h3>شارژهای Pollinations (ثبت دستی)</h3><p>مجموع شارژ ثبت‌شده: <b>'+imgDec(d.charges.total)+'</b> Pollen (حدود دلار)</p>'+
+    '<input id="img_amount" type="number" min="0" step="any" class="wide" placeholder="مقدار شارژ جدید"> <button class="btn sm" id="img_add">ثبت شارژ</button> '+(d.charges.list.length?'<button class="btn sec sm" id="img_undo">حذف آخرین</button>':"")+
+    '<div class="cfs">بعد از هر خرید در enter.pollinations.ai مقدار را اینجا ثبت کنید. ثبت اینجا چیزی نمی‌خرد.</div>'+
+    tbl(["تاریخ","مقدار"],d.charges.list.map(function(c){return '<tr><td>'+esc(ftime(c.at))+'</td><td class="num">'+imgDec(c.amount)+'</td></tr>'}),"شارژی ثبت نشده")+'</div>';
+  h+='<div class="card"><h3>۱۴ روز اخیر (ساخته‌شده / تلاش)</h3>'+tbl(["روز"].concat(d.providers.map(function(p){return IMG[p.name]})),d.days.map(function(x){
+    return '<tr><td dir="ltr">'+x.day+'</td>'+x.rows.map(function(r){return '<td class="num">'+n(r.made)+' / '+n(r.tried)+'</td>'}).join("")+'</tr>'}))+'</div>';
+  return h;
+}
+$("#view").addEventListener("click",function(e){
+  if(cur!=="img")return;
+  var id=e.target.id;
+  if(id==="img_refresh"){imgForce=true;load();return}
+  if(id!=="img_add"&&id!=="img_undo")return;
+  if(id==="img_undo"&&!confirm("آخرین شارژ ثبت‌شده حذف شود؟"))return;
+  e.target.disabled=true;
+  var body=id==="img_undo"?{undo:true}:{amount:$("#img_amount").value};
+  fetch("/admin/api/images",{method:"POST",headers:{"X-Admin-Req":"1","Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw 0;load()}).catch(function(){e.target.disabled=false;alert("ذخیره نشد؛ مقدار را بررسی کنید")});
+});
 function load(){
   var my=++busy;
   $("#rbar").style.display=needsBar()?"":"none";
@@ -607,6 +652,7 @@ function load(){
   else if(cur==="supa"){p=api("supabase",{refresh:supaRefresh?1:""}).then(supaView);supaRefresh=false}
   else if(cur==="aicfg")p=api("ai-config").then(cfgView);
   else if(cur==="cf"){p=api("cf-usage",{refresh:cfForce?1:""}).then(cfView);cfForce=false}
+  else if(cur==="img"){p=api("images",{refresh:imgForce?1:""}).then(imgView);imgForce=false}
   else if(cur==="fin")p=api("finance",{from:R.from,to:R.to}).then(finView);
   else if(API3[cur])p=api(API3[cur],Object.assign({from:R.from,to:R.to},f3())).then(view3);
   else p=api("popularity",{from:R.from,to:R.to,kind:popKind}).then(popView);
