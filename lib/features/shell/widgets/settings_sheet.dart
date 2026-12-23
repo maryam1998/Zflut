@@ -1,4 +1,5 @@
 import 'admin_panel_row.dart';
+import 'promo_card.dart';
 import 'spotlight_tour.dart' show SpotlightTour;
 import 'tour_extras.dart';
 import 'dart:async';
@@ -413,6 +414,7 @@ class _AccountSection extends ConsumerWidget {
           const DevicesSection(),
           const SizedBox(height: 14),
           const AdminPanelRow(),
+          const PromoCard(),
           const SizedBox(height: 14),
           const _ClearCacheRow(),
         ],

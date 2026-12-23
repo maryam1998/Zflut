@@ -85,6 +85,7 @@ svg text{fill:var(--mut);font-size:10px}
     <a data-v="users">کاربران</a>
     <a data-v="ai">هوش مصنوعی</a>
     <a data-v="subman">مدیریت اشتراک</a>
+    <a data-v="promo">تبلیغات</a>
     <a data-v="aicfg">مدل‌ها و زنجیره‌ها</a>
     <a data-v="pop">رتبه‌بندی محبوبیت</a>
     <a data-v="pay">پرداخت‌ها و اشتراک‌ها</a>
@@ -266,7 +267,7 @@ function popDetail(d){
   h+='<table style="margin-top:10px"><tr><th>پرکاربرترین کاربران</th><th>استفاده</th></tr>'+(d.top_users.map(function(u){return '<tr><td dir="ltr">'+esc(u.email||String(u.user_id).slice(0,8))+'</td><td class="num">'+n(u.uses)+'</td></tr>'}).join("")||'<tr><td colspan="2" class="empty">—</td></tr>')+'</table></div>';
   return h+'</div></div>';
 }
-var TITLES={dash:"داشبورد",ai:"گزارش مصرف هوش مصنوعی",pop:"رتبه‌بندی محبوبیت امکانات",users:"کاربران",pay:"پرداخت‌ها، اشتراک‌ها و اعتبارها",stories:"داستان‌ها",shared:"محتوای اشتراکی کاربران",words:"آمار لغات",convs:"آمار مکالمات",fin:"گزارش‌های مالی",aicfg:"مدل‌ها و زنجیره‌ها",subman:"مدیریت اشتراک"};
+var TITLES={dash:"داشبورد",ai:"گزارش مصرف هوش مصنوعی",pop:"رتبه‌بندی محبوبیت امکانات",users:"کاربران",pay:"پرداخت‌ها، اشتراک‌ها و اعتبارها",stories:"داستان‌ها",shared:"محتوای اشتراکی کاربران",words:"آمار لغات",convs:"آمار مکالمات",fin:"گزارش‌های مالی",aicfg:"مدل‌ها و زنجیره‌ها",subman:"مدیریت اشتراک",promo:"تبلیغات"};
 var SOON={};
 
 // ── مرحله ۲: کاربران و پرداخت‌ها
@@ -439,6 +440,16 @@ $("#view").addEventListener("click",function(e){
   if(!confirm("این تغییر روی اشتراک کاربر اعمال شود؟"))return;
   fetch("/admin/api/user-sub",{method:"POST",headers:{"X-Admin-Req":"1","Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify({user_id:subId,action:a})}).then(function(r){if(!r.ok)throw 0;load()}).catch(function(){alert("انجام نشد (اشتراک نامحدود با افزودن ماه تغییر نمی‌کند)")});
 });
+function promoView(d){
+  var f=function(id,l,v){return "<p>"+l+'<br><input class="wide" id="'+id+'" value="'+esc(v)+'"></p>'};
+  return '<div class="card">'+f("pr_title","عنوان",d.title)+f("pr_image","آدرس عکس (https، اختیاری)",d.image)+f("pr_link","لینک (https یا bazaar یا myket)",d.link)+
+    '<p><label><input type="checkbox" id="pr_on"'+(d.on?" checked":"")+'> نمایش در اپ</label></p><button class="btn sm" id="pr_save">ذخیره</button></div>';
+}
+$("#view").addEventListener("click",function(e){
+  if(e.target.id!=="pr_save"||cur!=="promo")return;
+  var b={on:$("#pr_on").checked,title:$("#pr_title").value,image:$("#pr_image").value,link:$("#pr_link").value};
+  fetch("/admin/api/promo",{method:"POST",headers:{"X-Admin-Req":"1","Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw 0;load()}).catch(function(){alert("ذخیره نشد؛ عنوان و لینک‌ها را بررسی کنید")});
+});
 function cfgView(d){
   var rows=function(l){return l.map(function(x){return '<p dir="ltr"><b>'+x.name+'</b>'+(x.saved?" ✎":"")+'<br><input class="wide" data-cfg="'+x.name+'" value="'+esc(x.value)+'"> <button class="btn sm" data-save="'+x.name+'">ذخیره</button>'+(x.saved?' <button class="btn sm" data-reset="'+x.name+'">پیش‌فرض</button>':"")+"</p>"}).join("")};
   var st={set:"کلید دارد",missing:"بدون کلید",free:"کلید نمی‌خواهد"};
@@ -489,6 +500,7 @@ function load(){
     else p=api("credits",{month:C.month,q:C.q,sort:C.sort,page:C.page}).then(credView);
   }
   else if(cur==="subman")p=api("user-sub",{q:subQ}).then(subView);
+  else if(cur==="promo")p=api("promo").then(promoView);
   else if(cur==="aicfg")p=api("ai-config").then(cfgView);
   else if(cur==="fin")p=api("finance",{from:R.from,to:R.to}).then(finView);
   else if(API3[cur])p=api(API3[cur],Object.assign({from:R.from,to:R.to},f3())).then(view3);

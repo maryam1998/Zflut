@@ -19,6 +19,7 @@ import { handleTrShare } from "./trshare.js";
 import { handleEvents, logServerEvent } from "./events.js";
 import { handleAdmin } from "./admin_api.js";
 import { isPanelAdmin } from "./admin_auth.js";
+import { readPromo } from "./promo.js";
 import { withAiConfig } from "./ai_config.js";
 import { handleResetPassword } from "./reset_password.js";
 
@@ -97,6 +98,11 @@ export default {
       const s = await verifySessionToken(env, request.headers.get("X-App-Token"));
       return new Response(JSON.stringify({ admin: !!s && isPanelAdmin(env, s.em) }), {
         headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...CORS_HEADERS } });
+    }
+
+    if (url.pathname === "/api/promo" && request.method === "GET") {
+      return new Response(JSON.stringify(await readPromo(env)), {
+        headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=300", ...CORS_HEADERS } });
     }
 
     env = await withAiConfig(env); // تنظیمات AI پنل (بعد از مسیرهای /admin تا پنل مقدار اصلی را ببیند)
