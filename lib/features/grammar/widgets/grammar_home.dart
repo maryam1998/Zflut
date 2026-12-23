@@ -40,46 +40,30 @@ class GrammarEntryCards extends StatelessWidget {
                   asset: 'assets/icons/story_saved.png',
                   count: savedCount,
                   title: ct(context, 'گرامرهای ذخیره‌شده', 'Saved grammar'),
-                  subtitle: ct(context, 'گرامرهایی که از دیگران ذخیره کرده‌ای',
-                      'Notes you saved from others'),
                   onTap: onSaved,
                 ),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: 6),
               Expanded(
                 child: _EntryCard(
-                  asset: 'assets/icons/grammar_app_sentence.png',
+                  emoji: '🧩',
                   title: ct(context, 'گرامرِ جمله‌های اپ', 'From app sentences'),
-                  subtitle: ct(context, 'جمله‌هایی که به یادگیریِ گرامر افزوده‌ای',
-                      'Sentences you added to grammar'),
                   onTap: onAppSentences,
                 ),
               ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 8),
-        IntrinsicHeight(
-          child: Row(
-            textDirection: TextDirection.rtl,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
+              const SizedBox(width: 6),
               Expanded(
                 child: _EntryCard(
                   asset: 'assets/icons/grammar_user_write.png',
                   title: ct(context, 'وارد کردن متن آماده', 'Paste ready text'),
-                  subtitle: ct(context, 'ذخیره‌ی متنِ خودت، بدون نیاز به اینترنت',
-                      'Save your own text, works offline'),
                   onTap: onPaste,
                 ),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: 6),
               Expanded(
                 child: _EntryCard(
                   asset: 'assets/icons/grammar_ai_ask.png',
                   title: ct(context, 'تحلیل گرامر با AI اپ', 'Analyze with app AI'),
-                  subtitle: ct(context, 'نوشتن یا پرسیدنِ سؤالِ گرامری',
-                      'Write or ask a grammar question'),
                   onTap: onAskAi,
                 ),
               ),
@@ -100,99 +84,81 @@ class GrammarEntryCards extends StatelessWidget {
 }
 
 class _EntryCard extends StatelessWidget {
-  final IconData? icon;
   final String? asset;
+  final String? emoji;
   final int count;
   final String title;
-  final String subtitle;
-  final String? badge;
-  final bool highlight;
   final VoidCallback onTap;
   const _EntryCard({
-    this.icon,
     this.asset,
+    this.emoji,
     this.count = 0,
     required this.title,
-    required this.subtitle,
     required this.onTap,
-    this.badge,
-    this.highlight = false,
   });
 
   @override
   Widget build(BuildContext context) {
     final c = context.appColors;
     return Material(
-      color: highlight ? c.goldSoft : Colors.white,
+      color: Colors.white,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(
-            color: highlight ? c.gold : c.cardBorder,
-            width: highlight ? 1.5 : 1),
+        side: BorderSide(color: c.cardBorder),
       ),
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(16),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(8, 14, 8, 10),
+          padding: const EdgeInsets.fromLTRB(3, 10, 3, 8),
           child: Column(
             children: [
               SizedBox(
-                height: 54,
+                height: 40,
                 child: Center(
-                  child: asset != null
-                      ? Stack(
-                          clipBehavior: Clip.none,
-                          children: [
-                            Image.asset(asset!,
-                                width: 54, height: 54, fit: BoxFit.contain),
-                            if (count > 0)
-                              PositionedDirectional(
-                                top: -4,
-                                end: -8,
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 6, vertical: 1),
-                                  decoration: BoxDecoration(
-                                    color: c.rose,
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                  child: Text('$count',
-                                      style: const TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 10,
-                                          fontWeight: FontWeight.w800)),
-                                ),
-                              ),
-                          ],
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      if (emoji != null)
+                        // همان 🧩 دکمه‌ی «افزودن به یادگیری گرامر»
+                        SizedBox(
+                          width: 40,
+                          height: 40,
+                          child: FittedBox(child: Text(emoji!)),
                         )
-                      : Container(
-                          width: 42,
-                          height: 42,
-                          decoration: BoxDecoration(
-                            color: highlight ? Colors.white : c.goldSoft,
-                            borderRadius: BorderRadius.circular(12),
+                      else
+                        Image.asset(asset!,
+                            width: 40, height: 40, fit: BoxFit.contain),
+                      if (count > 0)
+                        PositionedDirectional(
+                          top: -4,
+                          end: -8,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 6, vertical: 1),
+                            decoration: BoxDecoration(
+                              color: c.rose,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Text('$count',
+                                style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w800)),
                           ),
-                          child: Icon(icon, color: c.gold, size: 24),
                         ),
+                    ],
+                  ),
                 ),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 6),
               Text(title,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                       color: c.ink,
-                      fontSize: 12.5,
+                      fontSize: 10.5,
                       height: 1.5,
                       fontWeight: FontWeight.w800)),
-              const SizedBox(height: 4),
-              Text(subtitle,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: c.inkSoft, fontSize: 10.5, height: 1.6)),
-              if (badge != null) ...[
-                const SizedBox(height: 6),
-                GrammarBadge(label: badge!),
-              ],
             ],
           ),
         ),

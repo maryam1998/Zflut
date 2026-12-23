@@ -62,6 +62,9 @@ const Map<_Src, String> _srcAsset = {
   _Src.ai: 'assets/icons/grammar_ai_ask.png',
 };
 
+// «جمله‌های اپ» همان 🧩 «افزودن به یادگیری گرامر» را دارد
+const Map<_Src, String> _srcEmoji = {_Src.app: '🧩'};
+
 String _srcLabel(BuildContext context, _Src s) => switch (s) {
       _Src.saved => ct(context, 'گرامرهای ذخیره‌شده', 'Saved grammar'),
       _Src.app => ct(context, 'جمله‌های داخل اپ', 'Sentences from the app'),
@@ -300,6 +303,28 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
             focusedBorder: border(c.gold),
           ),
         ),
+        // آیکون‌های منبع: یک ردیف زیرِ کادرِ جست‌وجو، هم‌ترتیب با کارت‌های بالا
+        Row(
+          textDirection: TextDirection.rtl,
+          children: [
+            for (final s in _Src.values)
+              Expanded(
+                child: Center(
+                  child: _SourceIcon(
+                    asset: _srcAsset[s]!,
+                    emoji: _srcEmoji[s],
+                    tooltip: _srcLabel(context, s),
+                    active: _fSrc == s,
+                    onTap: () => setState(() {
+                      _fSrc = _fSrc == s ? null : s;
+                      _shownCards = _kCardPage;
+                    }),
+                  ),
+                ),
+              ),
+          ],
+        ),
+        // زیرِ آیکون‌ها: «همه» و زبان‌ها
         Wrap(
           spacing: 8,
           runSpacing: 8,
@@ -312,16 +337,6 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
             for (final code in langs)
               chip(langDisplayName(context, code), _fLang == code,
                   () => _fLang = _fLang == code ? null : code),
-            for (final s in _Src.values)
-              _SourceIcon(
-                asset: _srcAsset[s]!,
-                tooltip: _srcLabel(context, s),
-                active: _fSrc == s,
-                onTap: () => setState(() {
-                  _fSrc = _fSrc == s ? null : s;
-                  _shownCards = _kCardPage;
-                }),
-              ),
           ],
         ),
       ],
@@ -1126,6 +1141,7 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
                               )
                             : _SourceIcon(
                                 asset: _srcAsset[_srcOf(note)]!,
+                                emoji: _srcEmoji[_srcOf(note)],
                                 tooltip: _srcLabel(context, _srcOf(note)),
                               ),
                       ),
@@ -1680,12 +1696,14 @@ class _TurnAnswerState extends State<_TurnAnswer> {
 /// آیکونِ منبعِ گرامر (به‌جای متنِ بلند)؛ با onTap نقشِ فیلتر دارد.
 class _SourceIcon extends StatelessWidget {
   final String asset;
+  final String? emoji;
   final String tooltip;
   final bool active;
   final VoidCallback? onTap;
   const _SourceIcon({
     required this.asset,
     required this.tooltip,
+    this.emoji,
     this.active = false,
     this.onTap,
   });
@@ -1710,7 +1728,11 @@ class _SourceIcon extends StatelessWidget {
                   color: active ? c.gold : c.cardBorder,
                   width: active ? 2 : 1),
         ),
-        child: Image.asset(asset, fit: BoxFit.contain),
+        child: emoji != null
+            ? FittedBox(
+                child: Padding(
+                    padding: const EdgeInsets.all(1), child: Text(emoji!)))
+            : Image.asset(asset, fit: BoxFit.contain),
       ),
     );
     if (onTap == null) return icon;
