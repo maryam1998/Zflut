@@ -38,7 +38,7 @@ import 'grammar_topic.dart';
 import '../../core/widgets/call_icon.dart';
 import '../community/community_share.dart';
 import '../community/community_share_sheet.dart' show GrammarShareRow, ShareGate;
-import '../community/community_grammar_widgets.dart' show CommunityGrammarSection;
+import '../community/community_grammar_widgets.dart' show CommunityGrammarSection, SavedCommunityGrammarList;
 
 /// تب «گرامر» — هم‌شکل GrammarPanel در Hope.
 /// حالتِ خالی: عنوان + توضیح + «هنوز نکته‌ی گرامری‌ای ذخیره نکردی...»
@@ -168,21 +168,24 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
         .editNote(n.id, title: d.title, markdown: d.text);
   }
 
-  void _showFromAppHelp() => showDialog<void>(
+  /// گرامرهایی که کاربر از اشتراک‌گذاریِ دیگران ذخیره کرده
+  void _showSaved() => showModalBottomSheet<void>(
         context: context,
-        builder: (ctx) => AlertDialog(
-          title: Text(ct(context, 'افزودن از داخل اپ', 'Add from the app'),
-              style: const TextStyle(fontSize: 16)),
-          content: Text(ct(
-              context,
-              'در درس‌ها، داستان‌ها یا هر متنِ اپ، روی یک کلمه بزن یا جمله‌ای را انتخاب کن و «🧩 گرامر» را بزن. نتیجه همین‌جا ذخیره می‌شود.',
-              'In any lesson or story, tap a word or select a sentence, then tap “🧩 Grammar”. It is saved here.')),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(ctx).pop(),
-              child: Text(MaterialLocalizations.of(ctx).okButtonLabel),
+        isScrollControlled: true,
+        useSafeArea: true,
+        backgroundColor: context.appColors.paper,
+        shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+        builder: (ctx) => Directionality(
+          textDirection: uiContentDirection(context),
+          child: FractionallySizedBox(
+            heightFactor: 0.9,
+            child: SingleChildScrollView(
+              padding: EdgeInsets.fromLTRB(
+                  16, 16, 16, 16 + MediaQuery.of(ctx).viewInsets.bottom),
+              child: const SavedCommunityGrammarList(),
             ),
-          ],
+          ),
         ),
       );
 
@@ -208,7 +211,8 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
       GrammarEntryCards(
         onAskAi: _askAi,
         onPaste: _pasteNew,
-        onFromApp: _showFromAppHelp,
+        onSaved: _showSaved,
+        savedCount: notes.where((n) => n.id.startsWith('cm:')).length,
       ),
       Row(
         // دکمه‌ی نمای کارتی در همه‌ی زبان‌ها سمتِ راست
@@ -260,7 +264,7 @@ class _GrammarTabState extends ConsumerState<GrammarTab> {
               chip(langDisplayName(context, code), _fLang == code,
                   () => _fLang = _fLang == code ? null : code),
             _SourceIcon(
-              asset: 'assets/icons/story_import.png',
+              asset: 'assets/icons/grammar_user_write.png',
               tooltip: ct(context, 'واردشده توسط کاربر', 'Added by you'),
               active: _fUser == true,
               onTap: () => setState(() {
@@ -1081,7 +1085,7 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
                               )
                             : _SourceIcon(
                                 asset: note.fromUser
-                                    ? 'assets/icons/story_import.png'
+                                    ? 'assets/icons/grammar_user_write.png'
                                     : 'assets/icons/logo_mark.png',
                                 tooltip: note.fromUser
                                     ? ct(context, 'واردشده توسط کاربر',

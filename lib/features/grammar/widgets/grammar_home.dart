@@ -10,12 +10,14 @@ import '../../tabs/_hope_panel.dart';
 class GrammarEntryCards extends StatelessWidget {
   final VoidCallback onAskAi;
   final VoidCallback onPaste;
-  final VoidCallback onFromApp;
+  final VoidCallback onSaved;
+  final int savedCount;
   const GrammarEntryCards({
     super.key,
     required this.onAskAi,
     required this.onPaste,
-    required this.onFromApp,
+    required this.onSaved,
+    this.savedCount = 0,
   });
 
   @override
@@ -27,23 +29,24 @@ class GrammarEntryCards extends StatelessWidget {
         const SizedBox(height: 10),
         IntrinsicHeight(
           child: Row(
-            // «افزودن از داخل اپ» در همه‌ی زبان‌ها سمتِ راست
+            // «گرامرهای ذخیره‌شده» در همه‌ی زبان‌ها سمتِ راست
             textDirection: TextDirection.rtl,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Expanded(
                 child: _EntryCard(
-                  icon: Icons.text_fields_rounded,
-                  title: ct(context, 'افزودن از داخل اپ', 'Add from the app'),
-                  subtitle: ct(context, 'انتخابِ جمله از درس‌ها و محتوا',
-                      'Pick a sentence from lessons'),
-                  onTap: onFromApp,
+                  asset: 'assets/icons/story_saved.png',
+                  count: savedCount,
+                  title: ct(context, 'گرامرهای ذخیره‌شده', 'Saved grammar'),
+                  subtitle: ct(context, 'گرامرهایی که از دیگران ذخیره کرده‌ای',
+                      'Notes you saved from others'),
+                  onTap: onSaved,
                 ),
               ),
               const SizedBox(width: 8),
               Expanded(
                 child: _EntryCard(
-                  icon: Icons.content_paste_rounded,
+                  asset: 'assets/icons/grammar_user_write.png',
                   title: ct(context, 'وارد کردن متن آماده', 'Paste ready text'),
                   subtitle: ct(context, 'ذخیره‌ی متنِ خودت، بدون نیاز به اینترنت',
                       'Save your own text, works offline'),
@@ -77,14 +80,18 @@ class GrammarEntryCards extends StatelessWidget {
 }
 
 class _EntryCard extends StatelessWidget {
-  final IconData icon;
+  final IconData? icon;
+  final String? asset;
+  final int count;
   final String title;
   final String subtitle;
   final String? badge;
   final bool highlight;
   final VoidCallback onTap;
   const _EntryCard({
-    required this.icon,
+    this.icon,
+    this.asset,
+    this.count = 0,
     required this.title,
     required this.subtitle,
     required this.onTap,
@@ -110,14 +117,45 @@ class _EntryCard extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(8, 14, 8, 10),
           child: Column(
             children: [
-              Container(
-                width: 42,
-                height: 42,
-                decoration: BoxDecoration(
-                  color: highlight ? Colors.white : c.goldSoft,
-                  borderRadius: BorderRadius.circular(12),
+              SizedBox(
+                height: 54,
+                child: Center(
+                  child: asset != null
+                      ? Stack(
+                          clipBehavior: Clip.none,
+                          children: [
+                            Image.asset(asset!,
+                                width: 54, height: 54, fit: BoxFit.contain),
+                            if (count > 0)
+                              PositionedDirectional(
+                                top: -4,
+                                end: -8,
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 6, vertical: 1),
+                                  decoration: BoxDecoration(
+                                    color: c.rose,
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  child: Text('$count',
+                                      style: const TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 10,
+                                          fontWeight: FontWeight.w800)),
+                                ),
+                              ),
+                          ],
+                        )
+                      : Container(
+                          width: 42,
+                          height: 42,
+                          decoration: BoxDecoration(
+                            color: highlight ? Colors.white : c.goldSoft,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Icon(icon, color: c.gold, size: 24),
+                        ),
                 ),
-                child: Icon(icon, color: c.gold, size: 24),
               ),
               const SizedBox(height: 8),
               Text(title,
