@@ -543,6 +543,28 @@ export async function handleCommunity(request, env, url, cors) {
     // POST admin_home  { id, on }     انتخاب/برداشتنِ یک مورد برای «پیشنهاد برای شما» (آخرِ صفِ انتخاب‌ها)
     // POST admin_order { ids:[…] }    ترتیبِ جدیدِ موردهای صفحه‌ی اول (همه‌ی ids انتخاب می‌شوند، به همین ترتیب)
     // POST admin_audience { id, audience: "all"|"free"|"pro" }  مخاطبِ مورد: هر دو / فقط رایگان / فقط Pro
+    // POST admin_edit { id, title, text? }  ویرایشِ عنوان و متنِ یک مورد (فقط مدیر) — همه همین نسخه را می‌بینند
+    if (path === "admin_edit") {
+      if (!admin) return jr({ error: "forbidden", code: "not_allowed" }, 403, cors);
+      const id = clean(j.id, 40);
+      const title = clean(j.title, MAX_TITLE);
+      const r = await env.TR_DB.prepare("SELECT kind, body FROM community_items WHERE id = ?").bind(id).first();
+      if (!r) return jr({ error: "not found", code: "not_found" }, 404, cors);
+      if (!title) return jr({ error: "bad request" }, 400, cors);
+      let body = {};
+      try { body = JSON.parse(r.body); } catch { /* ignore */ }
+      const field = r.kind === "grammar" ? "markdown" : r.kind === "youtube" ? "" : "text";
+      if (field && typeof j.text === "string" && j.text !== body[field]) {
+        if (!j.text.trim()) return jr({ error: "empty" }, 400, cors);
+        body[field] = j.text;
+        delete body.translations; // ترجمه‌ی متنِ قبلی دیگر درست نیست
+        delete body.score;
+      }
+      const bodyStr = JSON.stringify(body);
+      if (bodyStr.length > (r.kind === "grammar" ? MAX_GRAMMAR_BODY : MAX_BODY)) return jr({ error: "too large", code: "too_large" }, 413, cors);
+      await env.TR_DB.prepare("UPDATE community_items SET title = ?, body = ?, updated = ? WHERE id = ?").bind(title, bodyStr, now(), id).run();
+      return jr({ ok: true, id }, 200, cors);
+    }
     if (path === "admin_audience") {
       if (!admin) return jr({ error: "forbidden", code: "not_allowed" }, 403, cors);
       const id = clean(j.id, 40);

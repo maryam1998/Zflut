@@ -444,6 +444,10 @@ class CommunityApi {
   static Future<CommunityResult<Map<String, dynamic>>> adminPin(String id, bool pin) =>
       _call('POST', '/admin_pin', body: {'id': id, 'pin': pin});
 
+  /// 👑 ویرایشِ عنوان و متنِ یک مورد برای همه (فقط مدیر).
+  static Future<CommunityResult<Map<String, dynamic>>> adminEdit(String id, String title, String? text) =>
+      _call('POST', '/admin_edit', body: {'id': id, 'title': title, if (text != null) 'text': text});
+
   /// 👑 انتخاب/برداشتنِ یک مورد برای «پیشنهاد برای شما» (فقط مدیر).
   static Future<CommunityResult<Map<String, dynamic>>> adminHome(String id, bool on) =>
       _call('POST', '/admin_home', body: {'id': id, 'on': on});

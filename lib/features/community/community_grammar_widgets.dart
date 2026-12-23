@@ -771,6 +771,68 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
         ),
       );
 
+  /// 👑 ویرایشِ عنوان و متنِ کارت؛ برای همه‌ی کاربران ذخیره می‌شود.
+  Future<void> _editCard(String kind, CommunityCard it) async {
+    final got = await CommunityApi.item(it.id, requireServer: true);
+    if (!mounted) return;
+    final item = got.data;
+    if (!got.ok || item == null) return _snack(CommunityShare.errorText(context, got.error));
+    final field = kind == 'grammar' ? 'markdown' : (kind == 'youtube' ? '' : 'text');
+    final title = TextEditingController(text: item.card.title);
+    final text = TextEditingController(text: field.isEmpty ? '' : (item.body[field] ?? '').toString());
+    final ok = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false, // لمسِ بیرون، نوشته‌ها را پاک نکند
+      builder: (ctx) => AlertDialog(
+        title: Text(ct(ctx, 'ویرایش', 'Edit')),
+        content: SizedBox(
+          width: double.maxFinite,
+          child: SingleChildScrollView(
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              TextField(
+                controller: title,
+                maxLength: 200,
+                textDirection: autoDir(title.text),
+                decoration: InputDecoration(labelText: ct(ctx, 'عنوان', 'Title')),
+              ),
+              if (field.isNotEmpty)
+                TextField(
+                  controller: text,
+                  minLines: 6,
+                  maxLines: 12,
+                  textDirection: autoDir(text.text),
+                  decoration: InputDecoration(labelText: ct(ctx, 'متن', 'Text')),
+                ),
+            ]),
+          ),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(ct(ctx, 'انصراف', 'Cancel'))),
+          TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(ct(ctx, 'ذخیره', 'Save'))),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    final r = await CommunityApi.adminEdit(it.id, title.text.trim(), field.isEmpty ? null : text.text);
+    if (!mounted) return;
+    if (!r.ok) return _snack(CommunityShare.errorText(context, r.error));
+    _snack(ct(context, 'ذخیره شد ✓', 'Saved ✓'));
+    unawaited(_suggRefresh(ref.read(languageSelectionProvider).targets, _langKey, force: true));
+  }
+
+  Widget _editBadge(String kind, CommunityCard it) => Material(
+        color: Colors.black54,
+        shape: const CircleBorder(),
+        child: InkWell(
+          customBorder: const CircleBorder(),
+          onTap: () => _editCard(kind, it),
+          child: const Padding(
+            padding: EdgeInsets.all(5),
+            child: Icon(Icons.edit_outlined, size: 15, color: Colors.white),
+          ),
+        ),
+      );
+
   // 🎨 کاورِ اختصاصیِ هر داستان: رنگ از شناسه، تصویر از ژانر/موضوع (آفلاین و بدونِ AI)
   static const List<List<Color>> _coverColors = [
     [Color(0xFF1B8578), Color(0xFF0F4C45)],
@@ -929,6 +991,7 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
               ]),
       ),
         if (it.audience == 'admin') PositionedDirectional(top: 4, start: 4, child: adminOnlyBadge(context)),
+        if (_admin) PositionedDirectional(bottom: 4, end: 4, child: _editBadge(kind, it)),
       ]),
     );
   }
@@ -964,6 +1027,7 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
                       child: Stack(children: [
                         AbsorbPointer(child: _cardBox(kind, it)),
                         PositionedDirectional(top: 4, end: 4, child: _removeBadge(kind, it)),
+                        PositionedDirectional(bottom: 4, end: 4, child: _editBadge(kind, it)),
                       ]),
                     );
                   },
