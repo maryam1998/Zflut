@@ -20,7 +20,7 @@ import { handleEvents, logServerEvent } from "./events.js";
 import { handleAdmin } from "./admin_api.js";
 import { isPanelAdmin } from "./admin_auth.js";
 import { readPromo } from "./promo.js";
-import { withAiConfig } from "./ai_config.js";
+import { withAiConfig, sectionSetup } from "./ai_config.js";
 import { handleResetPassword } from "./reset_password.js";
 
 const CORS_HEADERS = {
@@ -340,13 +340,16 @@ export default {
         // ✍️ پاسخِ ذره‌بین: اول Groq، بعد DeepSeek (MLKit و مترجمِ رایگان در خودِ اپ‌اند)
         const chain = gate.degraded ? getFreeChainFor(env, feat)
           : body.chain === "reply" ? ["groq", "deepseek"] : getProviderChainFor(env, feat);
+        // 🧩 سرویس/مدلِ همین بخش از پنل (کاربرِ بدونِ امتیاز همان مدل‌های رایگان می‌ماند)
+        const sec = gate.degraded ? { chain, env }
+          : sectionSetup(env, body.chain === "reply" ? "REPLY" : feat ? feat.toUpperCase() : "GEN_OTHER", chain);
         const errors = [];
         // سقفِ زمانِ هر پرووایدر: یکی که کند/بی‌صدا شد، کلِ درخواست را معطل نکند و
         // زنجیره سریع برود سراغِ بعدی. متنِ کوتاه ≈ ۵ ثانیه؛ متنِ بلند (داستان) بیشتر.
         const perProviderMs = Math.min(45000, 4000 + capped * 10);
-        for (const provider of chain) {
+        for (const provider of sec.chain) {
           try {
-            const raw = await withTimeout(callProvider(provider, prompt, capped, env), perProviderMs, provider);
+            const raw = await withTimeout(callProvider(provider, prompt, capped, sec.env), perProviderMs, provider);
             // خروجیِ «فکرکردن»/«گارد (User Safety: safe)»/پرامپتِ برگشتی جواب نیست؛
             // به‌جای فرستادنش به اپ، همین‌جا رد می‌شود و پرووایدرِ بعدی امتحان می‌شود.
             const text = sanitizeAiText(raw);
@@ -596,7 +599,10 @@ async function translateLeader(request, env, ctx, { text, target, source, cacheK
     ? Math.min(Math.max(Math.floor(text.length * 1.5) + 224, 320), 1000) // ترجمه + رومی‌سازی + ساختارِ JSON
     : Math.min(Math.max(Math.floor(text.length / 2) + 96, 128), 600);
   // 🧠 ترجمه با مدل‌های قوی‌تر (فقط وقتی AI_PROVIDER_TRANSLATE / *_MODEL_TRANSLATE ست شده)؛ نتیجه در D1 برای همه می‌ماند
-  const { chain: trChain, env: trEnv, strong } = translateSetup(env);
+  const setup = translateSetup(env);
+  const sec = sectionSetup(env, "TR_TEXT", setup.chain, setup.env);
+  const { chain: trChain, env: trEnv } = sec;
+  const strong = setup.strong || sec.custom;
   const perProviderMs = Math.min(30000, (strong ? 12000 : 4000) + maxTokens * 10);
   // ⏱️ سقفِ کلِ زمانِ زنجیره (به‌جای جمعِ تایم‌اوتِ همه‌ی پرووایدرها) — زیرِ بارِ زیاد درخواست بی‌نهایت معلق نمی‌ماند
   const budgetMs = numVar(env, "TR_TOTAL_BUDGET_MS", 22000);
@@ -797,11 +803,15 @@ async function handleTranslateBatch(request, env, ctx) {
     Math.max(1000, numVar(env, "TB_MAX_TOKENS", 6000)) + (romanTarget ? 2000 : 0)
   );
   const setup = translateSetup(env);
-  const { env: trEnv, strong } = setup;
+  const fileJob = body?.free_only === true;
+  const sec = sectionSetup(env, fileJob ? "TR_FILE" : "TR_BATCH", setup.chain, setup.env);
+  const trEnv = sec.env;
+  const strong = setup.strong || sec.custom;
   // 📄 PDF و SRT (free_only): حجمِ زیاد → DeepSeek و پرووایدرهای پولی هرگز
-  const trChain = body?.free_only === true
+  // (اگر مدیر در پنل برای PDF/SRT سرویس تعیین کرده باشد، همان اعمال می‌شود)
+  const trChain = fileJob && !sec.custom
     ? setup.chain.filter((p) => !["deepseek", "openai", "avalai", "grok", "openrouter"].includes(p))
-    : setup.chain;
+    : sec.chain;
   const perProviderMs = Math.min(30000, 8000 + maxTokens * 8);
   const deadline = Date.now() + numVar(env, "TB_TOTAL_BUDGET_MS", Math.max(22000, numVar(env, "TR_TOTAL_BUDGET_MS", 22000)));
   const errors = [];
@@ -1029,7 +1039,7 @@ function reviewSetup(env) {
   for (const v of TR_MODEL_VARS) {
     if (env[v + "_REVIEW"]) e[v] = env[v + "_REVIEW"];
   }
-  return { chain, env: e };
+  return sectionSetup(env, "TR_REVIEW", chain, e);
 }
 
 async function trReviewFree(env, text, out, label, target, maxTokens, leftMs, level = "", context = "") {
@@ -1595,8 +1605,8 @@ async function translateSubtitleChunk(body, env, ctx, gateFn) {
 
   // ⚡ به‌جای امتحانِ ترتیبیِ ~۲۰ پرووایدر (هر خرابی = چند ثانیه تأخیر)، «hedged»: اولی شروع می‌شود؛
   // اگر خطا داد، فوراً بعدی؛ اگر تا hedgeMs جواب نداد، بعدی هم‌زمان (حداکثر ۳ تا هم‌زمان). اولین جوابِ معتبر برنده است.
-  const chain = degraded ? getFreeChainFor(env, "ytsub") : getProviderChain(env);
-  const { provider, value: arr } = await hedgedProviders(chain, prompt, maxTokens, env, (raw) => {
+  const sec = degraded ? { chain: getFreeChainFor(env, "ytsub"), env } : sectionSetup(env, "SUB", getProviderChain(env));
+  const { provider, value: arr } = await hedgedProviders(sec.chain, prompt, maxTokens, sec.env, (raw) => {
     const a = parseJsonStringArray(raw);
     if (!a || a.length !== subs.length) throw new Error(`bad shape (${a ? a.length : "no array"} vs ${subs.length})`);
     return a;

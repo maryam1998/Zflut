@@ -91,6 +91,7 @@ svg text{fill:var(--mut);font-size:10px}
     <a data-v="supa">مصرف Supabase</a>
     <a data-v="cf">مصرف Cloudflare</a>
     <a data-v="img">تصویرسازهای AI</a>
+    <a data-v="aisec">سرویس هر بخش</a>
     <a data-v="aicfg">مدل‌ها و زنجیره‌ها</a>
     <a data-v="pop">رتبه‌بندی محبوبیت</a>
     <a data-v="pay">پرداخت‌ها و اشتراک‌ها</a>
@@ -272,7 +273,7 @@ function popDetail(d){
   h+='<table style="margin-top:10px"><tr><th>پرکاربرترین کاربران</th><th>استفاده</th></tr>'+(d.top_users.map(function(u){return '<tr><td dir="ltr">'+esc(u.email||String(u.user_id).slice(0,8))+'</td><td class="num">'+n(u.uses)+'</td></tr>'}).join("")||'<tr><td colspan="2" class="empty">—</td></tr>')+'</table></div>';
   return h+'</div></div>';
 }
-var TITLES={dash:"داشبورد",ai:"گزارش مصرف هوش مصنوعی",pop:"رتبه‌بندی محبوبیت امکانات",users:"کاربران",pay:"پرداخت‌ها، اشتراک‌ها و اعتبارها",stories:"داستان‌ها",shared:"محتوای اشتراکی کاربران",words:"آمار لغات",convs:"آمار مکالمات",fin:"گزارش‌های مالی",aicfg:"مدل‌ها و زنجیره‌ها",subman:"مدیریت اشتراک",promo:"تبلیغات",limits:"سقف‌های مصرف",cf:"مصرف Cloudflare",supa:"مصرف Supabase",img:"تصویرسازهای AI"};
+var TITLES={aisec:"سرویس هر بخش",dash:"داشبورد",ai:"گزارش مصرف هوش مصنوعی",pop:"رتبه‌بندی محبوبیت امکانات",users:"کاربران",pay:"پرداخت‌ها، اشتراک‌ها و اعتبارها",stories:"داستان‌ها",shared:"محتوای اشتراکی کاربران",words:"آمار لغات",convs:"آمار مکالمات",fin:"گزارش‌های مالی",aicfg:"مدل‌ها و زنجیره‌ها",subman:"مدیریت اشتراک",promo:"تبلیغات",limits:"سقف‌های مصرف",cf:"مصرف Cloudflare",supa:"مصرف Supabase",img:"تصویرسازهای AI"};
 var SOON={};
 
 // ── مرحله ۲: کاربران و پرداخت‌ها
@@ -459,6 +460,11 @@ function limView(d){
   return '<div class="note">خالی یعنی مقدار پیش‌فرض کد. در FREE_LIMIT ها عدد ۰ یعنی بسته برای رایگان؛ در سقف‌های DAILY و PRO عدد ۰ معمولاً یعنی بدون سقف. قبل از گذاشتن ۰ دقت کنید. ✎ یعنی از پنل تغییر کرده.</div><div class="card">'+
     d.limits.map(function(x){return '<p dir="ltr"><b>'+x.name+"</b>"+(x.saved?" ✎":"")+'<br><input type="number" min="0" data-cfg="'+x.name+'" value="'+esc(x.value)+'"> <button class="btn sm" data-save="'+x.name+'">ذخیره</button>'+(x.saved?' <button class="btn sm" data-reset="'+x.name+'">پیش‌فرض</button>':"")+"</p>"}).join("")+"</div>";
 }
+function secView(d){
+  var keys=d.providers.map(function(p){return '<span dir="ltr">'+p.name+'</span>'+(p.key==="missing"?' (بدون کلید)':'')}).join('، ');
+  return '<div class="note">سرویس‌ها را به ترتیب اولویت و با ویرگول بنویسید. برای انتخاب مدل، بعد از نام سرویس دونقطه بگذارید: <span dir="ltr">deepseek:deepseek-flash,groq</span>. خالی یعنی پیش‌فرض. اعمال تا حدود ۳۰ ثانیه؛ ترجمه‌های کش‌شده دوباره ترجمه نمی‌شوند. کاربری که امتیازش تمام شده فقط مدل‌های رایگان می‌گیرد.<br>نام‌های مجاز: '+keys+'</div>'+
+    d.sections.map(function(x){return '<div class="card"><h3>'+x.label+(x.saved?' ✎':'')+'</h3><p dir="ltr"><input class="wide" data-cfg="'+x.name+'" value="'+esc(x.saved?x.value:'')+'" placeholder="'+esc(x.def)+'"></p><p>فعلاً: <span dir="ltr">'+esc(x.saved?x.value:x.def)+'</span></p><button class="btn sm" data-save="'+x.name+'">ذخیره</button>'+(x.saved?' <button class="btn sm" data-reset="'+x.name+'">پیش‌فرض</button>':'')+'</div>'}).join('');
+}
 function cfgView(d){
   var rows=function(l){return l.map(function(x){return '<p dir="ltr"><b>'+x.name+'</b>'+(x.saved?" ✎":"")+'<br><input class="wide" data-cfg="'+x.name+'" value="'+esc(x.value)+'"> <button class="btn sm" data-save="'+x.name+'">ذخیره</button>'+(x.saved?' <button class="btn sm" data-reset="'+x.name+'">پیش‌فرض</button>':"")+"</p>"}).join("")};
   var st={set:"کلید دارد",missing:"بدون کلید",free:"کلید نمی‌خواهد"};
@@ -467,7 +473,7 @@ function cfgView(d){
     '</div><div class="card"><h3>مدل‌ها (خالی = پیش‌فرض کد)</h3>'+rows(d.models)+"</div>";
 }
 $("#view").addEventListener("click",function(e){
-  var s=e.target.dataset||{},k=s.save||s.reset;if(!k||(cur!=="aicfg"&&cur!=="limits"))return;
+  var s=e.target.dataset||{},k=s.save||s.reset;if(!k||(cur!=="aisec"&&cur!=="aicfg"&&cur!=="limits"))return;
   var v=s.reset?"":document.querySelector('[data-cfg="'+k+'"]').value;
   fetch("/admin/api/ai-config",{method:"POST",headers:{"X-Admin-Req":"1","Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify({name:k,value:v})}).then(function(r){if(!r.ok)throw 0;load()}).catch(function(){alert("ذخیره نشد؛ نام سرویس یا مدل را بررسی کنید")});
 });
@@ -650,6 +656,7 @@ function load(){
   else if(cur==="promo")p=api("promo").then(promoView);
   else if(cur==="limits")p=api("ai-config").then(limView);
   else if(cur==="supa"){p=api("supabase",{refresh:supaRefresh?1:""}).then(supaView);supaRefresh=false}
+  else if(cur==="aisec")p=api("ai-config").then(secView);
   else if(cur==="aicfg")p=api("ai-config").then(cfgView);
   else if(cur==="cf"){p=api("cf-usage",{refresh:cfForce?1:""}).then(cfView);cfForce=false}
   else if(cur==="img"){p=api("images",{refresh:imgForce?1:""}).then(imgView);imgForce=false}

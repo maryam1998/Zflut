@@ -1,3 +1,4 @@
+import { sectionSetup } from "./ai_config.js";
 // ---------------------------------------------------------------------------
 // 🧩 مثال‌سازِ مشترک (فقط Pro) — POST /api/word-example
 //
@@ -96,11 +97,12 @@ export async function handleWordExample(request, env, ctx, cors, session, helper
     }
     // 🪙 امتیازِ ماهانه تمام شده → بی‌صدا مدل‌های رایگان (مثالِ تازه در استخرِ مشترک هم ذخیره می‌شود؛ مثالِ تک‌جمله‌ای است)
     const chain = gate.degraded && helpers.getFreeChainFor ? helpers.getFreeChainFor(env, "example") : helpers.getProviderChain(env);
+    const sec = gate.degraded ? { chain, env } : sectionSetup(env, "EXAMPLE", chain);
     const errors = [];
     try {
-    for (const provider of chain) {
+    for (const provider of sec.chain) {
       try {
-        const raw = await helpers.withTimeout(helpers.callProvider(provider, prompt, 200, env), 12000, provider);
+        const raw = await helpers.withTimeout(helpers.callProvider(provider, prompt, 200, sec.env), 12000, provider);
         let text = helpers.sanitizeAiText(raw).replace(/^["'«»“”\s]+|["'«»“”.\s]+$/g, "").trim();
         const bad = helpers.badAiOutputReason(text, prompt);
         if (bad) throw new Error(`unusable output (${bad})`);
