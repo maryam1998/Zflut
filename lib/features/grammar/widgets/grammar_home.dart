@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show Clipboard;
+import '../../../core/text/rich_paste.dart';
 
 import '../../../core/constants/supported_languages.dart';
 import '../../../core/theme/app_theme_colors.dart';
@@ -258,11 +258,20 @@ class _EditorSheetState extends State<_EditorSheet> {
     );
   }
 
+  /// چسباندن در جای مکان‌نما، با حفظِ جدول و بولد
   Future<void> _paste() async {
-    final data = await Clipboard.getData(Clipboard.kTextPlain);
-    final t = data?.text ?? '';
+    final t = await readClipboardAsMarkdown();
     if (t.isEmpty || !mounted) return;
-    _text.text = _text.text.isEmpty ? t : '${_text.text}\n$t';
+    final v = _text.value;
+    final sel = v.selection;
+    if (sel.isValid) {
+      _text.value = TextEditingValue(
+        text: v.text.replaceRange(sel.start, sel.end, t),
+        selection: TextSelection.collapsed(offset: sel.start + t.length),
+      );
+    } else {
+      _text.text = v.text.isEmpty ? t : '${v.text}\n$t';
+    }
   }
 
   @override
@@ -314,6 +323,23 @@ class _EditorSheetState extends State<_EditorSheet> {
                 minLines: 7,
                 maxLines: 12,
                 keyboardType: TextInputType.multiline,
+                // «Paste» منوی لمسِ طولانی هم قالب را نگه دارد
+                contextMenuBuilder: (_, field) =>
+                    AdaptiveTextSelectionToolbar.buttonItems(
+                  anchors: field.contextMenuAnchors,
+                  buttonItems: [
+                    for (final b in field.contextMenuButtonItems)
+                      b.type == ContextMenuButtonType.paste
+                          ? ContextMenuButtonItem(
+                              type: ContextMenuButtonType.paste,
+                              onPressed: () {
+                                field.hideToolbar();
+                                _paste();
+                              },
+                            )
+                          : b,
+                  ],
+                ),
                 style: TextStyle(color: c.ink, fontSize: 13, height: 1.6),
                 decoration: _deco(ct(context, 'متن را اینجا Paste کن…',
                     'Paste your text here…')),
