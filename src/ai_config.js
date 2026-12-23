@@ -11,7 +11,11 @@ const KEYS = {
 const CHAINS = ["AI_PROVIDER", "AI_PROVIDER_TRANSLATE", "AI_PROVIDER_STRONG", "AI_PROVIDER_CALL", "AI_PROVIDER_FREE", "AI_PROVIDER_FREE_CALL", "AI_PROVIDER_REVIEW"];
 const MODELS = ["HF", "GROQ", "GEMINI", "DEEPSEEK", "OPENAI", "AVALAI", "GROK", "OPENROUTER", "MISTRAL", "CEREBRAS", "AIONLABS", "COHERE", "ZAI", "CF_AI",
   "KILOCODE", "LLM7", "MODELSCOPE", "NVIDIA", "OLLAMA", "OVHCLOUD", "SILICONFLOW"].map((x) => x + "_MODEL").concat("MISTRAL_MODEL_TRANSLATE");
-const NAMES = [...CHAINS, ...MODELS];
+// سقف‌های مصرف (عدد صحیح)
+const LIMITS = ["FREE_LIMIT", "FREE_LIMIT_IMPORT", "FREE_LIMIT_LIVE", "FREE_LIMIT_MAGNIFIER", "FREE_LIMIT_STORY", "FREE_LIMIT_GRAMMAR",
+  "FREE_LIMIT_EXAMPLE", "FREE_LIMIT_CHAT", "FREE_LIMIT_YTSUB", "FREE_LIMIT_VIDEOCALL", "DAILY_TRANSLATE", "PRO_DAILY_TRANSLATE", "PRO_DAILY_STORY",
+  "PRO_CALL_SENTENCES", "PRO_MONTHLY_CREDITS", "USER_DAILY_AI", "PRO_USER_DAILY_AI", "LIMIT_AI", "LIMIT_TTS", "LIMIT_TRANSLATE"];
+const NAMES = [...CHAINS, ...MODELS, ...LIMITS];
 
 let cache = { at: 0, db: null, v: {} };
 const table = (env) => env.TR_DB.prepare("CREATE TABLE IF NOT EXISTS admin_settings (k TEXT PRIMARY KEY, v TEXT NOT NULL)").run();
@@ -37,7 +41,7 @@ export async function aiConfigReport(env) {
   const saved = await load(env);
   const item = (name) => ({ name, value: saved[name] ?? String(env[name] || ""), saved: name in saved });
   return {
-    chains: CHAINS.map(item), models: MODELS.map(item),
+    chains: CHAINS.map(item), models: MODELS.map(item), limits: LIMITS.map(item),
     providers: Object.entries(KEYS).map(([name, k]) => ({ name, key: !k ? "free" : env[k] || (name === "grok" && env.XAI_API_KEY) ? "set" : "missing" })),
   };
 }
@@ -49,7 +53,9 @@ export async function saveAiConfig(request, env, email) {
   const name = String(b.name || "");
   let value = String(b.value || "").trim();
   if (!NAMES.includes(name)) return { error: "bad_name" };
-  if (value && CHAINS.includes(name)) {
+  if (value && LIMITS.includes(name)) {
+    if (!/^\d{1,7}$/.test(value)) return { error: "bad_number" };
+  } else if (value && CHAINS.includes(name)) {
     const list = value.toLowerCase().split(",").map((x) => x.trim()).filter(Boolean);
     if (!list.length || list.some((x) => !Object.hasOwn(KEYS, x))) return { error: "bad_provider" };
     value = [...new Set(list)].join(",");
