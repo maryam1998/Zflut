@@ -47,6 +47,12 @@ class PhotoFaceSpec {
   /// بزرگ‌نمایی قاب (برای عکس‌هایی که صورتشان کوچک است)
   final double zoom;
 
+  /// نوعِ چهره: ۰ = انسان، ۱ = سگ، ۲ = گربه
+  final int kind;
+
+  /// نوکِ فکِ پایینِ حیوان (y)؛ برای انسان استفاده نمی‌شود
+  final double chinY;
+
   /// مشخصاتِ عکسِ گالریِ کاربر (مختصاتِ تشخیصِ خودکارِ لب). [asset] به شکلِ «file:نام.png» است.
   factory PhotoFaceSpec.fromMap(String asset, Map<dynamic, dynamic> m) {
     double g(String k, [double d = 0]) => (m[k] as num?)?.toDouble() ?? d;
@@ -67,6 +73,8 @@ class PhotoFaceSpec {
       focusX: g('fx'),
       focusY: g('fy'),
       zoom: g('z', 1.045),
+      kind: g('kind').round(),
+      chinY: g('chin'),
     );
   }
 
@@ -88,6 +96,8 @@ class PhotoFaceSpec {
     required this.focusY,
     this.focusAt = 0.46,
     this.zoom = 1.045,
+    this.kind = 0,
+    this.chinY = 0,
   });
 }
 
@@ -421,7 +431,10 @@ class _PhotoFacePainter extends CustomPainter {
     final basePaint = Paint()..shader = shader;
     canvas.drawRect(Rect.fromLTWH(0, 0, iw, ih), basePaint);
 
-    if (m != null && (open > 0.015 || m.round > 0.015)) {
+    if (sp.kind != 0) {
+      // حیوان: فکِ پایین و پوزه (گرد شدنِ لب ندارد)
+      if (open > 0.015) _paintMuzzle(canvas, open, k, basePaint);
+    } else if (m != null && (open > 0.015 || m.round > 0.015)) {
       _paintMouth(canvas, m, k, basePaint);
     }
     canvas.restore();
@@ -556,6 +569,142 @@ class _PhotoFacePainter extends CustomPainter {
           // لبه‌ی نرم تا داخلِ دهان مثلِ برشِ تیز/مصنوعی دیده نشود
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.9),
       );
+    }
+
+    final verts = ui.Vertices.raw(
+      ui.VertexMode.triangles,
+      pos,
+      textureCoordinates: tex,
+      indices: idx,
+    );
+    canvas.drawVertices(verts, BlendMode.srcOver, texPaint);
+    verts.dispose();
+  }
+
+  /// دهانِ سگ/گربه: کلِ فکِ پایین (تا چانه) یک‌جا پایین می‌آید و پوزه‌ی بالا
+  /// جداگانه کمی بالا می‌رود؛ داخلِ دهان زبان دیده می‌شود.
+  void _paintMuzzle(Canvas canvas, double open, double k, Paint texPaint) {
+    final sp = spec;
+    final dog = sp.kind == 1;
+    const nx = 36, nUp = 8, nLo = 18;
+    const rowsPerCol = (nUp + 1) + (nLo + 1);
+    const cols = nx + 1;
+
+    final cx = sp.mouthX * k;
+    final hw = sp.mouthHalfW * k;
+    final cornerY = sp.cornerY * k;
+    final seamC = sp.seamY * k;
+    final yTop = sp.patchTop * k;
+    final yEnd = sp.patchBottom * k;
+    final x0 = sp.patchLeft * k;
+    final x1 = sp.patchRight * k;
+    // تا این‌جا فک یک‌تکه حرکت می‌کند و از این‌جا تا [yEnd] نرم محو می‌شود
+    final hold = math.max(seamC, math.min(sp.chinY * k, yEnd - 1));
+    // محدودیت تا پوستِ زیرِ چانه روی خودش تا نخورد
+    final d = math.min(sp.maxOpen * k * open, (yEnd - hold) / 1.7);
+    final lift = d * (dog ? 0.14 : 0.10);
+
+    double seamAt(double x) {
+      final u = (x - cx) / hw;
+      final v = 1 - u * u;
+      return v > 0 ? cornerY + (seamC - cornerY) * v : cornerY;
+    }
+
+    final pos = Float32List(cols * rowsPerCol * 2);
+    final tex = Float32List(cols * rowsPerCol * 2);
+    var o = 0;
+    void put(double px, double py, double sx, double sy) {
+      pos[o] = px;
+      pos[o + 1] = py;
+      tex[o] = sx;
+      tex[o + 1] = sy;
+      o += 2;
+    }
+
+    for (var i = 0; i < cols; i++) {
+      final sx = x0 + (x1 - x0) * i / nx;
+      final s = seamAt(sx);
+      final uu = (sx - cx) / (hw * 1.15);
+      final gUp = uu * uu < 1 ? 1 - uu * uu : 0.0;
+      // پوزه‌ی بالا
+      for (var j = 0; j <= nUp; j++) {
+        final sy = yTop + (s - yTop) * j / nUp;
+        final r = math.sin(math.pi / 2 * j / nUp);
+        put(sx, sy - lift * gUp * r * r, sx, sy);
+      }
+      // فکِ پایین
+      for (var j = 0; j <= nLo; j++) {
+        final tt = j / nLo;
+        final sy = s + (yEnd - s) * tt;
+        final w = sy <= hold
+            ? 1.0
+            : 0.5 * (1 + math.cos(math.pi * (sy - hold) / (yEnd - hold)));
+        final u = (sx - cx) / (hw * (1.0 + 0.6 * tt));
+        final g = u * u < 1 ? 1 - u * u : 0.0;
+        put(sx, sy + d * g * w, sx, sy);
+      }
+    }
+
+    final idx = Uint16List(nx * (nUp + nLo) * 6);
+    var q = 0;
+    for (var i = 0; i < nx; i++) {
+      final a0 = i * rowsPerCol;
+      final b0 = (i + 1) * rowsPerCol;
+      void quads(int from, int count) {
+        for (var j = from; j < from + count; j++) {
+          final a = a0 + j, b = b0 + j, c = a + 1, e = b + 1;
+          idx[q++] = a;
+          idx[q++] = b;
+          idx[q++] = c;
+          idx[q++] = b;
+          idx[q++] = e;
+          idx[q++] = c;
+        }
+      }
+
+      quads(0, nUp);
+      quads(nUp + 1, nLo);
+    }
+
+    final inner = ((d / k - 2.0) / 5.0).clamp(0.0, 1.0).toDouble();
+    if (inner > 0.01) {
+      final path = Path();
+      for (var i = 0; i < cols; i++) {
+        final p = (i * rowsPerCol + nUp) * 2;
+        final px = pos[p], py = pos[p + 1] - 0.8;
+        if (i == 0) {
+          path.moveTo(px, py);
+        } else {
+          path.lineTo(px, py);
+        }
+      }
+      for (var i = cols - 1; i >= 0; i--) {
+        final p = (i * rowsPerCol + nUp + 1) * 2;
+        path.lineTo(pos[p], pos[p + 1] + 0.8);
+      }
+      path.close();
+      canvas.drawPath(
+        path,
+        Paint()
+          ..isAntiAlias = true
+          ..color = const Color(0xFF2A1012).withOpacity(inner),
+      );
+      // زبان: فقط داخلِ دهان دیده می‌شود
+      canvas.save();
+      canvas.clipPath(path);
+      final tongue = Rect.fromCenter(
+        center: Offset(cx, seamC + d * 0.95),
+        width: hw * (dog ? 1.15 : 0.8),
+        height: d * (dog ? 1.1 : 0.8),
+      );
+      canvas.drawOval(
+        tongue,
+        Paint()
+          ..isAntiAlias = true
+          ..color = const Color(0xFFD9707C).withOpacity(inner)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.2),
+      );
+      canvas.restore();
     }
 
     final verts = ui.Vertices.raw(
