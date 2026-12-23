@@ -150,7 +150,8 @@ class _SyncPlayScopeState extends ConsumerState<SyncPlayScope> {
       if (!mounted) return;
       _register();
       // برگشت به تب وسطِ پخش (remount) → همان لحظه به خطِ در حال پخش برو
-      _onActive(ref.read(activeSyncProvider));
+      // auto: true → در حالت مکث/توقف، ساخته‌شدنِ دوباره هنگام اسکرول کاربر را به خط نمی‌برد
+      _onActive(ref.read(activeSyncProvider), auto: true);
       // پرش به جمله‌ای که از نمودارِ زمانِ گوش‌دادن درخواست شده
       _tryRevealRequested();
     });
