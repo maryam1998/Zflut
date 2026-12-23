@@ -1,4 +1,4 @@
-# مدل‌های TTS را در Release «tts-models-v1» می‌گذارد. یک بار دستی اجرا کنید (Actions → TTS models → Run).
+# مدل‌های TTS و STT را در Releaseها می‌گذارد. دستی اجرا کنید (Actions → TTS models → Run).
 name: TTS models
 
 on:
@@ -10,7 +10,7 @@ permissions:
 jobs:
   mirror:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - name: Mirror models to GitHub Release
