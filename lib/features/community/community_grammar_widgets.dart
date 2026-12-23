@@ -17,7 +17,7 @@ import 'package:shared_preferences/shared_preferences.dart' show SharedPreferenc
 
 import '../../core/community/community_api.dart';
 import '../../core/constants/level_colors.dart';
-import '../../core/constants/topic_images.dart' show storyTopicImageFor, TopicImage;
+import '../../core/constants/topic_images.dart' show storyTopicImageFor;
 import '../../core/constants/supported_languages.dart' show langDisplayName;
 import '../../core/models/grammar_note.dart';
 import '../../core/providers/language_selection_provider.dart';
@@ -401,6 +401,44 @@ class _SavedCard extends StatelessWidget {
 }
 
 // ───────────────────────── صفحه‌ی اصلی: «پیشنهاد برای شما» ─────────────────────────
+final RegExp _suggQLabel = RegExp(r'(?:💬\s*)?(?:پرسش|Question)\s*:');
+final RegExp _suggTLabel = RegExp(r'(?:ترجمه|Translation)\s*:');
+
+/// پیش‌نمایشِ گرامر را به «ترجمه» و «پرسش» جدا می‌کند تا هر کدام پاراگرافِ (و جهتِ) خودش را داشته باشد.
+({String translation, String question}) _suggParts(String preview) {
+  final q = _suggQLabel.firstMatch(preview);
+  final t = _suggTLabel.firstMatch(preview);
+  if (q == null && t == null) return (translation: '', question: preview.trim());
+  String cut(RegExpMatch? m, RegExpMatch? other) {
+    if (m == null) return '';
+    final end = other != null && other.start > m.start ? other.start : preview.length;
+    return preview.substring(m.start, end).trim();
+  }
+
+  // متنِ پیش از اولین برچسب دور ریخته نمی‌شود
+  final first = [if (q != null) q.start, if (t != null) t.start].reduce((a, b) => a < b ? a : b);
+  final head = preview.substring(0, first).trim();
+  final question = cut(q, t);
+  return (
+    translation: cut(t, q),
+    question: [if (head.isNotEmpty) head, if (question.isNotEmpty) question].join(' '),
+  );
+}
+
+/// «جمله‌ای در کار نیست»: عنوانِ کارت همان متنِ پرسش است (سؤالِ مستقیم از AI).
+bool _suggTitleIsQuestion(String title, String question) {
+  String norm(String s) => s
+      .replaceFirst(_suggQLabel, '')
+      .replaceAll(RegExp(r'[#*_`>|~\-…؟?!.\s\u200C]+'), '')
+      .toLowerCase();
+  final a = norm(title), b = norm(question);
+  if (a.isEmpty || a == b) return true;
+  if (title == 'تصحیحِ مکالمه' || title == 'Conversation fix') return true;
+  // عنوانِ بریده‌شده (…) یا پرسشِ فارسی/عربی/کوردی که در ادامه‌اش جواب آمده
+  final asked = title.endsWith('…') || (title.contains('؟') && textDir(title) == TextDirection.rtl);
+  return asked && a.length >= 8 && b.startsWith(a);
+}
+
 /// ویدیو، داستان و گرامر (برای زبان‌های یادگیریِ کاربر).
 /// «همه» کاربر را به تبِ جامعه می‌برد. اگر هیچ محتوایی نبود (یا آفلاین)، چیزی نشان داده نمی‌شود.
 class _SuggSnap {
@@ -867,8 +905,14 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
     // 🖼 تصویرِ خودِ داستان/متن فقط اگر آماده باشد (کشِ گوشی یا سرور؛ ساختِ تازه درخواست نمی‌شود)
     final artKey = storyArtKey(it.title);
     if (artKey != null) TopicArtStore.instance.peek(artKey);
-    final genreImage = Center(
-      child: TopicImage(asset: asset, size: 70, fallbackIcon: Icons.auto_stories, fallbackColor: Colors.white),
+    final genreImage = SizedBox.expand(
+      child: Image.asset(
+        asset,
+        fit: BoxFit.cover,
+        cacheWidth: 450,
+        filterQuality: FilterQuality.medium,
+        errorBuilder: (_, __, ___) => const Icon(Icons.auto_stories, size: 40, color: Colors.white),
+      ),
     );
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Container(
@@ -888,7 +932,7 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
             child: const CircleAvatar(radius: 40, backgroundColor: Color(0x14FFFFFF)),
           ),
           if (artKey == null)
-            genreImage
+            Positioned.fill(child: genreImage)
           else
             Positioned.fill(
               child: ValueListenableBuilder<Blob?>(
@@ -925,26 +969,38 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
   Widget _grammarBody(CommunityCard it) {
     final c = context.appColors;
     final cat = it.category.isEmpty ? '' : grammarCardInfo(it.category).label(_ui(context));
+    final parts = _suggParts(it.preview);
+    final onlyQuestion = parts.question.isNotEmpty && _suggTitleIsQuestion(it.title, parts.question);
+    final question = parts.question;
+    final body = TextStyle(color: c.inkSoft, fontSize: 11.5, height: 1.5);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Row(children: [
         if (it.level.isNotEmpty) ...[communityLevelPill(it.level), const SizedBox(width: 6)],
         if (cat.isNotEmpty) Flexible(child: _pill(cat, c.goldSoft, c.ink)),
       ]),
       const SizedBox(height: 6),
-      Text(bidiIsolate(it.title),
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          textDirection: autoDir(it.title),
-          style: TextStyle(color: c.ink, fontSize: 13.5, fontWeight: FontWeight.w800, height: 1.3)),
-      const SizedBox(height: 4),
-      Expanded(
-        child: Text(bidiIsolate(grammarOrder(it.preview), autoDir(it.preview)),
-            maxLines: 3,
-            overflow: TextOverflow.fade,
-            textDirection: autoDir(it.preview),
-            style: TextStyle(color: c.inkSoft, fontSize: 11.5, height: 1.5)),
-      ),
+      // ترتیب: جمله ← ترجمه ← پرسش؛ اگر جمله‌ای نبود فقط پرسش
+      if (!onlyQuestion) ...[
+        _grammarLine(it.title,
+            maxLines: 2,
+            style: TextStyle(color: c.ink, fontSize: 13.5, fontWeight: FontWeight.w800, height: 1.3)),
+        const SizedBox(height: 4),
+        if (parts.translation.isNotEmpty)
+          Flexible(child: _grammarLine(parts.translation, maxLines: 1, style: body)),
+      ],
+      if (question.isNotEmpty)
+        Expanded(child: _grammarLine(question, maxLines: onlyQuestion ? 5 : 2, style: body)),
     ]);
+  }
+
+  // هر بخش جهتِ خودش را دارد و تکه‌های زبانِ دیگر ایزوله می‌شوند تا ترتیبِ کلمه‌ها به هم نریزد
+  Widget _grammarLine(String text, {required int maxLines, required TextStyle style}) {
+    final dir = textDir(text);
+    return Text(bidiIsolate(text, dir),
+        maxLines: maxLines,
+        overflow: TextOverflow.ellipsis,
+        textDirection: dir,
+        style: style);
   }
 
   Widget _cardBox(String kind, CommunityCard it) {
