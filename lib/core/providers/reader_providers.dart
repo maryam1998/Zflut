@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show Supabase;
 
 import '../../features/auth/providers/auth_provider.dart' show authStateProvider;
 
+import '../community/admin_sync.dart';
 import '../models/grammar_note.dart';
 import '../models/saved_word.dart';
 import '../storage/local_storage.dart';
@@ -178,6 +179,12 @@ class GrammarNotesNotifier extends StateNotifier<List<GrammarNote>> {
   }
 
   void _set(List<GrammarNote> next) {
+    // 👑 اگر منتشر شده باشد، ویرایشِ گرامر خودکار به سرور می‌رود
+    final before = {for (final n in state) n.id: n};
+    for (final n in next) {
+      final old = before[n.id];
+      if (old != null) AdminSync.grammarEdited(old, n);
+    }
     state = next;
     unawaited(_storage.writeJson(
         _grammarKey(_uid), {'items': next.map((e) => e.toJson()).toList()}));

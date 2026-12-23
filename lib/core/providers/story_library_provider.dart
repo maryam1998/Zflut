@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../community/admin_sync.dart';
 import '../storage/big_story_store.dart';
 import '../story/long_text_prep.dart';
 import '../storage/local_storage.dart';
@@ -245,6 +246,7 @@ class StoryLibraryNotifier extends StateNotifier<List<SavedStory>>
       _set(state.isEmpty ? [d] : [...state, d]);
     }
     if (_pending.isNotEmpty) unawaited(_hydrate());
+    unawaited(AdminSync.resume());
     // داستانی از نسخه‌ی پشتیبان برگشته که در فهرست اصلی نبود → دوباره در اصلی نوشته شود
     final mainIds = _rawItems(_storage, _kStoriesKey)
         .map((e) => (e['id'] ?? '').toString())
@@ -428,8 +430,16 @@ class StoryLibraryNotifier extends StateNotifier<List<SavedStory>>
   /// جدیدترین اول.
   void add(SavedStory s) => _set([s, ...state]);
 
-  void update(SavedStory s) =>
-      _set([for (final e in state) e.id == s.id ? s : e]);
+  void update(SavedStory s) {
+    for (final e in state) {
+      if (e.id == s.id) {
+        // 👑 اگر منتشر شده باشد، تغییرِ عنوان/متن خودکار به سرور می‌رود
+        AdminSync.storyEdited(
+            id: s.id, oldTitle: e.title, oldText: e.text, title: s.title, text: s.text);
+      }
+    }
+    _set([for (final e in state) e.id == s.id ? s : e]);
+  }
 
   void toggleFavorite(String id) => _set([
         for (final e in state)

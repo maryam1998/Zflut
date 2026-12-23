@@ -481,25 +481,38 @@ class CommunityApi {
         : <CommunityCard>[]);
   }
 
-  // ⚡ کشِ متنِ کاملِ هر مورد روی گوشی: دائمی؛ دوباره از سرور گرفته نمی‌شود.
+  // ⚡ متنِ کاملِ هر مورد: اول از سرور (تا ویرایشِ مدیر فوراً دیده شود)؛ کشِ گوشی فقط برای آفلاین/شبکه‌ی ضعیف.
   static const String _kItemPref = 'zflut-comm-item-v1:';
   static const String _kItemKeys = 'zflut-comm-item-keys-v1';
   static const int _kItemKeep = 200;
   static const int _kItemMaxChars = 200000;
 
-  static Future<CommunityResult<CommunityItem>> item(String id) async {
+  static Future<CommunityResult<CommunityItem>> item(String id, {bool requireServer = false}) async {
     final key = '$_kItemPref$_uid:$id';
+    CommunityItem? cached;
     try {
       final p = await SharedPreferences.getInstance();
       final raw = p.getString(key);
       if (raw != null) {
         final v = jsonDecode(raw) as Map<String, dynamic>;
-        return CommunityResult.ok(_parseItem(Map<String, dynamic>.from(v['i'] as Map)));
+        cached = _parseItem(Map<String, dynamic>.from(v['i'] as Map));
       }
     } catch (_) {}
 
-    final r = await _call('GET', '/item', query: {'id': id});
-    if (!r.ok) return CommunityResult.fail(r.error);
+    var req = _call('GET', '/item', query: {'id': id});
+    if (cached != null && !requireServer) {
+      req = req.timeout(const Duration(seconds: 6),
+          onTimeout: () => const CommunityResult<Map<String, dynamic>>.fail('network'));
+    }
+    final r = await req;
+    if (!r.ok) {
+      if (r.error == 'not_found') {
+        await _dropItems(id); // حذف/مخفی شده → نسخه‌ی قدیمی نشان داده نشود
+      } else if (cached != null && !requireServer) {
+        return CommunityResult.ok(cached);
+      }
+      return CommunityResult.fail(r.error);
+    }
     final it = r.data!['item'];
     if (it is! Map) return const CommunityResult.fail('bad_response');
     final m = Map<String, dynamic>.from(it);
