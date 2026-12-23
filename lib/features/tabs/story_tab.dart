@@ -201,28 +201,56 @@ const int _kMaxWordsPerSentence = 40;
 
 List<String> _splitSentences(String text) => splitSentencesText(text);
 
-/// 🏷 خطِ اولِ متنِ پیست‌شده به شکلِ «عنوان: …» (یا Title: …) → (عنوان، بقیه‌ی متن).
-/// اگر چنین خطی نبود یا بعد از آن متنی نماند: ('', متنِ اصلی).
+/// 🏷 جداکردنِ اسمِ داستان از متنِ پیست‌شده → (عنوان، بقیه‌ی متن).
+/// عنوان یا خطِ «عنوان: …» / «Title: …» است، یا خطِ اولِ کوتاهی که شکلِ تیتر دارد.
+/// اگر عنوانی پیدا نشد یا بعد از آن متنی نماند: ('', متنِ اصلی).
 (String, String) splitPastedTitle(String raw) {
-  final lines = raw.split('\n');
+  final lines = raw.split(RegExp(r'\r\n|\r|\n|\u2028|\u2029'));
   var i = 0;
   while (i < lines.length && lines[i].trim().isEmpty) {
     i++;
   }
   if (i >= lines.length) return ('', raw);
+  final rest = lines.sublist(i + 1).join('\n').trim();
+  if (rest.isEmpty) return ('', raw);
   final m = RegExp(
           r'^\s*(?:عنوان|العنوان|title|titel|titre|título|titulo)\s*[:：]\s*(.+?)\s*$',
           caseSensitive: false)
       .firstMatch(lines[i]);
-  if (m == null) return ('', raw);
-  var t = m.group(1)!
+  var t = m != null
+      ? m.group(1)!
+      : (_looksLikeHeading(lines, i) && parseLabeledDialogue(raw) == null
+          ? lines[i]
+          : '');
+  t = t
       .replaceAll(RegExp(r'[*#_]+'), '')
+      .trim()
       .replaceAll(RegExp('^["“”«»\'‘’]+|["“”«»\'‘’]+\$'), '')
       .trim();
-  final rest = lines.sublist(i + 1).join('\n').trim();
-  if (t.isEmpty || rest.isEmpty) return ('', raw);
+  if (t.isEmpty) return ('', raw);
   if (t.length > 120) t = t.substring(0, 120).trim();
   return (t, rest);
+}
+
+/// خطِ [i] تیتر است؟ کوتاه، بدونِ نقطه‌ی پایانِ جمله، و جدا از متنِ بعدش
+/// (خطِ خالی، یا طولِ خیلی متفاوت؛ تا خطِ شکسته‌ی PDF عنوان حساب نشود).
+bool _looksLikeHeading(List<String> lines, int i) {
+  final line = lines[i].trim();
+  // تیترِ مارک‌داون
+  if (RegExp(r'^#{1,6}\s+\S').hasMatch(line)) return true;
+  if (line.length > 100 || line.split(RegExp(r'\s+')).length > 14) return false;
+  final endsLikeSentence = RegExp(r'[.!?؟。！？…,،;؛:：]["”»’)]*$');
+  if (endsLikeSentence.hasMatch(line)) return false;
+  var j = i + 1;
+  while (j < lines.length && lines[j].trim().isEmpty) {
+    j++;
+  }
+  if (j >= lines.length) return false;
+  final next = lines[j].trim();
+  if (RegExp(r'^[a-z]').hasMatch(next)) return false; // ادامه‌ی همان جمله
+  if (j > i + 1) return true; // بعدش خطِ خالی است
+  return next.length > line.length * 1.5 ||
+      (next.length < line.length * 0.6 && !endsLikeSentence.hasMatch(next));
 }
 
 /// تشخیصِ سادته‌ی زبانِ متن از روی خطِ نوشتاری.
