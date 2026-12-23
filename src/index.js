@@ -347,7 +347,10 @@ export default {
         // سقفِ زمانِ هر پرووایدر: یکی که کند/بی‌صدا شد، کلِ درخواست را معطل نکند و
         // زنجیره سریع برود سراغِ بعدی. متنِ کوتاه ≈ ۵ ثانیه؛ متنِ بلند (داستان) بیشتر.
         const perProviderMs = Math.min(45000, 4000 + capped * 10);
-        for (const provider of sec.chain) {
+        // 📄 رفرشِ ترجمه‌ی PDF/SRT: هرگز DeepSeek یا سرویسِ پولی (حتی اگر در پنل نوشته شده باشد)
+        const noPaid = body.free_only === true ? sec.chain.filter((p) => !PAID_PROVIDERS.includes(p)) : null;
+        const genChain = !noPaid ? sec.chain : noPaid.length ? noPaid : getFreeChainFor(env, feat);
+        for (const provider of genChain) {
           try {
             const raw = await withTimeout(callProvider(provider, prompt, capped, sec.env), perProviderMs, provider);
             // خروجیِ «فکرکردن»/«گارد (User Safety: safe)»/پرامپتِ برگشتی جواب نیست؛
@@ -808,10 +811,7 @@ async function handleTranslateBatch(request, env, ctx) {
   const trEnv = sec.env;
   const strong = setup.strong || sec.custom;
   // 📄 PDF و SRT (free_only): حجمِ زیاد → DeepSeek و پرووایدرهای پولی هرگز
-  // (اگر مدیر در پنل برای PDF/SRT سرویس تعیین کرده باشد، همان اعمال می‌شود)
-  const trChain = fileJob && !sec.custom
-    ? setup.chain.filter((p) => !["deepseek", "openai", "avalai", "grok", "openrouter"].includes(p))
-    : sec.chain;
+  const trChain = fileJob ? sec.chain.filter((p) => !PAID_PROVIDERS.includes(p)) : sec.chain;
   const perProviderMs = Math.min(30000, 8000 + maxTokens * 8);
   const deadline = Date.now() + numVar(env, "TB_TOTAL_BUDGET_MS", Math.max(22000, numVar(env, "TR_TOTAL_BUDGET_MS", 22000)));
   const errors = [];
@@ -841,7 +841,7 @@ async function handleTranslateBatch(request, env, ctx) {
       const rleft = deadline - Date.now();
       if (String(env.TR_REVIEW || "") === "1" && !loadHigh && rleft > 1500) {
         const okIdx = outs.map((o, n) => (o ? n : -1)).filter((n) => n >= 0);
-        const revised = await trReviewBatchFree(env, okIdx.map((n) => ({ src: texts[miss[n]], out: outs[n], level: levels[miss[n]] })), label, target, maxTokens, rleft);
+        const revised = await trReviewBatchFree(env, okIdx.map((n) => ({ src: texts[miss[n]], out: outs[n], level: levels[miss[n]] })), label, target, maxTokens, rleft, fileJob);
         okIdx.forEach((n, k) => {
           if (revised[k] !== outs[n]) romAI[n] = ""; // ترجمه عوض شد → رومی‌سازیِ نسخه‌ی قبلی دیگر درست نیست
           outs[n] = revised[k];
@@ -876,7 +876,7 @@ async function handleTranslateBatch(request, env, ctx) {
 }
 
 // 🔎 بازبینیِ دسته‌ایِ ترجمه با مدل‌های رایگان؛ هر خطا/مورد مشکوک = همان ترجمه‌ی اول. خروجی هم‌طولِ ورودی.
-async function trReviewBatchFree(env, pairs, label, target, maxTokens, leftMs) {
+async function trReviewBatchFree(env, pairs, label, target, maxTokens, leftMs, noPaid = false) {
   const outs = pairs.map((p) => p.out);
   if (!pairs.length) return outs;
   const { chain, env: rEnv } = reviewSetup(env);
@@ -891,7 +891,7 @@ async function trReviewBatchFree(env, pairs, label, target, maxTokens, leftMs) {
     `Return ONLY a JSON object {"t":[...]} with exactly ${pairs.length} strings, in the same order, no explanations.\n\n` +
     JSON.stringify(pairs.map((p, i) => (p.level ? { i, level: p.level, source: p.src, translation: p.out } : { i, source: p.src, translation: p.out })));
   let tried = 0;
-  for (const provider of chain) {
+  for (const provider of noPaid ? chain.filter((p) => !PAID_PROVIDERS.includes(p)) : chain) {
     if (tried >= 2) break;
     if (cbOpen(provider)) continue;
     tried++;
@@ -2106,6 +2106,7 @@ function badAiOutputReason(text, prompt) {
   return null;
 }
 
+const PAID_PROVIDERS = ["deepseek", "openai", "avalai", "grok", "openrouter"];
 const VALID_PROVIDERS = [
   "huggingface", "groq", "gemini", "deepseek", "openai", "avalai", "grok", "openrouter", "mistral", "cerebras",
   "aionlabs", "cohere", "zai", "cloudflareai", "kilocode", "llm7", "modelscope", "nvidianim", "ollamacloud", "ovhcloud", "siliconflow",

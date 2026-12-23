@@ -969,6 +969,7 @@ class _StoryReaderPanelState extends ConsumerState<StoryReaderPanel> {
                 aiSettings: ref.read(aiSettingsProvider),
                 previous: before,
                 keepPrevious: true,
+                freeOnly: widget.freeAiOnly,
               ))
           .trim();
       if (!mounted) return;

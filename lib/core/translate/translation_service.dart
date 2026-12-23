@@ -845,6 +845,8 @@ class TranslationService {
     bool keepPrevious = false,
     // 🧭 جمله‌ی قبل/بعد (buildContext) — فقط در پرامپتِ AI استفاده می‌شود.
     String? context,
+    // 📄 PDF/SRT: سرور DeepSeek و سرویس‌های پولی را صدا نمی‌زند
+    bool freeOnly = false,
   }) async {
     final hard = _hardcodedFarewell(text, sourceLang, targetLang);
     if (hard != null) return hard;
@@ -903,6 +905,7 @@ class TranslationService {
       previous: hasBase ? base : previous,
       onSame: () => sameHit = true,
       context: context,
+      freeOnly: freeOnly,
     );
     // ✅ تأییدِ هوشمند: ترجمه‌ی جدید با قبلی یکی بود → AI صدا زده نشد
     if (sameHit && hasBase) {
@@ -955,6 +958,7 @@ class TranslationService {
     String? previous,
     void Function()? onSame,
     String? context,
+    bool freeOnly = false,
   }) async {
     _retranslateWeak = false;
     if (text.trim().isEmpty) return (text: text, aiApproved: false);
@@ -1014,7 +1018,7 @@ class TranslationService {
       if (ai != null && result.trim().isNotEmpty &&
           (bad(result) || same(result))) {
         final v = await _verifyWithAIQ(text, targetLang, result, ai,
-            sourceLang: sourceLang, viaWorker: false, context: context);
+            sourceLang: sourceLang, viaWorker: false, context: context, freeOnly: freeOnly);
         result = v.text;
         approved = v.approved;
       }
@@ -1027,7 +1031,7 @@ class TranslationService {
       if (ai != null) {
         try {
           final r = await translateViaAI(text, targetLang, sourceLang, ai,
-              useShared: false, context: context);
+              useShared: false, context: context, freeOnly: freeOnly);
           if (!bad(r)) {
             await cachePut(text, sourceLang, targetLang, r);
             return (text: r, aiApproved: true);
@@ -1406,11 +1410,16 @@ class TranslationService {
     String? aiKind,
     // false = پنجره‌ی «سقف تمام شد» خودکار نشان داده نشود (مثلاً ساختِ خودکارِ مثال)
     bool reportLimit = true,
+    bool freeOnly = false,
   }) async {
     final url = '${settings.baseUrl}/api/generate';
     final fUseId = feature == null ? null : (useId ?? FreeLimit.newUseId());
     final tokens = (maxTokens ?? 300).clamp(64, 8192).toInt();
-    final body = {'prompt': prompt, 'maxTokens': tokens};
+    final body = {
+      'prompt': prompt,
+      'maxTokens': tokens,
+      if (freeOnly) 'free_only': true,
+    };
 
     for (var attempt = 0;; attempt++) {
       try {
@@ -1518,6 +1527,7 @@ class TranslationService {
     AiSettings? settings, {
     bool useShared = true,
     String? context,
+    bool freeOnly = false,
   }) async {
     if (settings == null) throw Exception('translate-ai-no-settings');
     // 🗄️ اول کشِ مشترکِ سرور (ترجمه‌ی قبلیِ بقیه‌ی کاربرها)؛ اگر نبود/در دسترس نبود همان مسیرِ قبلی.
@@ -1540,7 +1550,7 @@ class TranslationService {
     // سقفِ توکن متناسب با طولِ متن (قبلاً همیشه ۲۰۰)
     final tr = (text.length ~/ 2 + 96).clamp(128, 400).toInt();
     var cleaned = clean(await callAI(
-        prompt: prompt, maxTokens: tr, retries: 1, settings: settings));
+        prompt: prompt, maxTokens: tr, retries: 1, settings: settings, freeOnly: freeOnly));
 
     if (cleaned.isEmpty ||
         looksLikeAIReasoning(cleaned) ||
@@ -1551,7 +1561,7 @@ class TranslationService {
           '${_ctxPrompt(context)}'
           'Text: $text\n\n$targetLabel translation:';
       cleaned = clean(await callAI(
-          prompt: strict, maxTokens: tr, retries: 0, settings: settings));
+          prompt: strict, maxTokens: tr, retries: 0, settings: settings, freeOnly: freeOnly));
     }
 
     if (cleaned.isEmpty) throw Exception('translate-ai-empty-response');
@@ -1805,6 +1815,7 @@ class TranslationService {
     AiSettings settings, {
     String sourceLang = 'auto',
     bool viaWorker = true,
+    bool freeOnly = false,
     String? context,
   }) async {
     // 🧠 اول مسیرِ بازبینیِ Worker (/api/translate-text با draft): زنجیره‌ی DeepSeek + ذخیره در D1 برای همه.
@@ -1837,6 +1848,7 @@ class TranslationService {
               .clamp(96, 1200)
               .toInt();
       final result = await callAI(
+          freeOnly: freeOnly,
           prompt: prompt, maxTokens: capTokens, retries: 0, settings: settings);
       final cleaned = stripAIReasoning(result);
       if (cleaned.isEmpty || looksLikeAIReasoning(cleaned)) {
