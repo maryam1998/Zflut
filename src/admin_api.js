@@ -11,6 +11,8 @@ import { requireAdmin, handleLogin, handleLogout, audit } from "./admin_auth.js"
 import { ensureEventTables } from "./events.js";
 import { ensureMetricsTables } from "./metrics.js";
 import * as content from "./admin_content.js";
+import { financeReport, saveFinance } from "./admin_finance.js";
+import { aiConfigReport, saveAiConfig } from "./ai_config.js";
 import { convReport } from "./conv_stats.js";
 import { PANEL_HTML } from "./admin_panel.js";
 
@@ -464,10 +466,20 @@ export async function handleAdminApi(request, env, url) {
   const admin = await requireAdmin(request, env);
   if (!admin) return jr({ error: "unauthorized" }, 401);
   if (!env.TR_DB) return jr({ error: "D1 not configured" }, 500);
+  if (path === "finance" && request.method === "POST") {
+    const d = await saveFinance(request, env, admin.email);
+    return jr(d, d.error ? 400 : 200);
+  }
+  if (path === "ai-config" && request.method === "POST") {
+    const d = await saveAiConfig(request, env, admin.email);
+    return jr(d, d.error ? 400 : 200);
+  }
   if (request.method !== "GET") return jr({ error: "method_not_allowed" }, 405);
 
   try {
     if (path === "me") return jr({ email: admin.email, users_api: !!env.SUPABASE_SERVICE_KEY });
+    if (path === "ai-config") return jr(await aiConfigReport(env));
+    if (path === "finance") return jr(await financeReport(env, range(url)));
     if (path === "overview") return jr(await overview(env, url));
     if (path === "ai") {
       const res = await aiReport(env, url);

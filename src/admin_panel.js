@@ -62,6 +62,8 @@ svg text{fill:var(--mut);font-size:10px}
 @media (max-width:600px){.t3 table,.t3 tbody,.t3 tr,.t3 td{display:block}.t3 tr:first-child{display:none}
 .t3 tr{border-bottom:1px solid var(--line);padding:8px 0}.t3 td{display:flex;justify-content:space-between;gap:10px;border:0;padding:2px 0;white-space:normal;overflow-wrap:anywhere}
 .t3 td[data-l]::before{content:attr(data-l);color:var(--mut);flex:none}}
+.xs{overflow-x:auto}
+.wide{width:100%;max-width:520px}
 </style>
 </head>
 <body>
@@ -82,13 +84,14 @@ svg text{fill:var(--mut);font-size:10px}
     <a data-v="dash">داشبورد</a>
     <a data-v="users">کاربران</a>
     <a data-v="ai">هوش مصنوعی</a>
+    <a data-v="aicfg">مدل‌ها و زنجیره‌ها</a>
     <a data-v="pop">رتبه‌بندی محبوبیت</a>
     <a data-v="pay">پرداخت‌ها و اشتراک‌ها</a>
     <a data-v="stories">داستان‌ها</a>
     <a data-v="shared">محتوای اشتراکی</a>
     <a data-v="words">آمار لغات</a>
     <a data-v="convs">آمار مکالمات</a>
-    <a data-v="fin" class="soon">گزارش‌های مالی<small>مرحله ۴</small></a>
+    <a data-v="fin">گزارش‌های مالی</a>
     <div style="margin-top:16px;padding:0 8px;font-size:12px;opacity:.85" id="who"></div>
     <a id="out" style="margin-top:8px">خروج</a>
   </nav>
@@ -262,8 +265,8 @@ function popDetail(d){
   h+='<table style="margin-top:10px"><tr><th>پرکاربرترین کاربران</th><th>استفاده</th></tr>'+(d.top_users.map(function(u){return '<tr><td dir="ltr">'+esc(u.email||String(u.user_id).slice(0,8))+'</td><td class="num">'+n(u.uses)+'</td></tr>'}).join("")||'<tr><td colspan="2" class="empty">—</td></tr>')+'</table></div>';
   return h+'</div></div>';
 }
-var TITLES={dash:"داشبورد",ai:"گزارش مصرف هوش مصنوعی",pop:"رتبه‌بندی محبوبیت امکانات",users:"کاربران",pay:"پرداخت‌ها، اشتراک‌ها و اعتبارها",stories:"داستان‌ها",shared:"محتوای اشتراکی کاربران",words:"آمار لغات",convs:"آمار مکالمات"};
-var SOON={fin:["گزارش‌های مالی","مرحله ۴"]};
+var TITLES={dash:"داشبورد",ai:"گزارش مصرف هوش مصنوعی",pop:"رتبه‌بندی محبوبیت امکانات",users:"کاربران",pay:"پرداخت‌ها، اشتراک‌ها و اعتبارها",stories:"داستان‌ها",shared:"محتوای اشتراکی کاربران",words:"آمار لغات",convs:"آمار مکالمات",fin:"گزارش‌های مالی",aicfg:"مدل‌ها و زنجیره‌ها"};
+var SOON={};
 
 // ── مرحله ۲: کاربران و پرداخت‌ها
 var uid=null,U={q:"",status:"all",sort:"joined",page:1},payTab="tx",P={market:"",sku:"",status:"",q:"",page:1},S={status:"active",q:"",page:1},C={month:"",q:"",sort:"used",page:1},lastPay=[];
@@ -419,7 +422,43 @@ function setView(v){
   if(SOON[v]){$("#rbar").innerHTML="";$("#view").innerHTML='<div class="card empty">'+esc(SOON[v][1])+'<br>این بخش در مرحله‌ی بعدی ساخته می‌شود و فعلاً داده‌ی نمایشی ندارد.</div>';return}
   renderBar();load();
 }
-function needsBar(){return !!API3[cur]||cur==="dash"||cur==="ai"||cur==="pop"||(cur==="pay"&&payTab==="tx")}
+function needsBar(){return !!API3[cur]||cur==="fin"||cur==="dash"||cur==="ai"||cur==="pop"||(cur==="pay"&&payTab==="tx")}
+function cfgView(d){
+  var rows=function(l){return l.map(function(x){return '<p dir="ltr"><b>'+x.name+'</b>'+(x.saved?" ✎":"")+'<br><input class="wide" data-cfg="'+x.name+'" value="'+esc(x.value)+'"> <button class="btn sm" data-save="'+x.name+'">ذخیره</button>'+(x.saved?' <button class="btn sm" data-reset="'+x.name+'">پیش‌فرض</button>':"")+"</p>"}).join("")};
+  var st={set:"کلید دارد",missing:"بدون کلید",free:"کلید نمی‌خواهد"};
+  return '<div class="note">نام سرویس‌ها را به ترتیب اولویت و با ویرگول بنویسید. ✎ یعنی از پنل تغییر کرده. اعمال تا حدود ۳۰ ثانیه. ترجمه‌های کش‌شده دوباره ترجمه نمی‌شوند.</div>'+
+    '<div class="card"><h3>زنجیره‌ها</h3>'+rows(d.chains)+'</div><div class="card"><h3>سرویس‌ها</h3>'+d.providers.map(function(p){return '<p><span dir="ltr">'+p.name+"</span> — "+st[p.key]+"</p>"}).join("")+
+    '</div><div class="card"><h3>مدل‌ها (خالی = پیش‌فرض کد)</h3>'+rows(d.models)+"</div>";
+}
+$("#view").addEventListener("click",function(e){
+  var s=e.target.dataset||{},k=s.save||s.reset;if(!k||cur!=="aicfg")return;
+  var v=s.reset?"":document.querySelector('[data-cfg="'+k+'"]').value;
+  fetch("/admin/api/ai-config",{method:"POST",headers:{"X-Admin-Req":"1","Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify({name:k,value:v})}).then(function(r){if(!r.ok)throw 0;load()}).catch(function(){alert("ذخیره نشد؛ نام سرویس یا مدل را بررسی کنید")});
+});
+function finView(d){
+  var num=function(x){return Math.round(x).toLocaleString("fa-IR")};
+  var cost=function(u){return d.rate?num(u*d.rate):"—"};
+  var row=function(l,t){return [l,num(t.count),num(t.revenue),"$"+t.usd.toFixed(3),cost(t.usd),d.rate?num(t.revenue-t.usd*d.rate):"—"]};
+  var tb=function(h,rows){return '<div class="xs"><table><tr>'+h.map(function(x){return "<th>"+x+"</th>"}).join("")+"</tr>"+(rows.map(function(r){return "<tr>"+r.map(function(c){return '<td class="num">'+c+"</td>"}).join("")+"</tr>"}).join("")||'<tr><td colspan="'+h.length+'">داده‌ای نیست</td></tr>')+"</table></div>"};
+  var card=function(t,b){return '<div class="card"><h3>'+t+"</h3>"+b+"</div>"};
+  var H=["دوره","خرید","درآمد (تومان)","هزینه‌ی API ($)","هزینه (تومان)","مانده (تومان)"];
+  var sorted=function(o){return Object.keys(o).sort().reverse().map(function(k){return row(esc(k),o[k])})};
+  var h='<div class="note">درآمد = تعداد خرید × قیمت فعلی. هزینه‌ی API تخمینی است (توکن × تعرفه‌ی AI_PRICING؛ سرویسِ بدون تعرفه صفر است). هزینه‌ی واقعی: ثبت نشده. نرخ فعلی روی همه‌ی تاریخ‌ها اعمال می‌شود. روزها به وقت UTC.</div>';
+  if(d.total.unpriced)h+='<div class="note warn">'+num(d.total.unpriced)+" خرید قیمت ندارد و در درآمد حساب نشده.</div>";
+  h+=card("جمع",tb(H,[row("کل",d.total),row("بازه‌ی انتخابی",d.range)]));
+  h+=card("بازار و مایکت",tb(["مارکت","خرید (کل)","درآمد (کل)","خرید (بازه)","درآمد (بازه)"],Object.keys(d.markets).map(function(k){var m=d.markets[k];return [esc(k),num(m.total.count),num(m.total.revenue),num(m.range.count),num(m.range.revenue)]})));
+  h+=card("اشتراک‌ها",tb(["فعال","منقضی"],[[num(d.subs.active),num(d.subs.expired)]]));
+  h+=card("ماهانه",tb(H,sorted(d.months)))+card("روزانه (بازه)",tb(H,sorted(d.days)));
+  h+=card("هزینه‌ی هر API",tb(["API","کل ($)","کل (تومان)","بازه (تومان)"],Object.keys(d.providers).map(function(k){var p=d.providers[k];return [esc(k),p.total.toFixed(3),cost(p.total),cost(p.range)]})));
+  h+=card("نرخ دلار (تومان)",'<input id="fin_rate" type="number" min="1" value="'+(d.rate||"")+'"> <button class="btn sm" data-fin="rate">ذخیره</button>');
+  h+=card("قیمت محصولات (تومان)",Object.keys(d.skus).map(function(k){return '<p dir="ltr">'+esc(k)+' <input type="number" min="0" data-price="'+esc(k)+'" value="'+(d.skus[k]==null?"":d.skus[k])+'"> <button class="btn sm" data-fin="'+esc(k)+'">ذخیره</button></p>'}).join("")||"هنوز خریدی ثبت نشده است.");
+  return h;
+}
+$("#view").addEventListener("click",function(e){
+  var k=e.target.dataset&&e.target.dataset.fin;if(!k||cur!=="fin")return;
+  var body=k==="rate"?{usd_toman:$("#fin_rate").value}:{sku:k,price:document.querySelector('[data-price="'+k+'"]').value};
+  fetch("/admin/api/finance",{method:"POST",headers:{"X-Admin-Req":"1","Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw 0;load()}).catch(function(){alert("ذخیره نشد")});
+});
 function load(){
   var my=++busy;
   $("#rbar").style.display=needsBar()?"":"none";
@@ -433,6 +472,8 @@ function load(){
     else if(payTab==="subs")p=api("subscriptions",{status:S.status,q:S.q,page:S.page}).then(subsView);
     else p=api("credits",{month:C.month,q:C.q,sort:C.sort,page:C.page}).then(credView);
   }
+  else if(cur==="aicfg")p=api("ai-config").then(cfgView);
+  else if(cur==="fin")p=api("finance",{from:R.from,to:R.to}).then(finView);
   else if(API3[cur])p=api(API3[cur],Object.assign({from:R.from,to:R.to},f3())).then(view3);
   else p=api("popularity",{from:R.from,to:R.to,kind:popKind}).then(popView);
   p.then(function(h){if(my===busy)$("#view").innerHTML=h}).catch(function(e){if(String(e.message)!=="401"&&my===busy)$("#view").innerHTML='<div class="note warn">خطا در دریافت اطلاعات ('+esc(e.message)+')</div>'});

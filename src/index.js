@@ -18,6 +18,8 @@ import { beginAi } from "./load.js";
 import { handleTrShare } from "./trshare.js";
 import { handleEvents, logServerEvent } from "./events.js";
 import { handleAdmin } from "./admin_api.js";
+import { isPanelAdmin } from "./admin_auth.js";
+import { withAiConfig } from "./ai_config.js";
 import { handleResetPassword } from "./reset_password.js";
 
 const CORS_HEADERS = {
@@ -89,6 +91,15 @@ export default {
     if (url.pathname === "/admin/credits" && request.method === "GET") {
       return handleAdminCredits(request, env, url);
     }
+
+    // 🛠 اپ: آیا این حساب مدیرِ پنل است؟ (فقط برای نمایشِ دکمه؛ ورودِ پنل جداست)
+    if (url.pathname === "/api/admin-check" && request.method === "GET") {
+      const s = await verifySessionToken(env, request.headers.get("X-App-Token"));
+      return new Response(JSON.stringify({ admin: !!s && isPanelAdmin(env, s.em) }), {
+        headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...CORS_HEADERS } });
+    }
+
+    env = await withAiConfig(env); // تنظیمات AI پنل (بعد از مسیرهای /admin تا پنل مقدار اصلی را ببیند)
 
     // 🔐 ورود: توکنِ Supabase → توکنِ نشستِ امضاشده (فقط همین مسیر بدونِ X-App-Token است)
     if (url.pathname === "/api/session" && request.method === "POST") {
