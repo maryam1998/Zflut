@@ -2341,7 +2341,6 @@ class _PersonaEditorState extends State<_PersonaEditor> {
   String _image = '';
   String _photo = '';
   Map<String, dynamic>? _face;
-  int _kind = 0; // ۰ انسان، ۱ سگ، ۲ گربه
   Uint8List? _origBytes; // عکسِ اصلیِ تازه‌انتخاب‌شده (تا موقعِ «ذخیره» لب‌ها تشخیص داده شود)
   bool _saving = false;
   late final TextEditingController _emojiCtl;
@@ -2360,7 +2359,6 @@ class _PersonaEditorState extends State<_PersonaEditor> {
     _image = p?.image ?? '';
     _photo = p?.photo ?? '';
     _face = p?.face;
-    _kind = (p?.face?['kind'] as num?)?.toInt() ?? 0;
     _emojiCtl = TextEditingController(text: _emoji);
     _color = p?.color ?? _colors.first;
     _level = p?.level ?? 'auto';
@@ -2395,6 +2393,28 @@ class _PersonaEditorState extends State<_PersonaEditor> {
     setState(() => _setEmoji(last));
   }
 
+  /// ۰ = انسان، ۱ = سگ، ۲ = گربه، null = انصراف
+  Future<int?> _askFaceKind() => showDialog<int>(
+        context: context,
+        builder: (d) => SimpleDialog(
+          title: Text(
+              _tr(context, 'چهره‌ی انسان پیدا نشد. این عکسِ چیست؟',
+                  'No human face found. What is in this photo?'),
+              style: const TextStyle(fontSize: 15)),
+          children: [
+            for (final k in [
+              (1, _tr(context, '🐶 سگ', '🐶 Dog')),
+              (2, _tr(context, '🐱 گربه', '🐱 Cat')),
+              (0, _tr(context, '🧑 انسان', '🧑 Human')),
+            ])
+              SimpleDialogOption(
+                onPressed: () => Navigator.pop(d, k.$1),
+                child: Text(k.$2),
+              ),
+          ],
+        ),
+      );
+
   Future<void> _save() async {
     final name = _name.text.trim();
     if (name.isEmpty || _saving) return;
@@ -2411,28 +2431,20 @@ class _PersonaEditorState extends State<_PersonaEditor> {
       setState(() => _saving = true);
       var r = await detectPersonaFace(orig);
       if (!mounted) return;
-      // 👄 تأیید/تنظیمِ جای لب روی خودِ عکس (سگ، گربه و … هم)
-      if (r != null) {
-        // 🐶🐱 حیوان: تشخیصِ لبِ انسان کنار گذاشته می‌شود و نقطه‌ها دستی‌اند
-        if (_kind != 0) {
-          r = (
-            file: r.file,
-            face: <String, double>{
-              'manual': 1,
-              'w': r.face['w']!,
-              'h': r.face['h']!,
-            }
-          );
-        }
-        final bytes = await loadPersonaPhotoBytes(r.file);
+      // 👄 لبِ انسان پیدا شد → همه‌چیز خودکار است. فقط وقتی پیدا نشد
+      // (حیوان یا عکسِ نامشخص) نوع پرسیده و جای دهان دستی مشخص می‌شود.
+      if (r != null && r.face.containsKey('manual')) {
+        final kind = await _askFaceKind();
+        final bytes =
+            kind == null ? null : await loadPersonaPhotoBytes(r.file);
         if (!mounted) return;
-        final face = bytes == null
+        final marked = bytes == null
             ? null
-            : await editPersonaMouth(context, bytes, r.face, kind: _kind);
+            : await editPersonaMouth(context, bytes, r.face, kind: kind!);
         if (!mounted) return;
-        if (face != null) {
-          r = (file: r.file, face: face);
-        } else if (r.face.containsKey('manual')) {
+        if (marked != null) {
+          r = (file: r.file, face: marked);
+        } else {
           unawaited(deletePersonaPhoto(r.file));
           r = null;
         }
@@ -2452,25 +2464,6 @@ class _PersonaEditorState extends State<_PersonaEditor> {
                 'Could not find the lips in this photo. Pick a clear, front-facing photo for the full-screen call.')),
           ));
         }
-      }
-    } else if (_photo.isNotEmpty &&
-        _face != null &&
-        _kind != ((_face!['kind'] as num?)?.toInt() ?? 0)) {
-      // نوعِ چهره‌ی عکسِ قبلی عوض شده → نقطه‌ها دوباره مشخص می‌شوند
-      final bytes = await loadPersonaPhotoBytes(_photo);
-      if (!mounted) return;
-      if (bytes != null) {
-        final edited = await editPersonaMouth(
-            context,
-            bytes,
-            <String, double>{
-              'manual': 1,
-              'w': (_face!['w'] as num).toDouble(),
-              'h': (_face!['h'] as num).toDouble(),
-            },
-            kind: _kind);
-        if (!mounted) return;
-        if (edited != null) face = Map<String, dynamic>.from(edited);
       }
     }
     if (!mounted) return;
@@ -2608,31 +2601,6 @@ class _PersonaEditorState extends State<_PersonaEditor> {
                   ],
                 ],
               ),
-              if (_image.isNotEmpty && !kIsWeb) ...[
-                const SizedBox(height: 6),
-                Wrap(
-                  spacing: 6,
-                  children: [
-                    for (final k in [
-                      (0, _tr(context, '🧑 انسان', '🧑 Human')),
-                      (1, _tr(context, '🐶 سگ', '🐶 Dog')),
-                      (2, _tr(context, '🐱 گربه', '🐱 Cat')),
-                    ])
-                      ChoiceChip(
-                        label: Text(
-                          k.$2,
-                          style: TextStyle(
-                              fontSize: 12,
-                              color: _kind == k.$1 ? c.headerTo : c.ink),
-                        ),
-                        selected: _kind == k.$1,
-                        selectedColor: c.gold,
-                        backgroundColor: Colors.white,
-                        onSelected: (_) => setState(() => _kind = k.$1),
-                      ),
-                  ],
-                ),
-              ],
               const SizedBox(height: 10),
               Text(_tr(context, 'ایموجی', 'Avatar'),
                   style: TextStyle(color: c.inkSoft, fontSize: 12)),
