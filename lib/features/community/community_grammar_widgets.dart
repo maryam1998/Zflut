@@ -972,24 +972,44 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
     final parts = _suggParts(it.preview);
     final onlyQuestion = parts.question.isNotEmpty && _suggTitleIsQuestion(it.title, parts.question);
     final question = parts.question;
-    final body = TextStyle(color: c.inkSoft, fontSize: 11.5, height: 1.5);
+    final body = TextStyle(color: c.inkSoft, fontSize: 12, height: 1.6);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Row(children: [
-        if (it.level.isNotEmpty) ...[communityLevelPill(it.level), const SizedBox(width: 6)],
-        if (cat.isNotEmpty) Flexible(child: _pill(cat, c.goldSoft, c.ink)),
-      ]),
+      if (cat.isNotEmpty)
+        Align(alignment: AlignmentDirectional.centerStart, child: _pill(cat, c.goldSoft, c.ink)),
+      const SizedBox(height: 10),
+      // ترتیب: جمله ← ترجمه ← پرسش (زیرِ ترجمه)؛ اگر جمله‌ای نبود فقط پرسش
+      Expanded(
+        // فونتِ بزرگِ گوشی: متنِ اضافه بریده می‌شود، بدونِ خطای سرریز
+        child: SingleChildScrollView(
+          physics: const NeverScrollableScrollPhysics(),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            if (!onlyQuestion) ...[
+              _grammarLine(it.title,
+                  maxLines: 2,
+                  style: TextStyle(color: c.ink, fontSize: 14.5, fontWeight: FontWeight.w800, height: 1.35)),
+              if (parts.translation.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                _grammarLine(parts.translation, maxLines: 2, style: body),
+              ],
+            ],
+            if (question.isNotEmpty) ...[
+              const SizedBox(height: 6),
+              _grammarLine(question.startsWith('💬') ? question : '💬 $question',
+                  maxLines: onlyQuestion ? 5 : 2, style: body),
+            ],
+          ]),
+        ),
+      ),
       const SizedBox(height: 6),
-      // ترتیب: جمله ← ترجمه ← پرسش؛ اگر جمله‌ای نبود فقط پرسش
-      if (!onlyQuestion) ...[
-        _grammarLine(it.title,
-            maxLines: 2,
-            style: TextStyle(color: c.ink, fontSize: 13.5, fontWeight: FontWeight.w800, height: 1.3)),
-        const SizedBox(height: 4),
-        if (parts.translation.isNotEmpty)
-          Flexible(child: _grammarLine(parts.translation, maxLines: 1, style: body)),
-      ],
-      if (question.isNotEmpty)
-        Expanded(child: _grammarLine(question, maxLines: onlyQuestion ? 5 : 2, style: body)),
+      Padding(
+        // مدیر: جا برای دکمه‌ی ویرایشِ گوشه‌ی کارت
+        padding: EdgeInsetsDirectional.only(end: _admin ? 30 : 0),
+        child: Row(children: [
+          if (it.level.isNotEmpty) communityLevelPill(it.level),
+          const Spacer(),
+          _SuggSaveButton(key: ValueKey('save-${it.id}'), card: it),
+        ]),
+      ),
     ]);
   }
 
@@ -1067,7 +1087,7 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
           ),
         ]),
         SizedBox(
-          height: kind == 'youtube' ? 196 : (kind == 'story' ? 180 : (kind == 'grammar' ? 140 : 92)),
+          height: kind == 'youtube' ? 196 : (kind == 'story' ? 180 : (kind == 'grammar' ? 204 : 92)),
           child: edit
               // 👑 نگه دار و بکش تا جابه‌جا شود
               ? ReorderableListView.builder(
@@ -1217,3 +1237,82 @@ class _AutoScrollRowState extends State<_AutoScrollRow> {
 }
 
 void _goCommunity(BuildContext context) => GoRouter.of(context).go('/community');
+
+/// 🚩 «ذخیره» روی خودِ کارتِ گرامرِ صفحه‌ی اول (همان ذخیره‌ی محلیِ صفحه‌ی جزئیات، بدونِ AI).
+class _SuggSaveButton extends ConsumerStatefulWidget {
+  final CommunityCard card;
+  const _SuggSaveButton({super.key, required this.card});
+
+  @override
+  ConsumerState<_SuggSaveButton> createState() => _SuggSaveButtonState();
+}
+
+class _SuggSaveButtonState extends ConsumerState<_SuggSaveButton> {
+  bool _busy = false;
+
+  Future<void> _save() async {
+    if (_busy) return;
+    final card = widget.card;
+    final id = 'cm:${card.id}';
+    // پیش از await گرفته می‌شوند: کارت ممکن است با اسکرولِ خودکار از صفحه برود
+    final box = ProviderScope.containerOf(context, listen: false);
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final saved = ct(context, 'در کتابخانه‌ی تو ذخیره شد ✓', 'Saved to your library ✓');
+    final exists = ct(context, 'این لغت/عبارت از قبل در یادداشت‌های گرامرت هست.',
+        'This word is already in your grammar notes.');
+    final failed = ct(context, 'ذخیره نشد؛ اینترنت را بررسی کن.', 'Could not save. Check your connection.');
+    void say(String m) => messenger?.showSnackBar(SnackBar(content: Text(m)));
+    setState(() => _busy = true);
+    final r = await CommunityApi.item(card.id);
+    if (mounted) setState(() => _busy = false);
+    final item = r.data;
+    if (item == null) {
+      say(failed);
+      return;
+    }
+    final b = item.body;
+    box.read(grammarNotesProvider.notifier).addNote(GrammarNote(
+          id: id,
+          word: (b['word'] ?? '').toString(),
+          sentence: (b['sentence'] ?? '').toString(),
+          markdown: (b['markdown'] ?? '').toString(),
+          langCode: card.lang.isEmpty ? 'en' : card.lang,
+          savedAt: DateTime.now(),
+          thread: <GrammarThreadItem>[
+            if (b['thread'] is List)
+              for (final t in b['thread'] as List)
+                if (t is Map) GrammarThreadItem.fromJson(Map<String, dynamic>.from(t)),
+          ],
+          level: card.level,
+        ));
+    if (!box.read(grammarNotesProvider).any((n) => n.id == id)) {
+      say(exists);
+      return;
+    }
+    unawaited(CommunityApi.markSaved(card.id)); // فقط شمارنده
+    say(saved);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.appColors;
+    final done = ref.watch(grammarNotesProvider).any((n) => n.id == 'cm:${widget.card.id}');
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: done ? () {} : _save,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          if (_busy)
+            SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2, color: c.gold))
+          else
+            Icon(done ? Icons.flag : Icons.outlined_flag, size: 16, color: done ? c.gold : c.inkSoft),
+          const SizedBox(width: 4),
+          Text(done ? ct(context, 'ذخیره شد', 'Saved') : ct(context, 'ذخیره', 'Save'),
+              style: TextStyle(color: c.inkSoft, fontSize: 12, fontWeight: FontWeight.w700)),
+        ]),
+      ),
+    );
+  }
+}
+
