@@ -43,6 +43,7 @@ import '../../core/tts/tts_config.dart';
 import '../../core/tts/voice_slots.dart';
 import '../shell/widgets/spotlight_tour.dart' show SpotlightTour, TourTarget;
 import 'persona_face_detect.dart';
+import 'persona_jpeg.dart';
 import 'persona_mouth_editor.dart';
 import 'photo_talking_face.dart';
 import 'self_camera_view.dart';
@@ -1896,11 +1897,18 @@ class _AvatarCropDialogState extends State<_AvatarCropDialog> {
     try {
       final b = _key.currentContext!.findRenderObject() as RenderRepaintBoundary;
       final im = await b.toImage(pixelRatio: _out / _vp);
-      final bd = await im.toByteData(format: ui.ImageByteFormat.png);
+      final bd = await im.toByteData(format: ui.ImageByteFormat.rawRgba);
+      final iw = im.width, ih = im.height;
       im.dispose();
+      final jpg = bd == null
+          ? null
+          : encodePersonaJpeg((
+              rgba: bd.buffer.asUint8List(bd.offsetInBytes, bd.lengthInBytes),
+              width: iw,
+              height: ih,
+            ));
       if (!mounted) return;
-      Navigator.of(context)
-          .pop(bd == null ? null : base64Encode(bd.buffer.asUint8List()));
+      Navigator.of(context).pop(jpg == null ? null : base64Encode(jpg));
     } catch (_) {
       if (mounted) Navigator.of(context).pop();
     }

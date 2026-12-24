@@ -3,13 +3,16 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart' show compute;
 import 'package:google_mlkit_face_detection/google_mlkit_face_detection.dart';
 import 'package:path_provider/path_provider.dart';
+
+import 'persona_jpeg.dart';
 
 // ═══════════════════════════════════════════════════════════════════
 // عکسِ گالریِ کاربر → «چهره‌ی سخنگو» مثلِ Ryan
 //
-//   ۱) عکسِ اصلی (بدونِ برش و بدونِ تغییرِ پس‌زمینه) با عرضِ حداکثر ۱۰۸۰ پیکسل به‌صورتِ PNG
+//   ۱) عکسِ اصلی (بدونِ برش و بدونِ تغییرِ پس‌زمینه) با عرضِ حداکثر ۷۶۸ پیکسل به‌صورتِ JPEG
 //      در پوشه‌ی اسنادِ برنامه ذخیره می‌شود (persona_photos/)
 //   ۲) ML Kit روی همان فایل خطِ لب‌ها و چانه را پیدا می‌کند (آفلاین)
 //   ۳) از آن‌ها مختصاتِ دهان در قالبِ PhotoFaceSpec ساخته می‌شود؛ همان موتورِ حرکتِ لبِ Ryan
@@ -30,22 +33,27 @@ Future<({String file, Map<String, double> face})?> detectPersonaFace(
   File? out;
   FaceDetector? detector;
   try {
-    // عرضِ حداکثر ۱۰۸۰ (بزرگ‌تر نمی‌شود). EXIF را خودِ کدکِ Flutter اعمال می‌کند، پس همان چیزی
+    // عرضِ حداکثر ۷۶۸ (بزرگ‌تر نمی‌شود). EXIF را خودِ کدکِ Flutter اعمال می‌کند، پس همان چیزی
     // ذخیره می‌شود که در پیش‌نمایشِ برش دیده شد و ML Kit هم روی همان فایل (بدونِ EXIF) کار می‌کند.
     final codec = await ui.instantiateImageCodec(original,
-        targetWidth: 1080, allowUpscaling: false);
+        targetWidth: 768, allowUpscaling: false);
     final frame = await codec.getNextFrame();
     final im = frame.image;
     final w = im.width.toDouble(), h = im.height.toDouble();
-    final bd = await im.toByteData(format: ui.ImageByteFormat.png);
+    final bd = await im.toByteData(format: ui.ImageByteFormat.rawRgba);
     im.dispose();
     codec.dispose();
     if (bd == null) return null;
 
     final dir = await _dir();
-    final name = 'f${DateTime.now().millisecondsSinceEpoch}.png';
+    final name = 'f${DateTime.now().millisecondsSinceEpoch}.jpg';
     out = File('${dir.path}/$name');
-    await out.writeAsBytes(bd.buffer.asUint8List(), flush: true);
+    final jpg = await compute(encodePersonaJpeg, (
+      rgba: bd.buffer.asUint8List(bd.offsetInBytes, bd.lengthInBytes),
+      width: w.toInt(),
+      height: h.toInt(),
+    ));
+    await out.writeAsBytes(jpg, flush: true);
 
     detector = FaceDetector(
       options: FaceDetectorOptions(
