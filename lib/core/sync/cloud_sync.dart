@@ -30,6 +30,7 @@ import '../storage/local_storage.dart' show sharedPrefsProvider;
 import 'account_vault.dart';
 import 'app_restarter.dart';
 import 'data_merge.dart';
+import 'sync_codec.dart';
 
 const String _kMeta = 'zflut-cloud-meta-v1';
 const String _kDeleted = 'zflut-cloud-deleted-packs-v1';
@@ -300,7 +301,8 @@ class CloudSync with WidgetsBindingObserver {
   }
 
   /// داده‌ی ابری را با داده‌ی محلی «ادغام» می‌کند (به‌جای جایگزینی).
-  Future<bool> _applyData(dynamic v) async {
+  Future<bool> _applyData(dynamic raw) async {
+    final v = await unpackSyncData(raw);
     if (v is! Map) return false;
     var changed = false;
     for (final e in v.entries) {
@@ -525,7 +527,7 @@ class CloudSync with WidgetsBindingObserver {
         await c.from(_kTable).upsert(<String, dynamic>{
           'user_id': uid,
           'key': 'data',
-          'value': data,
+          'value': await packSyncData(data),
           'device_id': deviceId,
           'updated_at': now,
         }, onConflict: 'user_id,key');
