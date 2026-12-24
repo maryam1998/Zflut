@@ -1351,7 +1351,7 @@ class _SuggSaveButtonState extends ConsumerState<_SuggSaveButton> {
           if (_busy)
             SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2, color: c.gold))
           else
-            Icon(done ? Icons.flag : Icons.outlined_flag, size: 16, color: done ? c.gold : c.inkSoft),
+            Icon(done ? Icons.bookmark : Icons.bookmark_border, size: 18, color: done ? c.gold : c.inkSoft),
           const SizedBox(width: 4),
           Text(done ? ct(context, 'ذخیره شد', 'Saved') : ct(context, 'ذخیره', 'Save'),
               style: TextStyle(color: c.inkSoft, fontSize: 12, fontWeight: FontWeight.w700)),

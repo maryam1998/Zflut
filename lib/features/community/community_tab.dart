@@ -973,7 +973,7 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
                 style: TextStyle(color: c.inkSoft, fontSize: 13, fontStyle: FontStyle.italic)),
           ),
         // 🎨 همان کادرِ طلاییِ تبِ گرامر
-        _aiBox(c, sentenceNote ? grammarSentenceBox(md, word) : grammarOrder(md)),
+        _aiBox(c, sentenceNote ? grammarSentenceBox(md, word, ref.watch(languageSelectionProvider).native) : grammarOrder(md)),
         for (final t in thread) ...[
           const SizedBox(height: 10),
           Text('💬 ${(t['question'] ?? '').toString()}',
