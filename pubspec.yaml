@@ -67,6 +67,9 @@ dependencies:
   # کافه‌بازار (Poolakey 2.2.0)
   flutter_poolakey: ^2.2.0+1.0.0
 
+  # JPEG کردنِ عکسِ شخصیت (persona_jpeg.dart)
+  image: ^4.2.0
+
   cupertino_icons: ^1.0.6
 
 # record_linux 0.7.x با record_platform_interface 1.6 سازگار نیست و بیلد اندروید را می‌شکند
