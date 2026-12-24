@@ -15,6 +15,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
 
 import '../../core/analytics/ai_kind.dart';
+import '../../core/tts/native_tts_bridge.dart';
 import '../../core/native/native_bridge.dart';
 import '../../core/providers/speech_provider.dart';
 import '../../core/providers/ai_settings_provider.dart';
@@ -2965,6 +2966,8 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     unawaited(NativeBridge.instance
         .ensureLipSync()
         .then((_) {}, onError: (_) {}));
+    // ⚡ مدل از همین حالا بارگذاری شود تا جمله‌های اول هم لب‌خوانی داشته باشند
+    unawaited(NativeTtsBridge.preload());
   }
 
   @override

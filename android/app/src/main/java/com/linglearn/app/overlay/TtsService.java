@@ -162,6 +162,7 @@ public class TtsService extends Service {
                     return true;
                 }
                 case MSG_PRELOAD: {
+                    LipSync.warmUp(TtsService.this);
                     final String lang = b.getString("lang", "");
                     loader.execute(() -> {
                         try {

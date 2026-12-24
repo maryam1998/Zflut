@@ -21,7 +21,8 @@ import java.util.concurrent.Executors;
 /**
  * 👄 Phoneme → Viseme: صدای ساخته‌شده‌ی TTS (قبل از رسیدن به بلندگو) تحلیل می‌شود و برای هر
  * لحظه‌ی پخش شکلِ دهان را می‌دهد. اگر مدل هنوز دانلود نشده یا گوشی ضعیف است، 0 برمی‌گرداند
- * و همان حرکتِ قبلی (بر اساسِ بلندیِ صدا) استفاده می‌شود. پخشِ صدا هیچ‌وقت منتظرِ تحلیل نمی‌ماند.
+ * و همان حرکتِ قبلی (بر اساسِ بلندیِ صدا) استفاده می‌شود. پخشِ صدا فقط در شروعِ جمله، حداکثر ۳۵۰ms
+ * منتظرِ تحلیلِ قطعه‌ی اول می‌ماند (آن هم وقتی مدل از قبل بارگذاری شده).
  */
 final class LipSync {
     private static final String TAG = "LipSync";
@@ -40,6 +41,21 @@ final class LipSync {
     });
     private static OfflineRecognizer recognizer; // فقط روی WORKER
     private static volatile boolean broken = false;
+    private static volatile boolean loaded = false;
+
+    /** ⚡ مدل را قبل از اولین جمله بارگذاری می‌کند؛ وگرنه جمله‌های اول بدونِ Lip Sync پخش می‌شدند. */
+    static void warmUp(Context ctx) {
+        final Context app = ctx.getApplicationContext();
+        if (session(app, 16000) == null) return; // مدل نیست یا گوشی ضعیف است
+        WORKER.execute(() -> {
+            try {
+                if (recognizer == null) recognizer = create(app);
+                loaded = true;
+            } catch (Throwable e) {
+                Log.e(TAG, "warm up failed", e);
+            }
+        });
+    }
 
     private static final class Cue {
         final long start, end; // بر حسبِ فریمِ صدا از اولِ جمله
@@ -56,12 +72,51 @@ final class LipSync {
 
         private Session(Context ctx, int sampleRate) { this.ctx = ctx; this.sampleRate = sampleRate; }
 
-        /** [offset] = فریمِ شروعِ این تکه در کلِ جمله. فوراً برمی‌گردد. */
+        /**
+         * [offset] = فریمِ شروعِ این تکه در کلِ جمله. فوراً برمی‌گردد.
+         * تکه‌ی بلند به قطعه‌های حدودِ ۱.۵ ثانیه‌ای (بریده در کم‌صداترین نقطه) تقسیم می‌شود
+         * تا شکلِ دهانِ اولِ جمله خیلی زود آماده شود.
+         */
         void submit(short[] pcm, long offset) {
             if (closed || pcm.length < sampleRate / 20) return;
-            WORKER.execute(() -> {
-                if (!closed) analyze(this, pcm, offset);
-            });
+            int from = 0;
+            while (from < pcm.length) {
+                int to = pcm.length - from <= sampleRate * 2 ? pcm.length : quietCut(pcm, from);
+                final short[] part = java.util.Arrays.copyOfRange(pcm, from, to);
+                final long at = offset + from;
+                WORKER.execute(() -> {
+                    if (!closed) analyze(this, part, at);
+                });
+                from = to;
+            }
+        }
+
+        /** کم‌صداترین پنجره‌ی ۲۰ms بینِ ثانیه‌ی ۱ تا ۱.۸ */
+        private int quietCut(short[] pcm, int from) {
+            int win = Math.max(1, sampleRate / 50);
+            int best = from + sampleRate * 3 / 2;
+            long bestSum = Long.MAX_VALUE;
+            for (int i = from + sampleRate; i + win <= from + sampleRate * 9 / 5; i += win) {
+                long sum = 0;
+                for (int k = i; k < i + win; k++) sum += Math.abs(pcm[k]);
+                if (sum < bestSum) { bestSum = sum; best = i + win / 2; }
+            }
+            return best;
+        }
+
+        /** قبل از شروعِ پخش: اگر مدل آماده است، کوتاه منتظرِ تحلیلِ قطعه‌ی اول بمان. */
+        synchronized void awaitStart(long maxMs) {
+            if (!loaded) return;
+            long until = System.currentTimeMillis() + maxMs;
+            try {
+                long left = maxMs;
+                while (analyzedEnd == 0 && !closed && !broken && left > 0) {
+                    wait(left);
+                    left = until - System.currentTimeMillis();
+                }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
         }
 
         synchronized int visemeAt(long frame) {
@@ -76,6 +131,7 @@ final class LipSync {
         private synchronized void add(List<Cue> more, long end) {
             cues.addAll(more);
             analyzedEnd = end;
+            notifyAll();
         }
 
         void close() { closed = true; }
@@ -97,6 +153,7 @@ final class LipSync {
         OfflineStream stream = null;
         try {
             if (recognizer == null) recognizer = create(s.ctx);
+            loaded = true;
             float[] samples = new float[pcm.length];
             int voicedEnd = 0;
             for (int i = 0; i < pcm.length; i++) {
@@ -110,7 +167,7 @@ final class LipSync {
             String[] tokens = r.getTokens();
             float[] times = r.getTimestamps();
             int n = Math.min(tokens.length, times.length);
-            if (n == 0) return;
+            if (n == 0) { s.add(new ArrayList<>(), offset + pcm.length); return; }
             // نسخه‌های قدیمیِ sherpa-onnx زمان‌های این مدل را دو برابر گزارش می‌کنند
             float voicedSec = voicedEnd / (float) s.sampleRate;
             float scale = times[n - 1] > voicedSec * 1.4f + 0.05f ? 0.5f : 1f;

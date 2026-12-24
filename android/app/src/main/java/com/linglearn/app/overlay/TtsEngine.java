@@ -1618,7 +1618,10 @@ final class TtsEngine {
                 short[] c = q.poll(40, TimeUnit.MILLISECONDS);
                 if (c == null) continue;
                 if (c == END) break;
-                if (lip != null) lip.submit(c, frames);
+                if (lip != null) {
+                    lip.submit(c, frames);
+                    if (frames == 0) lip.awaitStart(350); // لبِ اولِ جمله هم هماهنگ باشد
+                }
                 int off = 0;
                 while (off < c.length) {
                     if (epoch.get() != myEpoch || released) { cancelled = true; break loop; }
