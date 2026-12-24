@@ -302,9 +302,10 @@ class CloudSync with WidgetsBindingObserver {
   /// true یعنی داده‌ی ابری روی دستگاه اعمال شد و اپ دوباره ساخته می‌شود.
   Future<bool> _reconcile(String uid) async {
     final c = _client!;
+    // 📉 فقط سرتیترِ ردیف‌ها؛ خودِ داده (value) فقط وقتی لازم باشد دانلود می‌شود
     final rows = await c
         .from(_kTable)
-        .select('key,value,updated_at,device_id')
+        .select('key,updated_at')
         .eq('user_id', uid);
     Map<String, dynamic>? dataRow;
     Map<String, dynamic>? packsRow;
@@ -328,7 +329,14 @@ class CloudSync with WidgetsBindingObserver {
         // ⚠️ قبلاً اینجا با عوض شدنِ حساب، همه‌ی داده‌ی محلی پاک می‌شد (و نسخه‌ی
         // دائمی‌اش هم). این دقیقاً باعثِ گم شدنِ داستان‌ها و مثال‌ها بود؛ حالا
         // هیچ‌وقت چیزی پاک نمی‌شود و فقط ادغام می‌شود.
-        applied = await _applyData(dataRow['value']);
+        final full = await c
+            .from(_kTable)
+            .select('value')
+            .eq('user_id', uid)
+            .eq('key', 'data');
+        if ((full as List).isNotEmpty) {
+          applied = await _applyData((full.first as Map)['value']);
+        }
         meta['lastSyncAt'] = cloudAt?.toUtc().toIso8601String();
         // بعد از ادغام، نسخه‌ی محلی ممکن است از ابر کامل‌تر باشد ← یک‌بار ارسال شود
         meta['lastHash'] = '';
@@ -339,7 +347,7 @@ class CloudSync with WidgetsBindingObserver {
     _reconciledFor = uid; // از این لحظه ارسال به ابر مجاز است
 
     // فهرست مدل‌ها: آنچه در حساب هست ولی روی این دستگاه نیست
-    await _computeMissing(packsRow);
+    if (packsRow != null) await _computeMissing(uid);
 
     if (applied) {
       AppRestarter.restart();
@@ -349,9 +357,20 @@ class CloudSync with WidgetsBindingObserver {
     return false;
   }
 
-  Future<void> _computeMissing(Map<String, dynamic>? packsRow) async {
-    if (!NativeBridge.instance.isSupported || packsRow == null) return;
-    final v = packsRow['value'];
+  Future<void> _computeMissing(String uid) async {
+    if (!NativeBridge.instance.isSupported) return;
+    dynamic v;
+    try {
+      final rows = await _client!
+          .from(_kTable)
+          .select('value')
+          .eq('user_id', uid)
+          .eq('key', 'packs');
+      if ((rows as List).isNotEmpty) v = (rows.first as Map)['value'];
+    } catch (e) {
+      debugPrint('CloudSync packs failed: $e');
+      return;
+    }
     final items = (v is Map && v['items'] is List)
         ? (v['items'] as List).map((e) => e.toString()).toSet()
         : <String>{};
@@ -476,6 +495,14 @@ class CloudSync with WidgetsBindingObserver {
       if (last != null &&
           DateTime.now().toUtc().difference(last) < const Duration(hours: 6)) {
         return;
+      }
+      // کپی داخلِ دیتابیس (supabase/backup_user_sync.sql)؛ بدونِ دانلود
+      try {
+        final done = await c.rpc('backup_user_sync', params: {'p_device': deviceId});
+        if (done == true) meta['lastBackupAt'] = now;
+        return;
+      } catch (_) {
+        // تابع هنوز ساخته نشده → روشِ قبلی
       }
       final rows = await c
           .from(_kTable)
