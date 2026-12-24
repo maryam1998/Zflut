@@ -671,7 +671,7 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
   }
 
   Future<void> _load() async {
-    final r = await CommunityApi.item(widget.card.id);
+    final r = await CommunityApi.item(widget.card.id, known: widget.card);
     if (!mounted) return;
     setState(() {
       _item = r.data;

@@ -12,6 +12,7 @@ import '../auth/worker_auth.dart';
 import '../tts/tts_config.dart';
 import '../utils/link_preview.dart' show prefetchThumbs, seedThumbUrl;
 import '../utils/youtube_stats.dart' show seedYoutubeStats;
+import 'shared_cache.dart';
 
 /// کارتِ فهرست (بدونِ متنِ کامل).
 @immutable
@@ -40,6 +41,7 @@ class CommunityCard {
   final String thumb; // 🖼 لینکِ تصویرِ ویدیو از Worker (فقط لینک؛ دانلود و کش روی گوشی)
   final int? ytViews; // 📺 آمارِ یوتیوب که Worker برای همه کش کرده (فوری؛ بدونِ درخواستِ جدا)
   final int? ytLikes;
+  final int updated; // نسخه‌ی محتوا (زمانِ آخرین ویرایش) برای کشِ گوشی
 
   const CommunityCard({
     required this.id,
@@ -66,6 +68,7 @@ class CommunityCard {
     this.thumb = '',
     this.ytViews,
     this.ytLikes,
+    this.updated = 0,
   });
 
   bool get isPublic => visibility == 'public';
@@ -96,6 +99,7 @@ class CommunityCard {
         thumb: (j['thumb'] ?? '').toString(),
         ytViews: (j['yt_views'] as num?)?.toInt(),
         ytLikes: (j['yt_likes'] as num?)?.toInt(),
+        updated: (j['updated'] as num?)?.toInt() ?? 0,
       );
 
   /// برای کشِ محلی (کلیدها همان کلیدهای [fromJson] هستند).
@@ -124,6 +128,7 @@ class CommunityCard {
         if (thumb.isNotEmpty) 'thumb': thumb,
         if (ytViews != null) 'yt_views': ytViews,
         if (ytLikes != null) 'yt_likes': ytLikes,
+        if (updated > 0) 'updated': updated,
       };
 }
 
@@ -306,7 +311,7 @@ class CommunityApi {
           // تغییرِ محتوا → کشِ همان مورد (اگر id معلوم نباشد همه) باطل شود
           if (path != '/report' && path != '/admin_order') {
             final changed = (body?['id'] ?? map['id'] ?? '').toString();
-            await _dropItems(changed);
+            await SharedContentCache.drop(changed);
           }
           mutations++;
           _gets.clear(); // پاسخ‌های درحالِ‌راهِ قبل از نوشتن دیگر مبنا نیستند
@@ -495,25 +500,18 @@ class CommunityApi {
         : <CommunityCard>[]);
   }
 
-  // ⚡ متنِ کاملِ هر مورد: اول از سرور (تا ویرایشِ مدیر فوراً دیده شود)؛ کشِ گوشی فقط برای آفلاین/شبکه‌ی ضعیف.
-  static const String _kItemPref = 'zflut-comm-item-v1:';
-  static const String _kItemKeys = 'zflut-comm-item-keys-v1';
-  static const int _kItemKeep = 200;
-  static const int _kItemMaxChars = 200000;
+  // ⚡ متنِ کاملِ هر مورد روی گوشی (gzip) کش می‌شود. اگر نسخه‌ی کش با [known.updated] یکی باشد
+  // بدونِ هیچ درخواستی نشان داده می‌شود؛ ویرایشِ مدیر نسخه را عوض می‌کند و دوباره دریافت می‌شود.
+  static Future<CommunityResult<CommunityItem>> item(String id,
+      {bool requireServer = false, CommunityCard? known, bool prefetch = false}) async {
+    final key = '$_uid:$id';
+    final hit = await SharedContentCache.get(key);
+    final cached = hit == null ? null : _parseItem(hit.item);
+    if (!requireServer && hit != null && known != null && known.updated > 0 && hit.rev == known.updated) {
+      return CommunityResult.ok(CommunityItem(known, cached!.body));
+    }
 
-  static Future<CommunityResult<CommunityItem>> item(String id, {bool requireServer = false}) async {
-    final key = '$_kItemPref$_uid:$id';
-    CommunityItem? cached;
-    try {
-      final p = await SharedPreferences.getInstance();
-      final raw = p.getString(key);
-      if (raw != null) {
-        final v = jsonDecode(raw) as Map<String, dynamic>;
-        cached = _parseItem(Map<String, dynamic>.from(v['i'] as Map));
-      }
-    } catch (_) {}
-
-    var req = _call('GET', '/item', query: {'id': id});
+    var req = _call('GET', '/item', query: {'id': id, if (prefetch) 'prefetch': '1'});
     if (cached != null && !requireServer) {
       req = req.timeout(const Duration(seconds: 6),
           onTimeout: () => const CommunityResult<Map<String, dynamic>>.fail('network'));
@@ -521,7 +519,7 @@ class CommunityApi {
     final r = await req;
     if (!r.ok) {
       if (r.error == 'not_found') {
-        await _dropItems(id); // حذف/مخفی شده → نسخه‌ی قدیمی نشان داده نشود
+        await SharedContentCache.drop(id); // حذف/مخفی شده → نسخه‌ی قدیمی نشان داده نشود
       } else if (cached != null && !requireServer) {
         return CommunityResult.ok(cached);
       }
@@ -530,32 +528,25 @@ class CommunityApi {
     final it = r.data!['item'];
     if (it is! Map) return const CommunityResult.fail('bad_response');
     final m = Map<String, dynamic>.from(it);
-    await _storeItem(key, m);
+    await SharedContentCache.put(key, (m['updated'] as num?)?.toInt() ?? 0, m);
     return CommunityResult.ok(_parseItem(m));
   }
 
-  static Future<void> _storeItem(String key, Map<String, dynamic> m) async {
-    try {
-      final raw = jsonEncode({'i': m});
-      if (raw.length > _kItemMaxChars) return;
-      final p = await SharedPreferences.getInstance();
-      final keys = (p.getStringList(_kItemKeys) ?? <String>[]).where((k) => k != key).toList()..add(key);
-      while (keys.length > _kItemKeep) {
-        await p.remove(keys.removeAt(0));
-      }
-      await p.setString(key, raw);
-      await p.setStringList(_kItemKeys, keys);
-    } catch (_) {}
-  }
+  static bool _prefetching = false;
 
-  /// حذفِ کشِ یک مورد؛ با id خالی همه‌ی موردها.
-  static Future<void> _dropItems(String id) async {
+  /// دریافتِ بی‌صدای محتوای «پیشنهاد برای شما» (هر نسخه فقط یک‌بار؛ بازدید حساب نمی‌شود).
+  static Future<void> prefetchItems(List<CommunityCard> cards) async {
+    if (_prefetching) return;
+    _prefetching = true;
     try {
-      final p = await SharedPreferences.getInstance();
-      for (final k in p.getStringList(_kItemKeys) ?? <String>[]) {
-        if (id.isEmpty || k.endsWith(':$id')) await p.remove(k);
+      for (final c in cards) {
+        if (c.updated <= 0) continue; // Workerِ قدیمی
+        final r = await item(c.id, known: c, prefetch: true);
+        if (r.error == 'network') break;
       }
-    } catch (_) {}
+    } finally {
+      _prefetching = false;
+    }
   }
 
   static CommunityItem _parseItem(Map<String, dynamic> m) {

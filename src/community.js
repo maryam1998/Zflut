@@ -199,6 +199,7 @@ function card(r, me, admin) {
     ...(r.kind === "youtube" && ytIdOf(ytCardUrl(r.body)) ? { thumb: "https://i.ytimg.com/vi/" + ytIdOf(ytCardUrl(r.body)) + "/mqdefault.jpg" } : {}),
     ...(r.kind === "youtube" && r.yt_views != null ? { yt_views: r.yt_views } : {}),
     ...(r.kind === "youtube" && r.yt_likes != null ? { yt_likes: r.yt_likes } : {}),
+    ...(r.updated ? { updated: r.updated } : {}), // نسخه‌ی محتوا برای کشِ گوشی
     id: r.id, kind: r.kind, title: r.title, lang: r.lang || "", level: r.level || "", category: r.category || "",
     // 🕶 ویدیوها بدونِ نامِ منتشرکننده نمایش داده می‌شوند
     author: r.kind === "youtube" ? "" : (r.author || ""), saves: r.saves | 0, views: r.views | 0, created: r.created,
@@ -501,7 +502,7 @@ export async function handleCommunity(request, env, url, cors) {
       }
       const sqlLimit = limit + 1 + (excl ? 3 : 0); // حاشیه برای ردیف‌هایی که مالِ خودِ کاربرند
       const sql =
-        `SELECT id, owner, client_id, kind, title, substr(body,1,2000) AS body, ${Q_COL}, lang, level, category, author, visibility, status, saves, views, created, pinned, admin_hidden, home_rank, audience ` +
+        `SELECT id, owner, client_id, kind, title, substr(body,1,2000) AS body, ${Q_COL}, lang, level, category, author, visibility, status, saves, views, created, updated, pinned, admin_hidden, home_rank, audience ` +
         `FROM community_items WHERE ${where.join(" AND ")} ORDER BY ${order} LIMIT ? OFFSET ?`;
       const fetchRows = async () => {
         const { results } = await env.TR_DB.prepare(sql).bind(...args, sqlLimit, offset).all();
@@ -519,7 +520,7 @@ export async function handleCommunity(request, env, url, cors) {
 
     if (request.method === "GET" && path === "mine") {
       const { results } = await env.TR_DB.prepare(
-        `SELECT id, owner, client_id, kind, title, substr(body,1,2000) AS body, ${Q_COL}, lang, level, category, author, visibility, status, saves, views, created, pinned, admin_hidden, home_rank, audience ` +
+        `SELECT id, owner, client_id, kind, title, substr(body,1,2000) AS body, ${Q_COL}, lang, level, category, author, visibility, status, saves, views, created, updated, pinned, admin_hidden, home_rank, audience ` +
         "FROM community_items WHERE owner = ? ORDER BY updated DESC LIMIT 300"
       ).bind(me).all();
       return jr({ items: (results || []).map((r) => card(r, me, admin)) }, 200, cors);
@@ -535,7 +536,8 @@ export async function handleCommunity(request, env, url, cors) {
         if (!okFor) return jr({ error: "not found", code: "not_found" }, 404, cors);
       }
       if (!visible) return jr({ error: "not found", code: "not_found" }, 404, cors);
-      if (r.owner !== me) {
+      // پیش‌دریافت برای کشِ گوشی بازدید حساب نمی‌شود
+      if (r.owner !== me && url.searchParams.get("prefetch") !== "1") {
         await env.TR_DB.prepare("UPDATE community_items SET views = views + 1 WHERE id = ?").bind(id).run();
       }
       let body = {};

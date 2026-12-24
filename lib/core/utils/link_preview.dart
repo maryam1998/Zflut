@@ -123,7 +123,7 @@ Future<Uint8List?> _loadOne(String imgUrl) async {
   File? f;
   if (!kIsWeb) {
     try {
-      _imgDir ??= Directory('${(await getTemporaryDirectory()).path}/thumbs');
+      _imgDir ??= Directory('${(await getApplicationSupportDirectory()).path}/thumbs');
       if (!await _imgDir!.exists()) await _imgDir!.create(recursive: true);
       f = File('${_imgDir!.path}/${_fnv(imgUrl)}.img');
       if (await f.exists()) {

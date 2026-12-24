@@ -666,6 +666,9 @@ Future<void> _suggFetch(List<String> langs, String key) async {
       _suggMem[key] = allOk ? cur.copyWith(ts: DateTime.now().millisecondsSinceEpoch) : cur;
       _suggSavePrefs();
       _suggTick.value++;
+      // 📥 متن و ترجمه‌ها و لینک‌ها از قبل روی گوشی کش شوند
+      final s = _suggMem[key]!;
+      unawaited(CommunityApi.prefetchItems([...s.videos, ...s.stories, ...s.grammar]));
     }
     if (allOk) {
       _suggMutAt[key] = _suggStartMut[key] ?? CommunityApi.mutations;
@@ -1358,7 +1361,7 @@ class _SuggSaveButtonState extends ConsumerState<_SuggSaveButton> {
     final failed = ct(context, 'ذخیره نشد؛ اینترنت را بررسی کن.', 'Could not save. Check your connection.');
     void say(String m) => messenger?.showSnackBar(SnackBar(content: Text(m)));
     setState(() => _busy = true);
-    final r = await CommunityApi.item(card.id);
+    final r = await CommunityApi.item(card.id, known: card);
     if (mounted) setState(() => _busy = false);
     final item = r.data;
     if (item == null) {
