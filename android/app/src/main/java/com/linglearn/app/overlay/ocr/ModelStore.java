@@ -61,8 +61,17 @@ public final class ModelStore {
         }
     }
 
+    /** در اپ، انتقالِ فایل با مدیرِ مرکزیِ دانلود است (این کلاس برای تست‌ها بدونِ اندروید هم کار می‌کند). */
+    public interface Fetcher {
+        /** target فقط وقتی ساخته شود که SHA-256 درست باشد */
+        void fetch(String[] urls, File target, String sha256, Progress progress) throws IOException;
+    }
+
     private final File dir;
     private final String base;
+    private Fetcher fetcher;
+
+    public void setFetcher(Fetcher f) { fetcher = f; }
 
     /** base = نشانیِ Release (خالی = فقط پشتیبان). */
     public ModelStore(File dir, String base) { this.dir = dir; this.base = base == null ? "" : base; }
@@ -84,6 +93,11 @@ public final class ModelStore {
             if (!base.isEmpty()) urls.add(base + s.name);
             if (!s.fallback.isEmpty()) urls.add(s.fallback);
             final int idx = i, n = g.files.length;
+            if (fetcher != null) {
+                fetcher.fetch(urls.toArray(new String[0]), file(s), s.sha256,
+                        pc -> { if (progress != null) progress.on((idx * 100 + pc) / n); });
+                continue;
+            }
             IOException last = new IOException("no url");
             boolean done = false;
             for (String u : urls) {

@@ -17,6 +17,7 @@ import com.linglearn.app.overlay.ocr.ModelStore;
 import com.linglearn.app.overlay.ocr.OcrCore;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
@@ -48,6 +49,19 @@ final class PaddleOcr {
     PaddleOcr(Context c) {
         ctx = c.getApplicationContext();
         store = new ModelStore(new File(ctx.getFilesDir(), "ocr-models"), BuildConfig.OCR_MODEL_BASE);
+        // 📥 دانلود از مسیرِ مرکزی (همان .part و همان بررسیِ SHA-256)
+        store.setFetcher((urls, target, sha, progress) ->
+                ModelDownloadManager.fetchFile(urls, target, new ModelDownloadManager.Transfer() {
+                    @Override public void checkCancelled() {}
+                    @Override public void onBytes(long done, long total) {
+                        if (total > 0) progress.on((int) Math.min(99, done * 100 / total));
+                    }
+                    @Override public void verify(File part) throws IOException {
+                        if (!sha.equalsIgnoreCase(ModelDownloadManager.sha256(part))) {
+                            throw new IOException("SHA-256 mismatch: " + target.getName());
+                        }
+                    }
+                }));
     }
 
     /** مدلِ این زبان همین حالا در حالِ دانلود است. */

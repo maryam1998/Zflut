@@ -50,6 +50,8 @@ final class ModelDownloadManager {
         void onBytes(long done, long total);
         /** کمتر از این = فایلِ خراب (۰ = بررسی نمی‌شود) */
         default long minBytes() { return 0; }
+        /** بررسیِ فایلِ کامل‌شده قبل از نهایی شدن؛ خطا = فایل دور ریخته می‌شود و لینکِ بعدی امتحان می‌شود */
+        default void verify(File part) throws IOException {}
     }
 
     private static final Transfer SILENT = new Transfer() {
@@ -225,6 +227,12 @@ final class ModelDownloadManager {
                 part.delete();
                 throw new IOException("model file too small");
             }
+            try {
+                t.verify(part);
+            } catch (IOException ex) {
+                part.delete();
+                throw ex;
+            }
         }
         if (target.exists()) target.delete();
         if (!part.renameTo(target)) throw new IOException("rename failed: " + target.getName());
@@ -255,7 +263,7 @@ final class ModelDownloadManager {
         if (!wanted.isEmpty()) throw new IOException("model files missing in archive: " + wanted);
     }
 
-    private static String sha256(File f) throws IOException {
+    static String sha256(File f) throws IOException {
         try (InputStream in = new FileInputStream(f)) {
             MessageDigest d = MessageDigest.getInstance("SHA-256");
             byte[] buf = new byte[64 * 1024];
