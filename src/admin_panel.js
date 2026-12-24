@@ -65,7 +65,8 @@ svg text{fill:var(--mut);font-size:10px}
 .xs{overflow-x:auto}
 .wide{width:100%;max-width:520px}
 .cfb{display:block;width:100%;height:14px;margin:10px 0 2px;border-radius:6px}.cfs{color:var(--mut);font-size:12.5px;margin:4px 0 6px}.cfm{margin-bottom:12px}
-.ad{margin-bottom:12px}.ad h3 .pill{font-weight:500}.ad p{margin:6px 0;overflow-wrap:anywhere}.ad .mut{color:var(--mut);font-size:13px}.ad input[type=checkbox]{width:auto}.ad.wide{max-width:560px}.adsep{margin-top:24px}
+.ad{margin-bottom:12px}.ad h3 .pill{font-weight:500}.ad p{margin:6px 0;overflow-wrap:anywhere}.ad .mut{color:var(--mut);font-size:13px}.ad input[type=checkbox]{width:auto}.ad.wide{max-width:560px}.mk a.btn{display:inline-block;text-decoration:none}.mk p{overflow-wrap:anywhere}
+.adsep{margin-top:24px}
 </style>
 </head>
 <body>
@@ -92,6 +93,9 @@ svg text{fill:var(--mut);font-size:10px}
     <a data-v="supa">مصرف Supabase</a>
     <a data-v="cf">مصرف Cloudflare</a>
     <a data-v="img">تصویرسازهای AI</a>
+    <a data-v="mk_bazaar" class="mk-nav hide">بازار</a>
+    <a data-v="mk_myket" class="mk-nav hide">مایکت</a>
+    <a data-v="mk_play" class="mk-nav hide">Google Play</a>
     <a data-v="aisec">سرویس هر بخش</a>
     <a data-v="aicfg">مدل‌ها و زنجیره‌ها</a>
     <a data-v="pop">رتبه‌بندی محبوبیت</a>
@@ -274,7 +278,7 @@ function popDetail(d){
   h+='<table style="margin-top:10px"><tr><th>پرکاربرترین کاربران</th><th>استفاده</th></tr>'+(d.top_users.map(function(u){return '<tr><td dir="ltr">'+esc(u.email||String(u.user_id).slice(0,8))+'</td><td class="num">'+n(u.uses)+'</td></tr>'}).join("")||'<tr><td colspan="2" class="empty">—</td></tr>')+'</table></div>';
   return h+'</div></div>';
 }
-var TITLES={aisec:"سرویس هر بخش",dash:"داشبورد",ai:"گزارش مصرف هوش مصنوعی",pop:"رتبه‌بندی محبوبیت امکانات",users:"کاربران",pay:"پرداخت‌ها، اشتراک‌ها و اعتبارها",stories:"داستان‌ها",shared:"محتوای اشتراکی کاربران",words:"آمار لغات",convs:"آمار مکالمات",fin:"گزارش‌های مالی",aicfg:"مدل‌ها و زنجیره‌ها",subman:"مدیریت اشتراک",promo:"تبلیغات",limits:"سقف‌های مصرف",cf:"مصرف Cloudflare",supa:"مصرف Supabase",img:"تصویرسازهای AI"};
+var TITLES={mk_bazaar:"مارکت بازار",mk_myket:"مارکت مایکت",mk_play:"Google Play",aisec:"سرویس هر بخش",dash:"داشبورد",ai:"گزارش مصرف هوش مصنوعی",pop:"رتبه‌بندی محبوبیت امکانات",users:"کاربران",pay:"پرداخت‌ها، اشتراک‌ها و اعتبارها",stories:"داستان‌ها",shared:"محتوای اشتراکی کاربران",words:"آمار لغات",convs:"آمار مکالمات",fin:"گزارش‌های مالی",aicfg:"مدل‌ها و زنجیره‌ها",subman:"مدیریت اشتراک",promo:"تبلیغات",limits:"سقف‌های مصرف",cf:"مصرف Cloudflare",supa:"مصرف Supabase",img:"تصویرسازهای AI"};
 var SOON={};
 
 // ── مرحله ۲: کاربران و پرداخت‌ها
@@ -752,6 +756,7 @@ function load(){
   else if(cur==="promo")p=Promise.all([api("ads"),api("promo")]).then(adsView);
   else if(cur==="limits")p=api("ai-config").then(limView);
   else if(cur==="supa"){p=api("supabase",{refresh:supaRefresh?1:""}).then(supaView);supaRefresh=false}
+  else if(cur.indexOf("mk_")===0)p=api("markets",{market:cur.slice(3)}).then(mkView);
   else if(cur==="aisec")p=api("ai-config").then(secView);
   else if(cur==="aicfg")p=api("ai-config").then(cfgView);
   else if(cur==="cf"){p=api("cf-usage",{refresh:cfForce?1:""}).then(cfView);cfForce=false}
@@ -799,10 +804,51 @@ $("#nav").addEventListener("click",function(e){var a=e.target.closest("a[data-v]
 $("#mb").addEventListener("click",function(){$("#nav").classList.toggle("open")});
 $("#out").addEventListener("click",function(){fetch("/admin/api/logout",{method:"POST",headers:{"X-Admin-Req":"1"},credentials:"same-origin"}).then(showLogin)});
 
+// ── مدیریت مارکت‌ها (مرحله ۱: فقط ثبت دستی و نمایش)
+var mkData=null;
+var MK_ERR={bad_name:"نام برنامه لازم است",bad_package:"نام بسته درست نیست (مثل com.example.app)",duplicate:"این نام بسته قبلاً ثبت شده",bad_link:"لینک باید https و متعلق به پنل همین مارکت باشد",not_found:"برنامه پیدا نشد"};
+function mkInput(id,label,val,ltr){return '<label for="'+id+'">'+label+'</label><input id="'+id+'" value="'+esc(val)+'"'+(ltr?' dir="ltr"':'')+'>'}
+function mkView(d){
+  mkData=d;var c=d.connection;
+  var h='<div class="note">وضعیت اتصال: <span class="pill bad">متصل نیست</span> — اطلاعات دستی ثبت می‌شود و چیزی به مارکت ارسال یا از آن دریافت نمی‌شود.'+
+    (c.iap_configured===null?'':'<br>کلید تأیید پرداخت درون‌برنامه‌ای: '+(c.iap_configured?'تنظیم شده':'تنظیم نشده')+' (اتصال آن آزمایش نشده است).')+'</div>';
+  h+=d.apps.map(function(a){
+    var k=a.id;
+    return '<div class="card ad mk"><h3>'+esc(a.name)+'</h3><p class="mut" dir="ltr">'+esc(a.package)+'</p>'+
+      '<p>نسخه منتشرشده: <b dir="ltr">'+esc(a.live_version||"ثبت نشده")+'</b><br>نسخه در حال بررسی: <b dir="ltr">'+esc(a.review_version||"ثبت نشده")+'</b></p>'+
+      '<p class="mut">آخرین ثبت: '+iso(a.updated)+'</p>'+
+      '<a class="btn sec sm" target="_blank" rel="noopener noreferrer" href="'+esc(a.panel_url||d.default_panel)+'">ورود به پنل مارکت ↗</a>'+
+      '<details><summary>ویرایش</summary>'+
+      mkInput("mk_l_"+k,"نسخه منتشرشده",a.live_version,true)+mkInput("mk_r_"+k,"نسخه در حال بررسی",a.review_version,true)+
+      mkInput("mk_u_"+k,"لینک پنل این برنامه (خالی = صفحه اصلی پنل)",a.panel_url,true)+
+      '<p><button class="btn sm" data-mk="listing" data-id="'+k+'">ذخیره اطلاعات مارکت</button></p>'+
+      mkInput("mk_n_"+k,"نام برنامه (در هر سه مارکت)",a.name)+mkInput("mk_p_"+k,"نام بسته (در هر سه مارکت)",a.package,true)+
+      '<p><button class="btn sec sm" data-mk="edit" data-id="'+k+'">ذخیره مشخصات</button> <button class="btn sec sm" data-mk="delete" data-id="'+k+'">حذف از پنل</button></p></details></div>';
+  }).join("")||'<div class="empty">هنوز برنامه‌ای ثبت نشده است</div>';
+  return h+'<div class="card ad wide"><h3>ثبت دستی برنامه</h3>'+mkInput("mk_n_new","نام برنامه","")+mkInput("mk_p_new","نام بسته","",true)+
+    '<p><button class="btn sm" data-mk="add">ثبت برنامه</button></p></div>';
+}
+$("#view").addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("[data-mk]");if(!b||cur.indexOf("mk_")!==0)return;
+  var act=b.dataset.mk,id=b.dataset.id||"new";
+  var val=function(k){var el=$("#mk_"+k+"_"+id);return el?el.value:""};
+  if(act==="delete"&&!confirm("این برنامه از هر سه تب پنل حذف شود؟ در خود مارکت‌ها تغییری ایجاد نمی‌شود."))return;
+  var body={action:act,id:b.dataset.id};
+  if(act==="listing"){body.market=mkData.market;body.live_version=val("l");body.review_version=val("r");body.panel_url=val("u")}
+  if(act==="add"||act==="edit"){body.name=val("n");body.package=val("p")}
+  b.disabled=true;
+  fetch("/admin/api/markets",{method:"POST",headers:{"Content-Type":"application/json","X-Admin-Req":"1"},credentials:"same-origin",body:JSON.stringify(body)})
+  .then(function(r){if(r.status===401){showLogin();return}return r.json().then(function(j){
+    if(j.ok)return load();b.disabled=false;alert(MK_ERR[j.error]||"ذخیره نشد")})})
+  .catch(function(){b.disabled=false;alert("ارتباط برقرار نشد")});
+});
 function showLogin(){$("#app").classList.add("hide");$("#login").classList.remove("hide");$("#pw").value=""}
 function showApp(me){
   $("#login").classList.add("hide");$("#app").classList.remove("hide");$("#who").textContent=me.email;
-  var v=(location.hash||"").slice(1);setView(TITLES[v]||SOON[v]?v:"dash");
+  var v=(location.hash||"").slice(1);
+  document.querySelectorAll(".mk-nav").forEach(function(a){a.classList.toggle("hide",!me.markets)});
+  if(!me.markets&&v.indexOf("mk_")===0)v="dash";
+  setView(TITLES[v]||SOON[v]?v:"dash");
 }
 function doLogin(){
   var b=$("#go");b.disabled=true;$("#lerr").textContent="";
