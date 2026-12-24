@@ -989,7 +989,7 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
       final md = (b['markdown'] ?? '').toString();
       final word = (b['word'] ?? '').toString();
       // قالب: جمله ← ترجمه (داخلِ کادر) ← پرسش ← پاسخ
-      final sentenceNote = isGrammarSentenceNote(md) && word.trim().isNotEmpty;
+      final sentenceNote = isGrammarSentenceNote(md);
       return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         if (!sentenceNote && (b['sentence'] ?? '').toString().trim().isNotEmpty)
           Padding(
@@ -1005,8 +1005,10 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
           Text('💬 ${(t['question'] ?? '').toString()}',
               textDirection: autoDir((t['question'] ?? '').toString()),
               style: TextStyle(color: c.ink, fontSize: 14, height: 1.6, fontWeight: FontWeight.w700)),
-          const SizedBox(height: 4),
-          _aiBox(c, (t['answer'] ?? '').toString()),
+          if ((t['answer'] ?? '').toString().trim().isNotEmpty) ...[
+            const SizedBox(height: 4),
+            _aiBox(c, (t['answer'] ?? '').toString()),
+          ],
         ],
       ]);
     }

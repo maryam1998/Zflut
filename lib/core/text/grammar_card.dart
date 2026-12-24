@@ -1,9 +1,15 @@
 // 📚 قالبِ نمایشِ گرامر در «پیشنهاد برای شما»: جمله ← ترجمه ← پرسش
 // یادداشت‌های ساخته‌شده از متن با «## 🧩 …» شروع می‌شوند.
 
+// فاصله و نشانه‌های نامرئیِ جهت (RLM/LRM/BOM…) و # و * پیش از 🧩
+final RegExp _leadJunk = RegExp(r'^[\s#*\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]+');
+final RegExp _bullet = RegExp(r'^[-*•]\s*([A-Z]{2,3}(?:-[A-Z]{2,4})?)\s*:\s*(.*)$');
+final RegExp _labelLine = RegExp(r'^\*\*[^*]+[:：]\*\*\s*(.*)$');
+final RegExp _meaningLine = RegExp(r'^\*\*\s*🔹[^*]*\*\*\s*(.*)$');
+
 /// آیا این متن (markdown یا پیش‌نمایش) از قالبِ «🧩 جمله + ترجمه» است؟
 bool isGrammarSentenceNote(String s) =>
-    s.trimLeft().replaceFirst(RegExp(r'^#+\s*'), '').startsWith('🧩');
+    s.replaceFirst(_leadJunk, '').startsWith('🧩');
 
 final RegExp _langCode = RegExp(r'(?<![A-Za-z])([A-Z]{2,3}(?:-[A-Z]{2,4})?):\s*');
 
@@ -17,26 +23,86 @@ String grammarPreviewTranslation(String preview, String native) {
   return preview.substring(all[i].end, end).split('💬').first.trim();
 }
 
-/// متنِ کادرِ صفحه‌ی باز: سرتیترِ 🧩 و خطِ تکراریِ «جمله:» حذف می‌شود و جمله فقط یک‌بار، بالای ترجمه می‌آید.
+/// سه بخشِ یادداشت: جمله، ترجمه‌ی زبانِ مادری، و متنِ اضافه (اگر مدیر چیزی افزوده باشد).
+({String sentence, String translation, String extra}) grammarNoteParts(
+    String markdown, String word, String native) {
+  final lines = markdown.replaceFirst(_leadJunk, '').split('\n');
+  var sentence = lines.first.replaceFirst('🧩', '').replaceAll('**', '').trim();
+  if (sentence.isEmpty) sentence = word.trim();
+  var translation = '';
+  var meaning = '';
+  var sentenceDropped = false;
+  final extra = <String>[];
+  for (final raw in lines.skip(1)) {
+    final l = raw.trim();
+    final b = _bullet.firstMatch(l);
+    if (b != null) {
+      // ترجمه‌ی زبان‌های دیگر نمایش داده نمی‌شود
+      if (b[1] == native.toUpperCase()) translation = b[2]!.trim();
+      continue;
+    }
+    final m = _meaningLine.firstMatch(l);
+    if (m != null) {
+      meaning = m[1]!.trim();
+      continue;
+    }
+    final label = _labelLine.firstMatch(l);
+    if (label != null) {
+      if (label[1]!.trim().isEmpty) continue; // سرتیترِ «ترجمه:»
+      if (!sentenceDropped) {
+        sentenceDropped = true; // خطِ تکراریِ «جمله: …»
+        continue;
+      }
+    }
+    extra.add(raw);
+  }
+  return (
+    sentence: sentence,
+    translation: translation.isNotEmpty ? translation : meaning,
+    extra: extra.join('\n').trim(),
+  );
+}
+
+/// متنِ کادر: فقط جمله ← ترجمه‌ی زبانِ مادری. (پرسش‌ها زیرِ کادر می‌آیند.)
 String grammarSentenceBox(String markdown, String word, String native) {
-  if (!isGrammarSentenceNote(markdown) || word.trim().isEmpty) return markdown;
-  final lines = markdown.trim().split('\n').skip(1).toList();
-  while (lines.isNotEmpty && lines.first.trim().isEmpty) {
-    lines.removeAt(0);
+  if (!isGrammarSentenceNote(markdown)) return markdown;
+  final p = grammarNoteParts(markdown, word, native);
+  return [
+    if (p.sentence.isNotEmpty) '**${p.sentence}**',
+    if (p.translation.isNotEmpty) p.translation,
+    if (p.extra.isNotEmpty) p.extra,
+  ].join('\n\n');
+}
+
+/// 👑 ویرایشِ مدیر → markdown. مقدارِ null یعنی «دست نزن»؛ ترجمه‌ی زبان‌های دیگر حفظ می‌شود.
+String grammarEditedMarkdown(String markdown,
+    {String? sentence, String? translation, required String native}) {
+  String oneLine(String s) => s.replaceAll(RegExp(r'\s*\n\s*'), ' ').trim();
+  final code = native.toUpperCase();
+  var lines = markdown.split('\n');
+  if (sentence != null && isGrammarSentenceNote(markdown)) {
+    final i = lines.indexWhere((l) => l.contains('🧩'));
+    if (i >= 0) lines[i] = '## 🧩 ${oneLine(sentence)}';
   }
-  if (lines.isNotEmpty && RegExp(r'^\*\*[^*]+:\*\*').hasMatch(lines.first.trim())) {
-    lines.removeAt(0);
+  if (translation != null) {
+    final t = oneLine(translation);
+    final own = lines.indexWhere((l) => _bullet.firstMatch(l.trim())?[1] == code);
+    final last = lines.lastIndexWhere((l) => _bullet.hasMatch(l.trim()));
+    final out = <String>[];
+    for (var i = 0; i < lines.length; i++) {
+      if (i == own) {
+        if (t.isNotEmpty) out.add('- $code: $t');
+      } else if (!_meaningLine.hasMatch(lines[i].trim())) {
+        // خطِ «🔹 معنی» جای خود را به ترجمه‌ی کددار می‌دهد
+        out.add(lines[i]);
+      }
+    }
+    if (own < 0 && last < 0 && t.isNotEmpty) out.add('\n**ترجمه:**\n- $code: $t');
+    lines = out;
+    if (own < 0 && last >= 0 && t.isNotEmpty) {
+      final at = lines.lastIndexWhere((l) => _bullet.hasMatch(l.trim()));
+      lines.insert(at + 1, '- $code: $t');
+    }
   }
-  // فقط ترجمه‌ی زبانِ مادری می‌ماند
-  final bullet = RegExp(r'^-\s*([A-Z]{2,3}(?:-[A-Z]{2,4})?):');
-  lines.removeWhere((l) {
-    final m = bullet.firstMatch(l.trim());
-    return m != null && m[1] != native.toUpperCase();
-  });
-  // اگر ترجمه‌ای نماند، سرتیترِ «ترجمه:» هم حذف می‌شود
-  if (!lines.any((l) => bullet.hasMatch(l.trim()))) {
-    lines.removeWhere((l) => RegExp(r'^\*\*[^*]+:\*\*$').hasMatch(l.trim()));
-  }
-  final rest = lines.join('\n').trim();
-  return rest.isEmpty ? '**${word.trim()}**' : '**${word.trim()}**\n\n$rest';
+  return lines.join('\n');
 }

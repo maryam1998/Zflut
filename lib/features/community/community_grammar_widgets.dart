@@ -30,7 +30,7 @@ import '../../core/theme/app_theme_colors.dart';
 import '../../core/topic_art/story_cover.dart' show storyArtKey;
 import '../../core/topic_art/topic_art.dart' show TopicArtStore;
 import '../story/story_topic.dart' show storyCardKey;
-import '../tabs/_hope_panel.dart' show autoDir, HopeCard;
+import '../tabs/_hope_panel.dart' show autoDir, HopeCard, MiniMarkdown;
 import '../tabs/grammar_topic.dart' show grammarCardInfo;
 import 'yt_card_bits.dart';
 import 'community_share.dart' show ct, CommunityShare, adminOnlyBadge;
@@ -407,16 +407,28 @@ class _SavedCard extends StatelessWidget {
             ],
             if (open) ...[
               const Divider(height: 18),
-              SelectableText(note.markdown.isEmpty ? '' : note.markdown,
-                  textDirection: autoDir(note.markdown),
-                  style: TextStyle(color: c.ink, fontSize: 13.5, height: 1.8)),
-              // 🌐 ترجمه به زبان‌های انتخابیِ کاربر (مثلِ تبِ گرامر)
-              Consumer(
-                builder: (_, ref, __) => AiAnswerTools(
-                    text: note.markdown,
-                    sourceLang: grammarAnswerLang(
-                        note.markdown, ref.watch(languageSelectionProvider).native)),
-              ),
+              Consumer(builder: (_, ref, __) {
+                final native = ref.watch(languageSelectionProvider).native;
+                final md = grammarSentenceBox(note.markdown, note.word, native);
+                return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  if (isGrammarSentenceNote(note.markdown))
+                    MiniMarkdown(text: md, code: note.langCode)
+                  else
+                    SelectableText(md,
+                        textDirection: autoDir(md),
+                        style: TextStyle(color: c.ink, fontSize: 13.5, height: 1.8)),
+                  // 🌐 ترجمه به زبان‌های انتخابیِ کاربر (مثلِ تبِ گرامر)
+                  AiAnswerTools(text: md, sourceLang: grammarAnswerLang(md, native)),
+                  // ❓ پرسش‌وپاسخ‌ها زیرِ ترجمه
+                  for (final t in note.thread) ...[
+                    const SizedBox(height: 8),
+                    Text('💬 ${t.question}',
+                        textDirection: autoDir(t.question),
+                        style: TextStyle(color: c.ink, fontSize: 13.5, fontWeight: FontWeight.w700)),
+                    if (t.answer.trim().isNotEmpty) MiniMarkdown(text: t.answer, code: note.langCode),
+                  ],
+                ]);
+              }),
             ],
           ],
         ),
@@ -848,43 +860,81 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
     if (!mounted) return;
     final item = got.data;
     if (!got.ok || item == null) return _snack(CommunityShare.errorText(context, got.error));
-    final field = kind == 'grammar' ? 'markdown' : (kind == 'youtube' ? '' : 'text');
+    final grammar = kind == 'grammar';
+    final field = grammar ? 'markdown' : (kind == 'youtube' ? '' : 'text');
+    final md = field.isEmpty ? '' : (item.body[field] ?? '').toString();
+    final native = ref.read(languageSelectionProvider).native;
+    final note = grammar && isGrammarSentenceNote(md);
+    final parts = grammarNoteParts(md, (item.body['word'] ?? '').toString(), native);
+    final oldText = note ? parts.sentence : md;
+    final oldTr = note ? parts.translation : grammarPreviewTranslation(md.replaceAll('\n', ' '), native);
+    final thread = item.body['thread'];
+    // «🧩»: پرسش = اولین پرسشِ رشته؛ پرسشِ مستقیم از AI: خودِ جمله‌ی پرسیده‌شده
+    final oldQ = !grammar
+        ? ''
+        : note
+            ? (thread is List && thread.isNotEmpty && thread.first is Map
+                ? ((thread.first as Map)['question'] ?? '').toString()
+                : '')
+            : (item.body['sentence'] ?? '').toString();
     final title = TextEditingController(text: item.card.title);
-    final text = TextEditingController(text: field.isEmpty ? '' : (item.body[field] ?? '').toString());
+    final text = TextEditingController(text: oldText);
+    final tr = TextEditingController(text: oldTr);
+    final question = TextEditingController(text: oldQ);
     final ok = await showDialog<bool>(
       context: context,
       barrierDismissible: false, // لمسِ بیرون، نوشته‌ها را پاک نکند
-      builder: (ctx) => AlertDialog(
-        title: Text(ct(ctx, 'ویرایش', 'Edit')),
-        content: SizedBox(
-          width: double.maxFinite,
-          child: SingleChildScrollView(
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
-              TextField(
-                controller: title,
-                maxLength: 200,
-                textDirection: autoDir(title.text),
-                decoration: InputDecoration(labelText: ct(ctx, 'عنوان', 'Title')),
-              ),
-              if (field.isNotEmpty)
+      builder: (ctx) {
+        Widget input(TextEditingController ctl, String label, {int min = 1, int max = 4}) => TextField(
+              controller: ctl,
+              minLines: min,
+              maxLines: max,
+              textDirection: autoDir(ctl.text),
+              decoration: InputDecoration(labelText: label),
+            );
+        return AlertDialog(
+          title: Text(ct(ctx, 'ویرایش', 'Edit')),
+          content: SizedBox(
+            width: double.maxFinite,
+            child: SingleChildScrollView(
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
                 TextField(
-                  controller: text,
-                  minLines: 6,
-                  maxLines: 12,
-                  textDirection: autoDir(text.text),
-                  decoration: InputDecoration(labelText: ct(ctx, 'متن', 'Text')),
+                  controller: title,
+                  maxLength: 200,
+                  textDirection: autoDir(title.text),
+                  decoration: InputDecoration(labelText: ct(ctx, 'عنوان', 'Title')),
                 ),
-            ]),
+                if (field.isNotEmpty)
+                  input(text, ct(ctx, 'متن', 'Text'), min: note ? 2 : 6, max: note ? 6 : 12),
+                if (grammar) ...[
+                  input(tr, ct(ctx, 'ترجمه', 'Translation')),
+                  input(question, ct(ctx, 'پرسش', 'Question')),
+                ],
+              ]),
+            ),
           ),
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(ct(ctx, 'انصراف', 'Cancel'))),
-          TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(ct(ctx, 'ذخیره', 'Save'))),
-        ],
-      ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(ct(ctx, 'انصراف', 'Cancel'))),
+            TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(ct(ctx, 'ذخیره', 'Save'))),
+          ],
+        );
+      },
     );
     if (ok != true || !mounted) return;
-    final r = await CommunityApi.adminEdit(it.id, title.text.trim(), field.isEmpty ? null : text.text);
+    var newText = text.text;
+    if (grammar) {
+      final newTr = tr.text.trim() == oldTr.trim() ? null : tr.text;
+      if (note) {
+        final changed = text.text.trim() != oldText.trim() && text.text.trim().isNotEmpty;
+        newText = grammarEditedMarkdown(md,
+            sentence: changed ? text.text : null, translation: newTr, native: native);
+      } else if (newTr != null) {
+        newText = grammarEditedMarkdown(text.text, translation: newTr, native: native);
+      }
+    }
+    final newQ = question.text.trim();
+    final r = await CommunityApi.adminEdit(it.id, title.text.trim(), field.isEmpty ? null : newText,
+        question: grammar && newQ != oldQ.trim() ? newQ : null);
     if (!mounted) return;
     if (!r.ok) return _snack(CommunityShare.errorText(context, r.error));
     _snack(ct(context, 'ذخیره شد ✓', 'Saved ✓'));

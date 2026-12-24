@@ -22,6 +22,7 @@ import '../../core/ai/ai_gateway.dart';
 import '../../core/ai/cutoff_guard.dart';
 import '../../core/theme/app_theme_colors.dart';
 import '../../core/utils/html_entities.dart';
+import '../../core/text/grammar_card.dart';
 import '../../core/widgets/ai_answer_tools.dart';
 import '../../core/widgets/selection_card.dart' show SelectableSyncText;
 import '../../core/constants/app_languages.dart' show CalendarSystem;
@@ -851,7 +852,7 @@ String _noteTitle(BuildContext context, GrammarNote n) {
 }
 
 /// خلاصه‌ی ساده‌ی متن برای کارتِ بسته.
-String _preview(GrammarNote n) {
+String _preview(GrammarNote n, String native) {
   // لغت/جمله‌ای که در عنوانِ کارت آمده دوباره نشان داده نمی‌شود
   String norm(String s) => s
       .replaceAll(RegExp(r'[*_`#"“”«».!?؟…\s]+'), '')
@@ -862,7 +863,7 @@ String _preview(GrammarNote n) {
         : (n.word.trim().isNotEmpty ? n.word : n.sentence)),
   };
   final lines = <String>[];
-  for (final raw in n.markdown.split('\n')) {
+  for (final raw in grammarSentenceBox(n.markdown, n.word, native).split('\n')) {
     final t = raw
         .replaceAll(RegExp(r'\*\*|__|`|^\s*#{1,6}\s*|\|'), ' ')
         .trim();
@@ -1116,7 +1117,12 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
     final selectMode = widget.selectMode;
     final selected = widget.selected;
     final title = _noteTitle(context, note);
-    final preview = open ? '' : _preview(note);
+    final native = ref.watch(languageSelectionProvider).native;
+    final preview = open ? '' : _preview(note, native);
+    // 📚 قالبِ «جمله ← ترجمه‌ی مادری»؛ پرسش‌وپاسخ‌ها زیرِ کادر
+    final boxMd = note.fromUser
+        ? note.markdown
+        : grammarSentenceBox(note.markdown, note.word, native);
 
     return Container(
       padding: const EdgeInsets.all(12),
@@ -1315,13 +1321,13 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
                                 child: MiniMarkdown(
                                     code: _mdLang ?? note.langCode,
                                     text: note.fromUser
-                                        ? note.markdown
-                                        : decodeHtmlEntities(note.markdown))),
+                                        ? boxMd
+                                        : decodeHtmlEntities(boxMd))),
                             AiBubbleActions(
-                                text: note.markdown, sourceLang: _mdLang),
+                                text: boxMd, sourceLang: _mdLang),
                           ],
                         ),
-                        AiAnswerTools(text: note.markdown, sourceLang: _mdLang),
+                        AiAnswerTools(text: boxMd, sourceLang: _mdLang),
                       ],
                     ),
                   ),

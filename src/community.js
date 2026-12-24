@@ -572,6 +572,17 @@ export async function handleCommunity(request, env, url, cors) {
         delete body.translations; // ترجمه‌ی متنِ قبلی دیگر درست نیست
         delete body.score;
       }
+      // پرسشِ گرامر: یادداشتِ «🧩» → اولین پرسشِ رشته؛ پرسشِ مستقیم از AI → خودِ جمله
+      if (r.kind === "grammar" && typeof j.question === "string") {
+        const q = j.question.trim().slice(0, 2000);
+        if (/^[\s#*\u200B-\u200F\u2066-\u2069\uFEFF]*🧩/u.test(String(body.markdown || ""))) {
+          const thread = Array.isArray(body.thread) ? body.thread : [];
+          if (!q) thread.shift();
+          else if (thread[0]) thread[0].question = q;
+          else thread.push({ question: q, answer: "" });
+          body.thread = thread;
+        } else if (q) body.sentence = q;
+      }
       const bodyStr = JSON.stringify(body);
       if (bodyStr.length > (r.kind === "grammar" ? MAX_GRAMMAR_BODY : MAX_BODY)) return jr({ error: "too large", code: "too_large" }, 413, cors);
       await env.TR_DB.prepare("UPDATE community_items SET title = ?, body = ?, updated = ? WHERE id = ?").bind(title, bodyStr, now(), id).run();
