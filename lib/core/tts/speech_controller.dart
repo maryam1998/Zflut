@@ -223,12 +223,19 @@ class SpeechController extends StateNotifier<SpeechState> {
 
   // تعداد تکه‌های پشت‌سرهمی که با هیچ موتوری خوانده نشدند (رد می‌شوند؛ ۳ تا که شد خطا)
   int _failStreak = 0;
+  // تکه‌هایی که یک بار دوباره امتحان شده‌اند
+  final Set<int> _retried = {};
 
   /// این تکه با هیچ موتوری خوانده نشد. به‌جای متوقف‌کردنِ کلِ خوانش (که داستان/ترجمه
   /// «اصلاً نمی‌خواند» به‌نظر می‌رسید) تکه رد می‌شود؛ فقط اگر چند تکه‌ی پشت‌سرهم
   /// شکست خورد یا تکه‌ی آخر بود، خطا نشان داده می‌شود. true = رد شد و ادامه می‌دهیم.
   bool _skipFailedChunk(int idx, int myGen) {
     if (myGen != _generation || _disposed) return true;
+    // پیش از رد کردن، همان جمله یک بار دیگر امتحان شود
+    if (_retried.add(idx)) {
+      unawaited(_playFrom(idx));
+      return true;
+    }
     _failStreak++;
     if (_failStreak < 3 && idx + 1 < _chunks.length) {
       unawaited(_playFrom(idx + 1));
@@ -423,6 +430,7 @@ class SpeechController extends StateNotifier<SpeechState> {
     _chunks = SentenceSplitter.split(text, boundaries: sentenceBoundaries);
     _chunkRepeatsDone.clear();
     _failStreak = 0;
+    _retried.clear();
     _currentKey = newKey;
     _currentCode = code;
     _queue = queue ?? const [];

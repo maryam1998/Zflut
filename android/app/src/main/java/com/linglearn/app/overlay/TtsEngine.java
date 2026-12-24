@@ -1566,6 +1566,7 @@ final class TtsEngine {
                     float lastLevel = -1f;
                     int lastViseme = LipSync.NONE;
                     long lastSent = 0, lastHead = 0, lastMoved = SystemClock.uptimeMillis();
+                    final android.media.AudioTimestamp ats = new android.media.AudioTimestamp();
                     while (!pollStop.get()) {
                         try { Thread.sleep(15); } catch (InterruptedException ie) { return; }
                         if (!playingFlag.get() || pollStop.get()) continue;
@@ -1579,7 +1580,18 @@ final class TtsEngine {
                         final long now = SystemClock.uptimeMillis();
                         if (head < lastHead) head = lastHead + (long) ((now - lastMoved) * sampleRate * rateNow / 1000f);
                         else { lastHead = head; lastMoved = now; }
-                        final long idx = head / vWin;
+                        // head یعنی «به mixer رسید»؛ لب باید با صدایی که واقعاً از بلندگو
+                        // درمی‌آید حرکت کند → تأخیرِ خروجی (مثلاً بلوتوث) از AudioTimestamp کم می‌شود
+                        long heard = head;
+                        try {
+                            if (pTrack.getTimestamp(ats)) {
+                                long presented = ats.framePosition
+                                        + (long) ((System.nanoTime() - ats.nanoTime) * (double) sampleRate * rateNow / 1e9);
+                                long lag = (pTrack.getPlaybackHeadPosition() & 0xFFFFFFFFL) - presented;
+                                if (lag > 0 && lag < sampleRate / 2) heard = Math.max(0, head - lag);
+                            }
+                        } catch (Throwable ignored) {}
+                        final long idx = heard / vWin;
                         boolean voiced = false;
                         float level = 0f;
                         synchronized (vLock) {
@@ -1591,7 +1603,7 @@ final class TtsEngine {
                             for (long w = Math.max(0, idx - 2); w <= idx + 2 && w < vCount[0]; w++) m = Math.max(m, vRms[0][(int) w]);
                             level = (float) Math.min(1.0, m / (vMax[0] * 0.75));
                         }
-                        final int viseme = lip == null || !voiced ? LipSync.NONE : lip.visemeAt(head);
+                        final int viseme = lip == null || !voiced ? LipSync.NONE : lip.visemeAt(heard);
                         if (voiced != last || viseme != lastViseme
                                 || (voiced && now - lastSent >= 40 && Math.abs(level - lastLevel) > 0.05f)) {
                             lastViseme = viseme;

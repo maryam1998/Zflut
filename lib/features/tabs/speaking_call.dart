@@ -3242,7 +3242,13 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     if (mounted && _speakSecond != second) setState(() => _speakSecond = second);
     final done = Completer<void>();
     var started = false;
+    // مهلت روی «بی‌خبری» است نه کلِ متن؛ متنِ بلند وسطِ خواندن قطع نمی‌شود
+    Timer? idle;
     final remove = _ctl.addListener((SpeechState s) {
+      idle?.cancel();
+      idle = Timer(const Duration(seconds: 90), () {
+        if (!done.isCompleted) done.complete();
+      });
       if (s.status == SpeechStatus.playing) started = true;
       if (started && s.status == SpeechStatus.idle && !done.isCompleted) {
         done.complete();
@@ -3269,10 +3275,11 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
         await PersonaVoice.speak(
             _ctl, widget.persona, t, lang ?? widget.langCode);
       }
-      await done.future.timeout(const Duration(seconds: 150), onTimeout: () {});
+      await done.future;
     } catch (_) {
     } finally {
       guard.cancel();
+      idle?.cancel();
       try {
         remove();
       } catch (_) {}
@@ -5580,7 +5587,10 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
       if (_visemeHash(seg + 5) % 5 == 0) tRound = 0.25 * e;
     }
     // بسته شدنِ لب برای p/b/m باید سریع باشد
-    final tau = tOpen > _pmOpen ? 35.0 : (pose != null && pose.$1 == 0 ? 25.0 : 65.0);
+    // آوا از قبل در _visemePose نرم شده؛ نرم‌کردنِ دوباره لب را از صدا عقب می‌انداخت
+    final tau = pose != null
+        ? 12.0
+        : (tOpen > _pmOpen ? 35.0 : 65.0);
     final a = 1 - math.exp(-dt / tau);
     _pmOpen += (tOpen - _pmOpen) * a;
     _pmRound += (tRound - _pmRound) * (1 - math.exp(-dt / 140.0));
