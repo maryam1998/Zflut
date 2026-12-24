@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -507,6 +508,66 @@ const List<_Step> _convSteps = [
   ),
 ];
 
+const List<_Step> _videoIntroSteps = [
+  _Step('vp_video', Icons.videocam_rounded,
+    {'en': 'Video practice', 'fa': 'تمرین ویدیویی'},
+    {'en': 'Practise the conversation with an avatar: it speaks, you read your reply aloud.', 'fa': 'مکالمه را با آواتار تمرین می‌کنی: او حرف می‌زند و تو جوابت را بلند می‌خوانی.'}),
+  _Step('vp_avatar', Icons.face_rounded,
+    {'en': 'Change avatar', 'fa': 'تغییر آواتار'},
+    {'en': 'Tap the name or pencil and pick a character.', 'fa': 'روی اسم یا مداد بزن و یک شخصیت انتخاب کن.'}),
+  _Step('vp_upload', Icons.photo_library_outlined,
+    {'en': 'Your own avatar', 'fa': 'آواتار دلخواه خودت'},
+    {'en': 'Tap the name, then «Create Custom AI», then «Pick from gallery» and upload your photo.', 'fa': 'روی اسم بزن، بعد «ایجاد هوش مصنوعی اختصاصی»، بعد «انتخاب از گالری» و عکست را بگذار.'}, null, 'vp_avatar'),
+  _Step('call_mic', Icons.mic_rounded,
+    {'en': 'Microphone', 'fa': 'میکروفون'},
+    {'en': 'Speak your reply. Tap again to stop.', 'fa': 'جوابت را بگو. برای توقف دوباره بزن.'}),
+  _Step('call_back', Icons.arrow_back_ios_new_rounded,
+    {'en': 'Back', 'fa': 'قبلی'},
+    {'en': 'Repeat the previous sentence.', 'fa': 'جمله‌ی قبل را دوباره تمرین کن.'}),
+  _Step('call_next', Icons.arrow_forward_ios_rounded,
+    {'en': 'Next', 'fa': 'بعدی'},
+    {'en': 'Go to the next sentence.', 'fa': 'برو به جمله‌ی بعد.'}),
+  _Step('vp_listen', Icons.headphones_rounded,
+    {'en': 'Listen only', 'fa': 'فقط گوش بده'},
+    {'en': 'Just listen; tap again to practise.', 'fa': 'فقط گوش کن؛ دوباره بزنی به تمرین برمی‌گردی.'}),
+  _Step('vp_cam', Icons.videocam_outlined,
+    {'en': 'Camera', 'fa': 'دوربین'},
+    {'en': 'See yourself. Nothing is recorded.', 'fa': 'خودت را ببین؛ چیزی ضبط نمی‌شود.'}),
+  _Step('vp_swap', Icons.swap_horiz_rounded,
+    {'en': 'Swap roles', 'fa': 'جابه‌جایی نقش‌ها'},
+    {'en': 'Take the other side of the conversation.', 'fa': 'نقش طرف مقابل را تو بگو.'}),
+  _Step('vp_lang', Icons.language_rounded,
+    {'en': 'Language', 'fa': 'زبان'},
+    {'en': 'Change the practice language.', 'fa': 'زبان تمرین را عوض کن.'}),
+  _Step('call_hint', Icons.lightbulb_outline_rounded,
+    {'en': 'Hint', 'fa': 'راهنما'},
+    {'en': 'Not sure what to say? Tap the bulb.', 'fa': 'نمی‌دانی چه بگویی؟ لامپ را بزن.'}),
+  _Step('call_cc', Icons.closed_caption_rounded,
+    {'en': 'Captions', 'fa': 'زیرنویس'},
+    {'en': 'Show or hide the text and translation.', 'fa': 'متن و ترجمه را نشان بده یا پنهان کن.'}),
+  _Step('call_voice', Icons.volume_up_rounded,
+    {'en': 'Voice', 'fa': 'صدا'},
+    {'en': 'Mute or unmute the avatar.', 'fa': 'صدای آواتار را قطع یا وصل کن.'}),
+  _Step('call_type', Icons.keyboard_alt_outlined,
+    {'en': 'Type', 'fa': 'نوشتن'},
+    {'en': 'Type instead of speaking.', 'fa': 'به‌جای گفتن، بنویس.'}),
+  _Step('call_end', Icons.call_end,
+    {'en': 'End', 'fa': 'پایان'},
+    {'en': 'End the call.', 'fa': 'تماس را تمام کن.'}),
+];
+
+const List<_Step> _personaSheetSteps = [
+  _Step('vp_create', Icons.add_photo_alternate_outlined,
+    {'en': 'Make your own', 'fa': 'آواتار خودت را بساز'},
+    {'en': 'Pick a character above, or tap here to make one with your photo.', 'fa': 'یکی از شخصیت‌ها را انتخاب کن، یا برای ساختن آواتار با عکس خودت اینجا را بزن.'}),
+];
+
+const List<_Step> _personaEditorSteps = [
+  _Step('vp_gallery', Icons.photo_library_outlined,
+    {'en': 'Upload your photo', 'fa': 'عکست را آپلود کن'},
+    {'en': 'Pick a clear, front-facing photo, then save.', 'fa': 'یک عکس واضح و روبه‌رو انتخاب کن و بعد ذخیره کن.'}),
+];
+
 const List<_Step> _practiceSteps = [
   _Step(
     'call_practice_line',
@@ -749,6 +810,52 @@ class SpotlightTour extends ConsumerStatefulWidget {
 
   static bool _practiceTourRunning = false;
 
+  /// 🎓 تورهای یک‌باره‌ی تمرینِ ویدیویی ('video' | 'sheet' | 'editor').
+  /// خروجی null = قبلاً دیده شده (onDone صدا زده نمی‌شود)؛ وگرنه تابعِ لغو برای dispose.
+  static VoidCallback? maybeStartVideoTour(BuildContext context, String which,
+      {VoidCallback? onDone}) {
+    if (_practiceTourRunning) return null;
+    final steps = which == 'video'
+        ? _videoIntroSteps
+        : (which == 'sheet' ? _personaSheetSteps : _personaEditorSteps);
+    final key = 'zflut-tour-videopractice-$which-v1';
+    final SharedPreferences prefs;
+    final OverlayState overlay;
+    try {
+      prefs = ProviderScope.containerOf(context, listen: false)
+          .read(sharedPrefsProvider);
+      overlay = Overlay.of(context, rootOverlay: true);
+      if (prefs.getBool(key) ?? false) return null;
+    } catch (_) {
+      return null;
+    }
+    _practiceTourRunning = true;
+    OverlayEntry? entry;
+    var removed = false;
+    void end() {
+      removed = true;
+      _practiceTourRunning = false;
+      if (entry?.mounted ?? false) entry!.remove();
+    }
+
+    entry = OverlayEntry(
+        builder: (_) => _CardTourOverlay(
+            steps: steps,
+            reveal: true,
+            onClose: (seen) {
+              if (removed) return;
+              if (seen) prefs.setBool(key, true);
+              end();
+              onDone?.call();
+            }));
+    Future<void>.delayed(const Duration(milliseconds: 700), () {
+      if (!removed) overlay.insert(entry!);
+    });
+    return () {
+      if (!removed) end();
+    };
+  }
+
   /// 🎯 تورِ «جمله‌ی راهنما را بلند بخوان» در تماسِ تصویری: فقط بارِ اول (force=true → همیشه).
   static void maybeStartPracticeTour(BuildContext context, {bool force = false}) {
     if (_practiceTourRunning) return;
@@ -785,7 +892,13 @@ class SpotlightTour extends ConsumerStatefulWidget {
     }
 
     entry = OverlayEntry(
-        builder: (_) => _CardTourOverlay(onClose: close, steps: _practiceSteps));
+        builder: (_) => _CardTourOverlay(
+            onClose: close,
+            steps: (ctn.read(sharedPrefsProvider).getBool(
+                        'zflut-tour-videopractice-video-v1') ??
+                    false)
+                ? _practiceSteps.sublist(0, 3)
+                : _practiceSteps));
     Future<void>.delayed(const Duration(milliseconds: 700), () {
       if (removed) return;
       try {
@@ -1601,7 +1714,9 @@ Rect? _rectForId(String id, Size size) {
 class _CardTourOverlay extends ConsumerStatefulWidget {
   final void Function(bool markSeen) onClose;
   final List<_Step> steps;
-  const _CardTourOverlay({required this.onClose, this.steps = _popupSteps});
+  final bool reveal; // هدفِ بیرون از صفحه اول به دید آورده شود
+  const _CardTourOverlay(
+      {required this.onClose, this.steps = _popupSteps, this.reveal = false});
 
   @override
   ConsumerState<_CardTourOverlay> createState() => _CardTourOverlayState();
@@ -1614,6 +1729,21 @@ class _CardTourOverlayState extends ConsumerState<_CardTourOverlay>
     ..repeat();
   int _i = -1;
   bool _closed = false;
+  int _retry = 0;
+
+  bool _has(_Step s, Size size) => widget.reveal
+      ? (_multi[s.tid]?.isNotEmpty ?? false)
+      : _rectForId(s.tid, size) != null;
+
+  void _go(int j) {
+    if (widget.reveal) {
+      for (final t in _multi[widget.steps[j].tid] ?? <_TourTargetState>{}) {
+        t._reveal();
+      }
+    }
+    _retry = 0;
+    setState(() => _i = j);
+  }
 
   @override
   void initState() {
@@ -1640,8 +1770,8 @@ class _CardTourOverlayState extends ConsumerState<_CardTourOverlay>
     if (!mounted) return false;
     final size = MediaQuery.of(context).size;
     for (var j = _i + 1; j < widget.steps.length; j++) {
-      if (_rectForId(widget.steps[j].id, size) != null) {
-        setState(() => _i = j);
+      if (_has(widget.steps[j], size)) {
+        _go(j);
         return true;
       }
     }
@@ -1650,14 +1780,14 @@ class _CardTourOverlayState extends ConsumerState<_CardTourOverlay>
 
   bool _hasLater(Size size) {
     for (var j = _i + 1; j < widget.steps.length; j++) {
-      if (_rectForId(widget.steps[j].id, size) != null) return true;
+      if (_has(widget.steps[j], size)) return true;
     }
     return false;
   }
 
   bool _canBack(Size size) {
     for (var j = _i - 1; j >= 0; j--) {
-      if (_rectForId(widget.steps[j].id, size) != null) return true;
+      if (_has(widget.steps[j], size)) return true;
     }
     return false;
   }
@@ -1665,8 +1795,8 @@ class _CardTourOverlayState extends ConsumerState<_CardTourOverlay>
   void _back() {
     final size = MediaQuery.of(context).size;
     for (var j = _i - 1; j >= 0; j--) {
-      if (_rectForId(widget.steps[j].id, size) != null) {
-        setState(() => _i = j);
+      if (_has(widget.steps[j], size)) {
+        _go(j);
         return;
       }
     }
@@ -1681,8 +1811,15 @@ class _CardTourOverlayState extends ConsumerState<_CardTourOverlay>
     final rtl = lang == 'fa' || lang == 'ar';
     final size = MediaQuery.of(context).size;
     final step = widget.steps[_i];
-    final r = _rectForId(step.id, size);
+    final r = _rectForId(step.tid, size);
     if (r == null) {
+      if (widget.reveal && _retry < 2) {
+        _retry++;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) setState(() {});
+        });
+        return const SizedBox.shrink();
+      }
       // کارت بسته شده یا هدف دیگر روی صفحه نیست → مرحله‌ی بعدی یا پایان
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted || _closed) return;
@@ -1702,7 +1839,7 @@ class _CardTourOverlayState extends ConsumerState<_CardTourOverlay>
         child: AnimatedBuilder(
           animation: _pulse,
           builder: (context, _) {
-            final cur = _rectForId(step.id, size) ?? r;
+            final cur = _rectForId(step.tid, size) ?? r;
             final h = cur.inflate(6);
             final place = _placeCard(h, size, MediaQuery.of(context).padding,
                 _estCardH(step, t, size.width));

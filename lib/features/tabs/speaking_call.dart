@@ -2139,6 +2139,26 @@ class _PersonaSheet extends StatefulWidget {
 }
 
 class _PersonaSheetState extends State<_PersonaSheet> {
+  VoidCallback? _cancelTip;
+
+  void _showTip() => WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          _cancelTip = SpotlightTour.maybeStartVideoTour(context, 'sheet');
+        }
+      });
+
+  @override
+  void initState() {
+    super.initState();
+    _showTip();
+  }
+
+  @override
+  void dispose() {
+    _cancelTip?.call();
+    super.dispose();
+  }
+
   Future<void> _edit(AiPersona? initial) async {
     final res = await showModalBottomSheet<AiPersona>(
       context: context,
@@ -2292,7 +2312,7 @@ class _PersonaSheetState extends State<_PersonaSheet> {
               padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
               child: SizedBox(
                 width: double.infinity,
-                child: ElevatedButton.icon(
+                child: TourTarget(id: 'vp_create', child: ElevatedButton.icon(
                   style: ElevatedButton.styleFrom(
                     backgroundColor: c.teal,
                     foregroundColor: Colors.white,
@@ -2303,7 +2323,7 @@ class _PersonaSheetState extends State<_PersonaSheet> {
                   onPressed: () => _edit(null),
                   icon: const Icon(Icons.add, size: 18),
                   label: Text(_tr(context, 'ایجاد هوش مصنوعی اختصاصی', 'Create Custom AI')),
-                ),
+                )),
               ),
             ),
           ],
@@ -2322,6 +2342,14 @@ class _PersonaEditor extends StatefulWidget {
 }
 
 class _PersonaEditorState extends State<_PersonaEditor> {
+  VoidCallback? _cancelTip;
+
+  void _showTip() => WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          _cancelTip = SpotlightTour.maybeStartVideoTour(context, 'editor');
+        }
+      });
+
   static const _emojis = [
     '🧑‍🏫', '👩‍🍳', '👨‍💼', '👩‍💼', '😎', '👨‍⚕️', '👩‍⚕️', '🧑‍✈️', '👩‍🎤', '🎓', '🧙', '🤖', '🐱', '🎤',
     '🙂', '😀', '😄', '🥰', '🤓', '🧐', '🤠', '🥳', '😇', '🤩', '👩‍💼', '👨‍💼', '👩‍🏫', '👨‍🍳',
@@ -2351,6 +2379,7 @@ class _PersonaEditorState extends State<_PersonaEditor> {
   @override
   void initState() {
     super.initState();
+    _showTip();
     final p = widget.initial;
     _name = TextEditingController(text: p?.name ?? '');
     _role = TextEditingController(text: p?.role ?? '');
@@ -2367,6 +2396,7 @@ class _PersonaEditorState extends State<_PersonaEditor> {
 
   @override
   void dispose() {
+    _cancelTip?.call();
     _name.dispose();
     _role.dispose();
     _personality.dispose();
@@ -2577,7 +2607,7 @@ class _PersonaEditorState extends State<_PersonaEditor> {
               const SizedBox(height: 6),
               Row(
                 children: [
-                  OutlinedButton.icon(
+                  TourTarget(id: 'vp_gallery', child: OutlinedButton.icon(
                     onPressed: () async {
                       final r = await _pickPersonaPhoto(context);
                       if (r != null && mounted) {
@@ -2589,7 +2619,7 @@ class _PersonaEditorState extends State<_PersonaEditor> {
                     },
                     icon: const Icon(Icons.photo_library_outlined, size: 18),
                     label: Text(_tr(context, 'انتخاب از گالری', 'Pick from gallery')),
-                  ),
+                  )),
                   if (_image.isNotEmpty) ...[
                     const SizedBox(width: 8),
                     TextButton(
@@ -3006,7 +3036,24 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
       _phase = _Phase.ready;
       return;
     }
-    unawaited(_connect(instant: widget.resume));
+    _introThenConnect();
+  }
+
+  VoidCallback? _cancelIntro;
+
+  /// بارِ اولِ تمرینِ ویدیویی: اول تورِ راهنما، بعد وصل شدنِ تماس (تا صدا و میکروفون مزاحم نشوند).
+  void _introThenConnect() {
+    void go() {
+      if (mounted && !_closed) unawaited(_connect(instant: widget.resume));
+    }
+
+    if (!widget.autoHint || widget.listenMode) return go();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || _closed) return;
+      _cancelIntro =
+          SpotlightTour.maybeStartVideoTour(context, 'video', onDone: go);
+      if (_cancelIntro == null) go();
+    });
   }
 
   /// موقع تایپ، صفحه را طوری نگه می‌دارد که اواتار همیشه بالای صفحه دیده شود.
@@ -3089,6 +3136,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
 
   @override
   void dispose() {
+    _cancelIntro?.call();
     _closed = true;
     final fr = _pFullRoute;
     final fnav = _pNav;
@@ -5795,7 +5843,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                 const SizedBox(width: 6),
                 Opacity(
                   opacity: (_phase == _Phase.ringing || _hintLoading) ? 0.45 : 1,
-                  child: _circleBtn(
+                  child: TourTarget(id: 'vp_listen', child: _circleBtn(
                     icon: Icons.headphones_rounded,
                     tip: widget.listenMode
                         ? _tr(context, 'برگشت به تمرین', 'Back to practice')
@@ -5804,7 +5852,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                     bg: widget.listenMode ? c.gold : c.gold.withOpacity(0.18),
                     fg: widget.listenMode ? Colors.white : c.gold,
                     onTap: _toggleListenMode,
-                  ),
+                  )),
                 ),
               ],
               // 🎥 من جای اواتار (فقط در «فقط گوش بده»)
@@ -5850,7 +5898,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                 const SizedBox(width: 6),
                 Opacity(
                   opacity: (_phase == _Phase.ringing || _hintLoading) ? 0.45 : 1,
-                  child: _circleBtn(
+                  child: TourTarget(id: 'vp_cam', child: _circleBtn(
                     icon: _pCam
                         ? Icons.videocam_rounded
                         : Icons.videocam_outlined,
@@ -5861,7 +5909,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                     bg: _pCam ? c.gold : c.gold.withOpacity(0.18),
                     fg: _pCam ? Colors.white : c.gold,
                     onTap: _togglePracticeCam,
-                  ),
+                  )),
                 ),
               ],
               // ⇄ جابجایی نقش‌ها (فقط در تمرین)
@@ -5869,7 +5917,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                 const SizedBox(width: 6),
                 Opacity(
                   opacity: (_phase == _Phase.ringing || _hintLoading) ? 0.45 : 1,
-                  child: _circleBtn(
+                  child: TourTarget(id: 'vp_swap', child: _circleBtn(
                     icon: widget.swapMovesMe && widget.listenMode
                         ? Icons.swap_vert_rounded
                         : Icons.swap_horiz_rounded,
@@ -5881,7 +5929,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                     bg: c.gold.withOpacity(0.18),
                     fg: c.gold,
                     onTap: _swapRoles,
-                  ),
+                  )),
                 ),
               ],
               Expanded(
@@ -5916,14 +5964,14 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                       (_phase == _Phase.ringing || _hintLoading || _langBusy)
                           ? 0.45
                           : 1,
-                  child: _circleBtn(
+                  child: TourTarget(id: 'vp_lang', child: _circleBtn(
                     icon: Icons.language_rounded,
                     tip: _tr(context, 'تغییر زبان', 'Change language'),
                     size: 38,
                     bg: c.gold.withOpacity(0.18),
                     fg: c.gold,
                     onTap: _changeLang,
-                  ),
+                  )),
                 ),
                 const SizedBox(width: 6),
               ],
@@ -6583,7 +6631,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                         children: [
                           if (widget.onPickPersona != null)
                             // ✎ چیپِ قابل‌لمس: اسم + مداد → همان شیتِ انتخابِ شخصیت/اواتارِ تبِ Live
-                            GestureDetector(
+                            TourTarget(id: 'vp_avatar', child: GestureDetector(
                               behavior: HitTestBehavior.opaque,
                               onTap: (_phase == _Phase.ringing || _closed || _ended)
                                   ? null
@@ -6620,7 +6668,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                                   ),
                                 ),
                               ),
-                            )
+                            ))
                           else
                             Text(p.name,
                                 style: const TextStyle(
@@ -7556,7 +7604,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         // ── «ویدیو» ──
-        Container(
+        TourTarget(id: 'vp_video', child: Container(
           key: _videoKey,
           height: widget.listenMode ? 440 : (_showTyping ? 320 : 440),
           clipBehavior: Clip.antiAlias,
@@ -7580,7 +7628,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                   : (_pCam
                       ? _practiceCamStage(showTr, nativeRtl)
                       : _practiceAvatarStack(showTr, nativeRtl))),
-        ),
+        )),
         const SizedBox(height: 10),
         if (_showTyping && !widget.listenMode) _typingBox(c),
 
