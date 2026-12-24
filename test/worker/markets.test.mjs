@@ -78,3 +78,21 @@ test("اسکریپت پنل نحو درستی دارد", async () => {
   new Function(html.split(/<script nonce="[0-9a-f]+">/)[1].split("</script>")[0]);
   for (const v of ["mk_bazaar", "mk_myket", "mk_play"]) assert.ok(html.includes(`data-v="${v}"`));
 });
+
+test("صفحه فروشگاه و گزارش‌ها", async () => {
+  await post({ action: "add", name: "S", package: "s.app" });
+  const id = (await get("play")).json.apps.at(-1).id;
+  const store = (body) => call("/admin/api/store", { cookie: owner, body: { id, market: "play", ...body } });
+  const read = async (view = "") => (await call(`/admin/api/store?market=play&id=${id}&view=${view}`, { cookie: owner })).json;
+  assert.equal((await call(`/admin/api/store?market=play&id=${id}`, { cookie: other })).status, 403);
+  assert.equal((await store({ action: "page", title: "T", full: "F" })).status, 200);
+  assert.equal((await store({ action: "image", slot: "icon", data: "data:image/png;base64,iVBORw0KGgo=" })).status, 200);
+  assert.equal((await store({ action: "image", slot: "icon", data: "data:image/svg+xml;base64,AAAA" })).json.error, "bad_image");
+  assert.equal((await store({ action: "stats", version: "1.0", installs: "5", rating: "4.5" })).status, 200);
+  assert.equal((await store({ action: "stats", version: "1.0", rating: "9" })).json.error, "bad_number");
+  assert.equal((await read()).page.title, "T");
+  assert.equal((await read()).images.length, 1);
+  assert.equal((await read("stats")).stats[0].installs, 5);
+  await post({ action: "delete", id });
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM market_images").get().n, 0);
+});

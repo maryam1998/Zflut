@@ -20,6 +20,7 @@ import { convReport } from "./conv_stats.js";
 import { supabaseUsage } from "./admin_supabase.js";
 import { cfUsageReport } from "./cf_usage.js";
 import { canManageMarkets, marketsReport, saveMarkets } from "./admin_markets.js";
+import { storeReport, saveStore } from "./admin_store.js";
 import { PANEL_HTML } from "./admin_panel.js";
 import { imageReport, saveImageCharge } from "./admin_images.js";
 
@@ -473,11 +474,13 @@ export async function handleAdminApi(request, env, url) {
   const admin = await requireAdmin(request, env);
   if (!admin) return jr({ error: "unauthorized" }, 401);
   if (!env.TR_DB) return jr({ error: "D1 not configured" }, 500);
-  if (path === "markets") {
+  if (path === "markets" || path === "store") {
     if (!canManageMarkets(admin.email)) return jr({ error: "forbidden" }, 403);
     if (request.method !== "GET" && request.method !== "POST") return jr({ error: "method_not_allowed" }, 405);
     try {
-      const d = request.method === "POST" ? await saveMarkets(request, env, admin.email) : await marketsReport(env, url.searchParams.get("market"));
+      const d = path === "store"
+        ? (request.method === "POST" ? await saveStore(request, env, admin.email) : await storeReport(env, url))
+        : (request.method === "POST" ? await saveMarkets(request, env, admin.email) : await marketsReport(env, url.searchParams.get("market")));
       return jr(d, d.error ? 400 : 200);
     } catch (e) {
       console.log("admin api error", path, String(e));

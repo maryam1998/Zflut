@@ -15,10 +15,13 @@ const MARKETS = {
 const PKG = /^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$/;
 const text = (v, max) => String(v ?? "").trim().slice(0, max);
 
-async function ensureTables(env) {
+export async function ensureTables(env) {
   await env.TR_DB.batch([
     env.TR_DB.prepare("CREATE TABLE IF NOT EXISTS market_apps (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, package TEXT NOT NULL UNIQUE, created INTEGER NOT NULL)"),
     env.TR_DB.prepare("CREATE TABLE IF NOT EXISTS market_listings (app_id INTEGER NOT NULL, market TEXT NOT NULL, live_version TEXT NOT NULL DEFAULT '', review_version TEXT NOT NULL DEFAULT '', panel_url TEXT NOT NULL DEFAULT '', updated INTEGER NOT NULL, PRIMARY KEY (app_id, market))"),
+    env.TR_DB.prepare("CREATE TABLE IF NOT EXISTS market_pages (app_id INTEGER NOT NULL, market TEXT NOT NULL, title TEXT NOT NULL, short TEXT NOT NULL, full TEXT NOT NULL, PRIMARY KEY (app_id, market))"),
+    env.TR_DB.prepare("CREATE TABLE IF NOT EXISTS market_images (app_id INTEGER NOT NULL, market TEXT NOT NULL, slot TEXT NOT NULL, data TEXT NOT NULL, PRIMARY KEY (app_id, market, slot))"),
+    env.TR_DB.prepare("CREATE TABLE IF NOT EXISTS market_stats (app_id INTEGER NOT NULL, market TEXT NOT NULL, version TEXT NOT NULL, installs INTEGER, sales INTEGER, crashes INTEGER, rating REAL, updated INTEGER NOT NULL, PRIMARY KEY (app_id, market, version))"),
   ]);
 }
 
@@ -83,6 +86,7 @@ export async function saveMarkets(request, env, email) {
     if (!(await exists())) return { error: "not_found" };
     await db.batch([
       db.prepare("DELETE FROM market_listings WHERE app_id = ?1").bind(id),
+      ...["market_pages", "market_images", "market_stats"].map((t) => db.prepare(`DELETE FROM ${t} WHERE app_id = ?1`).bind(id)),
       db.prepare("DELETE FROM market_apps WHERE id = ?1").bind(id),
     ]);
     await audit(env, email, "market_app_delete", "#" + id, request);

@@ -66,6 +66,7 @@ svg text{fill:var(--mut);font-size:10px}
 .wide{width:100%;max-width:520px}
 .cfb{display:block;width:100%;height:14px;margin:10px 0 2px;border-radius:6px}.cfs{color:var(--mut);font-size:12.5px;margin:4px 0 6px}.cfm{margin-bottom:12px}
 .ad{margin-bottom:12px}.ad h3 .pill{font-weight:500}.ad p{margin:6px 0;overflow-wrap:anywhere}.ad .mut{color:var(--mut);font-size:13px}.ad input[type=checkbox]{width:auto}.ad.wide{max-width:560px}.mk a.btn{display:inline-block;text-decoration:none}.mk p{overflow-wrap:anywhere}
+.mk img{max-width:100%;max-height:220px;display:block;border-radius:8px;margin:6px 0}.mk textarea{width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:10px;padding:10px}
 .adsep{margin-top:24px}
 </style>
 </head>
@@ -756,7 +757,7 @@ function load(){
   else if(cur==="promo")p=Promise.all([api("ads"),api("promo")]).then(adsView);
   else if(cur==="limits")p=api("ai-config").then(limView);
   else if(cur==="supa"){p=api("supabase",{refresh:supaRefresh?1:""}).then(supaView);supaRefresh=false}
-  else if(cur.indexOf("mk_")===0)p=api("markets",{market:cur.slice(3)}).then(mkView);
+  else if(cur.indexOf("mk_")===0)p=mkSub?api("store",{market:cur.slice(3),id:mkSub.id,view:mkSub.view}).then(mkSub.view==="stats"?statsView:pageView):api("markets",{market:cur.slice(3)}).then(mkView);
   else if(cur==="aisec")p=api("ai-config").then(secView);
   else if(cur==="aicfg")p=api("ai-config").then(cfgView);
   else if(cur==="cf"){p=api("cf-usage",{refresh:cfForce?1:""}).then(cfView);cfForce=false}
@@ -800,7 +801,7 @@ $("#view").addEventListener("click",function(e){
   if(t.id==="f_csv"){var qs="from="+R.from+"&to="+R.to+"&format=csv&feature="+encodeURIComponent($("#f_feature").value)+"&ok="+$("#f_ok").value+"&q="+encodeURIComponent($("#f_q").value);
     fetch("/admin/api/ai?"+qs,{headers:{"X-Admin-Req":"1"},credentials:"same-origin"}).then(function(r){return r.blob()}).then(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="ai-"+R.from+"_"+R.to+".csv";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},3000)})}
 });
-$("#nav").addEventListener("click",function(e){var a=e.target.closest("a[data-v]");if(a){uid=null;setView(a.dataset.v)}});
+$("#nav").addEventListener("click",function(e){var a=e.target.closest("a[data-v]");if(a){uid=null;mkSub=null;setView(a.dataset.v)}});
 $("#mb").addEventListener("click",function(){$("#nav").classList.toggle("open")});
 $("#out").addEventListener("click",function(){fetch("/admin/api/logout",{method:"POST",headers:{"X-Admin-Req":"1"},credentials:"same-origin"}).then(showLogin)});
 
@@ -818,6 +819,7 @@ function mkView(d){
       '<p>نسخه منتشرشده: <b dir="ltr">'+esc(a.live_version||"ثبت نشده")+'</b><br>نسخه در حال بررسی: <b dir="ltr">'+esc(a.review_version||"ثبت نشده")+'</b></p>'+
       '<p class="mut">آخرین ثبت: '+iso(a.updated)+'</p>'+
       '<a class="btn sec sm" target="_blank" rel="noopener noreferrer" href="'+esc(a.panel_url||d.default_panel)+'">ورود به پنل مارکت ↗</a>'+
+      '<p><button class="btn sec sm" data-st="page" data-id="'+k+'">صفحه فروشگاه</button> <button class="btn sec sm" data-st="stats" data-id="'+k+'">گزارش‌ها</button></p>'+
       '<details><summary>ویرایش</summary>'+
       mkInput("mk_l_"+k,"نسخه منتشرشده",a.live_version,true)+mkInput("mk_r_"+k,"نسخه در حال بررسی",a.review_version,true)+
       mkInput("mk_u_"+k,"لینک پنل این برنامه (خالی = صفحه اصلی پنل)",a.panel_url,true)+
@@ -841,6 +843,49 @@ $("#view").addEventListener("click",function(e){
   .then(function(r){if(r.status===401){showLogin();return}return r.json().then(function(j){
     if(j.ok)return load();b.disabled=false;alert(MK_ERR[j.error]||"ذخیره نشد")})})
   .catch(function(){b.disabled=false;alert("ارتباط برقرار نشد")});
+});
+// ── صفحه فروشگاه و گزارش‌ها (پیش‌نویس داخل پنل)
+var mkSub=null,stData=null;
+var SLOTS={icon:"آیکون",feature:"تصویر شاخص",shot1:"اسکرین‌شات ۱",shot2:"اسکرین‌شات ۲",shot3:"اسکرین‌شات ۳",shot4:"اسکرین‌شات ۴",shot5:"اسکرین‌شات ۵",shot6:"اسکرین‌شات ۶",shot7:"اسکرین‌شات ۷",shot8:"اسکرین‌شات ۸"};
+var ST_ERR={bad_image:"فقط PNG، JPG یا WebP تا ۷۰۰ کیلوبایت",bad_version:"شماره نسخه لازم است",bad_number:"عدد درست نیست (امتیاز از ۰ تا ۵)"};
+function stHead(d){stData=d;return '<p><button class="btn sec sm" data-st="back">← بازگشت</button> <b>'+esc(d.app.name)+'</b></p>'}
+function pageView(d){
+  var g=d.page,imgs={};d.images.forEach(function(x){imgs[x.slot]=x.data});
+  return stHead(d)+'<div class="note">پیش‌نویس داخل پنل است و در مارکت منتشر نمی‌شود.</div><div class="card ad mk">'+
+    mkInput("st_title","عنوان",g.title)+mkInput("st_short","توضیح کوتاه",g.short)+
+    '<label for="st_full">توضیح کامل</label><textarea id="st_full" rows="8">'+esc(g.full)+'</textarea><p><button class="btn sm" data-st="savepage">ذخیره متن</button></p></div>'+
+    Object.keys(SLOTS).map(function(s){return '<div class="card ad mk"><h3>'+SLOTS[s]+'</h3>'+
+      (imgs[s]?'<img alt="'+SLOTS[s]+'" src="'+esc(imgs[s])+'"><button class="btn sec sm" data-st="delimg" data-slot="'+s+'">حذف تصویر</button>':'')+
+      '<input type="file" accept="image/png,image/jpeg,image/webp" data-slot="'+s+'"></div>'}).join("");
+}
+function statsView(d){
+  var v=function(x){return x==null?"—":n(x)};
+  var h=stHead(d);
+  if(d.purchases)h+='<div class="card ad"><h3>خریدهای تأییدشده (خودکار، کل دوره)</h3>'+(d.purchases.map(function(x){return '<p>'+esc(x.sku)+': '+n(x.n)+'</p>'}).join("")||'<p class="mut">خریدی ثبت نشده</p>')+'</div>';
+  h+='<div class="card ad"><h3>عملکرد نسخه‌ها (دستی)</h3><div class="tw"><table><tr><th>نسخه</th><th>نصب</th><th>فروش (تومان)</th><th>کرش</th><th>امتیاز</th></tr>'+
+    d.stats.map(function(s){return '<tr><td dir="ltr">'+esc(s.version)+'</td><td>'+v(s.installs)+'</td><td>'+v(s.sales)+'</td><td>'+v(s.crashes)+'</td><td>'+(s.rating==null?"—":esc(s.rating))+'</td></tr>'}).join("")+'</table></div></div>';
+  return h+'<div class="card ad wide"><h3>ثبت یا اصلاح آمار نسخه</h3>'+mkInput("st_version","نسخه","",true)+mkInput("st_installs","تعداد نصب","",true)+mkInput("st_sales","فروش (تومان)","",true)+mkInput("st_crashes","تعداد کرش","",true)+mkInput("st_rating","امتیاز (۰ تا ۵)","",true)+
+    '<p class="mut">ثبت دوباره یک نسخه، همه مقادیر قبلی آن را جایگزین می‌کند.</p><button class="btn sm" data-st="savestats">ثبت آمار</button></div>';
+}
+function stPost(body){
+  body.id=mkSub.id;body.market=cur.slice(3);
+  fetch("/admin/api/store",{method:"POST",headers:{"Content-Type":"application/json","X-Admin-Req":"1"},credentials:"same-origin",body:JSON.stringify(body)})
+  .then(function(r){if(r.status===401){showLogin();return}return r.json().then(function(j){if(j.ok)return load();alert(ST_ERR[j.error]||"ذخیره نشد")})})
+  .catch(function(){alert("ارتباط برقرار نشد")});
+}
+$("#view").addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("[data-st]");if(!b||cur.indexOf("mk_")!==0)return;
+  var a=b.dataset.st,val=function(k){return latin($("#st_"+k).value)},raw=function(k){return $("#st_"+k).value};
+  if(a==="page"||a==="stats"){mkSub={id:b.dataset.id,view:a};load()}
+  else if(a==="back"){mkSub=null;load()}
+  else if(a==="savepage")stPost({action:"page",title:raw("title"),short:raw("short"),full:raw("full")});
+  else if(a==="savestats")stPost({action:"stats",version:val("version"),installs:val("installs"),sales:val("sales"),crashes:val("crashes"),rating:val("rating")});
+  else if(a==="delimg"&&confirm("تصویر حذف شود؟"))stPost({action:"image_delete",slot:b.dataset.slot});
+});
+$("#view").addEventListener("change",function(e){
+  var t=e.target;if(t.type!=="file"||!t.dataset.slot||cur.indexOf("mk_")!==0||!t.files[0])return;
+  if(t.files[0].size>700000){alert(ST_ERR.bad_image);t.value="";return}
+  var r=new FileReader();r.onload=function(){stPost({action:"image",slot:t.dataset.slot,data:r.result})};r.readAsDataURL(t.files[0]);
 });
 function showLogin(){$("#app").classList.add("hide");$("#login").classList.remove("hide");$("#pw").value=""}
 function showApp(me){
