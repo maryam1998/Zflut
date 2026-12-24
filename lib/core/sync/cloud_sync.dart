@@ -57,6 +57,12 @@ bool _syncable(String k) {
   if (k.startsWith('zflut-cloud-') || k.startsWith('zflut-auth-')) return false;
   // کشِ فهرست‌های «پیشنهاد برای شما»/اشتراکی فقط محلی است؛ هر تازه‌سازیِ آن نباید کلِ داده را به ابر بفرستد
   if (k.startsWith('zflut-home-sugg-') || k.startsWith('zflut-comm-list-')) return false;
+  // صفِ آمار و کشِ تبلیغ/محتوای اشتراکی داده‌ی کاربر نیستند
+  if (k == 'zflut-usage-events-v1' ||
+      k == 'zflut-ads-v1' ||
+      k.startsWith('zflut-comm-item-')) {
+    return false;
+  }
   if (k == 'zflut-speaking-chat-v1' ||
       k == 'zflut-mascot-daily-v1' ||
       k == 'phrasebook-backend-url') {
@@ -115,6 +121,21 @@ String _mergePersonas(String local, String cloud) {
   }
 }
 
+/// فاصله‌ی کمینه بینِ دو آپلودِ خودکار.
+const Duration _kMinUploadGap = Duration(minutes: 3);
+
+/// این‌ها خودبه‌خود (هنگامِ پخش/استفاده) تغییر می‌کنند و به‌تنهایی باعثِ آپلود
+/// نمی‌شوند؛ همراهِ تغییرِ بعدی یا هنگامِ رفتنِ اپ به پس‌زمینه فرستاده می‌شوند.
+const Set<String> _kPassiveKeys = {
+  'zflut-listen-stats-v1',
+  'zflut-neural-path-v1',
+};
+
+String _mainHash(Map<String, String> data) => _fnv1a(jsonEncode({
+      for (final e in data.entries)
+        if (!_kPassiveKeys.contains(e.key)) e.key: e.value,
+    })).toString();
+
 int _fnv1a(String s) {
   var h = 0x811c9dc5;
   for (final u in s.codeUnits) {
@@ -134,6 +155,7 @@ class CloudSync with WidgetsBindingObserver {
   String? _reconciledFor; // تا تطبیقِ موفق انجام نشده هیچ‌چیز روی ابر نوشته نمی‌شود
   Timer? _retry;
   bool _pushing = false;
+  DateTime? _lastUpload;
   bool _disposed = false;
 
   CloudSync(this._ref) {
@@ -200,8 +222,9 @@ class CloudSync with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    // رفتن به پس‌زمینه / بستنِ اپ ← آپلودِ نهاییِ هر تغییرِ مانده
     if (state == AppLifecycleState.paused ||
-        state == AppLifecycleState.inactive) {
+        state == AppLifecycleState.hidden) {
       unawaited(push());
     }
   }
@@ -348,7 +371,7 @@ class CloudSync with WidgetsBindingObserver {
     }
     _timer?.cancel();
     _timer = Timer.periodic(
-        const Duration(seconds: 45), (_) => unawaited(push()));
+        const Duration(seconds: 60), (_) => unawaited(push(periodic: true)));
   }
 
   /// true یعنی داده‌ی ابری روی دستگاه اعمال شد و اپ دوباره ساخته می‌شود.
@@ -473,7 +496,9 @@ class CloudSync with WidgetsBindingObserver {
   }
 
   // ───────────────────────── ارسال ─────────────────────────
-  Future<void> push({bool force = false}) async {
+  /// فقط وقتی داده تغییر کرده باشد آپلود می‌شود. [periodic] = نوبتِ خودکار:
+  /// تغییرهای خودبه‌خودی را نادیده می‌گیرد و فاصله‌ی کمینه را رعایت می‌کند.
+  Future<void> push({bool force = false, bool periodic = false}) async {
     if (_pushing) return;
     final c = _client;
     final user = c?.auth.currentUser;
@@ -488,7 +513,13 @@ class CloudSync with WidgetsBindingObserver {
 
       var data = _collectData();
       var h = _fnv1a(jsonEncode(data)).toString();
-      if (data.isNotEmpty && (force || meta['lastHash'] != h)) {
+      final last = _lastUpload;
+      final due = periodic
+          ? meta['lastMainHash'] != _mainHash(data) &&
+              (last == null ||
+                  DateTime.now().difference(last) >= _kMinUploadGap)
+          : meta['lastHash'] != h;
+      if (data.isNotEmpty && (force || due)) {
         // ۱) اگر بعد از آخرین همگام‌سازیِ ما چیزی در ابر عوض شده (دستگاهِ دیگر یا
         //    بکاپِ قدیمیِ همین دستگاه)، اول ادغام کن؛ بازنویسی نکن.
         final heads = await c
@@ -532,12 +563,14 @@ class CloudSync with WidgetsBindingObserver {
           'updated_at': now,
         }, onConflict: 'user_id,key');
         meta['lastHash'] = h;
+        meta['lastMainHash'] = _mainHash(data);
         meta['lastSyncAt'] = now;
+        _lastUpload = DateTime.now();
       }
       meta['userId'] = uid;
       await _writeMeta(meta);
 
-      await _pushPacks(c, uid, deviceId, now);
+      await _pushPacks(c, uid, deviceId, now, meta);
     } catch (e) {
       debugPrint('CloudSync push failed: $e');
     } finally {
@@ -581,11 +614,21 @@ class CloudSync with WidgetsBindingObserver {
     } catch (_) {}
   }
 
-  Future<void> _pushPacks(
-      SupabaseClient c, String uid, String deviceId, String now) async {
+  Future<void> _pushPacks(SupabaseClient c, String uid, String deviceId,
+      String now, Map<String, dynamic> meta) async {
     if (!NativeBridge.instance.isSupported) return;
     final local = await _localPacks();
     final deleted = _readSet(_kDeleted)..removeWhere(local.contains);
+    // فهرستِ مدل‌ها روی گوشی عوض نشده ← هیچ درخواستی به سرور نرود
+    final sig = _fnv1a('$uid|${(local.toList()..sort()).join(',')}'
+            '|${(deleted.toList()..sort()).join(',')}')
+        .toString();
+    if (meta['packsHash'] == sig) return;
+    Future<void> remember() async {
+      meta['packsHash'] = sig;
+      await _writeMeta(meta);
+    }
+
 
     final rows = await c
         .from(_kTable)
@@ -602,6 +645,7 @@ class CloudSync with WidgetsBindingObserver {
     final next = <String>{...cloud, ...local}..removeAll(deleted);
     if (next.length == cloud.length && next.containsAll(cloud)) {
       if (deleted.isNotEmpty) await _writeSet(_kDeleted, <String>{});
+      await remember();
       return;
     }
     final sorted = next.toList()..sort();
@@ -613,6 +657,7 @@ class CloudSync with WidgetsBindingObserver {
       'updated_at': now,
     }, onConflict: 'user_id,key');
     await _writeSet(_kDeleted, <String>{});
+    await remember();
   }
 }
 
