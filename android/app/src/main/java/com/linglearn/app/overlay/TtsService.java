@@ -38,7 +38,8 @@ public class TtsService extends Service {
     /** 🔊 «صدا واقعاً شروع شد / تمام شد» (on=true/false) — فقط برای لبِ آواتار */
     static final int REPLY_PLAY = 101;
 
-    private static final int MAX_ENGINES = 3;   // VITS(فارسی) + Supertonic(چند زبان) + Kokoro(en/zh)
+    // VITS(فارسی) + Supertonic(چند زبان) + Kokoro(en/zh)؛ روی گوشیِ کم‌رم (۲ گیگ) فقط ۲ موتور
+    private volatile int maxEngines = 3;
 
     private final ConcurrentHashMap<String, TtsEngine> engines = new ConcurrentHashMap<>();
     private volatile TtsEngine shared;
@@ -68,6 +69,14 @@ public class TtsService extends Service {
     public void onCreate() {
         super.onCreate();
         TtsCrumb.init(this);
+        try {
+            android.app.ActivityManager am = (android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE);
+            android.app.ActivityManager.MemoryInfo mi = new android.app.ActivityManager.MemoryInfo();
+            if (am != null) {
+                am.getMemoryInfo(mi);
+                if (am.isLowRamDevice() || mi.totalMem < 2_800_000_000L) maxEngines = 2;
+            }
+        } catch (Throwable ignored) {}
         final Thread.UncaughtExceptionHandler prev = Thread.getDefaultUncaughtExceptionHandler();
         Thread.setDefaultUncaughtExceptionHandler((t, e) -> {
             TtsCrumb.mark("java-crash:" + TtsCrumb.brief(String.valueOf(e)));
@@ -362,7 +371,7 @@ public class TtsService extends Service {
                     TtsEngine e = engines.get(key);
                     if (e != null && (e.isReleased() || e.zhStale())) { engines.remove(key); if (shared == e) shared = null; if (!e.isReleased()) e.release(); e = null; }
                     if (e != null) return reuseLoaded(e, key, lang, forSpeak);
-                    if (!forSpeak && engines.size() >= MAX_ENGINES) return null;
+                    if (!forSpeak && engines.size() >= maxEngines) return null;
                     gen0 = releaseGen.get();
                 }
                 TtsEngine ne = TtsEngine.create(getApplicationContext(), lang, forSpeak, forced);
@@ -373,7 +382,7 @@ public class TtsService extends Service {
                         stale = true;
                     } else {
                         engines.put(key, ne);
-                        while (engines.size() > MAX_ENGINES) {
+                        while (engines.size() > maxEngines) {
                             String vk = null;
                             TtsEngine victim = null;
                             for (java.util.Map.Entry<String, TtsEngine> en : engines.entrySet()) {

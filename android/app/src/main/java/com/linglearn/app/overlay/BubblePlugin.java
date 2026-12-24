@@ -1215,7 +1215,9 @@ public class BubblePlugin extends Plugin {
             android.app.ActivityManager.MemoryInfo mi = new android.app.ActivityManager.MemoryInfo();
             if (am != null) {
                 am.getMemoryInfo(mi);
-                if (!mi.lowMemory && mi.totalMem >= 4500L * 1024L * 1024L) maxPreload = 3;
+                // 📱 کم‌رم: بدونِ پیش‌لود؛ مدل فقط وقتی کاربر پخش را بزند لود می‌شود
+                if (am.isLowRamDevice() || mi.totalMem < 2_800_000_000L) maxPreload = l == null ? 0 : 1;
+                else if (!mi.lowMemory && mi.totalMem >= 4500L * 1024L * 1024L) maxPreload = 3;
                 else if (!mi.lowMemory && mi.totalMem >= 3000L * 1024L * 1024L) maxPreload = 2;   // انگلیسی + فارسی هر دو از قبل آماده
             }
         } catch (Throwable ignored) {}

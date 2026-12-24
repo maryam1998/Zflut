@@ -29,6 +29,10 @@ Future<void> main() async {
   // به‌جای صفحه‌ی خالی، روی صفحه نمایش داده شود.
   await runZonedGuarded<Future<void>>(() async {
     WidgetsFlutterBinding.ensureInitialized();
+    // 📱 سقفِ کشِ تصویر (پیش‌فرض ۱۰۰ مگ) برای گوشی‌های کم‌رم
+    PaintingBinding.instance.imageCache
+      ..maximumSizeBytes = 48 << 20
+      ..maximumSize = 200;
 
     FlutterError.onError = (details) {
       FlutterError.presentError(details);
