@@ -1,4 +1,4 @@
-// 👑 دو دکمه‌ی کوچکِ مدیر کنارِ هر پرسش‌وپاسخِ گرامر: اشتراک‌گذاری و قفل.
+// 👑 دو دکمه‌ی کوچکِ مدیر کنارِ هر پرسش‌وپاسخِ گرامر: اشتراک‌گذاری و خصوصی.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -20,9 +20,6 @@ class GrammarQaActions extends ConsumerStatefulWidget {
   final String category;
   final String categoryLabel;
 
-  /// بعد از تغییرِ قفل (برای به‌روزکردنِ نسخه‌ی منتشرشده‌ی کامل). false = قفل برگردد.
-  final Future<bool> Function(bool locked)? onLockChanged;
-
   const GrammarQaActions({
     super.key,
     required this.base,
@@ -34,7 +31,6 @@ class GrammarQaActions extends ConsumerStatefulWidget {
     required this.markdown,
     this.category = '',
     this.categoryLabel = '',
-    this.onLockChanged,
   });
 
   @override
@@ -44,10 +40,12 @@ class GrammarQaActions extends ConsumerStatefulWidget {
 class _GrammarQaActionsState extends ConsumerState<GrammarQaActions> {
   bool _busy = false;
 
-  Future<void> _share(String qaId) async {
-    await CommunityShare.shareGrammarQa(
+  Future<void> _open(String qaId, {required bool private}) async {
+    setState(() => _busy = true);
+    await CommunityShare.manageGrammarQa(
       context,
       ref,
+      private: private,
       qaId: qaId,
       lang: widget.lang,
       question: widget.question,
@@ -58,21 +56,6 @@ class _GrammarQaActionsState extends ConsumerState<GrammarQaActions> {
       category: widget.category,
       categoryLabel: widget.categoryLabel,
     );
-    if (mounted) setState(() {});
-  }
-
-  Future<void> _toggleLock(String qaId, bool locked) async {
-    setState(() => _busy = true);
-    final prefs = ref.read(sharedPrefsProvider);
-    // قفل: اگر تکی منتشر شده، اول از سرور برداشته می‌شود
-    if (locked || await CommunityShare.dropPublished(context, ref, qaId)) {
-      await GrammarLocks.setLocked(prefs, qaId, !locked);
-      if (mounted && widget.onLockChanged != null) {
-        if (!await widget.onLockChanged!(!locked)) {
-          await GrammarLocks.setLocked(prefs, qaId, locked);
-        }
-      }
-    }
     if (mounted) setState(() => _busy = false);
   }
 
@@ -89,25 +72,24 @@ class _GrammarQaActionsState extends ConsumerState<GrammarQaActions> {
   Widget build(BuildContext context) {
     final c = context.appColors;
     final qaId = GrammarLocks.id(widget.base, widget.question);
-    final locked = GrammarLocks.isLocked(ref.read(sharedPrefsProvider), qaId);
-    final shared = CommunityShare.isPublished(ref, qaId);
-    final canShare = !_busy && !locked && widget.markdown.trim().length >= 20;
+    final private = CommunityShare.isPrivate(ref, qaId);
+    final shared = CommunityShare.isPublished(ref, qaId) && !private;
+    final can = !_busy && widget.markdown.trim().length >= 20;
+    final off = c.inkSoft.withOpacity(0.35);
     return ShareGate(
       adminOnly: true,
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         _icon(
           shared ? Icons.public : Icons.ios_share,
-          canShare ? c.gold : c.inkSoft.withOpacity(0.35),
-          shared ? ct(context, 'لغوِ اشتراک', 'Unshare') : ct(context, 'اشتراک‌گذاری', 'Share'),
-          canShare ? () => _share(qaId) : null,
+          can ? c.gold : off,
+          ct(context, 'اشتراک‌گذاری', 'Share'),
+          can ? () => _open(qaId, private: false) : null,
         ),
         _icon(
-          locked ? Icons.lock : Icons.lock_open,
-          locked ? c.rose : c.inkSoft,
-          locked
-              ? ct(context, 'قفل است؛ منتشر نمی‌شود', 'Locked: never published')
-              : ct(context, 'قفل کن تا منتشر نشود', 'Lock: do not publish'),
-          _busy ? null : () => _toggleLock(qaId, locked),
+          private ? Icons.lock : Icons.lock_outline,
+          can ? (private ? c.teal : c.inkSoft) : off,
+          ct(context, 'خصوصی', 'Private'),
+          can ? () => _open(qaId, private: true) : null,
         ),
       ]),
     );

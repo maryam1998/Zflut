@@ -28,9 +28,7 @@ import '../../core/utils/youtube_stats.dart';
 import '../tabs/_hope_panel.dart';
 import '../tabs/grammar_topic.dart' show kGrammarCards, grammarCardInfo;
 import 'community_grammar_widgets.dart';
-import '../../core/storage/local_storage.dart' show sharedPrefsProvider;
 import 'grammar_qa_actions.dart';
-import '../../core/community/grammar_locks.dart';
 import 'community_share.dart';
 import 'yt_card_bits.dart';
 import 'yt_launch.dart';
@@ -698,49 +696,54 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
     return ref.read(storyLibraryProvider).any((s) => s.id == id);
   }
 
-  /// 🔒 قفل در همین صفحه: پرسش از نسخه‌ی منتشرشده هم برداشته می‌شود. false = قفل انجام نشود.
-  Future<bool> _removeLockedQa(bool locked) async {
+  // ✏️ ویرایشِ عنوان (فقط مدیر). در موردِ «تکی» متنِ پرسش هم همان می‌شود.
+  Future<void> _editTitle() async {
     final it = _item;
-    if (!locked || it == null || !_card.mine || !_card.clientId.startsWith('grammar:')) return true;
-    final noteId = _card.clientId.substring('grammar:'.length);
-    final hasLocal = ref.read(grammarNotesProvider).any((n) => n.id == noteId);
+    if (it == null) return;
+    final single = _card.mine && _card.clientId.contains(':q');
+    final thread = it.body['thread'];
+    final old = single && thread is List && thread.isNotEmpty && thread.first is Map
+        ? ((thread.first as Map)['question'] ?? _card.title).toString()
+        : _card.title;
+    final ctl = TextEditingController(text: old);
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        content: Text(hasLocal
-            ? ct(ctx, 'این پرسش و پاسخ از نسخه‌ی منتشرشده برداشته شود؟ (برای برگرداندن، در تبِ گرامر قفل را باز کن.)',
-                'Remove this Q&A from the published copy? (Unlock it in the Grammar tab to restore it.)')
-            : ct(ctx, 'این پرسش و پاسخ برای همیشه از نسخه‌ی منتشرشده حذف شود؟ (یادداشتِ اصلی روی این گوشی نیست.)',
-                'Permanently remove this Q&A from the published copy? (The original note is not on this device.)')),
+        title: Text(ct(ctx, 'ویرایشِ عنوان', 'Edit title'), style: const TextStyle(fontSize: 15)),
+        content: TextField(controller: ctl, autofocus: true, minLines: 1, maxLines: 4),
         actions: [
           TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(ct(ctx, 'انصراف', 'Cancel'))),
-          TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(ct(ctx, 'قفل', 'Lock'))),
+          TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(ct(ctx, 'ذخیره', 'Save'))),
         ],
       ),
     );
-    if (ok != true || !mounted) return false;
-    final r = await CommunityApi.publish(
-      clientId: _card.clientId,
-      kind: 'grammar',
-      title: _card.title,
-      body: {
-        ...it.body,
-        'thread': GrammarLocks.visible(ref.read(sharedPrefsProvider), _card.clientId,
-            it.body['thread'] is List ? it.body['thread'] as List : const []),
-      },
-      lang: _card.lang,
-      level: _card.level,
-      category: _card.category,
-      public: _card.isPublic,
-      author: _card.author,
-    );
-    if (!mounted) return r.ok;
+    final title = ctl.text.trim();
+    if (ok != true || title.isEmpty || !mounted) return;
+    final r = single && thread is List && thread.isNotEmpty && thread.first is Map
+        ? await CommunityApi.publish(
+            clientId: _card.clientId,
+            kind: 'grammar',
+            title: title,
+            body: {
+              ...it.body,
+              'thread': [
+                {...Map<String, dynamic>.from(thread.first as Map), 'question': title}
+              ],
+            },
+            lang: _card.lang,
+            level: _card.level,
+            category: _card.category,
+            public: _card.isPublic,
+            author: _card.author,
+          )
+        : await CommunityApi.adminEdit(_card.id, title, null);
+    if (!mounted) return;
     if (!r.ok) {
       _say(CommunityShare.errorText(context, r.error), err: true);
-      return false;
+      return;
     }
+    widget.onChanged();
     await _load();
-    return true;
   }
 
   // 💾 ذخیره در کتابخانه‌ی خودم — کاملاً محلی، بدونِ AI
@@ -1053,7 +1056,7 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
           Text('💬 ${(t['question'] ?? '').toString()}',
               textDirection: autoDir((t['question'] ?? '').toString()),
               style: TextStyle(color: c.ink, fontSize: 14, height: 1.6, fontWeight: FontWeight.w700)),
-          // 👑 اشتراک و قفلِ همین پرسش‌وپاسخ (فقط مدیر؛ موردِ «تکی» دکمه ندارد)
+          // 👑 اشتراک و خصوصیِ همین پرسش‌وپاسخ (فقط مدیر؛ موردِ «تکی» خودش پنل دارد)
           if (_admin && !_card.clientId.contains(':q'))
             Align(
               alignment: AlignmentDirectional.centerEnd,
@@ -1068,7 +1071,6 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
                 sentence: (b['sentence'] ?? '').toString(),
                 markdown: md,
                 category: _card.category,
-                onLockChanged: _removeLockedQa,
               ),
             ),
           if ((t['answer'] ?? '').toString().trim().isNotEmpty) ...[
@@ -1132,6 +1134,12 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
                       textDirection: autoDir(_card.title),
                       style: TextStyle(color: c.ink, fontSize: 16, fontWeight: FontWeight.w800)),
                 ),
+                if (_admin && _card.kind == 'grammar' && _item != null)
+                  IconButton(
+                    icon: Icon(Icons.edit_outlined, size: 20, color: c.teal),
+                    tooltip: ct(context, 'ویرایشِ عنوان', 'Edit title'),
+                    onPressed: _editTitle,
+                  ),
                 IconButton(
                   icon: const Icon(Icons.close),
                   onPressed: () => Navigator.of(context).pop(),

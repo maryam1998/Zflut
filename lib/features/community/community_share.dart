@@ -13,7 +13,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/community/community_api.dart';
-import '../../core/community/grammar_locks.dart';
 import '../../core/topic_art/story_cover.dart';
 import '../../core/topic_art/topic_art.dart';
 import '../../core/models/grammar_note.dart';
@@ -22,6 +21,7 @@ import '../../core/providers/story_library_provider.dart';
 import '../../core/storage/local_storage.dart' show sharedPrefsProvider;
 import '../../core/usage/pro_status.dart';
 import '../story/share_guard.dart';
+import 'community_tab.dart' show showCommunityDetail;
 import '../tabs/grammar_topic.dart' show grammarCardInfo, grammarCardKey;
 import 'community_share_sheet.dart';
 
@@ -183,8 +183,6 @@ class CommunityShare {
     final ui = Localizations.localeOf(context).languageCode;
     var key = grammarCardKey(n);
     if (key.startsWith('c:')) key = 'other'; // موضوعِ دستیِ کاربر برای دیگران معنا ندارد
-    final thread = GrammarLocks.visible(
-        ref.read(sharedPrefsProvider), clientId, [for (final t in n.thread) t.toJson()]); // 🔒 بدونِ قفل‌شده‌ها
     final w = n.word.trim();
     final sent = n.sentence.trim();
     final title = w.isNotEmpty
@@ -203,16 +201,28 @@ class CommunityShare {
         'word': n.word,
         'sentence': n.sentence,
         'markdown': n.markdown,
-        if (thread.isNotEmpty) 'thread': thread,
+        if (n.thread.isNotEmpty) 'thread': [for (final t in n.thread) t.toJson()],
       },
     );
     await showCommunityShareSheet(context, ref, spec);
   }
 
-  /// 👑 اشتراکِ «فقط یک» پرسش‌وپاسخ (همراهِ توضیحِ اصلیِ یادداشت). دوباره زدن = لغوِ اشتراک.
-  static Future<void> shareGrammarQa(
+  // ───────────── 👑 یک پرسش‌وپاسخِ گرامر (فقط مدیر) ─────────────
+  static bool isPrivate(WidgetRef ref, String clientId) =>
+      _readPubP(ref.read(sharedPrefsProvider))[clientId]?.public == false;
+
+  static Future<void> _setPub(SharedPreferences p, String clientId, String serverId, bool public) async {
+    final m = _readPubP(p);
+    m[clientId] = _Pub(serverId, public);
+    await _writePubP(p, m);
+  }
+
+  /// [private] = دکمه‌ی قفل: همین پرسش‌وپاسخ خصوصی ذخیره/خصوصی می‌شود.
+  /// وگرنه دکمه‌ی اشتراک. بعدش پنلِ مدیریتِ همان مورد باز می‌شود (بارِ اولِ اشتراک: برگه‌ی تأیید).
+  static Future<void> manageGrammarQa(
     BuildContext context,
     WidgetRef ref, {
+    required bool private,
     required String qaId,
     required String lang,
     required String question,
@@ -225,41 +235,69 @@ class CommunityShare {
   }) async {
     if (!await CommunityApi.isAdmin()) return;
     if (!context.mounted) return;
-    if (isPublished(ref, qaId)) {
-      await _unshareOwn(context, ref, qaId);
-      return;
-    }
-    final q = question.trim();
-    final spec = ShareSpec(
-      kind: 'grammar',
-      clientId: qaId,
-      title: q.length > 80 ? '${q.substring(0, 80)}…' : q,
-      lang: lang,
-      category: category,
-      categoryLabel: categoryLabel,
-      body: {
-        'word': word,
-        'sentence': sentence,
-        'markdown': markdown,
-        'thread': [
-          {'question': question, 'answer': answer}
-        ],
-      },
-    );
-    await showCommunityShareSheet(context, ref, spec);
-  }
-
-  /// لغوِ اشتراکِ تکی بدونِ پرسش (هنگامِ قفل کردن). false = ناموفق.
-  static Future<bool> dropPublished(BuildContext context, WidgetRef ref, String clientId) async {
-    if (!isPublished(ref, clientId)) return true;
     final prefs = ref.read(sharedPrefsProvider);
-    final r = await CommunityApi.delete(clientId: clientId);
-    if (!r.ok && r.error != 'not_found') {
-      if (context.mounted) _snack(context, errorText(context, r.error));
-      return false;
+    final q = question.trim();
+    final title = q.length > 80 ? '${q.substring(0, 80)}…' : q;
+    final body = <String, dynamic>{
+      'word': word,
+      'sentence': sentence,
+      'markdown': markdown,
+      'thread': [
+        {'question': question, 'answer': answer}
+      ],
+    };
+    var serverId = _readPubP(prefs)[qaId]?.id ?? '';
+    if (serverId.isEmpty) {
+      if (!private) {
+        final spec = ShareSpec(
+          kind: 'grammar',
+          clientId: qaId,
+          title: title,
+          lang: lang,
+          category: category,
+          categoryLabel: categoryLabel,
+          body: body,
+        );
+        await showCommunityShareSheet(context, ref, spec);
+        return;
+      }
+      final r = await CommunityApi.publish(
+        clientId: qaId,
+        kind: 'grammar',
+        title: title,
+        body: body,
+        lang: lang,
+        category: category,
+        public: false,
+      );
+      serverId = (r.data?['id'] ?? '').toString();
+      if (!r.ok || serverId.isEmpty) {
+        if (context.mounted) _snack(context, errorText(context, r.error));
+        return;
+      }
+      await _setPub(prefs, qaId, serverId, false);
+    } else if (private) {
+      final r = await CommunityApi.setVisibility(id: serverId, public: false);
+      if (r.ok) {
+        await _setPub(prefs, qaId, serverId, false);
+      } else if (r.error != 'not_found') {
+        if (context.mounted) _snack(context, errorText(context, r.error));
+        return;
+      }
     }
-    await _writePubP(prefs, _readPubP(prefs)..remove(clientId));
-    return true;
+
+    var cur = await CommunityApi.item(serverId, requireServer: true);
+    if (cur.ok && context.mounted) {
+      await showCommunityDetail(context, cur.data!.card, forceSheet: true);
+      cur = await CommunityApi.item(serverId, requireServer: true); // وضعیتِ تازه بعد از بستنِ پنل
+    }
+    if (cur.ok) {
+      // کارتِ ذخیره‌شده‌ی بعد از لغوِ انتشار دوباره ثبت نشود
+      if (_readPubP(prefs).containsKey(qaId)) await _setPub(prefs, qaId, serverId, cur.data!.card.isPublic);
+    } else if (cur.error == 'not_found') {
+      await _writePubP(prefs, _readPubP(prefs)..remove(qaId));
+      if (context.mounted) _snack(context, errorText(context, 'not_found'));
+    }
   }
 
   // ───────────── 🎬 اشتراکِ ویدیو (فقط مدیر) ─────────────

@@ -62,10 +62,6 @@ class AdminSync {
     }
   }
 
-  /// بعد از قفل/بازکردنِ قفل: نسخه‌ی کاملِ منتشرشده‌ی همین یادداشت به‌روز شود.
-  static void grammarLocksChanged(GrammarNote n) =>
-      _enqueue('grammar:${n.id}', null, {'thread': [for (final e in n.thread) e.toJson()]});
-
   /// هنگامِ بازشدنِ برنامه: اگر تغییرِ ارسال‌نشده‌ای مانده، فرستاده شود.
   static Future<void> resume() async {
     try {
@@ -89,11 +85,6 @@ class AdminSync {
       try {
         final p = await SharedPreferences.getInstance();
         if (!_read(p, _kPubKey).containsKey(clientId)) return; // منتشر نشده
-        // 🔒 پرسش‌های قفل‌شده هیچ‌وقت فرستاده نمی‌شوند
-        final thread = body['thread'];
-        if (thread is List && clientId.startsWith('grammar:')) {
-          body = {...body, 'thread': GrammarLocks.visible(p, clientId.split(':q').first, thread)};
-        }
         final q = _read(p, _kQueueKey);
         final prev = q[clientId] is Map ? Map<String, dynamic>.from(q[clientId] as Map) : <String, dynamic>{};
         q[clientId] = {
@@ -133,11 +124,25 @@ class AdminSync {
           } else if (cur.data!.card.mine) {
             final card = cur.data!.card;
             final title = (entry['title'] ?? card.title).toString();
+            final body = <String, dynamic>{
+              ...cur.data!.body,
+              ...Map<String, dynamic>.from(entry['body'] as Map? ?? {}),
+            };
+            // ✏️ پرسش‌وپاسخِ تکی: عنوانِ پرسشی که مدیر ویرایش کرده حفظ شود
+            final oldT = cur.data!.body['thread'];
+            final newT = body['thread'];
+            if (clientId.contains(':q') &&
+                oldT is List && oldT.isNotEmpty && oldT.first is Map &&
+                newT is List && newT.isNotEmpty && newT.first is Map) {
+              body['thread'] = [
+                {...Map<String, dynamic>.from(newT.first as Map), 'question': (oldT.first as Map)['question']}
+              ];
+            }
             final r = await CommunityApi.publish(
               clientId: clientId,
               kind: card.kind,
               title: title,
-              body: {...cur.data!.body, ...Map<String, dynamic>.from(entry['body'] as Map? ?? {})},
+              body: body,
               lang: card.lang,
               level: card.level,
               category: card.category,

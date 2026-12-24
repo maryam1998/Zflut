@@ -39,7 +39,6 @@ import 'grammar_topic.dart';
 import '../../core/widgets/call_icon.dart';
 import '../community/community_share.dart';
 import '../community/grammar_qa_actions.dart';
-import '../../core/community/admin_sync.dart';
 import '../community/community_share_sheet.dart' show GrammarShareRow, ShareGate;
 import '../community/community_grammar_widgets.dart' show CommunityGrammarSection, SavedCommunityGrammarList;
 
@@ -1449,7 +1448,7 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
                                       ),
                                     ),
                                   ),
-                                  // 👑 اشتراک و قفلِ همین پرسش‌وپاسخ (فقط مدیر)
+                                  // 👑 اشتراک و خصوصیِ همین پرسش‌وپاسخ (فقط مدیر)
                                   if (!note.id.startsWith('cm:'))
                                     GrammarQaActions(
                                       base: 'grammar:${note.id}',
@@ -1462,10 +1461,6 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
                                       category: _qaCategory(note),
                                       categoryLabel: grammarCardInfo(_qaCategory(note)).label(
                                           Localizations.localeOf(context).languageCode),
-                                      onLockChanged: (_) async {
-                                        AdminSync.grammarLocksChanged(note);
-                                        return true;
-                                      },
                                     ),
                                   _MiniAction(
                                     icon: Icons.edit_outlined,
