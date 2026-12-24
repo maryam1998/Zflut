@@ -156,8 +156,19 @@ function previewOf(raw, kind) {
   }
   if (kind === "youtube") return "";
   if (kind === "grammar") txt = String(txt).replace(/[#*_`>|~-]+/g, " ").replace(/\s+/g, " ");
-  return clean(txt, 240);
+  // گرامر: جمله پیش از ترجمه می‌آید؛ جای بیشتر لازم است تا ترجمه بریده نشود
+  return clean(txt, kind === "grammar" ? 600 : 240);
 }
+
+/** اولین پرسشِ گرامر (برای کارتِ «پیشنهاد برای شما»). فهرست‌ها ستونِ q را دارند؛ «item» کلِ body را. */
+function questionOf(r) {
+  if (r.kind !== "grammar") return "";
+  if (r.q !== undefined) return clean(r.q, 200);
+  try { return clean(JSON.parse(r.body || "{}").thread?.[0]?.question, 200); } catch { return ""; }
+}
+
+// body در فهرست‌ها بریده می‌شود؛ پرسش از body کامل در خودِ SQL خوانده می‌شود
+const Q_COL = "CASE WHEN kind = 'grammar' AND json_valid(body) THEN json_extract(body, '$.thread[0].question') END AS q";
 
 /** لینکِ ویدیوی یوتیوب (برای تصویرِ بندانگشتی و آمارِ یوتیوب در اپ). */
 function ytUrlOf(raw) {
@@ -192,6 +203,7 @@ function card(r, me, admin) {
     // 🕶 ویدیوها بدونِ نامِ منتشرکننده نمایش داده می‌شوند
     author: r.kind === "youtube" ? "" : (r.author || ""), saves: r.saves | 0, views: r.views | 0, created: r.created,
     preview, mine: r.owner === me,
+    ...(r.kind === "grammar" ? { question: questionOf(r) } : {}),
     // 👑 فقط برای مدیر
     ...(admin ? { pinned: r.pinned | 0, admin_hidden: (r.admin_hidden | 0) === 1, home_rank: r.home_rank | 0, audience: r.audience || "all" } : {}),
     ...(r.owner === me ? { visibility: r.visibility, status: r.status, client_id: r.client_id } : {}),
@@ -489,7 +501,7 @@ export async function handleCommunity(request, env, url, cors) {
       }
       const sqlLimit = limit + 1 + (excl ? 3 : 0); // حاشیه برای ردیف‌هایی که مالِ خودِ کاربرند
       const sql =
-        `SELECT id, owner, client_id, kind, title, substr(body,1,2000) AS body, lang, level, category, author, visibility, status, saves, views, created, pinned, admin_hidden, home_rank, audience ` +
+        `SELECT id, owner, client_id, kind, title, substr(body,1,2000) AS body, ${Q_COL}, lang, level, category, author, visibility, status, saves, views, created, pinned, admin_hidden, home_rank, audience ` +
         `FROM community_items WHERE ${where.join(" AND ")} ORDER BY ${order} LIMIT ? OFFSET ?`;
       const fetchRows = async () => {
         const { results } = await env.TR_DB.prepare(sql).bind(...args, sqlLimit, offset).all();
@@ -507,7 +519,7 @@ export async function handleCommunity(request, env, url, cors) {
 
     if (request.method === "GET" && path === "mine") {
       const { results } = await env.TR_DB.prepare(
-        "SELECT id, owner, client_id, kind, title, substr(body,1,2000) AS body, lang, level, category, author, visibility, status, saves, views, created, pinned, admin_hidden, home_rank, audience " +
+        `SELECT id, owner, client_id, kind, title, substr(body,1,2000) AS body, ${Q_COL}, lang, level, category, author, visibility, status, saves, views, created, pinned, admin_hidden, home_rank, audience ` +
         "FROM community_items WHERE owner = ? ORDER BY updated DESC LIMIT 300"
       ).bind(me).all();
       return jr({ items: (results || []).map((r) => card(r, me, admin)) }, 200, cors);

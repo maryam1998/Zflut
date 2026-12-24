@@ -24,6 +24,7 @@ class CommunityCard {
   final String category; // دسته‌ی گرامری (کلیدِ grammarCardKey؛ فقط برای گرامر)
   final String author;
   final String preview;
+  final String question; // اولین پرسشِ گرامر (فقط گرامر)
   final int saves;
   final int views;
   final int created;
@@ -49,6 +50,7 @@ class CommunityCard {
     this.category = '',
     required this.author,
     required this.preview,
+    this.question = '',
     required this.saves,
     required this.views,
     required this.created,
@@ -78,6 +80,7 @@ class CommunityCard {
         category: (j['category'] ?? '').toString(),
         author: (j['author'] ?? '').toString(),
         preview: (j['preview'] ?? '').toString(),
+        question: (j['question'] ?? '').toString(),
         saves: (j['saves'] as num?)?.toInt() ?? 0,
         views: (j['views'] as num?)?.toInt() ?? 0,
         created: (j['created'] as num?)?.toInt() ?? 0,
@@ -105,6 +108,7 @@ class CommunityCard {
         'category': category,
         'author': author,
         'preview': preview,
+        if (question.isNotEmpty) 'question': question,
         'saves': saves,
         'views': views,
         'created': created,

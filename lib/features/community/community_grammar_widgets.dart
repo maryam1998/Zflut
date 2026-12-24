@@ -7,6 +7,7 @@
 // 💰 همه‌ی این‌ها فقط D1 را می‌خوانند؛ هیچ AI/اعتباری مصرف نمی‌شود.
 import '../../core/widgets/ai_answer_tools.dart';
 import '../../core/text/bidi.dart';
+import '../../core/text/grammar_card.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -94,7 +95,23 @@ class CommunityGrammarCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       textDirection: autoDir(card.title),
                       style: TextStyle(color: c.ink, fontSize: 14.5, fontWeight: FontWeight.w800)),
-                  if (card.preview.isNotEmpty) ...[
+                  if (isGrammarSentenceNote(card.preview))
+                    Consumer(builder: (_, ref, __) {
+                      final tr = grammarPreviewTranslation(
+                          card.preview, ref.watch(languageSelectionProvider).native);
+                      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                        for (final line in [tr, if (card.question.isNotEmpty) '💬 ${card.question}'])
+                          if (line.isNotEmpty) ...[
+                            const SizedBox(height: 3),
+                            Text(bidiIsolate(line, textDir(line)),
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                textDirection: textDir(line),
+                                style: TextStyle(color: c.inkSoft, fontSize: 12.5, height: 1.6)),
+                          ],
+                      ]);
+                    })
+                  else if (card.preview.isNotEmpty) ...[
                     const SizedBox(height: 3),
                     Text(bidiIsolate(grammarOrder(card.preview), autoDir(card.preview)),
                         maxLines: 2,
@@ -986,15 +1003,20 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
     final c = context.appColors;
     final cat = it.category.isEmpty ? '' : grammarCardInfo(it.category).label(_ui(context));
     final parts = _suggParts(it.preview);
-    final asks = _suggTitleAsks(it.title, it.preview);
-    final matches = parts.question.isNotEmpty && _suggTitleIsQuestion(it.title, parts.question);
+    // یادداشتِ «🧩 جمله»: جمله ← ترجمه ← پرسش
+    final sentenceNote = isGrammarSentenceNote(it.preview);
+    final asks = !sentenceNote && _suggTitleAsks(it.title, it.preview);
+    final matches = !sentenceNote && parts.question.isNotEmpty && _suggTitleIsQuestion(it.title, parts.question);
     final onlyQuestion = asks || matches;
     // فقط پرسش: جوابی که بعد از پرسش آمده نشان داده نمی‌شود
     final fromTitle = onlyQuestion &&
         it.title.isNotEmpty &&
         it.title != 'تصحیحِ مکالمه' &&
         it.title != 'Conversation fix';
-    final question = fromTitle ? it.title : parts.question;
+    final translation = sentenceNote
+        ? grammarPreviewTranslation(it.preview, ref.read(languageSelectionProvider).native)
+        : parts.translation;
+    final question = fromTitle ? it.title : (sentenceNote ? it.question : parts.question);
     final body = TextStyle(color: c.inkSoft, fontSize: 12, height: 1.6);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       if (cat.isNotEmpty)
@@ -1010,9 +1032,9 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
               _grammarLine(it.title,
                   maxLines: 2,
                   style: TextStyle(color: c.ink, fontSize: 14.5, fontWeight: FontWeight.w800, height: 1.35)),
-              if (parts.translation.isNotEmpty) ...[
+              if (translation.isNotEmpty) ...[
                 const SizedBox(height: 1),
-                _grammarLine(parts.translation, maxLines: question.isEmpty ? 2 : 1, style: body),
+                _grammarLine(translation, maxLines: question.isEmpty ? 2 : 1, style: body),
               ],
             ],
             if (question.isNotEmpty) ...[

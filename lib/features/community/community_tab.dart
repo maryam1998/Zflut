@@ -5,6 +5,7 @@
 // 💰 دیدن/جست‌وجو/ذخیره = فقط خواندنِ دیتابیس (D1)؛ هیچ AI و هیچ اعتباری مصرف نمی‌شود.
 import '../../core/widgets/ai_answer_tools.dart';
 import '../../core/text/bidi.dart';
+import '../../core/text/grammar_card.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -959,8 +960,12 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
           for (final t in b['thread'] as List)
             if (t is Map) Map<String, dynamic>.from(t),
       ];
+      final md = (b['markdown'] ?? '').toString();
+      final word = (b['word'] ?? '').toString();
+      // قالب: جمله ← ترجمه (داخلِ کادر) ← پرسش ← پاسخ
+      final sentenceNote = isGrammarSentenceNote(md) && word.trim().isNotEmpty;
       return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        if ((b['sentence'] ?? '').toString().trim().isNotEmpty)
+        if (!sentenceNote && (b['sentence'] ?? '').toString().trim().isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: SelectableText((b['sentence']).toString(),
@@ -968,12 +973,12 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
                 style: TextStyle(color: c.inkSoft, fontSize: 13, fontStyle: FontStyle.italic)),
           ),
         // 🎨 همان کادرِ طلاییِ تبِ گرامر
-        _aiBox(c, grammarOrder((b['markdown'] ?? '').toString())),
+        _aiBox(c, sentenceNote ? grammarSentenceBox(md, word) : grammarOrder(md)),
         for (final t in thread) ...[
           const SizedBox(height: 10),
-          Text((t['question'] ?? '').toString(),
+          Text('💬 ${(t['question'] ?? '').toString()}',
               textDirection: autoDir((t['question'] ?? '').toString()),
-              style: TextStyle(color: c.inkSoft, fontSize: 12, fontWeight: FontWeight.w700)),
+              style: TextStyle(color: c.ink, fontSize: 14, height: 1.6, fontWeight: FontWeight.w700)),
           const SizedBox(height: 4),
           _aiBox(c, (t['answer'] ?? '').toString()),
         ],
