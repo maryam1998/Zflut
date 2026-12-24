@@ -852,13 +852,27 @@ String _noteTitle(BuildContext context, GrammarNote n) {
 
 /// خلاصه‌ی ساده‌ی متن برای کارتِ بسته.
 String _preview(GrammarNote n) {
+  // لغت/جمله‌ای که در عنوانِ کارت آمده دوباره نشان داده نمی‌شود
+  String norm(String s) => s
+      .replaceAll(RegExp(r'[*_`#"“”«».!?؟…\s]+'), '')
+      .toLowerCase();
+  final shown = <String>{
+    norm(n.title.trim().isNotEmpty
+        ? n.title
+        : (n.word.trim().isNotEmpty ? n.word : n.sentence)),
+  };
   final lines = <String>[];
   for (final raw in n.markdown.split('\n')) {
     final t = raw
         .replaceAll(RegExp(r'\*\*|__|`|^\s*#{1,6}\s*|\|'), ' ')
         .trim();
     if (t.isEmpty || RegExp(r'^[-: ]+$').hasMatch(t)) continue;
-    if (lines.isEmpty && t == n.title.trim()) continue;
+    // سرتیترِ «🧩 لغت/جمله»
+    if (t.startsWith('🧩')) continue;
+    if (lines.isEmpty && shown.contains(norm(t))) continue;
+    // «**جمله:** …» وقتی همان متنِ عنوان است
+    final labeled = RegExp(r'^\s*\*\*[^*]+:\*\*(.+)$').firstMatch(raw.trim());
+    if (labeled != null && shown.contains(norm(labeled.group(1)!))) continue;
     lines.add(t);
     if (lines.length == 3) break;
   }
