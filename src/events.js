@@ -2,7 +2,9 @@
 // 📈 ثبتِ رویدادهای استفاده از امکانات اپ (برای پنلِ All Ling One Admin)
 //
 //  • فقط «ثبت»؛ هیچ سقف/کش/زنجیره‌ی AI یا رفتارِ فعلیِ اپ را تغییر نمی‌دهد.
-//  • usage_events      : رویدادِ خام (یک ردیف برای هر استفاده). کلیدِ ev یکتاست → ثبتِ تکراری (retry) نادیده گرفته می‌شود.
+//  • رویدادِ خام ذخیره نمی‌شود (جدولِ قدیمیِ usage_events فقط برای داده‌ی قبلی می‌ماند).
+//  • فقط استفاده‌ی موفق، و حداکثر ۱۰۰ کاربر (stat_slots). شناسه‌ی کاربر هش می‌شود (h:…)؛ ایمیل/نام ذخیره نمی‌شود.
+//  • usage_seen        : فقط شناسه‌ی رویداد برای جلوگیری از شمارشِ دوباره؛ بعد از ۳ روز پاک می‌شود.
 //  • usage_user_daily  : تجمیعِ روز × بخش × کاربر (تعدادِ استفاده + موفق/ناموفق). «کاربران منحصربه‌فرد» = تعدادِ ردیف‌ها،
 //                        «تعدادِ استفاده» = جمعِ n. پنل برای نمودارها فقط همین جدولِ کوچک را می‌خواند.
 //  • فقط از لحظه‌ی راه‌اندازیِ این فایل ثبت می‌شود (آمارِ قبلی وجود ندارد و با جدید ترکیب نمی‌شود): جدولِ usage_meta
@@ -17,7 +19,9 @@ const MAX_PER_USER_DAY = 3000; // سقفِ محافظتی در برابر اسپ
 const FEATURE_RE = /^[a-z0-9_]{1,32}$/;
 const OP_RE = /^[a-z0-9_]{1,24}$/;
 
+const MAX_STAT_USERS = 100; // سقفِ کاربرانی که در آمار می‌آیند
 let ready = false;
+let cleanedDay = "";
 export async function ensureEventTables(env) {
   if (ready || !env.TR_DB) return;
   await env.TR_DB.batch([
@@ -35,6 +39,8 @@ export async function ensureEventTables(env) {
         "PRIMARY KEY (day, feature, user_id))"
     ),
     env.TR_DB.prepare("CREATE TABLE IF NOT EXISTS usage_meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)"),
+    env.TR_DB.prepare("CREATE TABLE IF NOT EXISTS stat_slots (uid TEXT PRIMARY KEY)"),
+    env.TR_DB.prepare("CREATE TABLE IF NOT EXISTS usage_seen (ev TEXT PRIMARY KEY, day TEXT NOT NULL)"),
   ]);
   // تاریخِ شروعِ ثبت (یک‌بار؛ بعد از آن عوض نمی‌شود)
   await env.TR_DB.prepare("INSERT OR IGNORE INTO usage_meta (k, v) VALUES ('events_started', ?1)")
@@ -44,36 +50,54 @@ export async function ensureEventTables(env) {
 
 function dayOf(ts) { return new Date(ts).toISOString().slice(0, 10); }
 
+/** شناسه‌ی بی‌نام برای آمار (برگشت‌پذیر نیست). */
+async function anonId(env, userId) {
+  const data = new TextEncoder().encode("pop|" + (env.STATS_SALT || env.SESSION_SECRET || "") + "|" + userId);
+  const h = new Uint8Array(await crypto.subtle.digest("SHA-256", data));
+  return "h:" + [...h.slice(0, 12)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/** true اگر کاربر جزوِ ۱۰۰ نفرِ آمار است (یا هنوز جا هست و همین حالا اضافه شد). */
+async function takeSlot(env, uid) {
+  await env.TR_DB.prepare(
+    "INSERT OR IGNORE INTO stat_slots (uid) SELECT ?1 WHERE (SELECT COUNT(*) FROM stat_slots) < ?2"
+  ).bind(uid, MAX_STAT_USERS).run();
+  return !!(await env.TR_DB.prepare("SELECT 1 AS x FROM stat_slots WHERE uid = ?1").bind(uid).first());
+}
+
 /**
- * رویدادها را (idempotent) می‌نویسد. فقط رویدادهای «واقعاً تازه» در تجمیع شمرده می‌شوند.
+ * فقط استفاده‌های موفق را مستقیم در شمارنده‌ی تجمیعی می‌نویسد (idempotent).
  * events: [{ ev, feature, op, ok, ts }]
  */
-export async function writeEvents(env, userId, events, src) {
-  if (!env.TR_DB || !userId || !events.length) return 0;
+export async function writeEvents(env, userId, events) {
+  if (!env.TR_DB || !userId) return 0;
+  const good = events.filter((e) => e.ok);
+  if (!good.length) return 0; // تلاشِ ناموفق شمرده نمی‌شود و جای کاربر هم نمی‌گیرد
   await ensureEventTables(env);
-  const ins = env.TR_DB.prepare(
-    "INSERT OR IGNORE INTO usage_events (ev, user_id, feature, op, ok, ts, day, src) VALUES (?1,?2,?3,?4,?5,?6,?7,?8)"
-  );
-  const res = await env.TR_DB.batch(
-    events.map((e) => ins.bind(e.ev, userId, e.feature, e.op, e.ok ? 1 : 0, e.ts, dayOf(e.ts), src))
-  );
-  // فقط ردیف‌هایی که واقعاً درج شدند (meta.changes = 1) در تجمیع حساب می‌شوند → ثبتِ تکراری شمرده نمی‌شود
+  const uid = await anonId(env, userId);
+  if (!(await takeSlot(env, uid))) return 0; // کاربرِ صد و یکم به بعد
+  const today = dayOf(Date.now());
+  if (cleanedDay !== today) {
+    cleanedDay = today;
+    await env.TR_DB.prepare("DELETE FROM usage_seen WHERE day < ?1").bind(dayOf(Date.now() - 3 * 86400000)).run();
+  }
+  const ins = env.TR_DB.prepare("INSERT OR IGNORE INTO usage_seen (ev, day) VALUES (?1, ?2)");
+  // شناسه‌ی رویداد شاملِ شناسه‌ی خامِ کاربر است → با شناسه‌ی هش‌شده جایگزین می‌شود
+  const res = await env.TR_DB.batch(good.map((e) => ins.bind(e.ev.split(String(userId)).join(uid), today)));
   const agg = new Map();
-  events.forEach((e, i) => {
-    const ch = res[i] && res[i].meta ? res[i].meta.changes : 0;
-    if (!ch) return;
+  good.forEach((e, i) => {
+    if (!(res[i] && res[i].meta && res[i].meta.changes)) return;
     const k = dayOf(e.ts) + "|" + e.feature;
-    const a = agg.get(k) || { day: dayOf(e.ts), feature: e.feature, n: 0, ok: 0 };
+    const a = agg.get(k) || { day: dayOf(e.ts), feature: e.feature, n: 0 };
     a.n += 1;
-    if (e.ok) a.ok += 1;
     agg.set(k, a);
   });
   if (!agg.size) return 0;
   const up = env.TR_DB.prepare(
-    "INSERT INTO usage_user_daily (day, feature, user_id, n, ok_n) VALUES (?1,?2,?3,?4,?5) " +
-      "ON CONFLICT(day, feature, user_id) DO UPDATE SET n = n + ?4, ok_n = ok_n + ?5"
+    "INSERT INTO usage_user_daily (day, feature, user_id, n, ok_n) VALUES (?1,?2,?3,?4,?4) " +
+      "ON CONFLICT(day, feature, user_id) DO UPDATE SET n = n + ?4, ok_n = ok_n + ?4"
   );
-  await env.TR_DB.batch([...agg.values()].map((a) => up.bind(a.day, a.feature, userId, a.n, a.ok)));
+  await env.TR_DB.batch([...agg.values()].map((a) => up.bind(a.day, a.feature, uid, a.n)));
   return [...agg.values()].reduce((s, a) => s + a.n, 0);
 }
 
@@ -88,8 +112,8 @@ function rid() {
 export async function logServerEvent(env, userId, feature, op, ok, idHint) {
   try {
     if (!userId || !FEATURE_RE.test(feature) || !OP_RE.test(op)) return;
-    const id = idHint ? "s:" + String(idHint).slice(0, 64) + ":" + feature + ":" + op : "s:" + rid();
-    await writeEvents(env, String(userId), [{ ev: id, feature, op, ok: !!ok, ts: Date.now() }], "server");
+    const id = idHint ? "s:" + String(userId) + ":" + String(idHint).slice(0, 64) + ":" + feature + ":" + op : "s:" + rid();
+    await writeEvents(env, String(userId), [{ ev: id, feature, op, ok: !!ok, ts: Date.now() }]);
   } catch (e) {
     console.log("logServerEvent error", String(e));
   }
@@ -141,9 +165,9 @@ export async function handleEvents(request, env, cors) {
     // سقفِ محافظتیِ روزانه برای هر کاربر
     const day = dayOf(now);
     const c = await env.TR_DB.prepare("SELECT COALESCE(SUM(n),0) AS n FROM usage_user_daily WHERE day = ?1 AND user_id = ?2")
-      .bind(day, String(sess.sub)).first();
+      .bind(day, await anonId(env, String(sess.sub))).first();
     if (c && Number(c.n) >= MAX_PER_USER_DAY) return json({ ok: true, n: 0, capped: true });
-    const n = await writeEvents(env, String(sess.sub), events, "app");
+    const n = await writeEvents(env, String(sess.sub), events);
     return json({ ok: true, n });
   } catch (e) {
     console.log("handleEvents error", String(e));

@@ -109,7 +109,7 @@ function skuPrices(env) {
 
 // ترجمه فقط در «گزارش مصرف هوش مصنوعی» می‌آید، نه در رتبه‌بندیِ محبوبیت.
 // other = درخواستِ /api/generate بدونِ X-Feature (عمدتاً ترجمه/بازبینی)؛ امکانِ قابل‌مشاهده برای کاربر نیست.
-const NOT_POPULAR = " AND feature NOT IN ('translate','other')";
+const NOT_POPULAR = " AND feature NOT IN ('translate','other') AND user_id LIKE 'h:%'"; // h: = آمارِ بی‌نامِ حداکثر ۱۰۰ کاربر
 
 // ───────────── Overview ─────────────
 async function overview(env, url) {
@@ -244,15 +244,9 @@ async function popularityDetail(env, url) {
   const r = range(url);
   const feature = (url.searchParams.get("feature") || "").toLowerCase();
   if (!/^[a-z0-9_]{1,32}$/.test(feature)) return { error: "bad_feature" };
-  const byDay = await q(env, "SELECT day, SUM(n) AS uses, SUM(ok_n) AS ok_uses, COUNT(DISTINCT user_id) AS users FROM usage_user_daily WHERE feature = ?1 AND day >= ?2 AND day <= ?3 GROUP BY day ORDER BY day", [feature, r.from, r.to]);
-  const topUsers = await q(env, "SELECT user_id, SUM(n) AS uses FROM usage_user_daily WHERE feature = ?1 AND day >= ?2 AND day <= ?3 GROUP BY user_id ORDER BY uses DESC LIMIT 15", [feature, r.from, r.to]);
+  const byDay = await q(env, "SELECT day, SUM(n) AS uses, SUM(ok_n) AS ok_uses, COUNT(DISTINCT user_id) AS users FROM usage_user_daily WHERE feature = ?1 AND day >= ?2 AND day <= ?3 AND user_id LIKE 'h:%' GROUP BY day ORDER BY day", [feature, r.from, r.to]);
   const ops = await q(env, "SELECT op, COUNT(*) AS n, SUM(ok) AS ok_n, src FROM usage_events WHERE feature = ?1 AND day >= ?2 AND day <= ?3 GROUP BY op, src ORDER BY n DESC", [feature, r.from, r.to]);
-  const su = await supabaseUsers(env);
-  const emails = new Map((su.list || []).map((u) => [u.id, u.email]));
-  return {
-    range: r, feature, by_day: byDay.rows, ops: ops.rows,
-    top_users: topUsers.rows.map((x) => ({ user_id: x.user_id, email: emails.get(x.user_id) || "", uses: Number(x.uses) })),
-  };
+  return { range: r, feature, by_day: byDay.rows, ops: ops.rows, top_users: [] }; // آمار بی‌نام است
 }
 
 

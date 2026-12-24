@@ -152,6 +152,8 @@ class _AppShellState extends ConsumerState<AppShell> {
   /// جابه‌جاییِ تب را ثبت می‌کند (فقط حسابداری؛ هیچ setState ای نیست).
   void _track(String loc) {
     if (loc == _loc) return;
+    // باز شدنِ خودکار (شروعِ اپ) یا برگشت با دکمه‌ی گوشی در آمار حساب نمی‌شود
+    final userOpened = _loc.isNotEmpty && !_goingBack;
     if (_goingBack) {
       _goingBack = false;
     } else if (_loc.isNotEmpty) {
@@ -163,7 +165,7 @@ class _AppShellState extends ConsumerState<AppShell> {
     _loc = loc;
     // 📈 آمارِ استفاده از امکانات: «باز شدنِ تب» (مثلاً /words → words). فقط ثبت؛ هیچ اثری روی رفتارِ تب ندارد.
     final tabName = loc.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '_').replaceAll(RegExp(r'^_+|_+$'), '');
-    if (tabName.isNotEmpty) UsageEvents.record('tab_' + tabName);
+    if (userOpened && tabName.isNotEmpty) UsageEvents.record('tab_' + tabName);
     _lastBack = null; // تبِ جدید = هشدارِ خروجِ قبلی باطل
     _persistNav();
   }

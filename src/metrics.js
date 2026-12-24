@@ -65,7 +65,8 @@ export function modelOf(env, provider) {
 
 // بخش‌هایی که با /api/use «شروع» ثبت می‌شوند (usage.js FEATURES)؛ برای اینکه یک استفاده دو بار در آمارِ محبوبیت نیاید،
 // از recordUsage برای آن‌ها رویداد ساخته نمی‌شود (فقط برای بقیه، مثل translate/other).
-const START_LOGGED = new Set(["example", "grammar", "story", "chat", "videocall", "live", "magnifier", "ytsub", "import"]);
+// دقیقه: درخواست‌های داخلِ یک بازه = یک استفاده
+const SESSION_MIN = { chat: 30, videocall: 30, live: 30, magnifier: 30, ytsub: 60 };
 
 export function estTokens(s) {
   const t = String(s || "");
@@ -128,8 +129,13 @@ export async function recordUsage(env, request, o) {
     await env.TR_DB.batch(writes); // یک تراکنش: آمارِ روزانه + لاگ + تجمیعی، یا هیچ‌کدام
     if (!cached) await recordAiKind(env, request, sess.sub, feature, !!okReq); // برچسبِ درخواست (جدول جدا)؛ پاسخِ کش، مصرفِ AI نیست
     // رویدادِ استفاده (برای آمارِ محبوبیت) — فقط بخش‌هایی که با /api/use شمرده نمی‌شوند
-    if (!START_LOGGED.has(feature)) {
-      await logServerEvent(env, sess.sub, feature, "ai", !!okReq, request.headers.get("X-Use-Id") || "");
+    // ایمپورت در /api/use ثبت می‌شود. بخش‌های «نشستی» (چند درخواست = یک استفاده) با بازه‌ی زمانی یکی می‌شوند.
+    if (feature !== "import") {
+      const win = SESSION_MIN[feature];
+      const useId = win
+        ? "w" + Math.floor(nowMs / (win * 60000))
+        : request.headers.get("X-Use-Id") || "";
+      await logServerEvent(env, sess.sub, feature, "ai", !!okReq, useId);
     }
   } catch (e) {
     console.log("recordUsage error", String(e));
