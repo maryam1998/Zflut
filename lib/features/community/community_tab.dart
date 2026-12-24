@@ -3,6 +3,7 @@
 // آن را عمومی/خصوصی یا لغو می‌کند.
 //
 // 💰 دیدن/جست‌وجو/ذخیره = فقط خواندنِ دیتابیس (D1)؛ هیچ AI و هیچ اعتباری مصرف نمی‌شود.
+import '../../core/widgets/ai_answer_tools.dart';
 import '../../core/text/bidi.dart';
 import 'dart:async';
 
@@ -895,7 +896,17 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
   Widget _aiBox(AppThemeColorsExt c, String md) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
         decoration: BoxDecoration(color: c.goldSoft, borderRadius: BorderRadius.circular(10)),
-        child: MiniMarkdown(text: decodeHtmlEntities(md), code: _card.lang.isEmpty ? null : _card.lang),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            MiniMarkdown(text: decodeHtmlEntities(md), code: _card.lang.isEmpty ? null : _card.lang),
+            // 🌐 ترجمه به زبان‌های انتخابیِ کاربر (مثلِ تبِ گرامر)
+            AiAnswerTools(
+                text: md,
+                sourceLang: grammarAnswerLang(md, ref.read(languageSelectionProvider).native)),
+          ],
+        ),
       );
 
   Widget _body(AppThemeColorsExt c) {

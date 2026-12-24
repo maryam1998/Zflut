@@ -30,6 +30,15 @@ List<String> answerTranslationLangs(LanguageSelection sel, String source) {
   return out;
 }
 
+/// زبانِ توضیحِ یک گرامرِ اشتراکی (ممکن است نویسنده‌اش فارسی‌زبان باشد و خواننده نه).
+/// null = زبانِ مادریِ کاربر.
+String? grammarAnswerLang(String text, String native) {
+  final arabic = RegExp(r'[\u0600-\u06FF]').allMatches(text).length;
+  final latin = RegExp(r'[A-Za-z\u00C0-\u024F]').allMatches(text).length;
+  if (arabic <= latin) return null;
+  return const {'fa', 'ar', 'ur', 'ckb', 'ku', 'ps'}.contains(native) ? null : 'fa';
+}
+
 /// نوارِ زیرِ کادرِ جوابِ هوش مصنوعی — هم‌شکلِ کارتِ لغت:
 ///   [FA] [ES] [DE] …                      🧬 🔊   ← 🔊 سمتِ راست
 /// با زدنِ هر زبان (مبدأ و تارگت‌های کاربر)، جواب به همان زبان ترجمه و در یک

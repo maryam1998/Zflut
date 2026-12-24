@@ -1,4 +1,5 @@
 import '../../core/text/paste_format.dart';
+import '../../core/widgets/roman_line.dart';
 import '../shell/widgets/tour_extras.dart';
 import '../../core/text/bidi.dart';
 import 'dart:async';
@@ -1696,6 +1697,7 @@ class _StoryReaderPanelState extends ConsumerState<StoryReaderPanel> {
               ),
             ],
           ),
+          RomanLine(langCode: widget.langCode, text: shownText, leftInset: 0),
           if (showTr)
             for (final lang in _langs)
               if (!skipLangs.contains(lang))
@@ -1807,24 +1809,28 @@ class _StoryReaderPanelState extends ConsumerState<StoryReaderPanel> {
                 const SizedBox(width: 10),
                 Expanded(
                   child: t != null
-                      ? SizedBox(
-                          width: double.infinity,
-                          child: SelectableSyncText(
-                            code: lang,
-                            id: id,
-                            text: t,
-                            sentence: t,
-                            runs: eqRuns,
-                            style: TextStyle(
-                              color: _kTrColor,
-                              fontSize: 15 * tp.scaleFactor,
-                              height: 1.7,
-                              fontWeight:
-                                  boldTr ? FontWeight.w600 : FontWeight.w400,
+                      ? Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            SelectableSyncText(
+                              code: lang,
+                              id: id,
+                              text: t,
+                              sentence: t,
+                              runs: eqRuns,
+                              style: TextStyle(
+                                color: _kTrColor,
+                                fontSize: 15 * tp.scaleFactor,
+                                height: 1.7,
+                                fontWeight:
+                                    boldTr ? FontWeight.w600 : FontWeight.w400,
+                              ),
+                              textDirection: dir,
+                              textAlign: TextAlign.justify,
                             ),
-                            textDirection: dir,
-                            textAlign: TextAlign.justify,
-                          ),
+                            RomanLine(langCode: lang, text: t, leftInset: 0),
+                          ],
                         )
                       : Padding(
                           padding: const EdgeInsets.only(top: 6),

@@ -1,4 +1,5 @@
 import '../text/bidi.dart';
+import 'roman_line.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -567,20 +568,31 @@ class _SelectionCardState extends ConsumerState<SelectionCard>
                         child: SingleChildScrollView(
                           child: Padding(
                             padding: const EdgeInsets.only(top: 6),
-                            child: Align(
-                              alignment: dirFor(lang) == TextDirection.rtl
-                                  ? Alignment.centerRight
-                                  : Alignment.centerLeft,
-                              child: Text(
-                                _text,
-                                textDirection: dirFor(lang),
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: _whole ? 15 : 21,
-                                  fontWeight: FontWeight.w800,
-                                  height: 1.2,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Align(
+                                  alignment: dirFor(lang) == TextDirection.rtl
+                                      ? Alignment.centerRight
+                                      : Alignment.centerLeft,
+                                  child: Text(
+                                    _text,
+                                    textDirection: dirFor(lang),
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: _whole ? 15 : 21,
+                                      fontWeight: FontWeight.w800,
+                                      height: 1.2,
+                                    ),
+                                  ),
                                 ),
-                              ),
+                                // 🔤 خوانشِ لاتینِ لغتِ انتخاب‌شده
+                                RomanLine(
+                                    langCode: lang,
+                                    text: _text,
+                                    leftInset: 0,
+                                    color: kCardTextSoft),
+                              ],
                             ),
                           ),
                         ),
@@ -903,15 +915,26 @@ class _TranslationLineState extends ConsumerState<_TranslationLine> {
 
     Widget body;
     if (res != null) {
-      body = Align(
-        alignment: rtl ? Alignment.centerRight : Alignment.centerLeft,
-        child: Text(
-          res,
-          textDirection: dirFor(widget.to),
-          textAlign: rtl ? TextAlign.right : TextAlign.left,
-          style: const TextStyle(
-              color: kCardTextSoft, fontSize: 17, height: 1.3),
-        ),
+      body = Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Align(
+            alignment: rtl ? Alignment.centerRight : Alignment.centerLeft,
+            child: Text(
+              res,
+              textDirection: dirFor(widget.to),
+              textAlign: rtl ? TextAlign.right : TextAlign.left,
+              style: const TextStyle(
+                  color: kCardTextSoft, fontSize: 17, height: 1.3),
+            ),
+          ),
+          RomanLine(
+              langCode: widget.to,
+              text: res,
+              leftInset: 0,
+              color: kCardTextSoft),
+        ],
       );
     } else if (_failed) {
       body = Align(

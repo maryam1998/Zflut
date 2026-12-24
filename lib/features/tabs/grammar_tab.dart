@@ -931,6 +931,8 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
     if (n.fromUser) {
       return isMostlyArabicScript(n.markdown) ? null : n.langCode;
     }
+    // جوابِ «پرسش از AI» به زبانِ مادریِ کاربر است، نه زبانِ تمرین
+    if (_srcOf(n) == _Src.ai) return null;
     return n.word.trim().isEmpty ? n.langCode : null;
   }
 

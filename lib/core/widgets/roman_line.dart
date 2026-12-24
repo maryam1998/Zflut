@@ -21,12 +21,16 @@ class RomanLine extends ConsumerStatefulWidget {
   /// فاصله از چپ تا هم‌ترازیِ متنِ ترجمه (زیرِ نشانِ زبان)
   final double leftInset;
 
+  /// رنگِ دلخواه (مثلاً روی کادرِ تیره)؛ null = رنگِ ملایمِ تم
+  final Color? color;
+
   const RomanLine({
     super.key,
     required this.langCode,
     required this.text,
     this.compact = false,
     this.leftInset = 36,
+    this.color,
   });
 
   @override
@@ -78,7 +82,7 @@ class _RomanLineState extends ConsumerState<RomanLine> {
             roman,
             textAlign: TextAlign.left,
             style: TextStyle(
-              color: c.inkSoft,
+              color: widget.color ?? c.inkSoft,
               fontSize: (widget.compact ? 10.5 : 11.5) * tp.scaleFactor,
               fontStyle: FontStyle.italic,
               height: 1.25,

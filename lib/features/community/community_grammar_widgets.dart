@@ -5,6 +5,7 @@
 //   • HomeSuggestions           — «پیشنهاد برای شما» (ردیف‌های افقیِ خودکار: ویدیو، داستان، گرامر، متن)
 //
 // 💰 همه‌ی این‌ها فقط D1 را می‌خوانند؛ هیچ AI/اعتباری مصرف نمی‌شود.
+import '../../core/widgets/ai_answer_tools.dart';
 import '../../core/text/bidi.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -392,6 +393,13 @@ class _SavedCard extends StatelessWidget {
               SelectableText(note.markdown.isEmpty ? '' : note.markdown,
                   textDirection: autoDir(note.markdown),
                   style: TextStyle(color: c.ink, fontSize: 13.5, height: 1.8)),
+              // 🌐 ترجمه به زبان‌های انتخابیِ کاربر (مثلِ تبِ گرامر)
+              Consumer(
+                builder: (_, ref, __) => AiAnswerTools(
+                    text: note.markdown,
+                    sourceLang: grammarAnswerLang(
+                        note.markdown, ref.watch(languageSelectionProvider).native)),
+              ),
             ],
           ],
         ),

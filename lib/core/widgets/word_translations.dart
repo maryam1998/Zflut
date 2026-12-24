@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../translate/romanization.dart';
+import 'roman_line.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../providers/ai_settings_provider.dart';
@@ -331,10 +333,28 @@ class _WordTranslationsState extends ConsumerState<WordTranslations> {
         }
         continue;
       }
-      final txt = Text(t,
+      final plain = Text(t,
           textAlign: widget.centered ? TextAlign.center : TextAlign.start,
           textDirection: _dirOf(t),
           style: widget.style);
+      // 🔤 خوانشِ لاتین زیرِ ترجمه (برای زبان‌های دیگر چیزی اضافه نمی‌شود)
+      final Widget txt = Romanization.langs.contains(l)
+          ? Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: widget.centered
+                  ? CrossAxisAlignment.center
+                  : CrossAxisAlignment.start,
+              children: [
+                plain,
+                RomanLine(
+                    langCode: l,
+                    text: t,
+                    leftInset: 0,
+                    compact: true,
+                    color: widget.style.color?.withOpacity(0.75)),
+              ],
+            )
+          : plain;
       final Widget line = labels
           ? Row(
               mainAxisSize: MainAxisSize.min,
