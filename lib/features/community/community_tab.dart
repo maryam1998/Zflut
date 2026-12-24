@@ -554,7 +554,11 @@ class _CardTile extends StatelessWidget {
                 ),
             ]),
             const SizedBox(height: 8),
-            SharedArt(kind: card.kind, title: card.title, category: card.category),
+            SharedArt(
+                kind: card.kind,
+                title: card.title,
+                question: card.question,
+                generate: card.mine),
             if (card.kind == 'youtube' && isYtCardUrl(card.url))
               Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 ytThumb(c, card.url),
@@ -577,7 +581,29 @@ class _CardTile extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   textDirection: autoDir(card.title),
                   style: TextStyle(color: c.ink, fontSize: 14.5, fontWeight: FontWeight.w800)),
-            if (card.preview.isNotEmpty) ...[
+            if (card.kind == 'grammar' && isGrammarSentenceNote(card.preview))
+              Consumer(builder: (context, ref, _) {
+                final tr = grammarPreviewTranslation(card.preview, ref.watch(languageSelectionProvider).native);
+                return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  if (tr.isNotEmpty) ...[
+                    const SizedBox(height: 4),
+                    Text(tr,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        textDirection: autoDir(tr),
+                        style: TextStyle(color: c.inkSoft, fontSize: 12.5, height: 1.6)),
+                  ],
+                  if (card.question.isNotEmpty) ...[
+                    const SizedBox(height: 4),
+                    Text('💬 ${bidiIsolate(card.question, autoDir(card.question))}',
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                        textDirection: autoDir(card.question),
+                        style: TextStyle(color: c.ink, fontSize: 13, height: 1.6, fontWeight: FontWeight.w700)),
+                  ],
+                ]);
+              })
+            else if (card.preview.isNotEmpty) ...[
               const SizedBox(height: 4),
               Text(bidiIsolate(card.kind == 'grammar' ? grammarOrder(card.preview) : card.preview, autoDir(card.preview)),
                   maxLines: 2,

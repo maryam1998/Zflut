@@ -89,3 +89,20 @@ test("موضوعِ کاربر: اول تحلیل، بعد صحنه + سبک؛ ت
   assert.equal(prompts.length, 1);
   env.AI.run = orig;
 });
+test("تصویرِ گرامر از روی جمله + پرسش، فقط Cloudflare و جدا از کش", async () => {
+  db.exec("DELETE FROM topic_img_limits");
+  const orig = env.AI.run;
+  let input = "";
+  env.AI.run = async (model, i) => {
+    if (i.messages) { input = i.messages[1].content; assert.match(i.messages[0].content, /language-learning card/); return { response: "a child in a warm coat standing by a snowy door" }; }
+    return { image: JPG.toString("base64") };
+  };
+  calls = [];
+  const key = "q:Wear your coat | فرق take your coat و wear your coat چیست";
+  assert.equal((await get(key)).status, 202);
+  assert.equal((await get(key)).status, 200);
+  assert.ok(input.includes("wear your coat |"));
+  assert.deepEqual(calls, []);
+  assert.equal((await get("q:" + "x".repeat(201))).status, 404);
+  env.AI.run = orig;
+});

@@ -312,7 +312,8 @@ class _SharedContentStripState extends ConsumerState<SharedContentStrip> {
               SharedArt(
                 kind: it.kind,
                 title: it.title,
-                category: it.category,
+                question: it.question,
+                generate: it.mine,
                 width: 46,
                 height: 46,
                 fallback: Container(
