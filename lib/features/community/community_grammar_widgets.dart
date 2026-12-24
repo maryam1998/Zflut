@@ -439,6 +439,14 @@ bool _suggTitleIsQuestion(String title, String question) {
   return asked && a.length >= 8 && b.startsWith(a);
 }
 
+/// پرسشِ مستقیم از AI: پیش‌نمایش برچسبِ «پرسش» ندارد و متنش «جواب» است؛ خودِ پرسش همان عنوان است.
+bool _suggTitleAsks(String title, String preview) {
+  if (title.isEmpty || title == 'تصحیحِ مکالمه' || title == 'Conversation fix') return false;
+  if (_suggQLabel.hasMatch(preview)) return false;
+  if (title.contains('؟') || textDir(title) == TextDirection.rtl) return true;
+  return !_suggTLabel.hasMatch(preview) && (title.contains('?') || title.endsWith('…'));
+}
+
 /// ویدیو، داستان و گرامر (برای زبان‌های یادگیریِ کاربر).
 /// «همه» کاربر را به تبِ جامعه می‌برد. اگر هیچ محتوایی نبود (یا آفلاین)، چیزی نشان داده نمی‌شود.
 class _SuggSnap {
@@ -970,13 +978,20 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
     final c = context.appColors;
     final cat = it.category.isEmpty ? '' : grammarCardInfo(it.category).label(_ui(context));
     final parts = _suggParts(it.preview);
-    final onlyQuestion = parts.question.isNotEmpty && _suggTitleIsQuestion(it.title, parts.question);
-    final question = parts.question;
+    final asks = _suggTitleAsks(it.title, it.preview);
+    final matches = parts.question.isNotEmpty && _suggTitleIsQuestion(it.title, parts.question);
+    final onlyQuestion = asks || matches;
+    // فقط پرسش: جوابی که بعد از پرسش آمده نشان داده نمی‌شود
+    final fromTitle = onlyQuestion &&
+        it.title.isNotEmpty &&
+        it.title != 'تصحیحِ مکالمه' &&
+        it.title != 'Conversation fix';
+    final question = fromTitle ? it.title : parts.question;
     final body = TextStyle(color: c.inkSoft, fontSize: 12, height: 1.6);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       if (cat.isNotEmpty)
         Align(alignment: AlignmentDirectional.centerStart, child: _pill(cat, c.goldSoft, c.ink)),
-      const SizedBox(height: 10),
+      const SizedBox(height: 4),
       // ترتیب: جمله ← ترجمه ← پرسش (زیرِ ترجمه)؛ اگر جمله‌ای نبود فقط پرسش
       Expanded(
         // فونتِ بزرگِ گوشی: متنِ اضافه بریده می‌شود، بدونِ خطای سرریز
@@ -988,19 +1003,19 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
                   maxLines: 2,
                   style: TextStyle(color: c.ink, fontSize: 14.5, fontWeight: FontWeight.w800, height: 1.35)),
               if (parts.translation.isNotEmpty) ...[
-                const SizedBox(height: 8),
-                _grammarLine(parts.translation, maxLines: 2, style: body),
+                const SizedBox(height: 1),
+                _grammarLine(parts.translation, maxLines: question.isEmpty ? 2 : 1, style: body),
               ],
             ],
             if (question.isNotEmpty) ...[
-              const SizedBox(height: 6),
+              const SizedBox(height: 1),
               _grammarLine(question.startsWith('💬') ? question : '💬 $question',
-                  maxLines: onlyQuestion ? 5 : 2, style: body),
+                  maxLines: onlyQuestion ? 4 : 2, style: body),
             ],
           ]),
         ),
       ),
-      const SizedBox(height: 6),
+      const SizedBox(height: 2),
       Padding(
         // مدیر: جا برای دکمه‌ی ویرایشِ گوشه‌ی کارت
         padding: EdgeInsetsDirectional.only(end: _admin ? 30 : 0),
@@ -1087,7 +1102,7 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
           ),
         ]),
         SizedBox(
-          height: kind == 'youtube' ? 196 : (kind == 'story' ? 180 : (kind == 'grammar' ? 204 : 92)),
+          height: kind == 'youtube' ? 196 : (kind == 'story' ? 180 : (kind == 'grammar' ? 154 : 92)),
           child: edit
               // 👑 نگه دار و بکش تا جابه‌جا شود
               ? ReorderableListView.builder(
