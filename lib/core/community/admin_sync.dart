@@ -11,6 +11,7 @@ import '../models/grammar_note.dart';
 import '../topic_art/story_cover.dart' show storyArtKey;
 import '../topic_art/topic_art.dart' show TopicArtStore;
 import 'community_api.dart';
+import 'grammar_locks.dart';
 
 class AdminSync {
   AdminSync._();
@@ -51,7 +52,19 @@ class AdminSync {
     };
     if (newTitle == null && body.isEmpty) return;
     _enqueue('grammar:${n.id}', newTitle, body);
+
+    // پرسش‌وپاسخ‌هایی که تکی منتشر شده‌اند هم به‌روز می‌شوند (فقط اگر چیزی عوض شده)
+    final noteChanged = body.keys.any((k) => k != 'thread');
+    final oldAnswers = {for (final e in old.thread) e.question: e.answer};
+    for (final e in n.thread) {
+      if (!noteChanged && oldAnswers[e.question] == e.answer) continue;
+      _enqueue(GrammarLocks.id('grammar:${n.id}', e.question), null, {...body, 'thread': [e.toJson()]});
+    }
   }
+
+  /// بعد از قفل/بازکردنِ قفل: نسخه‌ی کاملِ منتشرشده‌ی همین یادداشت به‌روز شود.
+  static void grammarLocksChanged(GrammarNote n) =>
+      _enqueue('grammar:${n.id}', null, {'thread': [for (final e in n.thread) e.toJson()]});
 
   /// هنگامِ بازشدنِ برنامه: اگر تغییرِ ارسال‌نشده‌ای مانده، فرستاده شود.
   static Future<void> resume() async {
@@ -76,6 +89,11 @@ class AdminSync {
       try {
         final p = await SharedPreferences.getInstance();
         if (!_read(p, _kPubKey).containsKey(clientId)) return; // منتشر نشده
+        // 🔒 پرسش‌های قفل‌شده هیچ‌وقت فرستاده نمی‌شوند
+        final thread = body['thread'];
+        if (thread is List && clientId.startsWith('grammar:')) {
+          body = {...body, 'thread': GrammarLocks.visible(p, clientId.split(':q').first, thread)};
+        }
         final q = _read(p, _kQueueKey);
         final prev = q[clientId] is Map ? Map<String, dynamic>.from(q[clientId] as Map) : <String, dynamic>{};
         q[clientId] = {

@@ -28,6 +28,9 @@ import '../../core/utils/youtube_stats.dart';
 import '../tabs/_hope_panel.dart';
 import '../tabs/grammar_topic.dart' show kGrammarCards, grammarCardInfo;
 import 'community_grammar_widgets.dart';
+import '../../core/storage/local_storage.dart' show sharedPrefsProvider;
+import 'grammar_qa_actions.dart';
+import '../../core/community/grammar_locks.dart';
 import 'community_share.dart';
 import 'yt_card_bits.dart';
 import 'yt_launch.dart';
@@ -695,6 +698,51 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
     return ref.read(storyLibraryProvider).any((s) => s.id == id);
   }
 
+  /// 🔒 قفل در همین صفحه: پرسش از نسخه‌ی منتشرشده هم برداشته می‌شود. false = قفل انجام نشود.
+  Future<bool> _removeLockedQa(bool locked) async {
+    final it = _item;
+    if (!locked || it == null || !_card.mine || !_card.clientId.startsWith('grammar:')) return true;
+    final noteId = _card.clientId.substring('grammar:'.length);
+    final hasLocal = ref.read(grammarNotesProvider).any((n) => n.id == noteId);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        content: Text(hasLocal
+            ? ct(ctx, 'این پرسش و پاسخ از نسخه‌ی منتشرشده برداشته شود؟ (برای برگرداندن، در تبِ گرامر قفل را باز کن.)',
+                'Remove this Q&A from the published copy? (Unlock it in the Grammar tab to restore it.)')
+            : ct(ctx, 'این پرسش و پاسخ برای همیشه از نسخه‌ی منتشرشده حذف شود؟ (یادداشتِ اصلی روی این گوشی نیست.)',
+                'Permanently remove this Q&A from the published copy? (The original note is not on this device.)')),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(ct(ctx, 'انصراف', 'Cancel'))),
+          TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(ct(ctx, 'قفل', 'Lock'))),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return false;
+    final r = await CommunityApi.publish(
+      clientId: _card.clientId,
+      kind: 'grammar',
+      title: _card.title,
+      body: {
+        ...it.body,
+        'thread': GrammarLocks.visible(ref.read(sharedPrefsProvider), _card.clientId,
+            it.body['thread'] is List ? it.body['thread'] as List : const []),
+      },
+      lang: _card.lang,
+      level: _card.level,
+      category: _card.category,
+      public: _card.isPublic,
+      author: _card.author,
+    );
+    if (!mounted) return r.ok;
+    if (!r.ok) {
+      _say(CommunityShare.errorText(context, r.error), err: true);
+      return false;
+    }
+    await _load();
+    return true;
+  }
+
   // 💾 ذخیره در کتابخانه‌ی خودم — کاملاً محلی، بدونِ AI
   Future<void> _save() async {
     final it = _item;
@@ -1005,6 +1053,24 @@ class _DetailSheetState extends ConsumerState<_DetailSheet> {
           Text('💬 ${(t['question'] ?? '').toString()}',
               textDirection: autoDir((t['question'] ?? '').toString()),
               style: TextStyle(color: c.ink, fontSize: 14, height: 1.6, fontWeight: FontWeight.w700)),
+          // 👑 اشتراک و قفلِ همین پرسش‌وپاسخ (فقط مدیر؛ موردِ «تکی» دکمه ندارد)
+          if (_admin && !_card.clientId.contains(':q'))
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: GrammarQaActions(
+                base: _card.mine && _card.clientId.startsWith('grammar:')
+                    ? _card.clientId
+                    : 'grammar:cm${_card.id}',
+                question: (t['question'] ?? '').toString(),
+                answer: (t['answer'] ?? '').toString(),
+                lang: _card.lang,
+                word: word,
+                sentence: (b['sentence'] ?? '').toString(),
+                markdown: md,
+                category: _card.category,
+                onLockChanged: _removeLockedQa,
+              ),
+            ),
           if ((t['answer'] ?? '').toString().trim().isNotEmpty) ...[
             const SizedBox(height: 4),
             _aiBox(c, (t['answer'] ?? '').toString()),

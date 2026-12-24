@@ -38,6 +38,8 @@ import '../story/story_topic_cards.dart';
 import 'grammar_topic.dart';
 import '../../core/widgets/call_icon.dart';
 import '../community/community_share.dart';
+import '../community/grammar_qa_actions.dart';
+import '../../core/community/admin_sync.dart';
 import '../community/community_share_sheet.dart' show GrammarShareRow, ShareGate;
 import '../community/community_grammar_widgets.dart' show CommunityGrammarSection, SavedCommunityGrammarList;
 
@@ -913,6 +915,11 @@ class _NoteCard extends ConsumerStatefulWidget {
 }
 
 class _NoteCardState extends ConsumerState<_NoteCard> {
+  static String _qaCategory(GrammarNote n) {
+    final k = grammarCardKey(n);
+    return k.startsWith('c:') ? 'other' : k; // موضوعِ دستی برای دیگران معنا ندارد
+  }
+
   final _ctrl = TextEditingController();
   bool _loading = false;
   String _error = '';
@@ -1442,6 +1449,24 @@ class _NoteCardState extends ConsumerState<_NoteCard> {
                                       ),
                                     ),
                                   ),
+                                  // 👑 اشتراک و قفلِ همین پرسش‌وپاسخ (فقط مدیر)
+                                  if (!note.id.startsWith('cm:'))
+                                    GrammarQaActions(
+                                      base: 'grammar:${note.id}',
+                                      question: note.thread[ti].question,
+                                      answer: note.thread[ti].answer,
+                                      lang: note.langCode,
+                                      word: note.word,
+                                      sentence: note.sentence,
+                                      markdown: note.markdown,
+                                      category: _qaCategory(note),
+                                      categoryLabel: grammarCardInfo(_qaCategory(note)).label(
+                                          Localizations.localeOf(context).languageCode),
+                                      onLockChanged: (_) async {
+                                        AdminSync.grammarLocksChanged(note);
+                                        return true;
+                                      },
+                                    ),
                                   _MiniAction(
                                     icon: Icons.edit_outlined,
                                     label: context.l10n.grammar_edit,

@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/community/community_api.dart';
+import '../../core/community/grammar_locks.dart';
 import '../../core/topic_art/story_cover.dart';
 import '../../core/topic_art/topic_art.dart';
 import '../../core/models/grammar_note.dart';
@@ -182,6 +183,8 @@ class CommunityShare {
     final ui = Localizations.localeOf(context).languageCode;
     var key = grammarCardKey(n);
     if (key.startsWith('c:')) key = 'other'; // موضوعِ دستیِ کاربر برای دیگران معنا ندارد
+    final thread = GrammarLocks.visible(
+        ref.read(sharedPrefsProvider), clientId, [for (final t in n.thread) t.toJson()]); // 🔒 بدونِ قفل‌شده‌ها
     final w = n.word.trim();
     final sent = n.sentence.trim();
     final title = w.isNotEmpty
@@ -200,10 +203,63 @@ class CommunityShare {
         'word': n.word,
         'sentence': n.sentence,
         'markdown': n.markdown,
-        if (n.thread.isNotEmpty) 'thread': [for (final t in n.thread) t.toJson()],
+        if (thread.isNotEmpty) 'thread': thread,
       },
     );
     await showCommunityShareSheet(context, ref, spec);
+  }
+
+  /// 👑 اشتراکِ «فقط یک» پرسش‌وپاسخ (همراهِ توضیحِ اصلیِ یادداشت). دوباره زدن = لغوِ اشتراک.
+  static Future<void> shareGrammarQa(
+    BuildContext context,
+    WidgetRef ref, {
+    required String qaId,
+    required String lang,
+    required String question,
+    required String answer,
+    required String word,
+    required String sentence,
+    required String markdown,
+    String category = '',
+    String categoryLabel = '',
+  }) async {
+    if (!await CommunityApi.isAdmin()) return;
+    if (!context.mounted) return;
+    if (isPublished(ref, qaId)) {
+      await _unshareOwn(context, ref, qaId);
+      return;
+    }
+    final q = question.trim();
+    final spec = ShareSpec(
+      kind: 'grammar',
+      clientId: qaId,
+      title: q.length > 80 ? '${q.substring(0, 80)}…' : q,
+      lang: lang,
+      category: category,
+      categoryLabel: categoryLabel,
+      body: {
+        'word': word,
+        'sentence': sentence,
+        'markdown': markdown,
+        'thread': [
+          {'question': question, 'answer': answer}
+        ],
+      },
+    );
+    await showCommunityShareSheet(context, ref, spec);
+  }
+
+  /// لغوِ اشتراکِ تکی بدونِ پرسش (هنگامِ قفل کردن). false = ناموفق.
+  static Future<bool> dropPublished(BuildContext context, WidgetRef ref, String clientId) async {
+    if (!isPublished(ref, clientId)) return true;
+    final prefs = ref.read(sharedPrefsProvider);
+    final r = await CommunityApi.delete(clientId: clientId);
+    if (!r.ok && r.error != 'not_found') {
+      if (context.mounted) _snack(context, errorText(context, r.error));
+      return false;
+    }
+    await _writePubP(prefs, _readPubP(prefs)..remove(clientId));
+    return true;
   }
 
   // ───────────── 🎬 اشتراکِ ویدیو (فقط مدیر) ─────────────
