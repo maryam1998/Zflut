@@ -27,6 +27,7 @@ import '../native/native_bridge.dart';
 import '../ai/word_examples.dart' show kWordExamplesKey;
 import '../storage/durable_store.dart';
 import '../storage/local_storage.dart' show sharedPrefsProvider;
+import 'account_vault.dart';
 import 'app_restarter.dart';
 import 'data_merge.dart';
 
@@ -64,6 +65,53 @@ bool _syncable(String k) {
       k.startsWith('zflut-') ||
       k == 'voiceEnginePref' ||
       k == 'syncModelSize';
+}
+
+const String _kPersonasKey = 'zflut-speaking-personas-v1';
+
+/// عکسِ آواتارهای آپلودیِ کاربر (و مشخصاتِ لبِ آن) فقط روی گوشی می‌ماند.
+const List<String> _kPhotoFields = ['image', 'photo', 'face'];
+
+/// مقدارِ کلیدِ آواتارها بدونِ عکس‌ها (برای رفتن به دیتابیس / آمدن از آن).
+String _withoutPhotos(String raw) {
+  try {
+    final d = jsonDecode(raw);
+    if (d is! Map || d['items'] is! List) return raw;
+    for (final it in d['items'] as List) {
+      if (it is Map) it.removeWhere((k, _) => _kPhotoFields.contains(k));
+    }
+    return jsonEncode(d);
+  } catch (_) {
+    return ''; // مقدارِ خراب هرگز فرستاده نشود
+  }
+}
+
+/// عکس‌های محلی دوباره روی نتیجه‌ی ادغام گذاشته می‌شوند.
+String _mergePersonas(String local, String cloud) {
+  final bare = _withoutPhotos(local);
+  final merged = mergeSyncValue(bare, _withoutPhotos(cloud));
+  if (merged == bare) return local;
+  try {
+    final l = jsonDecode(local);
+    final m = jsonDecode(merged);
+    if (l is! Map || m is! Map || m['items'] is! List) return merged;
+    final mine = <String, Map>{
+      if (l['items'] is List)
+        for (final it in l['items'] as List)
+          if (it is Map) '${it['id']}': it,
+    };
+    for (final it in m['items'] as List) {
+      if (it is! Map) continue;
+      final src = mine['${it['id']}'];
+      if (src == null) continue;
+      for (final f in _kPhotoFields) {
+        if (src.containsKey(f)) it[f] = src[f];
+      }
+    }
+    return jsonEncode(m);
+  } catch (_) {
+    return local;
+  }
 }
 
 int _fnv1a(String s) {
@@ -246,7 +294,7 @@ class CloudSync with WidgetsBindingObserver {
     final out = <String, String>{};
     for (final k in keys) {
       final v = sp.get(k);
-      if (v is String) out[k] = v;
+      if (v is String) out[k] = k == _kPersonasKey ? _withoutPhotos(v) : v;
     }
     return out;
   }
@@ -260,7 +308,9 @@ class CloudSync with WidgetsBindingObserver {
       final val = e.value;
       if (val is! String || !_shouldSync(k)) continue;
       final cur = _sp.getString(k);
-      final next = cur == null ? val : mergeSyncValue(cur, val);
+      final next = k == _kPersonasKey
+          ? (cur == null ? _withoutPhotos(val) : _mergePersonas(cur, val))
+          : (cur == null ? val : mergeSyncValue(cur, val));
       if (cur != next) {
         await _sp.setString(k, next);
         changed = true;
@@ -301,6 +351,13 @@ class CloudSync with WidgetsBindingObserver {
 
   /// true یعنی داده‌ی ابری روی دستگاه اعمال شد و اپ دوباره ساخته می‌شود.
   Future<bool> _reconcile(String uid) async {
+    // 👤 داده‌ی روی گوشی مالِ حسابِ دیگری است → قبل از هر همگام‌سازی جدا شود
+    final sp = _sp;
+    if (AccountVault.needsSwitch(sp, uid)) {
+      AppRestarter.restartWith(() => AccountVault.switchTo(sp, uid));
+      return true;
+    }
+
     final c = _client!;
     // 📉 فقط سرتیترِ ردیف‌ها؛ خودِ داده (value) فقط وقتی لازم باشد دانلود می‌شود
     final rows = await c
@@ -326,9 +383,8 @@ class CloudSync with WidgetsBindingObserver {
       final cloudNewer = _cloudIsNewer(cloudAt, lastSync);
 
       if (!sameUser || cloudNewer) {
-        // ⚠️ قبلاً اینجا با عوض شدنِ حساب، همه‌ی داده‌ی محلی پاک می‌شد (و نسخه‌ی
-        // دائمی‌اش هم). این دقیقاً باعثِ گم شدنِ داستان‌ها و مثال‌ها بود؛ حالا
-        // هیچ‌وقت چیزی پاک نمی‌شود و فقط ادغام می‌شود.
+        // داده‌ی حسابِ دیگر قبلاً جدا شده (AccountVault)؛ اینجا فقط ادغام می‌شود
+        // (داده‌ی مهمان یا همین حساب).
         final full = await c
             .from(_kTable)
             .select('value')
