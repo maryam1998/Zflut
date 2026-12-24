@@ -35,6 +35,9 @@ class PhotoFaceSpec {
   /// (جایی که فک از آن‌جا «بریده» می‌شود: لبه‌ی پایینِ دندان‌های بالا)
   final double mouthX, mouthHalfW, cornerY, seamY;
 
+  /// کجیِ دهان: (y گوشه‌ی راست − y گوشه‌ی چپ). null = نامشخص (از روی خودِ عکس پیدا می‌شود)
+  final double? tilt;
+
   /// مستطیلِ ناحیه‌ای که مش روی آن کار می‌کند (دهان + چانه)
   final double patchLeft, patchRight, patchTop, patchBottom;
 
@@ -65,6 +68,7 @@ class PhotoFaceSpec {
       mouthHalfW: g('mhw'),
       cornerY: g('cy'),
       seamY: g('sy'),
+      tilt: (m['tl'] as num?)?.toDouble(),
       patchLeft: g('pl'),
       patchRight: g('pr'),
       patchTop: g('pt'),
@@ -87,6 +91,7 @@ class PhotoFaceSpec {
     required this.mouthHalfW,
     required this.cornerY,
     required this.seamY,
+    this.tilt,
     required this.patchLeft,
     required this.patchRight,
     required this.patchTop,
@@ -292,6 +297,56 @@ Future<ui.Image> _loadPhoto(String asset) {
   });
 }
 
+/// خطِ لب (مختصاتِ مرجع): میانگینِ y دو گوشه، y وسط، و کجی
+class _Lip {
+  final double cornerY, seamY, tilt;
+  const _Lip(this.cornerY, this.seamY, this.tilt);
+}
+
+/// تیره‌ترین منحنی نزدیکِ دهانِ تشخیص‌داده‌شده = درزِ بینِ دو لب.
+/// اگر به‌وضوح بهتر از مقدارِ ذخیره‌شده نباشد null برمی‌گردد.
+Future<_Lip?> _findLipLine(ui.Image im, PhotoFaceSpec sp) async {
+  final bd = await im.toByteData(format: ui.ImageByteFormat.rawRgba);
+  if (bd == null) return null;
+  final px = bd.buffer.asUint8List(bd.offsetInBytes, bd.lengthInBytes);
+  final w = im.width, h = im.height;
+  final k = w / sp.refW;
+  final cx = sp.mouthX * k, hw = sp.mouthHalfW * k;
+  final cy = sp.cornerY * k, sy = sp.seamY * k;
+
+  double score(double left, double right, double mid) {
+    final corner = (left + right) / 2;
+    var sum = 0.0;
+    for (var i = -12; i <= 12; i++) {
+      final u = i / 14;
+      final x = (cx + u * hw).round().clamp(0, w - 1);
+      final y = (corner + (right - left) * u / 2 + (mid - corner) * (1 - u * u))
+          .round()
+          .clamp(0, h - 1);
+      final o = (y * w + x) * 4;
+      sum += 0.299 * px[o] + 0.587 * px[o + 1] + 0.114 * px[o + 2];
+    }
+    return sum / 25;
+  }
+
+  final step = math.max(1.0, hw / 40);
+  final base = score(cy, cy, sy);
+  var best = base;
+  _Lip? found;
+  for (var l = cy - 0.3 * hw; l <= cy + 0.3 * hw; l += step) {
+    for (var r = cy - 0.3 * hw; r <= cy + 0.3 * hw; r += step) {
+      for (var m = sy - 0.22 * hw; m <= sy + 0.22 * hw; m += step) {
+        final v = score(l, r, m);
+        if (v < best) {
+          best = v;
+          found = _Lip((l + r) / 2 / k, m / k, (r - l) / k);
+        }
+      }
+    }
+  }
+  return best < base * 0.92 ? found : null;
+}
+
 /// عکسِ تمام‌قابِ سخنگو. [mouth] = null یعنی ساکت (فقط نفس‌کشیدنِ ملایم).
 /// [time] ثانیه است و فقط برای حرکتِ ملایمِ سر استفاده می‌شود.
 class PhotoTalkingFace extends StatefulWidget {
@@ -315,6 +370,7 @@ class PhotoTalkingFace extends StatefulWidget {
 class _PhotoTalkingFaceState extends State<PhotoTalkingFace> {
   ui.Image? _img;
   ui.ImageShader? _shader;
+  _Lip? _lip;
 
   @override
   void initState() {
@@ -329,6 +385,7 @@ class _PhotoTalkingFaceState extends State<PhotoTalkingFace> {
       _shader?.dispose();
       _shader = null;
       _img = null;
+      _lip = null;
       _load();
     }
   }
@@ -337,8 +394,14 @@ class _PhotoTalkingFaceState extends State<PhotoTalkingFace> {
     final asset = widget.spec.asset;
     try {
       final im = await _loadPhoto(asset);
+      final sp = widget.spec;
+      // عکسِ کاربر که کجیِ دهانش ذخیره نشده → خطِ لب از روی خودِ عکس پیدا می‌شود
+      final lip = asset.startsWith('file:') && sp.kind == 0 && sp.tilt == null
+          ? await _findLipLine(im, sp)
+          : null;
       if (!mounted || asset != widget.spec.asset) return;
       setState(() {
+        _lip = lip;
         _img = im;
         _shader = ui.ImageShader(
           im,
@@ -379,6 +442,8 @@ class _PhotoTalkingFaceState extends State<PhotoTalkingFace> {
         image: im,
         shader: sh,
         spec: widget.spec,
+        lip: _lip ??
+            _Lip(widget.spec.cornerY, widget.spec.seamY, widget.spec.tilt ?? 0),
         mouth: widget.mouth,
         speaking: widget.speaking,
         t: widget.time,
@@ -391,6 +456,7 @@ class _PhotoFacePainter extends CustomPainter {
   final ui.Image image;
   final ui.ImageShader shader;
   final PhotoFaceSpec spec;
+  final _Lip lip;
   final MouthShape? mouth;
   final bool speaking;
   final double t;
@@ -399,6 +465,7 @@ class _PhotoFacePainter extends CustomPainter {
     required this.image,
     required this.shader,
     required this.spec,
+    required this.lip,
     required this.mouth,
     required this.speaking,
     required this.t,
@@ -450,13 +517,14 @@ class _PhotoFacePainter extends CustomPainter {
 
     final cx = sp.mouthX * k;
     final hw = sp.mouthHalfW * k;
-    final cornerY = sp.cornerY * k;
-    final seamC = sp.seamY * k;
+    final cornerY = lip.cornerY * k;
+    final seamC = lip.seamY * k;
+    final tilt = lip.tilt * k;
     final yTop = sp.patchTop * k;
     final yEnd = sp.patchBottom * k;
     final x0 = sp.patchLeft * k;
     final x1 = sp.patchRight * k;
-    final d = sp.maxOpen * k * m.open.clamp(0.0, 1.0);
+    final d = sp.maxOpen * k * 0.8 * m.open.clamp(0.0, 1.0);
     final rnd = m.round.clamp(0.0, 1.0).toDouble();
     final yc = (cornerY + seamC) / 2;
     final yr = yc - yTop;
@@ -465,7 +533,8 @@ class _PhotoFacePainter extends CustomPainter {
     double seamAt(double x) {
       final u = (x - cx) / hw;
       final v = 1 - u * u;
-      return v > 0 ? cornerY + (seamC - cornerY) * v : cornerY;
+      final slope = tilt * u.clamp(-1.0, 1.0) / 2;
+      return slope + (v > 0 ? cornerY + (seamC - cornerY) * v : cornerY);
     }
 
     // جمع‌شدنِ افقیِ دهان برای «او» (صفر روی لبه‌های ناحیه)
@@ -504,7 +573,8 @@ class _PhotoFacePainter extends CustomPainter {
         final tt = j / nLo;
         final sy = s + (yEnd - s) * tt;
         final w = 0.5 * (1 + math.cos(math.pi * tt));
-        final u = (sx - cx) / (hw * (1.05 + 0.9 * tt));
+        // بالای حفره باریک‌تر از لب است تا پیش از گوشه‌ها بسته شود
+        final u = (sx - cx) / (hw * (0.82 + 1.13 * tt));
         final g = u * u < 1 ? 1 - u * u : 0.0;
         put(sx + dxAt(sx, sy), sy + d * g * w, sx, sy);
       }
@@ -569,6 +639,28 @@ class _PhotoFacePainter extends CustomPainter {
           // لبه‌ی نرم تا داخلِ دهان مثلِ برشِ تیز/مصنوعی دیده نشود
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.9),
       );
+      // دندان‌های بالا: نوارِ روشنِ ملایم زیرِ لبِ بالا، با همان انحنا و کجیِ خطِ لب
+      final teeth = Path();
+      for (var i = 0; i < cols; i++) {
+        final p = (i * rowsPerCol + nUp) * 2;
+        if (i == 0) {
+          teeth.moveTo(pos[p], pos[p + 1] + d * 0.18);
+        } else {
+          teeth.lineTo(pos[p], pos[p + 1] + d * 0.18);
+        }
+      }
+      canvas.save();
+      canvas.clipPath(path);
+      canvas.drawPath(
+        teeth,
+        Paint()
+          ..isAntiAlias = true
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = d * 0.42
+          ..color = const Color(0xFFD8CBC0).withOpacity(0.75 * inner)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.8),
+      );
+      canvas.restore();
     }
 
     final verts = ui.Vertices.raw(

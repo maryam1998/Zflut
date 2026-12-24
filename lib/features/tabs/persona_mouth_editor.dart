@@ -35,9 +35,11 @@ class _MouthDialogState extends State<_MouthDialog> {
   late final List<Offset> p = manual
       ? [Offset(w * 0.36, h * 0.62), Offset(w * 0.5, h * 0.65), Offset(w * 0.64, h * 0.62)]
       : [
-          Offset(widget.found['mx']! - widget.found['mhw']!, widget.found['cy']!),
+          Offset(widget.found['mx']! - widget.found['mhw']!,
+              widget.found['cy']! - (widget.found['tl'] ?? 0) / 2),
           Offset(widget.found['mx']!, widget.found['sy']!),
-          Offset(widget.found['mx']! + widget.found['mhw']!, widget.found['cy']!),
+          Offset(widget.found['mx']! + widget.found['mhw']!,
+              widget.found['cy']! + (widget.found['tl'] ?? 0) / 2),
         ];
   late final bool animal = widget.kind != 0;
   bool moved = false;
@@ -58,6 +60,7 @@ class _MouthDialogState extends State<_MouthDialog> {
       'mhw': hw,
       'cy': cy,
       'sy': sy,
+      'tl': b.dy - a.dy, // کجیِ دهان
       'pl': math.max(0.0, mx - 1.55 * hw),
       'pr': math.min(w, mx + 1.55 * hw),
       'pt': math.max(0.0, math.min(cy, sy) - 0.55 * hw),
