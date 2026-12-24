@@ -683,6 +683,9 @@ class PersonaStore {
     ),
   ];
 
+  /// اواتارِ پیش‌فرض
+  static const String defaultId = 'lily';
+
   static Map<String, dynamic> _read(LocalStorage ls) =>
       Map<String, dynamic>.from(ls.readJson(_key));
 
@@ -708,11 +711,11 @@ class PersonaStore {
     for (final p in all(ls)) {
       if (p.id == id) return p;
     }
-    return builtIns.first;
+    return builtIns.firstWhere((p) => p.id == defaultId);
   }
 
   static String activeId(LocalStorage ls) =>
-      (_read(ls)['activeId'] ?? AiPersona.jimmyId).toString();
+      (_read(ls)['activeId'] ?? defaultId).toString();
 
   static AiPersona active(LocalStorage ls) => byId(ls, activeId(ls));
 
@@ -739,7 +742,7 @@ class PersonaStore {
         .where((x) => x.id != id)
         .map((x) => x.toJson())
         .toList();
-    if (m['activeId'] == id) m['activeId'] = AiPersona.jimmyId;
+    if (m['activeId'] == id) m['activeId'] = defaultId;
     _write(ls, m);
   }
 

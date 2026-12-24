@@ -87,96 +87,6 @@ class _DevicesSectionState extends ConsumerState<DevicesSection> {
     ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Text(m)));
   }
 
-  Future<String?> _askCode(String email) {
-    final ctl = TextEditingController();
-    return showDialog<String>(
-      context: context,
-      builder: (ctx) => Directionality(
-        textDirection: _fa ? TextDirection.rtl : TextDirection.ltr,
-        child: AlertDialog(
-          title: Text(_t('کدِ ایمیل', 'Email code')),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(_t('کدی که به $email فرستادیم را وارد کن.',
-                  'Enter the code we sent to $email.')),
-              const SizedBox(height: 10),
-              TextField(
-                controller: ctl,
-                autofocus: true,
-                keyboardType: TextInputType.number,
-                textDirection: TextDirection.ltr,
-                maxLength: 8,
-                decoration: const InputDecoration(counterText: ''),
-              ),
-            ],
-          ),
-          actions: [
-            TextButton(
-                onPressed: () => Navigator.pop(ctx),
-                child: Text(_t('انصراف', 'Cancel'))),
-            TextButton(
-                onPressed: () => Navigator.pop(ctx, ctl.text.trim()),
-                child: Text(_t('تأیید', 'Confirm'))),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Future<void> _logoutAll() async {
-    final auth = Supabase.instance.client.auth;
-    final email = auth.currentUser?.email ?? '';
-    if (email.isEmpty || _busy) return;
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => Directionality(
-        textDirection: _fa ? TextDirection.rtl : TextDirection.ltr,
-        child: AlertDialog(
-          title: Text(_t('خروج از همه‌ی دستگاه‌ها', 'Log out of all devices')),
-          content: Text(_t(
-              'یک کد به $email فرستاده می‌شود. بعد از تأیید، همه‌ی دستگاه‌ها (از جمله همین دستگاه) از حساب خارج می‌شوند.',
-              'We will email a code to $email. After you confirm, every device (including this one) is signed out.')),
-          actions: [
-            TextButton(
-                onPressed: () => Navigator.pop(ctx, false),
-                child: Text(_t('انصراف', 'Cancel'))),
-            TextButton(
-                onPressed: () => Navigator.pop(ctx, true),
-                child: Text(_t('ارسال کد', 'Send code'))),
-          ],
-        ),
-      ),
-    );
-    if (ok != true || !mounted) return;
-    setState(() => _busy = true);
-    try {
-      await auth.signInWithOtp(email: email, shouldCreateUser: false);
-      if (!mounted) return;
-      final code = await _askCode(email);
-      if (code == null || code.isEmpty || !mounted) return;
-      final res = await auth.verifyOTP(
-          email: email, token: code, type: OtpType.email);
-      final token = res.session?.accessToken;
-      if (token == null) throw 'no session';
-      final done = await WorkerAuth.logoutAllDevices(token);
-      if (!done) {
-        _snack(_t('انجام نشد؛ دوباره امتحان کن.', 'Failed — please try again.'));
-        return;
-      }
-      // خروج از همه‌ی نشست‌های Supabase هم (این دستگاه هم خارج می‌شود)
-      try {
-        await auth.signOut(scope: SignOutScope.global);
-      } catch (_) {}
-      await WorkerAuth.clear();
-    } catch (_) {
-      _snack(_t('کد نادرست است یا ارسال نشد.', 'Wrong code or it could not be sent.'));
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
   Future<bool> _confirm(String title, String body) async {
     final rose = context.appColors.rose;
     final ok = await showDialog<bool>(
@@ -404,22 +314,6 @@ class _DevicesSectionState extends ConsumerState<DevicesSection> {
           else
             for (final x in devices)
               if (x is Map) _deviceTile(x, modeOn),
-          if (modeOn) ...[
-            const SizedBox(height: 8),
-            GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: _busy ? null : _logoutAll,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.devices_other_rounded, size: 14, color: c.rose),
-                  const SizedBox(width: 8),
-                  Text(_t('خروج از همه‌ی دستگاه‌ها', 'Log out of all devices'),
-                      style: TextStyle(color: c.rose, fontSize: 12)),
-                ],
-              ),
-            ),
-          ],
         ],
       ),
     );

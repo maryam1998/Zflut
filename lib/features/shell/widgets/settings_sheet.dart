@@ -415,8 +415,6 @@ class _AccountSection extends ConsumerWidget {
           const SizedBox(height: 14),
           const AdminPanelRow(),
           const PromoCard(),
-          const SizedBox(height: 14),
-          const _ClearCacheRow(),
         ],
       ],
     );
@@ -1949,57 +1947,6 @@ class _BubbleButton extends StatelessWidget {
   }
 }
 
-/// دکمه‌ی ساده با کادر (بدون رنگ طلایی) — مثل «دانلودِ همه‌ی صداها».
-class _PlainButton extends StatelessWidget {
-  final String label;
-  final VoidCallback? onTap;
-  final String? img; // 🖼 آیکون تصویری (set_<img>.webp)
-
-  const _PlainButton({required this.label, required this.onTap, this.img});
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.appColors;
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: c.cardBorder),
-        ),
-        child: img == null
-            ? Text(
-                label,
-                style: TextStyle(
-                  color: c.ink,
-                  fontSize: 12.5,
-                  fontWeight: FontWeight.w700,
-                ),
-              )
-            : Row(
-                children: [
-                  SetIcon(img!, size: 28),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      label,
-                      style: TextStyle(
-                        color: c.ink,
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-      ),
-    );
-  }
-}
-
 /// منوی کشویی کوچک Hope: فونت ۱۲٫۵، padding 6×8، شعاع ۱۰.
 class _DropBox extends StatelessWidget {
   final String value;
@@ -2452,9 +2399,6 @@ class _OfflineTtsSectionState extends State<_OfflineTtsSection> {
   static const List<String> _extraDownloadable = ['ru'];
   static const List<String> _phoneOnly = <String>[];
 
-  bool _allRunning = false;
-  bool _allCancel = false;
-  String? _current;
   int _epoch = 0;
   bool _expanded = false; // لیستِ زبان‌ها: جمع (پیش‌فرض) / باز
 
@@ -2463,8 +2407,6 @@ class _OfflineTtsSectionState extends State<_OfflineTtsSection> {
         ..._phoneOnly,
         ..._extraDownloadable,
       ];
-
-  List<String> get _toDownload => [..._downloadable, ..._extraDownloadable];
 
   String _label(BuildContext context, String code) {
     final fa = Localizations.localeOf(context).languageCode == 'fa';
@@ -2479,68 +2421,14 @@ class _OfflineTtsSectionState extends State<_OfflineTtsSection> {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
   }
 
-  /// فقط با دکمه‌ی خودِ کاربر: بسته‌ها یکی‌یکی دانلود می‌شوند.
-  Future<void> _downloadAll() async {
-    if (_allRunning) {
-      _allCancel = true;
-      final cur = _current;
-      if (cur != null) await LinLearnBridge.packCancel('tts', cur);
-      return;
-    }
-    setState(() {
-      _allRunning = true;
-      _allCancel = false;
-    });
-    try {
-      for (final code in _toDownload) {
-        if (_allCancel || !mounted) break;
-        final st = await LinLearnBridge.packStatus('tts', code);
-        if (st == null) {
-          _toast(context.l10n.st_download_failed);
-          break;
-        }
-        if (st['downloaded'] == true) continue;
-        _current = code;
-        final ok = await LinLearnBridge.packDownload('tts', code);
-        if (!ok) {
-          _toast(context.l10n.st_download_failed);
-          break;
-        }
-        if (mounted) setState(() => _epoch++);
-        while (mounted && !_allCancel) {
-          await Future<void>.delayed(const Duration(seconds: 2));
-          final s = await LinLearnBridge.packStatus('tts', code);
-          if (s == null || s['downloading'] != true) break;
-        }
-      }
-    } finally {
-      _current = null;
-      if (mounted) {
-        setState(() {
-          _allRunning = false;
-          _epoch++;
-        });
-      }
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     if (!_isAndroidApp) return const SizedBox.shrink();
-    final L = context.l10n;
-    final n = '${_toDownload.length}';
     return Padding(
       padding: const EdgeInsets.only(bottom: 22),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _PlainButton(
-            img: 'download_voices',
-            label: _allRunning
-                ? '⏹ ${L.settings_tts_stop_all(n)}'
-                : L.settings_tts_download_all(n),
-            onTap: _downloadAll,
-          ),
           // هدرِ کرکره‌ای: بزن تا لیستِ دانلودِ زبان‌ها باز/جمع شود
           Builder(builder: (context) {
             final c = context.appColors;
@@ -3110,64 +2998,6 @@ class _ReminderSectionState extends ConsumerState<_ReminderSection> {
         const SizedBox(height: 6),
         Text(tx[3], style: TextStyle(color: c.inkSoft, fontSize: 11, height: 1.5)),
       ],
-    );
-  }
-}
-
-
-// ═══════════════════════════════════════════════════════════════════
-// پاک‌کردنِ حافظه‌ی موقت — فقط کشِ صفحه‌های ترجمه‌شده؛ لاگین، مدل‌های صوتی و داستان‌های ذخیره‌شده دست نمی‌خورند.
-class _ClearCacheRow extends StatefulWidget {
-  const _ClearCacheRow();
-  @override
-  State<_ClearCacheRow> createState() => _ClearCacheRowState();
-}
-
-class _ClearCacheRowState extends State<_ClearCacheRow> {
-  bool _busy = false;
-  bool _done = false;
-
-  Future<void> _run() async {
-    if (_busy) return;
-    setState(() {
-      _busy = true;
-      _done = false;
-    });
-    try {
-      final d = createBookDisk();
-      await d.clearAll();
-      await d.cleanTemp();
-    } catch (_) {}
-    if (mounted) {
-      setState(() {
-        _busy = false;
-        _done = true;
-      });
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.appColors;
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: _run,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          _done
-              ? Icon(Icons.check_circle_outline, size: 14, color: c.inkSoft)
-              : const SetIcon('clear_cache', size: 24),
-          const SizedBox(width: 8),
-          Text(
-              _busy
-                  ? '...'
-                  : _done
-                      ? 'حافظه‌ی موقت پاک شد'
-                      : 'پاک کردن حافظه‌ی موقت',
-              style: TextStyle(color: c.inkSoft, fontSize: 12)),
-        ],
-      ),
     );
   }
 }
