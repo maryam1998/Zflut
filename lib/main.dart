@@ -12,6 +12,8 @@ import 'core/auth/worker_auth.dart';
 import 'core/bridge/linlearn_bridge.dart';
 import 'core/config/app_config.dart';
 import 'core/data/paid_content.dart' show PaidContent;
+import 'core/utils/low_ram_stub.dart'
+    if (dart.library.io) 'core/utils/low_ram_io.dart';
 import 'core/storage/durable_store.dart';
 import 'core/storage/local_storage.dart' show sharedPrefsProvider;
 import 'core/sync/app_restarter.dart';
@@ -29,10 +31,12 @@ Future<void> main() async {
   // به‌جای صفحه‌ی خالی، روی صفحه نمایش داده شود.
   await runZonedGuarded<Future<void>>(() async {
     WidgetsFlutterBinding.ensureInitialized();
-    // 📱 سقفِ کشِ تصویر (پیش‌فرض ۱۰۰ مگ) برای گوشی‌های کم‌رم
-    PaintingBinding.instance.imageCache
-      ..maximumSizeBytes = 48 << 20
-      ..maximumSize = 200;
+    // 📱 فقط گوشی‌های کم‌رم: سقفِ کشِ تصویر (پیش‌فرض ۱۰۰ مگ) کمتر می‌شود
+    if (!kIsWeb && isLowRamPhone()) {
+      PaintingBinding.instance.imageCache
+        ..maximumSizeBytes = 48 << 20
+        ..maximumSize = 200;
+    }
 
     FlutterError.onError = (details) {
       FlutterError.presentError(details);
