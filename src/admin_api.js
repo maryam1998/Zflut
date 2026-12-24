@@ -15,6 +15,7 @@ import { financeReport, saveFinance } from "./admin_finance.js";
 import { aiConfigReport, saveAiConfig } from "./ai_config.js";
 import { subReport, saveSub } from "./admin_subs.js";
 import { readPromo, savePromo } from "./promo.js";
+import { listAds, saveAd } from "./ads.js";
 import { convReport } from "./conv_stats.js";
 import { supabaseUsage } from "./admin_supabase.js";
 import { cfUsageReport } from "./cf_usage.js";
@@ -487,6 +488,10 @@ export async function handleAdminApi(request, env, url) {
     const d = await savePromo(request, env, admin.email);
     return jr(d, d.error ? 400 : 200);
   }
+  if (path === "ads" && request.method === "POST") {
+    const d = await saveAd(request, env, admin.email);
+    return jr(d, d.error ? 400 : 200);
+  }
   if (path === "images" && request.method === "POST") {
     const d = await saveImageCharge(request, env, admin.email);
     return jr(d, d.error ? 400 : 200);
@@ -503,6 +508,7 @@ export async function handleAdminApi(request, env, url) {
       return jr({ users_available: su.available, ...(await subReport(env, url.searchParams.get("q"), su.list)) });
     }
     if (path === "promo") return jr(await readPromo(env));
+    if (path === "ads") return jr(await listAds(env));
     if (path === "supabase") return jr(await supabaseUsage(env, await supabaseUsers(env), url.searchParams.get("refresh") === "1"));
     if (path === "finance") return jr(await financeReport(env, range(url)));
     if (path === "overview") return jr(await overview(env, url));

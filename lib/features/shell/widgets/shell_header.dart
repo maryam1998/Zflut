@@ -8,6 +8,7 @@ import '../../tabs/_hope_panel.dart' show uiContentDirection;
 import 'account_header.dart';
 import 'header_tabs.dart';
 import 'language_picker.dart';
+import 'promo_card.dart' show AdSlider;
 import 'settings_sheet.dart';
 import 'spotlight_tour.dart' show TourTarget;
 import 'sub_tabs_row.dart';
@@ -94,6 +95,8 @@ class ShellHeader extends StatelessWidget {
             activeTabKey: activeTab,
             onTabSelected: (tab) => context.go(routeOf(tab)),
           ),
+        // 📣 اسلایدرِ تبلیغ، فقط بالای صفحه‌ی اصلی
+        if (showSuggestions && loc == '/conversations') const AdSlider(),
         // ⭐ فقط در تبِ «دروس»
         if (showSuggestions && loc == '/conversations')
           const Padding(
