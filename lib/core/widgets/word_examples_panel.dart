@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../ai/word_examples.dart';
+import '../analytics/usage_events.dart';
 import '../constants/supported_languages.dart';
 import '../providers/ai_settings_provider.dart';
 import '../providers/translation_provider.dart';
@@ -46,6 +47,9 @@ class WordExamplesPanel extends ConsumerStatefulWidget {
   /// دقیقاً زیرِ ⭐ِ لغتِ بالای کارت قرار می‌گیرد.
   final double gutter;
 
+  /// مدخلِ ذخیره‌شده‌ی خودِ کاربر (نه لغتِ عمومیِ برنامه).
+  final bool isPersonal;
+
   const WordExamplesPanel({
     super.key,
     required this.word,
@@ -54,6 +58,7 @@ class WordExamplesPanel extends ConsumerStatefulWidget {
     required this.nativeCode,
     required this.targetLangs,
     this.gutter = 0,
+    this.isPersonal = false,
   });
 
   @override
@@ -66,6 +71,38 @@ class _WordExamplesPanelState extends ConsumerState<WordExamplesPanel> {
   bool _generating = false;
   String? _refreshingId;
   String _err = '';
+
+  /// جمله/عبارتِ چندکلمه‌ایِ خودِ کاربر → وارد کشِ مشترک نمی‌شود؛ فقط روی گوشی.
+  bool get _private =>
+      widget.isPersonal && widget.word.trim().contains(RegExp(r'\s'));
+
+  /// مثالِ تازه: عمومی از کشِ مشترک (D1)، شخصی مستقیم از AI بدونِ ذخیره روی سرور.
+  Future<SharedExampleResult> _fetchExample() async {
+    final have = _examples.map((e) => e.text).toList();
+    // معنیِ نوشته‌شده‌ی خودِ کاربر به کشِ مشترک فرستاده نمی‌شود
+    final meaning = widget.isPersonal ? '' : widget.meaningNative;
+    if (!_private) {
+      return fetchSharedWordExample(
+        word: widget.word,
+        langCode: widget.langCode,
+        have: have,
+        meaningNative: meaning,
+        nativeLabel: _nativeLabel,
+      );
+    }
+    final text = await generateWordExample(
+      svc: ref.read(translationServiceProvider),
+      settings: ref.read(aiSettingsProvider),
+      word: widget.word,
+      langCode: widget.langCode,
+      meaningNative: widget.meaningNative,
+      nativeLabel: _nativeLabel,
+      existing: have,
+      noCache: true,
+      reportLimit: false, // مثلِ مسیرِ مشترک: پیام را _onProError می‌دهد
+    );
+    return SharedExampleResult(text: text);
+  }
 
   String get _nativeLabel {
     for (final l in kSupportedLanguages) {
@@ -139,6 +176,7 @@ class _WordExamplesPanelState extends ConsumerState<WordExamplesPanel> {
       }
       if (!mounted) return;
       setState(() => _examples = list);
+      UsageEvents.record('example', op: 'seed'); // 📈 استفاده‌ی آفلاینِ مثال‌ساز
       ref
           .read(speechControllerProvider.notifier)
           .warmUp(list.first.text, widget.langCode);
@@ -171,13 +209,7 @@ class _WordExamplesPanelState extends ConsumerState<WordExamplesPanel> {
       _err = '';
     });
     try {
-      final r = await fetchSharedWordExample(
-        word: widget.word,
-        langCode: widget.langCode,
-        have: _examples.map((e) => e.text).toList(),
-        meaningNative: widget.meaningNative,
-        nativeLabel: _nativeLabel,
-      );
+      final r = await _fetchExample();
       if (r.text == null) {
         if (mounted) setState(() => _err = _exhaustedMsg);
         return;
@@ -208,14 +240,8 @@ class _WordExamplesPanelState extends ConsumerState<WordExamplesPanel> {
       _err = '';
     });
     try {
-      final r = await fetchSharedWordExample(
-        word: widget.word,
-        langCode: widget.langCode,
-        // همه‌ی مثال‌های فعلی (از جمله خودِ این یکی) تا مثالِ دیگری برگردد
-        have: _examples.map((e) => e.text).toList(),
-        meaningNative: widget.meaningNative,
-        nativeLabel: _nativeLabel,
-      );
+      // همه‌ی مثال‌های فعلی (از جمله خودِ این یکی) فرستاده می‌شوند تا مثالِ دیگری برگردد
+      final r = await _fetchExample();
       if (r.text == null) {
         if (mounted) setState(() => _err = _exhaustedMsg);
         return;

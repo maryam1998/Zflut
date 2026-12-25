@@ -3,7 +3,8 @@
 // همگام‌سازیِ داده‌های کاربر با حساب (گوگل/ایمیل) روی Supabase — جدول user_sync
 // (اسکریپت: supabase/user_sync.sql).
 //
-//  • key='data'  : همه‌ی تنظیمات و داده‌های محلی (کلیدهای phrasebook-* و zflut-*)
+//  • key='data'  : فقط داستان‌های ذخیره‌شده‌ی کاربر، گرامرهای ذخیره‌شده و تنظیماتِ سبک.
+//    لغات، لایتنر، مسیرِ عصبی، آمارِ گوش‌دادن، مرور، یادداشت‌ها، مثال‌ها، صف‌ها و عکس‌ها فقط روی گوشی‌اند.
 //  • key='packs' : فهرستِ مدل‌های آفلاینِ دانلودشده، مثل 'tts:en' | 'speech:de' | 'song:base'
 //
 // خودِ فایلِ مدل‌ها (صدها مگابایت) ابری نمی‌شود؛ «فهرست» آن‌ها با حساب می‌ماند و
@@ -24,7 +25,6 @@ import '../bridge/linlearn_bridge.dart';
 import '../constants/supported_languages.dart';
 import '../providers/reader_providers.dart' show isOtherUsersGrammarKey;
 import '../native/native_bridge.dart';
-import '../ai/word_examples.dart' show kWordExamplesKey;
 import '../storage/durable_store.dart';
 import '../storage/local_storage.dart' show sharedPrefsProvider;
 import 'account_vault.dart';
@@ -37,18 +37,33 @@ const String _kDeleted = 'zflut-cloud-deleted-packs-v1';
 const String _kDismissed = 'zflut-cloud-dismissed-packs-v1';
 const String _kTable = 'user_sync';
 
-/// داده‌های کاربر (لغات ذخیره‌شده، داستان‌ها، لایتنر، مرور، یادداشت‌ها، تنظیمات و ...)
-/// با حساب به Supabase همگام می‌شوند تا با Clear Data یا تعویض گوشی از بین نروند.
-/// (ادغامِ دو طرفه در data_merge.dart و نسخه‌ی پشتیبانِ ابری در _backupCloud.)
-const bool _kSyncUserData = true;
+const String _kStoriesKey = 'zflut-saved-stories-v1';
+const String _kGrammarKey = 'zflut-grammar-notes-v1';
 
-/// حتی وقتی _kSyncUserData خاموش است، این کلیدها با حساب همگام می‌شوند:
-/// مثال‌های مثال‌ساز (AI) با خروج از حساب/نصبِ دوباره گم نشوند.
-const Set<String> _kAlwaysSyncKeys = {kWordExamplesKey};
+/// ☁️ تنها کلیدهایی که «آپلود» می‌شوند (به‌علاوه‌ی گرامرِ همین حساب).
+/// هر کلیدِ دیگری، از جمله کلیدهای تازه، فقط روی گوشی می‌ماند.
+const Set<String> _kCloudKeys = {
+  _kStoriesKey,
+  // تنظیماتِ سبک
+  'phrasebook-app-prefs',
+  'phrasebook-language-selection-v1',
+  'phrasebook-target-text-prefs-v1',
+  'phrasebook-voice-prefs-v1',
+  'zflut-speaking-personas-v1',
+  'zflut-speaking-lang-v1',
+  'zflut-speaking-level-v1',
+  'voiceEnginePref',
+};
 
-bool _shouldSync(String k) =>
+bool _shouldUpload(String k) =>
     !isOtherUsersGrammarKey(k) &&
-    (_kSyncUserData ? _syncable(k) : _kAlwaysSyncKeys.contains(k));
+    (_kCloudKeys.contains(k) ||
+        k == _kGrammarKey ||
+        k.startsWith('$_kGrammarKey::'));
+
+/// دریافت از ابر: ردیف‌هایی که نسخه‌های قبلی ساخته‌اند ممکن است لغات/لایتنر هم داشته باشند؛
+/// آن‌ها همچنان روی گوشی بازیابی (ادغام) می‌شوند تا چیزی از دست نرود، ولی دیگر آپلود نمی‌شوند.
+bool _shouldApply(String k) => !isOtherUsersGrammarKey(k) && _syncable(k);
 
 /// مدل‌هایی که در حساب هستند ولی روی این دستگاه دانلود نشده‌اند (برای دیالوگِ بازیابی).
 final missingPacksProvider = StateProvider<List<String>>((ref) => const <String>[]);
@@ -121,7 +136,46 @@ String _mergePersonas(String local, String cloud) {
   }
 }
 
-/// فاصله‌ی کمینه بینِ دو آپلودِ خودکار.
+/// یادداشت‌های داستان فقط روی گوشی می‌مانند (خالی فرستاده می‌شوند).
+String _withoutNotes(String raw) {
+  try {
+    final d = jsonDecode(raw);
+    if (d is! Map || d['items'] is! List) return raw;
+    for (final it in d['items'] as List) {
+      if (it is Map && it.containsKey('notes')) it['notes'] = '';
+    }
+    return jsonEncode(d);
+  } catch (_) {
+    return ''; // مقدارِ خراب هرگز فرستاده نشود
+  }
+}
+
+/// یادداشت‌های محلی دوباره روی نتیجه‌ی ادغام گذاشته می‌شوند.
+String _mergeStories(String local, String cloud) {
+  final bare = _withoutNotes(local);
+  final merged = mergeSyncValue(bare, cloud);
+  if (merged == bare) return local;
+  try {
+    final l = jsonDecode(local);
+    final m = jsonDecode(merged);
+    if (l is! Map || m is! Map || m['items'] is! List) return merged;
+    final mine = <String, Object?>{
+      if (l['items'] is List)
+        for (final it in l['items'] as List)
+          if (it is Map) '${it['id']}': it['notes'],
+    };
+    for (final it in m['items'] as List) {
+      if (it is! Map) continue;
+      final n = mine['${it['id']}'];
+      if (n is String && n.isNotEmpty) it['notes'] = n;
+    }
+    return jsonEncode(m);
+  } catch (_) {
+    return local;
+  }
+}
+
+/// فاصله‌ی کمینه بینِ دو آپلود (همه‌جا، حتی رفتن به پس‌زمینه / عوض‌کردنِ تبِ مرورگر).
 const Duration _kMinUploadGap = Duration(minutes: 3);
 
 /// این‌ها خودبه‌خود (هنگامِ پخش/استفاده) تغییر می‌کنند و به‌تنهایی باعثِ آپلود
@@ -155,7 +209,6 @@ class CloudSync with WidgetsBindingObserver {
   String? _reconciledFor; // تا تطبیقِ موفق انجام نشده هیچ‌چیز روی ابر نوشته نمی‌شود
   Timer? _retry;
   bool _pushing = false;
-  DateTime? _lastUpload;
   bool _disposed = false;
 
   CloudSync(this._ref) {
@@ -222,7 +275,8 @@ class CloudSync with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    // رفتن به پس‌زمینه / بستنِ اپ ← آپلودِ نهاییِ هر تغییرِ مانده
+    // رفتن به پس‌زمینه / بستنِ اپ ← آپلودِ تغییرِ مانده، با رعایتِ فاصله‌ی ۳ دقیقه
+    // (اگر زود باشد، تغییر روی گوشی می‌ماند و در نوبتِ بعد فرستاده می‌شود)
     if (state == AppLifecycleState.paused ||
         state == AppLifecycleState.hidden) {
       unawaited(push());
@@ -314,11 +368,14 @@ class CloudSync with WidgetsBindingObserver {
   // ───────────────────────── داده‌ها ─────────────────────────
   Map<String, String> _collectData() {
     final sp = _sp;
-    final keys = sp.getKeys().where(_shouldSync).toList()..sort();
+    final keys = sp.getKeys().where(_shouldUpload).toList()..sort();
     final out = <String, String>{};
     for (final k in keys) {
       final v = sp.get(k);
-      if (v is String) out[k] = k == _kPersonasKey ? _withoutPhotos(v) : v;
+      if (v is! String) continue;
+      out[k] = k == _kPersonasKey
+          ? _withoutPhotos(v)
+          : (k == _kStoriesKey ? _withoutNotes(v) : v);
     }
     return out;
   }
@@ -331,11 +388,15 @@ class CloudSync with WidgetsBindingObserver {
     for (final e in v.entries) {
       final k = e.key.toString();
       final val = e.value;
-      if (val is! String || !_shouldSync(k)) continue;
+      if (val is! String || !_shouldApply(k)) continue;
       final cur = _sp.getString(k);
       final next = k == _kPersonasKey
           ? (cur == null ? _withoutPhotos(val) : _mergePersonas(cur, val))
-          : (cur == null ? val : mergeSyncValue(cur, val));
+          : (cur == null
+              ? val
+              : (k == _kStoriesKey
+                  ? _mergeStories(cur, val)
+                  : mergeSyncValue(cur, val)));
       if (cur != next) {
         await _sp.setString(k, next);
         changed = true;
@@ -513,13 +574,18 @@ class CloudSync with WidgetsBindingObserver {
 
       var data = _collectData();
       var h = _fnv1a(jsonEncode(data)).toString();
-      final last = _lastUpload;
       final due = periodic
-          ? meta['lastMainHash'] != _mainHash(data) &&
-              (last == null ||
-                  DateTime.now().difference(last) >= _kMinUploadGap)
+          ? meta['lastMainHash'] != _mainHash(data)
           : meta['lastHash'] != h;
-      if (data.isNotEmpty && (force || due)) {
+      // ⏳ زمانِ آخرین آپلود روی گوشی ذخیره می‌شود تا با بستن/بازکردنِ اپ دور زده نشود
+      final last = meta['lastUploadUid'] == uid
+          ? DateTime.tryParse('${meta['lastUploadAt']}')
+          : null;
+      final since =
+          last == null ? null : DateTime.now().toUtc().difference(last);
+      final tooSoon =
+          since != null && !since.isNegative && since < _kMinUploadGap;
+      if (data.isNotEmpty && (force || (due && !tooSoon))) {
         // ۱) اگر بعد از آخرین همگام‌سازیِ ما چیزی در ابر عوض شده (دستگاهِ دیگر یا
         //    بکاپِ قدیمیِ همین دستگاه)، اول ادغام کن؛ بازنویسی نکن.
         final heads = await c
@@ -565,7 +631,8 @@ class CloudSync with WidgetsBindingObserver {
         meta['lastHash'] = h;
         meta['lastMainHash'] = _mainHash(data);
         meta['lastSyncAt'] = now;
-        _lastUpload = DateTime.now();
+        meta['lastUploadAt'] = now;
+        meta['lastUploadUid'] = uid;
       }
       meta['userId'] = uid;
       await _writeMeta(meta);

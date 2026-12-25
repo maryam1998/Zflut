@@ -329,6 +329,7 @@ class _SyncItemCardState extends ConsumerState<SyncItemCard> {
                       '',
                   targetLangs: langs,
                   gutter: gutter,
+                  isPersonal: widget.isPersonal,
                 ),
               ],
             ],

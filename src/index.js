@@ -13,6 +13,7 @@ import { handleIap } from "./iap.js";
 import { handlePlans } from "./plans.js";
 import { recordUsage, handleAdminReport, handleAdminCredits } from "./metrics.js";
 import { purgeAiLogs } from "./ai_rollup.js";
+import { purgeConvRows } from "./conv_stats.js";
 import { handleTopicImage } from "./topic_images.js";
 import { beginAi } from "./load.js";
 import { handleTrShare } from "./trshare.js";
@@ -37,6 +38,7 @@ export default {
     // 🧾 روزانه: فقط پاک‌سازیِ لاگِ AI (با تستِ سلامت). پاک‌سازیِ کش مثل قبل هفتگی.
     if (event.cron === "30 2 * * *") {
       ctx.waitUntil(purgeAiLogs(env).catch((e) => console.error("[ai purge]", e && e.message)));
+      ctx.waitUntil(purgeConvRows(env).catch((e) => console.error("[conv purge]", e && e.message)));
       return;
     }
     ctx.waitUntil(

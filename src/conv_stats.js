@@ -32,6 +32,16 @@ export async function ensureConvTables(env) {
   ready = true;
 }
 
+const KEEP_DAYS = 90;
+
+/** 🧹 اجرای روزانه: ردیف‌های ریزِ مکالمه‌ی قدیمی‌تر از ۹۰ روز پاک می‌شوند تا D1 پر نشود. */
+export async function purgeConvRows(env, now = Date.now()) {
+  await ensureConvTables(env);
+  const cut = now - KEEP_DAYS * DAY_MS;
+  await env.TR_DB.batch(["conv_turns", "conv_replies", "ai_call_kinds"].map(
+    (t) => env.TR_DB.prepare(`DELETE FROM ${t} WHERE ts < ?1`).bind(cut)));
+}
+
 /** رویدادِ خامِ اپ (op = "conv") → رکوردِ معتبر، یا null. */
 export function parseConvEvent(e, now) {
   const id = String(e.id || ""), mode = String(e.f || ""), sid = String(e.s || ""), turn = String(e.u || "");

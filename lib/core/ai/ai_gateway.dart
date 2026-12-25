@@ -75,6 +75,7 @@ Future<String> aiGenerate({
   String? feature,
   bool reportLimit = true,
   String? aiKind,
+  bool noCache = false,
 }) async {
   String? problem;
   var text = '';
@@ -92,6 +93,7 @@ Future<String> aiGenerate({
       useId: useId,
       reportLimit: reportLimit,
       aiKind: aiKind,
+      noCache: noCache,
     );
     text = cleanAiText(raw);
     problem = aiOutputProblem(text);
