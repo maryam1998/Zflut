@@ -908,9 +908,9 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
     final text = TextEditingController(text: oldText);
     final tr = TextEditingController(text: oldTr);
     final question = TextEditingController(text: oldQ);
-    final ok = await showDialog<bool>(
-      context: context,
-      barrierDismissible: false, // لمسِ بیرون، نوشته‌ها را پاک نکند
+    // صفحه‌ی کامل (نه دیالوگ): صفحه‌ی سنگینِ پشت با باز شدنِ کیبورد دوباره چیده نمی‌شود
+    final ok = await Navigator.of(context, rootNavigator: true).push<bool>(MaterialPageRoute<bool>(
+      fullscreenDialog: true,
       builder: (ctx) {
         Widget input(TextEditingController ctl, String label, {int min = 1, int max = 4}) => TextField(
               controller: ctl,
@@ -919,12 +919,22 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
               textDirection: autoDir(ctl.text),
               decoration: InputDecoration(labelText: label),
             );
-        return AlertDialog(
-          title: Text(ct(ctx, 'ویرایش', 'Edit')),
-          content: SizedBox(
-            width: double.maxFinite,
+        return Scaffold(
+          appBar: AppBar(
+            title: Text(ct(ctx, 'ویرایش', 'Edit')),
+            leading: IconButton(
+              icon: const Icon(Icons.close),
+              tooltip: ct(ctx, 'انصراف', 'Cancel'),
+              onPressed: () => Navigator.pop(ctx, false),
+            ),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(ct(ctx, 'ذخیره', 'Save'))),
+            ],
+          ),
+          body: SafeArea(
             child: SingleChildScrollView(
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
+              padding: const EdgeInsets.all(16),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 TextField(
                   controller: title,
                   maxLength: 200,
@@ -940,13 +950,9 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
               ]),
             ),
           ),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(ct(ctx, 'انصراف', 'Cancel'))),
-            TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(ct(ctx, 'ذخیره', 'Save'))),
-          ],
         );
       },
-    );
+    ));
     if (ok != true || !mounted) return;
     var newText = text.text;
     if (grammar) {
