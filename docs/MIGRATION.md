@@ -1,0 +1,131 @@
+# راهنمای مهاجرت ZFlut (رفت و برگشت)
+
+> وضعیت: **مرحله‌ی ۱ (فهرست وضع موجود)**. موارد «برنامه‌ریزی‌شده» هنوز در کد نیستند.
+
+## ۱. معماری فعلی
+
+| بخش | جای فعلی |
+|---|---|
+| API | Cloudflare Worker (`src/`, نام `phrasebook-api`) |
+| ورود (Auth) | Supabase Auth؛ اپ **مستقیم** وصل می‌شود |
+| همگام‌سازی کاربر | Supabase Postgres (`user_sync`)؛ اپ **مستقیم** وصل می‌شود |
+| دستگاه، اشتراک، خرید، مصرف، انجمن، محتوا، کش | Cloudflare D1 (`phrasebook-tr-cache`، binding `TR_DB`) |
+| پشتیبان حساب‌ها | Worker جدای `auth-backup/` با D1 خودش |
+| داده‌ی محلی | روی گوشی (sembast، SharedPreferences، فایل مدل‌ها) |
+
+## ۲. جدول‌ها
+
+### Supabase (Postgres)
+- `auth.users`: حساب‌ها (مدیریت‌شده توسط Supabase).
+- `public.user_sync(user_id, key, value jsonb, device_id, updated_at)`: کلید اصلی `(user_id, key)`؛ مقدار `key` یکی از `data`، `packs`، `data_prev`. دارای RLS.
+- توابع: `backup_user_sync`، `admin_usage_stats`، `backup_auth_users` (در `supabase/*.sql` و `auth-backup/supabase.sql`).
+
+### D1 (SQLite)
+
+| گروه | جدول‌ها |
+|---|---|
+| کاربر و دستگاه | `devices` `device_events` `rate_limit` |
+| **مالی (حساس)** | `entitlements` `iap_purchases` `iap_kv` `user_credits` `user_credit_features` `early_bird_claims` |
+| سهمیه و مصرف | `feature_usage` `feature_daily` `feature_session` `use_log` `call_sentences` `call_sentences_daily` `story_daily` `ytsub_grant` `user_ai_daily` `global_daily` `ai_slot` `ai_queue` `topic_img_limits` |
+| آمار | `usage_events` `usage_meta` `usage_seen` `usage_user_daily` `stat_slots` `ai_request_log` `ai_usage_daily` `ai_rollup` `ai_stats_meta` `ai_call_kinds` `conv_turns` `conv_replies` `yt_stats` `ad_stats` |
+| انجمن | `community_items` `community_meta` `community_reports` `community_saves` |
+| مدیریت | `admin_settings` `admin_audit` `admin_login_fail` `ads` `market_apps` `market_listings` `market_pages` `market_images` `market_stats` |
+| کش و محتوا | `gen_cache` `example_pool` `topic_images` `tr_lock` `tr_suggest` `tr_votes` |
+| auth-backup | `users` `state` |
+
+بیشتر جدول‌ها هنگام اجرا توسط کد ساخته می‌شوند. **ممکن است جدول‌هایی (مثلاً محتوای پولی و کش ترجمه) فقط توسط اسکریپت seed ساخته شوند.** پس ملاک نهایی خروجی واقعی دیتابیس است:
+
+```
+npx wrangler d1 export phrasebook-tr-cache --remote --output d1.sql
+```
+
+## ۳. مسیرهای API
+
+| دسته | مسیرها |
+|---|---|
+| عمومی | `GET /` ، `GET /health` ، `/reset-password` |
+| نشست و دستگاه | `POST /api/session` ، `GET /api/devices` ، `POST /api/devices/{logout,revoke,logout-all}` |
+| AI و متن | `POST /api/generate` `/api/translate-text` `/api/translate-batch` `/api/tr-share` `/api/translate-subtitles` `/api/transcribe` ، `/api/word-example` ، `/api/tts` `/api/tts-gemini` |
+| یوتیوب | `GET /api/youtube-captions` `/api/youtube-resolve` |
+| محتوا | `/api/content/{manifest,words,conversations,conversation,blob,conv-bundle,key}` ، `/api/topic-image` |
+| انجمن | `/api/community/{ver,caps,list,mine,item,publish,visibility,delete,save,report,admin_*}` |
+| اشتراک و مصرف | `/api/plans` `/api/promo` `/api/use` `/api/usage` ، `/api/iap/{start,verify}` |
+| تبلیغ و آمار | `GET /api/ads` ، `POST /api/ads/event` `/api/events` |
+| مدیریت | `/admin` ، `/admin/api/*` ، `/admin/usage-report` ، `/admin/credits` ، `/api/admin-check` |
+
+فراخوانی‌های **مستقیم** اپ به Supabase که باید پشت API خودمان بروند: ثبت‌نام، ورود با رمز، ورود گوگل (idToken)، کد ایمیل (OTP)، بازیابی رمز، تمدید نشست، خروج، خواندن و نوشتن `user_sync`، و `backup_user_sync`. تنها استثنا OAuth گوگل با redirect است (وب و حالت بدون Client ID).
+
+## ۴. متغیرها
+
+مقادیر غیرمحرمانه در `wrangler.toml` و محرمانه‌ها با `wrangler secret put` تنظیم می‌شوند.
+
+### ⚠️ باید عیناً منتقل شوند
+`SESSION_SECRET` (توکن نشست)، `CONV_KEY` (کلید محتوا)، `STATS_SALT`. تغییرشان می‌تواند نشست‌ها، باز کردن محتوا یا پیوستگی آمار را خراب کند.
+
+### Worker
+
+| گروه | نام‌ها |
+|---|---|
+| Supabase | `SUPABASE_URL` `SUPABASE_ANON_KEY` `SUPABASE_SERVICE_KEY` |
+| امنیت و مدیریت | `AUTH_MODE` `ADMIN_KEY` `ADMIN_PANEL_EMAILS` `ADMIN_SESSION_EPOCH` `VIP_EMAILS` `PRO_EMAILS` `DEVICE_MODE` `DEVICE_ALLOW_LEGACY` `DEVICE_LIMIT_FREE` `DEVICE_LIMIT_PRO` `DEVICE_STALE_DAYS` |
+| زنجیره‌ی AI | `AI_PROVIDER` و پسوندهای `_CALL` `_FREE` `_FREE_CALL` `_LIGHT` `_REVIEW` `_STRONG` `_TRANSLATE` |
+| کلید AI | `<NAME>_API_KEY` برای DEEPSEEK, GROQ, GEMINI, CEREBRAS, MISTRAL, OPENROUTER, OPENAI, AVALAI, GROK/XAI, HF, COHERE, ZAI, SILICONFLOW, NVIDIA, OLLAMA, MODELSCOPE, AIONLABS, KILOCODE, LLM7, OVHCLOUD, POLLINATIONS, AI_HORDE؛ و `CF_ACCOUNT_ID` `CF_API_TOKEN` |
+| مدل AI | `<NAME>_MODEL` ، `CF_AI_MODEL` `TOPIC_LLM_MODEL` `GEMINI_TTS_MODEL` `DEEPSEEK_THINKING` |
+| آدرس AI | فعلاً فقط `DEEPSEEK_BASE_URL` و `HF_TTS_SPACE_{FA,AR}_URL` (+`HF_TTS_SPACE_TOKEN`، `HF_TTS_MODEL_{FA,AR}`)؛ بقیه در کد ثابت‌اند |
+| خرید | `IAP_PACKAGE` `IAP_SKUS` `SKU_PRICES` `PLANS_JSON` `EARLY_BIRD_JSON` `BAZAAR_CLIENT_ID` `BAZAAR_CLIENT_SECRET` `BAZAAR_REFRESH_TOKEN` `MYKET_ACCESS_TOKEN` |
+| سهمیه | `FREE_*` `DAILY_*` `PRO_*` `LIMIT_*` `GLOBAL_DAILY_AI` `USER_DAILY_AI` `CREDIT_COSTS` `MAX_PROMPT_CHARS` `EXAMPLE_POOL_MAX` `STORY_DAILY_LIMIT` `STORY_DAY_OFFSET_MIN` `SEC_*` |
+| انجمن | `COMMUNITY_*` |
+| ترجمه | `TR_MODEL_VERSION` `TR_ROMAN` `TR_REVIEW` `TR_COALESCE` `TR_VOTE_MIN_USERS` `TR_VOTE_MIN_WEIGHT` |
+| هشدار و گزارش | `ALERT_EMAIL` `ALERT_FROM` `RESEND_API_KEY` `AI_PRICING` `AI_ALERT_COST_USD` `AI_ALERT_CALLS` `CF_ANALYTICS_TOKEN` `CF_PLAN` |
+
+بخشی از تنظیمات AI از پنل مدیر در `admin_settings` ذخیره می‌شود و با دیتابیس منتقل می‌شود.
+
+### Build اپ (`--dart-define` و GitHub Secrets)
+`SUPABASE_URL` `SUPABASE_ANON_KEY` `GOOGLE_WEB_CLIENT_ID` `STORE_BUILD` ، `KEYSTORE_BASE64` `KEYSTORE_PASSWORD` `KEY_ALIAS` `KEY_PASSWORD` ، `CLOUDFLARE_ACCOUNT_ID` `CLOUDFLARE_API_TOKEN`
+
+## ۵. وابستگی‌ها
+
+| وابستگی | کاربرد | جایگزین (برنامه‌ریزی‌شده) |
+|---|---|---|
+| Workers runtime | اجرای API | Node.js |
+| D1 | دیتابیس اصلی | SQLite (کم‌تغییرترین) یا Postgres |
+| Cache API (`caches.default`) | کش | حافظه/دیتابیس |
+| `ctx.waitUntil` | کار پس‌زمینه | Promise در Node |
+| Cron Triggers | `0 3 * * SUN` و `30 2 * * *` | cron سرور |
+| Workers AI (`env.AI`) | تصویر موضوعی و کد تبدیل گفتار | API سازگار دیگر یا خاموش |
+| Images binding | تبدیل به WebP | `sharp` یا ذخیره‌ی فرمت اصلی |
+| Supabase Auth و Postgres | حساب و همگام‌سازی | Auth خودمان + Postgres |
+| Google Sign-In | ورود | بدون تغییر (نیاز به دسترسی به گوگل) |
+
+R2، KV، Realtime، Durable Objects و Supabase Storage در بررسی `src/` و `lib/` **دیده نشدند**.
+
+### سرویس‌های بیرونی
+- **از سرور:** ارائه‌دهنده‌های AI، `speech.platform.bing.com` (TTS)، کافه‌بازار، مایکت، `api.resend.com`، `api.cloudflare.com`.
+- **مستقیم از گوشی:** یوتیوب، `lrclib.net`، مترجم‌های پشتیبان (Google، MyMemory، Lingva، LibreTranslate)، دانلود مدل از GitHub، HuggingFace و alphacephei.
+- **فقط وب:** `cdnjs` و `jsDelivr`.
+
+## ۶. ثابت‌هایی که نباید تغییر کنند
+- نام پکیج `com.linglearn.app` و همان keystore و alias (نسخه‌ی آفلاین امن نگه دارید).
+- deep link: `com.linglearn.app://login-callback`
+- **شناسه‌ی UUID کاربران** (اشتراک و داده‌ها به آن وصل‌اند) و هش رمزها (bcrypt).
+- کلید ذخیره‌ی نشست در گوشی: `sb-<project-ref>-auth-token`. اپ جدید باید آن را بخواند وگرنه کاربر خارج می‌شود.
+
+## ۷. آدرس سرور در اپ
+- `lib/core/config/backend_config.dart`
+- `android/app/src/main/java/com/linglearn/app/overlay/BackendConfig.java`
+- ⚠️ `WorkerAuthNative.java` پیشوند `https://phrasebook-api.` را ثابت دارد؛ در مرحله‌ی ۳ اصلاح می‌شود.
+
+## ۸. برگشت‌پذیری (برنامه‌ریزی‌شده)
+اپ فقط با «قرارداد API» خودمان حرف می‌زند و انتخاب ارائه‌دهنده با `DB_PROVIDER=supabase|postgres` در بک‌اند است.
+
+**سوییچ به‌تنهایی داده را منتقل نمی‌کند.** هر دو جهت همین ترتیب را دارند:
+1. حالت فقط‌خواندنی روی مبدأ.
+2. خروجی `auth.users` (با هش)، `user_sync` و دیتابیس D1/جایگزین.
+3. ورود به مقصد با همان UUIDها.
+4. مقایسه‌ی تعداد ردیف‌ها و آزمایش ورود و خرید.
+5. تغییر `DB_PROVIDER` و در صورت نیاز DNS یا آدرس.
+6. نگه داشتن مبدأ بدون تغییر تا اطمینان کامل.
+
+اگر آدرس API عوض شود، یک آپدیت معمولی APK لازم است و داده‌ی محلی می‌ماند.
+
+**APKهای قدیمی** مستقیم به Supabase می‌نویسند. بعد از مهاجرت، همگام‌سازی آن‌ها به سرور جدید نمی‌رسد. بخش‌های آفلاین کار می‌کنند. آپدیت مرحله‌ی ۳ باید مدتی قبل از مهاجرت منتشر شود.
