@@ -129,7 +129,7 @@ class _DevicesSectionState extends ConsumerState<DevicesSection> {
       try {
         await ref
             .read(cloudSyncProvider)
-            .push()
+            .push(urgent: true)
             .timeout(const Duration(seconds: 8));
       } catch (_) {}
       try {

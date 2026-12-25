@@ -23,7 +23,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../bridge/linlearn_bridge.dart';
 import '../constants/supported_languages.dart';
-import '../providers/reader_providers.dart' show isOtherUsersGrammarKey;
+import '../providers/reader_providers.dart'
+    show grammarNotesProvider, isOtherUsersGrammarKey;
+import '../providers/story_library_provider.dart' show storyLibraryProvider;
 import '../native/native_bridge.dart';
 import '../ai/word_examples.dart' show kWordExamplesKey;
 import '../storage/durable_store.dart';
@@ -178,8 +180,12 @@ String _mergeStories(String local, String cloud) {
   }
 }
 
-/// فاصله‌ی کمینه بینِ دو آپلود (همه‌جا، حتی رفتن به پس‌زمینه / عوض‌کردنِ تبِ مرورگر).
+/// فاصله‌ی کمینه بینِ دو آپلود برای تغییرهای جزئی و خودکار.
+/// داستان/گرامرِ تازه و رفتن به پس‌زمینه منتظرِ این فاصله نمی‌مانند.
 const Duration _kMinUploadGap = Duration(minutes: 3);
+
+/// تأخیرِ کوتاه بعد از ذخیره‌ی داستان/گرامرِ تازه (چند ذخیره‌ی پشتِ‌هم = یک آپلود).
+const Duration _kNewItemDelay = Duration(seconds: 10);
 
 /// این‌ها خودبه‌خود (هنگامِ پخش/استفاده) تغییر می‌کنند و به‌تنهایی باعثِ آپلود
 /// نمی‌شوند؛ همراهِ تغییرِ بعدی یا هنگامِ رفتنِ اپ به پس‌زمینه فرستاده می‌شوند.
@@ -211,6 +217,7 @@ class CloudSync with WidgetsBindingObserver {
   String? _startedFor;
   String? _reconciledFor; // تا تطبیقِ موفق انجام نشده هیچ‌چیز روی ابر نوشته نمی‌شود
   Timer? _retry;
+  Timer? _newItem;
   bool _pushing = false;
   bool _disposed = false;
 
@@ -270,6 +277,7 @@ class CloudSync with WidgetsBindingObserver {
     _timer?.cancel();
     _debounce?.cancel();
     _retry?.cancel();
+    _newItem?.cancel();
     if (LinLearnBridge.onPackDeleted == noteDeleted) {
       LinLearnBridge.onPackDeleted = null;
     }
@@ -278,12 +286,25 @@ class CloudSync with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    // رفتن به پس‌زمینه / بستنِ اپ ← آپلودِ تغییرِ مانده، با رعایتِ فاصله‌ی ۳ دقیقه
-    // (اگر زود باشد، تغییر روی گوشی می‌ماند و در نوبتِ بعد فرستاده می‌شود)
+    // رفتن به پس‌زمینه / بستنِ اپ ← آپلودِ نهاییِ هر تغییرِ مانده (بدونِ انتظارِ ۳ دقیقه)
     if (state == AppLifecycleState.paused ||
         state == AppLifecycleState.hidden) {
-      unawaited(push());
+      unawaited(push(urgent: true));
     }
+  }
+
+  /// داستان یا گرامرِ تازه ذخیره شد ← آپلود بعد از چند ثانیه.
+  void noteNewItem() {
+    if (_disposed) return;
+    _newItem?.cancel();
+    _newItem = Timer(_kNewItemDelay, () {
+      // آپلودِ دیگری در جریان است ← کمی بعد دوباره
+      if (_pushing) {
+        noteNewItem();
+      } else {
+        unawaited(push(urgent: true));
+      }
+    });
   }
 
   // ───────────────────────── متادیتای محلی ─────────────────────────
@@ -561,8 +582,9 @@ class CloudSync with WidgetsBindingObserver {
 
   // ───────────────────────── ارسال ─────────────────────────
   /// فقط وقتی داده تغییر کرده باشد آپلود می‌شود. [periodic] = نوبتِ خودکار:
-  /// تغییرهای خودبه‌خودی را نادیده می‌گیرد و فاصله‌ی کمینه را رعایت می‌کند.
-  Future<void> push({bool force = false, bool periodic = false}) async {
+  /// تغییرهای خودبه‌خودی را نادیده می‌گیرد. [urgent] = بدونِ انتظارِ فاصله‌ی کمینه.
+  Future<void> push(
+      {bool force = false, bool periodic = false, bool urgent = false}) async {
     if (_pushing) return;
     final c = _client;
     final user = c?.auth.currentUser;
@@ -588,7 +610,7 @@ class CloudSync with WidgetsBindingObserver {
           last == null ? null : DateTime.now().toUtc().difference(last);
       final tooSoon =
           since != null && !since.isNegative && since < _kMinUploadGap;
-      if (data.isNotEmpty && (force || (due && !tooSoon))) {
+      if (data.isNotEmpty && (force || (due && (urgent || !tooSoon)))) {
         // ۱) اگر بعد از آخرین همگام‌سازیِ ما چیزی در ابر عوض شده (دستگاهِ دیگر یا
         //    بکاپِ قدیمیِ همین دستگاه)، اول ادغام کن؛ بازنویسی نکن.
         final heads = await c
@@ -734,5 +756,14 @@ class CloudSync with WidgetsBindingObserver {
 final cloudSyncProvider = Provider<CloudSync>((ref) {
   final s = CloudSync(ref);
   ref.onDispose(s.dispose);
+  // فقط «افزوده‌شدنِ» مورد؛ ویرایش، ستاره و حذف تغییرِ جزئی‌اند
+  bool added(Iterable<String>? before, Iterable<String> after) =>
+      before != null && !before.toSet().containsAll(after);
+  ref.listen(storyLibraryProvider, (prev, next) {
+    if (added(prev?.map((e) => e.id), next.map((e) => e.id))) s.noteNewItem();
+  });
+  ref.listen(grammarNotesProvider, (prev, next) {
+    if (added(prev?.map((e) => e.id), next.map((e) => e.id))) s.noteNewItem();
+  });
   return s;
 });
