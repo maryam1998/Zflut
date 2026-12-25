@@ -14,7 +14,6 @@ import { sectionSetup } from "./ai_config.js";
 // Vars اختیاری (wrangler.toml):  EXAMPLE_POOL_MAX = "8"
 // ---------------------------------------------------------------------------
 import { isPro } from "./usage.js";
-import { logServerEvent } from "./events.js";
 
 const WORD_RE = /^[\p{L}\p{M}0-9][\p{L}\p{M}0-9 '’.,!?()\/&-]{0,59}$/u;
 const LANG_RE = /^[a-z]{2,3}(-[A-Za-z]{2,4})?$/;
@@ -77,8 +76,6 @@ export async function handleWordExample(request, env, ctx, cors, session, helper
     const unseen = pool.filter((t) => !haveSet.has(norm(t)));
     if (unseen.length) {
       const text = unseen[Math.floor(Math.random() * unseen.length)];
-      // 📈 مثالِ آماده از کش هم یک استفاده‌ی موفق است (آمارِ بی‌نام؛ خودِ استخر هیچ شناسه‌ای ندارد)
-      ctx.waitUntil(logServerEvent(env, session.sub, "example", "pool", true));
       return jsonResp({ text, source: "pool", total: pool.length }, 200, cors);
     }
 

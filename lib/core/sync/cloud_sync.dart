@@ -3,8 +3,8 @@
 // همگام‌سازیِ داده‌های کاربر با حساب (گوگل/ایمیل) روی Supabase — جدول user_sync
 // (اسکریپت: supabase/user_sync.sql).
 //
-//  • key='data'  : فقط داستان‌های ذخیره‌شده‌ی کاربر، گرامرهای ذخیره‌شده و تنظیماتِ سبک.
-//    لغات، لایتنر، مسیرِ عصبی، آمارِ گوش‌دادن، مرور، یادداشت‌ها، مثال‌ها، صف‌ها و عکس‌ها فقط روی گوشی‌اند.
+//  • key='data'  : فقط داستان‌ها، گرامرها و مثال‌های ذخیره‌شده‌ی کاربر و تنظیماتِ سبک.
+//    لغات، لایتنر، مسیرِ عصبی، آمارِ گوش‌دادن، مرور، یادداشت‌ها، صف‌ها و عکس‌ها فقط روی گوشی‌اند.
 //  • key='packs' : فهرستِ مدل‌های آفلاینِ دانلودشده، مثل 'tts:en' | 'speech:de' | 'song:base'
 //
 // خودِ فایلِ مدل‌ها (صدها مگابایت) ابری نمی‌شود؛ «فهرست» آن‌ها با حساب می‌ماند و
@@ -25,6 +25,7 @@ import '../bridge/linlearn_bridge.dart';
 import '../constants/supported_languages.dart';
 import '../providers/reader_providers.dart' show isOtherUsersGrammarKey;
 import '../native/native_bridge.dart';
+import '../ai/word_examples.dart' show kWordExamplesKey;
 import '../storage/durable_store.dart';
 import '../storage/local_storage.dart' show sharedPrefsProvider;
 import 'account_vault.dart';
@@ -44,6 +45,8 @@ const String _kGrammarKey = 'zflut-grammar-notes-v1';
 /// هر کلیدِ دیگری، از جمله کلیدهای تازه، فقط روی گوشی می‌ماند.
 const Set<String> _kCloudKeys = {
   _kStoriesKey,
+  // مثال‌های مثال‌سازِ کاربر (با تعویضِ گوشی برمی‌گردند)
+  kWordExamplesKey,
   // تنظیماتِ سبک
   'phrasebook-app-prefs',
   'phrasebook-language-selection-v1',

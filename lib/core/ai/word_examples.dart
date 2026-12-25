@@ -153,7 +153,6 @@ Future<String> generateWordExample({
   String nativeLabel = '',
   List<String> existing = const [],
   bool reportLimit = true,
-  bool noCache = false,
 }) async {
   final langLabel = _langLabel(langCode);
   final avoid = existing.isEmpty
@@ -181,7 +180,6 @@ Future<String> generateWordExample({
     extraCheck: (t) => !t.trim().contains('\n') && t.length <= 300,
     feature: Feature.example, // 💎 سقفِ «کل عمر» نسخه‌ی رایگان
     reportLimit: reportLimit,
-    noCache: noCache,
   );
   final s = out
       .replaceAll(RegExp(r'''^["'«»“”\s]+|["'«»“”.\s]+$'''), '')

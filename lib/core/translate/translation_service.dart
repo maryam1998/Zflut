@@ -1411,8 +1411,6 @@ class TranslationService {
     // false = پنجره‌ی «سقف تمام شد» خودکار نشان داده نشود (مثلاً ساختِ خودکارِ مثال)
     bool reportLimit = true,
     bool freeOnly = false,
-    // true = پاسخ نه از کشِ مشترکِ سرور خوانده شود نه در آن ذخیره (متنِ شخصیِ کاربر)
-    bool noCache = false,
   }) async {
     final url = '${settings.baseUrl}/api/generate';
     final fUseId = feature == null ? null : (useId ?? FreeLimit.newUseId());
@@ -1421,7 +1419,6 @@ class TranslationService {
       'prompt': prompt,
       'maxTokens': tokens,
       if (freeOnly) 'free_only': true,
-      if (noCache) 'noCache': true,
     };
 
     for (var attempt = 0;; attempt++) {
