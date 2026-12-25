@@ -1,6 +1,6 @@
 # راهنمای مهاجرت ZFlut (رفت و برگشت)
 
-> وضعیت: **مرحله‌ی ۱ (فهرست وضع موجود)**. موارد «برنامه‌ریزی‌شده» هنوز در کد نیستند.
+> وضعیت: **مرحله‌ی ۲ (درگاه `/v1` در Worker؛ اپ هنوز به آن وصل نیست)**. موارد «برنامه‌ریزی‌شده» هنوز در کد نیستند.
 
 ## ۱. معماری فعلی
 
@@ -54,6 +54,33 @@ npx wrangler d1 export phrasebook-tr-cache --remote --output d1.sql
 | مدیریت | `/admin` ، `/admin/api/*` ، `/admin/usage-report` ، `/admin/credits` ، `/api/admin-check` |
 
 فراخوانی‌های **مستقیم** اپ به Supabase که باید پشت API خودمان بروند: ثبت‌نام، ورود با رمز، ورود گوگل (idToken)، کد ایمیل (OTP)، بازیابی رمز، تمدید نشست، خروج، خواندن و نوشتن `user_sync`، و `backup_user_sync`. تنها استثنا OAuth گوگل با redirect است (وب و حالت بدون Client ID).
+
+### درگاه `/v1` (مستقل از ارائه‌دهنده)
+
+| مسیر | ورودی | خروجی |
+|---|---|---|
+| `POST /v1/auth/signup` | `email, password, name?` | `{session, user}` (تا تأیید ایمیل `session=null`) |
+| `POST /v1/auth/password` | `email, password` | `{session, user}` |
+| `POST /v1/auth/google` | `id_token, access_token?` | `{session, user}` |
+| `POST /v1/auth/refresh` | `refresh_token` | `{session, user}` |
+| `POST /v1/auth/otp` و `/otp/verify` | `email` ، `code` | `{ok}` ، `{session, user}` |
+| `POST /v1/auth/recover` | `email` | `{ok}` |
+| `GET /v1/auth/user` | Bearer | `{user}` |
+| `POST /v1/auth/logout` | Bearer، `scope` | `{ok}` |
+| `GET /v1/sync` | Bearer | `[{key, updated_at}]` |
+| `GET /v1/sync/{key}` | Bearer | `[{key, value, device_id, updated_at}]` یا `[]` |
+| `POST /v1/sync/{key}?device_id=&updated_at=` | Bearer، بدنه = خود `value` | `{ok}` |
+| `POST /v1/sync/backup` | Bearer، `device_id` | `{done}` |
+
+خطا: `{error:{code,message}}`. کلید `key` یکی از `data`، `packs`، `data_prev` است.
+
+- `DB_PROVIDER`: پیش‌فرض `supabase` است و لازم نیست تعریف شود. `postgres` تا مرحله‌ی ۵ پاسخ ۵۰۱ می‌دهد.
+- **سقف نرخ Supabase روی IP:** همه‌ی ورودها از IP مشترک Worker دیده می‌شوند. قبل از انتشار اپ مرحله‌ی ۳: (۱) `SUPABASE_SERVICE_KEY` از نوع `sb_secret_` باشد، (۲) در Authentication → Rate Limits گزینه‌ی IP address forwarding روشن شود.
+- آداپتور Postgres باید همین قرارداد را پیاده کند و توکن‌ها را طوری بدهد که `/api/session` بتواند تأیید کند (`verifySupabaseUser` در `src/auth.js`، مرحله‌ی ۵).
+
+### وابستگی‌های مستقیم باقی‌مانده به Supabase
+- صفحه‌ی `/reset-password` از مرورگر مستقیم Supabase را صدا می‌زند.
+- `supabase/email_templates/recovery.html` آدرس Worker را ثابت دارد (با تغییر آدرس عوض شود).
 
 ## ۴. متغیرها
 

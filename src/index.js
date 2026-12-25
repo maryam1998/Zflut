@@ -24,6 +24,7 @@ import { readPromo } from "./promo.js";
 import { readAds, recordAdEvents } from "./ads.js";
 import { withAiConfig, sectionSetup } from "./ai_config.js";
 import { handleResetPassword } from "./reset_password.js";
+import { handleGateway } from "./gateway/index.js";
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -80,6 +81,11 @@ export default {
     // 🔑 صفحه‌ی تعیینِ رمزِ جدید (لینکِ ایمیلِ Reset Password سوپابیس؛ فقط یک صفحه‌ی ثابت، بدونِ توکن/API)
     if (url.pathname === "/reset-password" || url.pathname === "/reset-password/") {
       return handleResetPassword(request, env);
+    }
+
+    // 🚪 ورود و همگام‌سازیِ مستقل از ارائه‌دهنده (خودش احراز می‌کند)
+    if (url.pathname.startsWith("/v1/")) {
+      return handleGateway(request, env, CORS_HEADERS);
     }
 
     // 🛠 پنلِ مدیریتِ All Ling One Admin: صفحه‌ی /admin و API در /admin/api/* (ورودِ مدیر با کوکیِ امن؛ جدا از /api/*)
