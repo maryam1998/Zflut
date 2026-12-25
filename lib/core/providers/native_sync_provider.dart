@@ -14,6 +14,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../bridge/linlearn_bridge.dart';
+import '../debug/hang_log.dart';
 import '../models/grammar_note.dart';
 import '../models/language_selection.dart';
 import '../models/saved_word.dart';
@@ -120,6 +121,7 @@ class NativeSync with WidgetsBindingObserver {
   }
 
   Future<void> pushLangs() async {
+    HangLog.mark('pushLangs: start');
     await _pullPanelTargets();
     try {
       final prefs = _ref.read(appPrefsProvider);
@@ -161,6 +163,7 @@ class NativeSync with WidgetsBindingObserver {
               targetLangs: targets,
               sttAuto: sttAuto)
           .catchError((Object _) => <String, dynamic>{});
+      HangLog.mark('pushLangs: done');
     } catch (_) {}
   }
 

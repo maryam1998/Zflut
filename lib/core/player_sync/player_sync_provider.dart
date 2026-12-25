@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../debug/hang_log.dart';
 import '../providers/speech_provider.dart';
 import '../tts/speech_state.dart';
 import 'player_track.dart';
@@ -207,6 +208,7 @@ class PlayerSyncNotifier extends StateNotifier<PlayerSyncState> {
 
   void _flush() {
     if (!mounted) return;
+    HangLog.mark('sync: flush ${_pending.keys.join(',')}');
     final sp = _ref.read(speechControllerProvider);
     final playingKey = sp.status == SpeechStatus.idle ? null : sp.key;
 

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../debug/hang_log.dart';
 import '../native/native_bridge.dart';
 
 /// 📥 دانلودِ پیش‌دستانه‌ی مدل‌های ترجمه‌ی ML Kit (فقط اندروید).
@@ -54,6 +55,7 @@ class MlKitPrefetch {
         final n = NativeBridge.instance;
         for (final lang in langs) {
           if (_failedThisSession.contains(lang)) continue;
+          HangLog.mark('mlkit: $lang');
           try {
             final st = await n
                 .mlkitStatus(src: 'en', tgt: lang)
@@ -68,6 +70,7 @@ class MlKitPrefetch {
         }
       } while (_again);
     } finally {
+      HangLog.mark('mlkit: done');
       _running = false;
     }
   }

@@ -14,6 +14,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app.dart';
 import '../../core/constants/education_threads.dart';
+import '../../core/debug/hang_log.dart';
 import '../../core/constants/topic_icons.dart';
 import '../../core/constants/topic_images.dart';
 import '../../core/constants/topic_titles.dart';
@@ -106,6 +107,7 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
         final next = <String, ({String? male, String? female})>{};
         final nextIds = <String, List<String>>{};
         for (final lang in _wantedLangs()) {
+          HangLog.mark('voices: $lang');
           try {
             final r = await NativeBridge.instance.getTtsVoices(lang: lang);
             final raw = r['voices'];
@@ -167,6 +169,7 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
             VoiceSlots.current[lang] = (a: a, b: b);
           } catch (_) {}
         }
+        HangLog.mark('voices: done');
         if (!mounted) return;
         _langVoices
           ..clear()

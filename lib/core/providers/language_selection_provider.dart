@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../debug/hang_log.dart';
 import '../models/language_selection.dart';
 import '../storage/local_storage.dart';
 import '../storage/prefs_keys.dart';
@@ -18,9 +19,12 @@ class LanguageSelectionNotifier extends StateNotifier<LanguageSelection> {
   }
 
   Future<void> _persist(LanguageSelection next) async {
+    HangLog.watch('lang native=${next.native} targets=${next.targets.join(',')}');
     state = next;
+    HangLog.mark('lang: listeners done');
     Romanization.nativeCode = next.native;
     await _storage.writeJson(PrefsKeys.languageSelection, next.toJson());
+    HangLog.mark('lang: saved');
   }
 
   Future<void> setNative(String code) =>

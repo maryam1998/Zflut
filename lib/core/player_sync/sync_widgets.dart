@@ -8,6 +8,7 @@ import 'package:flutter/scheduler.dart' show SchedulerBinding;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../debug/hang_log.dart';
 import '../providers/app_prefs_provider.dart';
 import '../providers/language_selection_provider.dart';
 import '../storage/local_storage.dart' show sharedPrefsProvider;
@@ -196,7 +197,9 @@ class _SyncPlayScopeState extends ConsumerState<SyncPlayScope> {
         _registeredMain == widget.mainCode) {
       return;
     }
+    HangLog.mark('sync: register $_scopeId');
     final items = widget.itemsBuilder();
+    HangLog.mark('sync: items=${items.length}');
     _registeredRevision = widget.revision;
     _registeredMode = widget.mode;
     _registeredMain = widget.mainCode;

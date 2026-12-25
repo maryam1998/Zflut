@@ -5,32 +5,34 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app.dart';
 import 'core/auth/worker_auth.dart';
 import 'core/bridge/linlearn_bridge.dart';
 import 'core/config/app_config.dart';
 import 'core/data/paid_content.dart' show PaidContent;
+import 'core/debug/hang_log.dart';
 import 'core/utils/low_ram_stub.dart'
     if (dart.library.io) 'core/utils/low_ram_io.dart';
 import 'core/storage/durable_store.dart';
 import 'core/storage/local_storage.dart' show sharedPrefsProvider;
 import 'core/sync/app_restarter.dart';
 import 'core/storage/translation_cache_db.dart';
-import 'core/backend/backend_auth.dart';
-import 'core/backend/google_oauth_redirect.dart';
-import 'core/backend/remote_config.dart';
 import 'core/web/reading_io_stub.dart'
     if (dart.library.html) 'core/web/reading_io_web.dart'
     show prefetchOcrData, cleanOcrTemp;
 
 // مقادیر واقعی از --dart-define (در GitHub Actions از Secrets) می‌آیند.
+const String _supabaseUrl = String.fromEnvironment('SUPABASE_URL');
+const String _supabaseAnonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
 
 Future<void> main() async {
   // همه‌چیز (binding + runApp) در یک zone اجرا می‌شود تا هر خطای راه‌اندازی
   // به‌جای صفحه‌ی خالی، روی صفحه نمایش داده شود.
   await runZonedGuarded<Future<void>>(() async {
     WidgetsFlutterBinding.ensureInitialized();
+    await HangLog.init(); // 🩺
     // 📱 فقط گوشی‌های کم‌رم: سقفِ کشِ تصویر (پیش‌فرض ۱۰۰ مگ) کمتر می‌شود
     if (!kIsWeb && isLowRamPhone()) {
       PaintingBinding.instance.imageCache
@@ -41,6 +43,7 @@ Future<void> main() async {
     FlutterError.onError = (details) {
       FlutterError.presentError(details);
       debugPrint('FlutterError: ${details.exceptionAsString()}');
+      HangLog.mark('FlutterError: ${details.exceptionAsString()}');
     };
     // در حالت release خطای ساخت ویجت به‌جای کادر خاکستری/خالی، متن خطا را نشان بده.
     ErrorWidget.builder = (details) => Material(
@@ -67,17 +70,37 @@ Future<void> main() async {
       ]);
     }
 
+    // Supabase: در حالت kSkipLogin شکست آن مانع اجرای اپ نمی‌شود.
+    String? supabaseError;
+    if (_supabaseUrl.isEmpty || _supabaseAnonKey.isEmpty) {
+      supabaseError =
+          'SUPABASE_URL و SUPABASE_ANON_KEY هنگام build تنظیم نشده‌اند.\n'
+          'در GitHub: Settings ← Secrets and variables ← Actions ← New repository secret\n'
+          'دو secret با همین نام‌ها بساز و workflow را دوباره اجرا کن.';
+    } else {
+      try {
+        await Supabase.initialize(url: _supabaseUrl, anonKey: _supabaseAnonKey);
+      } catch (e) {
+        supabaseError = '$e';
+      }
+    }
+    if (supabaseError != null && !kSkipLogin) {
+      runApp(StartupErrorApp(
+        title: 'تنظیمات/اتصال Supabase مشکل دارد',
+        details: supabaseError,
+      ));
+      return;
+    }
+
     final prefs = await SharedPreferences.getInstance();
 
     // 🔐 توکنِ نشست برای Worker (حتی برای بخشِ بومیِ حباب از همین prefs خوانده می‌شود)
-    // 🔌 ورود از API خودمان؛ نشستِ نسخه‌ی قبلی منتقل می‌شود (بدونِ درخواستِ شبکه)
-    await BackendAuth.instance.init(prefs, legacyUrl: GoogleOAuthRedirect.url);
-    unawaited(RemoteConfig.refresh(prefs));
     WorkerAuth.init(prefs);
-    WorkerAuth.listen();
-    unawaited(WorkerAuth.ensureFresh());
-    PaidContent.startEarlyPrefetch(); // 🚀 پیش‌دانلودِ محتوای پولی از همان لحظه‌ی Pro بودن
-    unawaited(GoogleOAuthRedirect.resumeIfNeeded());
+    if (supabaseError == null) {
+      WorkerAuth.listen();
+      unawaited(WorkerAuth.ensureFresh());
+      PaidContent.startEarlyPrefetch(); // 🚀 پیش‌دانلودِ محتوای پولی از همان لحظه‌ی Pro بودن
+    }
 
     // نسخه‌ی دائمیِ داده‌های کاربر (IndexedDB روی وب / فایل روی موبایل):
     // اگر prefs خالی/پاک شده باشد، لغات و داستان‌ها و ... از این‌جا برمی‌گردند.
@@ -120,6 +143,7 @@ Future<void> main() async {
     );
   }, (error, stack) {
     debugPrint('Uncaught: $error\n$stack');
+    HangLog.mark('Uncaught: $error\n$stack');
   });
 }
 

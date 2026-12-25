@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../bridge/linlearn_bridge.dart';
+import '../debug/hang_log.dart';
 import '../models/language_selection.dart';
 import '../providers/language_selection_provider.dart';
 import '../storage/local_storage.dart' show sharedPrefsProvider;
@@ -89,7 +90,9 @@ class AutoModels {
     for (final p in _wanted(c)) {
       if (!seen.add(p.key)) continue;
       try {
+        HangLog.mark('autoModels: ${p.key} start');
         final ok = await _ensure(p);
+        HangLog.mark('autoModels: ${p.key} ok=$ok');
         if (!ok) incomplete = true;
       } catch (e) {
         incomplete = true;

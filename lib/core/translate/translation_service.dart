@@ -7,6 +7,7 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import '../analytics/ai_kind.dart';
 import '../auth/worker_auth.dart';
+import '../debug/hang_log.dart';
 import '../native/native_bridge.dart';
 import '../storage/translation_cache_db.dart';
 import 'bundled_translations.dart';
@@ -658,6 +659,7 @@ class TranslationService {
     // 🎭 لغتِ نوعِ «اصطلاح/عامیانه» (pos از دیتابیس): مثلِ اصطلاح، ترجمه‌ی رایگانش مشکوک حساب می‌شود
     bool treatAsIdiom = false,
   }) async {
+    HangLog.mark('translate $sourceLang>$targetLang');
     if (text.trim().isEmpty || targetLang.isEmpty) return text;
     if (sourceLang.isNotEmpty &&
         sourceLang != 'auto' &&
