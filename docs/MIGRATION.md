@@ -176,3 +176,41 @@ R2، KV، Realtime، Durable Objects و Supabase Storage در بررسی `src/` 
 اگر آدرس API عوض شود، یک آپدیت معمولی APK لازم است و داده‌ی محلی می‌ماند.
 
 **APKهای قدیمی** مستقیم به Supabase می‌نویسند. بعد از مهاجرت، همگام‌سازی آن‌ها به سرور جدید نمی‌رسد. بخش‌های آفلاین کار می‌کنند. آپدیت مرحله‌ی ۳ باید مدتی قبل از مهاجرت منتشر شود.
+
+## ۹. اجرای API روی Node (مرحله‌ی ۵الف)
+
+همان کدِ `src/` بدونِ تغییر در پوشه‌ی `server/` اجرا می‌شود. `wrangler deploy` مثلِ قبل کار می‌کند. حساب‌ها و `user_sync` فعلاً روی Supabase می‌مانند (مرحله‌ی ۵ب).
+
+| Cloudflare | جایگزین |
+|---|---|
+| D1 | SQLite (`server/d1.mjs`) |
+| `caches.default` | حافظه (با ری‌استارت خالی می‌شود) |
+| `ctx.waitUntil` | Promise؛ هنگامِ خاموش‌شدن منتظر می‌ماند |
+| Cron Triggers | `server/cron.mjs` (از همان `wrangler.toml`، UTC) |
+| Workers AI | خاموش؛ یا `WORKERS_AI_REST=1` |
+| Images | `npm install sharp` (اختیاری)؛ بدونِ آن فرمتِ اصلی |
+
+### راه‌اندازی (Node 22.13 یا بالاتر)
+
+کلِ مخزن لازم است (`src/`، `assets/data/`، `wrangler.toml`، `server/`).
+
+```
+cd server
+cp .env.example .env      # محرمانه‌ها را پر کنید
+npm test                  # روی دیتابیسِ موقت
+npx wrangler d1 export phrasebook-tr-cache --remote --output ../d1.sql
+npm run import-d1 -- ../d1.sql
+npm start
+```
+
+`import-d1` را **قبل از اولین `npm start`** اجرا کنید. فایلِ `d1.sql` اطلاعاتِ کاربران و خرید را دارد؛ commit نکنید.
+
+### نکته‌ها
+- جلوی سرور nginx یا Caddy با HTTPS بگذارید (کوکیِ پنلِ مدیر بدونِ HTTPS کار نمی‌کند) و `TRUST_PROXY=1` باشد. پراکسی باید `X-Forwarded-For` را تنظیم کند.
+- فقط **یک پروسه** اجرا کنید (کش و cron داخلِ همان پروسه‌اند).
+- اگر سرور در لحظه‌ی cron خاموش باشد، آن نوبت اجرا نمی‌شود.
+- پشتیبان: `npm run backup` (روزانه در crontab سرور).
+- متغیرهایی که فقط در داشبوردِ Cloudflare یا Secret هستند باید در `.env` هم باشند.
+- Worker و Node هم‌زمان دو دیتابیسِ جدا دارند. تا وقتی اپ به Node منتقل نشده، داده‌ی Node آزمایشی است؛ موقعِ انتقالِ واقعی دوباره export/import کنید. ترتیبِ کامل در بخش ۸.
+- برگشت به D1 بعد از نوشتنِ داده روی Node، اسکریپتِ انتقالِ معکوس می‌خواهد (مرحله‌ی ۵ب).
+- `auth-backup/` جزوِ این مرحله نیست.
