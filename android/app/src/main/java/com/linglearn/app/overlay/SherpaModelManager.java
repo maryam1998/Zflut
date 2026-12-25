@@ -1323,7 +1323,7 @@ final class SherpaModelManager {
         }
         while (next != null && guard++ < 20) {
             checkCancel(l);
-            Request req = new Request.Builder().url(next).build();
+            Request req = new Request.Builder().url(Mirrors.apply(next)).build();
             try (Response r = HTTP.newCall(req).execute()) {
                 if (!r.isSuccessful() || r.body() == null) {
                     throw new java.io.IOException("HTTP " + r.code() + " listing " + sub);

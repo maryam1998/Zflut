@@ -2,6 +2,7 @@
 // اپ فقط این قرارداد را می‌شناسد؛ ارائه‌دهنده با DB_PROVIDER عوض می‌شود (پیش‌فرض: supabase).
 // توضیح: docs/MIGRATION.md
 import { supabaseProvider } from "./provider_supabase.js";
+import { parseOverrides } from "../upstreams.js";
 
 const PROVIDERS = { supabase: supabaseProvider }; // postgres در مرحله‌ی ۵ اضافه می‌شود
 
@@ -148,6 +149,10 @@ async function handleSync(request, env, url, rest, provider) {
 export async function handleGateway(request, env, cors) {
   const url = new URL(request.url);
   try {
+    // تنظیماتِ عمومیِ اپ (بدونِ ورود)؛ مستقل از ارائه‌دهنده‌ی دیتابیس
+    if (url.pathname === "/v1/config" && request.method === "GET") {
+      return reply(200, { model_mirrors: Object.fromEntries(parseOverrides(env.MODEL_URL_OVERRIDES)) }, cors);
+    }
     const name = String(env.DB_PROVIDER || "supabase").trim().toLowerCase();
     const provider = PROVIDERS[name];
     if (!provider) throw new HttpError(501, "provider_unavailable", `DB_PROVIDER "${name}" is not implemented`);
@@ -157,6 +162,8 @@ export async function handleGateway(request, env, cors) {
       return reply(200, {
         provider: name,
         ip_forwarding_key: String(env.SUPABASE_SERVICE_KEY || "").trim().startsWith("sb_secret_"),
+        ai_url_overrides: parseOverrides(env.AI_URL_OVERRIDES).length,
+        model_mirrors: parseOverrides(env.MODEL_URL_OVERRIDES).length,
       }, cors);
     }
     if (path.startsWith("/v1/auth/")) {

@@ -19,6 +19,7 @@ import 'core/sync/app_restarter.dart';
 import 'core/storage/translation_cache_db.dart';
 import 'core/backend/backend_auth.dart';
 import 'core/backend/google_oauth_redirect.dart';
+import 'core/backend/remote_config.dart';
 import 'core/web/reading_io_stub.dart'
     if (dart.library.html) 'core/web/reading_io_web.dart'
     show prefetchOcrData, cleanOcrTemp;
@@ -71,6 +72,7 @@ Future<void> main() async {
     // 🔐 توکنِ نشست برای Worker (حتی برای بخشِ بومیِ حباب از همین prefs خوانده می‌شود)
     // 🔌 ورود از API خودمان؛ نشستِ نسخه‌ی قبلی منتقل می‌شود (بدونِ درخواستِ شبکه)
     await BackendAuth.instance.init(prefs, legacyUrl: GoogleOAuthRedirect.url);
+    unawaited(RemoteConfig.refresh(prefs));
     WorkerAuth.init(prefs);
     WorkerAuth.listen();
     unawaited(WorkerAuth.ensureFresh());

@@ -25,6 +25,7 @@ import { readAds, recordAdEvents } from "./ads.js";
 import { withAiConfig, sectionSetup } from "./ai_config.js";
 import { handleResetPassword } from "./reset_password.js";
 import { handleGateway } from "./gateway/index.js";
+import { aiFetch } from "./upstreams.js";
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -1822,7 +1823,7 @@ async function fetchHuggingFaceTtsAudio(text, lang, env) {
   if (spaceUrl) {
     const headers = { "Content-Type": "application/json" };
     if (env.HF_TTS_SPACE_TOKEN) headers.Authorization = `Bearer ${env.HF_TTS_SPACE_TOKEN}`;
-    const r = await fetch(spaceUrl, {
+    const r = await aiFetch(env, spaceUrl, {
       method: "POST",
       headers,
       body: JSON.stringify({ text: sanitized, lang }),
@@ -1839,7 +1840,7 @@ async function fetchHuggingFaceTtsAudio(text, lang, env) {
   const key = env.HF_API_KEY;
   if (!key) throw new Error("HF_API_KEY not set (needed for Hugging Face TTS)");
   const model = hfTtsModelFor(lang, env);
-  const r = await fetch(`https://router.huggingface.co/hf-inference/models/${model}`, {
+  const r = await aiFetch(env, `https://router.huggingface.co/hf-inference/models/${model}`, {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
     body: JSON.stringify({ inputs: sanitized }),
@@ -1868,7 +1869,7 @@ async function fetchGeminiTtsAudio(text, voice, env) {
   const timer = setTimeout(() => controller.abort(), 15000);
   let r;
   try {
-    r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+    r = await aiFetch(env, `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": key },
       body: JSON.stringify({
@@ -2213,7 +2214,7 @@ async function callProvider(provider, prompt, maxTokens, env) {
 async function callAionLabs(prompt, maxTokens, env) {
   const key = env.AIONLABS_API_KEY;
   if (!key) throw new Error("AIONLABS_API_KEY not set");
-  const r = await fetch("https://api.aionlabs.ai/v1/chat/completions", {
+  const r = await aiFetch(env, "https://api.aionlabs.ai/v1/chat/completions", {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
     body: JSON.stringify({
@@ -2232,7 +2233,7 @@ async function callAionLabs(prompt, maxTokens, env) {
 async function callCohere(prompt, maxTokens, env) {
   const key = env.COHERE_API_KEY;
   if (!key) throw new Error("COHERE_API_KEY not set");
-  const r = await fetch("https://api.cohere.com/v2/chat", {
+  const r = await aiFetch(env, "https://api.cohere.com/v2/chat", {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
     body: JSON.stringify({
@@ -2252,7 +2253,7 @@ async function callCohere(prompt, maxTokens, env) {
 async function callZai(prompt, maxTokens, env) {
   const key = env.ZAI_API_KEY;
   if (!key) throw new Error("ZAI_API_KEY not set");
-  const r = await fetch("https://api.z.ai/api/paas/v4/chat/completions", {
+  const r = await aiFetch(env, "https://api.z.ai/api/paas/v4/chat/completions", {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
     body: JSON.stringify({
@@ -2273,7 +2274,7 @@ async function callCloudflareAI(prompt, maxTokens, env) {
   const accountId = env.CF_ACCOUNT_ID;
   if (!token || !accountId) throw new Error("CF_API_TOKEN/CF_ACCOUNT_ID not set");
   const model = env.CF_AI_MODEL || "@cf/openai/gpt-oss-120b";
-  const r = await fetch(
+  const r = await aiFetch(env, 
     `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/${model}`,
     {
       method: "POST",
@@ -2297,7 +2298,7 @@ async function callCloudflareAI(prompt, maxTokens, env) {
 async function callKiloCode(prompt, maxTokens, env) {
   const headers = { "Content-Type": "application/json" };
   if (env.KILOCODE_API_KEY) headers.Authorization = `Bearer ${env.KILOCODE_API_KEY}`;
-  const r = await fetch("https://api.kilo.ai/api/gateway/v1/chat/completions", {
+  const r = await aiFetch(env, "https://api.kilo.ai/api/gateway/v1/chat/completions", {
     method: "POST",
     headers,
     body: JSON.stringify({
@@ -2316,7 +2317,7 @@ async function callKiloCode(prompt, maxTokens, env) {
 async function callLLM7(prompt, maxTokens, env) {
   const headers = { "Content-Type": "application/json" };
   if (env.LLM7_API_KEY) headers.Authorization = `Bearer ${env.LLM7_API_KEY}`;
-  const r = await fetch("https://api.llm7.io/v1/chat/completions", {
+  const r = await aiFetch(env, "https://api.llm7.io/v1/chat/completions", {
     method: "POST",
     headers,
     body: JSON.stringify({
@@ -2335,7 +2336,7 @@ async function callLLM7(prompt, maxTokens, env) {
 async function callModelScope(prompt, maxTokens, env) {
   const key = env.MODELSCOPE_API_KEY;
   if (!key) throw new Error("MODELSCOPE_API_KEY not set");
-  const r = await fetch("https://api-inference.modelscope.cn/v1/chat/completions", {
+  const r = await aiFetch(env, "https://api-inference.modelscope.cn/v1/chat/completions", {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
     body: JSON.stringify({
@@ -2354,7 +2355,7 @@ async function callModelScope(prompt, maxTokens, env) {
 async function callNvidiaNim(prompt, maxTokens, env) {
   const key = env.NVIDIA_API_KEY;
   if (!key) throw new Error("NVIDIA_API_KEY not set");
-  const r = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
+  const r = await aiFetch(env, "https://integrate.api.nvidia.com/v1/chat/completions", {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
     body: JSON.stringify({
@@ -2373,7 +2374,7 @@ async function callNvidiaNim(prompt, maxTokens, env) {
 async function callOllamaCloud(prompt, maxTokens, env) {
   const key = env.OLLAMA_API_KEY;
   if (!key) throw new Error("OLLAMA_API_KEY not set");
-  const r = await fetch("https://ollama.com/v1/chat/completions", {
+  const r = await aiFetch(env, "https://ollama.com/v1/chat/completions", {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
     body: JSON.stringify({
@@ -2392,7 +2393,7 @@ async function callOllamaCloud(prompt, maxTokens, env) {
 async function callOvhCloud(prompt, maxTokens, env) {
   const headers = { "Content-Type": "application/json" };
   if (env.OVHCLOUD_API_KEY) headers.Authorization = `Bearer ${env.OVHCLOUD_API_KEY}`;
-  const r = await fetch("https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions", {
+  const r = await aiFetch(env, "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions", {
     method: "POST",
     headers,
     body: JSON.stringify({
@@ -2411,7 +2412,7 @@ async function callOvhCloud(prompt, maxTokens, env) {
 async function callSiliconFlow(prompt, maxTokens, env) {
   const key = env.SILICONFLOW_API_KEY;
   if (!key) throw new Error("SILICONFLOW_API_KEY not set");
-  const r = await fetch("https://api.siliconflow.cn/v1/chat/completions", {
+  const r = await aiFetch(env, "https://api.siliconflow.cn/v1/chat/completions", {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
     body: JSON.stringify({
@@ -2431,7 +2432,7 @@ async function callHuggingFace(prompt, maxTokens, env) {
   const key = env.HF_API_KEY;
   if (!key) throw new Error("HF_API_KEY not set");
   const model = env.HF_MODEL || "openai/gpt-oss-120b";
-  const r = await fetch("https://router.huggingface.co/v1/chat/completions", {
+  const r = await aiFetch(env, "https://router.huggingface.co/v1/chat/completions", {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
     body: JSON.stringify({
@@ -2450,7 +2451,7 @@ async function callHuggingFace(prompt, maxTokens, env) {
 async function callGroq(prompt, maxTokens, env) {
   const key = env.GROQ_API_KEY;
   if (!key) throw new Error("GROQ_API_KEY not set");
-  const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+  const r = await aiFetch(env, "https://api.groq.com/openai/v1/chat/completions", {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
     body: JSON.stringify({
@@ -2474,7 +2475,7 @@ async function callGemini(prompt, maxTokens, env) {
   const key = env.GEMINI_API_KEY;
   if (!key) throw new Error("GEMINI_API_KEY not set");
   const model = env.GEMINI_MODEL || "gemini-3.6-flash";
-  const r = await fetch(
+  const r = await aiFetch(env, 
     `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`,
     {
       method: "POST",
@@ -2496,7 +2497,7 @@ async function callDeepSeek(prompt, maxTokens, env) {
   const key = env.DEEPSEEK_API_KEY;
   if (!key) throw new Error("DEEPSEEK_API_KEY not set");
   const baseUrl = env.DEEPSEEK_BASE_URL || "https://api.deepseek.com";
-  const r = await fetch(`${baseUrl}/chat/completions`, {
+  const r = await aiFetch(env, `${baseUrl}/chat/completions`, {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
     body: JSON.stringify({
@@ -2518,7 +2519,7 @@ async function callDeepSeek(prompt, maxTokens, env) {
 async function callOpenAI(prompt, maxTokens, env) {
   const key = env.OPENAI_API_KEY;
   if (!key) throw new Error("OPENAI_API_KEY not set");
-  const r = await fetch("https://api.openai.com/v1/chat/completions", {
+  const r = await aiFetch(env, "https://api.openai.com/v1/chat/completions", {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
     body: JSON.stringify({
@@ -2537,7 +2538,7 @@ async function callOpenAI(prompt, maxTokens, env) {
 async function callGrok(prompt, maxTokens, env) {
   const key = env.GROK_API_KEY || env.XAI_API_KEY;
   if (!key) throw new Error("GROK_API_KEY not set");
-  const r = await fetch("https://api.x.ai/v1/chat/completions", {
+  const r = await aiFetch(env, "https://api.x.ai/v1/chat/completions", {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
     body: JSON.stringify({
@@ -2556,7 +2557,7 @@ async function callGrok(prompt, maxTokens, env) {
 async function callOpenRouter(prompt, maxTokens, env) {
   const key = env.OPENROUTER_API_KEY;
   if (!key) throw new Error("OPENROUTER_API_KEY not set");
-  const r = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+  const r = await aiFetch(env, "https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -2580,7 +2581,7 @@ async function callOpenRouter(prompt, maxTokens, env) {
 async function callMistral(prompt, maxTokens, env) {
   const key = env.MISTRAL_API_KEY;
   if (!key) throw new Error("MISTRAL_API_KEY not set");
-  const r = await fetch("https://api.mistral.ai/v1/chat/completions", {
+  const r = await aiFetch(env, "https://api.mistral.ai/v1/chat/completions", {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
     body: JSON.stringify({
@@ -2599,7 +2600,7 @@ async function callMistral(prompt, maxTokens, env) {
 async function callCerebras(prompt, maxTokens, env) {
   const key = env.CEREBRAS_API_KEY;
   if (!key) throw new Error("CEREBRAS_API_KEY not set");
-  const r = await fetch("https://api.cerebras.ai/v1/chat/completions", {
+  const r = await aiFetch(env, "https://api.cerebras.ai/v1/chat/completions", {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
     body: JSON.stringify({
@@ -2618,7 +2619,7 @@ async function callCerebras(prompt, maxTokens, env) {
 async function callAvalAI(prompt, maxTokens, env) {
   const key = env.AVALAI_API_KEY;
   if (!key) throw new Error("AVALAI_API_KEY not set");
-  const r = await fetch("https://api.avalai.ir/v1/chat/completions", {
+  const r = await aiFetch(env, "https://api.avalai.ir/v1/chat/completions", {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
     body: JSON.stringify({

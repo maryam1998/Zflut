@@ -116,7 +116,7 @@ public final class ModelStore {
         long have = part.length();
         if (s.size > 0 && have > s.size) { part.delete(); have = 0; }
         if (!(s.size > 0 && have == s.size)) {
-            HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+            HttpURLConnection c = (HttpURLConnection) new URL(com.linglearn.app.overlay.Mirrors.apply(url)).openConnection();
             c.setConnectTimeout(15000);
             c.setReadTimeout(30000);
             c.setRequestProperty("Accept-Encoding", "identity");

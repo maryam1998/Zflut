@@ -1,6 +1,6 @@
 # راهنمای مهاجرت ZFlut (رفت و برگشت)
 
-> وضعیت: **مرحله‌ی ۳ (اپ از درگاه `/v1` استفاده می‌کند)**. موارد «برنامه‌ریزی‌شده» هنوز در کد نیستند.
+> وضعیت: **مرحله‌ی ۴ (آدرس AI و دانلود مدل‌ها قابل تنظیم است)**. موارد «برنامه‌ریزی‌شده» هنوز در کد نیستند.
 
 ## ۱. معماری فعلی
 
@@ -112,6 +112,23 @@ npx wrangler d1 export phrasebook-tr-cache --remote --output d1.sql
 
 ### Build اپ (`--dart-define` و GitHub Secrets)
 `SUPABASE_URL` `SUPABASE_ANON_KEY` `GOOGLE_WEB_CLIENT_ID` `STORE_BUILD` ، `KEYSTORE_BASE64` `KEYSTORE_PASSWORD` `KEY_ALIAS` `KEY_PASSWORD` ، `CLOUDFLARE_ACCOUNT_ID` `CLOUDFLARE_API_TOKEN`
+
+### تغییر آدرس AI و مدل‌ها
+
+هر دو اختیاری و JSON به شکل «پیشوند اصلی → پیشوند جایگزین» هستند (فقط `https`).
+
+```
+npx wrangler secret put AI_URL_OVERRIDES
+{"https://api.groq.com/":"https://proxy.example.ir/groq/","https://api.deepseek.com/":"https://proxy.example.ir/deepseek/","https://generativelanguage.googleapis.com/":"https://proxy.example.ir/gemini/"}
+
+npx wrangler secret put MODEL_URL_OVERRIDES
+{"https://huggingface.co/":"https://mirror.example.ir/hf/","https://github.com/":"https://mirror.example.ir/gh/","https://alphacephei.com/":"https://mirror.example.ir/vosk/"}
+```
+
+- آینه باید ادامه‌ی مسیر و query را حفظ کند، `Range` (ادامه‌ی دانلود) را پشتیبانی کند و ریدایرکت‌های GitHub و HuggingFace را خودش دنبال کند.
+- برای برگشت، متغیر را حذف کنید؛ اپ با اجرای بعدی (آنلاین) آدرس‌های اصلی را برمی‌دارد.
+- اپ مقدار را از `GET /v1/config` می‌گیرد. APKهای پیش از مرحله‌ی ۴ آن را نمی‌خوانند.
+- شامل نمی‌شود: مدل‌های ML Kit گوگل، Edge TTS، سرویس‌های تصویر، یوتیوب و مترجم‌های پشتیبان.
 
 ## ۵. وابستگی‌ها
 

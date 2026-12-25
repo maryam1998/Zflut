@@ -175,7 +175,7 @@ final class ModelDownloadManager {
 
     /** متنِ کوچک (فهرستِ فایل‌ها)؛ null = در دسترس نیست */
     static String fetchText(String url) {
-        try (Response r = HTTP.newCall(new Request.Builder().url(url).build()).execute()) {
+        try (Response r = HTTP.newCall(new Request.Builder().url(Mirrors.apply(url)).build()).execute()) {
             return r.isSuccessful() && r.body() != null ? r.body().string() : null;
         } catch (IOException ex) {
             return null;
@@ -185,7 +185,7 @@ final class ModelDownloadManager {
     private static void fetchOne(String url, File target, Transfer t) throws IOException {
         File part = new File(target.getParentFile(), target.getName() + ".part");
         long existing = part.isFile() ? part.length() : 0;
-        Request.Builder rb = new Request.Builder().url(url);
+        Request.Builder rb = new Request.Builder().url(Mirrors.apply(url));
         if (existing > 0) rb.header("Range", "bytes=" + existing + "-");
         try (Response r = HTTP.newCall(rb.build()).execute()) {
             if (r.code() == 416 && existing > 0) {

@@ -22,7 +22,7 @@ final class WorkerAuthNative {
         if (c != null) appCtx = c.getApplicationContext();
     }
 
-    private static Context ctx() {
+    static Context ctx() {
         Context c = appCtx;
         if (c != null) return c;
         try {                                   // اگر هنوز init نشده بود (مثلاً از یک رشته‌ی کمکی)
