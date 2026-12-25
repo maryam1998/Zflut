@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app.dart';
 import '../../core/analytics/usage_events.dart';
+import '../../core/community/content_version.dart';
 import '../../core/constants/supported_languages.dart';
 import '../../core/mascot/mascot_pin_provider.dart';
 import '../../core/models/language_selection.dart';
@@ -102,6 +103,8 @@ class _AppShellState extends ConsumerState<AppShell> {
   @override
   void initState() {
     super.initState();
+    // 🔢 باز شدنِ اپ: بررسیِ نسخه‌ی محتوای پیشنهادی (و بعد هر برگشت از پس‌زمینه)
+    ContentVersion.start(ref.read(sharedPrefsProvider));
     // تاریخچه‌ی تب‌ها بعد از بازسازیِ اکتیویتی/بستنِ برنامه هم می‌ماند (بازگشت به «تبِ قبلی»، نه تبِ ثابت)
     try {
       final saved = ref.read(sharedPrefsProvider).getStringList(_historyPrefKey);

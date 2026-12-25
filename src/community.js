@@ -5,6 +5,7 @@
 //    (قبل از authGate/featureGate/usage در index.js سوار شده؛ فقط توکنِ نشست چک می‌شود.)
 //    دیدن / جست‌وجو / ذخیره‌ی محتوای دیگران = فقط خواندنِ D1.
 //
+//   GET  /api/community/ver                                   → { v }  (نسخه‌ی محتوا؛ بدونِ توکن، فقط D1)
 //   GET  /api/community/list?kind=&lang=&q=&before=&limit=   → { items:[card…], next }
 //   GET  /api/community/item?id=                              → { item:{…, body} }
 //   GET  /api/community/mine                                  → { items:[card…] }   (همه‌ی منتشرشده‌های خودم؛ عمومی/خصوصی)
@@ -109,6 +110,47 @@ async function ensureTables(env) {
 
 const now = () => Math.floor(Date.now() / 1000);
 
+// ───────────── 🔢 نسخه‌ی محتوای پیشنهادی ─────────────
+// یک ردیف در D1؛ با هر ویرایش/انتشار/حذف بزرگ‌تر می‌شود. اپ فقط همین عدد را می‌پرسد و
+// تا عوض نشده هیچ فهرستی دانلود نمی‌کند. در حافظه‌ی هر Worker تا ۲۰ ثانیه نگه داشته می‌شود.
+const VER_MEM_MS = 20000;
+let _cver = { v: 0, at: 0, db: null };
+
+async function readContentVer(env) {
+  if (_cver.db === env.TR_DB && Date.now() - _cver.at < VER_MEM_MS) return _cver.v;
+  let v = 1; // هنوز هیچ تغییری ثبت نشده
+  try {
+    const r = await env.TR_DB.prepare("SELECT v FROM community_meta WHERE k = 'ver'").first();
+    if (r && r.v) v = Number(r.v);
+  } catch (e) {
+    if (!/no such table/i.test(String(e && e.message))) throw e;
+  }
+  _cver = { v, at: Date.now(), db: env.TR_DB };
+  return v;
+}
+
+async function bumpContentVer(env) {
+  try {
+    await env.TR_DB.prepare("CREATE TABLE IF NOT EXISTS community_meta (k TEXT PRIMARY KEY, v INTEGER NOT NULL)").run();
+    await env.TR_DB.prepare(
+      "INSERT INTO community_meta (k, v) VALUES ('ver', ?) ON CONFLICT(k) DO UPDATE SET v = MAX(v + 1, excluded.v)"
+    ).bind(Date.now()).run();
+    _cver.at = 0;
+  } catch (e) {
+    console.error("[community ver]", e && e.message);
+  }
+}
+
+export async function handleCommunityVersion(env, cors) {
+  if (!env.TR_DB) return jr({ error: "store unavailable", code: "not_ready" }, 503, cors);
+  try {
+    return jr({ v: await readContentVer(env) }, 200, cors);
+  } catch (e) {
+    console.error("[community ver]", e && e.message);
+    return jr({ error: "server error", code: "server_error" }, 500, cors);
+  }
+}
+
 /** داستان/گرامرِ عمومیِ مدیر که هنوز بررسی نشده → به ابتدای «پیشنهاد برای شما» اضافه می‌شود (رایگان‌ها هم می‌بینند). */
 async function autoHome(env, owner) {
   const { results } = await env.TR_DB.prepare(
@@ -125,7 +167,7 @@ async function autoHome(env, owner) {
       env.TR_DB.prepare("UPDATE community_items SET home_rank = 1, home_auto = 1 WHERE id = ?").bind(r.id),
     ]);
   }
-  if (results && results.length) { _memList.clear(); await bumpListVer(); }
+  if (results && results.length) { _memList.clear(); await bumpListVer(); await bumpContentVer(env); }
 }
 const clean = (s, max) => String(s == null ? "" : s).replace(/\u0000/g, "").trim().slice(0, max);
 
@@ -282,6 +324,7 @@ function canShareVideo(env, sess) {
 // Worker و در Cache API (اگر روی دامنه‌ی خودت فعال باشد) نگه داشته می‌شوند؛ «mine» و «exclude_mine» برای هر کاربر
 // بعد از کش اعمال می‌شود. هر نوشتن (انتشار/حذف/سنجاق/…) کشِ حافظه را پاک می‌کند.
 const LIST_TTL_MS = 60000;
+const LIST_TTL_VER_MS = 600000; // وقتی اپ نسخه‌ی محتوا (cv) را می‌فرستد: تغییرِ محتوا کلیدِ کش را عوض می‌کند
 const YT_STATS_TTL_S = 86400; // آمارِ یوتیوب هر ۲۴ ساعت یک‌بار تازه می‌شود
 const _memList = new Map();
 
@@ -301,11 +344,12 @@ async function bumpListVer() {
   } catch { /* ignore */ }
 }
 
-async function cachedRows(key0, fetcher) {
-  const key = (await listVer()) + "|" + key0;
+async function cachedRows(key0, fetcher, cv = "") {
+  const ttl = cv ? LIST_TTL_VER_MS : LIST_TTL_MS;
+  const key = cv + "|" + (await listVer()) + "|" + key0;
   const t = Date.now();
   const m = _memList.get(key);
-  if (m && t - m.t < LIST_TTL_MS) return m.rows;
+  if (m && t - m.t < ttl) return m.rows;
   let cache = null;
   let req = null;
   try {
@@ -328,7 +372,7 @@ async function cachedRows(key0, fetcher) {
   if (cache) {
     try {
       await cache.put(req, new Response(JSON.stringify(rows), {
-        headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=60" },
+        headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=" + ttl / 1000 },
       }));
     } catch { /* ignore */ }
   }
@@ -427,6 +471,17 @@ function isAdmin(env, sess) {
 }
 
 export async function handleCommunity(request, env, url, cors) {
+  const res = await routeCommunity(request, env, url, cors);
+  // بعد از تمام‌شدنِ نوشتن نسخه عوض می‌شود (تا اپ داده‌ی قدیمی را با نسخه‌ی نو ذخیره نکند).
+  // «save» محتوا را عوض نمی‌کند؛ «report» فقط وقتی مورد را مخفی کند (پایین‌تر).
+  if (request.method === "POST" && (res.status === 200 || res.status === 500) && env.TR_DB &&
+      !/\/(save|report)$/.test(url.pathname)) {
+    await bumpContentVer(env);
+  }
+  return res;
+}
+
+async function routeCommunity(request, env, url, cors) {
   const sess = await verifySessionToken(env, request.headers.get("X-App-Token"));
   if (!sess) return jr({ error: "login required" }, 401, cors);
   if (!env.TR_DB) return jr({ error: "store unavailable", code: "not_ready" }, 503, cors);
@@ -511,7 +566,9 @@ export async function handleCommunity(request, env, url, cors) {
         return rs;
       };
       // مدیر و جست‌وجو کش نمی‌شوند (تغییرِ سنجاق/مخفی فوراً دیده شود)
-      let rows = (admin || q) ? await fetchRows() : await cachedRows(JSON.stringify([sql, args, sqlLimit, offset]), fetchRows);
+      const cvRaw = url.searchParams.get("cv") || "";
+      const cv = /^\d{1,16}$/.test(cvRaw) ? cvRaw : "";
+      let rows = (admin || q) ? await fetchRows() : await cachedRows(JSON.stringify([sql, args, sqlLimit, offset]), fetchRows, cv);
       if (excl) rows = rows.filter((r) => r.owner !== me);
       const more = rows.length > limit;
       const items = rows.slice(0, limit).map((r) => card(r, me, admin));
@@ -850,9 +907,10 @@ export async function handleCommunity(request, env, url, cors) {
       if (ins && ins.meta && ins.meta.changes > 0) {
         const limit = Math.max(1, Number(env.COMMUNITY_REPORT_HIDE || 3));
         // سمتِ راستِ UPDATE مقدارِ «قبلی» را می‌بیند؛ پس شرطِ مخفی‌شدن با reports + 1 سنجیده می‌شود
-        await env.TR_DB.prepare(
-          "UPDATE community_items SET reports = reports + 1, status = CASE WHEN reports + 1 >= ? THEN 'hidden' ELSE status END WHERE id = ?"
-        ).bind(limit, id).run();
+        const after = await env.TR_DB.prepare(
+          "UPDATE community_items SET reports = reports + 1, status = CASE WHEN reports + 1 >= ? THEN 'hidden' ELSE status END WHERE id = ? RETURNING status"
+        ).bind(limit, id).first();
+        if (after && after.status === "hidden") await bumpContentVer(env);
       } else {
         // همین کاربر قبلاً گزارش داده: فقط دلیل/یادداشت/زمانِ گزارشش تازه می‌شود؛ شمارنده تغییر نمی‌کند
         await env.TR_DB.prepare(

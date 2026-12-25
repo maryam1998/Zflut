@@ -10,8 +10,10 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../auth/worker_auth.dart';
 import '../tts/tts_config.dart';
+import '../usage/pro_status.dart';
 import '../utils/link_preview.dart' show prefetchThumbs, seedThumbUrl;
 import '../utils/youtube_stats.dart' show seedYoutubeStats;
+import 'content_version.dart';
 import 'shared_cache.dart';
 
 /// کارتِ فهرست (بدونِ متنِ کامل).
@@ -168,7 +170,12 @@ class CommunityApi {
   static final ValueNotifier<int> changes = ValueNotifier<int>(0);
   static const String _kListPref = 'zflut-comm-list-v2';
   static const int _kListKeep = 6;
-  static final Map<String, ({int t, List<CommunityCard> items, int next})> _listMem = {};
+  static final Map<String, ({int t, String sig, List<CommunityCard> items, int next})> _listMem = {};
+
+  /// امضای کش: نسخه‌ی محتوا + حساب + پلن. خالی = نسخه نامعلوم.
+  static String get cacheSig => ContentVersion.current > 0
+      ? '${ContentVersion.current}|$_uid|${ProStatus.pro.value ? 1 : 0}'
+      : '';
   static bool _prefsLoaded = false;
   static Timer? _saveTimer;
 
@@ -191,6 +198,7 @@ class CommunityApi {
         if (raw2 is! List) continue;
         _listMem[e.key] = (
           t: (v['t'] as num?)?.toInt() ?? 0,
+          sig: (v['s'] ?? '').toString(),
           items: [for (final x in raw2) if (x is Map) CommunityCard.fromJson(Map<String, dynamic>.from(x))],
           next: (v['n'] as num?)?.toInt() ?? 0,
         );
@@ -216,6 +224,7 @@ class CommunityApi {
             for (final k in keys.take(_kListKeep))
               k: {
                 't': _listMem[k]!.t,
+                's': _listMem[k]!.sig,
                 'n': _listMem[k]!.next,
                 'i': [for (final c in _listMem[k]!.items) c.toJson()],
               },
@@ -227,7 +236,7 @@ class CommunityApi {
 
   /// ⚡ آخرین فهرستِ ذخیره‌شده (حافظه یا گوشی) برای نمایشِ فوری؛ null اگر نبود.
   /// فقط برای فهرستِ اولِ بدونِ جست‌وجو. بعد از آن حتماً [list] را برای تازه‌سازی صدا بزن.
-  static Future<({List<CommunityCard> items, int next})?> peekList({
+  static Future<({List<CommunityCard> items, int next, String sig})?> peekList({
     String kind = '',
     String lang = '',
     List<String> langs = const [],
@@ -240,10 +249,11 @@ class CommunityApi {
     await _loadPrefs();
     final k = _listKey(kind, lang, langs, levels, category, sort, limit, excludeMine);
     final m = _listMem[k];
-    if (m == null || m.items.isEmpty) return null;
+    // فهرستِ خالی فقط وقتی معتبر است که نسخه‌اش هنوز همان باشد
+    if (m == null || (m.items.isEmpty && (m.sig.isEmpty || m.sig != cacheSig))) return null;
     seedStats(m.items);
     prefetchThumbs([for (final c in m.items) if (c.kind == 'youtube') c.url]);
-    return (items: m.items, next: m.next);
+    return (items: m.items, next: m.next, sig: m.sig);
   }
 
   static final Dio _dio = Dio(BaseOptions(
@@ -346,6 +356,8 @@ class CommunityApi {
     bool withText = false, // داستان + متن‌ها در یک فهرست (صفحه‌ی اول)
   }) async {
     final off = offset > 0 ? offset : before;
+    final sig = cacheSig; // نسخه‌ی پیش از درخواست
+    final cv = ContentVersion.current;
     final r = await _call('GET', '/list', query: {
       if (kind.isNotEmpty) 'kind': kind,
       if (q.isNotEmpty) 'q': q,
@@ -359,6 +371,7 @@ class CommunityApi {
       if (excludeMine) 'exclude_mine': 1,
       if (home) 'home': 1,
       if (withText) 'with_text': 1,
+      if (cv > 0) 'cv': cv,
     });
     if (!r.ok) return CommunityResult.fail(r.error);
     final raw = r.data!['items'];
@@ -371,7 +384,7 @@ class CommunityApi {
     final next = (r.data!['next'] as num?)?.toInt() ?? 0;
     if (off == 0 && q.isEmpty && !home) {
       _listMem[_listKey(kind, lang, langs, levels, category, sort, limit, excludeMine)] =
-          (t: DateTime.now().millisecondsSinceEpoch, items: items, next: next);
+          (t: DateTime.now().millisecondsSinceEpoch, sig: sig, items: items, next: next);
       _persistSoon();
     }
     return CommunityResult.ok((items: items, next: next));

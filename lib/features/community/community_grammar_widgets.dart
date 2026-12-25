@@ -18,6 +18,7 @@ import 'package:sembast/blob.dart';
 import 'package:shared_preferences/shared_preferences.dart' show SharedPreferences;
 
 import '../../core/community/community_api.dart';
+import '../../core/community/content_version.dart';
 import '../../core/constants/level_colors.dart';
 import '../../core/constants/topic_images.dart' show storyTopicImageFor;
 import '../../core/constants/supported_languages.dart' show langDisplayName;
@@ -492,10 +493,11 @@ class _SuggSnap {
   final List<CommunityCard> stories;
   final List<CommunityCard> grammar;
   final List<CommunityCard> texts;
-  const _SuggSnap(this.ts, this.videos, this.stories, this.grammar, [this.texts = const []]);
+  final String sig; // نسخه‌ی محتوایی که این فهرست‌ها از آن گرفته شده‌اند
+  const _SuggSnap(this.ts, this.videos, this.stories, this.grammar, [this.texts = const [], this.sig = '']);
 
-  _SuggSnap copyWith({int? ts, List<CommunityCard>? videos, List<CommunityCard>? stories, List<CommunityCard>? grammar}) =>
-      _SuggSnap(ts ?? this.ts, videos ?? this.videos, stories ?? this.stories, grammar ?? this.grammar, texts);
+  _SuggSnap copyWith({int? ts, String? sig, List<CommunityCard>? videos, List<CommunityCard>? stories, List<CommunityCard>? grammar}) =>
+      _SuggSnap(ts ?? this.ts, videos ?? this.videos, stories ?? this.stories, grammar ?? this.grammar, texts, sig ?? this.sig);
 }
 
 // ⚡ «پیشنهاد برای شما» — کشِ مشترکِ کلِ برنامه (نه وابسته به یک تب):
@@ -509,10 +511,11 @@ final Map<String, _SuggSnap> _suggMem = {};
 const String _kSuggPrefKeyOld = 'zflut-home-sugg-v1'; // قالبِ قدیمی (فقط یک کلید) — فقط خوانده می‌شود
 const String _kSuggPrefKey = 'zflut-home-sugg-v2'; // {کلید: {t,v,s,g,x}} برای چند ترکیبِ زبان
 const int _kSuggKeep = 4;
-const int _kSuggFreshMs = 60 * 1000; // تا ۱ دقیقه بدونِ درخواستِ جدید (نوشتنِ مدیر زودتر کهنه‌اش می‌کند)
+const int _kSuggFreshMs = 60 * 1000; // فقط وقتی نسخه‌ی محتوا نامعلوم است: تا ۱ دقیقه بدونِ درخواستِ جدید
 const int _kSuggRetryMs = 30 * 1000; // بعد از شکست دوباره نپرس
 final Map<String, int> _suggMutAt = {}; // شمارنده‌ی «نوشتن» هنگامِ آخرین تازه‌سازیِ کامل
 final Map<String, int> _suggStartMut = {}; // شمارنده‌ی «نوشتن» هنگامِ شروعِ درخواستِ درحال‌اجرا
+final Map<String, String> _suggStartSig = {}; // نسخه‌ی محتوا هنگامِ شروعِ درخواستِ درحال‌اجرا
 final Map<String, int> _suggFailAt = {};
 final Map<String, Future<void>> _suggInflight = {};
 final Set<String> _suggDirty = {};
@@ -526,7 +529,7 @@ _SuggSnap? _suggFromJson(Map<String, dynamic> j) {
     List<CommunityCard> l(dynamic v) => v is List
         ? [for (final e in v) if (e is Map) CommunityCard.fromJson(Map<String, dynamic>.from(e))]
         : <CommunityCard>[];
-    final s = _SuggSnap((j['t'] as num?)?.toInt() ?? 0, l(j['v']), l(j['s']), l(j['g']), l(j['x']));
+    final s = _SuggSnap((j['t'] as num?)?.toInt() ?? 0, l(j['v']), l(j['s']), l(j['g']), l(j['x']), (j['sig'] ?? '').toString());
     CommunityApi.seedStats(s.videos);
     return s;
   } catch (_) {
@@ -574,6 +577,7 @@ void _suggSavePrefs() {
         for (final k in keys.take(_kSuggKeep))
           k: {
             't': _suggMem[k]!.ts,
+            'sig': _suggMem[k]!.sig,
             'v': [for (final c in _suggMem[k]!.videos) c.toJson()],
             's': [for (final c in _suggMem[k]!.stories) c.toJson()],
             'g': [for (final c in _suggMem[k]!.grammar) c.toJson()],
@@ -594,6 +598,8 @@ bool _suggDue(String key) {
   final s = _suggMem[key];
   if (s == null) return true;
   if ((_suggMutAt[key] ?? 0) != CommunityApi.mutations) return true; // انتشار/حذف/سنجاق شده
+  final sig = CommunityApi.cacheSig;
+  if (sig.isNotEmpty) return s.sig != sig; // نسخه عوض نشده → هیچ دانلودی
   return DateTime.now().millisecondsSinceEpoch - s.ts > _kSuggFreshMs;
 }
 
@@ -602,7 +608,9 @@ bool _suggDue(String key) {
 Future<void> _suggRefresh(List<String> langs, String key, {bool force = false}) {
   final running = _suggInflight[key];
   if (running != null) {
-    if (force && _suggStartMut[key] != CommunityApi.mutations) _suggDirty.add(key);
+    if ((force && _suggStartMut[key] != CommunityApi.mutations) || _suggStartSig[key] != CommunityApi.cacheSig) {
+      _suggDirty.add(key);
+    }
     return running;
   }
   if (!force) {
@@ -620,6 +628,7 @@ Future<void> _suggRefresh(List<String> langs, String key, {bool force = false}) 
 
 Future<void> _suggFetch(List<String> langs, String key) async {
   _suggStartMut[key] = CommunityApi.mutations;
+  _suggStartSig[key] = CommunityApi.cacheSig;
   try {
     // 👑 مدیر: داستان/گرامری که خودش به اشتراک گذاشته هم در صفحه‌ی اول دیده شود.
     // وضعیتِ مدیر اگر قبلاً معلوم شده باشد از حافظه می‌آید (بدونِ انتظارِ شبکه) و بی‌صدا دوباره سنجیده می‌شود.
@@ -663,7 +672,9 @@ Future<void> _suggFetch(List<String> langs, String key) async {
 
     if (anyOk) {
       final cur = _suggMem[key]!;
-      _suggMem[key] = allOk ? cur.copyWith(ts: DateTime.now().millisecondsSinceEpoch) : cur;
+      _suggMem[key] = allOk
+          ? cur.copyWith(ts: DateTime.now().millisecondsSinceEpoch, sig: _suggStartSig[key])
+          : cur;
       _suggSavePrefs();
       _suggTick.value++;
       // 📥 متن و ترجمه‌ها و لینک‌ها از قبل روی گوشی کش شوند
@@ -714,12 +725,16 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
     }
     CommunityApi.changes.addListener(_onChanged);
     _suggTick.addListener(_onTick);
+    ContentVersion.watch();
+    ContentVersion.value.addListener(_onVersion);
   }
 
   @override
   void dispose() {
     CommunityApi.changes.removeListener(_onChanged);
     _suggTick.removeListener(_onTick);
+    ContentVersion.value.removeListener(_onVersion);
+    ContentVersion.unwatch();
     super.dispose();
   }
 
@@ -727,6 +742,13 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
   void _onChanged() {
     if (mounted && _langKey.isNotEmpty) {
       unawaited(_suggRefresh(ref.read(languageSelectionProvider).targets, _langKey, force: true));
+    }
+  }
+
+  // نسخه‌ی محتوا روی سرور عوض شد → فهرست‌های تازه
+  void _onVersion() {
+    if (mounted && _langKey.isNotEmpty) {
+      unawaited(_suggRefresh(ref.read(languageSelectionProvider).targets, _langKey));
     }
   }
 
@@ -770,7 +792,8 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
       // ⚡ اول کش (فوری، بدونِ پرش)؛ اگر لازم بود بی‌صدا و در پس‌زمینه تازه می‌شود
       final snap = _suggMem[key];
       if (snap != null) _apply(snap);
-      unawaited(_suggRefresh(langs, key));
+      // 🔢 باز شدنِ صفحه: اول بررسیِ نسخه، بعد فقط در صورتِ تغییر دانلود
+      unawaited(ContentVersion.check().then((_) => _suggRefresh(langs, key)));
     }
   }
 
@@ -782,7 +805,8 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
 
   // ───────────── 👑 ابزارِ مدیر ─────────────
   void _persist() {
-    final s = _SuggSnap(_suggMem[_langKey]?.ts ?? DateTime.now().millisecondsSinceEpoch, _videos, _stories, _grammar, _texts);
+    final s = _SuggSnap(_suggMem[_langKey]?.ts ?? DateTime.now().millisecondsSinceEpoch, _videos, _stories, _grammar, _texts,
+        _suggMem[_langKey]?.sig ?? '');
     _applied = s;
     _suggPut(_langKey, s);
   }

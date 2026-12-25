@@ -5,7 +5,7 @@
 
 import { handleTranscribe } from "./transcribe.js";
 import { handleWordExample } from "./examples.js";
-import { handleCommunity } from "./community.js";
+import { handleCommunity, handleCommunityVersion } from "./community.js";
 import { authGate, handleSession, verifySessionToken, handleDevices, handleDevicesLogoutAll, handleDevicesLogout, handleDevicesRevoke } from "./auth.js";
 import { handleUsage, featureOf, aiMissGate } from "./usage.js";
 import { handleContent } from "./content.js";
@@ -117,6 +117,11 @@ export default {
     if (url.pathname === "/api/promo" && request.method === "GET") {
       return new Response(JSON.stringify(await readPromo(env)), {
         headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=300", ...CORS_HEADERS } });
+    }
+
+    // 🔢 بررسیِ سبکِ نسخه‌ی محتوای پیشنهادی (قبل از هر خواندنِ دیگرِ D1)
+    if (url.pathname === "/api/community/ver" && request.method === "GET") {
+      return handleCommunityVersion(env, CORS_HEADERS);
     }
 
     env = await withAiConfig(env); // تنظیمات AI پنل (بعد از مسیرهای /admin تا پنل مقدار اصلی را ببیند)

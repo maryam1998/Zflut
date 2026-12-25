@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/community/community_api.dart';
+import '../../core/community/content_version.dart';
 import '../../core/topic_art/story_cover.dart';
 import '../../core/constants/supported_languages.dart';
 import '../../core/widgets/level_chips.dart';
@@ -121,6 +122,8 @@ class _CommunityTabState extends ConsumerState<CommunityTab> {
     CommunityApi.isAdmin().then((v) {
       if (mounted && v) setState(() => _admin = true);
     });
+    ContentVersion.watch();
+    ContentVersion.value.addListener(_onVersion);
     // درخواستِ فیلترِ آماده (مثلاً «همه»ی گرامرهای برتر)
     final req = ref.read(communityRequestProvider);
     if (req != null) {
@@ -135,6 +138,8 @@ class _CommunityTabState extends ConsumerState<CommunityTab> {
 
   @override
   void dispose() {
+    ContentVersion.value.removeListener(_onVersion);
+    ContentVersion.unwatch();
     _debounce?.cancel();
     _search.dispose();
     super.dispose();
@@ -159,6 +164,7 @@ class _CommunityTabState extends ConsumerState<CommunityTab> {
     }
     // ⚡ اول آخرین فهرستِ ذخیره‌شده (آنی، بدونِ چرخانک)؛ همزمان از سرور تازه می‌شود
     var shownCache = false;
+    String? cachedSig;
     if (_q.isEmpty) {
       final c = await CommunityApi.peekList(
         kind: _kind,
@@ -171,6 +177,7 @@ class _CommunityTabState extends ConsumerState<CommunityTab> {
       if (!mounted || gen != _gen) return;
       if (c != null) {
         shownCache = true;
+        cachedSig = c.sig;
         setState(() {
           _loading = false;
           _error = null;
@@ -179,6 +186,10 @@ class _CommunityTabState extends ConsumerState<CommunityTab> {
         });
       }
     }
+    // 🔢 اول بررسیِ کوچکِ نسخه؛ اگر عوض نشده، چیزی دانلود نمی‌شود
+    await ContentVersion.check();
+    if (!mounted || gen != _gen) return;
+    if (shownCache && cachedSig!.isNotEmpty && cachedSig == CommunityApi.cacheSig) return;
     final r = await _fetch(0);
     if (!mounted || gen != _gen) return;
     // شکستِ شبکه وقتی فهرستِ ذخیره‌شده نمایش داده شده، آن را پاک نکند
@@ -188,6 +199,20 @@ class _CommunityTabState extends ConsumerState<CommunityTab> {
       _error = r.error;
       _items = r.data?.items ?? [];
       _next = r.data?.next ?? 0;
+    });
+  }
+
+  /// نسخه عوض شد در حالی که صفحه باز است → تازه‌سازیِ بی‌صدا (بدونِ چرخانک).
+  Future<void> _onVersion() async {
+    if (!mounted || _loading || _kind == 'mine') return; // _load خودش نسخه را می‌سنجد
+    final gen = ++_gen;
+    _loadingMore = false;
+    final r = await _fetch(0);
+    if (!mounted || gen != _gen || !r.ok) return;
+    setState(() {
+      _error = null;
+      _items = r.data!.items;
+      _next = r.data!.next;
     });
   }
 
