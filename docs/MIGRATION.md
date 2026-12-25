@@ -212,5 +212,32 @@ npm start
 - پشتیبان: `npm run backup` (روزانه در crontab سرور).
 - متغیرهایی که فقط در داشبوردِ Cloudflare یا Secret هستند باید در `.env` هم باشند.
 - Worker و Node هم‌زمان دو دیتابیسِ جدا دارند. تا وقتی اپ به Node منتقل نشده، داده‌ی Node آزمایشی است؛ موقعِ انتقالِ واقعی دوباره export/import کنید. ترتیبِ کامل در بخش ۸.
-- برگشت به D1 بعد از نوشتنِ داده روی Node، اسکریپتِ انتقالِ معکوس می‌خواهد (مرحله‌ی ۵ب).
+- برگشت به D1: بخشِ ۱۰.
 - `auth-backup/` جزوِ این مرحله نیست.
+
+## ۱۰. حساب‌ها روی Postgres خودمان (مرحله‌ی ۵ب)
+
+`DB_PROVIDER=postgres` فقط روی سرورِ Node کار می‌کند (نه Cloudflare). Auth و `user_sync` به Postgres می‌روند؛ بقیه‌ی داده‌ها در SQLite می‌مانند. `src/` و اپ تغییری نکرده‌اند: `server/pg/auth.mjs` همان APIِ Supabase را داخلِ پروسه جواب می‌دهد و `SUPABASE_*` خودکار تنظیم می‌شوند.
+
+> ⚠️ SQL این بخش هنوز روی Postgres و Supabaseِ واقعی اجرا نشده. اول روی یک کپی تمرین کنید.
+
+### انتقال Supabase → Postgres
+1. نیاز: Postgres 13 یا بالاتر با pgcrypto؛ سپس `cd server && npm install`.
+2. در `.env`: `PUBLIC_URL` (https)، `DATABASE_URL`، `AUTH_JWT_SECRET`، `GOOGLE_WEB_CLIENT_ID`، `MAIL_FROM` و `SMTP_URL` یا `RESEND_API_KEY`، و موقتاً `SUPABASE_DATABASE_URL`. هنوز `DB_PROVIDER` را عوض نکنید.
+3. نوشتن روی مبدأ را متوقف کنید (سرویس در حالِ تعمیر).
+4. `npm run transfer -- to-postgres` و تعدادِ ردیف‌ها را با Supabase مقایسه کنید.
+5. `DB_PROVIDER=postgres`، سپس `npm start`.
+6. آزمایش: ورود با رمز، گوگل، کدِ ایمیل، بازیابیِ رمز، همگام‌سازی، و اپی که از قبل وارد بوده.
+
+### برگشت Postgres → Supabase
+1. سرور را متوقف کنید.
+2. `npm run transfer -- to-supabase`. مواردِ `skipped_email_conflicts` را دستی بررسی کنید (همان ایمیل با دو UUID).
+3. `DB_PROVIDER=supabase` و مقادیرِ قبلیِ `SUPABASE_*` را برگردانید.
+4. برای برگشتِ داده‌های D1: `npm run export-d1 -- ../d1-back.sql` و اجرای آن روی یک دیتابیسِ D1ِ **خالی و جدید**، سپس تغییرِ `database_id` در `wrangler.toml`.
+
+### محدودیت‌ها
+- ورودِ گوگل با redirect (وب، یا بیلدِ بدونِ `GOOGLE_WEB_CLIENT_ID`) در حالتِ postgres پشتیبانی نمی‌شود.
+- در برگشت به Supabase، نشست‌ها منتقل نمی‌شوند و کاربران باید دوباره وارد شوند.
+- APKهای قبل از مرحله‌ی ۳ همچنان به Supabase می‌نویسند.
+- حساب‌های حذف‌شده بین دو طرف هماهنگ نمی‌شوند.
+- پشتیبانِ Postgres را با `pg_dump` بگیرید؛ `auth-backup/` آن را پوشش نمی‌دهد.

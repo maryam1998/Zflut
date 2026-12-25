@@ -3,9 +3,13 @@
   "private": true,
   "type": "module",
   "engines": { "node": ">=22.13" },
+  "dependencies": { "pg": "^8.13.1" },
+  "optionalDependencies": { "nodemailer": "^7.0.11" },
   "scripts": {
     "start": "node index.mjs",
-    "test": "node smoke-test.mjs",
+    "test": "node smoke-test.mjs && node pg/simulated-test.mjs",
+    "transfer": "node pg/transfer.mjs",
+    "export-d1": "node export-d1.mjs",
     "import-d1": "node import-d1.mjs",
     "backup": "node backup.mjs"
   }

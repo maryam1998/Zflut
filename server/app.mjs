@@ -9,18 +9,27 @@ import { images, workersAi } from "./bindings.mjs";
 import { memoryCache } from "./cache.mjs";
 import { startCron } from "./cron.mjs";
 import { openD1 } from "./d1.mjs";
+import { isPublicAuthRoute } from "./pg/auth.mjs";
 
 register("./loader-hooks.mjs", import.meta.url);
 
 export const dbPath = (env) => resolve(fileURLToPath(new URL(".", import.meta.url)), env.SQLITE_PATH || "data/zflut.sqlite");
 
-export async function createApp(env, crons = []) {
+export async function createApp(env, crons = [], { pgDb } = {}) {
   globalThis.caches ??= { default: memoryCache() };
   const worker = (await import("../src/index.js")).default;
 
   env.TR_DB = openD1(dbPath(env));
   env.AI = workersAi(env);
   env.IMAGES = await images();
+
+  const provider = String(env.DB_PROVIDER || "supabase").trim().toLowerCase();
+  let postgres = null;
+  if (provider === "postgres") {
+    const { setupPostgres } = await import("./pg/setup.mjs");
+    postgres = await setupPostgres(env, pgDb);
+    env.DB_PROVIDER = "supabase"; // درگاهِ src/ همان قرارداد را صدا می‌زند؛ پشتش Postgres است
+  }
 
   const pending = new Set();
   const ctx = {
@@ -64,7 +73,11 @@ export async function createApp(env, crons = []) {
       const origin = publicUrl || `http://${req.headers.host || "localhost"}`;
       // اتصالِ رشته‌ای (نه new URL(path, base)) تا مسیرِ «//host» دامنه را عوض نکند
       const request = new Request(origin + (req.url.startsWith("/") ? req.url : "/"), { method: req.method, headers, body });
-      const out = await worker.fetch(request, env, ctx);
+      const path = new URL(request.url).pathname;
+      let out = postgres && isPublicAuthRoute(req.method, path)
+        ? await postgres.auth.handle(request, { external: true })
+        : await worker.fetch(request, env, ctx);
+      if (postgres && path === "/v1/status" && out.ok) out = Response.json({ ...(await out.json()), provider }, { headers: out.headers });
 
       const outHeaders = {};
       for (const [k, v] of out.headers) if (k !== "set-cookie") outHeaders[k] = v;
@@ -98,6 +111,7 @@ export async function createApp(env, crons = []) {
       await Promise.race([Promise.all(pending), new Promise((r) => setTimeout(r, 1000).unref())]);
     }
     env.TR_DB.close();
+    await postgres?.close();
   }
 
   return { server, scheduled, close, pending };
