@@ -14,7 +14,7 @@ final class WorkerAuthNative {
 
     private WorkerAuthNative() {}
 
-    static final String WORKER_HOST_PREFIX = "https://phrasebook-api.";
+    static final String WORKER_HOST_PREFIX = BackendConfig.BASE + "/";
 
     private static volatile Context appCtx;
 

@@ -15,7 +15,7 @@ import 'dart:math' as math;
 import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
+import '../backend/backend_auth.dart';
 
 import '../auth/worker_auth.dart';
 import '../tts/tts_config.dart';
@@ -103,7 +103,7 @@ class UsageEvents with WidgetsBindingObserver {
 
   static String? _userId() {
     try {
-      return Supabase.instance.client.auth.currentUser?.id;
+      return BackendAuth.instance.currentUser?.id;
     } catch (_) {
       return null;
     }

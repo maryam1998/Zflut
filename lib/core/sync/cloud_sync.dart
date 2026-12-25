@@ -19,7 +19,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../bridge/linlearn_bridge.dart';
 import '../constants/supported_languages.dart';
@@ -34,11 +33,12 @@ import 'account_vault.dart';
 import 'app_restarter.dart';
 import 'data_merge.dart';
 import 'sync_codec.dart';
+import '../backend/backend_auth.dart';
+import '../backend/backend_sync.dart';
 
 const String _kMeta = 'zflut-cloud-meta-v1';
 const String _kDeleted = 'zflut-cloud-deleted-packs-v1';
 const String _kDismissed = 'zflut-cloud-dismissed-packs-v1';
-const String _kTable = 'user_sync';
 
 const String _kStoriesKey = 'zflut-saved-stories-v1';
 const String _kGrammarKey = 'zflut-grammar-notes-v1';
@@ -227,13 +227,7 @@ class CloudSync with WidgetsBindingObserver {
 
   SharedPreferences get _sp => _ref.read(sharedPrefsProvider);
 
-  SupabaseClient? get _client {
-    try {
-      return Supabase.instance.client;
-    } catch (_) {
-      return null;
-    }
-  }
+  BackendSync? get _client => BackendSync.instance;
 
   void _init() {
     final c = _client;
@@ -470,10 +464,7 @@ class CloudSync with WidgetsBindingObserver {
 
     final c = _client!;
     // 📉 فقط سرتیترِ ردیف‌ها؛ خودِ داده (value) فقط وقتی لازم باشد دانلود می‌شود
-    final rows = await c
-        .from(_kTable)
-        .select('key,updated_at')
-        .eq('user_id', uid);
+    final rows = await c.heads();
     Map<String, dynamic>? dataRow;
     Map<String, dynamic>? packsRow;
     for (final r in (rows as List)) {
@@ -495,11 +486,7 @@ class CloudSync with WidgetsBindingObserver {
       if (!sameUser || cloudNewer) {
         // داده‌ی حسابِ دیگر قبلاً جدا شده (AccountVault)؛ اینجا فقط ادغام می‌شود
         // (داده‌ی مهمان یا همین حساب).
-        final full = await c
-            .from(_kTable)
-            .select('value')
-            .eq('user_id', uid)
-            .eq('key', 'data');
+        final full = await c.get('data');
         if ((full as List).isNotEmpty) {
           applied = await _applyData((full.first as Map)['value']);
         }
@@ -527,11 +514,7 @@ class CloudSync with WidgetsBindingObserver {
     if (!NativeBridge.instance.isSupported) return;
     dynamic v;
     try {
-      final rows = await _client!
-          .from(_kTable)
-          .select('value')
-          .eq('user_id', uid)
-          .eq('key', 'packs');
+      final rows = await _client!.get('packs');
       if ((rows as List).isNotEmpty) v = (rows.first as Map)['value'];
     } catch (e) {
       debugPrint('CloudSync packs failed: $e');
@@ -613,21 +596,13 @@ class CloudSync with WidgetsBindingObserver {
       if (data.isNotEmpty && (force || (due && (urgent || !tooSoon)))) {
         // ۱) اگر بعد از آخرین همگام‌سازیِ ما چیزی در ابر عوض شده (دستگاهِ دیگر یا
         //    بکاپِ قدیمیِ همین دستگاه)، اول ادغام کن؛ بازنویسی نکن.
-        final heads = await c
-            .from(_kTable)
-            .select('updated_at')
-            .eq('user_id', uid)
-            .eq('key', 'data');
+        final heads = await c.get('data');
         if ((heads as List).isNotEmpty) {
           final cloudAt =
               DateTime.tryParse('${(heads.first as Map)['updated_at']}');
           final lastSync = DateTime.tryParse('${meta['lastSyncAt']}');
           if (_cloudIsNewer(cloudAt, lastSync)) {
-            final full = await c
-                .from(_kTable)
-                .select('value')
-                .eq('user_id', uid)
-                .eq('key', 'data');
+            final full = await c.get('data');
             if ((full as List).isNotEmpty) {
               final changed = await _applyData((full.first as Map)['value']);
               meta['lastSyncAt'] = cloudAt?.toUtc().toIso8601String();
@@ -646,13 +621,7 @@ class CloudSync with WidgetsBindingObserver {
         // ۲) نسخه‌ی پشتیبانِ ابر (حداکثر هر ۶ ساعت) تا هیچ اتفاقی کل داده را نابود نکند
         await _backupCloud(c, uid, deviceId, now, meta);
 
-        await c.from(_kTable).upsert(<String, dynamic>{
-          'user_id': uid,
-          'key': 'data',
-          'value': await packSyncData(data),
-          'device_id': deviceId,
-          'updated_at': now,
-        }, onConflict: 'user_id,key');
+        await c.put('data', await packSyncData(data), deviceId, now);
         meta['lastHash'] = h;
         meta['lastMainHash'] = _mainHash(data);
         meta['lastSyncAt'] = now;
@@ -671,7 +640,7 @@ class CloudSync with WidgetsBindingObserver {
   }
 
   /// نسخه‌ی قبلیِ ردیفِ «data» را در ردیفِ «data_prev» نگه می‌دارد.
-  Future<void> _backupCloud(SupabaseClient c, String uid, String deviceId,
+  Future<void> _backupCloud(BackendSync c, String uid, String deviceId,
       String now, Map<String, dynamic> meta) async {
     try {
       final last = DateTime.tryParse('${meta['lastBackupAt']}');
@@ -681,32 +650,22 @@ class CloudSync with WidgetsBindingObserver {
       }
       // کپی داخلِ دیتابیس (supabase/backup_user_sync.sql)؛ بدونِ دانلود
       try {
-        final done = await c.rpc('backup_user_sync', params: {'p_device': deviceId});
+        final done = await c.backup(deviceId);
         if (done == true) meta['lastBackupAt'] = now;
         return;
       } catch (_) {
         // تابع هنوز ساخته نشده → روشِ قبلی
       }
-      final rows = await c
-          .from(_kTable)
-          .select('value')
-          .eq('user_id', uid)
-          .eq('key', 'data');
+      final rows = await c.get('data');
       if ((rows as List).isEmpty) return;
       final v = (rows.first as Map)['value'];
       if (v is! Map || jsonEncode(v).length < 500) return;
-      await c.from(_kTable).upsert(<String, dynamic>{
-        'user_id': uid,
-        'key': 'data_prev',
-        'value': v,
-        'device_id': deviceId,
-        'updated_at': now,
-      }, onConflict: 'user_id,key');
+      await c.put('data_prev', v, deviceId, now);
       meta['lastBackupAt'] = now;
     } catch (_) {}
   }
 
-  Future<void> _pushPacks(SupabaseClient c, String uid, String deviceId,
+  Future<void> _pushPacks(BackendSync c, String uid, String deviceId,
       String now, Map<String, dynamic> meta) async {
     if (!NativeBridge.instance.isSupported) return;
     final local = await _localPacks();
@@ -722,11 +681,7 @@ class CloudSync with WidgetsBindingObserver {
     }
 
 
-    final rows = await c
-        .from(_kTable)
-        .select('value')
-        .eq('user_id', uid)
-        .eq('key', 'packs');
+    final rows = await c.get('packs');
     var cloud = <String>{};
     if ((rows as List).isNotEmpty) {
       final v = (rows.first as Map)['value'];
@@ -741,13 +696,7 @@ class CloudSync with WidgetsBindingObserver {
       return;
     }
     final sorted = next.toList()..sort();
-    await c.from(_kTable).upsert(<String, dynamic>{
-      'user_id': uid,
-      'key': 'packs',
-      'value': <String, dynamic>{'items': sorted},
-      'device_id': deviceId,
-      'updated_at': now,
-    }, onConflict: 'user_id,key');
+    await c.put('packs', <String, dynamic>{'items': sorted}, deviceId, now);
     await _writeSet(_kDeleted, <String>{});
     await remember();
   }

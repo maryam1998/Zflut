@@ -1,6 +1,6 @@
 # راهنمای مهاجرت ZFlut (رفت و برگشت)
 
-> وضعیت: **مرحله‌ی ۲ (درگاه `/v1` در Worker؛ اپ هنوز به آن وصل نیست)**. موارد «برنامه‌ریزی‌شده» هنوز در کد نیستند.
+> وضعیت: **مرحله‌ی ۳ (اپ از درگاه `/v1` استفاده می‌کند)**. موارد «برنامه‌ریزی‌شده» هنوز در کد نیستند.
 
 ## ۱. معماری فعلی
 
@@ -76,6 +76,9 @@ npx wrangler d1 export phrasebook-tr-cache --remote --output d1.sql
 
 - `DB_PROVIDER`: پیش‌فرض `supabase` است و لازم نیست تعریف شود. `postgres` تا مرحله‌ی ۵ پاسخ ۵۰۱ می‌دهد.
 - **سقف نرخ Supabase روی IP:** همه‌ی ورودها از IP مشترک Worker دیده می‌شوند. قبل از انتشار اپ مرحله‌ی ۳: (۱) `SUPABASE_SERVICE_KEY` از نوع `sb_secret_` باشد، (۲) در Authentication → Rate Limits گزینه‌ی IP address forwarding روشن شود.
+- `GET /v1/status` → `{provider, ip_forwarding_key}`.
+- اپ: `lib/core/backend/` (ورود و همگام‌سازی). نشست در `zflut-auth-session-v2`؛ نشست `sb-*-auth-token` نسخه‌ی قبلی یک بار منتقل می‌شود. این کد انتقال را حذف نکنید.
+- تنها تماس مستقیم اپ با Supabase: `google_oauth_redirect.dart` (وب / بیلد بدون Client ID).
 - آداپتور Postgres باید همین قرارداد را پیاده کند و توکن‌ها را طوری بدهد که `/api/session` بتواند تأیید کند (`verifySupabaseUser` در `src/auth.js`، مرحله‌ی ۵).
 
 ### وابستگی‌های مستقیم باقی‌مانده به Supabase
@@ -140,7 +143,7 @@ R2، KV، Realtime، Durable Objects و Supabase Storage در بررسی `src/` 
 ## ۷. آدرس سرور در اپ
 - `lib/core/config/backend_config.dart`
 - `android/app/src/main/java/com/linglearn/app/overlay/BackendConfig.java`
-- ⚠️ `WorkerAuthNative.java` پیشوند `https://phrasebook-api.` را ثابت دارد؛ در مرحله‌ی ۳ اصلاح می‌شود.
+- `WorkerAuthNative.java` آدرس را از `BackendConfig.BASE` می‌خواند.
 
 ## ۸. برگشت‌پذیری (برنامه‌ریزی‌شده)
 اپ فقط با «قرارداد API» خودمان حرف می‌زند و انتخاب ارائه‌دهنده با `DB_PROVIDER=supabase|postgres` در بک‌اند است.

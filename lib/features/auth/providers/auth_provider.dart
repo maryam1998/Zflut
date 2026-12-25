@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
+import '../../../core/backend/backend_auth.dart';
 
 import '../../../core/storage/local_storage.dart' show sharedPrefsProvider;
 import '../data/auth_repository.dart';
 
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
-  return AuthRepository(Supabase.instance.client);
+  return AuthRepository(BackendAuth.instance);
 });
 
 /// State سشن فعلی — قالبِ AsyncValue برای استفاده در روتر.

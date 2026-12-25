@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show PlatformException;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../app.dart';
 import '../../../core/auth/worker_auth.dart';
+import '../../../core/backend/backend_auth.dart';
 import '../../../core/theme/app_theme_colors.dart';
 import '../providers/auth_provider.dart';
 
@@ -63,8 +63,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     }
     setState(() => _busy = true);
     try {
-      await Supabase.instance.client.auth
-          .signInWithOtp(email: email, shouldCreateUser: false);
+      await BackendAuth.instance.signInWithOtp(email: email);
       if (!mounted) return;
       final ctl = TextEditingController();
       final code = await showDialog<String>(

@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' show Supabase;
+import '../backend/backend_auth.dart';
 
 import '../../features/auth/providers/auth_provider.dart' show authStateProvider;
 
@@ -26,7 +26,7 @@ const String _kLeitnerKey = 'zflut-leitner-words-v1';
 /// 👤 شناسه‌ی کاربرِ واردشده (خالی = مهمان / خارج‌شده).
 String _currentUid() {
   try {
-    return Supabase.instance.client.auth.currentUser?.id ?? '';
+    return BackendAuth.instance.currentUser?.id ?? '';
   } catch (_) {
     return '';
   }

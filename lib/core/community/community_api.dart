@@ -6,7 +6,7 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
+import '../backend/backend_auth.dart';
 
 import '../auth/worker_auth.dart';
 import '../tts/tts_config.dart';
@@ -267,7 +267,7 @@ class CommunityApi {
   /// نام نمایشیِ نویسنده (نامِ حساب؛ وگرنه سمتِ سرور بخشِ اولِ ایمیل با ماسک).
   static String get authorName {
     try {
-      final u = Supabase.instance.client.auth.currentUser;
+      final u = BackendAuth.instance.currentUser;
       final m = u?.userMetadata;
       final n = (m?['full_name'] ?? m?['name'] ?? '').toString().trim();
       return n.contains('@') ? '' : n;
@@ -395,7 +395,7 @@ class CommunityApi {
 
   static String get _uid {
     try {
-      return Supabase.instance.client.auth.currentUser?.id ?? '';
+      return BackendAuth.instance.currentUser?.id ?? '';
     } catch (_) {
       return '';
     }

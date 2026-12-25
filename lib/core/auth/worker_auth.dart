@@ -6,15 +6,15 @@ import 'package:dio/dio.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../backend/backend_auth.dart';
 import '../tts/tts_config.dart';
 import '../data/paid_content.dart';
 import '../usage/pro_status.dart';
 
 /// 🔐 توکنِ نشست برای Worker.
 ///
-/// بعد از لاگین، توکنِ Supabase یک‌بار به `/api/session` داده می‌شود و Worker یک توکنِ
+/// بعد از لاگین، توکنِ ورود یک‌بار به `/api/session` داده می‌شود و Worker یک توکنِ
 /// امضاشده (۱۴ روزه) برمی‌گرداند. همه‌ی درخواست‌ها به Worker آن را در هدر `X-App-Token`
 /// می‌فرستند. توکن در SharedPreferences ذخیره می‌شود؛ بخشِ بومیِ اندروید (حبابِ ترجمه‌ی زنده)
 /// هم همان را از فایلِ FlutterSharedPreferences (کلیدِ flutter.worker_token) می‌خواند.
@@ -102,7 +102,7 @@ class WorkerAuth {
   static Future<void> _deviceRevoked() async {
     _newDeviceId();
     try {
-      await Supabase.instance.client.auth.signOut();
+      await BackendAuth.instance.signOut();
     } catch (_) {}
     await clear();
   }
@@ -110,10 +110,10 @@ class WorkerAuth {
   /// 🔒 ورودِ دستگاهِ جدید به حسابِ Pro مسدود شد: همین دستگاه فقط محلی خارج می‌شود
   /// (scope: local تا نشستِ دستگاهِ قبلی دست نخورد).
   static Future<void> _deviceBlocked() async {
-    blockedEmail = Supabase.instance.client.auth.currentUser?.email ?? '';
+    blockedEmail = BackendAuth.instance.currentUser?.email ?? '';
     deviceBlocked.value = true;
     try {
-      await Supabase.instance.client.auth.signOut(scope: SignOutScope.local);
+      await BackendAuth.instance.signOut(scope: SignOutScope.local);
     } catch (_) {}
     await clear();
   }
@@ -142,8 +142,8 @@ class WorkerAuth {
   static Future<bool> recoverWithEmailCode(String email, String code) async {
     holdSession = true;
     try {
-      final auth = Supabase.instance.client.auth;
-      final res = await auth.verifyOTP(email: email, token: code, type: OtpType.email);
+      final auth = BackendAuth.instance;
+      final res = await auth.verifyOTP(email: email, token: code);
       final token = res.session?.accessToken;
       if (token == null) return false;
       if (!await logoutAllDevices(token)) {
@@ -251,7 +251,7 @@ class WorkerAuth {
 
   static Future<void> _doRefresh() async {
     try {
-      final session = Supabase.instance.client.auth.currentSession;
+      final session = await BackendAuth.instance.freshSession();
       if (session == null) return;
       await _loadDeviceInfo();
       final res = await Dio().post<dynamic>(
@@ -312,7 +312,7 @@ class WorkerAuth {
   /// به تغییرِ وضعیتِ ورود گوش می‌دهد (لاگین → گرفتنِ توکن، خروج → پاک کردن).
   static void listen() {
     try {
-      Supabase.instance.client.auth.onAuthStateChange.listen((s) {
+      BackendAuth.instance.onAuthStateChange.listen((s) {
         if (s.event == AuthChangeEvent.signedOut) {
           unawaited(clear());
         } else if (s.session != null) {

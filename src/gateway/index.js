@@ -152,6 +152,13 @@ export async function handleGateway(request, env, cors) {
     const provider = PROVIDERS[name];
     if (!provider) throw new HttpError(501, "provider_unavailable", `DB_PROVIDER "${name}" is not implemented`);
     const path = url.pathname.replace(/\/+$/, "");
+    // برای بررسیِ تنظیمات: آیا IP واقعیِ کاربر (Sb-Forwarded-For) فرستاده می‌شود؟
+    if (path === "/v1/status" && request.method === "GET") {
+      return reply(200, {
+        provider: name,
+        ip_forwarding_key: String(env.SUPABASE_SERVICE_KEY || "").trim().startsWith("sb_secret_"),
+      }, cors);
+    }
     if (path.startsWith("/v1/auth/")) {
       return reply(...(await handleAuth(request, env, url, path.slice(9), provider)), cors);
     }

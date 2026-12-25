@@ -3,27 +3,27 @@ import 'dart:async';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart' show PlatformException;
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../../core/config/backend_config.dart' show kBackendBaseUrl;
+import '../../../core/backend/backend_auth.dart';
+import '../../../core/backend/google_oauth_redirect.dart';
 
 /// Web Client ID گوگل (همان که در Supabase → Google گذاشته‌ای) — از --dart-define می‌آید.
 const String _googleWebClientId = String.fromEnvironment('GOOGLE_WEB_CLIENT_ID');
 
-/// لایه‌ی نازک روی Supabase Auth — معادلِ LoginScreen + supabaseClient.
+/// لایه‌ی نازک روی BackendAuth — معادلِ LoginScreen + supabaseClient.
 class AuthRepository {
-  final SupabaseClient _client;
+  final BackendAuth _client;
   AuthRepository(this._client);
 
-  Session? get currentSession => _client.auth.currentSession;
+  Session? get currentSession => _client.currentSession;
 
-  Stream<AuthState> get onAuthStateChange => _client.auth.onAuthStateChange;
+  Stream<AuthState> get onAuthStateChange => _client.onAuthStateChange;
 
   Future<AuthResponse> signInWithEmail({
     required String email,
     required String password,
   }) {
-    return _client.auth.signInWithPassword(email: email, password: password);
+    return _client.signInWithPassword(email: email, password: password);
   }
 
   Future<AuthResponse> signUpWithEmail({
@@ -31,7 +31,7 @@ class AuthRepository {
     required String password,
     String? name,
   }) {
-    return _client.auth.signUp(
+    return _client.signUp(
       email: email,
       password: password,
       data: {if (name != null) 'name': name},
@@ -51,13 +51,12 @@ class AuthRepository {
         await _google.signOut();      // دفعه‌ی بعد دوباره انتخابِ حساب نشان داده شود
       } catch (_) {}
     }
-    await _client.auth.signOut();
+    await _client.signOut();
   }
 
   /// ارسال لینک بازیابی رمز عبور به ایمیل.
   /// لینکِ ایمیل به صفحه‌ی /reset-password روی Worker می‌رسد (verifyOtp + updateUser سمتِ مرورگر).
-  Future<void> resetPassword(String email) => _client.auth
-      .resetPasswordForEmail(email, redirectTo: '$kBackendBaseUrl/reset-password');
+  Future<void> resetPassword(String email) => _client.resetPasswordForEmail(email);
 
   bool _cleared = false; // قبلاً signOut شده → قبل از هر ورود دوباره لازم نیست
 
@@ -107,9 +106,8 @@ class AuthRepository {
       final auth = await _retry(() => account.authentication);
       final idToken = auth.idToken;
       if (idToken == null) throw 'Google did not return an ID token';
-      await _retry(() => _client.auth
+      await _retry(() => _client
           .signInWithIdToken(
-            provider: OAuthProvider.google,
             idToken: idToken,
             accessToken: auth.accessToken,
           )
@@ -117,9 +115,9 @@ class AuthRepository {
       _cleared = false; // بعد از ورود، signOutِ برنامه دوباره حساب را پاک می‌کند
       return true;
     }
-    return _client.auth.signInWithOAuth(
-      OAuthProvider.google,
-      redirectTo: kIsWeb ? _webRedirectUrl() : 'com.linglearn.app://login-callback',
+    // ℹ️ استثنا: این مسیر از Worker رد نمی‌شود (google_oauth_redirect.dart)
+    return GoogleOAuthRedirect.signIn(
+      kIsWeb ? _webRedirectUrl() : 'com.linglearn.app://login-callback',
     );
   }
 
