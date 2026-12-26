@@ -235,7 +235,7 @@ class _Listener {
 class _Job {
   _Job(this.key, this.svc, this.base, this.text, this.from, this.to,
       {this.direct = false, this.section = ''});
-  // 📚 'lessons' = تب دروس و لغات (زنجیره‌ی جداگانه در پنل؛ اول AI، ترجمه‌ی آماده‌ی فایل فقط پشتیبان)
+  // 📚 'lessons' = تب دروس و لغات (زنجیره‌ی جداگانه در پنل؛ ترجمه‌ی آماده‌ی فایل مقدم است؛ AI فقط وقتی آماده نباشد)
   final String section;
   final String key;
   final TranslationService svc;
@@ -491,10 +491,7 @@ class AiFirstTranslator {
 
     // ۴: معنیِ آماده‌ی داده‌های اپ (known) — بدونِ AI (در کش نوشته نمی‌شود تا با آپدیتِ داده‌ها کهنه نماند)
     final known = (KnownTranslations.get(j.text, j.from, j.to) ?? '').trim();
-    // 📚 دروس و لغات: ترجمه‌ی آماده‌ی فایل مانعِ AI نمی‌شود (فقط اگر AI جواب ندهد، در _showDraft)
-    if (j.section != 'lessons' &&
-        known.isNotEmpty &&
-        textMatchesScript(known, j.to)) {
+    if (known.isNotEmpty && textMatchesScript(known, j.to)) {
       _emit(j, known, true);
       return;
     }
@@ -686,13 +683,6 @@ class AiFirstTranslator {
   /// نشان‌دادنِ بهترین پیش‌نویسِ موجود: اول «خوب»، وگرنه «متوسط»؛ «خراب» هرگز.
   static Future<void> _showDraft(_Job j) async {
     if (j.latest != null) return;
-    if (j.section == 'lessons') {
-      final k = (KnownTranslations.get(j.text, j.from, j.to) ?? '').trim();
-      if (k.isNotEmpty && textMatchesScript(k, j.to)) {
-        _emit(j, k, false);
-        return;
-      }
-    }
     final prov = await _provisional(j);
     if (j.latest != null) return;
     if (prov != null) {
