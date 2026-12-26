@@ -1,0 +1,29 @@
+name: Backup data (D1 + Supabase)
+
+on:
+  schedule:
+    - cron: '30 23 * * *'   # هر شب ۰۳:۰۰ به وقت ایران
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backup-data
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Backup, verify, encrypt, upload
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: bash scripts/backup/backup.sh
