@@ -37,12 +37,38 @@ class Money(float):
     """مبلغ دلاری؛ هنگام نمایش، معادل تومان هم اضافه می‌شود."""
 
 
-# ---------------- خواندن داده ----------------
+# ---------------- خواندن داده (فقط‌خواندنی) ----------------
+BALANCE_URL = "https://api.deepseek.com/user/balance"
+D1_URL = re.compile(re.escape(CF) + r"/accounts/[0-9a-fA-F-]+/d1/database/[0-9a-fA-F-]+/query")
+
+
+def allowed(url, body):
+    """تنها سه درخواست مجاز است؛ هیچ مسیر اجرای مدل AI یا تغییر داده در این فهرست نیست."""
+    if url == BALANCE_URL:
+        return body is None
+    if body is None:
+        return False
+    if url == CF + "/graphql":
+        return body.get("query", "").lstrip().startswith("query")
+    sql = body.get("sql", "").strip()
+    return bool(D1_URL.fullmatch(url)) and sql.upper().startswith("SELECT ") and ";" not in sql
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+OPENER = urllib.request.build_opener(NoRedirect)
+
+
 def http_json(url, token, body=None):
+    if not allowed(url, body):
+        raise ValueError("درخواست غیرمجاز: فقط خواندن")
     req = urllib.request.Request(url, data=None if body is None else json.dumps(body).encode(),
                                  headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"})
     try:
-        with urllib.request.urlopen(req, timeout=30) as r:
+        with OPENER.open(req, timeout=30) as r:
             return json.load(r), None
     except urllib.error.HTTPError as e:
         return None, f"HTTP {e.code}"
@@ -64,23 +90,30 @@ def graphql(token, account, node):
 
 
 def d1(token, account, db, sql, params=()):
-    if not sql.lstrip().upper().startswith("SELECT"):
-        raise ValueError("فقط SELECT مجاز است")
     j, err = http_json(f"{CF}/accounts/{account}/d1/database/{db}/query", token,
                        {"sql": sql, "params": list(params)})
     if err or not j.get("success"):
-        return None, err or "کوئری ناموفق"
-    return j["result"][0]["results"], None
+        return None, err or "کوئری ناموفق", 0
+    r = j["result"][0]
+    return r["results"], None, (r.get("meta") or {}).get("rows_read", 0)
 
 
 def collect(now):
-    token = os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
+    token = os.environ.get("CF_READONLY_TOKEN", "").strip()
     account = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
     toml = (ROOT / "wrangler.toml").read_text(encoding="utf-8")
     m = re.search(r'database_id\s*=\s*"([\w-]+)"', toml)
-    data = {"vars": dict(re.findall(r'^(AI_PROVIDER\w*)\s*=\s*"([^"]*)"', toml, re.M)), "errors": {}}
+    data = {"vars": dict(re.findall(r'^(AI_PROVIDER\w*)\s*=\s*"([^"]*)"', toml, re.M)), "errors": {}, "d1_read": 0}
+    # موجودی DeepSeek مستقل از Cloudflare خوانده می‌شود و توکن مدل مصرف نمی‌کند
+    key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
+    data["ds_key"] = bool(key)
+    if key:
+        j, err = http_json(BALANCE_URL, key)
+        data["balance"] = None if err else j.get("balance_infos")
+        if err:
+            data["errors"]["موجودی DeepSeek"] = err
     if not token or not account or not m:
-        data["errors"]["اتصال Cloudflare"] = "Secret یا شناسه‌ی دیتابیس در دسترس نیست"
+        data["errors"]["اتصال Cloudflare"] = "CF_READONLY_TOKEN یا CLOUDFLARE_ACCOUNT_ID تعریف نشده (docs/AI-COST.md بخش ۸)"
         return data
     today = now.date()
     since = lambda n: (today - datetime.timedelta(days=n)).isoformat()
@@ -98,7 +131,8 @@ def collect(now):
             data["errors"]["آمار Cloudflare: " + key] = err
 
     def query(name, sql, params=()):
-        data[name], err = d1(token, account, m.group(1), sql, params)
+        data[name], err, n = d1(token, account, m.group(1), sql, params)
+        data["d1_read"] += n
         if err:
             data["errors"]["دیتابیس: " + name] = err
 
@@ -106,11 +140,6 @@ def collect(now):
           "SUM(cost_micro) cost FROM ai_rollup WHERE day >= ?1 GROUP BY day, feature, provider, cached, ok", [since(29)])
     query("glob", "SELECT day, ai_count, whisper_count FROM global_daily WHERE day >= ?1 ORDER BY day", [since(6)])
     query("settings", "SELECT k, v FROM admin_settings WHERE k LIKE 'ai:%'")
-    # موجودی DeepSeek: فقط اگر خودت این Secret را در GitHub گذاشته باشی؛ توکن مصرف نمی‌کند
-    key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
-    if key:
-        j, err = http_json("https://api.deepseek.com/user/balance", key)
-        data["balance"] = None if err else j.get("balance_infos")
     return data
 
 
@@ -126,7 +155,21 @@ def price(provider, in_tok, out_tok, day, peak=True):
     return (in_tok * rate[0] + out_tok * rate[1]) / 1e6
 
 
-def build(data, now):
+def balance_state(data, old, now):
+    """هزینه‌ی واقعی DeepSeek = کاهش موجودی نسبت به اجرای قبل. خروجی: (وضعیت تازه، مبلغ دلاری، توضیح)"""
+    usd_row = next((b for b in data.get("balance") or [] if b.get("currency") == "USD"), None)
+    if not usd_row:
+        return old, None, "موجودی دلاری خوانده نشد"
+    new = {"t": now.strftime("%Y-%m-%d %H:%M"), "b": float(usd_row.get("total_balance") or 0)}
+    if not old:
+        return new, None, "اولین ثبت موجودی؛ از اجرای بعد محاسبه می‌شود"
+    diff = old["b"] - new["b"]
+    if diff < 0:
+        return new, None, "موجودی بیشتر شده (شارژ)؛ هزینه‌ی این بازه قابل محاسبه نیست"
+    return new, diff, f"کاهش موجودی از {old['t']} UTC (به شرط نبود شارژ در این بازه؛ کل حساب)"
+
+
+def build(data, now, spent=None, spent_note=""):
     """لیستی از بلوک‌ها: ('h', متن) | ('p', متن یا لیست) | ('t', سرستون، ردیف‌ها)"""
     B = []
     H = lambda t: B.append(("h", t))
@@ -139,9 +182,21 @@ def build(data, now):
 
     P(f"تاریخ: {now:%Y-%m-%d %H:%M} UTC · پلن Cloudflare: {'پولی' if plan == 'paid' else 'رایگان (فرض پیش‌فرض)'}")
     P("این ایجنت هیچ مدل AI را صدا نمی‌زند، پس از سهمیه‌ی AI اپ چیزی کم نمی‌کند.")
+    errs = data.get("errors", {})
+    cf_ok = lambda keys: "✅ متصل" if all(data.get(k) is not None for k in keys) else "❌ ناموفق"
+    H("وضعیت اتصال (همه فقط‌خواندنی)")
+    T(["منبع", "وضعیت"],
+      [["آمار مصرف Cloudflare", cf_ok(["workers", "d1use", "d1size", "ai"])],
+       ["دیتابیس D1 (فقط SELECT)", cf_ok(["usage", "glob", "settings"])],
+       ["موجودی DeepSeek", "✅ متصل" if data.get("balance") else "❌ ناموفق" if data.get("ds_key") else "تنظیم نشده"]])
+    for k, v in errs.items():
+        P(f"❔ {k}: {v}")
+    if data.get("d1_read"):
+        P(f"این اجرا {data['d1_read']:,} ردیف از سهمیه‌ی خواندن D1 مصرف کرد (سهمیه‌ی AI: صفر).")
+    top_at = len(B)
 
     # ۱) سهمیه
-    H("۱) سهمیه‌ی رایگان Cloudflare: مصرف و باقی‌مانده")
+    H("۱) سهمیه‌ی رایگان Cloudflare: مصرف و باقی‌مانده (اندازه‌گیری واقعی)")
 
     def by_day(rows, pick):
         out = {}
@@ -218,7 +273,7 @@ def build(data, now):
     elif not prov:
         P("در ۳۰ روز اخیر درخواست AI ثبت نشده است.")
     else:
-        T(["سرویس", "موفق", "ناموفق", "توکن تقریبی", "امروز", "هزینه اگر پولی باشد (سقف)"],
+        T(["سرویس", "موفق", "ناموفق", "توکن تقریبی", "امروز", "هزینه‌ی تخمینی اگر پولی باشد (سقف)"],
           [[k, f"{v['ok']:,}", f"{v['fail']:,}", f"{v['in'] + v['out']:,}", f"{v['today']:,}",
             Money(v["cost"]) if v["paid"] else "تعرفه ثبت نشده"]
            for k, v in sorted(prov.items(), key=lambda x: -(x[1]["ok"] + x[1]["fail"]))])
@@ -261,7 +316,7 @@ def build(data, now):
             else:
                 P(f"موجودی DeepSeek: {b.get('total_balance')} {b.get('currency')}")
     else:
-        P("موجودی DeepSeek: " + UNKNOWN + " (Secret اختیاری DEEPSEEK_API_KEY در GitHub تعریف نشده یا خواندن ناموفق بود).")
+        P("موجودی DeepSeek: " + UNKNOWN + " (وضعیت اتصال را ببین).")
     if data.get("glob"):
         T(["روز", "درخواست AI (شمارنده‌ی سرور)", "تبدیل صدا (Whisper)"],
           [[r["day"], f"{r['ai_count']:,}", f"{r['whisper_count']:,}"] for r in data["glob"]])
@@ -283,33 +338,50 @@ def build(data, now):
     else:
         P(UNKNOWN if usage is None else "داده‌ای ثبت نشده است.")
 
-    # ۴) پیشنهادها
-    H("۴) پیشنهادهای کاهش مصرف بدون افت کیفیت")
-    tips = []
+    # تفکیک هزینه
+    H("۴) تفکیک هزینه‌ی واقعی، تخمینی و سهمیه‌ی رایگان")
+    est = lambda name: Money(prov[name]["cost"]) if name in prov else (UNKNOWN if usage is None else Money(0))
+    neurons = UNKNOWN
+    if data.get("ai") is not None:
+        neurons = f"{sum(r['sum']['totalNeurons'] or 0 for r in data['ai'] if r['dimensions']['date'] == iso(0)):,.0f} از ۱۰٬۰۰۰ نورون امروز"
+    T(["قلم", "نوع", "مقدار", "توضیح"],
+      [["DeepSeek", "✅ واقعی", Money(spent) if spent is not None else UNKNOWN, spent_note or "کلید تنظیم نشده"],
+       ["Cloudflare (صورت‌حساب)", "⚪ نامشخص", UNKNOWN, "مبلغ صورت‌حساب را این ایجنت نمی‌خواند؛ پنل Billing"],
+       ["DeepSeek، ۳۰ روز", "🟡 تخمینی", est("deepseek"), "توکن تقریبی × تعرفه‌ی ساعت اوج"],
+       ["Gemini، ۳۰ روز", "🟡 تخمینی", est("gemini"), "فقط اگر کلید پولی باشد"],
+       ["Workers AI", "🟢 سهمیه‌ی رایگان", neurons, "مصرف واقعی؛ زیر سقف هزینه ندارد"],
+       ["سایر سرویس‌های رایگان", "🟢 سهمیه‌ی رایگان", UNKNOWN, "باقی‌مانده بدون مصرف سهمیه قابل خواندن نیست"]])
+
+    # سه اقدام اولویت‌دار
+    actions = []
     saved = {r["k"][3:]: r["v"] for r in data.get("settings") or []}
     chain = saved.get("AI_PROVIDER_TRANSLATE") or data.get("vars", {}).get("AI_PROVIDER_TRANSLATE", "")
-    if chain.split(",")[0].strip() == "deepseek":
-        tips.append("ترجمه اول به DeepSeek (پولی) می‌رود. در پنل مدیریت برای «ترجمه‌ی تکی» یک سرویس رایگان را اول بگذار و "
-                    "DeepSeek را پشتیبان نگه دار. اول با ۳۰ جمله‌ی نمونه کیفیت فارسی را مقایسه کن.")
-    if "gemini" in prov and today.isoformat() <= "2027-01-15":
-        tips.append("قیمت Gemini 3.6 Flash از ۱ ژانویه ۲۰۲۷ دو برابر می‌شود. اگر کلیدت پولی است، آن را در زنجیره عقب‌تر ببر. "
-                    "عدد gemini در AI_PRICING هم با تعرفه‌ی رسمی فعلی یکی نیست (ایجنت آن را تغییر نمی‌دهد).")
-    for k, v in ranked[:3]:
-        calls = v["api"] + v["cache"]
-        if calls >= 50 and v["cache"] * 100 / calls < 30:
-            tips.append(f"«{FEATURES.get(k, k)}»: فقط {v['cache'] * 100 / calls:.0f}٪ از کش جواب گرفته. "
-                        "برای متن‌های تکراری کش را بررسی کن.")
     fails = sum(v["fail"] for v in prov.values())
     calls = fails + sum(v["ok"] for v in prov.values())
+    if usage is None or data.get("workers") is None or data.get("ai") is None:
+        actions.append(("اتصال فقط‌خواندنی Cloudflare را کامل کن", "بدون آن مصرف واقعی معلوم نیست (docs/AI-COST.md بخش ۸)."))
+    if alerts:
+        actions.append(("سهمیه‌ی Cloudflare نزدیک سقف است", alerts[0].lstrip("⚠️ ") + " سرویس cloudflareai را در زنجیره‌ها عقب‌تر ببر."))
     if calls and fails * 100 / calls >= 5:
-        tips.append(f"{fails * 100 / calls:.0f}٪ درخواست‌ها ناموفق بوده. سرویس‌های خراب را از ابتدای زنجیره بردار.")
-    if any("نورون" in a for a in alerts):
-        tips.append("نورون‌ها نزدیک سقف است: «دروس و لغات» به‌طور پیش‌فرض اول cloudflareai را صدا می‌زند؛ "
-                    "در پنل «سرویس هر بخش» آن را عقب‌تر ببر تا سهمیه برای Whisper بماند.")
-    tips.append("برای کارهای طولانی و غیرفوری از DeepSeek در ساعت ارزان استفاده کن (نصف قیمت).")
-    tips.append("بخش ثابتِ پرامپت را همیشه اول و بدون تغییر بفرست تا تخفیف کش ورودی بگیری.")
-    for n, t in enumerate(tips, 1):
-        P(f"{n}. {t}")
+        actions.append(("سرویس‌های خراب را از ابتدای زنجیره بردار", f"{fails * 100 / calls:.0f}٪ درخواست‌ها ناموفق بوده است."))
+    if chain.split(",")[0].strip() == "deepseek":
+        actions.append(("برای ترجمه‌ی تکی یک سرویس رایگان را اول بگذار", "الان DeepSeek پولی اول است. اول کیفیت فارسی را با ۳۰ جمله مقایسه کن."))
+    if "gemini" in prov and today.isoformat() <= "2027-01-15":
+        actions.append(("وضعیت کلید Gemini را بررسی کن", "اگر پولی است، قیمت از ۱ ژانویه ۲۰۲۷ دو برابر می‌شود."))
+    if "deepseek" in prov:
+        actions.append(("AvalAI را برای DeepSeek آزمایش کن", "تعرفه‌ی آن در همه‌ی ساعت‌ها برابر ساعت ارزان DeepSeek اعلام شده و پرداخت ریالی است."))
+    for k, v in ranked[:3]:
+        n = v["api"] + v["cache"]
+        if n >= 50 and v["cache"] * 100 / n < 30:
+            actions.append((f"کشِ «{FEATURES.get(k, k)}» را بررسی کن", f"فقط {v['cache'] * 100 / n:.0f}٪ درخواست‌ها از کش جواب گرفته است."))
+            break
+    actions += [("سقف هزینه و هشدار بگذار", "در سرویس پولی مبلغ کم شارژ کن و برای کلید سقف تعیین کن."),
+                ("گزارش هفته‌ی بعد را مقایسه کن", "هر بار فقط یک تغییر بده تا اثرش معلوم شود."),
+                ("کیفیت فارسی مدل ارزان‌تر را بسنج", "قبل از هر تغییر، ۳۰ جمله‌ی واقعی را مقایسه کن.")]
+    top = [("h", "🎯 سه اقدام پیشنهادی به ترتیب اولویت"),
+           ("t", ["اولویت", "اقدام", "چرا / چطور"],
+            [[label, a, why] for label, (a, why) in zip(("🔴 ۱", "🟠 ۲", "⚪ ۳"), actions)])]
+    B[top_at:top_at] = top
 
     # ۵) مقایسه
     H("۵) مقایسه‌ی مدل‌های رایگان و ارزان‌تر")
@@ -363,20 +435,23 @@ def build(data, now):
 
     # ۷) تومانی
     H("۷) جابه‌جایی به سرویس با پرداخت تومانی")
-    T(["سرویس", "روش قیمت", "نکته"], PRICES["toman_services"])
     tin = sum(v["in"] for v in prov.values())
     tout = sum(v["out"] for v in prov.values())
-    month_tok = tin + tout
-    P("قیمت منتشرشده برای هر ۱ میلیون توکن، و هزینه‌ی تقریبی اگر کل حجم ۳۰ روز اخیر تو با همان مدل انجام می‌شد:")
+    P(f"قیمت‌ها برای DeepSeek V4.1 Flash و هر ۱ میلیون توکن است. هزینه‌ی ماهانه برای کل حجم ۳۰ روز اخیر تو "
+      f"({tin + tout:,} توکن) تخمین زده شده است.")
     rows = []
-    for name, model, i, o, ti, to in PRICES["toman_offers"]:
-        cost = (tin * i + tout * o) / 1e6
-        rows.append([name, model, Money(i), Money(o), f"{ti:,} / {to:,}", f"{ti / i:,.0f}",
-                     Money(cost) if month_tok else UNKNOWN, Money(cost * 365 / 30) if month_tok else UNKNOWN])
-    T(["سرویس", "مدل", "ورودی", "خروجی", "تومان اعلامی سایت (ورودی / خروجی)", "نرخ دلارِ ضمنی سایت", "ماهانه", "سالانه"], rows)
-    P("منبع: " + PRICES["toman_offers_source"] + ". تومانِ کنار دلار با نرخ تو حساب می‌شود؛ مبلغی که سرویس می‌گیرد "
-      "ممکن است فرق کند. قیمت AvalAI، آروان‌کلاد، لیارا و متیس در این جدول: " + UNKNOWN + ".")
-    P(f"حجم فعلی تو برای مقایسه‌ی قیمت‌ها: حدود {month_tok:,} توکن در ۳۰ روز.")
+    for name, i, o, ti, to, src in PRICES["offers"]:
+        own = (tin * ti + tout * to) / 1e6 if ti else None
+        calc = (tin * i + tout * o) / 1e6 if i else None
+        rows.append([name, Money(i) if i else UNKNOWN, Money(o) if o else UNKNOWN,
+                     f"{ti:,} / {to:,}" if ti else UNKNOWN,
+                     f"{own:,.0f} تومان" if own is not None and tin + tout else UNKNOWN,
+                     Money(calc) if calc is not None and tin + tout else UNKNOWN, src])
+    T(["سرویس", "ورودی دلاری", "خروجی دلاری", "تومان اعلامی (ورودی / خروجی)", "ماهانه با تومان اعلامی",
+       "ماهانه با دلارِ تو", "منبع"], rows)
+    P(f"قیمت‌ها در {PRICES['checked']} از سایت خود سرویس‌ها برداشته شده و عوض می‌شوند. کیفیت، پایداری و امنیت آن‌ها "
+      "آزمایش نشده است؛ متن کاربران از سرور واسطه رد می‌شود.")
+    T(["سرویس", "پرداخت", "شرایط اعلام‌شده", "نکته"], PRICES["terms"])
     P("ترتیب امن: ۱) فقط یک سرویس را با اعتبار کم آزمایش کن ۲) کیفیت فارسی و سرعت را بسنج ۳) آن را پشتیبان زنجیره کن "
       "۴) بعد اولویت بده. ایجنت هیچ‌کدام را خودش فعال نمی‌کند.")
 
@@ -395,8 +470,6 @@ def build(data, now):
               "تلاش‌های ناموفق میانی زنجیره و ترجمه‌ی روی گوشی شمرده نمی‌شوند.",
               "Supabase، تبدیل تصویر Cloudflare و دقیقه‌های GitHub Actions: " + UNKNOWN + "."]:
         P("• " + t)
-    for k, v in data.get("errors", {}).items():
-        P(f"❔ {k}: {v}")
     return B
 
 
@@ -481,11 +554,22 @@ def main():
     rate = parse_rate(os.environ.get("USD_TOMAN")) or (int(m.group(1)) if m else 0)
     if old.returncode and not rate:
         print("::warning::گزارش قبلی خوانده نشد؛ نرخ دلار قبلی در دسترس نیست")
-    blocks = build(collect(now), now)
+    data = collect(now)
+    prev = re.search(r"<!--ds:(\{[^}]*\})-->", old.stdout)
+    try:
+        prev = json.loads(prev.group(1)) if prev else None
+    except ValueError:
+        prev = None
+    if old.returncode:
+        state, spent, note = None, None, "گزارش قبلی خوانده نشد"
+    else:
+        state, spent, note = balance_state(data, prev, now)
+    blocks = build(data, now, spent, note if data.get("ds_key") else "")
     out = ROOT / "ai-cost-report"
     out.mkdir(exist_ok=True)
     (out / "ai-cost-report.html").write_text(to_html(blocks, rate), encoding="utf-8")
     md = to_markdown(blocks, rate) + "\n_آموزش: docs/AI-COST.md_\n" + (f"<!--usd_toman:{rate}-->\n" if rate else "")
+    md += f"<!--ds:{json.dumps(state)}-->\n" if state else ""
     with tempfile.NamedTemporaryFile("w", encoding="utf-8", suffix=".md", delete=False) as fh:
         fh.write(md)
     put = subprocess.run(["bash", report, "put", TITLE, fh.name], capture_output=True, text=True, cwd=ROOT)
