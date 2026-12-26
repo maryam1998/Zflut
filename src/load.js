@@ -15,6 +15,8 @@
 // Vars اختیاری (wrangler.toml) — ۰ = خاموش:
 //   PRO_MAX_CONCURRENT = "2"      PRO_QUEUE_MAX = "10"      PRO_QUEUE_WAIT_MS = "60000"
 //   GLOBAL_DAILY_AI = "5000"      GLOBAL_DAILY_WHISPER = "3000"
+//   GLOBAL_HARD_AI  = "60000"     سقفِ سختِ AI (پنل → سقف‌ها). بعد از آن مدلِ پولی صدا زده نمی‌شود، حتی برای VIP.
+//   (GLOBAL_DAILY_AI فقط هشدار است.)
 //
 // اگر D1 خراب/نبود، هر دو سقف بی‌صدا خاموش می‌شوند (کاربر الکی قفل نشود).
 // ---------------------------------------------------------------------------
@@ -294,7 +296,9 @@ async function alertEmail(env, subject, text) {
 export async function takeGlobal(env, kind, pro = false) {
   const isAi = kind !== "whisper";
   const cap = intVar(env, isAi ? "GLOBAL_DAILY_AI" : "GLOBAL_DAILY_WHISPER", isAi ? 30000 : 3000);
-  if (!cap || !env.TR_DB) return { ok: true };
+  // 🛑 سقفِ سخت (فقط AI)؛ ۰ = خاموش
+  const hard = isAi ? intVar(env, "GLOBAL_HARD_AI", 60000) : 0;
+  if ((!cap && !hard) || !env.TR_DB) return { ok: true };
   const reservePct = isAi ? Math.min(intVar(env, "PRO_RESERVE_PCT", 20), 90) : 0;
   const myCap = pro || !reservePct ? cap : Math.max(1, Math.floor((cap * (100 - reservePct)) / 100));
   try {
@@ -320,7 +324,16 @@ export async function takeGlobal(env, kind, pro = false) {
         const old = new Date(Date.now() - 14 * 86400000).toISOString().slice(0, 10);
         await env.TR_DB.prepare("DELETE FROM global_daily WHERE day < ?1").bind(old).run();
       }
-      return { ok: true, n, cap, pct: Math.round((n / cap) * 100) };
+      const pct = cap ? Math.round((n / cap) * 100) : 0;
+      if (hard && n > hard) {
+        if (n === hard + 1) {
+          console.error(`[GLOBAL-HARD] سقفِ سختِ AI امروز پر شد: ${hard} (day=${day}) — مدل‌های پولی تا فردا (UTC) متوقف`);
+          await alertEmail(env, `🛑 سقفِ سختِ AI امروز پر شد (${hard})`,
+            `روزِ ${day} (UTC): ترجمه متوقف و بقیه‌ی بخش‌ها به مدل‌های رایگان منتقل شدند. برای تغییر: پنل → GLOBAL_HARD_AI.`);
+        }
+        return { ok: false, scope: "hard", cap: hard, pct };
+      }
+      return { ok: true, n, cap, pct };
     }
     const r = await env.TR_DB.prepare(
       `INSERT INTO global_daily (day, ai_count, whisper_count) VALUES (?1, ?2, ?3) ` +
@@ -396,10 +409,20 @@ export async function beginAi(request, env, kind, cors, opts = {}) {
       release = s.release;
     }
   }
-  // 👑 VIP: سقفِ سراسریِ AI هم رویش اعمال نمی‌شود (Whisper مستثنا نیست چون سقفِ خودِ Cloudflare دارد)
+  // 👑 VIP هم در شمارنده‌ی سراسری شمرده می‌شود و سقفِ سخت رویش اعمال می‌شود
   // 🆓 درخواستِ degraded (مدلِ رایگان) هزینه‌ای ندارد → از سقفِ سراسریِ هزینه کم نمی‌شود
-  const g = (vip || degraded) && kind !== "whisper" ? { ok: true } : await takeGlobal(env, kind, pro);
-  if (!g.ok) {
+  const g = degraded && kind !== "whisper" ? { ok: true } : await takeGlobal(env, kind, pro || vip);
+  if (!g.ok && g.scope === "hard") {
+    // ترجمه: ۴۲۹ بی‌صدا (اپ با کش/ML Kit ادامه می‌دهد)؛ بقیه: مدل‌های رایگان
+    if (opts.silent === "translate") {
+      await release();
+      return {
+        deny: jsonResp({ error: MSG_UNAVAILABLE, code: "ai_busy" }, 429, cors, { "Retry-After": "3600" }),
+        release: noop,
+      };
+    }
+    degraded = true;
+  } else if (!g.ok) {
     await release();
     return {
       // code=daily_limit تا اپِ فعلی بدونِ تلاشِ دوباره، همان لحظه پیامِ «سقفِ امروز تمام شد» را نشان بدهد
