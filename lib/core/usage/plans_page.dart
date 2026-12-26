@@ -17,6 +17,8 @@ import 'package:flutter/material.dart';
 import '../auth/worker_auth.dart';
 import '../theme/app_theme_colors.dart';
 import '../tts/tts_config.dart';
+import 'market_billing.dart';
+import 'pro_status.dart';
 
 // ═══════════════════════════════════════════════════════════════════
 // مدل‌ها
@@ -524,6 +526,15 @@ class _PlansPageState extends State<PlansPage> {
       final payload = await PlansApi.startPurchase(plan);
       await hook(plan, payload);
       PlansApi.invalidate();
+      if (mounted && ProStatus.isPro) widget.onClose();
+    } on MarketCancelled {
+      // کاربر منصرف شد
+    } on MarketPending {
+      if (mounted) {
+        setState(() => _msg = t.fa
+            ? 'پرداخت ثبت شد؛ فعال‌سازی با باز کردنِ دوباره‌ی اپ انجام می‌شود.'
+            : 'Payment received. It will activate when you reopen the app.');
+      }
     } on PlansEarlyBirdGone {
       await _load(force: true);
       if (mounted) setState(() => _msg = t.priceUpdated);

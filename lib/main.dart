@@ -18,6 +18,7 @@ import 'core/utils/low_ram_stub.dart'
 import 'core/storage/durable_store.dart';
 import 'core/storage/local_storage.dart' show sharedPrefsProvider;
 import 'core/sync/app_restarter.dart';
+import 'core/usage/market_billing.dart';
 import 'core/storage/translation_cache_db.dart';
 import 'core/web/reading_io_stub.dart'
     if (dart.library.html) 'core/web/reading_io_web.dart'
@@ -100,6 +101,7 @@ Future<void> main() async {
       WorkerAuth.listen();
       unawaited(WorkerAuth.ensureFresh());
       PaidContent.startEarlyPrefetch(); // 🚀 پیش‌دانلودِ محتوای پولی از همان لحظه‌ی Pro بودن
+      unawaited(MarketBilling.start()); // 🛒 پرداختِ بازار/مایکت
     }
 
     // نسخه‌ی دائمیِ داده‌های کاربر (IndexedDB روی وب / فایل روی موبایل):
