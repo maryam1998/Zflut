@@ -18,6 +18,7 @@
 // ---------------------------------------------------------------------------
 
 import { featureGate, isPro, isVipEmail } from "./usage.js";
+import { markD1Error } from "./d1_state.js";
 import { cleanDeviceId, deviceActive, deviceMode, legacyAllowed, registerDevice, handleDevicesList, handleLogoutAll, handleLogoutThis, handleRevokeDevice } from "./devices.js";
 
 const enc = new TextEncoder();
@@ -130,7 +131,7 @@ function limitFor(env, bucket) {
 let rateReady = false;
 
 /** true = مجاز. اگر D1 در دسترس نباشد، سهمیه اعمال نمی‌شود (احراز هویت همچنان هست). */
-async function underLimit(env, userId, bucket) {
+async function underLimit(env, userId, bucket, request) {
   if (!env.TR_DB) return true;
   try {
     if (!rateReady) {
@@ -148,6 +149,7 @@ async function underLimit(env, userId, bucket) {
     return !row || row.n <= limitFor(env, bucket);
   } catch (e) {
     console.error("[FAIL-OPEN] rate_limit error — سقفِ کلیِ روزانه بی‌صدا خاموش شد", String(e));
+    markD1Error(request);
     return true;
   }
 }
@@ -213,7 +215,7 @@ export async function authGate(request, env, url, cors) {
   const bucket = bucketOf(url.pathname);
   // 👑 VIP (ایمیلِ داخلِ VIP_EMAILS) هیچ سقفِ روزانه‌ای ندارد؛ Pro سقفِ کلیِ LIMIT_* را دارد
   const vip = isVipEmail(env, p.em);
-  if (!vip && !(await underLimit(env, p.sub, bucket))) {
+  if (!vip && !(await underLimit(env, p.sub, bucket, request))) {
     console.warn(`[LIMIT] daily_limit user=${p.sub} bucket=${bucket}`);
     if (!enforce) { console.log("auth(log): over limit", bucket); return null; }
     return jsonResp({ error: "daily limit reached, try again tomorrow", code: "daily_limit", bucket }, 429, cors);

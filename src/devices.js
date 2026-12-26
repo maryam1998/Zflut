@@ -16,7 +16,7 @@
 //   DEVICE_LIMIT_FREE / DEVICE_LIMIT_PRO = سهمیه (پیش‌فرض ۱)
 // ---------------------------------------------------------------------------
 
-import { isPro } from "./usage.js";
+import { isPro, isAdminEmail } from "./usage.js";
 
 const DAY = 86400000;
 const OTP_MAX_AGE_SEC = 10 * 60;
@@ -149,7 +149,7 @@ export async function registerDevice(env, userId, email, deviceId, info) {
     }
 
     // 🔒 حسابِ Pro: سهمیه پر است → دستگاهِ جدید مسدود (قدیمی‌ها دست نمی‌خورند)
-    if (pro && !replacedSameHw && others.length + 1 > limit) {
+    if (pro && !isAdminEmail(env, email) && !replacedSameHw && others.length + 1 > limit) {
       if (mode === "on") {
         await logEvent(env, userId, deviceId, "blocked_new", `${clean(info && info.type, 20)} active=${others.length}`);
         out.blocked = true;

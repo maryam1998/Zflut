@@ -22,6 +22,8 @@
 // سقفِ روزانه (feature_daily) جداست و کلیدش (user_id, feature, day) است.
 // ---------------------------------------------------------------------------
 
+import { markD1Error } from "./d1_state.js";
+
 /**
  * window = دقیقه. 0 → هر درخواست/شروع یک بار حساب می‌شود.
  * window > 0 → «یک نشست»: تا وقتی بینِ درخواست‌ها کمتر از این فاصله باشد، همان یک بار حساب می‌شود
@@ -127,8 +129,19 @@ export function normEmail(e) {
   return s;
 }
 
+// 🛠️ مدیر = ایمیل‌های زیر + ADMIN_PANEL_EMAILS. مدیر مثلِ VIP بدونِ سقف است (به‌علاوه‌ی سقفِ داستان و دستگاه).
+const BUILTIN_ADMIN_EMAILS = ["maryam.s.sharifiyan@gmail.com"];
+export function isAdminEmail(env, email) {
+  if (!email) return false;
+  return [...BUILTIN_ADMIN_EMAILS, ...String(env.ADMIN_PANEL_EMAILS || "").split(/[,\s;]+/)]
+    .map(normEmail)
+    .filter(Boolean)
+    .includes(normEmail(email));
+}
+
 export function isVipEmail(env, email) {
   if (!email) return false;
+  if (isAdminEmail(env, email)) return true;
   const want = normEmail(email);
   return String(env.VIP_EMAILS || "")
     .split(/[,\s;]+/)
@@ -289,7 +302,7 @@ export async function consume(env, userId, feature, useId, ph = "") {
     return { ok: true, used: r.n, limit, fresh: true };
   } catch (e) {
     console.error("[FAIL-OPEN] consume error — سقفِ کل‌عمر بی‌صدا خاموش شد", String(e));
-    return { ok: true, used: 0, limit };
+    return { ok: true, used: 0, limit, d1Error: true };
   }
 }
 
@@ -359,7 +372,7 @@ export async function consumeDaily(env, userId, feature, useId, ph = "", limitOv
     return { ok: true, used: r.n, limit };
   } catch (e) {
     console.error("[FAIL-OPEN] consumeDaily error — سقفِ روزانه بی‌صدا خاموش شد", String(e));
-    return { ok: true, used: 0, limit };
+    return { ok: true, used: 0, limit, d1Error: true };
   }
 }
 
@@ -383,13 +396,14 @@ function dailyAppliesToPro(env) {
  * پس ترجمه‌های کش‌شده هیچ سهمیه‌ای مصرف نمی‌کنند. برای همه‌ی کاربران (رایگان/Pro/VIP).
  * DAILY_TRANSLATE در wrangler.toml؛ نبود/۰ = بدونِ سقف. null = اجازه، وگرنه Response ۴۲۹.
  */
-export async function aiMissGate(env, userId, cors, email = "") {
+export async function aiMissGate(env, userId, cors, email = "", request = null) {
   // 👑 VIP (ایمیلِ داخلِ VIP_EMAILS): بدونِ سقفِ روزانه‌ی ترجمه
   if (isVipEmail(env, email)) return null;
   // 💎 Pro: سقفِ بالاترِ PRO_DAILY_TRANSLATE (اگر ست باشد)؛ رایگان: DAILY_TRANSLATE
   let override = 0;
   if (await isPro(env, userId, email)) override = proDailyLimitOf(env, "translate");
   const d = await consumeDaily(env, userId, "translate", "", "", override);
+  if (d.d1Error) markD1Error(request);
   if (d.ok) return null;
   console.warn(`[LIMIT] daily_feature_limit user=${userId} feature=translate limit=${d.limit}`);
   return dailyResponse("translate", d.limit, cors);
@@ -413,7 +427,7 @@ function freeSessionSeconds(env) {
 }
 
 /** برای کاربرِ رایگان: true = هنوز در سقفِ زمانیِ جلسه. fresh=true یعنی جلسه‌ی تازه شروع شده. */
-async function sessionTimeOk(env, userId, feature, fresh) {
+async function sessionTimeOk(env, userId, feature, fresh, request) {
   const secs = freeSessionSeconds(env);
   if (!secs || !SESSION_LIMITED.has(feature) || !env.TR_DB) return true;
   try {
@@ -433,6 +447,7 @@ async function sessionTimeOk(env, userId, feature, fresh) {
     return now - row.start_at <= secs * 1000;
   } catch (e) {
     console.error("[FAIL-OPEN] sessionTimeOk error — سقفِ طولِ جلسه خاموش شد", String(e));
+    markD1Error(request);
     return true;
   }
 }
@@ -443,7 +458,7 @@ async function sessionTimeOk(env, userId, feature, fresh) {
  * جلسه‌ی تازه شمارنده را صفر می‌کند. خطای دیتابیس → اجازه (fail-open).
  */
 let callSentTableReady = false;
-async function callSentencesOk(env, userId, fresh) {
+async function callSentencesOk(env, userId, fresh, request) {
   const max = Number(env.FREE_CALL_SENTENCES);
   if (!Number.isFinite(max) || max <= 0 || !env.TR_DB) return true;
   try {
@@ -467,6 +482,7 @@ async function callSentencesOk(env, userId, fresh) {
     return !!r;
   } catch (e) {
     console.error("[FAIL-OPEN] callSentencesOk error", String(e));
+    markD1Error(request);
     return true;
   }
 }
@@ -507,7 +523,7 @@ export async function proCallSentencesGate(env, userId, useId) {
     return { ok: !!r, limit: max };
   } catch (e) {
     console.error("[FAIL-OPEN] proCallSentencesGate error", String(e));
-    return { ok: true, limit: 0 };
+    return { ok: true, limit: 0, d1Error: true };
   }
 }
 
@@ -555,6 +571,7 @@ export async function featureGate(request, env, url, session, cors) {
   // 💬 Pro: سقفِ جمله‌ی ویدیوکال در روز (VIP معاف)
   if (pro && !vip && feature === "videocall") {
     const cg = await proCallSentencesGate(env, session.sub, useId);
+    if (cg.d1Error) markD1Error(request);
     if (!cg.ok) {
       console.warn(`[LIMIT] pro_call_sentences user=${session.sub} limit=${cg.limit}`);
       return dailyResponse(feature, cg.limit, cors);
@@ -567,16 +584,17 @@ export async function featureGate(request, env, url, session, cors) {
   if (!pro && !LIFETIME_EXEMPT.has(feature)) {
     // سقفِ «کل عمر» + سقفِ طولِ جلسه (رایگان)
     const r = await consume(env, session.sub, feature, useId, ph);
+    if (r.d1Error) markD1Error(request);
     if (!r.ok) {
       console.warn(`[LIMIT] free_limit user=${session.sub} feature=${feature} limit=${r.limit} used=${r.used}`);
       return limitResponse(feature, r.limit, cors);
     }
-    if (!(await sessionTimeOk(env, session.sub, feature, r.fresh === true))) {
+    if (!(await sessionTimeOk(env, session.sub, feature, r.fresh === true, request))) {
       console.warn(`[LIMIT] free_session_over user=${session.sub} feature=${feature}`);
       return jsonResp({ error: MSG_FA, code: "free_session_over", feature }, 402, cors);
     }
     // 💬 سقفِ جمله‌ی تماسِ رایگان (retryِ همان درخواست دوباره شمرده نمی‌شود)
-    if (feature === "videocall" && !r.retry && !(await callSentencesOk(env, session.sub, r.fresh === true))) {
+    if (feature === "videocall" && !r.retry && !(await callSentencesOk(env, session.sub, r.fresh === true, request))) {
       console.warn(`[LIMIT] free_call_sentences user=${session.sub}`);
       return jsonResp({ error: MSG_FA, code: "free_session_over", feature }, 402, cors);
     }
@@ -585,6 +603,7 @@ export async function featureGate(request, env, url, session, cors) {
   if (vip) return null;
   if (!pro || dailyAppliesToPro(env)) {
     const d = await consumeDaily(env, session.sub, feature, useId, ph);
+    if (d.d1Error) markD1Error(request);
     if (!d.ok) {
       console.warn(`[LIMIT] daily_feature_limit user=${session.sub} feature=${feature} limit=${d.limit}`);
       return dailyResponse(feature, d.limit, cors);
@@ -594,6 +613,7 @@ export async function featureGate(request, env, url, session, cors) {
     const pl = proDailyLimitOf(env, feature);
     if (pl > 0) {
       const d = await consumeDaily(env, session.sub, feature, useId, ph, pl);
+      if (d.d1Error) markD1Error(request);
       if (!d.ok) {
         console.warn(`[LIMIT] pro_daily_feature_limit user=${session.sub} feature=${feature} limit=${d.limit}`);
         // 🙈 به کاربرِ Pro هرگز «سقف/محدودیت» نگو؛ شبیهِ شلوغیِ موقتِ سرور (۵۰۳) جواب بده

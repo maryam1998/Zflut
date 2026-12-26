@@ -15,13 +15,15 @@
 // Vars اختیاری (wrangler.toml) — ۰ = خاموش:
 //   PRO_MAX_CONCURRENT = "2"      PRO_QUEUE_MAX = "10"      PRO_QUEUE_WAIT_MS = "60000"
 //   GLOBAL_DAILY_AI = "5000"      GLOBAL_DAILY_WHISPER = "3000"
-//   GLOBAL_HARD_AI  = "60000"     سقفِ سختِ AI (پنل → سقف‌ها). بعد از آن مدلِ پولی صدا زده نمی‌شود، حتی برای VIP.
+//   GLOBAL_HARD_AI  = "60000"     سقفِ سختِ AI (پنل → سقف‌ها). بعد از آن مدلِ پولی صدا زده نمی‌شود (جز VIP/مدیر).
 //   (GLOBAL_DAILY_AI فقط هشدار است.)
 //
-// اگر D1 خراب/نبود، هر دو سقف بی‌صدا خاموش می‌شوند (کاربر الکی قفل نشود).
+// D1 خراب: کاربر قفل نمی‌شود، ولی درخواستِ AI فقط به مدل‌های رایگان می‌رود (جز VIP/مدیر).
+// VIP/مدیر سقفِ سخت هم ندارند.
 // ---------------------------------------------------------------------------
 import { verifySessionToken } from "./auth.js";
 import { isPro, isVipEmail, featureOf } from "./usage.js";
+import { hasD1Error, markD1Error } from "./d1_state.js";
 
 const MSG_BUSY = "الان شلوغه، چند لحظه دیگه (try again in 5s)";
 // پیامِ سقفِ per-user عمداً مثلِ خطای موقتِ AI است (نه «سقف/محدودیت»)؛ اپ ۵xx را «AI جواب نمی‌دهد» نشان می‌دهد.
@@ -99,7 +101,7 @@ async function takeUser(env, userId, pro) {
     return { ok: true };
   } catch (e) {
     console.error("[FAIL-OPEN] user daily cap error", String(e));
-    return { ok: true };
+    return { ok: true, d1Error: true };
   }
 }
 
@@ -179,7 +181,7 @@ async function takeCredits(env, userId, pro, cost, feature) {
     return { ok: true, used: r.used };
   } catch (e) {
     console.error("[FAIL-OPEN] credits error", String(e));
-    return { ok: true };
+    return { ok: true, d1Error: true };
   }
 }
 
@@ -262,7 +264,7 @@ async function acquireSlot(env, userId) {
     console.error("[FAIL-OPEN] concurrency limit error — محدودیتِ همزمانی بی‌صدا خاموش شد", String(e));
     await dropTicket();
     await release();
-    return { ok: true, release: noop };
+    return { ok: true, release: noop, d1Error: true };
   }
 }
 
@@ -291,7 +293,7 @@ async function alertEmail(env, subject, text) {
   }
 }
 
-/** {ok, n, cap, pct}. kind = "ai" | "whisper". pro=true → سقفِ کامل. D1 خراب → ok.
+/** {ok, n, cap, pct}. kind = "ai" | "whisper". pro=true → سقفِ کامل. D1 خراب → ok + d1Error.
  *  AI: هرگز بلاک نمی‌کند؛ ۸۰٪ → لاگ، ۱۰۰٪ → لاگ + ایمیل (هرکدام یک‌بار در روز). Whisper: مثل قبل سقفِ سخت. */
 export async function takeGlobal(env, kind, pro = false) {
   const isAi = kind !== "whisper";
@@ -350,8 +352,8 @@ export async function takeGlobal(env, kind, pro = false) {
     }
     return { ok: true, n: r.n, cap, pct: Math.round((r.n / cap) * 100) };
   } catch (e) {
-    console.error("[FAIL-OPEN] global daily cap error — سقفِ سراسری بی‌صدا خاموش شد", String(e));
-    return { ok: true };
+    console.error("[D1-FREE-ONLY] global daily cap error — فقط مدلِ رایگان", String(e));
+    return { ok: true, d1Error: true };
   }
 }
 
@@ -369,6 +371,7 @@ export async function beginAi(request, env, kind, cors, opts = {}) {
   // 👤 سقفِ روزانه‌ی هر کاربر (فقط AI، نه Whisper) — قبل از صف و سقفِ سراسری، تا کاربرِ پرمصرف سهمِ بقیه را نخورد
   if (sess && !vip && kind !== "whisper") {
     const u = await takeUser(env, sess.sub, pro);
+    if (u.d1Error) markD1Error(request);
     if (!u.ok) {
       return {
         deny: jsonResp({ error: MSG_UNAVAILABLE, code: "ai_unavailable" }, 503, cors),
@@ -384,6 +387,7 @@ export async function beginAi(request, env, kind, cors, opts = {}) {
       try { feat = featureOf(request, new URL(request.url)) || "translate"; } catch { feat = "translate"; }
     }
     const c = await takeCredits(env, sess.sub, pro, creditCostOf(env, feat, opts.cost), feat);
+    if (c.d1Error) markD1Error(request);
     if (!c.ok) {
       // ترجمه: اپ با ۴۲۹ بی‌صدا به ML Kit/کش می‌رود
       if (opts.silent === "translate") {
@@ -407,12 +411,19 @@ export async function beginAi(request, env, kind, cors, opts = {}) {
         };
       }
       release = s.release;
+      if (s.d1Error) markD1Error(request);
     }
   }
-  // 👑 VIP هم در شمارنده‌ی سراسری شمرده می‌شود و سقفِ سخت رویش اعمال می‌شود
+  // 🛑 خطای D1 (اینجا یا در authGate/سقف‌های قبلی) → فقط مدلِ رایگان. VIP/مدیر معاف (تشخیصشان به D1 نیاز ندارد).
+  let d1Error = !vip && kind !== "whisper" && (!!env.AI_D1_ERROR || hasD1Error(request));
+  if (d1Error) degraded = true;
+  // 👑 VIP/مدیر هم در شمارنده‌ی سراسری شمرده می‌شوند ولی سقفِ سخت ندارند
   // 🆓 درخواستِ degraded (مدلِ رایگان) هزینه‌ای ندارد → از سقفِ سراسریِ هزینه کم نمی‌شود
   const g = degraded && kind !== "whisper" ? { ok: true } : await takeGlobal(env, kind, pro || vip);
-  if (!g.ok && g.scope === "hard") {
+  if (g.d1Error && !vip && kind !== "whisper") d1Error = degraded = true;
+  if (!g.ok && g.scope === "hard" && vip) {
+    // معاف از سقفِ سخت
+  } else if (!g.ok && g.scope === "hard") {
     // ترجمه: ۴۲۹ بی‌صدا (اپ با کش/ML Kit ادامه می‌دهد)؛ بقیه: مدل‌های رایگان
     if (opts.silent === "translate") {
       await release();
@@ -435,5 +446,5 @@ export async function beginAi(request, env, kind, cors, opts = {}) {
       capped: true,
     };
   }
-  return { deny: null, release, pct: g.pct, pro, degraded };
+  return { deny: null, release, pct: g.pct, pro, degraded, d1Error };
 }

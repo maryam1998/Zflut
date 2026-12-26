@@ -96,7 +96,7 @@ export async function handleWordExample(request, env, ctx, cors, session, helper
       }
     }
     // 🪙 امتیازِ ماهانه تمام شده → بی‌صدا مدل‌های رایگان (مثالِ تازه در استخرِ مشترک هم ذخیره می‌شود؛ مثالِ تک‌جمله‌ای است)
-    const chain = gate.degraded && helpers.getFreeChainFor ? helpers.getFreeChainFor(env, "example") : helpers.getProviderChain(env);
+    const chain = gate.degraded && helpers.getFreeChainFor ? helpers.getFreeChainFor(env, "example", gate.d1Error) : helpers.getProviderChain(env);
     const sec = gate.degraded ? { chain, env } : sectionSetup(env, "EXAMPLE", chain);
     const errors = [];
     try {
@@ -120,7 +120,7 @@ export async function handleWordExample(request, env, ctx, cors, session, helper
       }
     }
     console.error("[AI-FAIL] /api/word-example:", errors.join(" | ").slice(0, 600));
-    return jsonResp({ error: "generation failed", code: "ai_failed" }, 502, cors);
+    return jsonResp({ error: "generation failed", code: "ai_failed" }, gate.d1Error ? 503 : 502, cors);
     } finally {
       await gate.release();
     }

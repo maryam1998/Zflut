@@ -74,7 +74,7 @@ function sectionDefault(e, id) {
 
 const NAMES = [...CHAINS, ...MODELS, ...LIMITS, ...SECTIONS.map(([id]) => "SEC_" + id)];
 
-let cache = { at: 0, db: null, v: {} };
+let cache = { at: 0, db: null, v: {}, err: false };
 const table = (env) => env.TR_DB.prepare("CREATE TABLE IF NOT EXISTS admin_settings (k TEXT PRIMARY KEY, v TEXT NOT NULL)").run();
 
 async function load(env) {
@@ -87,9 +87,15 @@ export async function withAiConfig(env) {
   if (!env.TR_DB) return env;
   if (cache.db !== env.TR_DB || Date.now() - cache.at > 30000) {
     let v = {};
-    try { v = await load(env); } catch { /* جدول هنوز ساخته نشده */ }
-    cache = { at: Date.now(), db: env.TR_DB, v };
+    let err = false;
+    try { v = await load(env); } catch (e) {
+      // «جدول هنوز ساخته نشده» طبیعی است؛ هر خطای دیگر = تنظیماتِ پنل (سقف/زنجیره) معلوم نیست
+      err = !/no such table/i.test(String(e));
+      if (err) console.error("[D1-FREE-ONLY] ai config load error", String(e));
+    }
+    cache = { at: Date.now(), db: env.TR_DB, v, err };
   }
+  if (cache.err) return { ...env, AI_D1_ERROR: "1" };
   return Object.keys(cache.v).length ? { ...env, ...cache.v } : env;
 }
 

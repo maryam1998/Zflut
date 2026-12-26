@@ -7,7 +7,7 @@ import { handleTranscribe } from "./transcribe.js";
 import { handleWordExample } from "./examples.js";
 import { handleCommunity, handleCommunityVersion } from "./community.js";
 import { authGate, handleSession, verifySessionToken, handleDevices, handleDevicesLogoutAll, handleDevicesLogout, handleDevicesRevoke } from "./auth.js";
-import { handleUsage, featureOf, aiMissGate } from "./usage.js";
+import { handleUsage, featureOf, aiMissGate, isAdminEmail, isVipEmail } from "./usage.js";
 import { handleContent } from "./content.js";
 import { handleIap } from "./iap.js";
 import { handlePlans } from "./plans.js";
@@ -276,7 +276,7 @@ export default {
           () => beginAi(request, env, "ai", CORS_HEADERS, { queue: false })));
       } catch (e) {
         if (e && e.gateResponse) return e.gateResponse; // سقفِ سراسریِ روزانه
-        return json({ error: e.message || "subtitle translation failed" }, 502);
+        return json({ error: e.message || "subtitle translation failed" }, e && e.d1Error ? 503 : 502);
       }
     }
 
@@ -348,11 +348,12 @@ export default {
       if (gate.deny) return gate.deny;
       // 📖 سقفِ روزانه‌ی ساختِ داستان (۳ تا در روز برای هر کاربر؛ STORY_DAILY_LIMIT) — فقط X-Feature: story
       let storySlot = null;
+      let storyD1Error = false;
       try {
         if (featureOf(request, url) === "story") {
           const sessS = await verifySessionToken(env, request.headers.get("X-App-Token"));
-          if (sessS) {
-            storySlot = await storyDailyTake(env, String(sessS.sub));
+          if (sessS && !isAdminEmail(env, sessS.em)) {
+            storySlot = await storyDailyTake(env, String(sessS.sub), () => { storyD1Error = !isVipEmail(env, sessS.em); });
             if (storySlot && storySlot.n > storyDailyLimit(env)) {
               return json({ error: "سرور شلوغ است، لطفاً بعداً دوباره امتحان کنید.", code: "busy" }, 503);
             }
@@ -364,10 +365,12 @@ export default {
         // 🪙 امتیازِ ماهانه تمام شده؟ (gate.degraded) → بی‌صدا فقط مدل‌های رایگان؛ بدونِ هیچ پیامی برای کاربر
         const feat = featureOf(request, url);
         // ✍️ پاسخِ ذره‌بین: اول Groq، بعد DeepSeek (MLKit و مترجمِ رایگان در خودِ اپ‌اند)
-        const chain = gate.degraded ? getFreeChainFor(env, feat)
+        const freeOnly = gate.d1Error || storyD1Error; // خطای D1
+        const degraded = gate.degraded || freeOnly;
+        const chain = degraded ? getFreeChainFor(env, feat, freeOnly)
           : body.chain === "reply" ? ["groq", "deepseek"] : getProviderChainFor(env, feat);
         // 🧩 سرویس/مدلِ همین بخش از پنل (کاربرِ بدونِ امتیاز همان مدل‌های رایگان می‌ماند)
-        const sec = gate.degraded ? { chain, env }
+        const sec = degraded ? { chain, env }
           : sectionSetup(env, body.chain === "reply" ? "REPLY" : feat ? feat.toUpperCase() : "GEN_OTHER", chain);
         const errors = [];
         // سقفِ زمانِ هر پرووایدر: یکی که کند/بی‌صدا شد، کلِ درخواست را معطل نکند و
@@ -375,7 +378,7 @@ export default {
         const perProviderMs = Math.min(45000, 4000 + capped * 10);
         // 📄 رفرشِ ترجمه‌ی PDF/SRT: هرگز DeepSeek یا سرویسِ پولی (حتی اگر در پنل نوشته شده باشد)
         const noPaid = body.free_only === true ? sec.chain.filter((p) => !PAID_PROVIDERS.includes(p)) : null;
-        const genChain = !noPaid ? sec.chain : noPaid.length ? noPaid : getFreeChainFor(env, feat);
+        const genChain = !noPaid ? sec.chain : noPaid.length ? noPaid : getFreeChainFor(env, feat, freeOnly);
         for (const provider of genChain) {
           try {
             const raw = await withTimeout(callProvider(provider, prompt, capped, sec.env), perProviderMs, provider);
@@ -385,7 +388,7 @@ export default {
             const bad = badAiOutputReason(text, prompt);
             if (bad) throw new Error(`unusable output (${bad})`);
             // خروجیِ مدلِ رایگان در کشِ مشترکِ همه‌ی کاربرها نوشته نمی‌شود (کیفیتِ کمتر نباید به بقیه برسد)
-            if (cacheKey && !gate.degraded) ctx.waitUntil(genCachePut(env, cacheKey, text, provider));
+            if (cacheKey && !degraded) ctx.waitUntil(genCachePut(env, cacheKey, text, provider));
             ctx.waitUntil(recordUsage(env, request, { feature: "other", provider, cached: false, prompt, text, ms: Date.now() - genT0 }));
             if (storySlot) storySlot.done = true; // ساخت موفق بود؛ از سقفِ روزانه کم نمی‌شود
             return json({ text, provider });
@@ -395,7 +398,7 @@ export default {
         }
         console.error("[AI-FAIL] /api/generate همه‌ی پرووایدرها خطا دادند:", errors.join(" | ").slice(0, 900));
         ctx.waitUntil(recordUsage(env, request, { feature: "other", provider: "all_failed", cached: false, prompt, ok: false, ms: Date.now() - genT0 }));
-        return json({ error: errors.join(" | ") }, 502);
+        return json({ error: errors.join(" | ") }, freeOnly ? 503 : 502);
       } finally {
         // ساخت ناموفق/ردشده → سهمیه‌ی روزانه برمی‌گردد
         if (storySlot && !storySlot.done) await storyDailyRelease(env, storySlot);
@@ -430,7 +433,7 @@ function buildExamplePrompt({ word, lang, meaning, nativeLabel, used }) {
 // اگر TR_DB نباشد یا خطا بدهد، سقف اعمال نمی‌شود (کاربر را بی‌دلیل بلاک نمی‌کند).
 const storyDailyLimit = (env) => Math.max(1, Number(env.STORY_DAILY_LIMIT || 3));
 let _storyDailyReady = null;
-async function storyDailyTake(env, user) {
+async function storyDailyTake(env, user, onError) {
   if (!env.TR_DB) return null;
   try {
     if (!_storyDailyReady) {
@@ -447,6 +450,7 @@ async function storyDailyTake(env, user) {
     return { user, day, n: (r && r.n) | 0, done: false };
   } catch (e) {
     console.error("[story-daily]", e && e.message);
+    if (onError) onError();
     return null;
   }
 }
@@ -460,7 +464,7 @@ async function storyDailyRelease(env, slot) {
 async function missGate(request, env) {
   if (String(env.AUTH_MODE || "on").toLowerCase() !== "on") return null;
   const sess = await verifySessionToken(env, request.headers.get("X-App-Token"));
-  return sess ? aiMissGate(env, sess.sub, CORS_HEADERS, sess.em) : null;
+  return sess ? aiMissGate(env, sess.sub, CORS_HEADERS, sess.em, request) : null;
 }
 
 // --- /api/translate-text -----------------------------------------------------
@@ -536,7 +540,7 @@ async function handleTranslateText(request, env, ctx) {
     if (cur && !(await rejectBudget(env, cacheKey))) {
       return json({ text: cur, provider: "cache", cached: true, confirmed: true, ...(await romanField(env, target, native, cur)) });
     }
-    const { resp } = await translateLeader(request, env, ctx, { text, target, source, cacheKey, draft: "", native, level, context, nextLine, reject: cur ? reject : "" });
+    const { resp } = await translateLeader(request, env, ctx, { text, target, source, cacheKey, draft: "", native, level, context, nextLine, reject: cur ? reject : "", section: body?.section });
     return resp;
   }
   const hit = await genCacheGet(env, cacheKey);
@@ -574,7 +578,7 @@ async function handleTranslateText(request, env, ctx) {
       }
       // رهبر شکست خورد/دیر کرد → خودمان امتحان می‌کنیم (بدونِ قفل؛ fail-open)
     }
-    const { resp, result } = await translateLeader(request, env, ctx, { text, target, source, cacheKey, draft, native, level, context, nextLine });
+    const { resp, result } = await translateLeader(request, env, ctx, { text, target, source, cacheKey, draft, native, level, context, nextLine, section: body?.section });
     if (result) settle(result); else fail(new Error("leader-failed"));
     return resp;
   } catch (e) {
@@ -586,7 +590,7 @@ async function handleTranslateText(request, env, ctx) {
   }
 }
 
-async function translateLeader(request, env, ctx, { text, target, source, cacheKey, draft = "", native = "", level = "", context = "", nextLine = "", reject = "" }) {
+async function translateLeader(request, env, ctx, { text, target, source, cacheKey, draft = "", native = "", level = "", context = "", nextLine = "", reject = "", section = "" }) {
   const none = (resp) => ({ resp, result: null });
 
   // 🌐 فقط ترجمه‌ی کش‌نشده (واقعاً AI) از سقفِ روزانه‌ی DAILY_TRANSLATE مصرف می‌کند
@@ -629,9 +633,11 @@ async function translateLeader(request, env, ctx, { text, target, source, cacheK
     : Math.min(Math.max(Math.floor(text.length / 2) + 96, 128), 600);
   // 🧠 ترجمه با مدل‌های قوی‌تر (فقط وقتی AI_PROVIDER_TRANSLATE / *_MODEL_TRANSLATE ست شده)؛ نتیجه در D1 برای همه می‌ماند
   const setup = translateSetup(env);
-  const sec = sectionSetup(env, body?.section === "lessons" ? "TR_LESSONS" : "TR_TEXT", setup.chain, setup.env);
-  const { chain: trChain, env: trEnv } = sec;
-  const strong = setup.strong || sec.custom;
+  const sec = sectionSetup(env, section === "lessons" ? "TR_LESSONS" : "TR_TEXT", setup.chain, setup.env);
+  // 🛑 خطای D1 → فقط زنجیره‌ی رایگان (بدونِ بازبینی و بدونِ نوشتن در کشِ مشترک)
+  const freeOnly = !!capGate.d1Error;
+  const { chain: trChain, env: trEnv } = freeOnly ? { chain: getFreeChainFor(env, "translate", true), env } : sec;
+  const strong = !freeOnly && (setup.strong || sec.custom);
   const perProviderMs = Math.min(30000, (strong ? 12000 : 4000) + maxTokens * 10);
   // ⏱️ سقفِ کلِ زمانِ زنجیره (به‌جای جمعِ تایم‌اوتِ همه‌ی پرووایدرها) — زیرِ بارِ زیاد درخواست بی‌نهایت معلق نمی‌ماند
   const budgetMs = numVar(env, "TR_TOTAL_BUDGET_MS", 22000);
@@ -666,7 +672,7 @@ async function translateLeader(request, env, ctx, { text, target, source, cacheK
       //   • وقتی مصرفِ سراسری ≥ REVIEW_OFF_PCT (پیش‌فرض ۷۰٪) خاموش است (افتِ تدریجی؛ اول بازبینی قطع می‌شود)
       //   • بودجه‌ی زمانیِ محدود (TR_REVIEW_TIMEOUT_MS)؛ هر خطا/تایم‌اوت/خروجیِ مشکوک = همان ترجمه‌ی اول
       const loadHigh = typeof capGate.pct === "number" && capGate.pct >= numVar(env, "REVIEW_OFF_PCT", 70);
-      if (String(env.TR_REVIEW || "") === "1" && !loadHigh && !draft) { // با draft خودِ DeepSeek بازبین است؛ بازبینیِ دوم لازم نیست
+      if (String(env.TR_REVIEW || "") === "1" && !freeOnly && !loadHigh && !draft) { // با draft خودِ DeepSeek بازبین است؛ بازبینیِ دوم لازم نیست
         const rleft = deadline - Date.now();
         if (rleft > 1500) {
           const reviewed = await trReviewFree(env, text, out, label, target, maxTokens, rleft, level, context);
@@ -674,8 +680,8 @@ async function translateLeader(request, env, ctx, { text, target, source, cacheK
           out = reviewed;
         }
       }
-      await genCachePut(env, cacheKey, out, provider); // 🤝 قبل از آزادشدنِ اجاره‌ی D1 باید نوشته شده باشد
-      if (roman) await genCachePut(env, await trRomanKey(target, out), roman, provider);
+      if (!freeOnly) await genCachePut(env, cacheKey, out, provider); // 🤝 قبل از آزادشدنِ اجاره‌ی D1 باید نوشته شده باشد
+      if (roman && !freeOnly) await genCachePut(env, await trRomanKey(target, out), roman, provider);
       ctx.waitUntil(recordUsage(env, request, { feature: "translate", provider, cached: false, prompt, text: out }));
       return {
         resp: json({ text: out, provider, ...(roman && showRoman(env, target, native) ? { roman } : {}) }),
@@ -687,7 +693,7 @@ async function translateLeader(request, env, ctx, { text, target, source, cacheK
     }
   }
   console.error("[AI-FAIL] /api/translate-text همه‌ی پرووایدرها خطا دادند:", errors.join(" | ").slice(0, 900));
-  return none(json({ error: errors.join(" | ") }, 502));
+  return none(json({ error: errors.join(" | ") }, freeOnly ? 503 : 502));
 }
 
 // 📦 /api/translate-batch ------------------------------------------------------
@@ -834,10 +840,12 @@ async function handleTranslateBatch(request, env, ctx) {
   const setup = translateSetup(env);
   const fileJob = body?.free_only === true;
   const sec = sectionSetup(env, fileJob ? "TR_FILE" : body?.section === "lessons" ? "TR_LESSONS" : "TR_BATCH", setup.chain, setup.env);
-  const trEnv = sec.env;
-  const strong = setup.strong || sec.custom;
+  const freeOnly = !!capGate.d1Error; // 🛑 خطای D1 → فقط رایگان
+  const trEnv = freeOnly ? env : sec.env;
+  const strong = !freeOnly && (setup.strong || sec.custom);
   // 📄 PDF و SRT (free_only): حجمِ زیاد → DeepSeek و پرووایدرهای پولی هرگز
-  const trChain = fileJob ? sec.chain.filter((p) => !PAID_PROVIDERS.includes(p)) : sec.chain;
+  const trChain = freeOnly ? getFreeChainFor(env, "translate", true)
+    : fileJob ? sec.chain.filter((p) => !PAID_PROVIDERS.includes(p)) : sec.chain;
   const perProviderMs = Math.min(30000, 8000 + maxTokens * 8);
   const deadline = Date.now() + numVar(env, "TB_TOTAL_BUDGET_MS", Math.max(22000, numVar(env, "TR_TOTAL_BUDGET_MS", 22000)));
   const errors = [];
@@ -865,7 +873,7 @@ async function handleTranslateBatch(request, env, ctx) {
       // 🔎 بازبینیِ دسته‌ایِ رایگان (بارِ بالا = خاموش)
       const loadHigh = typeof capGate.pct === "number" && capGate.pct >= numVar(env, "REVIEW_OFF_PCT", 70);
       const rleft = deadline - Date.now();
-      if (String(env.TR_REVIEW || "") === "1" && !loadHigh && rleft > 1500) {
+      if (String(env.TR_REVIEW || "") === "1" && !freeOnly && !loadHigh && rleft > 1500) {
         const okIdx = outs.map((o, n) => (o ? n : -1)).filter((n) => n >= 0);
         const revised = await trReviewBatchFree(env, okIdx.map((n) => ({ src: texts[miss[n]], out: outs[n], level: levels[miss[n]] })), label, target, maxTokens, rleft, fileJob);
         okIdx.forEach((n, k) => {
@@ -878,10 +886,10 @@ async function handleTranslateBatch(request, env, ctx) {
       miss.forEach((idx, n) => {
         if (!outs[n]) return;
         results[idx] = outs[n];
-        puts.push(genCachePut(env, keys[idx], outs[n], provider));
+        if (!freeOnly) puts.push(genCachePut(env, keys[idx], outs[n], provider));
         if (romAI[n]) {
           knownRoman.set(idx, romAI[n]);
-          puts.push(trRomanKey(target, outs[n]).then((k) => genCachePut(env, k, romAI[n], provider)));
+          if (!freeOnly) puts.push(trRomanKey(target, outs[n]).then((k) => genCachePut(env, k, romAI[n], provider)));
         }
       });
       await Promise.all(puts); // 🤝 قبل از آزادشدنِ اجاره‌ها در کش نوشته شود
@@ -895,7 +903,7 @@ async function handleTranslateBatch(request, env, ctx) {
     }
   }
   console.error("[AI-FAIL] /api/translate-batch همه‌ی پرووایدرها خطا دادند:", errors.join(" | ").slice(0, 900));
-  return json({ error: errors.join(" | ") }, 502);
+  return json({ error: errors.join(" | ") }, freeOnly ? 503 : 502);
   } finally {
     await trLeaseRelease(env, lease);
   }
@@ -1619,6 +1627,7 @@ async function translateSubtitleChunk(body, env, ctx, gateFn) {
 
   // ⚖️ کش جواب نداشت و واقعاً به AI می‌رود → سقفِ سراسریِ روزانه
   let degraded = false;
+  let d1Error = false;
   if (gateFn) {
     const g = await gateFn();
     if (g && g.deny) {
@@ -1626,17 +1635,18 @@ async function translateSubtitleChunk(body, env, ctx, gateFn) {
       err.gateResponse = g.deny;
       throw err;
     }
+    d1Error = !!(g && g.d1Error);
     degraded = !!(g && g.degraded); // 🪙 امتیازِ ماهانه تمام شده → فقط مدل‌های رایگان (بی‌صدا)
   }
 
   // ⚡ به‌جای امتحانِ ترتیبیِ ~۲۰ پرووایدر (هر خرابی = چند ثانیه تأخیر)، «hedged»: اولی شروع می‌شود؛
   // اگر خطا داد، فوراً بعدی؛ اگر تا hedgeMs جواب نداد، بعدی هم‌زمان (حداکثر ۳ تا هم‌زمان). اولین جوابِ معتبر برنده است.
-  const sec = degraded ? { chain: getFreeChainFor(env, "ytsub"), env } : sectionSetup(env, "SUB", getProviderChain(env));
+  const sec = degraded ? { chain: getFreeChainFor(env, "ytsub", d1Error), env } : sectionSetup(env, "SUB", getProviderChain(env));
   const { provider, value: arr } = await hedgedProviders(sec.chain, prompt, maxTokens, sec.env, (raw) => {
     const a = parseJsonStringArray(raw);
     if (!a || a.length !== subs.length) throw new Error(`bad shape (${a ? a.length : "no array"} vs ${subs.length})`);
     return a;
-  });
+  }).catch((e) => { e.d1Error = d1Error; throw e; });
 
   if (d1Key && !degraded) {
     const d1put = genCachePut(env, d1Key, JSON.stringify(arr), provider);
@@ -2179,10 +2189,12 @@ function getProviderChainFor(env, feature) {
 // عمداً فقط پرووایدرهای رایگان؛ deepseek/gemini/openai/... هرگز در این زنجیره نیستند.
 const FREE_DEFAULT = "groq,cerebras,llm7,kilocode,ovhcloud,cloudflareai";
 const FREE_DEFAULT_CALL = "cerebras,groq,llm7,kilocode,ovhcloud,cloudflareai";
-function getFreeChainFor(env, feature) {
+// freeOnly (خطای D1): حتی اگر در تنظیمات سرویسِ پولی نوشته شده باشد، حذف می‌شود.
+function getFreeChainFor(env, feature, freeOnly = false) {
   const raw = (feature === "videocall" ? env.AI_PROVIDER_FREE_CALL : "") || env.AI_PROVIDER_FREE ||
     (feature === "videocall" ? FREE_DEFAULT_CALL : FREE_DEFAULT);
-  const chain = String(raw).toLowerCase().split(",").map((p) => p.trim()).filter((p) => VALID_PROVIDERS.includes(p));
+  const chain = String(raw).toLowerCase().split(",").map((p) => p.trim())
+    .filter((p) => VALID_PROVIDERS.includes(p) && !(freeOnly && PAID_PROVIDERS.includes(p)));
   return chain.length ? chain : FREE_DEFAULT.split(",");
 }
 
