@@ -1,0 +1,11 @@
+{
+ "checked": "2026-12-26",
+ "domain": "all-in-one.ir",
+ "api_host": "api.all-in-one.ir",
+ "services": {
+  "cf_paid": {"name": "Cloudflare Workers Paid", "link": "https://dash.cloudflare.com", "info": "https://developers.cloudflare.com/workers/platform/pricing/", "usd_month": 5},
+  "supabase_pro": {"name": "Supabase Pro", "link": "https://supabase.com/dashboard", "info": "https://supabase.com/pricing", "usd_month": 25},
+  "liara_vps": {"name": "لیارا، سرور مجازی ۲ گیگ", "link": "https://liara.ir/products/linux-server/", "info": "https://liara.ir/pricing", "toman_month": 1475000},
+  "deepseek": {"name": "شارژ DeepSeek", "link": "https://platform.deepseek.com", "info": "https://api-docs.deepseek.com/quick_start/pricing", "usd_once": 5}
+ }
+}
