@@ -14,7 +14,7 @@ const { handleAdmin } = await import("../../src/admin_api.js");
 const db = new DatabaseSync(":memory:");
 const stmt = (sql, a = []) => ({ bind: (...x) => stmt(sql, x), first: async () => db.prepare(sql).get(...a) ?? null,
   all: async () => ({ results: db.prepare(sql).all(...a) }), run: async () => db.prepare(sql).run(...a) });
-const OWNER = "maryam.s.sharifiyan@gmail.com", OTHER = "other@example.com";
+const OWNER = "owner@example.com", OTHER = "other@example.com";
 const env = { TR_DB: { prepare: (s) => stmt(s), batch: async (l) => { for (const s of l) await s.run(); } },
   SESSION_SECRET: "test", SUPABASE_URL: "https://supa.test", SUPABASE_ANON_KEY: "anon",
   ADMIN_PANEL_EMAILS: OWNER + "," + OTHER, MYKET_ACCESS_TOKEN: "secret-value" };

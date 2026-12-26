@@ -129,11 +129,11 @@ export function normEmail(e) {
   return s;
 }
 
-// 🛠️ مدیر = ایمیل‌های زیر + ADMIN_PANEL_EMAILS. مدیر مثلِ VIP بدونِ سقف است (به‌علاوه‌ی سقفِ داستان و دستگاه).
-const BUILTIN_ADMIN_EMAILS = ["maryam.s.sharifiyan@gmail.com"];
+// 🛠️ مدیر = ایمیل‌های Secretِ ADMIN_PANEL_EMAILS. مدیر مثلِ VIP بدونِ سقف است (به‌علاوه‌ی سقفِ داستان و دستگاه).
 export function isAdminEmail(env, email) {
   if (!email) return false;
-  return [...BUILTIN_ADMIN_EMAILS, ...String(env.ADMIN_PANEL_EMAILS || "").split(/[,\s;]+/)]
+  return String(env.ADMIN_PANEL_EMAILS || "")
+    .split(/[,\s;]+/)
     .map(normEmail)
     .filter(Boolean)
     .includes(normEmail(email));

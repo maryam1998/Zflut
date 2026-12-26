@@ -18,7 +18,7 @@
 // kind: story | grammar | youtube | text
 //   • story  : خودکار پس از ساخت با AI (نمره ≥ ۷)
 //   • grammar: دکمه‌ی اشتراک روی کارتِ نکته‌ی گرامر (همه‌ی کاربران؛ سطح و دسته را خودِ کاربر انتخاب می‌کند)
-//   • youtube: فقط مدیرِ برنامه (COMMUNITY_VIDEO_EMAIL، پیش‌فرض maryam.s.sharifiyan@gmail.com) — نام/مشخصاتِ او هرگز نمایش داده نمی‌شود
+//   • youtube: فقط مدیرِ برنامه (ADMIN_PANEL_EMAILS / VIP_EMAILS، یا COMMUNITY_VIDEO_EMAIL) — نام/مشخصاتِ او هرگز نمایش داده نمی‌شود
 //   • text   : قدیمی؛ فقط خوانده می‌شود
 // GET /api/community/caps → { video:boolean }  (آیا این کاربر می‌تواند ویدیو به اشتراک بگذارد؟)
 // list: ?kind=&lang=&langs=en,es&level=A1,A2&category=&q=&sort=popular|new|saved&offset=&limit=(پیش‌فرض ۱۵)&exclude_mine=1
@@ -47,7 +47,6 @@ const AUDIENCES = ["all", "free", "pro", "admin"]; // admin = فقط مدیر
 const KINDS = new Set(["story", "grammar", "youtube", "text"]);
 // فقط این نوع‌ها را می‌شود منتشر کرد (ویدیو/متن دیگر قابلِ اشتراک نیستند؛ قدیمی‌ها در D1 می‌مانند)
 const PUBLISH_KINDS = new Set(["story", "grammar", "youtube", "text"]); // 🎬 ویدیو و 📝 متن فقط توسطِ مدیر (canShareVideo)
-const DEFAULT_VIDEO_EMAIL = "maryam.s.sharifiyan@gmail.com"; // تنها کسی که می‌تواند ویدیو به اشتراک بگذارد (COMMUNITY_VIDEO_EMAIL)
 const DEFAULT_DAILY_GRAMMAR = 10;    // سقفِ گرامرِ جدید در ۲۴ ساعت برای هر کاربر (COMMUNITY_DAILY_GRAMMAR)
 const MAX_GRAMMAR_BODY = 60000;
 const LEVELS = new Set(["A1", "A2", "B1", "B2", "C1", "C2"]);
@@ -308,9 +307,8 @@ function validYoutube(u) {
 /** فقط مدیرِ برنامه (ایمیلِ تأییدشده‌ی داخلِ نشست) می‌تواند ویدیو به اشتراک بگذارد. */
 function canShareVideo(env, sess) {
   if (isVipEmail(env, sess.em)) return true; // 👑 VIP = مدیر
-  // ایمیلِ پیش‌فرضِ مدیر همیشه مجاز است؛ COMMUNITY_VIDEO_EMAIL (اختیاری، چند ایمیل با ویرگول) فقط اضافه می‌کند
-  // و دیگر جایگزینِ پیش‌فرض نمی‌شود (قبلاً یک مقدارِ اشتباه در Cloudflare دکمه را برای همه پنهان می‌کرد).
-  const allowed = new Set([DEFAULT_VIDEO_EMAIL.toLowerCase()]);
+  // COMMUNITY_VIDEO_EMAIL (اختیاری، چند ایمیل با ویرگول) علاوه بر مدیر/VIP
+  const allowed = new Set();
   for (const e of String(env.COMMUNITY_VIDEO_EMAIL || "").split(/[,;\s]+/)) {
     const v = e.trim().toLowerCase();
     if (v) allowed.add(v);
@@ -464,10 +462,8 @@ function randomPenName() {
 
 /** 👑 فقط و فقط ایمیلِ مدیر (COMMUNITY_VIDEO_EMAIL اینجا اثری ندارد): سنجاق در «جدیدترین/محبوب‌ترین» و مخفی‌کردن از صفحه‌ی اشتراک. */
 function isAdmin(env, sess) {
-  // 👑 ایمیل‌های VIP (VIP_EMAILS در تنظیماتِ Worker) مدیرِ کامل‌اند؛ ایمیلِ پیش‌فرض هم برای جلوگیری از قفل‌شدن می‌ماند.
-  if (isVipEmail(env, sess.em)) return true;
-  const em = String(sess.em || "").trim().toLowerCase();
-  return !!em && em === DEFAULT_VIDEO_EMAIL.toLowerCase();
+  // 👑 ایمیل‌های VIP_EMAILS و ADMIN_PANEL_EMAILS مدیرِ کامل‌اند.
+  return isVipEmail(env, sess.em);
 }
 
 export async function handleCommunity(request, env, url, cors) {

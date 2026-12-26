@@ -3,8 +3,12 @@
 // از Secretها فقط «ست شده یا نه» بررسی می‌شود؛ مقدارشان هرگز برگردانده نمی‌شود.
 import { audit } from "./admin_auth.js";
 
-const MARKETS_ADMIN = "maryam.s.sharifiyan@gmail.com";
-export const canManageMarkets = (email) => String(email || "").trim().toLowerCase() === MARKETS_ADMIN;
+// مالکِ مارکت‌ها = «اولین» ایمیلِ Secretِ ADMIN_PANEL_EMAILS (اگر ست نبود: اولین ایمیلِ VIP_EMAILS).
+export const canManageMarkets = (env, email) => {
+  const first = (v) => String(v || "").split(/[,\s;]+/).filter(Boolean)[0] || "";
+  const owner = (first(env.ADMIN_PANEL_EMAILS) || first(env.VIP_EMAILS)).toLowerCase();
+  return !!owner && String(email || "").trim().toLowerCase() === owner;
+};
 
 const MARKETS = {
   bazaar: { panel: "https://pishkhan.cafebazaar.ir/", hosts: ["cafebazaar.ir"],

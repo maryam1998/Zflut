@@ -469,7 +469,7 @@ export async function handleAdminApi(request, env, url) {
   if (!admin) return jr({ error: "unauthorized" }, 401);
   if (!env.TR_DB) return jr({ error: "D1 not configured" }, 500);
   if (path === "markets" || path === "store") {
-    if (!canManageMarkets(admin.email)) return jr({ error: "forbidden" }, 403);
+    if (!canManageMarkets(env, admin.email)) return jr({ error: "forbidden" }, 403);
     if (request.method !== "GET" && request.method !== "POST") return jr({ error: "method_not_allowed" }, 405);
     try {
       const d = path === "store"
@@ -508,7 +508,7 @@ export async function handleAdminApi(request, env, url) {
   if (request.method !== "GET") return jr({ error: "method_not_allowed" }, 405);
 
   try {
-    if (path === "me") return jr({ email: admin.email, users_api: !!env.SUPABASE_SERVICE_KEY, markets: canManageMarkets(admin.email) });
+    if (path === "me") return jr({ email: admin.email, users_api: !!env.SUPABASE_SERVICE_KEY, markets: canManageMarkets(env, admin.email) });
     if (path === "ai-config") return jr(await aiConfigReport(env));
     if (path === "cf-usage") return jr(await cfUsageReport(env, url.searchParams.get("refresh") === "1"));
     if (path === "images") return jr(await imageReport(env, url.searchParams.get("refresh") === "1"));
