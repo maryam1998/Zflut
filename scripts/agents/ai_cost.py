@@ -140,6 +140,7 @@ def collect(now):
           "SUM(cost_micro) cost FROM ai_rollup WHERE day >= ?1 GROUP BY day, feature, provider, cached, ok", [since(29)])
     query("glob", "SELECT day, ai_count, whisper_count FROM global_daily WHERE day >= ?1 ORDER BY day", [since(6)])
     query("settings", "SELECT k, v FROM admin_settings WHERE k LIKE 'ai:%'")
+    query("fx", "SELECT v FROM admin_settings WHERE k = 'usd_toman'")  # نرخ ذخیره‌شده در پنل
     return data
 
 
@@ -493,8 +494,8 @@ def md_cell(v, rate):
 
 
 def to_markdown(blocks, rate):
-    out = [f"نرخ دلار: **{rate:,} تومان** (وارد شده توسط تو)" if rate else
-           "نرخ دلار وارد نشده: Actions ← Agent - AI cost ← Run workflow ← کادر «قیمت دلار به تومان»."]
+    out = [f"نرخ دلار: **{rate:,} تومان**" if rate else
+           "نرخ دلار وارد نشده: پنل مدیریت ← کادر «نرخ دلار» را پر کن و ذخیره بزن."]
     if os.environ.get("REPO_PRIVATE") == "false":
         out.append("\n> ⚠️ این ریپو عمومی است و این گزارش برای همه قابل دیدن است.")
     for b in blocks:
@@ -555,6 +556,12 @@ def main():
     if old.returncode and not rate:
         print("::warning::گزارش قبلی خوانده نشد؛ نرخ دلار قبلی در دسترس نیست")
     data = collect(now)
+    # اولویت: عدد همین اجرا ← نرخ پنل مدیریت ← عدد گزارش قبلی
+    if not parse_rate(os.environ.get("USD_TOMAN")) and data.get("fx"):
+        try:
+            rate = int(float(data["fx"][0]["v"])) or rate
+        except (KeyError, TypeError, ValueError):
+            pass
     prev = re.search(r"<!--ds:(\{[^}]*\})-->", old.stdout)
     try:
         prev = json.loads(prev.group(1)) if prev else None

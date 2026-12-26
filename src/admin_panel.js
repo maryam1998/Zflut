@@ -68,6 +68,31 @@ svg text{fill:var(--mut);font-size:10px}
 .ad{margin-bottom:12px}.ad h3 .pill{font-weight:500}.ad p{margin:6px 0;overflow-wrap:anywhere}.ad .mut{color:var(--mut);font-size:13px}.ad input[type=checkbox]{width:auto}.ad.wide{max-width:560px}.mk a.btn{display:inline-block;text-decoration:none}.mk p{overflow-wrap:anywhere}
 .mk img{max-width:100%;max-height:220px;display:block;border-radius:8px;margin:6px 0}.mk textarea{width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:10px;padding:10px}
 .adsep{margin-top:24px}
+/* کادرهای رنگی: هر کادر رنگ خودش را دارد */
+#view .card{--k:#0f766e;border:1px solid var(--line);border-top:4px solid var(--k);box-shadow:0 2px 8px rgba(0,0,0,.07)}
+#view .card:nth-of-type(6n+2){--k:#2563eb}#view .card:nth-of-type(6n+3){--k:#7c3aed}#view .card:nth-of-type(6n+4){--k:#be185d}#view .card:nth-of-type(6n+5){--k:#c2410c}#view .card:nth-of-type(6n){--k:#15803d}
+#view .card h3{margin:-12px -14px 12px;padding:10px 14px;background:var(--k);color:#fff;border-radius:10px 10px 0 0}
+#view .card h3 .pill{background:#fff;color:#1d2b28}
+#view .card th{color:var(--ink);background:rgba(127,127,127,.12);border-bottom:2px solid var(--k)}
+#view .card tr:nth-child(odd) td{background:rgba(127,127,127,.06)}
+#view .stat{background-image:linear-gradient(var(--k),var(--k));background-repeat:no-repeat;background-size:6px 100%;background-position:right}
+#view .stat b{color:var(--k)}
+@media (prefers-color-scheme:dark){#view .stat b{color:var(--ink)}}
+.pos{color:var(--ok);font-weight:700}.neg{color:var(--bad);font-weight:700}
+/* کادر نرخ دلار */
+.fx{background:linear-gradient(135deg,#1f4a43,#2563eb);color:#fff;border-radius:14px;padding:12px 14px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px 24px;box-shadow:0 3px 12px rgba(0,0,0,.18)}
+.fx div{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.fx label{color:#fff;margin:0;font-weight:700}
+.fx input{width:9em;background:#fff;color:#1d2b28;border:0;direction:ltr;text-align:center;font-weight:700}
+.fx output{font-weight:700;font-size:16px}
+.fx small{flex-basis:100%;opacity:.9}
+.tm{display:inline-block;margin-inline-start:6px;padding:0 7px;border-radius:999px;background:rgba(199,154,44,.22);border:1px solid var(--acc);color:var(--ink);font-size:12px;font-weight:700;direction:rtl;white-space:nowrap}
+.tm:empty{display:none}
+td .tm{display:block;width:max-content;margin:3px 0 0}
+#view>.card{margin-bottom:12px}
+.hb .v{width:auto;min-width:92px}
+.hb .t svg{display:block;width:100%;height:100%}
+.legend svg{width:10px;height:10px;margin-left:5px}
 </style>
 </head>
 <body>
@@ -111,6 +136,11 @@ svg text{fill:var(--mut);font-size:10px}
   </nav>
   <main>
     <div class="top"><div><button class="btn sec sm menu" id="mb">☰ منو</button> <h1 id="title" style="display:inline"></h1></div></div>
+    <div class="fx hide" id="fx">
+      <div><label for="fx_rate">💵 نرخ دلار (تومان)</label><input id="fx_rate" inputmode="numeric" placeholder="مثلاً 288700"><button class="btn sm" id="fx_save">ذخیره</button></div>
+      <div><label for="fx_usd">تبدیل مبلغ ($)</label><input id="fx_usd" inputmode="decimal" placeholder="0.05"><output id="fx_out">—</output></div>
+      <small id="fx_msg">با نوشتن نرخ، مبلغ‌های دلاری پنل به تومان هم نشان داده می‌شوند.</small>
+    </div>
     <div class="bar" id="rbar"></div>
     <div id="view"></div>
   </main>
@@ -152,7 +182,7 @@ function api(path,params){
 function hbars(items,fmt){
   if(!items.length)return '<div class="empty">داده‌ای نیست</div>';
   var mx=Math.max.apply(null,items.map(function(i){return i.v}))||1;
-  return items.map(function(i,ix){return '<div class="hb"><div class="l" title="'+esc(i.l)+'">'+esc(i.l)+'</div><div class="t"><i style="width:'+Math.max(2,i.v*100/mx)+'%;background:'+COLORS[ix%8]+'"></i></div><div class="v">'+esc(fmt?fmt(i):n(i.v))+'</div></div>'}).join("");
+  return items.map(function(i,ix){return '<div class="hb"><div class="l" title="'+esc(i.l)+'">'+esc(i.l)+'</div><div class="t"><svg viewBox="0 0 100 10" preserveAspectRatio="none"><rect x="'+(100-Math.max(2,i.v*100/mx))+'" width="'+Math.max(2,i.v*100/mx)+'" height="10" fill="'+COLORS[ix%8]+'"/></svg></div><div class="v">'+esc(fmt?fmt(i):n(i.v))+'</div></div>'}).join("");
 }
 function pie(items){
   var tot=items.reduce(function(s,i){return s+i.v},0);
@@ -164,7 +194,7 @@ function pie(items){
     var b=a+f*2*Math.PI,x1=Math.cos(a),y1=Math.sin(a),x2=Math.cos(b),y2=Math.sin(b);
     out+='<path d="M0 0L'+x1+' '+y1+'A1 1 0 '+(f>0.5?1:0)+' 1 '+x2+' '+y2+'Z" fill="'+COLORS[ix%8]+'"></path>';a=b;
   });
-  out+='</svg><div class="legend">'+items.map(function(i,ix){return '<span><i style="background:'+COLORS[ix%8]+'"></i>'+esc(i.l)+' ('+(i.v*100/tot).toFixed(1)+'٪)</span>'}).join("")+'</div>';
+  out+='</svg><div class="legend">'+items.map(function(i,ix){return '<span><svg viewBox="0 0 1 1"><rect width="1" height="1" fill="'+COLORS[ix%8]+'"/></svg>'+esc(i.l)+' ('+(i.v*100/tot).toFixed(1)+'٪)</span>'}).join("")+'</div>';
   return out;
 }
 function line(series,names){
@@ -185,7 +215,7 @@ function line(series,names){
     o+='<polyline fill="none" stroke="'+s.color+'" stroke-width="2" points="'+pts+'"/>';
     xs.forEach(function(d,i){o+='<circle cx="'+X(i)+'" cy="'+Y(m[d]||0)+'" r="2.5" fill="'+s.color+'"/>'});
   });
-  o+='</svg><div class="legend">'+series.map(function(s){return '<span><i style="background:'+s.color+'"></i>'+esc(s.label)+'</span>'}).join("")+'</div>';
+  o+='</svg><div class="legend">'+series.map(function(s){return '<span><svg viewBox="0 0 1 1"><rect width="1" height="1" fill="'+s.color+'"/></svg>'+esc(s.label)+'</span>'}).join("")+'</div>';
   return o;
 }
 function stat(label,val,sub){return '<div class="card stat"><span>'+esc(label)+'</span><b>'+val+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div>'}
@@ -581,7 +611,7 @@ $("#view").addEventListener("click",function(e){
 function finView(d){
   var num=function(x){return Math.round(x).toLocaleString("fa-IR")};
   var cost=function(u){return d.rate?num(u*d.rate):"—"};
-  var row=function(l,t){return [l,num(t.count),num(t.revenue),"$"+t.usd.toFixed(3),cost(t.usd),d.rate?num(t.revenue-t.usd*d.rate):"—"]};
+  var row=function(l,t){return [l,num(t.count),num(t.revenue),"$"+t.usd.toFixed(3),cost(t.usd),d.rate?'<bdi class="'+(t.revenue-t.usd*d.rate<0?"neg":"pos")+'">'+num(t.revenue-t.usd*d.rate)+'</bdi>':"—"]};
   var tb=function(h,rows){return '<div class="xs"><table><tr>'+h.map(function(x){return "<th>"+x+"</th>"}).join("")+"</tr>"+(rows.map(function(r){return "<tr>"+r.map(function(c){return '<td class="num">'+c+"</td>"}).join("")+"</tr>"}).join("")||'<tr><td colspan="'+h.length+'">داده‌ای نیست</td></tr>')+"</table></div>"};
   var card=function(t,b){return '<div class="card"><h3>'+t+"</h3>"+b+"</div>"};
   var H=["دوره","خرید","درآمد (تومان)","هزینه‌ی API ($)","هزینه (تومان)","مانده (تومان)"];
@@ -593,13 +623,12 @@ function finView(d){
   h+=card("اشتراک‌ها",tb(["فعال","منقضی"],[[num(d.subs.active),num(d.subs.expired)]]));
   h+=card("ماهانه",tb(H,sorted(d.months)))+card("روزانه (بازه)",tb(H,sorted(d.days)));
   h+=card("هزینه‌ی هر API",tb(["API","کل ($)","کل (تومان)","بازه (تومان)"],Object.keys(d.providers).map(function(k){var p=d.providers[k];return [esc(k),p.total.toFixed(3),cost(p.total),cost(p.range)]})));
-  h+=card("نرخ دلار (تومان)",'<input id="fin_rate" type="number" min="1" value="'+(d.rate||"")+'"> <button class="btn sm" data-fin="rate">ذخیره</button>');
   h+=card("قیمت محصولات (تومان)",Object.keys(d.skus).map(function(k){return '<p dir="ltr">'+esc(k)+' <input type="number" min="0" data-price="'+esc(k)+'" value="'+(d.skus[k]==null?"":d.skus[k])+'"> <button class="btn sm" data-fin="'+esc(k)+'">ذخیره</button></p>'}).join("")||"هنوز خریدی ثبت نشده است.");
   return h;
 }
 $("#view").addEventListener("click",function(e){
   var k=e.target.dataset&&e.target.dataset.fin;if(!k||cur!=="fin")return;
-  var body=k==="rate"?{usd_toman:$("#fin_rate").value}:{sku:k,price:document.querySelector('[data-price="'+k+'"]').value};
+  var body={sku:k,price:document.querySelector('[data-price="'+k+'"]').value};
   fetch("/admin/api/finance",{method:"POST",headers:{"X-Admin-Req":"1","Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw 0;load()}).catch(function(){alert("ذخیره نشد")});
 });
 // ── مصرف Cloudflare
@@ -716,13 +745,13 @@ function imgView(d){
     if(p.name==="pollinations"){
       if(!P.configured)x+='<div class="cfs">Secret با نام <bdi>POLLINATIONS_API_KEY</bdi> تنظیم نشده است.</div>';
       else if(P.balance==null)x+='<div class="note warn">'+(P.err==="no_permission"?"کلید دسترسی <bdi>account:balance</bdi> ندارد.":"موجودی دریافت نشد: "+esc(P.err||""))+'</div>';
-      else x+='<p>موجودی: <b>'+imgDec(P.balance)+'</b> Pollen'+(P.account?'<br>رایگان: '+imgDec(P.account.tier)+' · خریداری‌شده: '+imgDec(P.account.paid):"")+'<br>عکس باقی‌مانده با این موجودی: <b>'+n(P.images_left)+'</b></p>';
-      x+='<div class="cfs">هر عکس تقریباً '+imgDec(P.price)+' Pollen · هزینه‌ی تخمینی عکس‌های ساخته‌شده: '+imgDec(P.spent_est)+' Pollen</div>';
+      else x+='<p>موجودی: <b>'+imgDec(P.balance)+'</b> Pollen'+fxTag(P.balance)+(P.account?'<br>رایگان: '+imgDec(P.account.tier)+' · خریداری‌شده: '+imgDec(P.account.paid):"")+'<br>عکس باقی‌مانده با این موجودی: <b>'+n(P.images_left)+'</b></p>';
+      x+='<div class="cfs">هر عکس تقریباً '+imgDec(P.price)+' Pollen · هزینه‌ی تخمینی عکس‌های ساخته‌شده: '+imgDec(P.spent_est)+' Pollen'+fxTag(P.spent_est)+'</div>';
     }
     if(p.name==="horde")x+='<div class="cfs">'+(!H.configured?"حساب ناشناس (رایگان، صف کندتر).":H.kudos==null?"کودوس دریافت نشد: "+esc(H.err||""):"کودوس حساب "+esc(H.username)+": "+n(H.kudos))+'<br>رایگان است و شارژ پولی ندارد.</div>';
     return x+'</div>';
   }).join("")+'</div>';
-  h+='<div class="card cfm"><h3>شارژهای Pollinations (ثبت دستی)</h3><p>مجموع شارژ ثبت‌شده: <b>'+imgDec(d.charges.total)+'</b> Pollen (حدود دلار)</p>'+
+  h+='<div class="card cfm"><h3>شارژهای Pollinations (ثبت دستی)</h3><p>مجموع شارژ ثبت‌شده: <b>'+imgDec(d.charges.total)+'</b> Pollen (حدود دلار)'+fxTag(d.charges.total)+'</p>'+
     '<input id="img_amount" type="number" min="0" step="any" class="wide" placeholder="مقدار شارژ جدید"> <button class="btn sm" id="img_add">ثبت شارژ</button> '+(d.charges.list.length?'<button class="btn sec sm" id="img_undo">حذف آخرین</button>':"")+
     '<div class="cfs">بعد از هر خرید در enter.pollinations.ai مقدار را اینجا ثبت کنید. ثبت اینجا چیزی نمی‌خرد.</div>'+
     tbl(["تاریخ","مقدار"],d.charges.list.map(function(c){return '<tr><td>'+esc(ftime(c.at))+'</td><td class="num">'+imgDec(c.amount)+'</td></tr>'}),"شارژی ثبت نشده")+'</div>';
@@ -740,8 +769,47 @@ $("#view").addEventListener("click",function(e){
   var body=id==="img_undo"?{undo:true}:{amount:$("#img_amount").value};
   fetch("/admin/api/images",{method:"POST",headers:{"X-Admin-Req":"1","Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw 0;load()}).catch(function(){e.target.disabled=false;alert("ذخیره نشد؛ مقدار را بررسی کنید")});
 });
+// ── نرخ دلار: کنار هر مبلغ دلاری معادل تومان می‌آید (بدون اجرای ایجنت)
+var FX=0,FX_VIEWS={dash:1,ai:1,users:1,fin:1,cf:1,supa:1,img:1};
+function fxNum(s){return String(s).replace(/[۰-۹]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d)}).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace(/هزار/g,"000").replace(/[٫\\/]/g,".").replace(/[,٬\\s$]/g,"")}
+function fxMoney(v){return "≈ "+v.toLocaleString("fa-IR",{maximumFractionDigits:v<10?2:0})+" تومان"}
+function fxTag(v){return '<span class="tm" data-usd="'+(Number(v)||0)+'"></span>'}
+function fxFill(){
+  document.querySelectorAll(".tm[data-usd]").forEach(function(e){e.textContent=FX?fxMoney(Number(e.dataset.usd)*FX):""});
+  var u=Number(fxNum($("#fx_usd").value));$("#fx_out").textContent=FX&&u>0?fxMoney(u*FX):"—";
+}
+// مبلغ‌هایی مثل $0.05 یا ۰٫۳۰$ را در متنِ صفحه پیدا می‌کند
+function fxScan(){
+  var w=document.createTreeWalker($("#view"),NodeFilter.SHOW_TEXT),list=[],t;
+  while((t=w.nextNode())){if(t.nodeValue.indexOf("$")>=0&&!t.parentNode.closest("svg,select,input,textarea,.tm"))list.push(t)}
+  list.forEach(function(node){
+    var re=/\\$\\s?(\\d[\\d,]*(?:\\.\\d+)?)|([0-9۰-۹]+(?:[.٫][0-9۰-۹]+)?)\\s?\\$/g,s=node.nodeValue,m,last=0,f=document.createDocumentFragment();
+    while((m=re.exec(s))){
+      f.appendChild(document.createTextNode(s.slice(last,re.lastIndex)));last=re.lastIndex;
+      var x=document.createElement("span");x.className="tm";x.dataset.usd=Number(fxNum(m[1]||m[2]));f.appendChild(x);
+    }
+    if(last){f.appendChild(document.createTextNode(s.slice(last)));node.parentNode.replaceChild(f,node)}
+  });
+  fxFill();
+}
+function fxLoad(){
+  api("finance",{from:R.from,to:R.to}).then(function(d){if(d.rate&&document.activeElement!==$("#fx_rate")){FX=d.rate;$("#fx_rate").value=d.rate;fxFill()}}).catch(function(){});
+}
+function fxSave(){
+  var v=Number(fxNum($("#fx_rate").value));
+  if(!(v>0&&v<1e9)){$("#fx_msg").textContent="نرخ را به عدد وارد کن.";return}
+  fetch("/admin/api/finance",{method:"POST",headers:{"X-Admin-Req":"1","Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify({usd_toman:v})})
+  .then(function(r){if(!r.ok)throw 0;FX=v;$("#fx_msg").textContent="نرخ ذخیره شد ✅";if(cur==="fin")load();else fxFill()})
+  .catch(function(){$("#fx_msg").textContent="ذخیره نشد؛ دوباره امتحان کن."});
+}
+$("#fx_rate").addEventListener("input",function(){var v=Number(fxNum(this.value));FX=v>0&&v<1e9?v:0;$("#fx_msg").textContent="برای ماندگار شدن نرخ، «ذخیره» را بزن.";fxFill()});
+$("#fx_rate").addEventListener("keydown",function(e){if(e.key==="Enter")fxSave()});
+$("#fx_save").addEventListener("click",fxSave);
+$("#fx_usd").addEventListener("input",fxFill);
+
 function load(){
   var my=++busy;
+  $("#fx").classList.toggle("hide",!FX_VIEWS[cur]);
   $("#rbar").style.display=needsBar()?"":"none";
   $("#view").innerHTML='<div class="empty">در حال بارگذاری…</div>';
   var p;
@@ -765,7 +833,7 @@ function load(){
   else if(cur==="fin")p=api("finance",{from:R.from,to:R.to}).then(finView);
   else if(API3[cur])p=api(API3[cur],Object.assign({from:R.from,to:R.to},f3())).then(view3);
   else p=api("popularity",{from:R.from,to:R.to,kind:popKind}).then(popView);
-  p.then(function(h){if(my===busy)$("#view").innerHTML=h}).catch(function(e){if(String(e.message)!=="401"&&my===busy)$("#view").innerHTML='<div class="note warn">خطا در دریافت اطلاعات ('+esc(e.message)+')</div>'});
+  p.then(function(h){if(my===busy){$("#view").innerHTML=h;if(cur!=="fin")fxScan()}}).catch(function(e){if(String(e.message)!=="401"&&my===busy)$("#view").innerHTML='<div class="note warn">خطا در دریافت اطلاعات ('+esc(e.message)+')</div>'});
 }
 $("#view").addEventListener("click",function(e){
   var t=e.target;
@@ -890,6 +958,7 @@ $("#view").addEventListener("change",function(e){
 function showLogin(){$("#app").classList.add("hide");$("#login").classList.remove("hide");$("#pw").value=""}
 function showApp(me){
   $("#login").classList.add("hide");$("#app").classList.remove("hide");$("#who").textContent=me.email;
+  fxLoad();
   var v=(location.hash||"").slice(1);
   document.querySelectorAll(".mk-nav").forEach(function(a){a.classList.toggle("hide",!me.markets)});
   if(!me.markets&&v.indexOf("mk_")===0)v="dash";
