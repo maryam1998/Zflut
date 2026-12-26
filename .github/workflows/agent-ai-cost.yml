@@ -1,0 +1,48 @@
+name: Agent - AI cost
+
+# 💰 مدیر هزینه و بهینه‌سازی AI. فقط می‌خواند؛ هیچ مدل AI صدا زده نمی‌شود.
+on:
+  schedule:
+    - cron: '17 6 * * 6'   # شنبه‌ها ۰۹:۴۷ به وقت ایران
+  workflow_dispatch:
+    inputs:
+      usd_toman:
+        description: 'قیمت دلار به تومان (خالی = عدد قبلی)'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: agent-ai-cost
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/agents
+
+      - name: AI cost report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REPO_PRIVATE: ${{ github.event.repository.private }}
+          USD_TOMAN: ${{ inputs.usd_toman }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}   # اختیاری؛ فقط خواندن موجودی
+          CF_PLAN: ${{ vars.CF_PLAN }}                        # اختیاری: paid
+        run: python3 scripts/agents/ai_cost.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai-cost-report
+          path: ai-cost-report/
+          retention-days: 7
