@@ -65,11 +65,15 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
           GOOGLE_WEB_CLIENT_ID: ${{ secrets.GOOGLE_WEB_CLIENT_ID }}
+          BAZAAR_RSA_KEY: ${{ secrets.BAZAAR_RSA_KEY }}
+          MYKET_RSA_KEY: ${{ secrets.MYKET_RSA_KEY }}
         run: |
           ARGS=(--release --target-platform android-arm64
             "--dart-define=SUPABASE_URL=$SUPABASE_URL"
             "--dart-define=SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY"
-            "--dart-define=GOOGLE_WEB_CLIENT_ID=$GOOGLE_WEB_CLIENT_ID")
+            "--dart-define=GOOGLE_WEB_CLIENT_ID=$GOOGLE_WEB_CLIENT_ID"
+            "--dart-define=BAZAAR_RSA_KEY=$BAZAAR_RSA_KEY"
+            "--dart-define=MYKET_RSA_KEY=$MYKET_RSA_KEY")
           flutter build appbundle --flavor bazaar "${ARGS[@]}"
           flutter build apk       --flavor myket  "${ARGS[@]}"
           flutter build appbundle --flavor store  "${ARGS[@]}"

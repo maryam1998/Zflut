@@ -1,0 +1,31 @@
+name: Agent - Publish guide
+
+# 🚀 راهنمای قدم‌به‌قدم انتشار + رصد قوانین. کد را فقط می‌خواند.
+on:
+  schedule:
+    - cron: '17 7 * * *'   # هر روز ۱۰:۴۷ به وقت ایران
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: agent-publish
+  cancel-in-progress: false
+
+jobs:
+  guide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Publish guide
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PUBLISH_DONE: ${{ vars.PUBLISH_DONE }}
+        run: python3 scripts/agents/publish.py
