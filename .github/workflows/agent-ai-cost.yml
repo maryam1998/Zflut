@@ -13,7 +13,7 @@ on:
 
 permissions:
   contents: read
-  issues: write
+  issues: write   # تنها دسترسی نوشتن: ثبت گزارش در Issue
 
 concurrency:
   group: agent-ai-cost
@@ -35,9 +35,9 @@ jobs:
           REPO: ${{ github.repository }}
           REPO_PRIVATE: ${{ github.event.repository.private }}
           USD_TOMAN: ${{ inputs.usd_toman }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_READONLY_TOKEN: ${{ secrets.CF_READONLY_TOKEN }}        # فقط: D1 Read + Account Analytics Read
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}   # اختیاری؛ فقط خواندن موجودی
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}   # اختیاری؛ ایجنت فقط موجودی را می‌خواند
           CF_PLAN: ${{ vars.CF_PLAN }}                        # اختیاری: paid
         run: python3 scripts/agents/ai_cost.py
 
