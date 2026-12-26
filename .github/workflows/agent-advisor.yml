@@ -1,0 +1,41 @@
+name: Agent - Advisor
+
+# 🧭 مشاور فنی، مالی و زیرساخت. فقط می‌خواند؛ Issue را فقط وقتی چیزی عوض شود به‌روز می‌کند.
+on:
+  schedule:
+    - cron: '47 6 * * *'   # هر روز ۱۰:۱۷ به وقت ایران
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+
+concurrency:
+  group: agent-advisor
+  cancel-in-progress: false
+
+jobs:
+  advise:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Advisor
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REPO_PRIVATE: ${{ github.event.repository.private }}
+          EVENT: ${{ github.event_name }}
+          CF_READONLY_TOKEN: ${{ secrets.CF_READONLY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          CF_PLAN: ${{ vars.CF_PLAN }}
+          SUPABASE_PLAN: ${{ vars.SUPABASE_PLAN }}
+          ADVISOR_CANNOT_PAY: ${{ vars.ADVISOR_CANNOT_PAY }}
+          ADVISOR_SERVICE_UNSTABLE: ${{ vars.ADVISOR_SERVICE_UNSTABLE }}
+          RESTORE_TESTED: ${{ vars.RESTORE_TESTED }}
+        run: python3 scripts/agents/advisor.py
