@@ -228,6 +228,27 @@ def build(data, now):
         recorded = sum(r["cost"] for r in real) / 1e6
         P("هزینه‌ای که خود اپ ثبت کرده (طبق AI_PRICING): ", Money(recorded),
           ". صورت‌حساب واقعی را فقط پنل هر سرویس نشان می‌دهد.")
+    H("همه‌ی سرویس‌های متصل در تنظیمات")
+    chains = dict(data.get("vars", {}))
+    chains.update({r["k"][3:]: r["v"] for r in data.get("settings") or []
+                   if r["k"].startswith(("ai:AI_PROVIDER", "ai:SEC_"))})
+    listed = {}
+    for name, value in chains.items():
+        for item in value.split(","):
+            pr = item.split(":")[0].strip().lower()
+            if pr:
+                listed.setdefault(pr, set()).add(name)
+    for pr in ["cloudflareai", *prov]:
+        if pr not in ("all_failed", "n/a"):
+            listed.setdefault(pr, set())
+    paid = {"deepseek", "openai", "avalai", "grok", "openrouter"}
+    keyless = {"kilocode", "llm7", "ovhcloud"}
+    T(["سرویس", "نوع", "تعداد زنجیره‌ها", "درخواست ۳۰ روز", "سهمیه‌ی باقی‌مانده"],
+      [[pr, "پولی" if pr in paid else "رایگان، بدون کلید" if pr in keyless else "سهمیه‌ی رایگان یا پولی (بسته به حساب)",
+        len(c), UNKNOWN if usage is None else f"{prov[pr]['ok'] + prov[pr]['fail']:,}" if pr in prov else "0",
+        "جدول بخش ۱" if pr == "cloudflareai" else "توضیح در جدول بعدی همین گزارش" if pr in ("groq", "deepseek") else UNKNOWN]
+       for pr, c in sorted(listed.items())])
+    P("وجود یا نبود کلید هر سرویس (Secretهای Cloudflare) بررسی نمی‌شود.")
     H("باقی‌مانده‌ی سهمیه‌ی سرویس‌های بیرونی")
     g = prov.get("groq", {"today": 0, "tt": 0})
     P(f"Groq امروز دست‌کم {g['today']:,} درخواست و حدود {g['tt']:,} توکن داشته است. سقف توکن رایگان gpt-oss-120b "
@@ -235,7 +256,10 @@ def build(data, now):
     P("Gemini، Cerebras، Mistral و بقیه: باقی‌مانده " + UNKNOWN + " است (بدون مصرف سهمیه قابل خواندن نیست)؛ پنل هر سرویس را ببین.")
     if data.get("balance"):
         for b in data["balance"]:
-            P(f"موجودی DeepSeek: {b.get('total_balance')} {b.get('currency')}")
+            if b.get("currency") == "USD":
+                P("موجودی DeepSeek: ", Money(float(b.get("total_balance") or 0)))
+            else:
+                P(f"موجودی DeepSeek: {b.get('total_balance')} {b.get('currency')}")
     else:
         P("موجودی DeepSeek: " + UNKNOWN + " (Secret اختیاری DEEPSEEK_API_KEY در GitHub تعریف نشده یا خواندن ناموفق بود).")
     if data.get("glob"):
@@ -321,8 +345,8 @@ def build(data, now):
         ds = price("deepseek", avg(lambda x: x["ds"][0]), avg(lambda x: x["ds"][1]), "2027-01-01")
         gm = price("gemini", avg(lambda x: x["gm"][0]), avg(lambda x: x["gm"][1]), "2027-01-01")
         P(f"بر پایه‌ی میانگین {span} روز اخیر: حدود {n30:,.0f} درخواست AI در ۳۰ روز.")
-        T(["سناریو", "DeepSeek", "Gemini (اگر پولی، تعرفه‌ی ۲۰۲۷)", "جمع"],
-          [[name, Money(ds * k), Money(gm * k), Money((ds + gm) * k)]
+        T(["سناریو", "DeepSeek ماهانه", "Gemini ماهانه (اگر پولی، تعرفه‌ی ۲۰۲۷)", "جمع ماهانه", "جمع سالانه"],
+          [[name, Money(ds * k), Money(gm * k), Money((ds + gm) * k), Money((ds + gm) * k * 365 / 30)]
            for name, k in (("ادامه‌ی وضع فعلی", 1), ("رشد ۲ برابری", 2), ("رشد ۵ برابری", 5))])
         prev = [daily.get(iso(i), {"n": 0})["n"] for i in range(8, 15)]
         if first <= iso(14) and sum(prev):
@@ -334,15 +358,35 @@ def build(data, now):
         total_n = sum(r["sum"]["totalNeurons"] or 0 for r in data["ai"] if r["dimensions"]["date"] != iso(0))
         extra = max(total_n / 6 - 10000, 0) * 30
         P(f"نورون Workers AI: میانگین ۶ روز کامل اخیر {total_n / 6:,.0f} در روز. هزینه‌ی مازاد ۳۰ روز در پلن پولی: ",
-          Money(extra / 1000 * PRICES["neuron_usd_per_1000"]), " (به‌علاوه‌ی حداقل ماهانه‌ی ", Money(PRICES["workers_paid_min_usd"]), ").")
+          Money(extra / 1000 * PRICES["neuron_usd_per_1000"]), " (به‌علاوه‌ی حداقل ماهانه‌ی ", Money(PRICES["workers_paid_min_usd"]), "). سالانه با حداقل اشتراک: ",
+          Money((extra / 1000 * PRICES["neuron_usd_per_1000"] + PRICES["workers_paid_min_usd"]) * 12), ".")
 
     # ۷) تومانی
     H("۷) جابه‌جایی به سرویس با پرداخت تومانی")
     T(["سرویس", "روش قیمت", "نکته"], PRICES["toman_services"])
-    month_tok = sum(v["in"] + v["out"] for v in prov.values())
+    tin = sum(v["in"] for v in prov.values())
+    tout = sum(v["out"] for v in prov.values())
+    month_tok = tin + tout
+    P("قیمت منتشرشده برای هر ۱ میلیون توکن، و هزینه‌ی تقریبی اگر کل حجم ۳۰ روز اخیر تو با همان مدل انجام می‌شد:")
+    rows = []
+    for name, model, i, o, ti, to in PRICES["toman_offers"]:
+        cost = (tin * i + tout * o) / 1e6
+        rows.append([name, model, Money(i), Money(o), f"{ti:,} / {to:,}", f"{ti / i:,.0f}",
+                     Money(cost) if month_tok else UNKNOWN, Money(cost * 365 / 30) if month_tok else UNKNOWN])
+    T(["سرویس", "مدل", "ورودی", "خروجی", "تومان اعلامی سایت (ورودی / خروجی)", "نرخ دلارِ ضمنی سایت", "ماهانه", "سالانه"], rows)
+    P("منبع: " + PRICES["toman_offers_source"] + ". تومانِ کنار دلار با نرخ تو حساب می‌شود؛ مبلغی که سرویس می‌گیرد "
+      "ممکن است فرق کند. قیمت AvalAI، آروان‌کلاد، لیارا و متیس در این جدول: " + UNKNOWN + ".")
     P(f"حجم فعلی تو برای مقایسه‌ی قیمت‌ها: حدود {month_tok:,} توکن در ۳۰ روز.")
     P("ترتیب امن: ۱) فقط یک سرویس را با اعتبار کم آزمایش کن ۲) کیفیت فارسی و سرعت را بسنج ۳) آن را پشتیبان زنجیره کن "
       "۴) بعد اولویت بده. ایجنت هیچ‌کدام را خودش فعال نمی‌کند.")
+
+    H("آموزش کوتاه مدیریت هزینه")
+    for t in ["۱. اول بخش ۱ را ببین: آیا چیزی نزدیک سقف است؟",
+              "۲. بعد بخش ۳: کدام قابلیت بیشترین توکن را دارد؟",
+              "۳. هر هفته فقط یک تغییر بده و کیفیت را با چند جمله‌ی واقعی بسنج.",
+              "۴. در سرویس پولی مبلغ کم شارژ کن و برای کلید سقف هزینه بگذار.",
+              "۵. هفته‌ی بعد مقایسه کن؛ اگر کیفیت بد شد تغییر را برگردان."]:
+        P(t)
 
     # ۸) نامشخص‌ها
     H("۸) چه چیزهایی اندازه‌گیری نمی‌شود")
@@ -359,7 +403,7 @@ def build(data, now):
 # ---------------- خروجی ----------------
 def parse_rate(text):
     s = str(text or "").translate(str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789"))
-    s = re.sub(r"[,٬\s]", "", s)
+    s = re.sub(r"[,٬\s]|تومان|تومن", "", s).replace("هزار", "000")
     return int(s) if re.fullmatch(r"\d{4,9}", s) else 0
 
 
@@ -414,14 +458,14 @@ def to_html(blocks, rate):
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>گزارش هزینه‌ی AI</title>
 <style>:root{{color-scheme:light dark}}body{{font:15px/1.8 system-ui,Tahoma,sans-serif;margin:0 auto;max-width:900px;padding:12px}}
 h2{{font-size:17px}}.w{{overflow-x:auto}}table{{border-collapse:collapse;min-width:100%}}th,td{{border:1px solid #8886;padding:4px 8px}}
-.box{{border:2px solid #c9a227;border-radius:10px;padding:10px}}input{{font-size:18px;padding:6px;width:12em;max-width:100%}}small{{display:block;opacity:.75}}</style></head>
+.box{{border:2px solid #c9a227;border-radius:10px;padding:10px}}input{{font-size:18px;padding:6px;width:12em;max-width:100%}}small{{opacity:.75;margin-inline-start:.4em}}</style></head>
 <body><h1>💰 هزینه و بهینه‌سازی AI</h1>
 <div class="box"><label for="rate">قیمت هر دلار به تومان:</label><br>
 <input id="rate" inputmode="numeric" placeholder="عدد را وارد کن" value="{rate or ''}"></div>
 {''.join(body)}
 <script>
 const box=document.getElementById('rate');
-const digits=s=>s.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^0-9]/g,'');
+const digits=s=>s.replace(/هزار/g,'000').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^0-9]/g,'');
 function show(){{const r=Number(digits(box.value));
 document.querySelectorAll('[data-usd]').forEach(e=>e.textContent=r?Math.round(e.dataset.usd*r).toLocaleString('fa-IR')+' تومان':'');}}
 try{{if(!box.value)box.value=localStorage.getItem('usdToman')||''}}catch(e){{}}
