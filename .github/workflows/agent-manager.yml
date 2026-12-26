@@ -1,0 +1,35 @@
+name: Agent - Project manager
+
+# 📋 ناظر تکمیل ALL LING ONE. فقط می‌خواند و یک Issue را به‌روز می‌کند.
+on:
+  schedule:
+    - cron: '37 6 * * *'   # ۱۰:۰۷ به وقت ایران
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+
+concurrency:
+  group: agent-manager
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Project report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: python3 scripts/agents/manager.py
