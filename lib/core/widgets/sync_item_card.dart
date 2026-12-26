@@ -631,6 +631,7 @@ class _SyncTranslationRowState extends ConsumerState<SyncTranslationRow> {
       from: widget.sourceLang,
       to: widget.langCode,
       direct: true, // 🎯 AI مستقیم
+      section: 'lessons', // 📚 دروس و لغات
       onValue: (t, isFinal) {
         if (!mounted || gen != _gen) return;
         final s = t.trim();

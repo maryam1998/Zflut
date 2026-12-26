@@ -78,6 +78,7 @@ class CardTranslations {
       from: from,
       to: to,
       direct: true,
+      section: 'lessons',
       onValue: (t, isFinal) {
         if (!_usable(src, t, from, to)) return;
         latest = t.trim();

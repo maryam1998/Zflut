@@ -217,7 +217,8 @@ class _BatchItem {
 }
 
 class _BatchGroup {
-  _BatchGroup(this.base, this.from, this.to);
+  _BatchGroup(this.base, this.from, this.to, this.section);
+  final String section;
   final String base;
   final String from;
   final String to;
@@ -233,7 +234,9 @@ class _Listener {
 
 class _Job {
   _Job(this.key, this.svc, this.base, this.text, this.from, this.to,
-      {this.direct = false});
+      {this.direct = false, this.section = ''});
+  // 📚 'lessons' = تب دروس و لغات (زنجیره‌ی جداگانه در پنل؛ اول AI، ترجمه‌ی آماده‌ی فایل فقط پشتیبان)
+  final String section;
   final String key;
   final TranslationService svc;
   final String base;
@@ -373,14 +376,15 @@ class AiFirstTranslator {
     required void Function(String text, bool isFinal) onValue,
     required void Function() onGiveUp,
     bool direct = false,
+    String section = '',
   }) {
     unawaited(BundledTranslations.ensureLoaded());
     final l = _Listener(onValue, onGiveUp);
-    final key = '${from.isEmpty ? 'auto' : from}>$to|$text${direct ? '|D' : ''}';
+    final key = '${from.isEmpty ? 'auto' : from}>$to|$text${direct ? '|D' : ''}|$section';
 
     var job = _jobs[key];
     if (job == null) {
-      job = _Job(key, svc, ai.baseUrl, text, from, to, direct: direct);
+      job = _Job(key, svc, ai.baseUrl, text, from, to, direct: direct, section: section);
       job.listeners.add(l);
       _jobs[key] = job;
       unawaited(_run(job));
@@ -487,7 +491,10 @@ class AiFirstTranslator {
 
     // ۴: معنیِ آماده‌ی داده‌های اپ (known) — بدونِ AI (در کش نوشته نمی‌شود تا با آپدیتِ داده‌ها کهنه نماند)
     final known = (KnownTranslations.get(j.text, j.from, j.to) ?? '').trim();
-    if (known.isNotEmpty && textMatchesScript(known, j.to)) {
+    // 📚 دروس و لغات: ترجمه‌ی آماده‌ی فایل مانعِ AI نمی‌شود (فقط اگر AI جواب ندهد، در _showDraft)
+    if (j.section != 'lessons' &&
+        known.isNotEmpty &&
+        textMatchesScript(known, j.to)) {
       _emit(j, known, true);
       return;
     }
@@ -679,6 +686,13 @@ class AiFirstTranslator {
   /// نشان‌دادنِ بهترین پیش‌نویسِ موجود: اول «خوب»، وگرنه «متوسط»؛ «خراب» هرگز.
   static Future<void> _showDraft(_Job j) async {
     if (j.latest != null) return;
+    if (j.section == 'lessons') {
+      final k = (KnownTranslations.get(j.text, j.from, j.to) ?? '').trim();
+      if (k.isNotEmpty && textMatchesScript(k, j.to)) {
+        _emit(j, k, false);
+        return;
+      }
+    }
     final prov = await _provisional(j);
     if (j.latest != null) return;
     if (prov != null) {
@@ -705,12 +719,18 @@ class AiFirstTranslator {
     // متنِ بلند: تکه‌تکه از مسیرِ دسته‌ای (بدونِ سقفِ طول)
     if (j.text.trim().length > _kMaxChars) {
       return translateStoryBatch(
-              base: j.base, from: j.from, to: j.to, texts: [j.text])
+              base: j.base,
+              from: j.from,
+              to: j.to,
+              texts: [j.text],
+              section: j.section)
           .then((r) => _acceptAi(j, r.first));
     }
     if (_batchOff) return _askSingle(j);
-    final key = '${j.base}|${j.from.isEmpty ? 'auto' : j.from}|${j.to}';
-    final g = _groups.putIfAbsent(key, () => _BatchGroup(j.base, j.from, j.to));
+    final key =
+        '${j.base}|${j.from.isEmpty ? 'auto' : j.from}|${j.to}|${j.section}';
+    final g = _groups.putIfAbsent(
+        key, () => _BatchGroup(j.base, j.from, j.to, j.section));
     final c = Completer<String?>();
     g.items.add(_BatchItem(j, c));
     if (g.items.length >= _kBatchMax) {
@@ -718,7 +738,9 @@ class AiFirstTranslator {
       g.timer = null;
       unawaited(_flushGroup(key));
     } else {
-      g.timer ??= Timer(window, () => unawaited(_flushGroup(key)));
+      // 📚 دروس و لغات: پنجره‌ی بلندتر تا کارت‌های بیشتری در یک تماسِ AI جمع شوند
+      g.timer ??= Timer(j.section == 'lessons' ? _kReviewWindow : window,
+          () => unawaited(_flushGroup(key)));
     }
     return c.future;
   }
@@ -805,6 +827,7 @@ class AiFirstTranslator {
                   'nexts': [for (final it in items) TranslateHints.next(it.job.text)],
                 'source_lang_code': g.from.isEmpty ? 'auto' : g.from,
                 'target_lang_code': g.to,
+                if (g.section.isNotEmpty) 'section': g.section,
                 ...Romanization.nativeField, // 🔤
               },
               options: Options(
@@ -947,6 +970,7 @@ class AiFirstTranslator {
     required String to,
     required List<String> texts,
     bool freeOnly = false, // PDF/SRT: سرور DeepSeek را صدا نمی‌زند
+    String section = '',
   }) async {
     final out = List<String?>.filled(texts.length, null);
     if (texts.isEmpty || _paused() || _batchOff) return out;
@@ -990,7 +1014,7 @@ class AiFirstTranslator {
     for (final idxs in chunks) {
       if (_paused() || _batchOff) break;
       final res = await _askStoryChunk(
-          base, from, to, [for (final i in idxs) flat[i]], freeOnly);
+          base, from, to, [for (final i in idxs) flat[i]], freeOnly, section);
       if (res == null) continue;
       for (var k = 0; k < idxs.length; k++) {
         flatOut[idxs[k]] = res[k];
@@ -1012,7 +1036,8 @@ class AiFirstTranslator {
   }
 
   static Future<List<String?>?> _askStoryChunk(
-      String base, String from, String to, List<String> items, bool freeOnly) {
+      String base, String from, String to, List<String> items, bool freeOnly,
+      String section) {
     return _aiGate.run<List<String?>?>(() async {
       if (_paused()) return null;
       try {
@@ -1024,6 +1049,7 @@ class AiFirstTranslator {
                 'source_lang_code': from.isEmpty ? 'auto' : from,
                 'target_lang_code': to,
                 if (freeOnly) 'free_only': true,
+                if (section.isNotEmpty) 'section': section,
               },
               options: Options(
                 contentType: 'application/json',
@@ -1097,6 +1123,7 @@ class AiFirstTranslator {
                 if (TranslateHints.next(j.text).isNotEmpty) 'next': TranslateHints.next(j.text),
                 'source_lang_code': j.from.isEmpty ? 'auto' : j.from,
                 'target_lang_code': j.to,
+                if (j.section.isNotEmpty) 'section': j.section,
                 ...Romanization.nativeField, // 🔤
               },
               options: Options(

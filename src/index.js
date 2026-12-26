@@ -629,7 +629,7 @@ async function translateLeader(request, env, ctx, { text, target, source, cacheK
     : Math.min(Math.max(Math.floor(text.length / 2) + 96, 128), 600);
   // 🧠 ترجمه با مدل‌های قوی‌تر (فقط وقتی AI_PROVIDER_TRANSLATE / *_MODEL_TRANSLATE ست شده)؛ نتیجه در D1 برای همه می‌ماند
   const setup = translateSetup(env);
-  const sec = sectionSetup(env, "TR_TEXT", setup.chain, setup.env);
+  const sec = sectionSetup(env, body?.section === "lessons" ? "TR_LESSONS" : "TR_TEXT", setup.chain, setup.env);
   const { chain: trChain, env: trEnv } = sec;
   const strong = setup.strong || sec.custom;
   const perProviderMs = Math.min(30000, (strong ? 12000 : 4000) + maxTokens * 10);
@@ -833,7 +833,7 @@ async function handleTranslateBatch(request, env, ctx) {
   );
   const setup = translateSetup(env);
   const fileJob = body?.free_only === true;
-  const sec = sectionSetup(env, fileJob ? "TR_FILE" : "TR_BATCH", setup.chain, setup.env);
+  const sec = sectionSetup(env, fileJob ? "TR_FILE" : body?.section === "lessons" ? "TR_LESSONS" : "TR_BATCH", setup.chain, setup.env);
   const trEnv = sec.env;
   const strong = setup.strong || sec.custom;
   // 📄 PDF و SRT (free_only): حجمِ زیاد → DeepSeek و پرووایدرهای پولی هرگز

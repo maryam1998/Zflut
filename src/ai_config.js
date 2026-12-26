@@ -20,6 +20,7 @@ const LIMITS = ["FREE_LIMIT", "FREE_LIMIT_IMPORT", "FREE_LIMIT_LIVE", "FREE_LIMI
 const SECTIONS = [
   ["TR_BATCH", "ترجمه‌ی متن: کاوش (کپی‌پیست و لینک)، داستان‌ها و ترجمه‌ی دسته‌ای"],
   ["TR_TEXT", "ترجمه‌ی تکی: لغت و جمله‌ی کوتاه"],
+  ["TR_LESSONS", "ترجمه‌ی تب «دروس و لغات»"],
   ["TR_FILE", "ترجمه‌ی PDF و زیرنویس فایل (SRT)"],
   ["SUB", "ترجمه‌ی زیرنویس یوتیوب"],
   ["TR_REVIEW", "بازبینی ترجمه روی سرور (اگر TR_REVIEW روشن باشد)"],
@@ -31,6 +32,10 @@ const SECTIONS = [
   ["VIDEOCALL", "ویدیو کال"],
   ["REPLY", "پاسخ ذره‌بین"],
 ];
+// پیش‌فرضِ بخش‌هایی که زنجیره‌ی اختصاصی دارند (وقتی در پنل چیزی ذخیره نشده)
+const SECTION_DEFAULTS = {
+  TR_LESSONS: "cloudflareai,groq,gemini,cerebras,nvidianim,mistral,ollamacloud,ovhcloud,llm7,kilocode,deepseek",
+};
 const PAID = ["deepseek", "openai", "avalai", "grok", "openrouter"];
 const MODEL_PREFIX = { huggingface: "HF", cloudflareai: "CF_AI", nvidianim: "NVIDIA", ollamacloud: "OLLAMA" };
 
@@ -42,7 +47,10 @@ const parseEntry = (x) => {
 /** زنجیره و env یک بخش؛ چیزی در پنل ذخیره نشده باشد همان chain و baseEnv ورودی. */
 export function sectionSetup(env, id, chain, baseEnv = env) {
   const list = String(env["SEC_" + id] || "").split(",").map(parseEntry).filter(([p]) => Object.hasOwn(KEYS, p));
-  if (!list.length) return { chain, env: baseEnv, custom: false };
+  if (!list.length) {
+    const d = SECTION_DEFAULTS[id];
+    return { chain: d ? d.split(",") : chain, env: baseEnv, custom: false };
+  }
   const e = { ...baseEnv };
   for (const [p, model] of list) if (model) e[(MODEL_PREFIX[p] || p.toUpperCase()) + "_MODEL"] = model;
   return { chain: list.map(([p]) => p), env: e, custom: true };
@@ -53,6 +61,7 @@ function sectionDefault(e, id) {
   const base = e.AI_PROVIDER || "";
   const tr = e.AI_PROVIDER_TRANSLATE || base;
   const light = e.AI_PROVIDER_LIGHT || base;
+  if (SECTION_DEFAULTS[id]) return SECTION_DEFAULTS[id];
   if (id === "TR_BATCH" || id === "TR_TEXT") return tr;
   if (id === "TR_FILE") return tr.split(",").map((x) => x.trim()).filter((x) => !PAID.includes(x)).join(",");
   if (id === "TR_REVIEW") return e.AI_PROVIDER_REVIEW || "";
