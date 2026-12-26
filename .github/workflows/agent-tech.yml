@@ -1,0 +1,37 @@
+name: Agent - Tech manager
+
+# 🩺 سلامت سرور، ورود کاربران، دیتابیس و ارتباط اپ با سرور. فقط می‌خواند.
+on:
+  schedule:
+    - cron: '7 6 * * *'   # ۰۹:۳۷ به وقت ایران
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+
+concurrency:
+  group: agent-tech
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/agents
+            lib/core/config
+            android/app/src/main/java/com/linglearn/app/overlay
+
+      - name: Health check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: bash scripts/agents/tech.sh
