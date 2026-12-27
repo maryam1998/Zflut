@@ -96,7 +96,13 @@ def main():
     out += ["", "بعد از هر قدم: Settings → Secrets and variables → Actions → Variables → `PUBLISH_DONE`",
             "", "## رصد قوانین", "| صفحه | وضعیت |", "|---|---|", *rows,
             "", "تغییر صفحه به معنی تغییر قانون نیست؛ خودت متن را بخوان.",
-            "", "<!--state " + json.dumps(state) + "-->"]
+            ""]
+    guide = read("docs/publish/GUIDE-fa.md")
+    if guide:
+        out += ["---", "", guide, ""]
+    else:
+        out += ["⚠️ فایل docs/publish/GUIDE-fa.md پیدا نشد.", ""]
+    out += ["<!--state " + json.dumps(state) + "-->"]
     text = "\n".join(out) + "\n"
     if not online:
         print(text); return
