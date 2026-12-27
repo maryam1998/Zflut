@@ -2982,6 +2982,7 @@ public class MagnifierService extends Service {
     // 🔊 خوانش با همان سیستمِ خوانشِ اپ (Piper اگر بسته‌ی زبان دانلود شده، وگرنه TTS گوشی) — برای هر زبانی؛ با تکرارِ 🔁
     private void stopSpeech() {
         speakTok++;
+        clearReadMark();
         if (speakingBtn != null) { speakingBtn.setText("\uD83D\uDD0A"); speakingBtn.setTextColor(Color.WHITE); speakingBtn = null; }
         try { PanelTts.stop(this); } catch (Throwable ignored) {}
         if (popup != null && popupBar != null) armPopupTimer();      // خوانش تمام/قطع شد → نوارِ طلاییِ بسته‌شدنِ خودکار ظاهر شود
@@ -3040,7 +3041,7 @@ public class MagnifierService extends Service {
 
     private void speakLoop(final TextView b, final String text, final String lang, final int token,
                            final int done, final List<String[]> comp) {
-        PanelTts.speak(this, text, lang, 1.0f, ok -> main.post(() -> {
+        speakFollow(b, text, lang, token, ok -> main.post(() -> {
             if (token != speakTok) return;
             List<String[]> comp0;
             int rep = repeatSetting();
@@ -3051,22 +3052,100 @@ public class MagnifierService extends Service {
             } else if (ok && !(comp0 = companionFor(lang, speakRows)).isEmpty()) {
                 // 🌐 بعد از متن، ترجمه‌ی زبان‌های روشنِ چیپ‌های خوانش (همان لحظه محاسبه می‌شود تا ترجمه‌های تازه‌رسیده هم خوانده شوند)
                 final List<String[]> comp1 = comp0;
-                main.post(() -> speakComps(comp1, 0, token));
+                main.post(() -> speakComps(b, comp1, 0, token));
             } else {
                 finishSpeakUi();
             }
         }));
     }
 
-    private void speakComps(final List<String[]> comp, final int i, final int token) {
+    private void speakComps(final TextView b, final List<String[]> comp, final int i, final int token) {
         if (token != speakTok) return;
         if (i >= comp.size()) { finishSpeakUi(); return; }
         final String[] c = comp.get(i);
-        PanelTts.speak(this, c[1], c[0], 1.0f, ok2 -> main.post(() -> {
+        speakFollow(b, c[1], c[0], token, ok2 -> main.post(() -> {
             if (token != speakTok) return;
             if (!ok2) { finishSpeakUi(); return; }
-            speakComps(comp, i + 1, token);
+            speakComps(b, comp, i + 1, token);
         }));
+    }
+
+    // ───────── 📖 خواندنِ درس‌وار: جمله‌به‌جمله با هایلایت و اسکرولِ خودکار ─────────
+
+    private TextView readMarkTv;
+    private BackgroundColorSpan readMark;
+
+    private void speakFollow(final TextView b, final String text, final String lang, final int token,
+                             final PanelTts.End end) {
+        speakPart(b, text, lang, BubbleService.splitSegments(text), 0, token, end);
+    }
+
+    private void speakPart(final TextView b, final String text, final String lang, final List<int[]> segs,
+                           final int i, final int token, final PanelTts.End end) {
+        if (token != speakTok) return;
+        final int[] sg = segs.get(i);
+        markReading(b, text, sg[0], sg[1]);
+        PanelTts.speak(this, text.substring(sg[0], sg[1]), lang, 1.0f, ok -> {
+            if (token != speakTok) return;
+            if (ok && i + 1 < segs.size()) { speakPart(b, text, lang, segs, i + 1, token, end); return; }
+            clearReadMark();
+            end.onEnd(ok);
+        });
+    }
+
+    private static boolean isInside(View v, View root) {
+        while (v != null) {
+            if (v == root) return true;
+            v = v.getParent() instanceof View ? (View) v.getParent() : null;
+        }
+        return false;
+    }
+
+    private static TextView findText(View v, String text) {
+        if (v == null || v.getVisibility() != View.VISIBLE) return null;
+        if (v instanceof TextView) return text.contentEquals(((TextView) v).getText()) ? (TextView) v : null;
+        if (v instanceof ViewGroup) {
+            ViewGroup g = (ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) {
+                TextView t = findText(g.getChildAt(i), text);
+                if (t != null) return t;
+            }
+        }
+        return null;
+    }
+
+    /** بخشِ در حالِ خواندن را هایلایت می‌کند و داخلِ دیدِ کادر نگه می‌دارد. */
+    private void markReading(TextView b, String text, final int a, final int z) {
+        clearReadMark();
+        final boolean inCard = wordCard != null && isInside(b, wordCard);
+        final TextView tv = findText(inCard ? wordCard : bodyScroll, text);
+        if (tv == null) return;
+        if (!(tv.getText() instanceof Spannable)) tv.setText(tv.getText(), TextView.BufferType.SPANNABLE);
+        readMarkTv = tv;
+        readMark = new BackgroundColorSpan(Color.parseColor("#88C9A227"));
+        ((Spannable) tv.getText()).setSpan(readMark, a, z, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        final MaxHScroll sc = bodyScroll;
+        if (inCard || sc == null) return;
+        sc.post(() -> {
+            Layout lay = tv.getLayout();
+            if (lay == null || sc.getChildCount() == 0) return;
+            int last = Math.max(0, tv.getText().length() - 1);
+            int top = lay.getLineTop(lay.getLineForOffset(Math.min(a, last)));
+            int bottom = lay.getLineBottom(lay.getLineForOffset(Math.min(Math.max(a, z - 1), last)));
+            int off = 0;
+            View v = tv;
+            while (v != sc.getChildAt(0) && v.getParent() instanceof View) { off += v.getTop(); v = (View) v.getParent(); }
+            int y0 = off + top, y1 = off + bottom;
+            int vis0 = sc.getScrollY(), vis1 = vis0 + sc.getHeight();
+            if (y0 < vis0 || y1 > vis1) sc.smoothScrollTo(0, Math.max(0, y0 - dp(8)));
+        });
+    }
+
+    private void clearReadMark() {
+        if (readMarkTv != null && readMark != null && readMarkTv.getText() instanceof Spannable)
+            ((Spannable) readMarkTv.getText()).removeSpan(readMark);
+        readMarkTv = null;
+        readMark = null;
     }
 
     private void finishSpeakUi() {

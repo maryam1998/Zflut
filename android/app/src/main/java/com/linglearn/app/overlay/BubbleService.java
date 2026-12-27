@@ -2693,7 +2693,7 @@ public class BubbleService extends Service {
             "[^.!?\\u061F\\u3002\\uFF01\\uFF1F\\u2026]+[.!?\\u061F\\u3002\\uFF01\\uFF1F\\u2026]*");
 
     /** متن را به بخش‌های [start,end) می‌شکند: جمله‌ها؛ و جمله‌های بلند (مثلاً متنِ بدونِ نقطه‌گذاریِ تشخیصِ گفتار) در مرزِ ویرگول/حرفِ ربط. */
-    private static ArrayList<int[]> splitSegments(String text) {
+    static ArrayList<int[]> splitSegments(String text) {
         ArrayList<int[]> out = new ArrayList<>();
         java.util.regex.Matcher m = SENT_PAT.matcher(text);
         while (m.find()) {
@@ -2894,11 +2894,11 @@ public class BubbleService extends Service {
         return Math.min(1200, 350 + 30L * n);
     }
 
-    /** بخش‌های این جمله تمام شد: اگر تکرار روشن است برو سراغِ جمله‌ی بعدیِ همان نوع، وگرنه تمام. */
+    /** بخش‌های این جمله تمام شد: پشتِ‌سرهم (درس‌وار) برو سراغِ جمله‌ی بعدیِ همان نوع، تا آخرِ متن یا ⏹. */
     private void advanceOrFinish(final SpeakRun r) {
         // 🌐 بعد از متنِ جمله، ترجمه‌ی همه‌ی زبان‌های انتخابی (به‌ترتیب؛ طبقِ چیپ‌های تنظیمات) خوانده می‌شود
         if (speakCompanion(r)) return;
-        Entry n = repeatSetting == 0 ? null : nextEntryFor(r.ent, r.kind);
+        Entry n = nextEntryFor(r.ent, r.kind);
         if (n == null) { finishSpeak(r.btn, r.my); return; }
         TextView nb = "src".equals(r.kind) ? n.srcSpeakBtn : n.rowSpeakBtn.get(r.kind);
         TextView nh = "src".equals(r.kind) ? n.tvSrc : n.rowText.get(r.kind);
@@ -6487,7 +6487,8 @@ public class BubbleService extends Service {
         renderEntry(n);
         boolean force = ytWantedForce || listJustBuilt;
         ytWantedForce = false;
-        if (scroll != null && (changed || force)) {
+        // وسطِ خوانشِ 🔊 اسکرولِ یوتیوب با اسکرولِ خواندن دعوا نکند
+        if (scroll != null && run == null && (changed || force)) {
             boolean userBusy = SystemClock.uptimeMillis() - scroll.lastUserTouch < 4000;
             if (force || !userBusy) scrollToYtEntry(n);
         }
