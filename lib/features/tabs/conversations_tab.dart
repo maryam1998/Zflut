@@ -991,36 +991,54 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          heading(fa ? 'استاندارد CEFR' : 'CEFR level'),
-          LevelChipsMulti(
-            selected: _cefr ? _levels : const <String>{},
-            allActive: _cefr ? null : false,
-            onChanged: (s) => setState(() {
-              // زدنِ دوباره‌ی «همه» گروه را خاموش می‌کند (اگر گروهِ دیگری روشن باشد)
-              if (_cefr && _levels.isEmpty && s.isEmpty && (_primary || _studio)) {
-                _cefr = false;
-              } else {
-                _cefr = true;
-                _levels = s;
-              }
-              _rangeFrom = 1;
-              _rangeTo = 9999; // بیشینه؛ با تعدادِ موضوع‌ها clamp می‌شود
-            }),
+          TourTarget(
+            id: 'cv_cefr',
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+              heading(fa ? 'استاندارد CEFR' : 'CEFR level'),
+              LevelChipsMulti(
+                selected: _cefr ? _levels : const <String>{},
+                allActive: _cefr ? null : false,
+                onChanged: (s) => setState(() {
+                  // زدنِ دوباره‌ی «همه» گروه را خاموش می‌کند (اگر گروهِ دیگری روشن باشد)
+                  if (_cefr && _levels.isEmpty && s.isEmpty && (_primary || _studio)) {
+                    _cefr = false;
+                  } else {
+                    _cefr = true;
+                    _levels = s;
+                  }
+                  _rangeFrom = 1;
+                  _rangeTo = 9999; // بیشینه؛ با تعدادِ موضوع‌ها clamp می‌شود
+                }),
+              ),
+              ],
+            ),
           ),
           const SizedBox(height: 10),
-          heading(fa ? 'مقطع تحصیلی' : 'Education stage'),
-          StageChips(
-            levelsPlusPrimary: true,
-            showAll: false,
-            selected: null,
-            multiSelected: _primary
-                ? {for (final lv in _primaryLevels) 'P-$lv'}
-                : const <String>{},
-            onSelect: (lv) {
-              if (lv != null && lv.startsWith('P-')) {
-                _toggleStage(lv.substring(2));
-              }
-            },
+          TourTarget(
+            id: 'cv_stage',
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+              heading(fa ? 'مقطع تحصیلی' : 'Education stage'),
+              StageChips(
+                levelsPlusPrimary: true,
+                showAll: false,
+                selected: null,
+                multiSelected: _primary
+                    ? {for (final lv in _primaryLevels) 'P-$lv'}
+                    : const <String>{},
+                onSelect: (lv) {
+                  if (lv != null && lv.startsWith('P-')) {
+                    _toggleStage(lv.substring(2));
+                  }
+                },
+              ),
+              ],
+            ),
           ),
           if (_isAdm) ...[
             const SizedBox(height: 10),

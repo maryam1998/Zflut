@@ -32,7 +32,7 @@ const String _kImportTourSeenKey = 'zflut-tour-import-seen-v1';
 const String _kStoryTourSeenKey = 'zflut-tour-story-seen-v1';
 const String _kTransTourSeenKey = 'zflut-tour-trans-seen-v2';
 const String _kPopupTourSeenKey = 'zflut-tour-popup-seen-v1';
-const String _kConvTourSeenKey = 'zflut-tour-conv-seen-v1';
+const String _kConvTourSeenKey = 'zflut-tour-conv-seen-v2';
 const String _kPracticeTourSeenKey = 'zflut-tour-practice-seen-v2';
 
 final Map<String, _TourTargetState> _targets = {};
@@ -428,6 +428,24 @@ const List<_Step> _popupSteps = [
 /// تورِ تبِ «مکالمه» — بارِ اولِ ورود به تب (بعد از تورِ اصلی). تور خودش یک موضوع را
 /// باز می‌کند، روی یک لغت می‌زند و یک عبارت را انتخاب می‌کند.
 const List<_Step> _convSteps = [
+  _Step(
+    'cv_cefr',
+    Icons.signal_cellular_alt_rounded,
+    {'en': 'CEFR level', 'fa': 'استاندارد CEFR'},
+    {
+      'en': 'Choose lessons by language level, from A1 (beginner) to C2. You can select several levels, or «All». To hide this group while another one is on, tap «All» again.',
+      'fa': 'درس‌ها را بر اساس سطح زبان انتخاب کن: از A1 (مبتدی) تا C2. می‌توانی چند سطح یا «همه» را بزنی. برای خاموش کردن این گروه (وقتی گروه دیگری روشن است) دوباره «همه» را بزن.',
+    },
+  ),
+  _Step(
+    'cv_stage',
+    Icons.school_rounded,
+    {'en': 'Education stage', 'fa': 'مقطع تحصیلی'},
+    {
+      'en': 'Lessons for each stage, from Preschool to Postgraduate. You can select several stages, together with CEFR. Tap a selected stage again to remove it. Some content needs Pro.',
+      'fa': 'درس‌های هر مقطع، از پیش‌دبستانی تا تحصیلات تکمیلی. می‌توانی چند مقطع را هم‌زمان با CEFR انتخاب کنی. با لمس دوباره، مقطع برداشته می‌شود. بخشی از محتوا ویژه‌ی Pro است.',
+    },
+  ),
   _Step(
     'cv_topic',
     Icons.grid_view_rounded,

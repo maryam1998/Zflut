@@ -715,12 +715,15 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
 
   bool _admin = false; // 👑 فقط مدیرِ برنامه (تصمیم با سرور)
   bool _edit = false; // 👑 حالتِ ویرایشِ ترتیب/حذف
+  bool _hidden = false; // ▲▼ ردیف‌های پیشنهادی جمع شده‌اند (روی گوشی ذخیره می‌شود)
+  static const String _kHiddenKey = 'zflut-home-sugg-collapsed';
 
   @override
   void initState() {
     super.initState();
     _suggPrefs ??= ref.read(sharedPrefsProvider);
     _suggReadPrefsOnce();
+    _hidden = _suggPrefs?.getBool(_kHiddenKey) ?? false;
     final known = CommunityApi.adminPeek();
     if (known != null) {
       _admin = known; // ⚡ بدونِ درخواست
@@ -1284,12 +1287,24 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Row(children: [
-          Expanded(
+          Flexible(
             child: Text(ct(context, 'پیشنهاد برای شما', 'Suggested for you'),
                 style: TextStyle(color: c.ink, fontSize: 16, fontWeight: FontWeight.w900)),
           ),
+          const SizedBox(width: 6),
+          IconButton(
+            visualDensity: VisualDensity.compact,
+            tooltip: _hidden ? ct(context, 'نمایش', 'Show') : ct(context, 'جمع کردن', 'Collapse'),
+            onPressed: () {
+              setState(() => _hidden = !_hidden);
+              _suggPrefs?.setBool(_kHiddenKey, _hidden);
+            },
+            icon: Icon(_hidden ? Icons.keyboard_arrow_down_rounded : Icons.keyboard_arrow_up_rounded,
+                size: 24, color: c.gold),
+          ),
+          const Spacer(),
           // 👑 فقط مدیر: ویرایشِ ترتیب (کشیدن با انگشت) و حذف از صفحه‌ی اشتراک
-          if (_admin)
+          if (_admin && !_hidden)
             TextButton.icon(
               onPressed: () => setState(() => _edit = !_edit),
               icon: Icon(_edit ? Icons.check_circle_outline : Icons.edit_outlined, size: 16, color: c.gold),
@@ -1297,7 +1312,7 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
                   style: TextStyle(color: c.gold, fontWeight: FontWeight.w800)),
             ),
         ]),
-        if (_admin && _edit)
+        if (_admin && _edit && !_hidden)
           Padding(
             padding: const EdgeInsets.only(top: 2),
             child: Text(
@@ -1306,9 +1321,11 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
               style: TextStyle(color: c.inkSoft, fontSize: 11.5),
             ),
           ),
-        _row(ct(context, 'ویدیوها', 'Videos'), 'youtube', _videos),
-        _row(ct(context, 'داستان', 'Stories'), 'story', _stories),
-        _row(ct(context, 'گرامر', 'Grammar'), 'grammar', _grammar),
+        if (!_hidden) ...[
+          _row(ct(context, 'ویدیوها', 'Videos'), 'youtube', _videos),
+          _row(ct(context, 'داستان', 'Stories'), 'story', _stories),
+          _row(ct(context, 'گرامر', 'Grammar'), 'grammar', _grammar),
+        ],
       ],
     );
   }
