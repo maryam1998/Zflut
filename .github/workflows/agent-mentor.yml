@@ -1,0 +1,37 @@
+name: Agent - Programming Mentor
+
+# 🎓 ALL LING ONE Programming Mentor. کد پروژه را تغییر نمی‌دهد؛ فقط Issue می‌سازد.
+on:
+  schedule:
+    - cron: '7 5 * * 6'   # شنبه‌ها ۰۸:۳۷ به وقت ایران
+  workflow_dispatch:
+  issues:
+    types: [closed]
+  workflow_run:
+    workflows: ['Apply patch zip']
+    types: [completed]
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: agent-mentor
+  cancel-in-progress: false
+
+jobs:
+  mentor:
+    if: github.event_name != 'issues' || contains(github.event.issue.title, '📘')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/agents
+            docs/mentor
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: python3 scripts/agents/mentor.py
