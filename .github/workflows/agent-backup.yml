@@ -1,0 +1,33 @@
+name: Agent - Backup watch
+
+on:
+  schedule:
+    - cron: '47 1 * * *'
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['Backup data (D1 + Supabase)']
+    types: [completed]
+
+permissions:
+  contents: write   # فقط برای دیدن Releaseهای پیش‌نویس؛ چیزی نوشته یا حذف نمی‌شود
+  issues: write
+
+concurrency:
+  group: agent-backup
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Download, decrypt, restore
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: bash scripts/backup/verify.sh

@@ -1,0 +1,42 @@
+name: Agent - Security
+
+on:
+  schedule:
+    - cron: '57 5 * * *'
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['Apply patch zip']
+    types: [completed]
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: agent-security
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.35.x'
+          cache: false
+
+      - name: Resolve packages
+        continue-on-error: true
+        run: flutter pub get
+
+      - name: Security scan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: python3 scripts/agents/security.py
