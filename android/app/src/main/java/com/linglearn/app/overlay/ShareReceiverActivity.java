@@ -248,6 +248,15 @@ public class ShareReceiverActivity extends Activity {
                 .put("savedAt", fmt.format(new Date(now)))
                 .put("lines", new JSONArray())
                 .put("source", src);
+        // 👑 کامل‌کردنِ لینکِ یک ردیفِ منتظر: متنی که (برای مدیر) قبلاً ذخیره شده، پاک نشود
+        if (replaceKey != null && !replaceKey.isEmpty()) {
+            org.json.JSONArray cur = YtSaved.list(this);
+            for (int i = 0; i < cur.length(); i++) {
+                JSONObject o = cur.optJSONObject(i);
+                if (o != null && replaceKey.equals(o.optString("key", "")) && o.optJSONArray("lines") != null)
+                    item.put("lines", o.optJSONArray("lines"));
+            }
+        }
         return YtSaved.add(this, item);
     }
 

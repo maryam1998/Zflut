@@ -6049,7 +6049,13 @@ public class BubbleService extends Service {
 
             // 🔒 کپی‌رایت: متنِ صدا/ویدیو (و ترجمه‌اش) ذخیره نمی‌شود؛ فقط منبع (برنامه + عنوان + لینک) تا
             //    کاربر بعداً همان برنامه/لینک را دوباره باز کند.
+            //    (استثنا: حسابِ مدیر — متن در addSaved اضافه می‌شود.)
             JSONArray lines = new JSONArray();
+            final JSONArray text = new JSONArray();
+            for (Entry e : snap) {
+                if (e == live || e.src == null || e.src.trim().isEmpty()) continue;
+                text.put(new JSONObject().put("src", e.src.replaceAll("\\s+", " ").trim()));
+            }
             if (!hasSource) {
                 // اینستاگرام/تیک‌تاک/… اطلاعاتِ پخش نمی‌دهند → لینکِ کپی‌شده‌ی پست را (Share ← Copy link) از کلیپ‌بورد می‌خوانیم.
                 // 1) همین الان یک ردیفِ «بدونِ لینک» ذخیره می‌شود (زمان + چند کلمه‌ی اولِ گفتار فقط برای شناختنِ آن)، تا چیزی گم نشود.
@@ -6081,19 +6087,21 @@ public class BubbleService extends Service {
                         .put("rev", pnow)
                         .put("savedAt", pfmt.format(new java.util.Date(pnow)))
                         .put("lines", new JSONArray());
-                boolean pok = YtSaved.add(this, pitem);
-                try {
-                    Intent ci = new Intent(this, ShareReceiverActivity.class)
-                            .putExtra(ShareReceiverActivity.EXTRA_FROM_CLIP, true)
-                            .putExtra(ShareReceiverActivity.EXTRA_REPLACE_KEY, liveKey)
-                            .putExtra(ShareReceiverActivity.EXTRA_TITLE, ptitle)
-                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION);
-                    startActivity(ci);
-                } catch (Throwable ignored) {}
-                showNotice(pok
-                        ? msg("ذخیره شد ✓ (بدونِ لینک). برای لینک: در همان برنامه Share ← Copy link بزن و دوباره دکمه‌ی ذخیره",
-                              "Saved ✓ (no link). For the link: Share → Copy link in that app, then tap Save again")
-                        : msg("ذخیره نشد", "Save failed"));
+                final String key = liveKey;
+                addSaved(pitem, text, (pok, withText) -> {
+                    try {
+                        Intent ci = new Intent(this, ShareReceiverActivity.class)
+                                .putExtra(ShareReceiverActivity.EXTRA_FROM_CLIP, true)
+                                .putExtra(ShareReceiverActivity.EXTRA_REPLACE_KEY, key)
+                                .putExtra(ShareReceiverActivity.EXTRA_TITLE, ptitle)
+                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION);
+                        startActivity(ci);
+                    } catch (Throwable ignored) {}
+                    showNotice(pok
+                            ? msg("ذخیره شد ✓ (بدونِ لینک). برای لینک: در همان برنامه Share ← Copy link بزن و دوباره دکمه‌ی ذخیره",
+                                  "Saved ✓ (no link). For the link: Share → Copy link in that app, then tap Save again")
+                            : msg("ذخیره نشد", "Save failed"));
+                });
                 return;
             }
             long now = System.currentTimeMillis();
@@ -6126,16 +6134,38 @@ public class BubbleService extends Service {
                     item.put("key", "live-" + Integer.toHexString((np.pkg + "|" + np.title + "|" + np.artist).hashCode()));
                 }
             }
-            boolean ok = YtSaved.add(this, item);
-            showNotice(ok
-                    ? msg("منبع ذخیره شد ✓ — در «داستان‌های ذخیره‌شده» اپ", "Source saved ✓ — see Saved stories in the app")
-                    : msg("ذخیره نشد", "Save failed"));
+            addSaved(item, text, (ok, withText) -> showNotice(!ok
+                    ? msg("ذخیره نشد", "Save failed")
+                    : withText
+                    ? msg("منبع و متن ذخیره شد ✓ — در «داستان‌های ذخیره‌شده» اپ", "Source and text saved ✓ — see Saved stories in the app")
+                    : msg("منبع ذخیره شد ✓ — در «داستان‌های ذخیره‌شده» اپ", "Source saved ✓ — see Saved stories in the app")));
         } catch (Throwable t) {
             showNotice(msg("ذخیره نشد", "Save failed"));
         }
     }
 
-    /** 💾 زیرنویس + ترجمه‌ی نمایش‌داده‌شده + لینکِ ویدیو → «داستان‌های ذخیره‌شده»ی اپ. */
+    /**
+     * 💾 ردیف را در صفِ ذخیره می‌گذارد. متنِ ویدیو ([text]) فقط وقتی سرور بگوید این حساب مدیر است اضافه می‌شود.
+     * بررسیِ مدیر شبکه دارد، پس روی رشته‌ی جدا؛ [after] بعد از ذخیره روی main thread اجرا می‌شود.
+     */
+    private interface Saved { void done(boolean ok, boolean withText); }
+
+    private void addSaved(final JSONObject item, final JSONArray text, final Saved after) {
+        new Thread(() -> {
+            boolean withText = false;
+            try {
+                if (text.length() > 0 && WorkerAuthNative.isAdmin(HTTP_FAST)) {
+                    item.put("lines", text);
+                    withText = true;
+                }
+            } catch (Throwable ignored) {}
+            final boolean ok = YtSaved.add(this, item);
+            final boolean wt = withText;
+            main.post(() -> after.done(ok, wt));
+        }, "yt-save").start();
+    }
+
+    /** 💾 لینکِ ویدیو → «داستان‌های ذخیره‌شده»ی اپ (برای مدیر، متنِ ویدیو هم). */
     private void saveYoutube() {
         YtSubtitles engine = yt;
         if (engine == null || !engine.isActive()) return;
@@ -6145,10 +6175,11 @@ public class BubbleService extends Service {
                 showNotice(msg("هنوز زیرنویسی برای ذخیره نیست", "Nothing to save yet"));
                 return;
             }
-            boolean ok = YtSaved.add(this, snap);
-            showNotice(ok
-                    ? msg("لینکِ ویدیو ذخیره شد ✓ — در «داستان‌های ذخیره‌شده» اپ", "Video link saved ✓ — see Saved stories in the app")
-                    : msg("ذخیره نشد", "Save failed"));
+            addSaved(snap, engine.transcriptLines(), (ok, withText) -> showNotice(!ok
+                    ? msg("ذخیره نشد", "Save failed")
+                    : withText
+                    ? msg("لینک و متنِ ویدیو ذخیره شد ✓ — در «داستان‌های ذخیره‌شده» اپ", "Video link and text saved ✓ — see Saved stories in the app")
+                    : msg("لینکِ ویدیو ذخیره شد ✓ — در «داستان‌های ذخیره‌شده» اپ", "Video link saved ✓ — see Saved stories in the app")));
         } catch (Throwable t) {
             showNotice(msg("ذخیره نشد", "Save failed"));
         }

@@ -44,6 +44,32 @@ final class WorkerAuthNative {
         }
     }
 
+    private static String adminToken = "";
+    private static boolean adminValue = false;
+    private static long adminAt = 0;
+
+    /**
+     * 👑 آیا این حساب مدیر است؟ فقط سرور تصمیم می‌گیرد (/api/community/caps، همان که اپ می‌پرسد).
+     * درخواستِ شبکه دارد → فقط روی رشته‌ی پس‌زمینه صدا بزن. خطا/آفلاین = مدیر نیست (کش نمی‌شود).
+     */
+    static synchronized boolean isAdmin(okhttp3.OkHttpClient http) {
+        String t = token();
+        if (t.isEmpty()) return false;
+        long now = System.currentTimeMillis();
+        if (t.equals(adminToken) && (adminValue || now - adminAt < 120000)) return adminValue;
+        String url = WORKER_HOST_PREFIX + "api/community/caps";
+        okhttp3.OkHttpClient c = http.newBuilder().callTimeout(5, java.util.concurrent.TimeUnit.SECONDS).build();
+        try (okhttp3.Response r = c.newCall(sign(new Request.Builder().url(url), url).build()).execute()) {
+            if (!r.isSuccessful() || r.body() == null) return false;
+            adminValue = new org.json.JSONObject(r.body().string()).optBoolean("admin", false);
+            adminToken = t;
+            adminAt = now;
+            return adminValue;
+        } catch (Throwable e) {
+            return false;
+        }
+    }
+
     /** فقط برای آدرسِ Workerِ خودمان هدرِ X-App-Token اضافه می‌شود. */
     static Request.Builder sign(Request.Builder b, String url) {
         if (url != null && url.startsWith(WORKER_HOST_PREFIX)) {

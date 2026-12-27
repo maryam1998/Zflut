@@ -231,6 +231,20 @@ final class YtSubtitles {
         }
     }
 
+    /** 👑 متنِ کاملِ ویدیو، جمله‌به‌جمله (فقط برای ذخیره‌ی مدیر). ترانه‌ی آهنگ ذخیره نمی‌شود. */
+    JSONArray transcriptLines() {
+        JSONArray out = new JSONArray();
+        if (isSongMode()) return out;
+        try {
+            for (String t : sentTexts) {
+                if (t == null) continue;
+                t = t.replaceAll("\\s+", " ").trim();
+                if (!t.isEmpty()) out.put(new JSONObject().put("src", t));
+            }
+        } catch (Throwable ignored) {}
+        return out;
+    }
+
     /** 🎵 الان پلیرِ فعلی یک آهنگ (غیرِ یوتیوب) است و ترانه نشان داده می‌شود. */
     boolean isSongMode() { YtMedia.State s = last; return s != null && s.hasSession && s.song; }
 

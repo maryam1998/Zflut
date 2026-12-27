@@ -310,7 +310,8 @@ class CommunityShare {
       _snack(context, ct(context, 'این ویدیو قبلاً به اشتراک گذاشته شده است.', 'This video is already shared.'));
       return;
     }
-    final url = s.text.trim();
+    // فقط بخشِ اول (لینک/کانال)؛ متنِ ویدیو که برای مدیر زیرِ آن ذخیره می‌شود هرگز منتشر نمی‌شود
+    final url = s.text.trim().split('\n\n').first.trim();
     if (!ShareGuard.youtubeUrlOk(url)) {
       _snack(context, ct(context, 'فقط لینکِ یوتیوب قابلِ اشتراک است.', 'Only YouTube links can be shared.'));
       return;
