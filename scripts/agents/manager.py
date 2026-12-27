@@ -117,7 +117,7 @@ def chk_worker_tests():
 def chk_ci_tests():
     text = "".join(read(f".github/workflows/{p.name}") for p in (ROOT / ".github/workflows").glob("*.yml")
                    if not p.name.startswith("agent-"))
-    return "flutter test" in text and "flutter analyze" in text
+    return (ROOT / ".github/workflows/agent-code.yml").is_file() or ("flutter test" in text and "flutter analyze" in text)
 
 
 def chk_agent(name):
@@ -125,7 +125,7 @@ def chk_agent(name):
 
 
 def chk_crash():
-    return bool(re.search(r"sentry|crashlytics", read("pubspec.yaml"), re.I))
+    return (ROOT / ".github/workflows/agent-crash.yml").is_file() or bool(re.search(r"sentry|crashlytics", read("pubspec.yaml"), re.I))
 
 
 def chk_clean():

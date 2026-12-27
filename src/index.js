@@ -3,6 +3,7 @@
 // مسیر این فایل باید دقیقاً src/index.js باشه (طبق wrangler.toml).
 // ---------------------------------------------------------------------------
 
+import { handleCrash } from "./crash.js";
 import { handleTranscribe } from "./transcribe.js";
 import { handleWordExample } from "./examples.js";
 import { handleCommunity, handleCommunityVersion } from "./community.js";
@@ -172,6 +173,10 @@ export default {
     }
 
     // 📈 رویدادهای استفاده از امکاناتِ سمتِ گوشی (دسته‌ای، idempotent) — قبل از authGate تا سهمیه‌ی روزانه‌ی AI را مصرف نکند
+    if (url.pathname === "/api/crash" && request.method === "POST") {
+      return handleCrash(request, env, CORS_HEADERS);
+    }
+
     if (url.pathname === "/api/events" && request.method === "POST") {
       return handleEvents(request, env, CORS_HEADERS);
     }

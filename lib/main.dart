@@ -13,6 +13,7 @@ import 'core/backend/backend_auth.dart' show BackendAuth;
 import 'core/bridge/linlearn_bridge.dart';
 import 'core/config/app_config.dart';
 import 'core/data/paid_content.dart' show PaidContent;
+import 'core/debug/crash_report.dart';
 import 'core/debug/hang_log.dart';
 import 'core/utils/low_ram_stub.dart'
     if (dart.library.io) 'core/utils/low_ram_io.dart';
@@ -47,6 +48,7 @@ Future<void> main() async {
       FlutterError.presentError(details);
       debugPrint('FlutterError: ${details.exceptionAsString()}');
       HangLog.mark('FlutterError: ${details.exceptionAsString()}');
+      CrashReport.record(details.exception, details.stack);
     };
     // در حالت release خطای ساخت ویجت به‌جای کادر خاکستری/خالی، متن خطا را نشان بده.
     ErrorWidget.builder = (details) => Material(
@@ -96,6 +98,7 @@ Future<void> main() async {
     }
 
     final prefs = await SharedPreferences.getInstance();
+    CrashReport.start(prefs); // 💥
 
     // 🔐 توکنِ نشست برای Worker (حتی برای بخشِ بومیِ حباب از همین prefs خوانده می‌شود)
     WorkerAuth.init(prefs);
@@ -148,6 +151,7 @@ Future<void> main() async {
   }, (error, stack) {
     debugPrint('Uncaught: $error\n$stack');
     HangLog.mark('Uncaught: $error\n$stack');
+    CrashReport.record(error, stack);
   });
 }
 
