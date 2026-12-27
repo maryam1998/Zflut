@@ -375,3 +375,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    import advisor_infra  # گزارش مدیریتی زیرساخت (Issue جدا)
+    advisor_infra.main(facts)
