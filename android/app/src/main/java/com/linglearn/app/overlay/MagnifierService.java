@@ -2020,6 +2020,14 @@ public class MagnifierService extends Service {
         TextView chatBtn = headBtn("\uD83D\uDCAC", v -> openChat());   // 💬 گفتگو با AI درباره‌ی این متن
         chatBtn.setContentDescription(msg("گفتگو درباره‌ی این متن", "Chat about this text"));
         bar.addView(chatBtn);
+        final TextView lessonBtn = headBtn("\uD83C\uDF93", v -> openLessonBuilder());   // 👑 فقط مدیر
+        lessonBtn.setContentDescription(msg("از این موضوع درس بساز", "Build a lesson from this"));
+        lessonBtn.setVisibility(View.GONE);
+        bar.addView(lessonBtn);
+        new Thread(() -> {
+            final boolean admin = WorkerAuthNative.isAdmin(http);
+            main.post(() -> { if (admin) lessonBtn.setVisibility(View.VISIBLE); });
+        }, "lesson-admin").start();
         bar.addView(headBtn("\u2715", v -> clearSelection()));
         bar.setOnTouchListener(new PopupMover());
         popup.addView(bar);
@@ -2546,6 +2554,15 @@ public class MagnifierService extends Service {
         closeCompose();
         composeDraft = "";
         toast(msg("کپی شد؛ در کادرِ چت «چسباندن» را بزن", "Copied; paste it into the chat"));
+    }
+
+    /** 👑 «از این موضوع درس بساز»: متنِ ذره‌بین → صفحه‌ی ساختِ درس در اپ. */
+    private void openLessonBuilder() {
+        String t = selOrig == null ? "" : selOrig.replaceAll("\\s+", " ").trim();
+        if (t.isEmpty()) { toast(msg("هنوز متنی نیست", "No text yet")); return; }
+        if (t.length() > 6000) t = t.substring(0, 6000);
+        if (PracticeSession.request(this, null, selSrc, t, "lesson")) clearSelection();
+        else toast(msg("باز نشد", "Could not open"));
     }
 
     /** 💬 «گفتگو درباره‌ی این متن»: متنِ خوانده‌شده‌ی ذره‌بین را به اپ می‌دهد تا در تب Talk با AI گفتگو شود. */

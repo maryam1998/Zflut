@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/studio/studio_builder_page.dart';
 import '../../features/tabs/speaking_call.dart' show AiPersona, PersonaStore;
 import '../constants/supported_languages.dart' show kRtlLangCodes;
 import '../storage/local_storage.dart' show localStorageProvider;
@@ -307,12 +308,33 @@ class _VideoPracticeHostState extends State<VideoPracticeHost> {
 
   void _onChanged() {
     if (!mounted) return;
+    final r = VideoPractice.pending.value;
+    if (r != null && r.kind == 'lesson') {
+      VideoPractice.pending.value = null; // 👑 صفحه‌ی خودش را دارد، نه پنجره‌ی تمرین
+      _openStudio(r);
+      return;
+    }
     setState(() {
       _view = _View.menu;
       _lesson = null;
       _note = '';
       _token++;
     });
+  }
+
+  /// 👑 «ساخت درس» (Content-to-Conversation). اگر اپ تازه باز شده، تا آماده‌شدنِ ناوبری صبر می‌کند.
+  void _openStudio(VideoPracticeRequest req, [int tries = 0]) {
+    final nav = widget.router?.routerDelegate.navigatorKey.currentState;
+    if (nav == null) {
+      if (tries < 20) {
+        Future<void>.delayed(const Duration(milliseconds: 300), () {
+          if (mounted) _openStudio(req, tries + 1);
+        });
+      }
+      return;
+    }
+    nav.push(MaterialPageRoute<void>(
+        builder: (_) => StudioBuilderPage(req: req, router: widget.router)));
   }
 
   void _close() => VideoPractice.pending.value = null;

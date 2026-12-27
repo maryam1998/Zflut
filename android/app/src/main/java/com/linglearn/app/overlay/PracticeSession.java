@@ -106,7 +106,7 @@ final class PracticeSession {
                     .put("lang", srcLang == null || srcLang.isEmpty() || "auto".equals(srcLang) ? "en" : srcLang)
                     .put("words", arr)
                     .put("content", content == null ? "" : content)
-                    .put("kind", textKind ? "text" : "")
+                    .put("kind", "lesson".equals(kind) ? "lesson" : textKind ? "text" : "")
                     .put("at", System.currentTimeMillis());
             SharedPreferences sp = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
             sp.edit().putString(KEY_PENDING, p.toString()).apply();

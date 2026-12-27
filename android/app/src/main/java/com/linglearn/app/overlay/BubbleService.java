@@ -452,6 +452,8 @@ public class BubbleService extends Service {
     private volatile boolean fullLoop = false;
     private int fullIdx = 0, fullToken = 0;
     private TextView tvSave;              // دکمه‌ی 💾 (هم حالت یوتیوب، هم ترجمه‌ی زنده)
+    private TextView tvLesson;            // 👑 🎓 «از این موضوع درس بساز» (فقط مدیر)
+    private long lessonAdminCheckedAt = 0;
     private TextView tvPractice;          // دکمه‌ی 🎥 «تمرین از این ویدیو» (به اپ می‌رود؛ فقط عنوان + لغت‌های ذخیره‌شده)
     private String lastSourceKey = "";     // پلیر|عنوانِ آخرین منبعِ صدا؛ برای نگه داشتنِ تاریخچه وقتی همان فایل ادامه پیدا می‌کند
     private String liveKey = null;        // شناسه‌ی جلسه‌ی ترجمه‌ی زنده برای ذخیره (با پاک کردنِ تاریخچه ریست می‌شود)
@@ -1837,6 +1839,11 @@ public class BubbleService extends Service {
         tvSave = headerButton("\uD83D\uDCBE", v -> saveCurrent());
         tvPractice = headerButton("\uD83C\uDFA5", v -> openPractice());
         tvPractice.setContentDescription(msg("تمرین از این ویدیو", "Practice from this video"));
+        tvLesson = headerButton("\uD83C\uDF93", v -> openLessonBuilder());
+        tvLesson.setContentDescription(msg("از این موضوع درس بساز", "Build a lesson from this"));
+        tvLesson.setVisibility(View.GONE);
+        lessonAdminCheckedAt = 0;
+        refreshLessonButton();
         loadRepeatPref();
         tvRepeat = headerButton("\u21BA", v -> cycleRepeat());
         tvRepeat.setContentDescription(msg("تکرارِ هر جمله (خاموش / ۲ / ۳ / ∞)", "Repeat each sentence (off / 2 / 3 / ∞)"));
@@ -1947,6 +1954,8 @@ public class BubbleService extends Service {
         pinRow.addView(tvRepeat);
         pinRow.addView(tvSave);
         pinRow.addView(tvPractice);
+        tvLesson.setPadding(dp(4), dp(4), dp(4), dp(4));
+        pinRow.addView(tvLesson);
         pinRow.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
         tvPin = new IconText(this);
         tvPin.setText("\uD83D\uDCCC");
@@ -5976,6 +5985,32 @@ public class BubbleService extends Service {
             tvYtAll.setTextColor(fullLoop ? COLOR_GOLD : Color.WHITE);
         }
         if (tvSave != null) tvSave.setVisibility(View.VISIBLE);
+        refreshLessonButton();
+    }
+
+    /** 👑 دکمه‌ی 🎓 فقط وقتی سرور بگوید این حساب مدیر است دیده می‌شود. */
+    private void refreshLessonButton() {
+        final TextView b = tvLesson;
+        final long now = SystemClock.uptimeMillis();
+        if (b == null || (lessonAdminCheckedAt != 0 && now - lessonAdminCheckedAt < 30000)) return;
+        lessonAdminCheckedAt = now;
+        new Thread(() -> {
+            final boolean admin = WorkerAuthNative.isAdmin(HTTP_FAST);
+            main.post(() -> b.setVisibility(admin ? View.VISIBLE : View.GONE));
+        }, "lesson-admin").start();
+    }
+
+    private void openLessonBuilder() {
+        try {
+            YtMedia.Now np = null;
+            try { np = YtMedia.nowPlaying(this); } catch (Throwable ignored) {}
+            final String content = sessionContent();
+            if (content.isEmpty()) { showNotice(msg("هنوز متنی نیست", "No text yet")); return; }
+            if (!PracticeSession.request(this, np, effectiveSource(), content, "lesson"))
+                showNotice(msg("باز نشد", "Could not open"));
+        } catch (Throwable t) {
+            showNotice(msg("باز نشد", "Could not open"));
+        }
     }
 
     private void saveCurrent() {
@@ -5983,11 +6018,8 @@ public class BubbleService extends Service {
         else saveLive();
     }
 
-    /** 🎥 «تمرین از این ویدیو»: عنوان/کانال + لغت‌های همین جلسه را به اپ می‌دهد (متنِ زیرنویس هرگز نه). */
-    private void openPractice() {
-        try {
-            YtMedia.Now np = null;
-            try { np = YtMedia.nowPlaying(this); } catch (Throwable ignored) {}
+    /** متنِ همین جلسه: زیرنویسِ حالتِ یوتیوب، وگرنه جمله‌های ترجمه‌ی زنده (حداکثر ۶۰۰۰ نویسه). */
+    private String sessionContent() {
             // محتوای ویدیو برای «بحث درباره‌ی ویدیو»: زیرنویسِ حالتِ یوتیوب، وگرنه جمله‌های ترجمه‌ی زنده‌ی همین جلسه
             String content = "";
             try {
@@ -6011,6 +6043,15 @@ public class BubbleService extends Service {
                     if (content.length() > 6000) content = content.substring(content.length() - 6000);
                 } catch (Throwable ignored) {}
             }
+            return content;
+    }
+
+    /** 🎥 «تمرین از این ویدیو»: عنوان/کانال + لغت‌های همین جلسه را به اپ می‌دهد (متنِ زیرنویس هرگز نه). */
+    private void openPractice() {
+        try {
+            YtMedia.Now np = null;
+            try { np = YtMedia.nowPlaying(this); } catch (Throwable ignored) {}
+            final String content = sessionContent();
             boolean ok = PracticeSession.request(this, np, effectiveSource(), content);
             if (!ok) showNotice(msg("باز نشد", "Could not open"));
         } catch (Throwable t) {
