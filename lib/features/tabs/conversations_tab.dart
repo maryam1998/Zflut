@@ -333,6 +333,27 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
   bool _studio = false;
   bool _isAdm = false;
 
+  /// سه گروهِ «CEFR»، «مقطعِ تحصیلی» و «Content-to-Conversation» هم‌زمان قابلِ انتخاب‌اند.
+  bool _cefr = true;
+  Set<String> _studioLevels = <String>{};
+
+  /// موضوعِ بازشده از بخشِ Content-to-Conversation است؟
+  bool _activeStudio = false;
+  bool _tourStudio = false;
+
+  /// سطح‌های انتخاب‌شده‌ی گروهی که موضوع در آن است (مقطعِ تحصیلی فیلترِ سطح ندارد)
+  Set<String> _groupLevels(String topic, bool studio) {
+    if (studio) return _studioLevels;
+    final primary = ref
+        .read(allTopicsProvider)
+        .any((t) => t.topic == topic && t.kind == 'primary');
+    return primary ? const <String>{} : _levels;
+  }
+
+  Set<String> _levelsOf(ConversationTopic t) => t.kind == 'studio'
+      ? _studioLevels
+      : (t.kind == 'primary' ? const <String>{} : _levels);
+
   List<ConversationTopic> _studioTopics() =>
       StudioStore.topics(ref.read(localStorageProvider));
 
@@ -349,7 +370,9 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
       _isAdm = true; // فقط صفحه‌ی ساختِ مدیر این درخواست را می‌فرستد
       _studio = true;
       _primary = false;
-      _levels = <String>{};
+      _cefr = false;
+      _studioLevels = <String>{};
+      _activeStudio = true;
       _query = '';
       _searchCtrl.clear();
       _reveal = 4;
@@ -440,35 +463,29 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
     'p-c2-collaborating-on-research-and-defending-findings',
   };
 
-  /// لمسِ چیپِ مقطع: در نمای مقطعِ تحصیلی افزودن/برداشتن (آخرین چیپ برداشته نمی‌شود)؛
-  /// از نمای CEFR فقط همان یک چیپ انتخاب می‌شود.
+  /// لمسِ چیپِ مقطع: افزودن/برداشتن، در کنارِ گروه‌های دیگر
+  /// (آخرین چیپ فقط وقتی برداشته می‌شود که گروهِ دیگری روشن باشد).
   void _toggleStage(String lv) {
-    if (!_primary) {
-      _primaryLevels = <String>{lv};
-      _setPrimary(true);
-      return;
-    }
-    final next = <String>{..._primaryLevels};
+    final next = _primary ? <String>{..._primaryLevels} : <String>{};
+    var on = true;
     if (next.contains(lv)) {
-      if (next.length == 1) return;
-      next.remove(lv);
+      if (next.length > 1) {
+        next.remove(lv);
+      } else if (_cefr || _studio) {
+        on = false;
+      } else {
+        return;
+      }
     } else {
       next.add(lv);
     }
     setState(() {
+      _primary = on;
       _primaryLevels = next;
       _rangeFrom = 1;
       _rangeTo = 9999; // بیشینه؛ با تعدادِ موضوع‌ها clamp می‌شود
     });
   }
-
-  void _setPrimary(bool v) => setState(() {
-        _primary = v;
-        _studio = false;
-        _levels = <String>{}; // سطح در این نما معنا ندارد
-        _rangeFrom = 1;
-        _rangeTo = 9999; // بیشینه؛ با تعدادِ موضوع‌ها clamp می‌شود
-      });
 
   // ───────────── 🔍 جستجوی سراسریِ تبِ Talk ─────────────
   // متنِ مکالمه‌ها «تنبل» لود می‌شود (در لیستِ موضوع‌ها scenarios خالی است)؛
@@ -629,7 +646,7 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
     if (t != null && !ProStatus.isPro && kFreeConversationTopics.contains(t)) {
       return const <String>{kFreeConversationLevel};
     }
-    return _levels;
+    return t == null ? _levels : _groupLevels(t, _activeStudio);
   }
 
   bool _lvOk(String l) {
@@ -640,15 +657,16 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
   /// 🔒 آیا این موضوع، با فیلترِ سطحِ فعلی، برای کاربرِ رایگان قفل است؟
   /// موضوعِ پولی همیشه قفل است؛ موضوعِ رایگان هم وقتی فیلتر فقط سطح‌های پولی
   /// (B1, B2, …) را می‌خواهد، چون جمله‌های رایگانش فقط A1 است.
-  bool _lockedFor(String topic) {
-    if (_studio || ProStatus.isPro) return false;
+  bool _lockedFor(String topic, {bool studio = false}) {
+    if (studio || ProStatus.isPro) return false;
     // 🆓 کارتی که درسِ رایگانِ مدیر دارد باز می‌شود (فقط همان درس متن دارد)
     if (ref.read(allTopicsProvider).any((t) =>
         t.topic == topic && t.kind == 'primary' && EduLessons.hasFree(t.id))) {
       return false;
     }
     if (ProStatus.topicLocked(topic)) return true;
-    return _levels.isNotEmpty && !_levels.contains(kFreeConversationLevel);
+    final lv = _groupLevels(topic, false);
+    return lv.isNotEmpty && !lv.contains(kFreeConversationLevel);
   }
 
   /// آیا موضوع در سطح‌های انتخاب‌شده جمله دارد؟
@@ -656,18 +674,22 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
   /// کاربرِ Pro (یا اگر ایندکس نبود): از خودِ سناریوها.
   bool _topicHasLevel(ConversationTopic t, ConversationsIndex? index) {
     // 📚 لود تنبل: متنِ موضوع‌ها هنوز لود نشده؛ شمارش از ایندکس می‌آید (برای Pro هم)
-    final n = index?.of(t.topic)?.total(_levels);
+    final lv = _levelsOf(t);
+    final n = t.kind == 'studio' ? null : index?.of(t.topic)?.total(lv);
     if (n != null) return n > 0;
+    bool ok(String l) => lv.isEmpty || lv.contains(l);
     return t.scenarios.any((s) =>
-        s.speakerA.any((l) => _lvOk(l.level)) ||
-        s.speakerB.any((l) => _lvOk(l.level)));
+        s.speakerA.any((l) => ok(l.level)) ||
+        s.speakerB.any((l) => ok(l.level)));
   }
 
   int _countLines(ConversationTopic t) {
     var n = 0;
+    final lv = _levelsOf(t);
+    bool ok(String l) => lv.isEmpty || lv.contains(l);
     for (final s in t.scenarios) {
-      n += s.speakerA.where((l) => _lvOk(l.level)).length;
-      n += s.speakerB.where((l) => _lvOk(l.level)).length;
+      n += s.speakerA.where((l) => ok(l.level)).length;
+      n += s.speakerB.where((l) => ok(l.level)).length;
     }
     return n;
   }
@@ -689,7 +711,7 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
     if (!mounted || _activeTopic != null) return;
     final name = _tourTopic;
     if (name == null) return;
-    _openTopic(name);
+    _openTopic(name, studio: _tourStudio);
   }
 
   void _onTourClose() {
@@ -736,7 +758,9 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
     if (r == null || r.route != '/conversations') return;
     final t = r.extra['topic'];
     if (t is! String) return;
-    final studio = _studioTopics().any((x) => x.topic == t);
+    final studio = _studioTopics().any((x) => x.topic == t) &&
+        (r.extra['studio'] == true ||
+            !ref.read(allTopicsProvider).any((x) => x.topic == t));
     if (!studio && ProStatus.topicLocked(t)) return;
     ref.read(tabRestoreProvider.notifier).state = null;
     final sc = r.extra['scenario'];
@@ -744,9 +768,9 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
     setState(() {
       if (studio) {
         _isAdm = true;
-        _primary = false;
+        _studio = true;
       }
-      _studio = studio;
+      _activeStudio = studio;
       _reveal = 4;
       _activeTopic = t;
       _openScenario = sc is int ? sc : 0;
@@ -774,9 +798,9 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
     return true;
   }
 
-  void _openTopic(String topic) {
+  void _openTopic(String topic, {bool studio = false}) {
     // 💎 موضوعِ پولی: به‌جای باز شدن، پیامِ «مخصوص Pro»
-    if (_lockedFor(topic)) {
+    if (_lockedFor(topic, studio: studio)) {
       FreeLimit.reportLocked();
       return;
     }
@@ -785,6 +809,7 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
     setState(() {
       _reveal = 4;
       _activeTopic = topic;
+      _activeStudio = studio;
       _openScenario = 0;
     });
   }
@@ -820,15 +845,14 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
   Widget _buildBody(BuildContext context) {
     final c = context.appColors;
     ref.watch(isProProvider); // با عوض شدنِ وضعیتِ Pro قفل‌ها به‌روز شوند
+    final all = ref.watch(allTopicsProvider);
     var topics = [
-      for (final t in ref.watch(allTopicsProvider))
-        if (!_studio &&
-            (t.kind == 'primary') == _primary &&
-            (!_primary ||
-                _primaryLevels
-                    .any((lv) => t.id.startsWith('p-${lv.toLowerCase()}-'))))
+      for (final t in all)
+        if (_primary &&
+            t.kind == 'primary' &&
+            _primaryLevels
+                .any((lv) => t.id.startsWith('p-${lv.toLowerCase()}-')))
           t,
-      if (_studio) ..._studioTopics(),
     ];
     if (_primary) {
       // 🏫 در هر مقطع: موضوع‌های روزمره بالاتر، درس/مدرسه/دانشگاه پایین‌تر (ترتیبِ اصلی حفظ می‌شود)
@@ -873,6 +897,14 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
           });
       }
     }
+    // ترتیبِ نمایش: CEFR ← مقطعِ تحصیلی ← Content-to-Conversation
+    topics = [
+      if (_cefr)
+        for (final t in all)
+          if (t.kind != 'primary') t,
+      ...topics,
+      if (_studio) ..._studioTopics(),
+    ];
     // 📚 شمارشِ جمله‌ی هر موضوع به‌تفکیکِ سطح (همه لازم دارند: متنِ موضوع‌ها لود تنبل است)
     final index = ref.watch(conversationsIndexProvider).valueOrNull;
 
@@ -902,7 +934,7 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
 
     final filtered = topics.where((t) {
       // فیلتر سطح: موضوعی که دست‌کم یک جمله‌ی هم‌سطح دارد
-      if (_levels.isNotEmpty && !_topicHasLevel(t, index)) {
+      if (_levelsOf(t).isNotEmpty && !_topicHasLevel(t, index)) {
         return false;
       }
       return _topicMatches(
@@ -911,7 +943,7 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
 
     if (_activeTopic != null) {
       final name = _activeTopic!;
-      if (_studio) {
+      if (_activeStudio) {
         final own = _studioTopics().where((t) => t.topic == name).firstOrNull;
         if (own != null) return _buildTopicView(context, own, null);
         _activeTopic = null; // حذف شده
@@ -938,7 +970,7 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
   /// دو گروهِ جدا بالای لیست موضوع‌ها (مثلِ تبِ لغات):
   ///  ۱) CEFR: [همه سطح‌ها] [A1] … [C2]  (چندانتخابی)
   ///  ۲) مقطعِ تحصیلی: [Preschool] [Primary School] …  (محتوای جدا: موضوع‌های p-a1-…)
-  /// انتخابِ هر گروه، گروهِ دیگر را خاموش می‌کند.
+  /// گروه‌ها هم‌زمان قابلِ انتخاب‌اند.
   Widget _levelBar() {
     final c = context.appColors;
     final ui = Localizations.localeOf(context).languageCode;
@@ -961,12 +993,16 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
         children: [
           heading(fa ? 'استاندارد CEFR' : 'CEFR level'),
           LevelChipsMulti(
-            selected: _studio ? const <String>{} : _levels,
-            allActive: (_primary || _studio) ? false : null,
+            selected: _cefr ? _levels : const <String>{},
+            allActive: _cefr ? null : false,
             onChanged: (s) => setState(() {
-              _studio = false;
-              _primary = false; // برگشت از «مقطعِ تحصیلی» به نمای CEFR
-              _levels = s;
+              // زدنِ دوباره‌ی «همه» گروه را خاموش می‌کند (اگر گروهِ دیگری روشن باشد)
+              if (_cefr && _levels.isEmpty && s.isEmpty && (_primary || _studio)) {
+                _cefr = false;
+              } else {
+                _cefr = true;
+                _levels = s;
+              }
               _rangeFrom = 1;
               _rangeTo = 9999; // بیشینه؛ با تعدادِ موضوع‌ها clamp می‌شود
             }),
@@ -990,12 +1026,18 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
             const SizedBox(height: 10),
             heading('👑 Content-to-Conversation'),
             LevelChipsMulti(
-              selected: _studio ? _levels : const <String>{},
+              selected: _studio ? _studioLevels : const <String>{},
               allActive: _studio ? null : false,
               onChanged: (s) => setState(() {
-                _studio = true;
-                _primary = false;
-                _levels = s;
+                if (_studio &&
+                    _studioLevels.isEmpty &&
+                    s.isEmpty &&
+                    (_cefr || _primary)) {
+                  _studio = false;
+                } else {
+                  _studio = true;
+                  _studioLevels = s;
+                }
                 _rangeFrom = 1;
                 _rangeTo = 9999;
               }),
@@ -1119,16 +1161,39 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
     final readTotal = topics.where((t) => topicRead.contains(t.topic)).length;
     final isPro = ProStatus.isPro;
     // 🎓 هدفِ تور = اولین موضوعِ قفل‌نشده
-    final tourIdx = visible.indexWhere((t) => !_lockedFor(t.topic));
+    final tourIdx = visible.indexWhere(
+        (t) => !_lockedFor(t.topic, studio: t.kind == 'studio'));
     _tourTopic = tourIdx >= 0 ? visible[tourIdx].topic : null;
+    _tourStudio = tourIdx >= 0 && visible[tourIdx].kind == 'studio';
     // 🔒 خلاصه‌ی قفل‌ها برای بنر (فقط کاربرِ رایگان)
-    final lockSum = (isPro || _studio || index == null)
-        ? null
-        : index.summary(visible.map((t) => t.topic), _levels,
-            isLocked: _lockedFor);
+    ConvLockSummary? lockSum;
+    if (!isPro && index != null) {
+      final cefrSum = index.summary(
+          visible
+              .where((t) => t.kind != 'primary' && t.kind != 'studio')
+              .map((t) => t.topic),
+          _levels,
+          isLocked: _lockedFor);
+      final eduSum = index.summary(
+          visible.where((t) => t.kind == 'primary').map((t) => t.topic),
+          const <String>{},
+          isLocked: _lockedFor);
+      lockSum = ConvLockSummary(
+        lockedTopics: cefrSum.lockedTopics + eduSum.lockedTopics,
+        total: cefrSum.total + eduSum.total,
+        locked: cefrSum.locked + eduSum.locked,
+        byLevel: {
+          for (final k in {...cefrSum.byLevel.keys, ...eduSum.byLevel.keys})
+            k: (cefrSum.byLevel[k] ?? 0) + (eduSum.byLevel[k] ?? 0),
+        },
+      );
+    }
 
     final showScripts =
         _primary && _primaryLevels.contains('A1') && _query.trim().isEmpty;
+    // 🔤 کارتِ الفبا درست پیش از اولین موضوعِ مقطعِ تحصیلی
+    final scriptsAt =
+        math.max(0, visible.indexWhere((t) => t.kind == 'primary'));
 
     final listMode = ref.watch(cardViewForProvider('conv')) == CardViewMode.list;
 
@@ -1190,20 +1255,22 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
           itemCount: visible.length + (showScripts ? 1 : 0),
           itemBuilder: (_, gi) {
             // 🔤 اولین کارتِ شبکه‌ی Preschool: دسته‌ی «الفبا و خط»
-            if (showScripts && gi == 0) return const AlphabetEntryCard();
-            final i = showScripts ? gi - 1 : gi;
+            if (showScripts && gi == scriptsAt) return const AlphabetEntryCard();
+            final i = showScripts && gi > scriptsAt ? gi - 1 : gi;
             final topic = visible[i];
+            final isStudio = topic.kind == 'studio';
+            final lvSel = _levelsOf(topic);
             final visual = visualForTopic(topic.topic);
-            final e = index?.of(topic.topic);
-            final locked = _lockedFor(topic.topic);
+            final e = isStudio ? null : index?.of(topic.topic);
+            final locked = _lockedFor(topic.topic, studio: isStudio);
             // 📊 درصدِ خواندن فقط از سناریوهای سطحِ انتخاب‌شده
             var scTotal = 0, scDone = 0;
             final base = (e?.scenarios ?? 0) > 0 ? e!.scenarios : topic.scenarios.length;
             final full = EduLessons.merge(topic);
             for (var k = 0; k < base + EduLessons.count(topic.id); k++) {
               final lv = _scLevels(k < base ? topic : full, e, k);
-              final want = ConvProgress.wanted(lv, _levels);
-              if (_levels.isNotEmpty && want.isEmpty) continue;
+              final want = ConvProgress.wanted(lv, lvSel);
+              if (lvSel.isNotEmpty && want.isEmpty) continue;
               scTotal++;
               if (ConvProgress.isRead(scenRead, topic.topic, k, want) ||
                   ConvProgress.isRead(scenSeen, topic.topic, k, want)) {
@@ -1218,19 +1285,19 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
               isRead: !locked && topicRead.contains(topic.topic),
               mode: locked
                   ? _CardMode.locked
-                  : (isPro || _studio ? _CardMode.open : _CardMode.free),
+                  : (isPro || isStudio ? _CardMode.open : _CardMode.free),
               lineCount: e != null
-                  ? e.total(_levels) + EduLessons.lineCount(topic.id)
-                  : (isPro || _studio ? _countLines(topic) : null),
+                  ? e.total(lvSel) + EduLessons.lineCount(topic.id)
+                  : (isPro || isStudio ? _countLines(topic) : null),
               freeCount:
-                  (e?.free(_levels) ?? 0) + EduLessons.freeLineCount(topic.id),
+                  (e?.free(lvSel) ?? 0) + EduLessons.freeLineCount(topic.id),
               levels: e != null ? e.levels : conversationLevels(topic),
               scenariosRead: locked ? 0 : scDone,
               scenariosTotal: scTotal,
-              onTap: () => _openTopic(topic.topic),
+              onTap: () => _openTopic(topic.topic, studio: isStudio),
               onToggleRead: () => topicReadN.toggle(topic.topic),
             );
-            if (_studio) {
+            if (isStudio) {
               return GestureDetector(
                   onLongPress: () => _deleteStudio(topic), child: card);
             }
@@ -1328,10 +1395,11 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
       ConversationsIndex? index) {
     final c = context.appColors;
     // 🔒 جمله‌های قفل‌شده‌ی این موضوعِ رایگان (غیر از A1) — برای کارتِ انتهای صفحه
-    final topicCounts = (ProStatus.isPro || index == null)
+    final topicCounts = (ProStatus.isPro || _activeStudio || index == null)
         ? null
         : index.of(topic.topic);
-    final lockedHere = topicCounts?.locked(_levels) ?? 0;
+    final lvSel = _groupLevels(topic.topic, _activeStudio);
+    final lockedHere = topicCounts?.locked(lvSel) ?? 0;
     final visual = visualForTopic(topic.topic);
     final scenarioRead = ref.watch(readIdsProvider('conv-scenarios'));
     final scenarioReadN = ref.read(readIdsProvider('conv-scenarios').notifier);
@@ -1355,7 +1423,11 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
 
     return SyncPlayScope(
       revision: openSc ?? topic,
-      originExtra: {'topic': topic.topic, 'scenario': openIdx},
+      originExtra: {
+        'topic': topic.topic,
+        'scenario': openIdx,
+        'studio': _activeStudio,
+      },
       mode: TrackMode.lines,
       voiceForItem: _voiceForItem,
       voiceForTrans: _voiceForTrans,
@@ -1476,7 +1548,7 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
                 ref.invalidate(conversationTopicProvider(topic.topic)),
           );
           // 👑 مدیر: انتشارِ این درس در Education stage
-          if (!_studio || !_isAdm) return card;
+          if (!_activeStudio || !_isAdm) return card;
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -1489,10 +1561,10 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
           const SizedBox(height: 4),
           LockedConversationCard(
             locked: lockedHere,
-            total: topicCounts.total(_levels),
+            total: topicCounts.total(lvSel),
             byLevel: {
               for (final lv in topicCounts.levels)
-                if ((_levels.isEmpty || _levels.contains(lv)) &&
+                if ((lvSel.isEmpty || lvSel.contains(lv)) &&
                     topicCounts.lockedAt(lv) > 0)
                   lv: topicCounts.lockedAt(lv),
             },
