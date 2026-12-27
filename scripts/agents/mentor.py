@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""🎓 مربی: درس‌ها را Issue می‌کند (بدون بازنویسیِ Issue موجود) و پیشرفت را می‌شمارد."""
-import datetime, json, os, pathlib, subprocess
+"""🎓 مربی: همه‌ی درس‌ها را Issue می‌کند (بدون بازنویسیِ Issue موجود) و پیشرفت را می‌شمارد."""
+import datetime, json, os, pathlib, subprocess, time
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 REPO = os.environ["REPO"]
@@ -30,18 +30,15 @@ def main():
         title = first.lstrip("# ").strip()
         if p.parent.name == "lessons":
             titles.append(title)
-            # هر بار فقط یک درس باز: تا درس قبلی بسته نشده، بعدی ساخته نمی‌شود
-            if title not in have and any(have.get(t, {}).get("state") == "open" for t in titles[:-1]):
-                continue
         if title not in have:
             send("POST", f"repos/{REPO}/issues", title=title, body=body)
             have[title] = {"state": "open"}
+            time.sleep(3)  # محدودیت GitHub برای ساخت پشت‌سرهم
 
     done = [t for t in titles if have.get(t, {}).get("state") == "closed"]
-    current = next((t for t in titles if have.get(t, {}).get("state") == "open"), None)
     text = (f"آخرین به‌روزرسانی: {datetime.date.today()}\n\n"
             f"درس‌های تمام‌شده: **{len(done)}**\n\n" + "".join(f"- ✅ {t}\n" for t in done) +
-            f"\nدرس فعلی: {current or 'همه تمام شد؛ از معلم درس بعدی را بخواه.'}\n\n"
+            f"\nهمه‌ی {len(titles)} درس باز است. هر درسی را که تمام کردی، در صورت تمایل ببند تا اینجا شمرده شود.\n\n"
             "برای ارزیابی هفتگی، جواب‌ها و کدت را برای معلم بفرست (docs/mentor/MENTOR.md).\n")
     if PROGRESS in have and "number" in have[PROGRESS]:
         send("PATCH", f"repos/{REPO}/issues/{have[PROGRESS]['number']}", body=text)

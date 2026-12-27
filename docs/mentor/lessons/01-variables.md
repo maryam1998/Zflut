@@ -44,4 +44,4 @@ void main() {
 - https://dart.dev/language/variables
 - https://dart.dev/language/built-in-types
 
-✅ کد و جواب‌هایت را زیر همین Issue بنویس و برای معلم بفرست. **فقط بعد از تأیید، Issue را ببند.**
+✅ کد و جواب‌هایت را زیر همین Issue بنویس و برای معلم بفرست. هر وقت خواستی سراغ درس‌های دیگر برو؛ همه باز هستند.
