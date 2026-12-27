@@ -490,6 +490,46 @@ async function routeCommunity(request, env, url, cors) {
   try {
     await ensureTables(env);
 
+    // ───────────── 🏫 درس‌های مدیر در Education stage (جدولِ جدا؛ در فهرست‌های اشتراک دیده نمی‌شوند) ─────────────
+    // GET edu_lessons → همه‌ی درس‌ها به ترتیبِ انتشار. متنِ درسِ غیرِرایگان برای کاربرِ رایگان فرستاده نمی‌شود.
+    if (path === "edu_lessons" || path === "edu_publish" || path === "edu_delete") {
+      await env.TR_DB.prepare(
+        "CREATE TABLE IF NOT EXISTS edu_lessons (id TEXT PRIMARY KEY, topic TEXT NOT NULL, title TEXT NOT NULL, " +
+        "context TEXT, lines TEXT NOT NULL, free INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL)"
+      ).run();
+      if (request.method === "GET" && path === "edu_lessons") {
+        const { results } = await env.TR_DB.prepare("SELECT * FROM edu_lessons ORDER BY created, id LIMIT 2000").all();
+        const lessons = (results || []).map((r) => {
+          let lines = [];
+          if (!freeOnly || r.free) { try { lines = JSON.parse(r.lines); } catch { /* ignore */ } }
+          return { id: r.id, topic: r.topic, title: r.title, context: r.context || "", free: !!r.free, lines };
+        });
+        return jr({ lessons }, 200, cors);
+      }
+      if (request.method !== "POST") return jr({ error: "not found" }, 404, cors);
+      if (!admin) return jr({ error: "forbidden", code: "not_allowed" }, 403, cors);
+      const b = (await request.json().catch(() => null)) || {};
+      const id = clean(b.id, 80);
+      if (!id) return jr({ error: "bad request" }, 400, cors);
+      if (path === "edu_delete") {
+        await env.TR_DB.prepare("DELETE FROM edu_lessons WHERE id = ?").bind(id).run();
+        return jr({ ok: true, id }, 200, cors);
+      }
+      const topic = clean(b.topic, 120);
+      const title = clean(b.title, MAX_TITLE);
+      const lines = (Array.isArray(b.lines) ? b.lines : []).slice(0, 60)
+        .map((l) => ({ w: l && l.w === "B" ? "B" : "A", t: String((l && l.t) || "").trim().slice(0, 1000) }))
+        .filter((l) => l.t);
+      if (!/^p-[abc][12]-/.test(topic) || !title || !lines.length) return jr({ error: "bad request" }, 400, cors);
+      // انتشارِ دوباره در همان کارت جایش را عوض نمی‌کند؛ کارتِ دیگر → آخرِ آن کارت
+      await env.TR_DB.prepare(
+        "INSERT INTO edu_lessons (id, topic, title, context, lines, free, created) VALUES (?, ?, ?, ?, ?, ?, ?) " +
+        "ON CONFLICT(id) DO UPDATE SET created = CASE WHEN edu_lessons.topic = excluded.topic THEN edu_lessons.created ELSE excluded.created END, " +
+        "topic = excluded.topic, title = excluded.title, context = excluded.context, lines = excluded.lines, free = excluded.free"
+      ).bind(id, topic, title, clean(b.context, 300), JSON.stringify(lines), b.free === true ? 1 : 0, now()).run();
+      return jr({ ok: true, id }, 200, cors);
+    }
+
     // ───────────── خواندن ─────────────
     if (request.method === "GET" && path === "caps") {
       const okAdmin = canShareVideo(env, sess);

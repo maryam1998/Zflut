@@ -46,6 +46,8 @@ import '../../core/widgets/card_view_toggle.dart';
 import '../../core/widgets/sync_item_card.dart';
 import '../../core/community/community_api.dart';
 import '../alphabet/alphabet_entry_card.dart';
+import '../studio/edu_lessons.dart';
+import '../studio/studio_publish_sheet.dart';
 import '../studio/studio_store.dart';
 import '../shell/widgets/shell_header.dart';
 import '../words/widgets/stage_chips_bar.dart' show StageChips;
@@ -624,6 +626,11 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
   /// (B1, B2, …) را می‌خواهد، چون جمله‌های رایگانش فقط A1 است.
   bool _lockedFor(String topic) {
     if (_studio || ProStatus.isPro) return false;
+    // 🆓 کارتی که درسِ رایگانِ مدیر دارد باز می‌شود (فقط همان درس متن دارد)
+    if (ref.read(allTopicsProvider).any((t) =>
+        t.topic == topic && t.kind == 'primary' && EduLessons.hasFree(t.id))) {
+      return false;
+    }
     if (ProStatus.topicLocked(topic)) return true;
     return _levels.isNotEmpty && !_levels.contains(kFreeConversationLevel);
   }
@@ -684,6 +691,9 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
     BackHandlers.add(_onSystemBack);
     StudioStore.changes.addListener(_onStudioChanged);
     StudioStore.openRequest.addListener(_onStudioOpen);
+    EduLessons.changes.addListener(_onStudioChanged);
+    EduLessons.load(ref.read(localStorageProvider));
+    unawaited(EduLessons.refresh(ref.read(localStorageProvider)));
     CommunityApi.isAdmin().then((v) {
       if (mounted && v) setState(() => _isAdm = true);
     });
@@ -734,6 +744,7 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
     BackHandlers.remove(_onSystemBack);
     StudioStore.changes.removeListener(_onStudioChanged);
     StudioStore.openRequest.removeListener(_onStudioOpen);
+    EduLessons.changes.removeListener(_onStudioChanged);
     _dlSub?.cancel();
     VoiceSlots.changes.removeListener(_onVoiceChoice);
     _gridScroll.dispose();
@@ -753,6 +764,7 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
       FreeLimit.reportLocked();
       return;
     }
+    unawaited(EduLessons.refresh(ref.read(localStorageProvider), ifStale: true));
     if (_gridScroll.hasClients) _gridOffset = _gridScroll.offset;
     setState(() {
       _reveal = 4;
@@ -775,6 +787,8 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
   @override
   Widget build(BuildContext context) {
     ref.listen(languageSelectionProvider, (_, __) => unawaited(_loadVoices()));
+    ref.listen<bool>(isProProvider,
+        (_, __) => unawaited(EduLessons.refresh(ref.read(localStorageProvider))));
     ref.listen<SpeechState>(speechControllerProvider, (_, s) => _trackRole(s));
     ref.listen<PlaybackOrigin?>(tabRestoreProvider, (prev, next) {
       if (next != null) _applyRestore(next);
@@ -888,8 +902,17 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
       }
       // 📚 لود تنبل: متنِ همین یک موضوع الان لود می‌شود (فایلِ کوچک)
       final loaded = ref.watch(conversationTopicProvider(name));
-      final topic = loaded.valueOrNull;
-      if (topic != null) return _buildTopicView(context, topic, index);
+      var topic = loaded.valueOrNull;
+      // 🆓 کارتِ پولی متنِ داخلِ اپ ندارد؛ درس‌های منتشرشده‌ی مدیر همان‌جا نشان داده می‌شوند
+      if (topic == null && !loaded.isLoading) {
+        topic = ref
+            .read(allTopicsProvider)
+            .where((t) => t.topic == name && EduLessons.count(t.id) > 0)
+            .firstOrNull;
+      }
+      if (topic != null) {
+        return _buildTopicView(context, EduLessons.merge(topic), index);
+      }
       return _buildTopicLoading(context, name, loading: loaded.isLoading);
     }
     return _buildTopicsGrid(context, filtered, index);
@@ -1166,26 +1189,29 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
                   ? _CardMode.locked
                   : (isPro || _studio ? _CardMode.open : _CardMode.free),
               lineCount: e != null
-                  ? e.total(_levels)
+                  ? e.total(_levels) + EduLessons.lineCount(topic.id)
                   : (isPro || _studio ? _countLines(topic) : null),
-              freeCount: e?.free(_levels) ?? 0,
+              freeCount:
+                  (e?.free(_levels) ?? 0) + EduLessons.freeLineCount(topic.id),
               levels: e != null ? e.levels : conversationLevels(topic),
               scenariosRead: locked
                   ? 0
                   : () {
                       var n = 0;
-                      final tot = (e?.scenarios ?? 0) > 0
-                          ? e!.scenarios
-                          : topic.scenarios.length;
+                      final tot = ((e?.scenarios ?? 0) > 0
+                              ? e!.scenarios
+                              : topic.scenarios.length) +
+                          EduLessons.count(topic.id);
                       for (var k = 0; k < tot; k++) {
                         final id = '${topic.topic}::$k';
                         if (scenRead.contains(id) || scenSeen.contains(id)) n++;
                       }
                       return n;
                     }(),
-              scenariosTotal: (e?.scenarios ?? 0) > 0
-                  ? e!.scenarios
-                  : topic.scenarios.length,
+              scenariosTotal: ((e?.scenarios ?? 0) > 0
+                      ? e!.scenarios
+                      : topic.scenarios.length) +
+                  EduLessons.count(topic.id),
               onTap: () => _openTopic(topic.topic),
               onToggleRead: () => topicReadN.toggle(topic.topic),
             );
@@ -1406,7 +1432,7 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
           final isOpen = _openScenario == i;
           final readKey = '${topic.topic}::$i';
           final isRead = scenarioRead.contains(readKey);
-          return _ScenarioCard(
+          final card = _ScenarioCard(
             scenario: sc,
             levelFilter: _effLevels,
             isOpen: isOpen,
@@ -1417,6 +1443,15 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
             onPracticeReached: () => _markScenarioRead(topic, i),
             onRetry: () =>
                 ref.invalidate(conversationTopicProvider(topic.topic)),
+          );
+          // 👑 مدیر: انتشارِ این درس در Education stage
+          if (!_studio || !_isAdm) return card;
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              card,
+              StudioPublishButton(lesson: topic, scenario: sc),
+            ],
           );
         }),
         if (shownScenarios >= totalScenarios && topicCounts != null && lockedHere > 0) ...[

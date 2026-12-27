@@ -503,6 +503,15 @@ class CommunityApi {
     _adminCap = null;
   }
 
+  /// 🏫 درس‌های منتشرشده‌ی مدیر در Education stage.
+  static Future<CommunityResult<Map<String, dynamic>>> eduLessons() => _call('GET', '/edu_lessons');
+
+  static Future<CommunityResult<Map<String, dynamic>>> eduPublish(Map<String, dynamic> lesson) =>
+      _call('POST', '/edu_publish', body: lesson);
+
+  static Future<CommunityResult<Map<String, dynamic>>> eduDelete(String id) =>
+      _call('POST', '/edu_delete', body: {'id': id});
+
   /// همه‌ی منتشرشده‌های خودم (عمومی و خصوصی).
   static Future<CommunityResult<List<CommunityCard>>> mine() async {
     final r = await _call('GET', '/mine');
