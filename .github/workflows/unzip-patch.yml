@@ -1,13 +1,27 @@
 name: Apply patch zip
 
-# هر فایل *.zip که در ریشه‌ی ریپو push شود: باز می‌شود، فایل‌ها در مسیر خودشان
-# جایگزین می‌شوند، zip حذف می‌شود، commit می‌شود و دیپلوی راه می‌افتد.
+# فقط اجرای دستی. بارگذاری zip در ریشه‌ی ریپو به‌تنهایی هیچ کاری نمی‌کند.
+# mode=check فقط گزارش می‌دهد؛ mode=apply با تایپ APPLY فایل‌ها را commit می‌کند.
+# دیپلوی فقط وقتی deploy تیک خورده باشد (و اجرا روی main باشد).
 on:
-  push:
-    branches: [ main ]
-    paths:
-      - '*.zip'
   workflow_dispatch:
+    inputs:
+      zip_name:
+        description: 'نام فایل zip در ریشه‌ی ریپو'
+        required: true
+      mode:
+        description: 'check = فقط بررسی'
+        type: choice
+        options: [check, apply]
+        default: check
+      confirm:
+        description: 'برای apply بنویس: APPLY'
+        required: false
+        default: ''
+      deploy:
+        description: 'بعد از apply دیپلوی شود'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -24,89 +38,95 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Unzip patch, copy files, delete zip
+      - name: Check (and apply) patch
+        id: patch
+        env:
+          ZIP: ${{ inputs.zip_name }}
+          MODE: ${{ inputs.mode }}
+          CONFIRM: ${{ inputs.confirm }}
         run: |
           set -euo pipefail
-          shopt -s nullglob
-          zips=(./*.zip)
-          if [ ${#zips[@]} -eq 0 ]; then
-            echo "No zip in repo root — nothing to do."
-            exit 0
+          shopt -s nullglob dotglob
+          die() { echo "::error::$1"; exit 1; }
+
+          [[ "$ZIP" =~ ^[A-Za-z0-9._\ ()-]+\.zip$ ]] || die "نام zip نامعتبر است"
+          [ -f "./$ZIP" ] || die "فایل $ZIP در ریشه‌ی ریپو نیست"
+          if [ "$MODE" = apply ] && [ "$CONFIRM" != APPLY ]; then die "برای apply باید APPLY تایپ شود"; fi
+
+          tmp="$(mktemp -d)"
+          unzip -q "./$ZIP" -d "$tmp"
+          rm -rf "$tmp/__MACOSX"
+          find "$tmp" -name '.DS_Store' -delete
+
+          src="$tmp"
+          entries=("$tmp"/*)
+          if [ ${#entries[@]} -eq 1 ] && [ -d "${entries[0]}" ]; then
+            top="$(basename "${entries[0]}")"
+            case "$top" in
+              *-main|*-master|Zflut*|Hope*) src="${entries[0]}" ;;
+              *) if [ -d "${entries[0]}/lib" ] || [ -f "${entries[0]}/pubspec.yaml" ]; then src="${entries[0]}"; fi ;;
+            esac
           fi
 
-          for z in "${zips[@]}"; do
-            echo "== Applying $z"
-            tmp="$(mktemp -d)"
-            unzip -q -o "$z" -d "$tmp"
-            rm -rf "$tmp/__MACOSX"
-            find "$tmp" -name '.DS_Store' -delete
+          # به‌جای نادیده گرفتنِ بی‌صدا، متوقف شو
+          [ -z "$(find "$src" -name .github -o -name .git)" ] || die "zip شامل .github یا .git است؛ workflowها را دستی جایگزین کن. هیچ فایلی اعمال نشد."
+          [ -z "$(find "$src" -type l)" ] || die "zip شامل symlink است"
 
-            # اگر zip یک پوشه‌ی ریشه‌ی واحد دارد، یک سطح بالا بیا. شرط: اسمش مثل zipهای گیت‌هاب
-            # باشد (X-main / X-master / Zflut-main ...) یا داخلش lib یا pubspec.yaml باشد.
-            # (قبلاً فقط حالتِ دوم بود و zip فقط‌شاملِ android/ پوشه‌ی اضافه می‌ساخت.)
-            src="$tmp"
-            entries=("$tmp"/* "$tmp"/.[!.]*)
-            if [ ${#entries[@]} -eq 1 ] && [ -d "${entries[0]}" ]; then
-              top="$(basename "${entries[0]}")"
-              case "$top" in
-                *-main|*-master|Zflut*|Hope*) src="${entries[0]}" ;;
-                *) if [ -d "${entries[0]}/lib" ] || [ -f "${entries[0]}/pubspec.yaml" ]; then src="${entries[0]}"; fi ;;
+          deletes=()
+          if [ -f "$src/_delete.txt" ]; then
+            while IFS= read -r p || [ -n "$p" ]; do
+              p="${p%$'\r'}"
+              [ -z "$p" ] && continue
+              case "/$p/" in
+                //*|*/../*|*/./*|*/.git/*|*/.github/*) die "مسیر حذف ناامن: $p" ;;
               esac
-            fi
+              deletes+=("$p")
+            done < "$src/_delete.txt"
+            rm -f "$src/_delete.txt"
+          fi
 
-            # workflow فایل‌ها را GITHUB_TOKEN اجازه‌ی push ندارد → نادیده بگیر.
-            rm -rf "$src/.github"
+          {
+            echo "### $ZIP ($MODE)"
+            echo "SHA-256: $(sha256sum "./$ZIP" | cut -d' ' -f1)"
+            echo '```'
+            while IFS= read -r f; do
+              if [ ! -e "./$f" ]; then echo "NEW     $f"
+              elif cmp -s "$src/$f" "./$f"; then echo "SAME    $f"
+              else echo "CHANGE  $f"; fi
+            done < <(cd "$src" && find . -type f | sed 's|^\./||' | sort)
+            for p in ${deletes[@]+"${deletes[@]}"}; do echo "DELETE  $p"; done
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
 
-            # فهرست حذف (اختیاری): هر خط یک مسیر نسبت به ریشه‌ی ریپو.
-            if [ -f "$src/_delete.txt" ]; then
-              while IFS= read -r p || [ -n "$p" ]; do
-                p="${p%$'\r'}"
-                [ -z "$p" ] && continue
-                case "$p" in
-                  /*|*..*|.git/*|.github/*) echo "skip unsafe path: $p"; continue ;;
-                esac
-                echo "delete: $p"
-                rm -rf -- "./$p"
-              done < "$src/_delete.txt"
-              rm -f "$src/_delete.txt"
-            fi
+          [ "$MODE" = apply ] || { echo "فقط بررسی؛ چیزی تغییر نکرد."; exit 0; }
 
-            # کپی با حفظ ساختار پوشه‌ها (جایگزین فایل‌های هم‌نام)
-            cp -a "$src"/. ./
-            rm -rf "$tmp"
-            git rm -q --cached -- "$z" 2>/dev/null || true
-            rm -f -- "$z"
-          done
+          for p in ${deletes[@]+"${deletes[@]}"}; do rm -rf -- "./$p"; done
+          cp -a "$src"/. ./
+          rm -f -- "./$ZIP"
 
-      - name: Commit and push
-        id: push
-        run: |
-          set -euo pipefail
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No changes to commit."
           else
-            git commit -m "chore: apply patch zip"
+            git commit -q -m "chore: apply patch zip"
             git push
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
-      # push با GITHUB_TOKEN workflow دیگری را trigger نمی‌کند؛ پس دیپلوی را دستی صدا می‌زنیم.
+      # push با GITHUB_TOKEN workflow دیگری را trigger نمی‌کند
       - name: Trigger deploy
-        if: steps.push.outputs.changed == 'true'
+        if: steps.patch.outputs.changed == 'true' && inputs.deploy && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh workflow run deploy-web.yml --ref main || echo "::warning::deploy-web.yml قابل اجرا نیست (غیرفعال؟) — در Actions فعالش کن"
-          # wrangler.toml / src/ عوض شده → Worker هم دیپلوی شود (push با GITHUB_TOKEN خودکار trigger نمی‌کند)
+          set -euo pipefail
+          gh workflow run deploy-web.yml --ref main
           changed="$(git diff --name-only HEAD~1 HEAD)"
           if echo "$changed" | grep -qE '^(wrangler\.toml|src/)'; then
-            gh workflow run deploy-worker.yml --ref main || echo "::warning::deploy-worker.yml اجرا نشد"
+            gh workflow run deploy-worker.yml --ref main
           fi
-          # محتوای پولی عوض شده → D1 دوباره seed شود
           if echo "$changed" | grep -qE '^(paid-content/|scripts/build-paid-content\.mjs)'; then
-            gh workflow run seed-paid-content.yml --ref main || echo "::warning::seed-paid-content.yml اجرا نشد"
+            gh workflow run seed-paid-content.yml --ref main
           fi
