@@ -3,7 +3,10 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../features/auth/providers/auth_provider.dart' show guestModeProvider;
+import '../backend/backend_auth.dart';
 import '../bridge/linlearn_bridge.dart';
+import '../config/app_config.dart' show kSkipLogin;
 import '../debug/hang_log.dart';
 import '../models/language_selection.dart';
 import '../providers/language_selection_provider.dart';
@@ -23,6 +26,12 @@ class AutoModels {
   static bool _running = false;
   static bool _again = false;
   static Timer? _retry;
+  static Timer? _loginWait;
+
+  static bool _signedIn(ProviderContainer c) =>
+      kSkipLogin ||
+      BackendAuth.instance.currentSession != null ||
+      c.read(guestModeProvider);
 
   /// یک‌بار موقعِ باز شدنِ اپ صدا زده می‌شود.
   static void start(ProviderContainer c) {
@@ -42,6 +51,19 @@ class AutoModels {
   /// همین حالا (دوباره) بررسی و دانلودِ مدل‌های ناقص را شروع می‌کند.
   static void kick(ProviderContainer c) {
     if (!NativeBridge.instance.isSupported) return;
+    // ⚡ تا کاربر وارد نشده دانلودی شروع نمی‌شود تا ورودِ گوگل کند نشود
+    if (!_signedIn(c)) {
+      _loginWait ??= Timer.periodic(const Duration(seconds: 3), (t) {
+        if (!_signedIn(c)) return;
+        t.cancel();
+        // کمی بعد از ورود، تا صفحه‌ی اول راحت بالا بیاید
+        Timer(const Duration(seconds: 8), () {
+          _loginWait = null;
+          kick(c);
+        });
+      });
+      return;
+    }
     if (_running) {
       _again = true;
       return;

@@ -9,6 +9,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app.dart';
 import 'core/auth/worker_auth.dart';
+import 'core/backend/backend_auth.dart' show BackendAuth;
 import 'core/bridge/linlearn_bridge.dart';
 import 'core/config/app_config.dart';
 import 'core/data/paid_content.dart' show PaidContent;
@@ -18,6 +19,7 @@ import 'core/utils/low_ram_stub.dart'
 import 'core/storage/durable_store.dart';
 import 'core/storage/local_storage.dart' show sharedPrefsProvider;
 import 'core/sync/app_restarter.dart';
+import 'features/auth/providers/auth_provider.dart' show kGuestPrefKey;
 import 'core/usage/market_billing.dart';
 import 'core/storage/translation_cache_db.dart';
 import 'core/web/reading_io_stub.dart'
@@ -128,7 +130,7 @@ Future<void> main() async {
     if (!kIsWeb) {
       // فایل‌های موقتِ OCR که از اجرای قبلی (کرش/ANR) مانده‌اند پاک می‌شوند
       unawaited(cleanOcrTemp());
-      prefetchOcrData();
+      unawaited(_prefetchOcrAfterLogin(prefs));
     }
 
     // AppRestarter: بعد از بازیابیِ داده‌ی ابری درخت providerها دوباره ساخته می‌شود.
@@ -147,6 +149,17 @@ Future<void> main() async {
     debugPrint('Uncaught: $error\n$stack');
     HangLog.mark('Uncaught: $error\n$stack');
   });
+}
+
+/// ⚡ دانلودِ فایل‌های OCR فقط بعد از ورود (یا ورودِ مهمان)، تا ورودِ اولِ گوگل کند نشود.
+Future<void> _prefetchOcrAfterLogin(SharedPreferences prefs) async {
+  while (!kSkipLogin &&
+      BackendAuth.instance.currentSession == null &&
+      !(prefs.getBool(kGuestPrefKey) ?? false)) {
+    await Future<void>.delayed(const Duration(seconds: 3));
+  }
+  await Future<void>.delayed(const Duration(seconds: 20));
+  prefetchOcrData();
 }
 
 /// صفحه‌ی خطای راه‌اندازی — مستقل از تم/ترجمه/Supabase تا همیشه نمایش داده شود.
