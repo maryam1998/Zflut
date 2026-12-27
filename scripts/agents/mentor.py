@@ -13,7 +13,7 @@ def gh(*args, data=None):
 
 def issues():
     out = gh("--paginate", f"repos/{REPO}/issues?state=all&creator=github-actions%5Bbot%5D&per_page=100",
-             "--jq", ".[] | {number, title, state} | @json")
+             "--jq", ".[] | {number, title, state, body} | @json")
     return {i["title"]: i for i in map(json.loads, out.splitlines())}
 
 
@@ -25,7 +25,7 @@ def main():
     have = issues()
     base = ROOT / "docs/mentor"
     titles = []
-    for p in sorted(base.glob("0*.md")) + sorted((base / "lessons").glob("*.md")):
+    for p in sorted(base.glob("0*.md")) + sorted((base / "lessons").glob("*.md"), key=lambda x: int(x.name.split("-")[0])):
         first, _, body = p.read_text(encoding="utf-8").partition("\n")
         title = first.lstrip("# ").strip()
         if p.parent.name == "lessons":
@@ -34,6 +34,10 @@ def main():
             send("POST", f"repos/{REPO}/issues", title=title, body=body)
             have[title] = {"state": "open"}
             time.sleep(3)  # محدودیت GitHub برای ساخت پشت‌سرهم
+        elif "number" in have[title] and (have[title].get("body") or "").replace("\r", "").strip() != body.strip():
+            # درس به‌روز شده → متن Issue تازه می‌شود (کامنت‌ها و باز/بسته بودن می‌ماند)
+            send("PATCH", f"repos/{REPO}/issues/{have[title]['number']}", body=body)
+            time.sleep(1)
 
     done = [t for t in titles if have.get(t, {}).get("state") == "closed"]
     text = (f"آخرین به‌روزرسانی: {datetime.date.today()}\n\n"

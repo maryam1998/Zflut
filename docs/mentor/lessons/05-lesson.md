@@ -1,39 +1,29 @@
 # 📘 درس 5: شاخه و راه‌انداز (Git)
 
+## در پروژه چه می‌کند؟
+می‌گوید سرور چه وقت دوباره منتشر شود.
+
 ## اصطلاحات
 **branch:** مسیر جداگانه‌ی کار. `main` مسیر اصلی است. **Pull Request:** درخواست بررسی و ادغام شاخه.
 
-## کد واقعی
-`.github/workflows/deploy-worker.yml`
+## کد پروژه
+📍 `.github/workflows/deploy-worker.yml` — خط 3 تا 10
 ```yaml
-on:
-  push:
-    branches: [ main ]
-    paths:
-      - 'wrangler.toml'
-      - 'src/**'
-      - '.github/workflows/deploy-worker.yml'
-  workflow_dispatch:
+   3 | on:
+   4 |   push:
+   5 |     branches: [ main ]
+   6 |     paths:
+   7 |       - 'wrangler.toml'
+   8 |       - 'src/**'
+   9 |       - '.github/workflows/deploy-worker.yml'
+  10 |   workflow_dispatch:
 ```
+
 ## توضیح خط‌به‌خط
 - `on:`: چه وقت اجرا شود.
 - `push` به `branches: [ main ]`: وقتی کد به main برسد.
 - `paths`: فقط اگر این فایل‌ها عوض شده باشند.
 - `workflow_dispatch`: دکمه‌ی اجرای دستی.
-
-## مثال مستقل
-```bash
-git switch -c my-test
-echo test >> a.txt
-git commit -am "test"
-git switch main
-```
-## تمرین پروژه
-در GitHub یک شاخه‌ی تمرینی بساز، فقط `README.md` را تغییر بده و Pull Request باز کن (ادغام نکن).
-
-## سؤال‌ها
-1. چرا مستقیم روی main کار نکنیم؟
-2. تغییر `src/` چه چیزی را راه می‌اندازد؟
 
 ## منابع رسمی
 - https://docs.github.com/en/pull-requests

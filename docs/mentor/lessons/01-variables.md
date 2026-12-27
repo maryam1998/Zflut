@@ -5,7 +5,7 @@
 - **نوع (type):** جنس داخل جعبه. `bool` فقط `true` یا `false` (بله/خیر). `String` یعنی متن.
 
 ## مثال واقعی
-فایل `lib/features/auth/ui/login_screen.dart`:
+📍 `lib/features/auth/ui/login_screen.dart` — خط 29 تا 33. این‌ها وضعیت صفحه‌ی ورود را نگه می‌دارند:
 ```dart
 bool _isSignup = false;
 bool _showPass = false;
@@ -21,27 +21,6 @@ String? _errorMsg;
 
 در همین فایل: `obscureText: !_showPass` یعنی اگر «رمز دیده شود» نه باشد، رمز را بپوشان. علامت `!` یعنی «برعکس».
 
-## مثال مستقل
-در https://dartpad.dev اجرا کن:
-```dart
-void main() {
-  String name = 'Sara';
-  bool isHappy = true;
-  print(name);
-  print(!isHappy);
-}
-```
-
-## تمرین (خودت بنویس)
-برای صفحه‌ی ورود سه متغیر بساز: ایمیلِ کاربر (متن)، «آیا وارد شده؟» (بله/خیر)، و پیام خوشامد که می‌تواند خالی باشد. هر سه را چاپ کن، بعد «وارد شده» را عوض کن و دوباره چاپ کن. ایمیل واقعی ننویس.
-
-## سؤال‌ها
-1. `bool` چه مقدارهایی می‌گیرد؟
-2. `String?` با `String` چه فرقی دارد؟
-3. اگر `_showPass = true` شود، مقدار `obscureText` چیست؟
-
 ## منابع رسمی
 - https://dart.dev/language/variables
 - https://dart.dev/language/built-in-types
-
-✅ کد و جواب‌هایت را زیر همین Issue بنویس و برای معلم بفرست. هر وقت خواستی سراغ درس‌های دیگر برو؛ همه باز هستند.
