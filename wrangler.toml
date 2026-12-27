@@ -1,6 +1,9 @@
 name = "phrasebook-api"
 main = "src/index.js"
 compatibility_date = "2026-08-01"
+# آدرسِ workers.dev روشن بماند؛ نسخه‌های نصب‌شده‌ی اپ و مسیرِ بازگشت به آن وابسته‌اند.
+# (بدونِ این خط، اگر بعداً routes اضافه شود، wrangler آن را خاموش می‌کند.)
+workers_dev = true
 
 # Non-secret config (visible in the dashboard, fine to keep here).
 # ⚠️ نکته‌ی مهم: هر بار `wrangler deploy` اجرا بشه (چه دستی، چه از طریقِ

@@ -1,7 +1,7 @@
 {
  "checked": "2026-12-26",
- "domain": "all-in-one.ir",
- "api_host": "api.all-in-one.ir",
+ "domain": "all-ling-one.ir",
+ "api_host": "api.all-ling-one.ir",
  "services": {
   "cf_paid": {"name": "Cloudflare Workers Paid", "link": "https://dash.cloudflare.com", "info": "https://developers.cloudflare.com/workers/platform/pricing/", "usd_month": 5},
   "supabase_pro": {"name": "Supabase Pro", "link": "https://supabase.com/dashboard", "info": "https://supabase.com/pricing", "usd_month": 25},

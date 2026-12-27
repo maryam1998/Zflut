@@ -13,8 +13,10 @@ trap 'rm -rf "$TMP"' EXIT
 
 DART="$ROOT/lib/core/config/backend_config.dart"
 JAVA="$ROOT/android/app/src/main/java/com/linglearn/app/overlay/BackendConfig.java"
-dart_url="$(grep -oE "https://[^'\"]+" "$DART" 2>/dev/null | sed -n 1p || true)"
-java_url="$(grep -oE "https://[^'\"]+" "$JAVA" 2>/dev/null | sed -n 1p || true)"
+# خط‌های توضیح نادیده گرفته می‌شوند تا آدرسِ داخلِ کامنت خوانده نشود
+url_of() { grep -vE '^[[:space:]]*(//|/\*|\*)' "$1" 2>/dev/null | grep -oE 'https://[A-Za-z0-9.-]+' | sed -n 1p || true; }
+dart_url="$(url_of "$DART")"
+java_url="$(url_of "$JAVA")"
 # همان آدرسی بررسی می‌شود که اپ استفاده می‌کند
 BASE="${WORKER_URL:-${dart_url:-https://phrasebook-api.phrasebookapp.workers.dev}}"
 BASE="${BASE%/}"

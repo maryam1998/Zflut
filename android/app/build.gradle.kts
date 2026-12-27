@@ -31,6 +31,13 @@ android {
         buildConfigField("String", "OCR_MODEL_BASE",
             "\"https://github.com/shmra/modow/releases/download/ocr-models-v1/\"")
 
+        // 🌐 آدرسِ جایگزینِ بک‌اند (خالی = پیش‌فرضِ BackendConfig.java). همان متغیری که به --dart-define داده می‌شود.
+        val backendOverride = System.getenv("BACKEND_BASE_URL")?.trim().orEmpty()
+        require(backendOverride.isEmpty() || Regex("https://[A-Za-z0-9.-]+").matches(backendOverride)) {
+            "BACKEND_BASE_URL باید به شکلِ https://host و بدونِ / آخر باشد"
+        }
+        buildConfigField("String", "BACKEND_BASE_URL", "\"$backendOverride\"")
+
         // 🛒 پلاگین‌های myket_iap و flutter_poolakey در همه‌ی flavorها کامپایل می‌شوند؛
         //    placeholderهای مایکت باید همیشه مقدار داشته باشند (پیش‌فرض = مایکت). bazaar آن‌ها را override می‌کند.
         manifestPlaceholders.putAll(
