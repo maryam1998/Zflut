@@ -7,6 +7,7 @@ import { handleCrash } from "./crash.js";
 import { handleTranscribe } from "./transcribe.js";
 import { handleWordExample } from "./examples.js";
 import { handleCommunity, handleCommunityVersion } from "./community.js";
+import { handleLegalPage, handleAccountDelete } from "./account.js";
 import { authGate, handleSession, verifySessionToken, handleDevices, handleDevicesLogoutAll, handleDevicesLogout, handleDevicesRevoke } from "./auth.js";
 import { handleUsage, featureOf, aiMissGate, isAdminEmail, isVipEmail } from "./usage.js";
 import { handleContent } from "./content.js";
@@ -125,6 +126,15 @@ export default {
     if (url.pathname === "/api/promo" && request.method === "GET") {
       return new Response(JSON.stringify(await readPromo(env)), {
         headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=300", ...CORS_HEADERS } });
+    }
+
+    // 📄 سیاستِ حریم خصوصی و راهنمای حذفِ حساب (صفحه‌ی عمومی، بدونِ ورود)
+    if ((url.pathname === "/privacy" || url.pathname === "/delete-account") && request.method === "GET") {
+      return handleLegalPage(url.pathname);
+    }
+    // 🗑️ حذفِ حساب از داخلِ برنامه
+    if (url.pathname === "/api/account/delete" && request.method === "POST") {
+      return handleAccountDelete(request, env, CORS_HEADERS);
     }
 
     // 🔢 بررسیِ سبکِ نسخه‌ی محتوای پیشنهادی (قبل از هر خواندنِ دیگرِ D1)

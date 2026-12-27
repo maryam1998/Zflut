@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../debug/hang_log.dart';
 import '../backend/backend_auth.dart';
 
 import '../auth/worker_auth.dart';
@@ -426,6 +427,7 @@ class CommunityApi {
     _capAt = nowMs;
     // همان پاسخ، وضعیتِ مدیر را هم دارد؛ دیگر درخواستِ جدا لازم نیست
     _adminCap = r.data!['admin'] == true;
+    unawaited(HangLog.setAdmin(_adminCap!));
     _adminUser = uid;
     _adminAt = nowMs;
     return _videoCap!;
@@ -457,6 +459,7 @@ class CommunityApi {
     final r = await _call('GET', '/caps');
     if (!r.ok) return false; // خطا کش نمی‌شود
     _adminCap = r.data!['admin'] == true;
+    unawaited(HangLog.setAdmin(_adminCap!)); // 🩺 گزارشِ هنگ فقط برای مدیر
     _adminUser = uid;
     _adminAt = nowMs;
     return _adminCap!;

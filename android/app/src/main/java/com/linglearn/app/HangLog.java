@@ -192,6 +192,8 @@ final class HangLog {
     }
 
     private static void save(Context ctx, String kind, String text) {
+        // فقط مدیر گزارش و پیام را می‌بیند (نشانه را دارت می‌سازد)
+        if (!new File(ctx.getFilesDir(), "hang_admin").exists()) return;
         String name = "AllLingOne-hang-" + kind + "-"
                 + new SimpleDateFormat("MMdd-HHmmss", Locale.US).format(new Date()) + ".txt";
         try {

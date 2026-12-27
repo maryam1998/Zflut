@@ -24,6 +24,20 @@ class HangLog {
     } catch (_) {}
   }
 
+  /// 🩺 گزارشِ هنگ (فایل و پیام) فقط وقتی این نشانه باشد ساخته می‌شود.
+  static Future<void> setAdmin(bool admin) async {
+    if (!Platform.isAndroid) return;
+    try {
+      final dir = await getApplicationSupportDirectory();
+      final f = File('${dir.path}/hang_admin');
+      if (admin) {
+        await f.create();
+      } else if (await f.exists()) {
+        await f.delete();
+      }
+    } catch (_) {}
+  }
+
   static void mark(String msg) {
     final f = _f;
     if (f == null) return;

@@ -91,6 +91,20 @@ class AccountVault {
     return need;
   }
 
+  /// 🗑️ بعد از حذفِ حساب: داده‌ی محلیِ همان حساب پاک می‌شود (تنظیماتِ دستگاه می‌ماند).
+  /// فقط از AppRestarter.restartWith صدا زده شود.
+  static Future<void> forget(SharedPreferences sp, String uid) async {
+    final keys = sp.getKeys().where(_isAccountKey).toList();
+    for (final k in keys) {
+      await sp.remove(k);
+    }
+    await DurableStore.instance.removeKeys(keys);
+    final db = _db ??= await openCacheDatabase(_dbName);
+    await _store.record(uid).delete(db);
+    await sp.remove(_kMeta);
+    await DurableStore.instance.removeKeys(<String>[_kMeta]);
+  }
+
   /// فقط وقتی صدا زده شود که هیچ providerای زنده نیست (AppRestarter.restartWith).
   static Future<void> switchTo(SharedPreferences sp, String uid) async {
     try {

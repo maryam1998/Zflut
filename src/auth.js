@@ -18,6 +18,7 @@
 // ---------------------------------------------------------------------------
 
 import { featureGate, isPro, isVipEmail } from "./usage.js";
+import { restoreKeptSub } from "./account.js";
 import { markD1Error } from "./d1_state.js";
 import { cleanDeviceId, deviceActive, deviceMode, legacyAllowed, registerDevice, handleDevicesList, handleLogoutAll, handleLogoutThis, handleRevokeDevice } from "./devices.js";
 
@@ -192,6 +193,8 @@ export async function handleSession(request, env, cors) {
     return jsonResp({ error: "please update the app", code: "update_required" }, 426, cors);
   }
   const { token, exp } = await issueSessionToken(env, user.id, email, deviceId);
+  // 💎 اگر همین ایمیل قبلاً با اشتراک حذف شده بود، اشتراکش برمی‌گردد
+  try { await restoreKeptSub(env, user.id, email); } catch (e) { console.log("session: restore sub", String(e)); }
   let pro = false;
   try { pro = await isPro(env, user.id, email); } catch { /* ignore */ }
   return jsonResp({ token, exp, pro, suspicious }, 200, cors);

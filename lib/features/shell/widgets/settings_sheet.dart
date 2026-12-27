@@ -1,3 +1,4 @@
+import 'account_legal.dart';
 import 'admin_panel_row.dart';
 import 'promo_card.dart';
 import 'spotlight_tour.dart' show SpotlightTour;
@@ -419,6 +420,8 @@ class _AccountSection extends ConsumerWidget {
           const AdminPanelRow(),
           const PromoCard(),
         ],
+        const SizedBox(height: 14),
+        AccountLegalRows(signedIn: isSignedIn),
       ],
     );
   }
