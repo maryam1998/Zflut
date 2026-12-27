@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ایجنت مدیر پروژه: چک‌لیست انتشار. فقط می‌خواند؛ تنها خروجی یک Issue است.
 
-بررسی خودکار = از روی کد و وضعیت Workflowها. کارهای دستی = تیک‌زدن داخل همان Issue.
+بررسی خودکار = از روی کد و وضعیت Workflowها. مواردِ خودکار را خودِ ایجنت تیک می‌زند؛ کارهای دستی = تیک‌زدن داخل همان Issue.
 """
 import datetime
 import glob
@@ -58,6 +58,14 @@ def chk_privacy():
 def chk_delete_account():
     rx = r"delete[-_ ]?(my[-_ ]?)?account|حذف (حساب|اکانت)"
     return in_code(rx, "lib") and in_code(rx, "src")
+
+
+def chk_web_delete():
+    return in_code(r"""pathname\s*===?\s*["']/delete-account["']""", "src")
+
+
+def chk_terms():
+    return in_code(r"terms[-_ ]?of[-_ ]?(use|service)|/terms\b|شرایط استفاده", "lib")
 
 
 def chk_target_sdk():
@@ -159,7 +167,7 @@ ITEMS = [
     ("play-payments", 1, "تصمیم درباره‌ی فروش اشتراک در نسخه‌ی Google Play", None,
      ["نسخه‌ی store الان خرید درون‌برنامه‌ای ندارد.",
       "قانون پرداخت Google Play را بخوان و تصمیم بگیر: Play Billing یا نسخه‌ای بدون فروش."]),
-    ("play-web-delete", 1, "صفحه‌ی وب درخواست حذف حساب (برای Google Play)", None,
+    ("play-web-delete", 1, "صفحه‌ی وب درخواست حذف حساب (برای Google Play)", chk_web_delete,
      ["یک صفحه‌ی عمومی با روش درخواست حذف بساز.", "لینکش را در فرم Data safety بگذار."]),
     ("play-forms", 1, "فرم‌های Play Console: Data safety، حریم خصوصی، مجوزهای حساس", None,
      ["در Play Console بخش App content را کامل کن.",
@@ -178,7 +186,7 @@ ITEMS = [
      ["ایجنت «تست و کیفیت» را درخواست کن."]),
     ("agent-security", 2, "ایجنت امنیت نصب شده", chk_agent("agent-security.yml"),
      ["فایل‌های ایجنت امنیت را (از زیپ امنیت و بکاپ) اضافه کن."]),
-    ("agent-backup", 2, "ایجنت ناظر بکاپ نصب شده", chk_agent("agent-backup-check.yml"),
+    ("agent-backup", 2, "ایجنت ناظر بکاپ نصب شده", chk_agent("agent-backup.yml"),
      ["فایل‌های ایجنت بکاپ را (از همان زیپ) اضافه کن."]),
     ("crash-reports", 2, "گزارش خودکار خرابی برنامه", chk_crash,
      ["سرویس رایگان گزارش خرابی انتخاب شود و اثرش در سیاست حریم خصوصی نوشته شود."]),
@@ -186,7 +194,7 @@ ITEMS = [
      ["در پنل هر مارکت محصولات اشتراک را ثبت کن.", "خرید آزمایشی را روی نسخه‌ی همان مارکت امتحان کن."]),
     ("listings", 2, "صفحه‌ی فروشگاه (آیکون، تصاویر، توضیحات)", None,
      ["برای هر مارکت تصاویر و توضیحات فارسی و انگلیسی آماده کن."]),
-    ("terms", 2, "شرایط استفاده", None, ["متن کوتاه شرایط استفاده و اشتراک را منتشر کن."]),
+    ("terms", 2, "شرایط استفاده داخل برنامه", chk_terms, ["متن کوتاه شرایط استفاده و اشتراک را منتشر کن."]),
     ("repo-clean", 3, "پاک‌سازی پوشه‌های قدیمی ریپو", chk_clean,
      ["پوشه‌های Hope-main و patch و فایل‌های DELETE را بعد از اطمینان و داشتن نسخه‌ی پشتیبان حذف کن."]),
 ]
@@ -251,21 +259,21 @@ def main():
         out += ["", "### 👉 قدم بعدی تو", f"**{nxt[2]}**", ""]
         out += [f"{n}. {s}" for n, s in enumerate(nxt[4], 1)]
 
-    out += ["", "### ناقص‌ها (بررسی خودکار)"]
-    for i in open_items:
+    # تیکِ مواردِ «کد» را خودِ ایجنت می‌زند؛ مواردِ «دستی» با تیکِ تو می‌مانند
+    def line(i):
+        box = "x" if result[i[0]] is True else " "
         if i[3]:
-            mark = "❔ نامشخص" if result[i[0]] is None else "❌"
-            out.append(f"- {mark} {i[2]} — {LEVEL[i[1]]}")
+            note = " (❔ نامشخص)" if result[i[0]] is None else ""
+            return f"- [{box}] {i[2]}{note} — {LEVEL[i[1]]} · 🤖 خودکار"
+        return f"- [{box}] {i[2]} — {LEVEL[i[1]]} · ✋ دستی <!--m:{i[0]}-->"
 
-    out += ["", "### کارهای دستی (بعد از انجام، تیک بزن)"]
-    for i in sorted(ITEMS, key=lambda i: i[1]):
-        if not i[3]:
-            box = "x" if result[i[0]] else " "
-            out.append(f"- [{box}] {i[2]} — {LEVEL[i[1]]} <!--m:{i[0]}-->")
+    out += ["", f"### ❌ ناقص‌ها ({len(open_items)})"]
+    out += [line(i) for i in open_items] or ["- موردی نمانده."]
 
-    out += ["", "### ✅ کامل‌شده‌ها (بررسی خودکار)"]
-    out += [f"- {i[2]}" for i in ITEMS if i[3] and result[i[0]] is True] or ["- هنوز موردی نیست."]
-    out += ["", "_بررسی‌های خودکار وجود کد و نتیجه‌ی Workflowها را می‌بینند، نه درستی کامل رفتار برنامه را._",
+    out += ["", f"### ✅ انجام‌شده‌ها ({len(done)})"]
+    out += [line(i) for i in sorted(ITEMS, key=lambda i: i[1]) if result[i[0]] is True] or ["- هنوز موردی نیست."]
+    out += ["", "_🤖 را ایجنت از روی کد و نتیجه‌ی Workflowها تیک می‌زند (درستی کامل رفتار برنامه را نمی‌بیند)؛ "
+            "✋ را بعد از انجام خودت تیک بزن._",
             "<!--state:" + json.dumps({"date": today, "done": done, "base_date": base_date, "base": base}) + "-->"]
 
     with tempfile.NamedTemporaryFile("w", encoding="utf-8", suffix=".md", delete=False) as fh:
