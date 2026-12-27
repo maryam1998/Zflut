@@ -12,7 +12,11 @@ class SubTabsRow extends StatelessWidget {
   final String activeTabKey;
   final void Function(String tabKey) onTabSelected;
 
+  /// چندانتخابی (لغات)؛ null = فقط [activeTabKey] فعال است
+  final Set<String>? activeTabKeys;
+
   const SubTabsRow({
+    this.activeTabKeys,
     super.key,
     required this.group,
     required this.activeTabKey,
@@ -70,7 +74,7 @@ class SubTabsRow extends StatelessWidget {
               icon: meta.icon,
               imageAsset: meta.imageAsset,
               label: _labelFor(L, meta.labelKey),
-              active: key == activeTabKey,
+              active: activeTabKeys?.contains(key) ?? key == activeTabKey,
               isAi: meta.isAiPowered,
               c: c,
               onTap: () => onTabSelected(key),

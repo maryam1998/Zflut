@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/models/tab_group.dart';
+import '../../../core/providers/words_mix_provider.dart';
 import '../../../core/practice/practice_follow.dart' show pinnedCallProvider;
 import '../../tabs/_hope_panel.dart' show uiContentDirection;
 import 'account_header.dart';
@@ -89,7 +90,28 @@ class ShellHeader extends StatelessWidget {
           onGroupSelected: (group) => context.go(routeOf(group.tabs.first)),
           onSettingsTap: () => SettingsSheet.show(context),
         )),
-        if (hasSubtabs)
+        if (hasSubtabs && currentGroup.tabs.contains('words'))
+          // لغات: دیکشنری من / لغات کاربردی / اسلنگ هم‌زمان قابلِ انتخاب‌اند
+          Consumer(builder: (context, ref, _) {
+            final mix = ref.watch(wordsMixProvider);
+            final selected = wordsMixOn(mix, activeTab) ? mix : {activeTab};
+            return SubTabsRow(
+              group: currentGroup,
+              activeTabKey: activeTab,
+              activeTabKeys: selected,
+              onTabSelected: (tab) {
+                final next = <String>{...selected};
+                if (!next.remove(tab)) next.add(tab);
+                if (next.isEmpty) return; // دست‌کم یکی روشن می‌ماند
+                ref.read(wordsMixProvider.notifier).state = next;
+                if (!next.contains(activeTab)) {
+                  context.go(
+                      routeOf(currentGroup.tabs.firstWhere(next.contains)));
+                }
+              },
+            );
+          })
+        else if (hasSubtabs)
           SubTabsRow(
             group: currentGroup,
             activeTabKey: activeTab,

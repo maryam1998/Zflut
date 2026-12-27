@@ -17,6 +17,8 @@ import '../../core/usage/words_index.dart';
 import '../../core/widgets/category_grid.dart';
 import '../../core/widgets/locked_words_card.dart';
 import '../words/widgets/word_list_view.dart';
+import '../../core/providers/words_mix_provider.dart';
+import 'words_tab.dart' show MixedWordsView;
 
 /// تبِ «Slang» (زیرتبِ Words) — مثل Hope.
 /// بالای لیست، لغات بر اساسِ موضوع دسته‌بندی می‌شوند (احساسات، غذا، پول، ...).
@@ -25,6 +27,9 @@ class SlangTab extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (wordsMixOn(ref.watch(wordsMixProvider), 'slang')) {
+      return const MixedWordsView();
+    }
     final words = ref.watch(filteredSlangWordsProvider);
     final src = ref.watch(slangWordsProvider);
     final topicKey = ref.watch(slangTopicProvider);

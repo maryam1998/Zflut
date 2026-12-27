@@ -17,6 +17,8 @@ import '../../core/usage/words_index.dart';
 import '../../core/widgets/category_grid.dart';
 import '../../core/widgets/locked_words_card.dart';
 import '../words/widgets/word_list_view.dart';
+import '../../core/providers/words_mix_provider.dart';
+import 'words_tab.dart' show MixedWordsView;
 
 /// تبِ «Vocab in use» (زیرتبِ Words) — مثل Hope.
 /// بالای لیست، لغات بر اساسِ موضوع دسته‌بندی می‌شوند (مثلاً «سلامت و بیماری»)
@@ -26,6 +28,9 @@ class VocabInUseTab extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (wordsMixOn(ref.watch(wordsMixProvider), 'vocabInUse')) {
+      return const MixedWordsView();
+    }
     final words = ref.watch(filteredVocabInUseWordsProvider);
     final src = ref.watch(vocabInUseWordsProvider);
     final topicKey = ref.watch(vocabTopicProvider);

@@ -6,6 +6,7 @@
 //   • tts   : پلیرِ خودِ برنامه (خواندنِ لغات/مکالمات/داستان)
 //
 // ذخیره: روزانه (yyyy-MM-dd) → ثانیه‌ی هر منبع؛ ۱۲۰ روزِ اخیر.
+import '../providers/words_mix_provider.dart';
 import 'conv_progress.dart';
 import 'dart:async';
 
@@ -483,6 +484,23 @@ final listeningStatsProvider =
       t.noteRead(c.route, pt.extra, pt.id!);
       // ✅ کارتِ بیرونیِ موضوع (فقط خودِ کارت، نه آیتم‌های داخلش) خودکار «خوانده‌شده» می‌شود
       try {
+        // انتخابِ هم‌زمانِ لغات: منبعِ واقعیِ همین لغت
+        var route = c.route;
+        final tabKey = const {
+          '/words': 'words',
+          '/vocab-in-use': 'vocabInUse',
+          '/slang': 'slang',
+        }[route];
+        final mixed =
+            tabKey != null && wordsMixOn(ref.read(wordsMixProvider), tabKey);
+        if (mixed) {
+          bool has(List<dynamic>? l) => l?.any((w) => w.sid == pt.id) ?? false;
+          route = has(ref.read(slangWordsProvider).valueOrNull)
+              ? '/slang'
+              : (has(ref.read(vocabInUseWordsProvider).valueOrNull)
+                  ? '/vocab-in-use'
+                  : '/words');
+        }
         if (c.route == '/conversations') {
           final topic = pt.extra['topic'];
           if (topic is String && topic.isNotEmpty) {
@@ -496,8 +514,8 @@ final listeningStatsProvider =
               ref.read(readIdsProvider('conv-scenarios').notifier).markRead(keys);
             }
           }
-        } else if (c.route == '/words') {
-          if (ref.read(wordsStageProvider) != null) {
+        } else if (route == '/words') {
+          if (!mixed && ref.read(wordsStageProvider) != null) {
             // 🎒 Education stage: تیکِ لغت + درصدِ کارتِ موضوع (مثلِ تمرین)
             final lid =
                 primaryReadListId(ref.read(primaryActiveLevelsProvider));
@@ -517,8 +535,8 @@ final listeningStatsProvider =
               ref.read(readIdsProvider('words-topics').notifier).markRead([topic]);
             }
           }
-        } else if (c.route == '/slang' || c.route == '/vocab-in-use') {
-          final isSlang = c.route == '/slang';
+        } else if (route == '/slang' || route == '/vocab-in-use') {
+          final isSlang = route == '/slang';
           final list = (isSlang
                   ? ref.read(slangWordsProvider)
                   : ref.read(vocabInUseWordsProvider))

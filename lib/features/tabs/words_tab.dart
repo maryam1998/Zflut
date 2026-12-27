@@ -10,6 +10,9 @@ import '../../core/providers/my_dictionary_provider.dart';
 import '../../core/providers/primary_school_provider.dart';
 import '../../core/providers/read_ids_provider.dart';
 import '../../core/providers/words_filter_provider.dart';
+import '../../core/providers/category_search_provider.dart';
+import '../../core/providers/word_sources_provider.dart';
+import '../../core/providers/words_mix_provider.dart';
 import '../../core/theme/app_theme_colors.dart';
 import '../../core/usage/free_limit.dart';
 import '../../core/usage/pro_i18n.dart';
@@ -34,6 +37,9 @@ class WordsTab extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (wordsMixOn(ref.watch(wordsMixProvider), 'words')) {
+      return const MixedWordsView();
+    }
     // 🎒 مرحله‌ی «Primary School ▸ A1»
     if (ref.watch(wordsStageProvider) == kStagePrimary) {
       return const PrimarySchoolView();
@@ -154,6 +160,132 @@ class WordsTab extends ConsumerWidget {
       lockedInfo: lockedInfo,
       levelAvailability:
           isPro ? null : _levelAvailability(index, free, scope),
+    );
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// انتخابِ هم‌زمانِ «دیکشنری من» + «لغات کاربردی» + «اسلنگ»
+// ═══════════════════════════════════════════════════════════════════
+
+/// لیستِ ادغام‌شده (فیلترِ سطح + جستجو). شناسه‌ی لغات بین سه منبع یکتاست.
+final _mixedWordsProvider = Provider<List<DailyWord>>((ref) {
+  final mix = ref.watch(wordsMixProvider);
+  final out = <DailyWord>[];
+  if (mix.contains('words')) {
+    final base = ref.watch(wordsTabBaseItemsProvider);
+    if (ref.watch(isProProvider)) {
+      out.addAll(base);
+    } else {
+      // 💎 کاربرِ رایگان: فقط لغاتِ بازِ دیکشنری و لغاتِ شخصی
+      final ids = {for (final w in ref.watch(_freeDictionaryProvider)) w.sid};
+      out.addAll(base.where((w) => w.isPersonal || ids.contains(w.sid)));
+    }
+  }
+  if (mix.contains('vocabInUse')) out.addAll(ref.watch(vocabSearchAllProvider));
+  if (mix.contains('slang')) out.addAll(ref.watch(slangSearchAllProvider));
+  return out;
+});
+
+class MixedWordsView extends ConsumerWidget {
+  const MixedWordsView({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final mix = ref.watch(wordsMixProvider);
+    final words = ref.watch(_mixedWordsProvider);
+    final slang =
+        ref.watch(slangWordsProvider).valueOrNull ?? const <DailyWord>[];
+    final vocab =
+        ref.watch(vocabInUseWordsProvider).valueOrNull ?? const <DailyWord>[];
+    final slangIds = {for (final w in slang) w.sid};
+    final vocabIds = {for (final w in vocab) w.sid};
+    final isPro = ref.watch(isProProvider);
+    final filter = ref.watch(wordsFilterProvider);
+    final index = isPro ? null : ref.watch(wordsIndexProvider).valueOrNull;
+    final ui = Localizations.localeOf(context).languageCode;
+    final fa = ui == 'fa' || ui == 'ar';
+
+    // 💎 شمارِ لغاتِ قفل‌شده و وضعیتِ چیپ‌های سطح، جمعِ منبع‌های انتخاب‌شده
+    LockedWordsInfo? lockedInfo;
+    LevelAvailability? availability;
+    if (index != null) {
+      final free = ref.watch(_freeDictionaryProvider);
+      var total = 0, locked = 0;
+      final chips = <LockedChipData>[];
+      final parts = <LevelAvailability>[];
+      void add(String label, int t, int l, LevelAvailability? a) {
+        total += t;
+        locked += l;
+        if (l > 0) chips.add(LockedChipData(label, l));
+        if (a != null) parts.add(a);
+      }
+
+      if (mix.contains('words')) {
+        final t = index.total('daily', levels: filter.levels);
+        add(
+            fa ? 'دیکشنری من' : 'My dictionary',
+            t,
+            t - _freeCount(free, const <String>{}, filter.levels),
+            _levelAvailability(index, free, const <String>{}));
+      }
+      if (mix.contains('vocabInUse')) {
+        add(
+            fa ? 'لغات کاربردی' : 'Vocab in use',
+            index.total('vocab', levels: filter.levels),
+            index.locked('vocab', levels: filter.levels),
+            index.availability('vocab'));
+      }
+      if (mix.contains('slang')) {
+        add(
+            fa ? 'اسلنگ' : 'Slang',
+            index.total('slang', levels: filter.levels),
+            index.locked('slang', levels: filter.levels),
+            index.availability('slang'));
+      }
+      final empty = {
+        for (final lv in kIndexLevels)
+          if (parts.every((p) => p.empty.contains(lv))) lv,
+      };
+      availability = LevelAvailability({
+        for (final lv in kIndexLevels)
+          if (!empty.contains(lv) &&
+              parts.every(
+                  (p) => p.empty.contains(lv) || p.locked.contains(lv)))
+            lv,
+      }, empty);
+      if (locked > 0) {
+        final lv = [
+          for (final l in kIndexLevels)
+            if (filter.levels.contains(l)) l
+        ];
+        lockedInfo = LockedWordsInfo(
+          locked: locked,
+          total: total,
+          levelsLabel: lv.isEmpty ? null : lv.join(' · '),
+          chips: chips,
+          chipsAreLevels: false,
+          searchActive: filter.query.trim().isNotEmpty,
+          query: filter.query.trim(),
+        );
+      }
+    }
+
+    return WordListView(
+      key: ValueKey('mix-${(mix.toList()..sort()).join(',')}'),
+      listId: 'words',
+      listIdOf: (w) => slangIds.contains(w.sid)
+          ? 'slang'
+          : (vocabIds.contains(w.sid) ? 'vocab-in-use' : 'words'),
+      words: words,
+      hasAnyData: words.isNotEmpty ||
+          slang.isNotEmpty ||
+          vocab.isNotEmpty ||
+          ref.watch(allDailyWordsProvider).isNotEmpty,
+      loading: ref.watch(dailyWordsLoaderProvider).isLoading,
+      freeSource: words, // 💎 لیست از قبل فقط لغاتِ باز را دارد
+      lockedInfo: lockedInfo,
+      levelAvailability: availability,
     );
   }
 }

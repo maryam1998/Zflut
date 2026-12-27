@@ -111,8 +111,9 @@ class WordVoicePractice extends ConsumerStatefulWidget {
   /// شناسه‌ی لیستِ «خوانده‌شده‌ها» ('words' / 'slang' / …): لغتی که تمرین/گوش‌دادن به آن می‌رسد
   /// خودکار «خوانده‌شده» می‌شود (مثل پلیرِ پایین). null = علامت‌گذاری نمی‌شود.
   final String? listId;
+  final String Function(DailyWord w)? listIdOf;
   const WordVoicePractice(
-      {super.key, required this.words, this.controller, this.listId});
+      {super.key, required this.words, this.controller, this.listId, this.listIdOf});
 
   @override
   ConsumerState<WordVoicePractice> createState() => _WordVoicePracticeState();
@@ -168,9 +169,9 @@ class _WordVoicePracticeState extends ConsumerState<WordVoicePractice> {
   /// ✅ لغتِ فعلیِ تمرین/گوش‌دادن خودکار «خوانده‌شده» می‌شود (مستقل از CC و هایلایت).
   void _markRead() {
     try {
-      final lid = widget.listId;
-      if (lid == null || lid.isEmpty) return;
       if (_wi < 0 || _wi >= _ws.length) return;
+      final lid = widget.listIdOf?.call(_ws[_wi]) ?? widget.listId;
+      if (lid == null || lid.isEmpty) return;
       _pc.read(readIdsProvider(lid).notifier).markRead([_ws[_wi].sid]);
       // ✅ کارتِ موضوعِ این لغت هم (در تب لغات) خودکار «خوانده‌شده» می‌شود
       if (lid == 'words') {

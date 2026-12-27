@@ -45,6 +45,9 @@ class WordListView extends ConsumerStatefulWidget {
   /// شناسه‌ی لیست برای ذخیره‌ی «خوانده‌شده‌ها» ('words' / 'slang' / …)
   final String listId;
 
+  /// لیستِ ادغام‌شده: شناسه‌ی ذخیره‌ی «خوانده‌شده»ی هر لغت (null = همان [listId])
+  final String Function(DailyWord w)? listIdOf;
+
   /// لیست لغات (خالیه = حالت خالی)
   final List<DailyWord> words;
 
@@ -91,6 +94,7 @@ class WordListView extends ConsumerStatefulWidget {
     this.showViewToggle = true,
     super.key,
     required this.listId,
+    this.listIdOf,
     required this.words,
     required this.hasAnyData,
     this.emptyMessage,
@@ -268,8 +272,23 @@ class _WordListViewState extends ConsumerState<WordListView> {
     final sel = ref.watch(languageSelectionProvider);
     final filter = ref.watch(wordsFilterProvider);
     final notifier = ref.read(wordsFilterProvider.notifier);
-    final readIds = ref.watch(readIdsProvider(widget.listId));
-    final readNotifier = ref.read(readIdsProvider(widget.listId).notifier);
+    final listIdOf = widget.listIdOf;
+    final readIds = listIdOf == null
+        ? ref.watch(readIdsProvider(widget.listId))
+        : <String>{
+            ...ref.watch(readIdsProvider('words')),
+            ...ref.watch(readIdsProvider('vocab-in-use')),
+            ...ref.watch(readIdsProvider('slang')),
+          };
+    String listOf(DailyWord w) => listIdOf?.call(w) ?? widget.listId;
+    void setRead(Iterable<DailyWord> items, bool value) {
+      final byList = <String, List<String>>{};
+      for (final w in items) {
+        (byList[listOf(w)] ??= <String>[]).add(w.sid);
+      }
+      byList.forEach((id, ids) =>
+          ref.read(readIdsProvider(id).notifier).setMany(ids, value));
+    }
 
     // با عوض‌شدنِ سطح/جستجو، بازه به ابتدای لیست برمی‌گردد (مثل Hope)
     if (filter.levelsSig != _sigLevel || filter.query != _sigQuery) {
@@ -504,10 +523,8 @@ class _WordListViewState extends ConsumerState<WordListView> {
                   readTotal: readTotal,
                   onFromChanged: (v) => setState(() => _from = v),
                   onToChanged: (v) => setState(() => _to = v),
-                  onMarkRead: () => readNotifier.setMany(
-                      visible.map((w) => w.sid), true),
-                  onClear: () => readNotifier.setMany(
-                      visible.map((w) => w.sid), false),
+                  onMarkRead: () => setRead(visible, true),
+                  onClear: () => setRead(visible, false),
                   extraAction: widget.listId == 'favorites'
                       ? null
                       : WordVoiceButton(controller: _voice),
@@ -520,7 +537,10 @@ class _WordListViewState extends ConsumerState<WordListView> {
               widget.listId != 'favorites')
             SliverToBoxAdapter(
               child: WordVoicePractice(
-                  words: visible, controller: _voice, listId: widget.listId),
+                  words: visible,
+                  controller: _voice,
+                  listId: widget.listId,
+                  listIdOf: widget.listIdOf),
             ),
           // (کاربرِ رایگان با جستجوی بی‌نتیجه هم «Nothing found» نمی‌بیند؛ کارتِ قفل
           // توضیح می‌دهد جستجو فقط روی لغاتِ رایگان است)
@@ -575,7 +595,9 @@ class _WordListViewState extends ConsumerState<WordListView> {
                       isPersonal: w.isPersonal,
                       knownTranslations: w.translations,
                       isRead: readIds.contains(w.sid),
-                      onToggleRead: () => readNotifier.toggle(w.sid),
+                      onToggleRead: () => ref
+                          .read(readIdsProvider(listOf(w)).notifier)
+                          .toggle(w.sid),
                       onRemove: w.isPersonal
                           ? () => ref
                               .read(wordsTabHiddenProvider.notifier)
