@@ -2,6 +2,11 @@ name: Build APK
 
 on:
   workflow_dispatch:
+    inputs:
+      backend_url:
+        description: 'فقط برای تست: آدرس بک‌اند (خالی = متغیر BACKEND_BASE_URL یا پیش‌فرض کد)'
+        required: false
+        default: ''
 
 # خروجی‌ها (APK/AAB) دیگر Artifact نمی‌شوند (سهمیه‌ی Actions Storage را پر می‌کرد)؛
 # به‌جایش در یک GitHub Release «پیش‌نویس» (draft) آپلود می‌شوند که فقط خودت می‌بینی
@@ -12,6 +17,8 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      BACKEND_BASE_URL: ${{ inputs.backend_url || vars.BACKEND_BASE_URL }}
     defaults:
       run:
         shell: bash   # یعنی bash -eo pipefail؛ تا خطای flutter build زیر | tee گم نشود
@@ -67,6 +74,7 @@ jobs:
           --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }} 
           --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }} 
           --dart-define=GOOGLE_WEB_CLIENT_ID=${{ secrets.GOOGLE_WEB_CLIENT_ID }} 
+          --dart-define=BACKEND_BASE_URL="$BACKEND_BASE_URL" 
           2>&1 | tee build-store-apk.log
 
       - name: Build STORE AAB (Google Play)
@@ -80,6 +88,7 @@ jobs:
           --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }} 
           --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }} 
           --dart-define=GOOGLE_WEB_CLIENT_ID=${{ secrets.GOOGLE_WEB_CLIENT_ID }} 
+          --dart-define=BACKEND_BASE_URL="$BACKEND_BASE_URL" 
           2>&1 | tee build-store-aab.log
 
       - name: Verify 64-bit only (arm64-v8a)

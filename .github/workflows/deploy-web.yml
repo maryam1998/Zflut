@@ -56,10 +56,13 @@ jobs:
           fi
 
       - name: Build web
+        env:
+          BACKEND_BASE_URL: ${{ vars.BACKEND_BASE_URL }}
         run: >
           flutter build web --release --base-href "/"
           --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }}
           --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }}
+          --dart-define=BACKEND_BASE_URL="$BACKEND_BASE_URL"
 
       - name: Create Pages project (first run only)
         continue-on-error: true

@@ -3,6 +3,11 @@ name: Build Markets
 # فقط دستی. خروجی‌ها در یک Release «پیش‌نویس» (markets-N) می‌مانند و چیزی منتشر نمی‌شود.
 on:
   workflow_dispatch:
+    inputs:
+      backend_url:
+        description: 'فقط برای تست: آدرس بک‌اند (خالی = متغیر BACKEND_BASE_URL یا پیش‌فرض کد)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -10,6 +15,7 @@ permissions:
 env:
   BUNDLESIGNER_TAG: v0.1.13
   BUNDLETOOL_VERSION: '1.18.1'
+  BACKEND_BASE_URL: ${{ inputs.backend_url || vars.BACKEND_BASE_URL }}
 
 jobs:
   build:
@@ -73,7 +79,8 @@ jobs:
             "--dart-define=SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY"
             "--dart-define=GOOGLE_WEB_CLIENT_ID=$GOOGLE_WEB_CLIENT_ID"
             "--dart-define=BAZAAR_RSA_KEY=$BAZAAR_RSA_KEY"
-            "--dart-define=MYKET_RSA_KEY=$MYKET_RSA_KEY")
+            "--dart-define=MYKET_RSA_KEY=$MYKET_RSA_KEY"
+            "--dart-define=BACKEND_BASE_URL=$BACKEND_BASE_URL")
           flutter build appbundle --flavor bazaar "${ARGS[@]}"
           flutter build apk       --flavor myket  "${ARGS[@]}"
           flutter build appbundle --flavor store  "${ARGS[@]}"
