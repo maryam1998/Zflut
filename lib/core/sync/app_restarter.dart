@@ -64,7 +64,14 @@ class _AppRestarterState extends State<AppRestarter> {
 
   @override
   Widget build(BuildContext context) {
-    if (_paused) return const ColoredBox(color: Color(0xFFEFE6C9));
+    if (_paused) {
+      return ColoredBox(
+        color: const Color(0xFFEFE6C9),
+        child: Center(
+          child: Image.asset('assets/mascot/all_ling_one_logo.png', width: 220),
+        ),
+      );
+    }
     return KeyedSubtree(
       key: ValueKey<int>(AppRestarter._tick.value),
       child: widget.builder(),

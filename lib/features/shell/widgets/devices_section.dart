@@ -125,6 +125,8 @@ class _DevicesSectionState extends ConsumerState<DevicesSection> {
     if (!yes || !mounted) return;
     setState(() => _leaving = id);
     if (current) {
+      final route = ModalRoute.of(context);
+      final nav = Navigator.of(context);
       // همان مراحلِ «خروج از حساب»
       try {
         await ref
@@ -141,7 +143,7 @@ class _DevicesSectionState extends ConsumerState<DevicesSection> {
       try {
         await createBookDisk().clearAll();
       } catch (_) {}
-      if (mounted) Navigator.pop(context);
+      if (route != null && route.isActive) nav.removeRoute(route);
       return;
     }
     final ok = await WorkerAuth.revokeDevice(id);

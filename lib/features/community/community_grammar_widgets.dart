@@ -39,6 +39,16 @@ import 'community_tab.dart' show showCommunityDetail, communityRequestProvider, 
 
 String _ui(BuildContext c) => Localizations.localeOf(c).languageCode;
 
+/// **کلمه** → پررنگ (مانند تلگرام)
+TextSpan _boldSpan(String s) {
+  final parts = s.split('**');
+  if (parts.length.isEven) return TextSpan(text: s); // ستاره‌ی بی‌جفت: همان متن
+  return TextSpan(children: [
+    for (var i = 0; i < parts.length; i++)
+      TextSpan(text: parts[i], style: i.isOdd ? const TextStyle(fontWeight: FontWeight.w900) : null),
+  ]);
+}
+
 Widget _pill(String t, Color bg, Color fg) => Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(20)),
@@ -423,9 +433,9 @@ class _SavedCard extends StatelessWidget {
                   // ❓ پرسش‌وپاسخ‌ها زیرِ ترجمه
                   for (final t in note.thread) ...[
                     const SizedBox(height: 8),
-                    Text('💬 ${t.question}',
+                    Text.rich(_boldSpan('💬 ${t.question}'),
                         textDirection: autoDir(t.question),
-                        style: TextStyle(color: c.ink, fontSize: 13.5, fontWeight: FontWeight.w700)),
+                        style: TextStyle(color: c.ink, fontSize: 13.5, fontWeight: FontWeight.w600)),
                     if (t.answer.trim().isNotEmpty) MiniMarkdown(text: t.answer, code: note.langCode),
                   ],
                 ]);
@@ -927,9 +937,6 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
               tooltip: ct(ctx, 'انصراف', 'Cancel'),
               onPressed: () => Navigator.pop(ctx, false),
             ),
-            actions: [
-              TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(ct(ctx, 'ذخیره', 'Save'))),
-            ],
           ),
           body: SafeArea(
             child: SingleChildScrollView(
@@ -946,7 +953,16 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
                 if (grammar) ...[
                   input(tr, ct(ctx, 'ترجمه', 'Translation')),
                   input(question, ct(ctx, 'پرسش', 'Question')),
+                  const SizedBox(height: 8),
+                  Text(ct(ctx, 'برای پررنگ‌شدن: **کلمه**', 'For bold: **word**'),
+                      style: const TextStyle(fontSize: 12)),
                 ],
+                const SizedBox(height: 20),
+                FilledButton.icon(
+                  onPressed: () => Navigator.pop(ctx, true),
+                  icon: const Icon(Icons.check),
+                  label: Text(ct(ctx, 'ذخیره', 'Save')),
+                ),
               ]),
             ),
           ),

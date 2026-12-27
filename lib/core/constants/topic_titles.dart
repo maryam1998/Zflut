@@ -95,7 +95,7 @@ const Map<String, String> _kDailyFa = {
   'Greetings and Small Talk': 'سلام و احوال‌پرسی',
   'Introducing People': 'معرفی کردن افراد',
   'Visiting an Old Friend': 'دیدار با دوست قدیمی',
-  'Getting Acquainted (Personal Questions)': 'آشنایی (سؤال‌های شخصی)',
+  'Getting Acquainted (Personal Questions)': 'آشنایی',
   'Invitations': 'دعوت‌ها',
   'Accepting or Refusing an Invitation': 'پذیرفتن یا رد کردن دعوت',
   'Saying Goodbye': 'خداحافظی',

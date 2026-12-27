@@ -381,6 +381,9 @@ class _AccountSection extends ConsumerWidget {
           GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () async {
+              // فقط خودِ همین پنل بسته شود؛ pop بعد از خروج، صفحه‌ی ورود را می‌بست (صفحه‌ی سیاه)
+              final route = ModalRoute.of(context);
+              final nav = Navigator.of(context);
               try {
                 // آخرین تغییرات قبل از خروج در حساب ذخیره شود
                 await ref
@@ -398,7 +401,7 @@ class _AccountSection extends ConsumerWidget {
               try {
                 await createBookDisk().clearAll();
               } catch (_) {}
-              if (context.mounted) Navigator.pop(context);
+              if (route != null && route.isActive) nav.removeRoute(route);
             },
             child: Row(
               mainAxisSize: MainAxisSize.min,

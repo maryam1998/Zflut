@@ -133,33 +133,6 @@ const List<_Step> _steps = [
     },
   ),
   _Step(
-    'dock_live',
-    Icons.translate_rounded,
-    {'en': 'Live translation', 'fa': 'ترجمه‌ی زنده'},
-    {
-      'en': 'Follow the sound of any video, podcast or clip playing on your phone, with translated subtitles in real time. It works on top of any app.\nIn the translation panel:\n🎥 Talk about this video with AI\n💾 Save this session\n↺ Repeat each sentence\n🌓 Panel transparency\n⌄ Minimize the panel',
-      'fa': 'صدای هر ویدیو، پادکست یا کلیپی که روی گوشی پخش می‌شود را همزمان با زیرنویسِ ترجمه‌شده دنبال کن؛ روی هر برنامه‌ای کار می‌کند.\nدر کادرِ ترجمه:\n🎥 بحث درباره‌ی این ویدیو با هوش مصنوعی\n💾 ذخیره‌ی همین جلسه\n↺ تکرارِ هر جمله\n🌓 کم و زیاد کردنِ شفافیتِ کادر\n⌄ کوچک‌کردنِ کادر',
-    },
-  ),
-  _Step(
-    'dock_yt',
-    Icons.smart_display_rounded,
-    {'en': 'YouTube subtitles', 'fa': 'زیرنویس یوتیوب'},
-    {
-      'en': 'Watch YouTube with subtitles in your language and tap any word to save it.\nIn the YouTube panel:\n🎥 Talk about this video with AI\n⏸ Pause / resume the video\n⏮ Play from the start\n🎬🔁 Loop the whole video\n↺ Repeat each sentence\n💾 Save',
-      'fa': 'یوتیوب را با زیرنویس به زبانِ خودت ببین و هر کلمه را بزن و ذخیره کن.\nدر کادرِ یوتیوب:\n🎥 بحث درباره‌ی این ویدیو با هوش مصنوعی\n⏸ مکث و ادامه‌ی ویدیو\n⏮ پخش از اول\n🎬🔁 تکرارِ کلِ ویدیو\n↺ تکرارِ هر جمله\n💾 ذخیره',
-    },
-  ),
-  _Step(
-    'dock_mag',
-    Icons.search_rounded,
-    {'en': 'Magnifier', 'fa': 'ذره‌بین'},
-    {
-      'en': 'Drag the magnifier over anything on your screen: text in any app, a photo, a video or a sign. Its translation and pronunciation appear right away.',
-      'fa': 'ذره‌بین را روی هر چیزِ صفحه‌ی گوشی بکش: متنِ هر برنامه، عکس، ویدیو یا تابلو. ترجمه و تلفظش همان لحظه می‌آید.',
-    },
-  ),
-  _Step(
     'account',
     Icons.menu_rounded,
     {'en': 'Menu and settings', 'fa': 'منو و تنظیمات'},
