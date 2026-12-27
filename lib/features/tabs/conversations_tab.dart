@@ -46,6 +46,7 @@ import '../../core/widgets/card_view_toggle.dart';
 import '../../core/widgets/sync_item_card.dart';
 import '../../core/community/community_api.dart';
 import '../alphabet/alphabet_entry_card.dart';
+import '../../core/stats/conv_progress.dart';
 import '../studio/edu_lessons.dart';
 import '../studio/studio_publish_sheet.dart';
 import '../studio/studio_store.dart';
@@ -608,6 +609,21 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
   }
 
   /// 💎 کاربرِ رایگان داخلِ موضوع‌های باز فقط جمله‌های A1 را می‌بیند
+  /// سطح‌های سناریوی [k] (از متن؛ اگر متن داخلِ اپ نیست از ایندکس)
+  Set<String> _scLevels(ConversationTopic t, ConvCounts? e, int k) {
+    if (k < t.scenarios.length) {
+      final s = t.scenarios[k];
+      final lv = {for (final l in [...s.speakerA, ...s.speakerB]) l.level};
+      if (lv.isNotEmpty) return lv;
+    }
+    final fromIndex = e?.scenarioLevels(k) ?? const <String>{};
+    if (fromIndex.isNotEmpty) return fromIndex;
+    // موضوعِ Education stage تک‌سطحی است (p-a2-… → A2)
+    final stage = RegExp(r'^p-([a-c][12])-').firstMatch(t.id)?.group(1);
+    if (stage != null) return {stage.toUpperCase()};
+    return e?.levels.toSet() ?? const <String>{};
+  }
+
   Set<String> get _effLevels {
     final t = _activeTopic;
     if (t != null && !ProStatus.isPro && kFreeConversationTopics.contains(t)) {
@@ -787,6 +803,7 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
   @override
   Widget build(BuildContext context) {
     ref.listen(languageSelectionProvider, (_, __) => unawaited(_loadVoices()));
+    ConvProgress.activeLevels = Set<String>.of(_effLevels);
     ref.listen<bool>(isProProvider,
         (_, __) => unawaited(EduLessons.refresh(ref.read(localStorageProvider))));
     ref.listen<SpeechState>(speechControllerProvider, (_, s) => _trackRole(s));
@@ -1179,6 +1196,20 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
             final visual = visualForTopic(topic.topic);
             final e = index?.of(topic.topic);
             final locked = _lockedFor(topic.topic);
+            // 📊 درصدِ خواندن فقط از سناریوهای سطحِ انتخاب‌شده
+            var scTotal = 0, scDone = 0;
+            final base = (e?.scenarios ?? 0) > 0 ? e!.scenarios : topic.scenarios.length;
+            final full = EduLessons.merge(topic);
+            for (var k = 0; k < base + EduLessons.count(topic.id); k++) {
+              final lv = _scLevels(k < base ? topic : full, e, k);
+              final want = ConvProgress.wanted(lv, _levels);
+              if (_levels.isNotEmpty && want.isEmpty) continue;
+              scTotal++;
+              if (ConvProgress.isRead(scenRead, topic.topic, k, want) ||
+                  ConvProgress.isRead(scenSeen, topic.topic, k, want)) {
+                scDone++;
+              }
+            }
             final card = _TopicCard(
               listMode: listMode,
               topic: topic,
@@ -1194,24 +1225,8 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
               freeCount:
                   (e?.free(_levels) ?? 0) + EduLessons.freeLineCount(topic.id),
               levels: e != null ? e.levels : conversationLevels(topic),
-              scenariosRead: locked
-                  ? 0
-                  : () {
-                      var n = 0;
-                      final tot = ((e?.scenarios ?? 0) > 0
-                              ? e!.scenarios
-                              : topic.scenarios.length) +
-                          EduLessons.count(topic.id);
-                      for (var k = 0; k < tot; k++) {
-                        final id = '${topic.topic}::$k';
-                        if (scenRead.contains(id) || scenSeen.contains(id)) n++;
-                      }
-                      return n;
-                    }(),
-              scenariosTotal: ((e?.scenarios ?? 0) > 0
-                      ? e!.scenarios
-                      : topic.scenarios.length) +
-                  EduLessons.count(topic.id),
+              scenariosRead: locked ? 0 : scDone,
+              scenariosTotal: scTotal,
               onTap: () => _openTopic(topic.topic),
               onToggleRead: () => topicReadN.toggle(topic.topic),
             );
@@ -1304,7 +1319,7 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
     try {
       ref
           .read(readIdsProvider('conv-scenarios').notifier)
-          .markRead(['${topic.topic}::$idx']);
+          .markRead(ConvProgress.keys(topic.topic, idx, _effLevels));
       ref.read(readIdsProvider('conv-topics').notifier).markRead([topic.topic]);
     } catch (_) {}
   }
@@ -1430,8 +1445,9 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
             return const SizedBox.shrink();
           }
           final isOpen = _openScenario == i;
-          final readKey = '${topic.topic}::$i';
-          final isRead = scenarioRead.contains(readKey);
+          final scLv = _scLevels(topic, topicCounts, i);
+          final want = ConvProgress.wanted(scLv, _effLevels);
+          final isRead = ConvProgress.isRead(scenarioRead, topic.topic, i, want);
           final card = _ScenarioCard(
             scenario: sc,
             levelFilter: _effLevels,
@@ -1439,7 +1455,22 @@ class _ConversationsTabState extends ConsumerState<ConversationsTab> {
             isRead: isRead,
             onToggle: () =>
                 setState(() => _openScenario = isOpen ? null : i),
-            onToggleRead: () => scenarioReadN.toggle(readKey),
+            onToggleRead: () {
+              if (!isRead) {
+                scenarioReadN.markRead(
+                    ConvProgress.keys(topic.topic, i, _effLevels));
+                return;
+              }
+              // برداشتنِ تیک فقط برای سطحِ فعلی
+              for (final id in const ['conv-scenarios', 'conv-seen']) {
+                final old = ref.read(readIdsProvider(id));
+                final next =
+                    ConvProgress.unmarked(old, topic.topic, i, scLv, want);
+                final n = ref.read(readIdsProvider(id).notifier);
+                n.setMany(old.difference(next), false);
+                n.setMany(next.difference(old), true);
+              }
+            },
             onPracticeReached: () => _markScenarioRead(topic, i),
             onRetry: () =>
                 ref.invalidate(conversationTopicProvider(topic.topic)),

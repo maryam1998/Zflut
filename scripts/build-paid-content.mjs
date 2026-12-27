@@ -142,6 +142,9 @@ function buildConvIndex() {
           if (free && l.level === FREE_LEVEL) e.f[i]++;
         }
       }
+      // l = سطح‌های هر سناریو (بیتِ ۰ = A1 …) برای درصدِ خواندنِ جدا در هر سطح
+      e.l = t.scenarios.map((s) => [...(s.speakerA || []), ...(s.speakerB || [])]
+        .reduce((m, x) => (LEVELS.indexOf(x.level) < 0 ? m : m | (1 << LEVELS.indexOf(x.level))), 0));
       out.topics[t.topic] = e;
     }
   }

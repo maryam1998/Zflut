@@ -6,6 +6,7 @@
 //   • tts   : پلیرِ خودِ برنامه (خواندنِ لغات/مکالمات/داستان)
 //
 // ذخیره: روزانه (yyyy-MM-dd) → ثانیه‌ی هر منبع؛ ۱۲۰ روزِ اخیر.
+import 'conv_progress.dart';
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -489,12 +490,10 @@ final listeningStatsProvider =
             // 📊 درصدِ پیشرفتِ کارت + ✅ تیکِ خودکارِ سناریو وقتی پلیر به آن می‌رسد (مثلِ تمرین)
             final sc = pt.extra['scenario'];
             if (sc is int) {
-              ref
-                  .read(readIdsProvider('conv-seen').notifier)
-                  .markRead(['$topic::$sc']);
-              ref
-                  .read(readIdsProvider('conv-scenarios').notifier)
-                  .markRead(['$topic::$sc']);
+              final keys =
+                  ConvProgress.keys(topic, sc, ConvProgress.activeLevels);
+              ref.read(readIdsProvider('conv-seen').notifier).markRead(keys);
+              ref.read(readIdsProvider('conv-scenarios').notifier).markRead(keys);
             }
           }
         } else if (c.route == '/words') {

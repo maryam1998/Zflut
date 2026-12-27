@@ -27,7 +27,16 @@ class ConvCounts {
 
   /// جمله‌های رایگان به‌تفکیکِ سطح
   final List<int> f;
-  const ConvCounts(this.scenarios, this.t, this.f);
+  /// سطح‌های هر سناریو به‌صورتِ بیت (بیتِ ۰ = A1 … بیتِ ۵ = C2)
+  final List<int> l;
+  const ConvCounts(this.scenarios, this.t, this.f, [this.l = const <int>[]]);
+
+  Set<String> scenarioLevels(int k) => k < 0 || k >= l.length
+      ? const <String>{}
+      : {
+          for (var i = 0; i < kIndexLevels.length; i++)
+            if (l[k] & (1 << i) != 0) kIndexLevels[i]
+        };
 
   factory ConvCounts.fromJson(Object? j) {
     List<int> l(Object? x) => x is List
@@ -35,7 +44,9 @@ class ConvCounts {
         : List<int>.filled(kIndexLevels.length, 0);
     final m = j is Map ? j : const {};
     final s = m['s'];
-    return ConvCounts(s is num ? s.toInt() : 0, l(m['t']), l(m['f']));
+    final masks = m['l'];
+    return ConvCounts(s is num ? s.toInt() : 0, l(m['t']), l(m['f']),
+        masks is List ? [for (final e in masks) (e as num).toInt()] : const <int>[]);
   }
 
   static int _sum(List<int> a, Set<String> lv) {
