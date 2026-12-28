@@ -13,17 +13,17 @@
 // ---------------------------------------------------------------------------
 
 const DEFAULT_PLANS = [
-  { id: "1m", price: 299000 },
-  { id: "3m", price: 799000, discount: "11%", monthly: 266333 },
-  { id: "6m", price: 1499000, discount: "16%", monthly: 249833 },
-  { id: "12m", price: 2890000, discount: "19%", monthly: 240833, original_price: 3588000 },
+  { id: "1m", price: 399000 },
+  { id: "3m", price: 990000, discount: "17%", monthly: 330000 },
+  { id: "6m", price: 1790000, discount: "25%", monthly: 298333 },
+  { id: "12m", price: 2890000, discount: "40%", monthly: 240833, original_price: 4788000 },
 ];
 
 const DEFAULT_EARLY_BIRD = {
   enabled: true,
   plan: "12m",
   sku: "pro_12m_eb",
-  price: 1990000,
+  price: 2190000,
   original_price: 2890000,
   label: "فقط ۵۰ نفر اول",
   capacity: 50,
