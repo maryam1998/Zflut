@@ -15,6 +15,8 @@ import 'core/config/app_config.dart';
 import 'core/data/paid_content.dart' show PaidContent;
 import 'core/debug/crash_report.dart';
 import 'core/debug/hang_log.dart';
+import 'core/net/backend_failover_stub.dart'
+    if (dart.library.io) 'core/net/backend_failover_io.dart';
 import 'core/utils/low_ram_stub.dart'
     if (dart.library.io) 'core/utils/low_ram_io.dart';
 import 'core/storage/durable_store.dart';
@@ -98,6 +100,7 @@ Future<void> main() async {
     }
 
     final prefs = await SharedPreferences.getInstance();
+    installBackendFailover(prefs); // 🔁 قبل از ساخته شدنِ کلاینت‌های شبکه
     CrashReport.start(prefs); // 💥
 
     // 🔐 توکنِ نشست برای Worker (حتی برای بخشِ بومیِ حباب از همین prefs خوانده می‌شود)

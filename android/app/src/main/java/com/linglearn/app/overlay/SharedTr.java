@@ -42,6 +42,7 @@ final class SharedTr {
             .connectTimeout(3, TimeUnit.SECONDS)
             .readTimeout(4, TimeUnit.SECONDS)
             .writeTimeout(3, TimeUnit.SECONDS)
+            .addInterceptor(BackendFailover.INSTANCE)
             .build();
 
     private static final ExecutorService IO = Executors.newSingleThreadExecutor(new ThreadFactory() {

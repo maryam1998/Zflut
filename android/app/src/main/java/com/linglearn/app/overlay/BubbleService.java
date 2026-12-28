@@ -152,6 +152,7 @@ public class BubbleService extends Service {
             .writeTimeout(15, TimeUnit.SECONDS)
             .callTimeout(40, TimeUnit.SECONDS)
             .retryOnConnectionFailure(true)
+            .addInterceptor(BackendFailover.INSTANCE)   // 🔁 HTTP_FAST هم ارث می‌برد
             .build();
     private static final OkHttpClient HTTP_FAST = HTTP.newBuilder()
             .connectTimeout(6, TimeUnit.SECONDS)
