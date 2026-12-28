@@ -5,6 +5,7 @@
 """
 import hashlib, html, json, os, re, subprocess, tempfile, urllib.request
 from datetime import date
+import advisor
 import jalali
 
 TITLE = "🚀 ایجنت راهنمای انتشار"
@@ -46,6 +47,20 @@ def market_build():
         return None
     return r == "success"
 
+def domain_steps():
+    """دامنه خریده شده (advisor_catalog.json)؛ فقط کارِ باقی‌مانده را بر اساس وضعیت واقعی می‌گوید."""
+    name, api = advisor.CAT["domain"], advisor.CAT["api_host"]
+    state = advisor.domain_state()
+    ns = [f"دامنه‌ی {name} را داری؛ خرید لازم نیست. در Cloudflare با Add a domain (پلن Free) اضافه‌اش کن.",
+          "دو Nameserver که Cloudflare می‌دهد را در nic.ir بگذار و صبر کن تا Active شود."]
+    host = [f"Cloudflare → Workers & Pages → Worker برنامه → Settings → Domains & Routes → Add → Custom domain → {api}"]
+    code = [f"آدرس https://{api} را در lib/core/config/backend_config.dart و BackendConfig.java (هر دو یکسان) بگذار و push کن."]
+    if state == "ok":
+        return code
+    if state == "no_api":
+        return host + code
+    return ns + host + code
+
 def steps():
     """(شماره، عنوان، بررسی‌های خودکار [(نام، نتیجه، راه رفع)]، کارِ دستی [قدم‌ها])"""
     main, gradle = read("lib/main.dart"), read("android/app/build.gradle.kts")
@@ -54,9 +69,7 @@ def steps():
     dart = read("lib/core/config/backend_config.dart")
     java = read("android/app/src/main/java/com/linglearn/app/overlay/BackendConfig.java")
     server = read("src/index.js")
-    domain_how = ["یک دامنه بخر.",
-                  "Cloudflare → Workers & Pages → Worker برنامه → Settings → Domains & Routes → Add → Custom domain.",
-                  "آدرس تازه را در lib/core/config/backend_config.dart و BackendConfig.java (هر دو یکسان) بگذار و push کن."]
+    domain_how = domain_steps()
     return [
         ("1", "دامنه‌ی اختصاصی برای Worker",
          [("آدرس سرور در هر دو فایل دیگر workers.dev نیست",
