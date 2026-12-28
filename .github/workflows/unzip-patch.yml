@@ -1,9 +1,12 @@
 name: Apply patch zip
 
-# فقط اجرای دستی. بارگذاری zip در ریشه‌ی ریپو به‌تنهایی هیچ کاری نمی‌کند.
-# mode=check فقط گزارش می‌دهد؛ mode=apply با تایپ APPLY فایل‌ها را commit می‌کند.
-# دیپلوی فقط وقتی deploy تیک خورده باشد (و اجرا روی main باشد).
+# آپلود zip در ریشه‌ی ریپو (برنچ main) → خودکار apply و دیپلوی می‌شود.
+# اجرای دستی هم مثل قبل هست (check / apply).
 on:
+  push:
+    branches: [ main ]
+    paths:
+      - '*.zip'
   workflow_dispatch:
     inputs:
       zip_name:
@@ -37,18 +40,31 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
 
       - name: Check (and apply) patch
         id: patch
         env:
           ZIP: ${{ inputs.zip_name }}
-          MODE: ${{ inputs.mode }}
-          CONFIRM: ${{ inputs.confirm }}
+          MODE: ${{ github.event_name == 'push' && 'apply' || inputs.mode }}
+          CONFIRM: ${{ github.event_name == 'push' && 'APPLY' || inputs.confirm }}
+          BEFORE: ${{ github.event.before }}
         run: |
           set -euo pipefail
           shopt -s nullglob dotglob
           die() { echo "::error::$1"; exit 1; }
 
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            git cat-file -e "$BEFORE^{commit}" 2>/dev/null || BEFORE="$GITHUB_SHA~1"
+            mapfile -d '' -t zips < <(git diff -z --name-only --no-renames --diff-filter=AM "$BEFORE" "$GITHUB_SHA" -- ':(glob)*.zip')
+          else
+            zips=("$ZIP")
+          fi
+          [ ${#zips[@]} -gt 0 ] || { echo "zip تازه‌ای نیست."; exit 0; }
+
+          for ZIP in "${zips[@]}"; do
           [[ "$ZIP" =~ ^[A-Za-z0-9._\ ()-]+\.zip$ ]] || die "نام zip نامعتبر است"
           [ -f "./$ZIP" ] || die "فایل $ZIP در ریشه‌ی ریپو نیست"
           if [ "$MODE" = apply ] && [ "$CONFIRM" != APPLY ]; then die "برای apply باید APPLY تایپ شود"; fi
@@ -98,11 +114,13 @@ jobs:
             echo '```'
           } | tee -a "$GITHUB_STEP_SUMMARY"
 
-          [ "$MODE" = apply ] || { echo "فقط بررسی؛ چیزی تغییر نکرد."; exit 0; }
+          [ "$MODE" = apply ] || { echo "فقط بررسی؛ چیزی تغییر نکرد."; continue; }
 
           for p in ${deletes[@]+"${deletes[@]}"}; do rm -rf -- "./$p"; done
           cp -a "$src"/. ./
           rm -f -- "./$ZIP"
+          done
+          [ "$MODE" = apply ] || exit 0
 
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -117,7 +135,7 @@ jobs:
 
       # push با GITHUB_TOKEN workflow دیگری را trigger نمی‌کند
       - name: Trigger deploy
-        if: steps.patch.outputs.changed == 'true' && inputs.deploy && github.ref == 'refs/heads/main'
+        if: steps.patch.outputs.changed == 'true' && (github.event_name == 'push' || inputs.deploy) && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
