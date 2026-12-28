@@ -16,7 +16,9 @@ const Color _kMustardPressed = Color(0xFFB8860B);
 
 /// صفحه‌ی ورود: گوگل · ایمیل/رمز (ورود و ساخت حساب + فراموشی رمز) · مهمان.
 class LoginScreen extends ConsumerStatefulWidget {
-  const LoginScreen({super.key});
+  /// از دکمه‌ی Get Started: مستقیم فرمِ ثبت‌نام باز شود.
+  final bool startInSignup;
+  const LoginScreen({super.key, this.startInSignup = false});
 
   @override
   ConsumerState<LoginScreen> createState() => _LoginScreenState();
@@ -120,6 +122,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   @override
   void initState() {
     super.initState();
+    _isSignup = widget.startInSignup;
     WorkerAuth.deviceBlocked.addListener(_onDeviceBlocked);
     WidgetsBinding.instance.addPostFrameCallback((_) => _onDeviceBlocked());
     // ⚡ گوگل را از قبل آماده کن تا بعد از لمسِ دکمه تأخیر نداشته باشد

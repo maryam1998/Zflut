@@ -7,8 +7,8 @@ import '../../features/auth/providers/auth_provider.dart';
 import '../config/app_config.dart';
 import '../storage/local_storage.dart' show sharedPrefsProvider;
 import '../../features/auth/ui/login_screen.dart';
+import '../../features/onboarding/welcome_onboarding.dart';
 import '../../features/shell/app_shell.dart';
-import '../../features/shell/widgets/onboarding_overlay.dart';
 import '../../features/tabs/conversations_tab.dart';
 import '../../features/tabs/favorites_tab.dart';
 import '../../features/tabs/grammar_tab.dart';
@@ -39,6 +39,10 @@ String _startLocation(Ref ref) {
   return '/conversations';
 }
 
+/// صفحه‌ی شروع هنوز دیده نشده؟
+bool _needsWelcome(Ref ref) =>
+    !(ref.read(sharedPrefsProvider).getBool(kOnboardingSeenKey) ?? false);
+
 /// روتر — معادلِ تصمیم App.jsx بین LoginScreen و PhrasebookMain.
 /// redirect بر اساس سشن Supabase.
 final appRouterProvider = Provider<GoRouter>((ref) {
@@ -46,8 +50,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   if (kSkipLogin) {
     return GoRouter(
       initialLocation: _startLocation(ref),
-      redirect: (context, state) =>
-          state.matchedLocation == '/login' ? _startLocation(ref) : null,
+      redirect: (context, state) {
+        // بدونِ ورود: فقط در اولین اجرا (هنوز تبی ذخیره نشده)
+        final fresh = _needsWelcome(ref) &&
+            ref.read(sharedPrefsProvider).getString(kLastTabPrefKey) == null;
+        if (state.matchedLocation == '/welcome') {
+          return fresh ? null : _startLocation(ref);
+        }
+        if (fresh) return '/welcome';
+        return state.matchedLocation == '/login' ? _startLocation(ref) : null;
+      },
       routes: _routes,
       errorBuilder: _errorBuilder,
     );
@@ -74,8 +86,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       final loggedIn = ref.read(authRepositoryProvider).currentSession != null ||
           ref.read(guestModeProvider);
       final goingToLogin = state.matchedLocation == '/login';
-      if (!loggedIn) return goingToLogin ? null : '/login';
-      if (goingToLogin) return _startLocation(ref);
+      final onWelcome = state.matchedLocation == '/welcome';
+      if (!loggedIn) {
+        if (_needsWelcome(ref)) return onWelcome ? null : '/welcome';
+        return goingToLogin ? null : '/login';
+      }
+      if (goingToLogin || onWelcome) return _startLocation(ref);
       return null;
     },
     routes: _routes,
@@ -95,12 +111,13 @@ GoRoute _tab(String path, Widget Function() build) => GoRoute(
     );
 
 final List<RouteBase> _routes = [
-  // بارِ اول: انتخابِ زبان (آنبوردینگ) روی صفحه‌ی ورود، یعنی قبل از هر چیز دیگر
+  // 👋 سه اسلایدِ شروع — فقط بارِ اول بعد از نصب
+  GoRoute(path: '/welcome', builder: (_, __) => const WelcomeOnboardingPage()),
+  // انتخابِ زبانِ مادری بعد از ورود، داخلِ AppShell نمایش داده می‌شود
   GoRoute(
     path: '/login',
-    builder: (_, __) => const Stack(
-      fit: StackFit.expand,
-      children: [LoginScreen(), OnboardingOverlay()],
+    builder: (_, state) => LoginScreen(
+      startInSignup: state.uri.queryParameters['mode'] == 'signup',
     ),
   ),
   ShellRoute(
