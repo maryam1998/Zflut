@@ -21,7 +21,7 @@ import { beginAi } from "./load.js";
 import { handleTrShare } from "./trshare.js";
 import { handleEvents, logServerEvent } from "./events.js";
 import { handleAdmin } from "./admin_api.js";
-import { isPanelAdmin } from "./admin_auth.js";
+import { isPanelAdmin, requireAdmin } from "./admin_auth.js";
 import { readPromo } from "./promo.js";
 import { readAds, recordAdEvents } from "./ads.js";
 import { withAiConfig, sectionSetup } from "./ai_config.js";
@@ -71,6 +71,8 @@ export default {
     }
 
     if (url.pathname === "/health" && request.method === "GET") {
+      // عموم فقط زنده بودنِ سرور را می‌بیند؛ جزئیات فقط برای مدیرِ واردشده
+      if (!(await requireAdmin(request, env))) return json({ ok: true });
       return json({
         ok: true,
         providers: getProviderChain(env),
@@ -96,7 +98,7 @@ export default {
       return handleAdmin(request, env, url);
     }
 
-    // 📊 پنلِ گزارشِ مصرفِ AI (با ADMIN_KEY؛ جدا از /api/*)
+    // 📊 پنلِ گزارشِ مصرفِ AI (با ورودِ مدیر؛ جدا از /api/*)
     if (url.pathname === "/admin/usage-report" && request.method === "GET") {
       return handleAdminReport(request, env, url);
     }

@@ -10,12 +10,13 @@
 //   AI_PRICING         = {"gemini":[1.25,10.00],"deepseek":[0.28,0.42],"default":[0,0]}   [ورودی, خروجی] به دلار/۱M توکن
 //   AI_ALERT_COST_USD  = "0.50"   هشدار: هزینه‌ی تخمینیِ یک کاربر در یک روز بیشتر از این شد
 //   AI_ALERT_CALLS     = "400"    هشدار: تعدادِ درخواستِ API یک کاربر در یک روز بیشتر از این شد
-//   ADMIN_KEY (secret) = کلیدِ دسترسی به پنل:  /admin/usage-report?key=...   و پنلِ امتیازها:  /admin/credits?key=...
+//   دسترسی به /admin/usage-report و /admin/credits فقط با ورودِ مدیر در /admin (کوکیِ نشست) — کلید در URL نیست.
 // ---------------------------------------------------------------------------
 import { verifySessionToken } from "./auth.js";
 import { logServerEvent } from "./events.js";
 import { recordAiKind } from "./conv_stats.js";
 import { setupRollup } from "./ai_rollup.js";
+import { requireAdmin } from "./admin_auth.js";
 
 let ready = false;
 async function ensure(env) {
@@ -146,21 +147,22 @@ export async function recordUsage(env, request, o) {
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const usd = (micro) => "$" + ((micro || 0) / 1e6).toFixed(4);
 
+function adminOnly() {
+  return new Response(
+    '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><p dir="rtl">ابتدا <a href="/admin">وارد پنل مدیر</a> شوید، سپس دوباره این صفحه را باز کنید.</p>',
+    { status: 403, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } }
+  );
+}
+
 function table(title, head, rows) {
   return `<h2>${esc(title)}</h2><div class="w"><table><tr>${head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr>` +
     rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("") + "</table></div>";
 }
 
-/** GET /admin/usage-report?key=ADMIN_KEY[&from=YYYY-MM-DD&to=YYYY-MM-DD&user=email&format=json] */
+/** GET /admin/usage-report[?from=YYYY-MM-DD&to=YYYY-MM-DD&user=email&format=json] */
 export async function handleAdminReport(request, env, url) {
   const plain = (t, s) => new Response(t, { status: s, headers: { "Content-Type": "text/plain; charset=utf-8" } });
-  if (!env.ADMIN_KEY) return plain("not found", 404);
-  // مقایسه‌ی زمان‌ثابت (در برابر timing attack)
-  const given = String(url.searchParams.get("key") || "");
-  const want = String(env.ADMIN_KEY);
-  let diff = given.length ^ want.length;
-  for (let i = 0; i < want.length; i++) diff |= (given.charCodeAt(i) || 0) ^ want.charCodeAt(i);
-  if (diff !== 0) return plain("forbidden", 403);
+  if (!(await requireAdmin(request, env))) return adminOnly();
   if (!env.TR_DB) return plain("D1 not configured", 500);
   try {
     await ensure(env);
@@ -209,7 +211,7 @@ export async function handleAdminReport(request, env, url) {
 
     if (url.searchParams.get("format") === "json") {
       return new Response(JSON.stringify({ from, to, byFeature, byProvider, byUser, byDay, alerts, month, capped, topCredits, globalToday }, null, 1),
-        { headers: { "Content-Type": "application/json; charset=utf-8" } });
+        { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
     }
     const H = ["", "درخواست", "از کش", "به API", "توکن ورودی*", "توکن خروجی*", "هزینه*"];
     const row = (r) => [r.k || "(نامشخص)", r.calls, r.cache_calls, r.api_calls, r.in_tok, r.out_tok, usd(r.cost)];
@@ -229,7 +231,7 @@ ${table("هر قابلیت", ["قابلیت", ...H.slice(1)], byFeature.map(row)
 ${table("هر ارائه‌دهنده (فقط درخواست‌های API)", ["ارائه‌دهنده", ...H.slice(1)], byProvider.map(row))}
 ${table("هر کاربر (۲۰۰ مورد اول؛ برای جزئیات ?user=email)", ["کاربر", ...H.slice(1)], byUser.map((r) => row({ ...r, k: r.k || r.uid })))}
 ${table("هر روز", ["روز", ...H.slice(1)], byDay.map(row))}</html>`;
-    return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8" } });
+    return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
   } catch (e) {
     return plain("error: " + String(e), 500);
   }
@@ -237,15 +239,10 @@ ${table("هر روز", ["روز", ...H.slice(1)], byDay.map(row))}</html>`;
 
 
 // ───────────── 🪙 پنلِ امتیازها (Credits Metrics) — فقط ادمین ─────────────
-/** GET /admin/credits?key=ADMIN_KEY[&month=YYYY-MM][&q=email][&sort=used|capped|recent][&format=json] */
+/** GET /admin/credits[?month=YYYY-MM][&q=email][&sort=used|capped|recent][&format=json] */
 export async function handleAdminCredits(request, env, url) {
   const plain = (t, s) => new Response(t, { status: s, headers: { "Content-Type": "text/plain; charset=utf-8" } });
-  if (!env.ADMIN_KEY) return plain("not found", 404);
-  const given = String(url.searchParams.get("key") || "");
-  const want = String(env.ADMIN_KEY);
-  let diff = given.length ^ want.length;
-  for (let i = 0; i < want.length; i++) diff |= (given.charCodeAt(i) || 0) ^ want.charCodeAt(i);
-  if (diff !== 0) return plain("forbidden", 403);
+  if (!(await requireAdmin(request, env))) return adminOnly();
   if (!env.TR_DB) return plain("D1 not configured", 500);
   try {
     await ensure(env);
@@ -295,12 +292,11 @@ export async function handleAdminCredits(request, env, url) {
 
     if (url.searchParams.get("format") === "json") {
       return new Response(JSON.stringify({ month, cap, users: rows.length, capped: cappedN, totalUsed, freeCallsAfterCap: freeCalls, featTotals, rows }, null, 1),
-        { headers: { "Content-Type": "application/json; charset=utf-8" } });
+        { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
     }
 
     const fmtT = (ms) => (ms ? new Date(ms).toISOString().replace("T", " ").slice(0, 16) + " UTC" : "—");
-    const key = encodeURIComponent(given);
-    const base = `/admin/credits?key=${key}`;
+    const base = "/admin/credits";
     const bar = (pct) => `<div class="bar"><i style="width:${Math.min(100, pct)}%" class="${pct >= 100 ? "full" : pct >= 80 ? "hi" : ""}"></i></div>`;
     const featTxt = (o) => Object.entries(o.features).map(([k, v]) => `${esc(k)}: ${v.credits}${v.free_calls ? ` <span class="g">(+${v.free_calls} رایگان)</span>` : ""}`).join(" · ") || "—";
     const body = rows.map((o) => `<tr class="${o.capped_at ? "cap" : ""}"><td class="l">${esc(o.user)}</td><td>${o.used} / ${o.cap}</td>` +
@@ -315,17 +311,17 @@ td.l{text-align:right}tr.cap td{background:#fff1f0}.bar{width:90px;height:8px;ba
 .bar i{display:block;height:100%;background:#4caf50}.bar i.hi{background:#ff9800}.bar i.full{background:#d32f2f}.g{color:#2e7d32}small{color:#666}
 form{margin:10px 0}input,select,button{padding:5px 8px;font:inherit}a{color:#1a5fb4}</style>
 <h1>🪙 پنل امتیازهای ماهانه — ${esc(month)}</h1>
-<form method="get" action="/admin/credits"><input type="hidden" name="key" value="${esc(given)}">
+<form method="get" action="/admin/credits">
 ماه: <input name="month" value="${esc(month)}" size="8"> جست‌وجوی ایمیل: <input name="q" value="${esc(q)}">
 مرتب‌سازی: <select name="sort"><option value="used"${sort === "used" ? " selected" : ""}>بیشترین مصرف</option><option value="capped"${sort === "capped" ? " selected" : ""}>زمانِ رسیدن به سقف</option><option value="recent"${sort === "recent" ? " selected" : ""}>تازه‌ترین</option></select>
-<button>نمایش</button> <a href="${base}&month=${esc(month)}&format=json">JSON</a> · <a href="/admin/usage-report?key=${key}">گزارش هزینه‌ی AI</a></form>
+<button>نمایش</button> <a href="${base}?month=${esc(month)}&format=json">JSON</a> · <a href="/admin/usage-report">گزارش هزینه‌ی AI</a></form>
 <div class="cards"><div class="card"><b>${users.length}</b>کاربرِ فعال</div><div class="card"><b>${cappedN}</b>رسیده به سقف (${cap})</div>
 <div class="card"><b>${totalUsed}</b>مجموع امتیازِ مصرفی</div><div class="card"><b>${freeCalls}</b>درخواستِ بعد از سقف (مدل رایگان/ML Kit)</div></div>
 <h2>مصرفِ هر کاربر</h2><div class="w"><table><tr><th>کاربر</th><th>مصرف / سقف</th><th>درصد</th><th>زمانِ رسیدن به سقف</th><th>ریز مصرف به تفکیکِ قابلیت (امتیاز)</th></tr>${body || '<tr><td colspan="5">داده‌ای نیست</td></tr>'}</table></div>
 <h2>جمعِ هر قابلیت</h2><div class="w"><table><tr><th>قابلیت</th><th>درخواستِ پولی</th><th>امتیازِ مصرفی</th><th>درخواستِ رایگان بعد از سقف</th></tr>${ft || '<tr><td colspan="4">—</td></tr>'}</table></div>
 <small>«درخواستِ رایگان بعد از سقف» = چند بار کاربری که امتیازش تمام شده بی‌صدا با مدل رایگان جواب گرفته؛ ترجمه‌ها در این عدد با ML Kit گوشی هم می‌روند ولی فقط درخواست‌هایی که به Worker رسیده‌اند شمرده می‌شوند.
 ساعتِ همه‌ی زمان‌ها UTC است و امتیازها اولِ هر ماهِ UTC صفر می‌شوند.</small></html>`;
-    return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8" } });
+    return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
   } catch (e) {
     return plain("error: " + String(e), 500);
   }
