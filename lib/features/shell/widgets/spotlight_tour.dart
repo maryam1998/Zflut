@@ -1363,10 +1363,11 @@ class _SpotlightTourState extends ConsumerState<SpotlightTour>
         return;
       }
       setState(() => _demoRunning = true);
+      final demo = src; // non-null copy for the closure below
       void closeLater(int ms) {
         _demoTimer = Timer(Duration(milliseconds: ms), () {
           try {
-            src.closeCard();
+            demo.closeCard();
           } catch (_) {}
         });
       }
