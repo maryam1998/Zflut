@@ -5,6 +5,7 @@
 """
 import hashlib, html, json, os, re, subprocess, tempfile, urllib.request
 from datetime import date
+import jalali
 
 TITLE = "🚀 ایجنت راهنمای انتشار"
 # (نام، آدرس، کلیدواژه‌ها؛ خالی = کل متن)
@@ -189,7 +190,7 @@ def main():
     subprocess.run(["bash", "scripts/agents/report.sh", "put", TITLE, f.name], check=True)
     if changed:  # Issue تازه = اعلان برای کسانی که ریپو را Watch کرده‌اند
         gh("-X", "POST", f"repos/{os.environ['REPO']}/issues",
-           "-f", f"title=🔔 تغییر در صفحه‌های قوانین انتشار ({date.today()})",
+           "-f", f"title=🔔 تغییر در صفحه‌های قوانین انتشار ({jalali.add(str(date.today()))})",
            "-f", "body=" + "\n".join(changed))
 
 if __name__ == "__main__":

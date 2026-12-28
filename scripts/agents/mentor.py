@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """🎓 مربی: همه‌ی درس‌ها را Issue می‌کند (بدون بازنویسیِ Issue موجود) و پیشرفت را می‌شمارد."""
 import datetime, json, os, pathlib, subprocess, time
+import jalali
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 REPO = os.environ["REPO"]
@@ -44,6 +45,7 @@ def main():
             f"درس‌های تمام‌شده: **{len(done)}**\n\n" + "".join(f"- ✅ {t}\n" for t in done) +
             f"\nهمه‌ی {len(titles)} درس باز است. هر درسی را که تمام کردی، در صورت تمایل ببند تا اینجا شمرده شود.\n\n"
             "برای ارزیابی هفتگی، جواب‌ها و کدت را برای معلم بفرست (docs/mentor/MENTOR.md).\n")
+    text = jalali.add(text)
     if PROGRESS in have and "number" in have[PROGRESS]:
         send("PATCH", f"repos/{REPO}/issues/{have[PROGRESS]['number']}", body=text)
     elif PROGRESS not in have:

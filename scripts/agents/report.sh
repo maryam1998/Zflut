@@ -25,6 +25,7 @@ case "$CMD" in
       -e 's#(postgres(ql)?://)[^[:space:]]+#\1[REDACTED]#g' \
       -e 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/[REDACTED]/g' \
       "$BODY" > "$SAFE"
+    python3 "$(dirname "$0")/jalali.py" "$SAFE" || true   # تاریخ شمسی کنار میلادی
     if [ -n "$NUM" ]; then
       gh api -X PATCH "repos/$REPO/issues/$NUM" -F "body=@$SAFE" -f state=open --silent
     else

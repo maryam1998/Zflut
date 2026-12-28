@@ -6,6 +6,7 @@
 خروجی: یک Issue فارسی + فایل HTML (با کادر نرخ دلار).
 """
 import datetime
+import jalali
 import html
 import json
 import os
@@ -574,7 +575,7 @@ def main():
     blocks = build(data, now, spent, note if data.get("ds_key") else "")
     out = ROOT / "ai-cost-report"
     out.mkdir(exist_ok=True)
-    (out / "ai-cost-report.html").write_text(to_html(blocks, rate), encoding="utf-8")
+    (out / "ai-cost-report.html").write_text(jalali.add(to_html(blocks, rate)), encoding="utf-8")
     md = to_markdown(blocks, rate) + "\n_آموزش: docs/AI-COST.md_\n" + (f"<!--usd_toman:{rate}-->\n" if rate else "")
     md += f"<!--ds:{json.dumps(state)}-->\n" if state else ""
     with tempfile.NamedTemporaryFile("w", encoding="utf-8", suffix=".md", delete=False) as fh:
