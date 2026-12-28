@@ -48,7 +48,11 @@ class TourDemoSource {
   final Rect? Function() rect;
   final Future<void>? Function(bool phrase) open;
   final void Function() closeCard;
+
+  /// آیا این متن لغتِ مناسبِ نمایش دارد (نه اسمِ خاص)؟
+  final bool Function() hasGoodWord;
   const TourDemoSource({
+    required this.hasGoodWord,
     required this.rect,
     required this.open,
     required this.closeCard,
@@ -390,7 +394,7 @@ const List<_Step> _popupSteps = [
   _Step(
     'pc_neural',
     Icons.hub_outlined,
-    {'en': 'Neural path', 'fa': 'مسیر عصبی'},
+    {'en': 'Review', 'fa': 'مرور'},
     {
       'en': 'Shows how many times you have heard and repeated this word, so you can follow your review.',
       'fa': 'نشان می‌دهد چند بار این لغت را شنیده و تکرار کرده‌ای تا روند مرورت را ببینی.',
@@ -429,12 +433,21 @@ const List<_Step> _popupSteps = [
 /// باز می‌کند، روی یک لغت می‌زند و یک عبارت را انتخاب می‌کند.
 const List<_Step> _convSteps = [
   _Step(
+    'cv_suggest',
+    Icons.auto_awesome_rounded,
+    {'en': 'Suggested for you', 'fa': 'پیشنهاد برای شما'},
+    {
+      'en': 'Selected videos, stories and grammar gathered for you. Tap the arrow to expand or collapse this section.',
+      'fa': 'گزیده‌ای از ویدیوها، داستان‌ها و نکته‌های گرامر، ویژه‌ی تو. با لمس فلش، این بخش باز و بسته می‌شود.',
+    },
+  ),
+  _Step(
     'cv_cefr',
     Icons.signal_cellular_alt_rounded,
     {'en': 'CEFR level', 'fa': 'استاندارد CEFR'},
     {
-      'en': 'Choose lessons by language level, from A1 (beginner) to C2. You can select several levels, or «All». To hide this group while another one is on, tap «All» again.',
-      'fa': 'درس‌ها را بر اساس سطح زبان انتخاب کن: از A1 (مبتدی) تا C2. می‌توانی چند سطح یا «همه» را بزنی. برای خاموش کردن این گروه (وقتی گروه دیگری روشن است) دوباره «همه» را بزن.',
+      'en': 'Sentences graded by language ability on the European CEFR scale, from A1 (beginner) to C2 (mastery). They are different from the «Education stage» sentences. Select one or more levels, or «All»; tap «All» again to hide this group while another one is on.',
+      'fa': 'جمله‌های این بخش بر پایه‌ی توانایی زبانی و مطابق استاندارد اروپایی CEFR، از A1 (مبتدی) تا C2 (تسلط کامل) دسته‌بندی شده‌اند و با جمله‌های «مقطع تحصیلی» تفاوت دارند. یک یا چند سطح، یا «همه سطح‌ها» را انتخاب کن. برای خاموش کردن این گروه (وقتی گروه دیگری روشن است) دوباره «همه» را بزن.',
     },
   ),
   _Step(
@@ -442,8 +455,8 @@ const List<_Step> _convSteps = [
     Icons.school_rounded,
     {'en': 'Education stage', 'fa': 'مقطع تحصیلی'},
     {
-      'en': 'Lessons for each stage, from Preschool to Postgraduate. You can select several stages, together with CEFR. Tap a selected stage again to remove it. Some content needs Pro.',
-      'fa': 'درس‌های هر مقطع، از پیش‌دبستانی تا تحصیلات تکمیلی. می‌توانی چند مقطع را هم‌زمان با CEFR انتخاب کنی. با لمس دوباره، مقطع برداشته می‌شود. بخشی از محتوا ویژه‌ی Pro است.',
+      'en': 'A separate set of sentences built around the topics and vocabulary of each stage of education, from Preschool to Postgraduate. You can use it together with CEFR; tap a selected stage again to remove it. Some content needs Pro.',
+      'fa': 'مجموعه‌ای جدا از جمله‌ها، متناسب با موضوع‌ها و واژگان هر دوره‌ی تحصیلی، از پیش‌دبستانی تا تحصیلات تکمیلی. می‌توانی آن را هم‌زمان با CEFR انتخاب کنی و با لمس دوباره، مقطع را برداری. بخشی از محتوا ویژه‌ی Pro است.',
     },
   ),
   _Step(
@@ -1287,13 +1300,14 @@ class _SpotlightTourState extends ConsumerState<SpotlightTour>
     }
   }
 
-  TourDemoSource? _pickDemoSource(Rect area) {
+  TourDemoSource? _pickDemoSource(Rect area, {bool good = false}) {
     TourDemoSource? best;
     var bestTop = double.infinity;
     for (final s in List<TourDemoSource>.of(_demoSources)) {
       final r = s.rect();
       if (r == null) continue;
       if (!area.inflate(4).contains(r.center)) continue;
+      if (good && !s.hasGoodWord()) continue;
       if (r.top < bestTop) {
         best = s;
         bestTop = r.top;
@@ -1325,7 +1339,14 @@ class _SpotlightTourState extends ConsumerState<SpotlightTour>
       if (!mounted || tok != _demoTok || !_active) return;
       final size = MediaQuery.of(context).size;
       final area = _usableRect(_list[_i].tid, size);
-      final src = area == null ? null : _pickDemoSource(area);
+      var src = area == null ? null : _pickDemoSource(area);
+      // 🎓 برای «زدنِ لغت»: اگر خطِ اول فقط اسم دارد (مثل Alex)، از خط‌های دیگرِ روی صفحه
+      if (!phrase && area != null) {
+        final screen = Rect.fromLTRB(0, 80, size.width, size.height * 0.8);
+        src = _pickDemoSource(area, good: true) ??
+            _pickDemoSource(screen, good: true) ??
+            src;
+      }
       Future<void>? f;
       if (src != null) {
         // لغتِ اول: تورِ کارت (پاپ‌آپ) هم نشان داده شود

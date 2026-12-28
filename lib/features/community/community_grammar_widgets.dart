@@ -8,6 +8,7 @@
 import '../../core/widgets/ai_answer_tools.dart';
 import '../../core/text/bidi.dart';
 import '../../core/text/grammar_card.dart';
+import '../shell/widgets/spotlight_tour.dart' show TourTarget;
 import 'dart:async';
 import 'dart:convert';
 
@@ -1286,7 +1287,9 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(children: [
+        TourTarget(
+          id: 'cv_suggest',
+          child: Row(children: [
           Flexible(
             child: Text(ct(context, 'پیشنهاد برای شما', 'Suggested for you'),
                 style: TextStyle(color: c.ink, fontSize: 16, fontWeight: FontWeight.w900)),
@@ -1311,7 +1314,8 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
               label: Text(_edit ? ct(context, 'پایان', 'Done') : ct(context, 'ویرایش', 'Edit'),
                   style: TextStyle(color: c.gold, fontWeight: FontWeight.w800)),
             ),
-        ]),
+        ])
+        ),
         if (_admin && _edit && !_hidden)
           Padding(
             padding: const EdgeInsets.only(top: 2),

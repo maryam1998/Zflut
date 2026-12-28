@@ -1465,7 +1465,26 @@ class _SelectableSyncTextState extends ConsumerState<SelectableSyncText> {
     rect: _demoRect,
     open: _demoOpen,
     closeCard: () => _closeActiveCard?.call(),
+    hasGoodWord: () => _goodDemoWord() != null,
   );
+
+  /// لغتِ رایج و کوچک‌حرف (۴ تا ۹ حرف)، نه اسمِ خاص؛ تا ترجمه‌اش حتماً پیدا شود.
+  RegExpMatch? _goodDemoWord() {
+    const skip = {'this', 'that', 'with', 'your', 'have', 'from', 'what', 'they'};
+    for (final m in _demoWordRun.allMatches(widget.text)) {
+      final t = widget.text.substring(m.start, m.end);
+      if (t.length >= 4 &&
+          t.length <= 9 &&
+          t == t.toLowerCase() &&
+          t != t.toUpperCase() &&
+          !t.contains("'") &&
+          !t.contains('’') &&
+          !skip.contains(t)) {
+        return m;
+      }
+    }
+    return null;
+  }
 
   @override
   void initState() {
@@ -1503,27 +1522,8 @@ class _SelectableSyncTextState extends ConsumerState<SelectableSyncText> {
       final b = math.min(ms.length - 1, a + 2);
       r = TextRange(start: ms[a].start, end: ms[b].end);
     } else {
-      // 🎓 لغتِ نمایشی: نه اولین کلمه (معمولاً اسم، مثل «Alex»)؛ یک لغتِ رایجِ
-      // کوچک‌حرف (۴ تا ۹ حرف) تا ترجمه‌اش حتماً وجود داشته باشد.
       var w = ms.first;
-      RegExpMatch? pick;
-      for (var i = 1; i < ms.length; i++) {
-        final m = ms[i];
-        final len = m.end - m.start;
-        final t = widget.text.substring(m.start, m.end);
-        if (len >= 4 && len <= 9 && t == t.toLowerCase() && t != t.toUpperCase()) {
-          pick = m;
-          break;
-        }
-      }
-      if (pick == null) {
-        for (var i = 1; i < ms.length; i++) {
-          if (ms[i].end - ms[i].start >= 4) {
-            pick = ms[i];
-            break;
-          }
-        }
-      }
+      var pick = _goodDemoWord();
       if (pick == null) {
         for (final m in ms) {
           if (m.end - m.start >= 4) {
