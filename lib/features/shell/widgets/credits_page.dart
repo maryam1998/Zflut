@@ -13,11 +13,10 @@ class AboutButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.appColors;
     final fa = ref.watch(appPrefsProvider).uiLang == 'fa';
-    return TextButton.icon(
-      style: TextButton.styleFrom(foregroundColor: c.inkSoft),
-      icon: const Icon(Icons.info_outline_rounded, size: 18),
-      label: Text(fa ? 'درباره برنامه' : 'About',
-          style: const TextStyle(fontSize: 12.5)),
+    return IconButton(
+      tooltip: fa ? 'درباره برنامه' : 'About',
+      color: c.inkSoft,
+      icon: const Icon(Icons.info_outline_rounded, size: 26),
       onPressed: () => Navigator.of(context, rootNavigator: true).push(
         MaterialPageRoute<void>(
             fullscreenDialog: true, builder: (_) => const AboutPage()),

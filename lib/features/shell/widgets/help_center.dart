@@ -262,20 +262,22 @@ class HelpCenterButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.appColors;
     final fa = ref.watch(appPrefsProvider).uiLang == 'fa';
-    return OutlinedButton.icon(
+    return Tooltip(
+      message: fa ? 'راهنما' : 'Help center',
+      child: OutlinedButton(
       style: OutlinedButton.styleFrom(
         foregroundColor: c.ink,
         side: BorderSide(color: c.cardBorder),
-        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
+        padding: const EdgeInsets.all(10),
+        minimumSize: const Size(56, 52),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       ),
-      icon: const SetIcon('help', size: 30),
-      label: Text(fa ? 'راهنما' : 'Help center'),
       onPressed: () => Navigator.of(context, rootNavigator: true).push(
         MaterialPageRoute<void>(
             fullscreenDialog: true, builder: (_) => const HelpCenterPage()),
       ),
-    );
+      child: const SetIcon('help', size: 30),
+    ));
   }
 }
 

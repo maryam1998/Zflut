@@ -2087,15 +2087,16 @@ class TourReplayButton extends ConsumerWidget {
     final c = context.appColors;
     final lang = ref.watch(appPrefsProvider).uiLang;
     final label = _ui['replay']![lang] ?? _ui['replay']!['en']!;
-    return OutlinedButton.icon(
+    return Tooltip(
+      message: label,
+      child: OutlinedButton(
       style: OutlinedButton.styleFrom(
         foregroundColor: c.ink,
         side: BorderSide(color: c.cardBorder),
-        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
+        padding: const EdgeInsets.all(10),
+        minimumSize: const Size(56, 52),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       ),
-      icon: const SetIcon('intro', size: 30),
-      label: Text(label),
       onPressed: () {
         // 🎓 تورِ همان تبی که کاربر الان در آن است (قبل از بسته‌شدنِ تنظیمات می‌خوانیم)
         var path = '';
@@ -2106,6 +2107,7 @@ class TourReplayButton extends ConsumerWidget {
         Future<void>.delayed(
             const Duration(milliseconds: 450), () => _replayFor(path));
       },
-    );
+      child: const SetIcon('intro', size: 30),
+    ));
   }
 }

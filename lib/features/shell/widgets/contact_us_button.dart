@@ -56,16 +56,18 @@ class ContactUsButton extends ConsumerWidget {
     final c = context.appColors;
     final ui = ref.watch(appPrefsProvider).uiLang;
     final lang = _label.containsKey(ui) ? ui : 'en';
-    return OutlinedButton.icon(
+    return Tooltip(
+      message: _label[lang]!,
+      child: OutlinedButton(
       style: OutlinedButton.styleFrom(
         foregroundColor: c.ink,
         side: BorderSide(color: c.cardBorder),
-        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
+        padding: const EdgeInsets.all(10),
+        minimumSize: const Size(56, 52),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       ),
-      icon: Icon(Icons.mail_outline_rounded, color: c.gold),
-      label: Text(_label[lang]!),
       onPressed: () => _open(context, lang),
-    );
+      child: Icon(Icons.mail_outline_rounded, color: c.gold),
+    ));
   }
 }

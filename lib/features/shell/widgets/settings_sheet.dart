@@ -153,13 +153,17 @@ class _SettingsSheetState extends ConsumerState<SettingsSheet> {
                   const SizedBox(height: 4),
                   const _OfflineWordsButton(),
                   gap(),
-                  const HelpCenterButton(),
-                  const SizedBox(height: 8),
-                  const TourReplayButton(),
-                  const SizedBox(height: 8),
-                  const ContactUsButton(),
-                  const SizedBox(height: 8),
-                  const AboutButton(),
+                  const Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      HelpCenterButton(),
+                      TourReplayButton(),
+                      ContactUsButton(),
+                      AboutButton(),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  const PrivacyPolicyLink(),
                 ],
               ),
             ),
@@ -420,8 +424,6 @@ class _AccountSection extends ConsumerWidget {
           const AdminPanelRow(),
           const PromoCard(),
         ],
-        const SizedBox(height: 14),
-        AccountLegalRows(signedIn: isSignedIn),
       ],
     );
   }
