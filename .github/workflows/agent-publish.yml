@@ -5,6 +5,14 @@ on:
   schedule:
     - cron: '17 7 * * *'   # هر روز ۱۰:۴۷ به وقت ایران
   workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'docs/publish/**'
+      - 'src/plans.js'
+  workflow_run:            # بعد از اعمالِ zip (push رباتی، رویداد push نمی‌سازد)
+    workflows: [ 'Apply patch zip' ]
+    types: [ completed ]
 
 permissions:
   contents: read
