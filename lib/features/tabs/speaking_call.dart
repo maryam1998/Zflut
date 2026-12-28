@@ -5573,27 +5573,34 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     var tOpen = 0.0, tRound = 0.0;
     final level = speaking ? _ctl.voiceLevel : null;
     final pose = speaking ? _visemePose() : null;
-    if (pose != null) {
-      tOpen = 0.8 * pose.$1;
-      tRound = 0.6 * pose.$2;
-    } else if (speaking) {
+    final viseme = speaking ? _ctl.viseme : null;
+    if (speaking) {
       final seg = ms ~/ 210;
       final e = math.sin((ms % 210) / 210 * math.pi);
+      // دهان همیشه مستقیم از خودِ صدا باز می‌شود؛ منتظرِ موتورِ تشخیصِ حروف نمی‌ماند
       if (level != null) {
-        // دهان مستقیم از بلندیِ همین لحظه‌ی صدا (تا آخرِ جمله)
-        tOpen = 0.10 + 0.70 * math.pow(level, 0.8).toDouble();
+        tOpen = 0.30 + 0.65 * math.pow(level, 0.7).toDouble();
       } else {
         // صدای گوشی/مرورگر بلندی نمی‌دهد: هجاهای پیوسته، بدونِ مکثِ ساختگی
-        const amps = [0.48, 0.66, 0.42, 0.72, 0.54, 0.38, 0.60];
-        tOpen = 0.12 + (amps[_visemeHash(seg + 31) % amps.length] - 0.12) * e;
+        const amps = [0.68, 0.86, 0.62, 0.92, 0.74, 0.58, 0.80];
+        tOpen = 0.25 + (amps[_visemeHash(seg + 31) % amps.length] - 0.25) * e;
       }
       if (_visemeHash(seg + 5) % 5 == 0) tRound = 0.25 * e;
+      // حروف فقط شکلِ دهان را دقیق‌تر می‌کنند. «نامعلوم/سکوت» (۰ و ۱) وسطِ صدا
+      // یعنی تحلیل عقب مانده → لب نباید بسته شود.
+      if (pose != null && viseme != null && viseme > 1) {
+        if (viseme == 2) {
+          tOpen = 0.04; // p b m — لبِ بسته
+        } else if (viseme == 3) {
+          tOpen = math.min(tOpen, 0.25); // f v
+        } else {
+          tOpen = 0.5 * tOpen + 0.5 * math.max(0.3, _kVisemePose[viseme].$1);
+        }
+        tRound = 0.6 * pose.$2;
+      }
     }
     // بسته شدنِ لب برای p/b/m باید سریع باشد
-    // آوا از قبل در _visemePose نرم شده؛ نرم‌کردنِ دوباره لب را از صدا عقب می‌انداخت
-    final tau = pose != null
-        ? 12.0
-        : (tOpen > _pmOpen ? 35.0 : 65.0);
+    final tau = viseme == 2 ? 15.0 : (tOpen > _pmOpen ? 30.0 : 60.0);
     final a = 1 - math.exp(-dt / tau);
     _pmOpen += (tOpen - _pmOpen) * a;
     _pmRound += (tRound - _pmRound) * (1 - math.exp(-dt / 140.0));

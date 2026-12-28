@@ -639,28 +639,6 @@ class _PhotoFacePainter extends CustomPainter {
           // لبه‌ی نرم تا داخلِ دهان مثلِ برشِ تیز/مصنوعی دیده نشود
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.9),
       );
-      // دندان‌های بالا: نوارِ روشنِ ملایم زیرِ لبِ بالا، با همان انحنا و کجیِ خطِ لب
-      final teeth = Path();
-      for (var i = 0; i < cols; i++) {
-        final p = (i * rowsPerCol + nUp) * 2;
-        if (i == 0) {
-          teeth.moveTo(pos[p], pos[p + 1] + d * 0.18);
-        } else {
-          teeth.lineTo(pos[p], pos[p + 1] + d * 0.18);
-        }
-      }
-      canvas.save();
-      canvas.clipPath(path);
-      canvas.drawPath(
-        teeth,
-        Paint()
-          ..isAntiAlias = true
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = d * 0.42
-          ..color = const Color(0xFFD8CBC0).withOpacity(0.75 * inner)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.8),
-      );
-      canvas.restore();
     }
 
     final verts = ui.Vertices.raw(
