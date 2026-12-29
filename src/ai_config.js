@@ -72,6 +72,47 @@ function sectionDefault(e, id) {
   return light;
 }
 
+// 🗂️ نقشه‌ی «هر قسمتِ اپ → تنظیمِ همان قسمت» (فقط برای نمایش در پنل؛ رفتار را تغییر نمی‌دهد)
+const APP_PARTS = [
+  ["تب دروس", ["TR_LESSONS"], ""],
+  ["تب لغات", ["TR_LESSONS"], ""],
+  ["کاوش: ساختنِ داستان", ["STORY"], ""],
+  ["کاوش: ترجمه‌ی داستان", ["TR_BATCH", "TR_TEXT"], "اول مترجمِ رایگان یا AI، بسته به صفحه"],
+  ["کاوش: text", ["TR_BATCH", "TR_TEXT"], ""],
+  ["کاوش: link", ["TR_BATCH", "TR_TEXT"], ""],
+  ["کاوش: picture", ["TR_BATCH", "TR_TEXT"], "خواندنِ متنِ عکس (OCR) از این تنظیم نیست"],
+  ["کاوش: PDF", ["TR_FILE"], "سرویس‌های پولی برای فایل استفاده نمی‌شوند"],
+  ["کاوش: SRT", ["TR_FILE"], "سرویس‌های پولی برای فایل استفاده نمی‌شوند"],
+  ["گرامر با AI", ["GRAMMAR"], ""],
+  ["مکالمه با AI (متنی)", ["CHAT"], ""],
+  ["مکالمه با AI (تماس)", ["VIDEOCALL"], ""],
+  ["ترجمه‌ی زنده", ["GEN_OTHER"], "تبدیلِ صدا به متن از این تنظیم نیست"],
+  ["ترجمه‌ی یوتیوب", ["SUB"], ""],
+  ["ترجمه‌ی ذره‌بین", ["GEN_OTHER"], "اول مترجم‌های رایگان"],
+  ["پاسخِ ذره‌بین", ["REPLY"], ""],
+  ["Content-to-Conversation", ["GEN_OTHER"], ""],
+  ["رفرشِ ترجمه (↻)", ["GEN_OTHER", "TR_TEXT"], "اول ML Kit و مترجم‌های رایگان؛ AI فقط اگر نتیجه مشکوک یا تکراری باشد"],
+];
+const DEFAULT_MODELS = {
+  huggingface: "openai/gpt-oss-120b", groq: "openai/gpt-oss-120b", gemini: "gemini-3.6-flash", deepseek: "deepseek-flash",
+  openai: "gpt-4o-mini", avalai: "deepseek-chat", grok: "grok-3-mini", openrouter: "deepseek/deepseek-chat",
+  mistral: "mistral-small-latest", cerebras: "llama3.1-8b", aionlabs: "aion-labs/aion-3.0-mini", cohere: "command-r7b-12-2024",
+  zai: "glm-4.7-flash", cloudflareai: "@cf/openai/gpt-oss-120b", kilocode: "openrouter/free", llm7: "gpt-oss:20b",
+  modelscope: "Qwen/Qwen3.5-35B-A3B", nvidianim: "meta/llama-3.3-70b-instruct", ollamacloud: "gpt-oss:120b",
+  ovhcloud: "gpt-oss-120b", siliconflow: "Qwen/Qwen3-8B",
+};
+const hasKey = (env, p) => !KEYS[p] || !!env[KEYS[p]] || (p === "grok" && !!env.XAI_API_KEY);
+
+/** سرویس‌ها و مدل‌هایی که یک بخش همین الان به ترتیب امتحان می‌کند. */
+function effectiveModels(env, e, id) {
+  const raw = e["SEC_" + id] || sectionDefault(e, id) || e.AI_PROVIDER || "";
+  return String(raw).split(",").map(parseEntry).filter(([p]) => Object.hasOwn(KEYS, p)).map(([p, own]) => {
+    const pre = MODEL_PREFIX[p] || p.toUpperCase();
+    const tr = id.startsWith("TR_") && id !== "TR_REVIEW" ? e[pre + "_MODEL_TRANSLATE"] : "";
+    return { provider: p, model: own || tr || e[pre + "_MODEL"] || DEFAULT_MODELS[p], key: hasKey(env, p) };
+  });
+}
+
 const NAMES = [...CHAINS, ...MODELS, ...LIMITS, ...SECTIONS.map(([id]) => "SEC_" + id)];
 
 let cache = { at: 0, db: null, v: {}, err: false };
@@ -103,7 +144,12 @@ export async function aiConfigReport(env) {
   await table(env);
   const saved = await load(env);
   const item = (name) => ({ name, value: saved[name] ?? String(env[name] || ""), saved: name in saved });
+  const merged = { ...env, ...saved };
   return {
+    parts: APP_PARTS.map(([name, ids, note]) => ({
+      name, note,
+      settings: ids.map((id) => ({ title: (SECTIONS.find(([s]) => s === id) || [id, id])[1], saved: "SEC_" + id in saved, models: effectiveModels(env, merged, id) })),
+    })),
     sections: SECTIONS.map(([id, label]) => ({ ...item("SEC_" + id), label, def: sectionDefault({ ...env, ...saved }, id) })),
     chains: CHAINS.map(item), models: MODELS.map(item), limits: LIMITS.map(item),
     providers: Object.entries(KEYS).map(([name, k]) => ({ name, key: !k ? "free" : env[k] || (name === "grok" && env.XAI_API_KEY) ? "set" : "missing" })),

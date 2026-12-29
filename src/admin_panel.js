@@ -591,9 +591,15 @@ function limView(d){
   return '<div class="note">خالی یعنی مقدار پیش‌فرض کد. در FREE_LIMIT ها عدد ۰ یعنی بسته برای رایگان؛ در سقف‌های DAILY و PRO عدد ۰ معمولاً یعنی بدون سقف. قبل از گذاشتن ۰ دقت کنید. ✎ یعنی از پنل تغییر کرده.</div><div class="card">'+
     d.limits.map(function(x){return '<p dir="ltr"><b>'+x.name+"</b>"+(x.saved?" ✎":"")+'<br><input type="number" min="0" data-cfg="'+x.name+'" value="'+esc(x.value)+'"> <button class="btn sm" data-save="'+x.name+'">ذخیره</button>'+(x.saved?' <button class="btn sm" data-reset="'+x.name+'">پیش‌فرض</button>':"")+"</p>"}).join("")+"</div>";
 }
+function partsView(d){
+  return '<div class="card"><h3>هر قسمتِ اپ الان با چه مدلی کار می‌کند</h3><p>برای تغییر، کارتی را که نامش زیر هر قسمت آمده پایین‌تر ویرایش کنید. قسمت‌هایی که یک کارت دارند با هم تغییر می‌کنند.</p>'+
+    (d.parts||[]).map(function(p){return '<p><b>'+esc(p.name)+'</b>'+(p.note?'<br><small>'+esc(p.note)+'</small>':'')+'</p>'+
+      p.settings.map(function(s){var n=0;return '<p><small>کارت: '+esc(s.title)+(s.saved?' ✎':'')+'</small></p><p dir="ltr">'+
+        s.models.map(function(m){return m.key?(++n)+'. '+esc(m.provider)+' — '+esc(m.model):'<s>'+esc(m.provider)+'</s> (no key)'}).join('<br>')+'</p>'}).join('')+'<hr>'}).join('')+'</div>';
+}
 function secView(d){
   var keys=d.providers.map(function(p){return '<span dir="ltr">'+p.name+'</span>'+(p.key==="missing"?' (بدون کلید)':'')}).join('، ');
-  return '<div class="note">سرویس‌ها را به ترتیب اولویت و با ویرگول بنویسید. برای انتخاب مدل، بعد از نام سرویس دونقطه بگذارید: <span dir="ltr">deepseek:deepseek-flash,groq</span>. خالی یعنی پیش‌فرض. اعمال تا حدود ۳۰ ثانیه؛ ترجمه‌های کش‌شده دوباره ترجمه نمی‌شوند. کاربری که امتیازش تمام شده فقط مدل‌های رایگان می‌گیرد.<br>نام‌های مجاز: '+keys+'</div>'+
+  return '<div class="note">سرویس‌ها را به ترتیب اولویت و با ویرگول بنویسید. برای انتخاب مدل، بعد از نام سرویس دونقطه بگذارید: <span dir="ltr">deepseek:deepseek-flash,groq</span>. خالی یعنی پیش‌فرض. اعمال تا حدود ۳۰ ثانیه؛ ترجمه‌های کش‌شده دوباره ترجمه نمی‌شوند. کاربری که امتیازش تمام شده فقط مدل‌های رایگان می‌گیرد.<br>نام‌های مجاز: '+keys+'</div>'+partsView(d)+
     d.sections.map(function(x){return '<div class="card"><h3>'+x.label+(x.saved?' ✎':'')+'</h3><p dir="ltr"><input class="wide" data-cfg="'+x.name+'" value="'+esc(x.saved?x.value:'')+'" placeholder="'+esc(x.def)+'"></p><p>فعلاً: <span dir="ltr">'+esc(x.saved?x.value:x.def)+'</span></p><button class="btn sm" data-save="'+x.name+'">ذخیره</button>'+(x.saved?' <button class="btn sm" data-reset="'+x.name+'">پیش‌فرض</button>':'')+'</div>'}).join('');
 }
 function cfgView(d){
