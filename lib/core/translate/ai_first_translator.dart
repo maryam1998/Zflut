@@ -893,7 +893,8 @@ class AiFirstTranslator {
         return r.isEmpty ? null : r.first;
       }
       return await _askAi(
-          _Job('ex|$from>$to|$t', svc, base, t, from, to),
+          _Job('ex|$from>$to|$t', svc, base, t, from, to,
+              section: aiSection),
           window: window);
     } catch (_) {
       return null;

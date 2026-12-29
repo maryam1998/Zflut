@@ -5,12 +5,27 @@
 //   ۲. 🎯 AI (DeepSeek) از مسیرِ دسته‌ای (/api/translate-batch؛ Worker کشِ مشترکِ D1 را همان‌جا جواب می‌دهد)
 //   ۳. فقط اگر AI جواب نداد (سهمیه/خطا/مکث) → بی‌صدا ترجمه‌ی رایگان (ML Kit/آنلاین)
 
+import '../analytics/ai_section.dart';
 import 'ai_first_translator.dart';
 import 'translation_service.dart';
 
 /// هیچ‌وقت exception نمی‌دهد؛ اگر چیزی پیدا نشد '' برمی‌گرداند.
 /// [onDraft]: وقتی ترجمه‌ی رایگان آماده شد ولی مشکوک است و AI در راه است، برای نمایشِ فوری صدا زده می‌شود.
 Future<String> translateExample({
+  required TranslationService svc,
+  required AiSettings? ai,
+  required String text,
+  required String from,
+  required String to,
+  void Function(String draft)? onDraft,
+}) =>
+    // 🗂️ کارتِ جدا در پنل: «ترجمه‌ی مثال‌ها»
+    withAiSection(
+        'example_tr',
+        () => _translateExampleTagged(
+            svc: svc, ai: ai, text: text, from: from, to: to, onDraft: onDraft));
+
+Future<String> _translateExampleTagged({
   required TranslationService svc,
   required AiSettings? ai,
   required String text,

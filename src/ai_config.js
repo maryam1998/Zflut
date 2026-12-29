@@ -43,6 +43,7 @@ const PARTS = {
   srt: ["P_SRT", "TR_FILE", "کاوش: SRT"],
   live: ["P_LIVE", "GEN_OTHER", "ترجمه‌ی زنده"],
   magnifier: ["P_MAGNIFIER", "GEN_OTHER", "ترجمه‌ی ذره‌بین"],
+  example_tr: ["P_EXAMPLE_TR", "TR_BATCH", "ترجمه‌ی مثال‌ها"],
   content: ["P_CONTENT", "GEN_OTHER", "Content-to-Conversation"],
   refresh: ["P_REFRESH", "GEN_OTHER", "رفرشِ ترجمه (↻)"],
 };
@@ -103,6 +104,8 @@ const APP_PARTS = [
   ["کاوش: picture", ["P_PICTURE"], "خواندنِ متنِ عکس (OCR) از این تنظیم نیست"],
   ["کاوش: PDF", ["P_PDF"], "سرویس‌های پولی برای فایل استفاده نمی‌شوند"],
   ["کاوش: SRT", ["P_SRT"], "سرویس‌های پولی برای فایل استفاده نمی‌شوند"],
+  ["مثال‌ساز (ساختِ مثال)", ["EXAMPLE"], "مثال‌های آماده و ذخیره‌شده دوباره ساخته نمی‌شوند"],
+  ["ترجمه‌ی مثال‌ها", ["P_EXAMPLE_TR"], ""],
   ["گرامر با AI", ["GRAMMAR"], ""],
   ["مکالمه با AI (متنی)", ["CHAT"], ""],
   ["مکالمه با AI (تماس)", ["VIDEOCALL"], ""],
