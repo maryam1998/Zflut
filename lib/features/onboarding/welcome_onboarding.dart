@@ -1,9 +1,17 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// فلگِ «صفحه‌ی شروع دیده شد» — فقط بارِ اول بعد از نصب.
 const String kOnboardingSeenKey = 'onboarding_seen';
+
+/// بعد از «خروج از حساب» دوباره صفحه‌ی شروع (Get Started) نشان داده شود.
+Future<void> showWelcomeAfterLogout() async {
+  final prefs = await SharedPreferences.getInstance();
+  await prefs.setBool(kOnboardingSeenKey, false);
+}
 
 const Color _kBg = Color(0xFFFFFAE7);
 const Color _kGreen = Color(0xFF08321F);
@@ -45,9 +53,30 @@ class WelcomeOnboardingPage extends StatefulWidget {
 class _WelcomeOnboardingPageState extends State<WelcomeOnboardingPage> {
   final _controller = PageController();
   int _page = 0;
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _startAuto();
+  }
+
+  /// اسلایدها خودکار عوض می‌شوند؛ بعد از آخری دوباره اولی.
+  void _startAuto() {
+    _timer?.cancel();
+    _timer = Timer.periodic(const Duration(seconds: 3), (_) {
+      if (!mounted || !_controller.hasClients) return;
+      _controller.animateToPage(
+        (_page + 1) % _slides.length,
+        duration: const Duration(milliseconds: 450),
+        curve: Curves.easeInOut,
+      );
+    });
+  }
 
   @override
   void dispose() {
+    _timer?.cancel();
     _controller.dispose();
     super.dispose();
   }
@@ -76,11 +105,17 @@ class _WelcomeOnboardingPageState extends State<WelcomeOnboardingPage> {
                     const SizedBox(height: 16),
                     _header(),
                     Expanded(
-                      child: PageView.builder(
-                        controller: _controller,
-                        itemCount: _slides.length,
-                        onPageChanged: (i) => setState(() => _page = i),
-                        itemBuilder: (_, i) => _slide(_slides[i]),
+                      // تا وقتی کاربر انگشتش روی اسلاید است، خودکار عوض نشود
+                      child: Listener(
+                        onPointerDown: (_) => _timer?.cancel(),
+                        onPointerUp: (_) => _startAuto(),
+                        onPointerCancel: (_) => _startAuto(),
+                        child: PageView.builder(
+                          controller: _controller,
+                          itemCount: _slides.length,
+                          onPageChanged: (i) => setState(() => _page = i),
+                          itemBuilder: (_, i) => _slide(_slides[i]),
+                        ),
                       ),
                     ),
                     _footer(),
@@ -143,13 +178,15 @@ class _WelcomeOnboardingPageState extends State<WelcomeOnboardingPage> {
         ),
         const SizedBox(height: 8),
         Expanded(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: Image.asset(
-              s.image,
-              fit: BoxFit.contain,
-              width: double.infinity,
-              filterQuality: FilterQuality.medium,
+          // موکاپ کوچک و وسط‌چین
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 270, maxHeight: 261),
+              child: Image.asset(
+                s.image,
+                fit: BoxFit.contain,
+                filterQuality: FilterQuality.medium,
+              ),
             ),
           ),
         ),

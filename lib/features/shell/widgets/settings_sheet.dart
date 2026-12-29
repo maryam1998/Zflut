@@ -9,6 +9,7 @@ import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../onboarding/welcome_onboarding.dart';
 import '../../../app.dart';
 import '../../../core/auth/worker_auth.dart';
 import '../../../core/book/book_disk.dart';
@@ -400,6 +401,7 @@ class _AccountSection extends ConsumerWidget {
                 await WorkerAuth.releaseThisDevice(); // 🔒 جای این دستگاه آزاد شود
               } catch (_) {}
               try {
+                await showWelcomeAfterLogout(); // بعد از خروج، صفحه‌ی شروع
                 await ref.read(authRepositoryProvider).signOut();
               } catch (_) {}
               // کشِ صفحه‌های ترجمه‌شده‌ی این حساب پاک شود (مدل‌های صوتی نه)

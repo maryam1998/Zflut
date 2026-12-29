@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../onboarding/welcome_onboarding.dart';
 import '../../../core/auth/worker_auth.dart';
 import '../../../core/sync/cloud_sync.dart';
 import '../../auth/providers/auth_provider.dart';
@@ -138,6 +139,7 @@ class _DevicesSectionState extends ConsumerState<DevicesSection> {
         await WorkerAuth.releaseThisDevice();
       } catch (_) {}
       try {
+        await showWelcomeAfterLogout(); // بعد از خروج، صفحه‌ی شروع
         await ref.read(authRepositoryProvider).signOut();
       } catch (_) {}
       try {
