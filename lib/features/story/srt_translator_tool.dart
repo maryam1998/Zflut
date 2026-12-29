@@ -1,6 +1,7 @@
 // ابزارِ ترجمه‌ی SRT — معادلِ SrtTranslatorTool.jsx در Hope.
 // فایلِ .srt را می‌خواند، متنِ هر بلوک را (بدونِ دست‌زدن به شماره/تایم‌کد) ترجمه می‌کند
 // و فایلِ SRTِ جدید را ذخیره می‌کند.
+import '../../core/analytics/ai_section.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
@@ -91,7 +92,10 @@ class _SrtTranslatorToolState extends ConsumerState<SrtTranslatorTool> {
   }
 
   /// ترجمه‌ی رایگان (مترجم‌های رایگان + ML Kit روی گوشی) — بدونِ بازبینی/ترجمه‌ی AI.
-  Future<void> _translateAll() async {
+  Future<void> _translateAll() =>
+      withAiSection('srt', () => _translateAllTagged());
+
+  Future<void> _translateAllTagged() async {
     if (_entries.isEmpty || _translating || _langs.isEmpty) return;
     final langs = List<String>.from(_langs);
     setState(() {

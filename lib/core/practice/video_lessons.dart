@@ -9,6 +9,7 @@
 //     ۳) سقفِ روزانه‌ی کلِ ساخت‌ها [maxPerDay].
 //   (این سقف‌ها روی همین دستگاه‌اند؛ سقفِ سمتِ Worker جدا و بعداً.)
 
+import '../analytics/ai_section.dart';
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -255,14 +256,14 @@ class VideoLessonStore {
           '${ws.isEmpty ? '' : 'Use these words naturally: ${ws.join(', ')}. '}'
           'Exactly 8 lines, alternating speakers A and B, each line one or two short sentences. '
           'Output ONLY the lines, each starting with "A:" or "B:". No title, no markdown, no notes.';
-      final r = await c.read(translationServiceProvider).callAI(
+      final r = await withAiSection('content', () => c.read(translationServiceProvider).callAI(
             prompt: prompt,
             maxTokens: 420,
             retries: 1,
             settings: c.read(aiSettingsProvider),
             feature: null,
             reportLimit: false,
-          );
+          ));
       final t = cleanAiText(r
               .replaceAll(RegExp(r'<think>[\s\S]*?</think>', caseSensitive: false), '')
               .trim())

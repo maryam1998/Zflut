@@ -32,6 +32,23 @@ const SECTIONS = [
   ["VIDEOCALL", "ویدیو کال"],
   ["REPLY", "پاسخ ذره‌بین"],
 ];
+// 🗂️ قسمت‌های جدا: برچسبِ اپ → [کارتِ پنل، کارتِ مادر، نام]. کارتِ خالی = همان رفتارِ کارتِ مادر.
+const PARTS = {
+  words: ["P_WORDS", "TR_LESSONS", "تب لغات"],
+  story: ["P_STORY_TR", "TR_BATCH", "کاوش: ترجمه‌ی داستان"],
+  text: ["P_TEXT", "TR_BATCH", "کاوش: text"],
+  link: ["P_LINK", "TR_BATCH", "کاوش: link"],
+  picture: ["P_PICTURE", "TR_BATCH", "کاوش: picture"],
+  pdf: ["P_PDF", "TR_FILE", "کاوش: PDF"],
+  srt: ["P_SRT", "TR_FILE", "کاوش: SRT"],
+  live: ["P_LIVE", "GEN_OTHER", "ترجمه‌ی زنده"],
+  magnifier: ["P_MAGNIFIER", "GEN_OTHER", "ترجمه‌ی ذره‌بین"],
+  content: ["P_CONTENT", "GEN_OTHER", "Content-to-Conversation"],
+  refresh: ["P_REFRESH", "GEN_OTHER", "رفرشِ ترجمه (↻)"],
+};
+for (const [id, , label] of Object.values(PARTS)) SECTIONS.push([id, "جدا — " + label]);
+const PARENT = Object.fromEntries(Object.values(PARTS).map(([id, parent]) => [id, parent]));
+
 // پیش‌فرضِ بخش‌هایی که زنجیره‌ی اختصاصی دارند (وقتی در پنل چیزی ذخیره نشده)
 const SECTION_DEFAULTS = {
   TR_LESSONS: "cloudflareai,groq,gemini,cerebras,nvidianim,mistral,ollamacloud,ovhcloud,llm7,kilocode,deepseek",
@@ -45,7 +62,9 @@ const parseEntry = (x) => {
 };
 
 /** زنجیره و env یک بخش؛ چیزی در پنل ذخیره نشده باشد همان chain و baseEnv ورودی. */
-export function sectionSetup(env, id, chain, baseEnv = env) {
+export function sectionSetup(env, id, chain, baseEnv = env, part = "") {
+  const own = Object.hasOwn(PARTS, part) ? PARTS[part][0] : "";
+  if (own && env["SEC_" + own]) id = own;
   const list = String(env["SEC_" + id] || "").split(",").map(parseEntry).filter(([p]) => Object.hasOwn(KEYS, p));
   if (!list.length) {
     const d = SECTION_DEFAULTS[id];
@@ -58,6 +77,7 @@ export function sectionSetup(env, id, chain, baseEnv = env) {
 
 /** متنِ «پیش‌فرضِ فعلی» هر بخش برای نمایش در پنل. */
 function sectionDefault(e, id) {
+  if (PARENT[id]) return e["SEC_" + PARENT[id]] || sectionDefault(e, PARENT[id]);
   const base = e.AI_PROVIDER || "";
   const tr = e.AI_PROVIDER_TRANSLATE || base;
   const light = e.AI_PROVIDER_LIGHT || base;
@@ -75,23 +95,23 @@ function sectionDefault(e, id) {
 // 🗂️ نقشه‌ی «هر قسمتِ اپ → تنظیمِ همان قسمت» (فقط برای نمایش در پنل؛ رفتار را تغییر نمی‌دهد)
 const APP_PARTS = [
   ["تب دروس", ["TR_LESSONS"], ""],
-  ["تب لغات", ["TR_LESSONS"], ""],
+  ["تب لغات", ["P_WORDS"], ""],
   ["کاوش: ساختنِ داستان", ["STORY"], ""],
-  ["کاوش: ترجمه‌ی داستان", ["TR_BATCH", "TR_TEXT"], "اول مترجمِ رایگان یا AI، بسته به صفحه"],
-  ["کاوش: text", ["TR_BATCH", "TR_TEXT"], ""],
-  ["کاوش: link", ["TR_BATCH", "TR_TEXT"], ""],
-  ["کاوش: picture", ["TR_BATCH", "TR_TEXT"], "خواندنِ متنِ عکس (OCR) از این تنظیم نیست"],
-  ["کاوش: PDF", ["TR_FILE"], "سرویس‌های پولی برای فایل استفاده نمی‌شوند"],
-  ["کاوش: SRT", ["TR_FILE"], "سرویس‌های پولی برای فایل استفاده نمی‌شوند"],
+  ["کاوش: ترجمه‌ی داستان", ["P_STORY_TR"], ""],
+  ["کاوش: text", ["P_TEXT"], ""],
+  ["کاوش: link", ["P_LINK"], ""],
+  ["کاوش: picture", ["P_PICTURE"], "خواندنِ متنِ عکس (OCR) از این تنظیم نیست"],
+  ["کاوش: PDF", ["P_PDF"], "سرویس‌های پولی برای فایل استفاده نمی‌شوند"],
+  ["کاوش: SRT", ["P_SRT"], "سرویس‌های پولی برای فایل استفاده نمی‌شوند"],
   ["گرامر با AI", ["GRAMMAR"], ""],
   ["مکالمه با AI (متنی)", ["CHAT"], ""],
   ["مکالمه با AI (تماس)", ["VIDEOCALL"], ""],
-  ["ترجمه‌ی زنده", ["GEN_OTHER"], "تبدیلِ صدا به متن از این تنظیم نیست"],
+  ["ترجمه‌ی زنده", ["P_LIVE"], "تبدیلِ صدا به متن از این تنظیم نیست"],
   ["ترجمه‌ی یوتیوب", ["SUB"], ""],
-  ["ترجمه‌ی ذره‌بین", ["GEN_OTHER"], "اول مترجم‌های رایگان"],
+  ["ترجمه‌ی ذره‌بین", ["P_MAGNIFIER"], "اول مترجم‌های رایگان"],
   ["پاسخِ ذره‌بین", ["REPLY"], ""],
-  ["Content-to-Conversation", ["GEN_OTHER"], ""],
-  ["رفرشِ ترجمه (↻)", ["GEN_OTHER", "TR_TEXT"], "اول ML Kit و مترجم‌های رایگان؛ AI فقط اگر نتیجه مشکوک یا تکراری باشد"],
+  ["Content-to-Conversation", ["P_CONTENT"], ""],
+  ["رفرشِ ترجمه (↻)", ["P_REFRESH"], "اول ML Kit و مترجم‌های رایگان؛ AI فقط اگر نتیجه مشکوک یا تکراری باشد"],
 ];
 const DEFAULT_MODELS = {
   huggingface: "openai/gpt-oss-120b", groq: "openai/gpt-oss-120b", gemini: "gemini-3.6-flash", deepseek: "deepseek-flash",
@@ -108,7 +128,8 @@ function effectiveModels(env, e, id) {
   const raw = e["SEC_" + id] || sectionDefault(e, id) || e.AI_PROVIDER || "";
   return String(raw).split(",").map(parseEntry).filter(([p]) => Object.hasOwn(KEYS, p)).map(([p, own]) => {
     const pre = MODEL_PREFIX[p] || p.toUpperCase();
-    const tr = id.startsWith("TR_") && id !== "TR_REVIEW" ? e[pre + "_MODEL_TRANSLATE"] : "";
+    const kind = PARENT[id] || id;
+    const tr = kind.startsWith("TR_") && kind !== "TR_REVIEW" ? e[pre + "_MODEL_TRANSLATE"] : "";
     return { provider: p, model: own || tr || e[pre + "_MODEL"] || DEFAULT_MODELS[p], key: hasKey(env, p) };
   });
 }

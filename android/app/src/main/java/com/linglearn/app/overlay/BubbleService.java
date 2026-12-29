@@ -5635,6 +5635,7 @@ public class BubbleService extends Service {
                 + "If no, reply with ONLY the corrected translation \u2014 no quotes, no explanation, nothing else.";
         JSONObject body = new JSONObject();
         body.put(GENERATE_PROMPT_KEY, prompt);
+        body.put("section", "magnifier");
         String resp = postBytes(HTTP_FAST, 1, WORKER_BASE + GENERATE_PATH,
                 "application/json; charset=utf-8", body.toString().getBytes(StandardCharsets.UTF_8));
         return extractText(resp);
@@ -5647,6 +5648,7 @@ public class BubbleService extends Service {
                 + "Keep its tone. " + multiTail(tgts) + "\n\nText: " + text;
         JSONObject body = new JSONObject();
         body.put(GENERATE_PROMPT_KEY, prompt);
+        body.put("section", "magnifier");
         body.put("chain", "reply");
         body.put("noCache", true);
         String resp = postBytes(HTTP_FAST, 1, WORKER_BASE + GENERATE_PATH,
@@ -5663,6 +5665,7 @@ public class BubbleService extends Service {
                 + "Reply with ONLY the translation, no quotes, no explanations.\n\nText: " + text;
         JSONObject body = new JSONObject();
         body.put(GENERATE_PROMPT_KEY, prompt);
+        body.put("section", "magnifier");
         String resp = postBytes(HTTP_FAST, 2, WORKER_BASE + GENERATE_PATH,
                 "application/json; charset=utf-8", body.toString().getBytes(StandardCharsets.UTF_8));
         return extractText(resp);
@@ -5680,6 +5683,7 @@ public class BubbleService extends Service {
                 + "If no, reply with ONLY the corrected short translation of the word/phrase \u2014 no quotes, no explanation, nothing else.";
         JSONObject body = new JSONObject();
         body.put(GENERATE_PROMPT_KEY, prompt);
+        body.put("section", "magnifier");
         String resp = postBytes(HTTP_FAST, 1, WORKER_BASE + GENERATE_PATH,
                 "application/json; charset=utf-8", body.toString().getBytes(StandardCharsets.UTF_8));
         return extractText(resp);
@@ -5696,6 +5700,7 @@ public class BubbleService extends Service {
                 + "Reply with ONLY the short translation of the word/phrase, no quotes, no explanations.";
         JSONObject body = new JSONObject();
         body.put(GENERATE_PROMPT_KEY, prompt);
+        body.put("section", "magnifier");
         String resp = postBytes(HTTP_FAST, 2, WORKER_BASE + GENERATE_PATH,
                 "application/json; charset=utf-8", body.toString().getBytes(StandardCharsets.UTF_8));
         return extractText(resp);
@@ -5709,6 +5714,7 @@ public class BubbleService extends Service {
                 + multiTail(tgts) + "\n\nText: " + text;
         JSONObject body = new JSONObject();
         body.put(GENERATE_PROMPT_KEY, prompt);
+        body.put("section", "magnifier");
         String resp = postBytes(HTTP_FAST, 2, WORKER_BASE + GENERATE_PATH,
                 "application/json; charset=utf-8", body.toString().getBytes(StandardCharsets.UTF_8));
         return extractText(resp);
@@ -5725,6 +5731,7 @@ public class BubbleService extends Service {
                 + multiTail(tgts);
         JSONObject body = new JSONObject();
         body.put(GENERATE_PROMPT_KEY, prompt);
+        body.put("section", "magnifier");
         String resp = postBytes(HTTP_FAST, 2, WORKER_BASE + GENERATE_PATH,
                 "application/json; charset=utf-8", body.toString().getBytes(StandardCharsets.UTF_8));
         return extractText(resp);
@@ -5747,6 +5754,7 @@ public class BubbleService extends Service {
                     + "If no, reply with ONLY the corrected translation \u2014 no quotes, no explanation, nothing else.";
             JSONObject body = new JSONObject();
             body.put(GENERATE_PROMPT_KEY, prompt);
+            body.put("section", "live");
             String resp = postBytes(HTTP_FAST, 1, WORKER_BASE + GENERATE_PATH,
                     "application/json; charset=utf-8", body.toString().getBytes(StandardCharsets.UTF_8));
             return extractText(resp);
@@ -5927,6 +5935,7 @@ public class BubbleService extends Service {
         prompt += "\n\nText: " + text;
         JSONObject body = new JSONObject();
         body.put(GENERATE_PROMPT_KEY, prompt);
+        body.put("section", "live");
         String resp = postBytes(HTTP_FAST, 2, WORKER_BASE + GENERATE_PATH,
                 "application/json; charset=utf-8",
                 body.toString().getBytes(StandardCharsets.UTF_8));
@@ -5952,6 +5961,7 @@ public class BubbleService extends Service {
         prompt += "\n\nText: " + text;
         JSONObject body = new JSONObject();
         body.put(GENERATE_PROMPT_KEY, prompt);
+        body.put("section", "live");
         String resp = postBytes(HTTP_FAST, 2, WORKER_BASE + GENERATE_PATH,
                 "application/json; charset=utf-8",
                 body.toString().getBytes(StandardCharsets.UTF_8));
@@ -7426,6 +7436,7 @@ public class BubbleService extends Service {
         prompt += "\n\nText: " + text;
         JSONObject body = new JSONObject();
         body.put(GENERATE_PROMPT_KEY, prompt);
+        body.put("section", "live");
         String resp = postBytes(HTTP_FAST, 2, WORKER_BASE + GENERATE_PATH,
                 "application/json; charset=utf-8",
                 body.toString().getBytes(StandardCharsets.UTF_8));
@@ -7458,6 +7469,7 @@ public class BubbleService extends Service {
         prompt += "\n\nText: " + text;
         JSONObject body = new JSONObject();
         body.put(GENERATE_PROMPT_KEY, prompt);
+        body.put("section", "live");
         String resp = postBytes(HTTP_FAST, 2, WORKER_BASE + GENERATE_PATH,
                 "application/json; charset=utf-8",
                 body.toString().getBytes(StandardCharsets.UTF_8));

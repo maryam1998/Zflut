@@ -4,6 +4,8 @@ import 'dart:async';
 
 import 'package:dio/dio.dart';
 
+import 'ai_section.dart';
+
 const Symbol _kAiKindZone = #zflutAiKind;
 
 /// همه‌ی درخواست‌هایی که داخلِ [run] ساخته می‌شوند برچسبِ [kind] می‌گیرند.
@@ -20,6 +22,18 @@ class AiKindInterceptor extends Interceptor {
     final k = Zone.current[_kAiKindZone];
     if (k is String && accept(options.uri.toString())) {
       options.headers.putIfAbsent('X-Ai-Kind', () => k);
+    }
+    // 🗂️ قسمتِ اپ (اگر خودِ درخواست از قبل section نداشته باشد)
+    final part = aiSection;
+    final data = options.data;
+    if (part.isNotEmpty &&
+        data is Map &&
+        !data.containsKey('section') &&
+        accept(options.uri.toString())) {
+      options.data = <String, dynamic>{
+        ...Map<String, dynamic>.from(data),
+        'section': part,
+      };
     }
     handler.next(options);
   }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/analytics/ai_section.dart';
 import '../../../app.dart';
 import '../../../core/widgets/sync_item_card.dart';
 
@@ -52,7 +53,7 @@ class WordCard extends StatelessWidget {
     final known = <String, String>{...knownTranslations};
     if (fa.isNotEmpty && !known.containsKey('fa')) known['fa'] = fa;
 
-    return SyncItemCard(
+    return AiSectionScope(part: 'words', child: SyncItemCard(
       id: id,
       en: en,
       level: level,
@@ -68,7 +69,7 @@ class WordCard extends StatelessWidget {
       lang: lang,
       isExpression: pos == 'idiom' || pos == 'slang',
       aiFirst: true, // 🎯 ترجمه‌ی لغات/اصطلاحات/دیکشنری من: مستقیم AI (DeepSeek) بعد از کش‌ها
-    );
+    ));
   }
 
   /// برچسبِ نوعِ کلمه به زبانِ رابطِ برنامه. «other» و «slang» اصلاً نمایش

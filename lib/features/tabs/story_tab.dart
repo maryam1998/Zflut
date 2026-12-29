@@ -1,4 +1,5 @@
 import '../../core/ai/cutoff_guard.dart';
+import '../../core/analytics/ai_section.dart';
 import '../../core/usage/pro_status.dart';
 import '../shell/widgets/spotlight_tour.dart' show TourTarget, SpotlightTour;
 import '../../core/usage/free_limit.dart';
@@ -955,7 +956,10 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     unawaited(_translateStory(story));
   }
 
-  Future<void> _translateStory(SavedStory story, {bool aiFirst = true}) async {
+  Future<void> _translateStory(SavedStory story, {bool aiFirst = true}) =>
+      withAiSection(aiPartOfSource(story.source), () => _translateStoryTagged(story, aiFirst: aiFirst));
+
+  Future<void> _translateStoryTagged(SavedStory story, {bool aiFirst = true}) async {
     final langs =
         _effectiveTransLangs().where((l) => l != story.langCode).toList();
     if (langs.isEmpty) return;
@@ -1365,7 +1369,10 @@ class _StoryTabState extends ConsumerState<StoryTab> {
   }
 
   /// ترجمه‌ی تدریجی — فقط پاراگراف‌های نمایان‌شده (مثلِ PARAGRAPH_PAGE_SIZE در Hope)
-  Future<void> _translateReading() async {
+  Future<void> _translateReading() =>
+      withAiSection(aiPartOfSource(_reading?.source), () => _translateReadingTagged());
+
+  Future<void> _translateReadingTagged() async {
     final s = _reading;
     if (s == null || _readTranslating) return;
     final paras = _paras(s);
@@ -1509,6 +1516,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
       children: [
         StoryReaderPanel(
           key: ValueKey('rd-${s.id}'),
+          aiPart: aiPartOfSource(s.source),
           storyId: s.id,
           title: s.title,
           text: paras.take(shown).join('\n\n'),
@@ -1944,6 +1952,10 @@ class _StoryTabState extends ConsumerState<StoryTab> {
   /// ترجمه‌ی کاملِ «یک» صفحه: رندر ← OCR ← ترجمه‌ی بلوک‌ها ← ساختنِ عکس.
   /// null = صفحه متنی ندارد. خطای PageTranslateFatal = توقفِ کلِ موتور.
   Future<Uint8List?> _translatePdfPage(
+      PdfDocHandle doc, int i, String lang, TextStyle? style) =>
+      withAiSection('pdf', () => _translatePdfPageTagged(doc, i, lang, style));
+
+  Future<Uint8List?> _translatePdfPageTagged(
       PdfDocHandle doc, int i, String lang, TextStyle? style) async {
     if (!mounted || _pdfDoc != doc) throw StateError('closed');
     final ocr = _pdfOcr ??= await OcrSession.open(lang);
@@ -2946,6 +2958,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
               final pageLang = _detectLang(orig, lang);
               return StoryReaderPanel(
                 key: ValueKey('pdf-${_pdfTitle.hashCode}-$i'),
+                aiPart: 'pdf',
                 storyId: 'pdf${_pdfTitle.hashCode}-$i',
                 freeAiOnly: true,
                 title: stTr(context, 'pageText', n: i + 1),
@@ -3079,6 +3092,10 @@ class _StoryTabState extends ConsumerState<StoryTab> {
   /// «ذخیره»: عکسِ اصلیِ صفحه + عکسِ ترجمه‌شده + متنِ استخراج‌شده و ترجمه‌اش، همه در «یک» عکس؛
   /// و همان متن (با ترجمه) در کتابخانه‌ی داستان‌ساز.
   Future<void> _savePdfPageAll(
+      Uint8List? img, Uint8List? tImg, int page) =>
+      withAiSection('pdf', () => _savePdfPageAllTagged(img, tImg, page));
+
+  Future<void> _savePdfPageAllTagged(
       Uint8List? img, Uint8List? tImg, int page) async {
     final doc = _pdfDoc;
     if (doc == null || _pdfSaving) return;
@@ -3705,7 +3722,10 @@ class _StoryTabState extends ConsumerState<StoryTab> {
   // به‌روزرسانی اعمال می‌شوند (نه یکی‌یکی).
   final Set<String> _emptyRetryRunning = <String>{};
 
-  Future<void> _retryEmptyParas(String id) async {
+  Future<void> _retryEmptyParas(String id) =>
+      withAiSection(aiPartOfSource(_libGet(id)?.source), () => _retryEmptyParasTagged(id));
+
+  Future<void> _retryEmptyParasTagged(String id) async {
     if (!mounted || _emptyRetryRunning.contains(id)) return;
     final s0 = _libGet(id);
     if (s0 == null) return;
@@ -3831,6 +3851,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
         : allParas.length;
     final panel = StoryReaderPanel(
       key: ValueKey('lib-${s.id}'),
+      aiPart: aiPartOfSource(s.source),
       storyId: s.id,
       title: s.title,
       text: bigBook ? allParas.take(shown).join('\n\n') : s.text,

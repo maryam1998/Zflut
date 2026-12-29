@@ -3,6 +3,7 @@
 // 👑 «ساخت درس از این موضوع»: انتخابِ سطح (A1 تا C2) ← AI برای هر سطح یک مکالمه‌ی تازه می‌سازد
 // ← مدیر می‌بیند ← ذخیره در کارتِ موضوعیِ جدا (Content-to-Conversation).
 
+import '../../core/analytics/ai_section.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -92,14 +93,14 @@ class _StudioBuilderPageState extends ConsumerState<StudioBuilderPage> {
         'Output format: first line "TITLE: <topic title of 2 to 6 English words>", then only lines '
         'starting with "A:" or "B:". No markdown, no notes.\n\nSOURCE:\n<<<\n$_source\n>>>';
     try {
-      final r = await ref.read(translationServiceProvider).callAI(
+      final r = await withAiSection('content', () => ref.read(translationServiceProvider).callAI(
             prompt: prompt,
             maxTokens: 1400,
             retries: 1,
             settings: ref.read(aiSettingsProvider),
             feature: null,
             reportLimit: false,
-          );
+          ));
       final t = cleanAiText(r
               .replaceAll(RegExp(r'<think>[\s\S]*?</think>', caseSensitive: false), '')
               .trim())

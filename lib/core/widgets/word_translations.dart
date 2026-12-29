@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../analytics/ai_section.dart';
 import '../translate/romanization.dart';
 import 'roman_line.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -252,12 +253,12 @@ class _WordTranslationsState extends ConsumerState<WordTranslations> {
       var t = _trCache[key];
       if (t == null) {
         try {
-          t = (await svc.translate(
+          t = (await withAiSection('words', () => svc.translate(
             text: widget.word,
             targetLang: l,
             sourceLang: widget.langCode,
             aiSettings: ai,
-          ))
+          )))
               .trim();
         } catch (_) {
           t = '';

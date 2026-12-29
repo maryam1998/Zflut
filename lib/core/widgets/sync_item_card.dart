@@ -1,4 +1,5 @@
 import '../../features/shell/widgets/tour_extras.dart';
+import '../analytics/ai_section.dart';
 import '../../features/shell/widgets/spotlight_tour.dart' show TourTarget;
 import '../translate/known_translations.dart';
 import 'package:flutter/material.dart';
@@ -624,6 +625,7 @@ class _SyncTranslationRowState extends ConsumerState<SyncTranslationRow> {
       _text = peek.text;
     }
     _aiStop?.call();
+    final part = AiSectionScope.of(context); // تبِ لغات = words
     _aiStop = AiFirstTranslator.watch(
       svc: service,
       ai: ref.read(aiSettingsProvider),
@@ -631,7 +633,7 @@ class _SyncTranslationRowState extends ConsumerState<SyncTranslationRow> {
       from: widget.sourceLang,
       to: widget.langCode,
       direct: true, // 🎯 AI مستقیم
-      section: 'lessons', // 📚 دروس و لغات
+      section: part.isNotEmpty ? part : 'lessons', // 📚 دروس یا لغات
       onValue: (t, isFinal) {
         if (!mounted || gen != _gen) return;
         final s = t.trim();
@@ -663,13 +665,15 @@ class _SyncTranslationRowState extends ConsumerState<SyncTranslationRow> {
 
     String? result;
     try {
-      result = await service.translate(
-        text: en,
-        targetLang: code,
-        sourceLang: widget.sourceLang,
-        aiSettings: ai,
-        treatAsIdiom: widget.isExpression,
-      );
+      result = await withAiSection(
+          AiSectionScope.of(context),
+          () => service.translate(
+                text: en,
+                targetLang: code,
+                sourceLang: widget.sourceLang,
+                aiSettings: ai,
+                treatAsIdiom: widget.isExpression,
+              ));
     } catch (_) {
       result = null;
     }

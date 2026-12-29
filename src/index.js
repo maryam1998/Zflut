@@ -388,7 +388,8 @@ export default {
           : body.chain === "reply" ? ["groq", "deepseek"] : getProviderChainFor(env, feat);
         // 🧩 سرویس/مدلِ همین بخش از پنل (کاربرِ بدونِ امتیاز همان مدل‌های رایگان می‌ماند)
         const sec = degraded ? { chain, env }
-          : sectionSetup(env, body.chain === "reply" ? "REPLY" : feat ? feat.toUpperCase() : "GEN_OTHER", chain);
+          : sectionSetup(env, body.chain === "reply" ? "REPLY" : feat ? feat.toUpperCase() : "GEN_OTHER", chain, env,
+            feat || body.chain === "reply" ? "" : body.section);
         const errors = [];
         // سقفِ زمانِ هر پرووایدر: یکی که کند/بی‌صدا شد، کلِ درخواست را معطل نکند و
         // زنجیره سریع برود سراغِ بعدی. متنِ کوتاه ≈ ۵ ثانیه؛ متنِ بلند (داستان) بیشتر.
@@ -650,7 +651,7 @@ async function translateLeader(request, env, ctx, { text, target, source, cacheK
     : Math.min(Math.max(Math.floor(text.length / 2) + 96, 128), 600);
   // 🧠 ترجمه با مدل‌های قوی‌تر (فقط وقتی AI_PROVIDER_TRANSLATE / *_MODEL_TRANSLATE ست شده)؛ نتیجه در D1 برای همه می‌ماند
   const setup = translateSetup(env);
-  const sec = sectionSetup(env, section === "lessons" ? "TR_LESSONS" : "TR_TEXT", setup.chain, setup.env);
+  const sec = sectionSetup(env, section === "lessons" || section === "words" ? "TR_LESSONS" : "TR_TEXT", setup.chain, setup.env, section);
   // 🛑 خطای D1 → فقط زنجیره‌ی رایگان (بدونِ بازبینی و بدونِ نوشتن در کشِ مشترک)
   const freeOnly = !!capGate.d1Error;
   const { chain: trChain, env: trEnv } = freeOnly ? { chain: getFreeChainFor(env, "translate", true), env } : sec;
@@ -856,7 +857,7 @@ async function handleTranslateBatch(request, env, ctx) {
   );
   const setup = translateSetup(env);
   const fileJob = body?.free_only === true;
-  const sec = sectionSetup(env, fileJob ? "TR_FILE" : body?.section === "lessons" ? "TR_LESSONS" : "TR_BATCH", setup.chain, setup.env);
+  const sec = sectionSetup(env, fileJob ? "TR_FILE" : body?.section === "lessons" || body?.section === "words" ? "TR_LESSONS" : "TR_BATCH", setup.chain, setup.env, body?.section);
   const freeOnly = !!capGate.d1Error; // 🛑 خطای D1 → فقط رایگان
   const trEnv = freeOnly ? env : sec.env;
   const strong = !freeOnly && (setup.strong || sec.custom);

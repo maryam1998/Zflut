@@ -1,4 +1,5 @@
 import '../config/backend_config.dart';
+import '../analytics/ai_section.dart';
 import '../usage/free_limit.dart';
 import '../usage/pro_status.dart' show ProStatus;
 import 'dart:async';
@@ -429,6 +430,7 @@ final List<_Job> _queue = [];
 class _Job {
   final Future<dynamic> Function() fn;
   final Completer<dynamic> completer = Completer<dynamic>();
+  final Zone zone = Zone.current; // برچسبِ قسمتِ اپ با کار بماند
   _Job(this.fn);
 }
 
@@ -439,7 +441,7 @@ void _runNextJob() {
   _activeJobs++;
   () async {
     try {
-      final v = await job.fn();
+      final v = await job.zone.run(job.fn);
       if (!job.completer.isCompleted) job.completer.complete(v);
     } catch (e, st) {
       if (!job.completer.isCompleted) job.completer.completeError(e, st);
@@ -836,6 +838,35 @@ class TranslationService {
   bool _retranslateWeak = false;
 
   Future<String> retranslate({
+    required String text,
+    required String targetLang,
+    String sourceLang = 'en',
+    AiSettings? aiSettings,
+    String? previous,
+    // true = سقفِ روزانه را خودِ صدازننده قبلاً شمرده (takeRefreshSlot)؛ اینجا دوباره نشمار.
+    bool skipQuota = false,
+    // true = ترجمه‌ی جدید جایگزینِ قبلی نمی‌شود؛ به‌عنوان «گزینه‌ی دوم» ذخیره می‌شود (alternative) و قبلی برمی‌گردد.
+    bool keepPrevious = false,
+    // 🧭 جمله‌ی قبل/بعد (buildContext) — فقط در پرامپتِ AI استفاده می‌شود.
+    String? context,
+    // 📄 PDF/SRT: سرور DeepSeek و سرویس‌های پولی را صدا نمی‌زند
+    bool freeOnly = false,
+  }) =>
+      withAiSection(
+          'refresh',
+          () => _retranslateTagged(
+                text: text,
+                targetLang: targetLang,
+                sourceLang: sourceLang,
+                aiSettings: aiSettings,
+                previous: previous,
+                skipQuota: skipQuota,
+                keepPrevious: keepPrevious,
+                context: context,
+                freeOnly: freeOnly,
+              ));
+
+  Future<String> _retranslateTagged({
     required String text,
     required String targetLang,
     String sourceLang = 'en',
@@ -1701,7 +1732,7 @@ class TranslationService {
     if (DateTime.now().millisecondsSinceEpoch < _rvPausedUntil) {
       return Future<String?>.value(null);
     }
-    final key = '${settings.baseUrl}|$src|$target';
+    final key = '${settings.baseUrl}|$src|$target|$aiSection';
     final g = _rvGroups.putIfAbsent(
         key, () => _RvGroup(settings.baseUrl, src, target, settings));
     final c = Completer<String?>();

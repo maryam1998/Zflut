@@ -17,6 +17,7 @@
 // این فایل فقط از API عمومیِ TranslationService / SharedTranslations / TranslationCacheDb استفاده می‌کند
 // و به هیچ بخشِ دیگری دست نمی‌زند. بقیه‌ی تب‌ها مثل قبل کار می‌کنند.
 
+import '../analytics/ai_section.dart';
 import 'dart:async';
 import 'dart:math' show Random;
 
@@ -379,6 +380,7 @@ class AiFirstTranslator {
     String section = '',
   }) {
     unawaited(BundledTranslations.ensureLoaded());
+    if (aiSection.isNotEmpty) section = aiSection;
     final l = _Listener(onValue, onGiveUp);
     final key = '${from.isEmpty ? 'auto' : from}>$to|$text${direct ? '|D' : ''}|$section';
 
@@ -729,7 +731,7 @@ class AiFirstTranslator {
       unawaited(_flushGroup(key));
     } else {
       // 📚 دروس و لغات: پنجره‌ی بلندتر تا کارت‌های بیشتری در یک تماسِ AI جمع شوند
-      g.timer ??= Timer(j.section == 'lessons' ? _kReviewWindow : window,
+      g.timer ??= Timer(j.section == 'lessons' || j.section == 'words' ? _kReviewWindow : window,
           () => unawaited(_flushGroup(key)));
     }
     return c.future;
@@ -817,7 +819,7 @@ class AiFirstTranslator {
                   'nexts': [for (final it in items) TranslateHints.next(it.job.text)],
                 'source_lang_code': g.from.isEmpty ? 'auto' : g.from,
                 'target_lang_code': g.to,
-                if (g.section.isNotEmpty) 'section': g.section,
+                'section': g.section,
                 ...Romanization.nativeField, // 🔤
               },
               options: Options(
@@ -962,6 +964,7 @@ class AiFirstTranslator {
     bool freeOnly = false, // PDF/SRT: سرور DeepSeek را صدا نمی‌زند
     String section = '',
   }) async {
+    if (section.isEmpty) section = aiSection;
     final out = List<String?>.filled(texts.length, null);
     if (texts.isEmpty || _paused() || _batchOff) return out;
     if (!_kWorkerLangs.contains(to)) return out;
@@ -1039,7 +1042,7 @@ class AiFirstTranslator {
                 'source_lang_code': from.isEmpty ? 'auto' : from,
                 'target_lang_code': to,
                 if (freeOnly) 'free_only': true,
-                if (section.isNotEmpty) 'section': section,
+                'section': section,
               },
               options: Options(
                 contentType: 'application/json',
@@ -1113,7 +1116,7 @@ class AiFirstTranslator {
                 if (TranslateHints.next(j.text).isNotEmpty) 'next': TranslateHints.next(j.text),
                 'source_lang_code': j.from.isEmpty ? 'auto' : j.from,
                 'target_lang_code': j.to,
-                if (j.section.isNotEmpty) 'section': j.section,
+                'section': j.section,
                 ...Romanization.nativeField, // 🔤
               },
               options: Options(

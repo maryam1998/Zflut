@@ -1,4 +1,5 @@
 import '../../core/text/paste_format.dart';
+import '../../core/analytics/ai_section.dart';
 import '../../core/widgets/roman_line.dart';
 import '../shell/widgets/tour_extras.dart';
 import '../../core/text/bidi.dart';
@@ -85,6 +86,7 @@ class _Hit {
 
 class StoryReaderPanel extends ConsumerStatefulWidget {
   /// شناسه‌ی یکتا (برای کلیدِ دکمه‌های 🔊)
+  final String aiPart; // قسمتِ اپ برای انتخابِ مدل
   final String storyId;
   final String title;
 
@@ -140,6 +142,7 @@ class StoryReaderPanel extends ConsumerStatefulWidget {
 
   const StoryReaderPanel({
     super.key,
+    this.aiPart = 'text',
     required this.storyId,
     required this.title,
     required this.text,
@@ -391,7 +394,10 @@ class _StoryReaderPanelState extends ConsumerState<StoryReaderPanel> {
     return src.length <= 300 ? src : null;
   }
 
-  Future<void> _eqRun(String lang, String src, List<String> missing) async {
+  Future<void> _eqRun(String lang, String src, List<String> missing) =>
+      withAiSection(widget.aiPart, () => _eqRunTagged(lang, src, missing));
+
+  Future<void> _eqRunTagged(String lang, String src, List<String> missing) async {
     final svc = ref.read(translationServiceProvider);
     // بولدِ معادلِ لغت فقط با مترجم‌های رایگان/ML Kit/کش؛ AI صدا زده نمی‌شود
     const ai = null;
@@ -816,7 +822,10 @@ class _StoryReaderPanelState extends ConsumerState<StoryReaderPanel> {
     return left;
   }
 
-  Future<void> _run(List<_Job> allJobs) async {
+  Future<void> _run(List<_Job> allJobs) =>
+      withAiSection(widget.aiPart, () => _runTagged(allJobs));
+
+  Future<void> _runTagged(List<_Job> allJobs) async {
     final svc = ref.read(translationServiceProvider);
     final ai = ref.read(aiSettingsProvider);
     var jobs = allJobs;
