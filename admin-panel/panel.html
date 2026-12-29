@@ -264,6 +264,27 @@ function dash(d){
   return h;
 }
 
+// ☁️ Cloudflare داخلِ گزارشِ مصرفِ AI
+function aiCfCard(c){
+  if(!c)return '';
+  var h='<div class="card tw"><h3>Cloudflare Workers AI (در همین بازه)</h3>';
+  if(!c.available)return h+'<div class="note warn">این Secretها روی Worker تنظیم نیست: <bdi>'+esc((c.missing||[]).join(", "))+'</bdi></div></div>';
+  h+='<p>درخواست‌های متنیِ موفق از زنجیره (cloudflareai): <b>'+n(c.chain_calls)+'</b></p>';
+  if(c.err)return h+'<div class="note warn" dir="auto">آمار Cloudflare دریافت نشد: '+esc(c.err)+'<br>توکن باید دسترسی <bdi>Account Analytics: Read</bdi> داشته باشد.</div></div>';
+  h+='<p>نورون مصرف‌شده در بازه: <b>'+n(c.neurons)+'</b> · سهمیه‌ی رایگان: '+n(c.daily_limit)+' در هر روز</p>';
+  h+=tbl(["مدل","کاربرد","درخواست","نورون"],c.models.map(function(m){return '<tr><td dir="ltr">'+esc(m.model)+'</td><td>'+cfUse(m.model)+'</td><td class="num">'+(m.requests==null?"—":n(m.requests))+'</td><td class="num">'+n(m.neurons)+'</td></tr>'}),"در این بازه مصرفی در Cloudflare ثبت نشده");
+  h+=tbl(["روز","نورون"],c.days.map(function(x){return '<tr><td dir="ltr">'+esc(x.day)+'</td><td class="num">'+n(x.neurons)+'</td></tr>'}));
+  return h+'<p><small>این اعداد مستقیم از Cloudflare و مربوط به کل اکانت است؛ فیلترهای قابلیت، کاربر و نتیجه روی آن اثر ندارند و در جمع‌های بالای صفحه حساب نشده‌اند.</small></p></div>';
+}
+function cfUse(m){
+  if(m.indexOf("flux")>=0)return "ساخت تصویر موضوع";
+  if(m.indexOf("m2m100")>=0)return "ترجمه‌ی نام موضوع";
+  if(m.indexOf("llama-3.3-70b")>=0)return "توصیف صحنه‌ی تصویر";
+  if(m.indexOf("whisper")>=0)return "تبدیل صدا به متن";
+  if(m.indexOf("gpt-oss")>=0)return "زنجیره‌ی متنی (cloudflareai)";
+  return "—";
+}
+
 function aiView(d){
   var t=d.totals||{requests:0};
   var h='<div class="note">'+(d.since?'ثبتِ ریزِ درخواست‌های AI از '+esc(fdate(d.since))+' شروع شده؛ قبل از آن فقط تجمیعِ روزانه وجود دارد که با این آمار ترکیب نمی‌شود.':'هنوز درخواستِ AI ثبت نشده است.')+' توکن و هزینه تخمینی‌اند (تعرفه‌ی AI_PRICING).</div>';
@@ -276,6 +297,7 @@ function aiView(d){
   h+='<div class="card"><h3>در هر روز</h3>'+line([{label:"درخواست",color:"var(--c3)",pts:d.by_day.map(function(r){return{x:r.day,y:r.requests}})},{label:"ناموفق",color:"var(--bad)",pts:d.by_day.map(function(r){return{x:r.day,y:r.failed}})}])+'</div></div>';
   h+='<div class="card tw" style="margin-bottom:12px"><h3>به تفکیک قابلیت</h3><table><tr><th>قابلیت</th><th>درخواست</th><th>ناموفق</th><th>از کش</th><th>توکن ورودی</th><th>توکن خروجی</th><th>هزینه</th><th>میانگین زمان</th></tr>'+
     (d.by_feature.map(function(r){return '<tr><td>'+esc(fname(r.feature))+'</td><td class="num">'+n(r.requests)+'</td><td class="num">'+n(r.failed)+'</td><td class="num">'+n(r.cached)+'</td><td class="num">'+n(r.in_tok)+'</td><td class="num">'+n(r.out_tok)+'</td><td class="num">'+usd(r.cost_micro)+'</td><td class="num">'+(r.avg_ms?n(r.avg_ms)+" ms":"—")+'</td></tr>'}).join("")||'<tr><td colspan="8" class="empty">داده‌ای نیست</td></tr>')+'</table></div>';
+  h+=aiCfCard(d.cloudflare);
   h+='<div class="card tw" style="margin-bottom:12px"><h3>به تفکیک ارائه‌دهنده و مدل</h3><table><tr><th>ارائه‌دهنده</th><th>مدل</th><th>درخواست</th><th>ناموفق</th><th>توکن ورودی</th><th>توکن خروجی</th><th>هزینه</th></tr>'+
     (d.by_model.map(function(r){return '<tr><td>'+esc(r.provider)+'</td><td dir="ltr">'+esc(r.model||"—")+'</td><td class="num">'+n(r.requests)+'</td><td class="num">'+n(r.failed)+'</td><td class="num">'+n(r.in_tok)+'</td><td class="num">'+n(r.out_tok)+'</td><td class="num">'+usd(r.cost_micro)+'</td></tr>'}).join("")||'<tr><td colspan="7" class="empty">داده‌ای نیست</td></tr>')+'</table></div>';
   h+='<div class="card tw" style="margin-bottom:12px"><h3>پرهزینه‌ترین کاربران</h3><table><tr><th>کاربر</th><th>درخواست</th><th>هزینه</th></tr>'+

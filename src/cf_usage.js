@@ -149,3 +149,47 @@ export async function cfUsageReport(env, force) {
   if (!workers.err && !d1.err && !d1Size.err && !ai.err) cache = { t: now, key, data };
   return data;
 }
+
+// ☁️ Workers AI در بازه‌ی «گزارش مصرف هوش مصنوعی» — کلِ اکانت، به تفکیکِ روز و مدل (شاملِ تماس‌هایی که در ai_request_log ثبت نمی‌شوند).
+let aiCache = { t: 0, key: "", data: null };
+export async function cfAiRange(env, from, to) {
+  const token = String(env.CF_ANALYTICS_TOKEN || env.CF_API_TOKEN || "").trim();
+  const tag = String(env.CF_ACCOUNT_ID || "").trim();
+  const missing = [];
+  if (!tag) missing.push("CF_ACCOUNT_ID");
+  if (!token) missing.push("CF_API_TOKEN");
+  if (missing.length) return { available: false, missing };
+
+  const key = tag + from + to;
+  if (aiCache.data && aiCache.key === key && Date.now() - aiCache.t < 5 * 60 * 1000) return aiCache.data;
+
+  const filter = `filter: { datetime_geq: "${from}T00:00:00Z", datetime_leq: "${to}T23:59:59Z" }`;
+  const node = (extra) => `aiInferenceAdaptiveGroups(limit: 10000, ${filter}) { ${extra} sum { totalNeurons } dimensions { date modelId } }`;
+  let res = await gql(token, tag, node("count"));
+  if (res.err) res = await gql(token, tag, node("")); // اگر تعدادِ درخواست در دسترس نبود، فقط نورون
+  if (res.err) return { available: true, err: res.err };
+
+  const models = new Map();
+  const days = new Map();
+  let neurons = 0;
+  for (const r of res.rows) {
+    const id = r.dimensions.modelId || "—";
+    const v = Number((r.sum && r.sum.totalNeurons) || 0);
+    const m = models.get(id) || { model: id, requests: r.count == null ? null : 0, neurons: 0 };
+    if (r.count != null) m.requests = (m.requests || 0) + Number(r.count);
+    m.neurons += v;
+    models.set(id, m);
+    days.set(r.dimensions.date, (days.get(r.dimensions.date) || 0) + v);
+    neurons += v;
+  }
+  const data = {
+    available: true,
+    err: null,
+    neurons,
+    daily_limit: LIMITS.free.neurons,
+    models: [...models.values()].sort((a, b) => b.neurons - a.neurons),
+    days: [...days].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([day, n]) => ({ day, neurons: n })),
+  };
+  aiCache = { t: Date.now(), key, data };
+  return data;
+}

@@ -18,7 +18,7 @@ import { readPromo, savePromo } from "./promo.js";
 import { listAds, saveAd } from "./ads.js";
 import { convReport } from "./conv_stats.js";
 import { supabaseUsage } from "./admin_supabase.js";
-import { cfUsageReport } from "./cf_usage.js";
+import { cfUsageReport, cfAiRange } from "./cf_usage.js";
 import { canManageMarkets, marketsReport, saveMarkets } from "./admin_markets.js";
 import { storeReport, saveStore } from "./admin_store.js";
 import { PANEL_HTML } from "./admin_panel.js";
@@ -216,7 +216,11 @@ async function aiReport(env, url) {
   const byUser = await q(env, `SELECT user_id, MAX(email) AS email, SUM(n) AS requests, SUM(cost_micro) AS cost_micro FROM ai_rollup WHERE ${W} GROUP BY user_id ORDER BY cost_micro DESC, requests DESC LIMIT 10`, base);
   const recent = await q(env, `SELECT ts, email, user_id, feature, provider, model, cached, ok, in_tok, out_tok, cost_micro, ms FROM ai_request_log WHERE ${W} ORDER BY ts DESC, id DESC LIMIT ${limit} OFFSET ${(page - 1) * limit}`, base);
   const first = await one(env, "SELECT MIN(min_ts) AS t FROM ai_rollup");
-  return { range: r, since: first ? first.t : null, page, page_size: limit, totals, by_feature: byFeature.rows, by_model: byModel.rows, by_day: byDay.rows, top_users: byUser.rows, recent: recent.rows, table_missing: !totals };
+  // ☁️ Cloudflare: مستقل از فیلترها؛ خطای آن نباید بقیه‌ی گزارش را خراب کند
+  const cloudflare = await cfAiRange(env, r.from, r.to).catch((e) => ({ available: true, err: String((e && e.message) || e) }));
+  const cfChain = await one(env, "SELECT COALESCE(SUM(n),0) AS n FROM ai_rollup WHERE day >= ?1 AND day <= ?2 AND provider = 'cloudflareai'", [r.from, r.to]);
+  cloudflare.chain_calls = cfChain ? Number(cfChain.n) : 0;
+  return { cloudflare, range: r, since: first ? first.t : null, page, page_size: limit, totals, by_feature: byFeature.rows, by_model: byModel.rows, by_day: byDay.rows, top_users: byUser.rows, recent: recent.rows, table_missing: !totals };
 }
 
 // ───────────── Popularity ─────────────
