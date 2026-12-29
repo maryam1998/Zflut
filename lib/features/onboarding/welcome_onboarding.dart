@@ -90,38 +90,18 @@ class _WelcomeOnboardingPageState extends State<WelcomeOnboardingPage> {
   @override
   Widget build(BuildContext context) {
     // این صفحه انگلیسی است: چپ‌چین، و مستقل از اندازه‌ی فونتِ اپ تا سرریز نکند.
+    // همه‌ی عددها پیکسلِ عکسِ مرجع (۶۷۲×۱۴۹۲) هستند و کلِ صفحه یک‌جا
+    // به اندازه‌ی گوشی مقیاس می‌شود؛ پس نسبت‌ها همیشه مثل مرجع می‌مانند.
     return MediaQuery(
       data: MediaQuery.of(context).copyWith(textScaler: TextScaler.noScaling),
       child: Directionality(
         textDirection: TextDirection.ltr,
         child: Scaffold(
           backgroundColor: _kBg,
-          body: SafeArea(
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 520),
-                child: Column(
-                  children: [
-                    const SizedBox(height: 16),
-                    _header(),
-                    Expanded(
-                      // تا وقتی کاربر انگشتش روی اسلاید است، خودکار عوض نشود
-                      child: Listener(
-                        onPointerDown: (_) => _timer?.cancel(),
-                        onPointerUp: (_) => _startAuto(),
-                        onPointerCancel: (_) => _startAuto(),
-                        child: PageView.builder(
-                          controller: _controller,
-                          itemCount: _slides.length,
-                          onPageChanged: (i) => setState(() => _page = i),
-                          itemBuilder: (_, i) => _slide(_slides[i]),
-                        ),
-                      ),
-                    ),
-                    _footer(),
-                  ],
-                ),
-              ),
+          body: SizedBox.expand(
+            child: FittedBox(
+              fit: BoxFit.contain,
+              child: SizedBox(width: 672, height: 1492, child: _canvas()),
             ),
           ),
         ),
@@ -129,159 +109,161 @@ class _WelcomeOnboardingPageState extends State<WelcomeOnboardingPage> {
     );
   }
 
-  Widget _header() {
-    return Column(
+  Widget _canvas() {
+    return Stack(
       children: [
-        SizedBox(
-          height: 82,
-          width: double.infinity,
-          child: CustomPaint(
-            painter: const _HeaderLines(),
-            // لوگو خودش نوشته‌ی ALL LING ONE را دارد
-            child: Image.asset('assets/mascot/all_ling_one_logo.png'),
+        const Positioned.fill(child: CustomPaint(painter: _HeaderLines())),
+        // لوگو خودش نوشته‌ی ALL LING ONE را دارد
+        Positioned(
+          top: 98,
+          left: 0,
+          right: 0,
+          height: 127,
+          child: Image.asset('assets/mascot/all_ling_one_logo.png'),
+        ),
+        _line(295, 50, 'All-in-One Language Platform', 34.3,
+            FontWeight.w400, _kTagline),
+        Positioned(
+          top: 370,
+          left: 0,
+          right: 0,
+          height: 770,
+          // تا وقتی کاربر انگشتش روی اسلاید است، خودکار عوض نشود
+          child: Listener(
+            onPointerDown: (_) => _timer?.cancel(),
+            onPointerUp: (_) => _startAuto(),
+            onPointerCancel: (_) => _startAuto(),
+            child: PageView.builder(
+              controller: _controller,
+              itemCount: _slides.length,
+              onPageChanged: (i) => setState(() => _page = i),
+              itemBuilder: (_, i) => _slide(_slides[i]),
+            ),
           ),
         ),
-        const SizedBox(height: 10),
-        const Text(
-          'All-in-One Language Platform',
-          style: TextStyle(fontSize: 14, color: _kTagline),
-        ),
+        Positioned(top: 1208, left: 0, right: 0, height: 13, child: _dots()),
+        Positioned(
+            top: 1250, left: 34, width: 604, height: 80, child: _button()),
+        Positioned(
+            top: 1348, left: 0, right: 0, height: 46, child: _loginRow()),
       ],
     );
   }
+
+  /// یک خط متن که مرکزش دقیقاً روی [centerY] است.
+  Widget _line(double centerY, double height, String text, double size,
+      FontWeight weight, Color color) {
+    return Positioned(
+      top: centerY - height / 2,
+      left: 20,
+      right: 20,
+      height: height,
+      child: Center(
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(text, maxLines: 1, style: _text(size, weight, color)),
+        ),
+      ),
+    );
+  }
+
+  // فونتِ عکسِ مرجع Roboto است (نه فونتِ انتخابیِ اپ)
+  TextStyle _text(double size, FontWeight weight, Color color) => TextStyle(
+        fontFamily: 'Roboto',
+        fontSize: size,
+        fontWeight: weight,
+        color: color,
+        letterSpacing: 0,
+        height: 1.2,
+      );
 
   Widget _slide(_Slide s) {
-    return Column(
+    return Stack(
       children: [
-        const SizedBox(height: 4),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(
-              s.title,
-              style: const TextStyle(
-                fontSize: 27,
-                fontWeight: FontWeight.w800,
-                color: _kGreen,
-              ),
-            ),
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Text(
-            s.subtitle,
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 14, color: _kSubtitle),
-          ),
-        ),
-        const SizedBox(height: 8),
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: Image.asset(
-              s.image,
-              fit: BoxFit.contain,
-              width: double.infinity,
-              filterQuality: FilterQuality.medium,
-            ),
+        _line(34, 62, s.title, 42.3, FontWeight.w800, _kGreen),
+        _line(90, 36, s.subtitle, 22.6, FontWeight.w400, _kSubtitle),
+        Positioned(
+          top: 138,
+          left: 36,
+          width: 600,
+          height: 602,
+          child: Image.asset(
+            s.image,
+            fit: BoxFit.fill,
+            filterQuality: FilterQuality.medium,
           ),
         ),
       ],
     );
   }
 
-  Widget _footer() {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(22, 10, 22, 12),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              for (var i = 0; i < _slides.length; i++)
-                AnimatedContainer(
-                  duration: const Duration(milliseconds: 220),
-                  margin: const EdgeInsets.symmetric(horizontal: 4),
-                  width: i == _page ? 20 : 8,
-                  height: 8,
-                  decoration: BoxDecoration(
-                    color: i == _page ? _kGold : const Color(0xFFC4AD7C),
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                ),
-            ],
-          ),
-          const SizedBox(height: 18),
-          DecoratedBox(
+  Widget _dots() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        for (var i = 0; i < _slides.length; i++)
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 220),
+            margin: const EdgeInsets.symmetric(horizontal: 5.75),
+            width: i == _page ? 31 : 13,
+            height: 13,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
-              gradient: const LinearGradient(
-                colors: [Color(0xFFE39A0C), Color(0xFFFFB715)],
-              ),
-              boxShadow: const [
-                BoxShadow(
-                  color: Color(0x33B8860B),
-                  blurRadius: 8,
-                  offset: Offset(0, 3),
-                ),
-              ],
-            ),
-            child: Material(
-              type: MaterialType.transparency,
-              child: InkWell(
-                borderRadius: BorderRadius.circular(10),
-                onTap: () => _finish(signup: true),
-                child: const SizedBox(
-                  height: 52,
-                  width: double.infinity,
-                  child: Center(
-                    child: Text(
-                      'Get Started',
-                      style: TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w700,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
+              color: i == _page ? _kGold : const Color(0xFFC4AD7C),
+              borderRadius: BorderRadius.circular(7),
             ),
           ),
-          const SizedBox(height: 8),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Text(
-                'Already have an account? ',
-                style: TextStyle(fontSize: 14, color: Color(0xFF1B1B1B)),
-              ),
-              InkWell(
-                onTap: _finish,
-                child: const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 8),
-                  child: Text(
-                    'Login',
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w800,
-                      color: _kGreen,
-                    ),
-                  ),
-                ),
-              ),
-            ],
+      ],
+    );
+  }
+
+  Widget _button() {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(15),
+        gradient: const LinearGradient(
+          colors: [Color(0xFFE39A0C), Color(0xFFFFB715)],
+        ),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x33B8860B),
+            blurRadius: 12,
+            offset: Offset(0, 5),
           ),
         ],
       ),
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(15),
+          onTap: () => _finish(signup: true),
+          child: Center(
+            child: Text('Get Started',
+                style: _text(27, FontWeight.w700, Colors.white)),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _loginRow() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Text('Already have an account? ',
+            style: _text(22.5, FontWeight.w400, const Color(0xFF1B1B1B))),
+        InkWell(
+          onTap: _finish,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 9),
+            child: Text('Login', style: _text(22.5, FontWeight.w800, _kGreen)),
+          ),
+        ),
+      ],
     );
   }
 }
 
-/// خط‌های طلاییِ دو طرفِ لوگو.
+/// خط‌های طلاییِ دو طرفِ لوگو (مختصاتِ عکسِ مرجع).
 class _HeaderLines extends CustomPainter {
   const _HeaderLines();
 
@@ -290,30 +272,22 @@ class _HeaderLines extends CustomPainter {
     final p = Paint()
       ..color = const Color(0x99C4A35A)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1;
-    final w = size.width;
-    final y = size.height * 0.55;
-    final end = w / 2 - 70;
+      ..strokeWidth = 1.8;
     for (final mirror in [false, true]) {
       canvas.save();
       if (mirror) {
-        canvas.translate(w, 0);
+        canvas.translate(size.width, 0);
         canvas.scale(-1, 1);
       }
       canvas.drawPath(
         Path()
-          ..moveTo(0, y)
-          ..lineTo(end * 0.55, y)
-          ..lineTo(end * 0.67, y - 14)
-          ..lineTo(end, y - 14),
+          ..moveTo(0, 167.5)
+          ..lineTo(124, 167.5)
+          ..lineTo(152, 145.5)
+          ..lineTo(227, 145.5),
         p,
       );
-      canvas.drawPath(
-        Path()
-          ..moveTo(0, y + 8)
-          ..lineTo(end * 0.7, y + 8),
-        p,
-      );
+      canvas.drawLine(const Offset(0, 180), const Offset(158, 180), p);
       canvas.restore();
     }
   }
