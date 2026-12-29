@@ -1106,45 +1106,33 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
     final c = context.appColors;
     final cat = it.category.isEmpty ? '' : grammarCardInfo(it.category).label(_ui(context));
     final parts = _suggParts(it.preview);
-    // یادداشتِ «🧩 جمله»: جمله ← ترجمه ← پرسش
+    // 📌 فقط «پرسش»، همان‌طور که پرسیده شده (با همان خط‌بندی)؛ بدونِ ترجمه و جواب
     final sentenceNote = isGrammarSentenceNote(it.preview);
     final asks = !sentenceNote && _suggTitleAsks(it.title, it.preview);
     final matches = !sentenceNote && parts.question.isNotEmpty && _suggTitleIsQuestion(it.title, parts.question);
-    final onlyQuestion = asks || matches;
-    // فقط پرسش: جوابی که بعد از پرسش آمده نشان داده نمی‌شود
-    final fromTitle = onlyQuestion &&
-        it.title.isNotEmpty &&
-        it.title != 'تصحیحِ مکالمه' &&
-        it.title != 'Conversation fix';
-    final translation = sentenceNote
-        ? grammarPreviewTranslation(it.preview, ref.read(languageSelectionProvider).native)
-        : parts.translation;
-    final question = fromTitle ? it.title : (sentenceNote ? it.question : parts.question);
-    final body = TextStyle(color: c.inkSoft, fontSize: 12, height: 1.6);
+    final realTitle = it.title.isNotEmpty && it.title != 'تصحیحِ مکالمه' && it.title != 'Conversation fix';
+    var question = it.question.trim();
+    String flat(String s) => s.replaceAll(RegExp(r'[…\s\u200C]+'), '');
+    // پرسشِ مستقیم از AI: خودِ عنوان پرسش است، مگر پرسشِ ذخیره‌شده متنِ کاملِ همان باشد
+    if ((asks || matches) && realTitle && !flat(question).startsWith(flat(it.title))) {
+      question = it.title;
+    }
+    if (question.isEmpty) {
+      question = !asks && parts.question.isNotEmpty ? parts.question : it.title;
+    }
+    question = question.replaceFirst(_suggQLabel, '').trim();
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       if (cat.isNotEmpty)
         Align(alignment: AlignmentDirectional.centerStart, child: _pill(cat, c.goldSoft, c.ink)),
       const SizedBox(height: 4),
-      // ترتیب: جمله ← ترجمه ← پرسش (زیرِ ترجمه)؛ اگر جمله‌ای نبود فقط پرسش
       Expanded(
         // فونتِ بزرگِ گوشی: متنِ اضافه بریده می‌شود، بدونِ خطای سرریز
         child: SingleChildScrollView(
           physics: const NeverScrollableScrollPhysics(),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            if (!onlyQuestion) ...[
-              _grammarLine(it.title,
-                  maxLines: 2,
-                  style: TextStyle(color: c.ink, fontSize: 14.5, fontWeight: FontWeight.w800, height: 1.35)),
-              if (translation.isNotEmpty) ...[
-                const SizedBox(height: 1),
-                _grammarLine(translation, maxLines: question.isEmpty ? 2 : 1, style: body),
-              ],
-            ],
-            if (question.isNotEmpty) ...[
-              const SizedBox(height: 1),
-              _grammarLine(question.startsWith('💬') ? question : '💬 $question',
-                  maxLines: onlyQuestion ? 4 : 2, style: body),
-            ],
+            _grammarLine(question,
+                maxLines: 6,
+                style: TextStyle(color: c.ink, fontSize: 13.5, fontWeight: FontWeight.w700, height: 1.45)),
           ]),
         ),
       ),
@@ -1235,7 +1223,7 @@ class _HomeSuggestionsState extends ConsumerState<HomeSuggestions> with Automati
           ),
         ]),
         SizedBox(
-          height: kind == 'youtube' ? 196 : (kind == 'story' ? 180 : (kind == 'grammar' ? 154 : 92)),
+          height: kind == 'youtube' ? 196 : (kind == 'story' ? 180 : (kind == 'grammar' ? 200 : 92)),
           child: edit
               // 👑 نگه دار و بکش تا جابه‌جا شود
               ? ReorderableListView.builder(
