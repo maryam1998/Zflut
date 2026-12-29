@@ -16,7 +16,7 @@ Future<void> showWelcomeAfterLogout() async {
 const Color _kBg = Color(0xFFFFFAE7);
 const Color _kGreen = Color(0xFF08321F);
 const Color _kGold = Color(0xFFE8A20E);
-const Color _kTagline = Color(0xFFA0854A);
+const Color _kTagline = Color(0xFF725E38);
 const Color _kSubtitle = Color(0xFF4A3818);
 
 class _Slide {
