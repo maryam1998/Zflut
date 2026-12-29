@@ -14,7 +14,11 @@ const MODELS = ["HF", "GROQ", "GEMINI", "DEEPSEEK", "OPENAI", "AVALAI", "GROK", 
 // سقف‌های مصرف (عدد صحیح)
 const LIMITS = ["FREE_LIMIT", "FREE_LIMIT_IMPORT", "FREE_LIMIT_LIVE", "FREE_LIMIT_MAGNIFIER", "FREE_LIMIT_STORY", "FREE_LIMIT_GRAMMAR",
   "FREE_LIMIT_EXAMPLE", "FREE_LIMIT_CHAT", "FREE_LIMIT_YTSUB", "FREE_LIMIT_VIDEOCALL", "DAILY_TRANSLATE", "PRO_DAILY_TRANSLATE", "PRO_DAILY_STORY",
-  "PRO_CALL_SENTENCES", "PRO_MONTHLY_CREDITS", "USER_DAILY_AI", "PRO_USER_DAILY_AI", "LIMIT_AI", "LIMIT_TTS", "LIMIT_TRANSLATE", "GLOBAL_HARD_AI"];
+  "PRO_CALL_SENTENCES", "PRO_MONTHLY_CREDITS", "USER_DAILY_AI", "PRO_USER_DAILY_AI", "LIMIT_AI", "LIMIT_TTS", "LIMIT_TRANSLATE", "GLOBAL_HARD_AI",
+  "FREE_MONTHLY_CREDITS", "STORY_DAILY_LIMIT", "FREE_CALL_SENTENCES", "FREE_CALL_SECONDS",
+  // سقف روزانه‌ی هر بخش (usage.js از قبل این نام‌ها را می‌خواند)
+  ...["IMPORT", "LIVE", "MAGNIFIER", "STORY", "GRAMMAR", "EXAMPLE", "CHAT", "YTSUB", "VIDEOCALL"].map((f) => "DAILY_" + f),
+  ...["GRAMMAR", "EXAMPLE", "CHAT", "YTSUB", "VIDEOCALL"].map((f) => "PRO_DAILY_" + f)];
 // 🧩 سرویس و مدلِ «هر بخش» (پنل → «سرویس هر بخش»). هر مورد: provider یا provider:model ، با ویرگول.
 // خالی = همان زنجیره‌ی قبلی (بدونِ تغییرِ رفتار).
 const SECTIONS = [

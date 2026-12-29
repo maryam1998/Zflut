@@ -286,6 +286,8 @@ function cfUse(m){
   return "—";
 }
 
+var PROV={cache:"از حافظه (رایگان)","n/a":"بدون سرویس متنی",all_failed:"همه ناموفق",groq:"گروک (Groq)",deepseek:"دیپ‌سیک",gemini:"جمینای گوگل",kilocode:"کیلوکد",ovhcloud:"او‌وی‌اچ",cerebras:"سربراس",cloudflareai:"هوش مصنوعی کلادفلر",mistral:"میسترال",openai:"اوپن‌ای‌آی",openrouter:"اوپن‌روتر",huggingface:"هاگینگ‌فیس",nvidianim:"انویدیا",ollamacloud:"اولاما"};
+function pname(p){return PROV[p]?esc(p)+"<br><small>"+PROV[p]+"</small>":esc(p)}
 function aiView(d){
   var t=d.totals||{requests:0};
   var h='<div class="note">'+(d.since?'ثبتِ ریزِ درخواست‌های AI از '+esc(fdate(d.since))+' شروع شده؛ قبل از آن فقط تجمیعِ روزانه وجود دارد که با این آمار ترکیب نمی‌شود.':'هنوز درخواستِ AI ثبت نشده است.')+' توکن و هزینه تخمینی‌اند (تعرفه‌ی AI_PRICING).</div>';
@@ -300,11 +302,11 @@ function aiView(d){
     (d.by_feature.map(function(r){return '<tr><td>'+esc(fname(r.feature))+'</td><td class="num">'+n(r.requests)+'</td><td class="num">'+n(r.failed)+'</td><td class="num">'+n(r.cached)+'</td><td class="num">'+n(r.in_tok)+'</td><td class="num">'+n(r.out_tok)+'</td><td class="num">'+usd(r.cost_micro)+'</td><td class="num">'+(r.avg_ms?n(r.avg_ms)+" ms":"—")+'</td></tr>'}).join("")||'<tr><td colspan="8" class="empty">داده‌ای نیست</td></tr>')+'</table></div>';
   h+=aiCfCard(d.cloudflare);
   h+='<div class="card tw" style="margin-bottom:12px"><h3>به تفکیک ارائه‌دهنده و مدل</h3><table><tr><th>ارائه‌دهنده</th><th>مدل</th><th>درخواست</th><th>ناموفق</th><th>توکن ورودی</th><th>توکن خروجی</th><th>هزینه</th></tr>'+
-    (d.by_model.map(function(r){return '<tr><td>'+esc(r.provider)+'</td><td dir="ltr">'+esc(r.model||"—")+'</td><td class="num">'+n(r.requests)+'</td><td class="num">'+n(r.failed)+'</td><td class="num">'+n(r.in_tok)+'</td><td class="num">'+n(r.out_tok)+'</td><td class="num">'+usd(r.cost_micro)+'</td></tr>'}).join("")||'<tr><td colspan="7" class="empty">داده‌ای نیست</td></tr>')+'</table></div>';
+    (d.by_model.map(function(r){return '<tr><td>'+pname(r.provider)+'</td><td dir="ltr">'+esc(r.model||"—")+'</td><td class="num">'+n(r.requests)+'</td><td class="num">'+n(r.failed)+'</td><td class="num">'+n(r.in_tok)+'</td><td class="num">'+n(r.out_tok)+'</td><td class="num">'+usd(r.cost_micro)+'</td></tr>'}).join("")||'<tr><td colspan="7" class="empty">داده‌ای نیست</td></tr>')+'</table></div>';
   h+='<div class="card tw" style="margin-bottom:12px"><h3>پرهزینه‌ترین کاربران</h3><table><tr><th>کاربر</th><th>درخواست</th><th>هزینه</th></tr>'+
     (d.top_users.map(function(r){return '<tr><td dir="ltr">'+esc(r.email||r.user_id)+'</td><td class="num">'+n(r.requests)+'</td><td class="num">'+usd(r.cost_micro)+'</td></tr>'}).join("")||'<tr><td colspan="3" class="empty">داده‌ای نیست</td></tr>')+'</table></div>';
   h+='<div class="card tw"><h3>درخواست‌های اخیر</h3><table><tr><th>زمان</th><th>کاربر</th><th>قابلیت</th><th>ارائه‌دهنده</th><th>مدل</th><th>کش</th><th>نتیجه</th><th>توکن (ورودی/خروجی)</th><th>هزینه</th><th>زمان پاسخ</th></tr>'+
-    (d.recent.map(function(r){return '<tr><td>'+esc(ftime(r.ts))+'</td><td dir="ltr">'+esc(r.email||String(r.user_id).slice(0,8))+'</td><td>'+esc(fname(r.feature))+'</td><td>'+esc(r.provider)+'</td><td dir="ltr">'+esc(r.model||"—")+'</td><td>'+(r.cached?"بله":"—")+'</td><td><span class="pill '+(r.ok?"ok":"bad")+'">'+(r.ok?"موفق":"ناموفق")+'</span></td><td class="num">'+n(r.in_tok)+" / "+n(r.out_tok)+'</td><td class="num">'+usd(r.cost_micro)+'</td><td class="num">'+(r.ms?n(r.ms)+" ms":"—")+'</td></tr>'}).join("")||'<tr><td colspan="10" class="empty">داده‌ای نیست</td></tr>')+'</table>'+
+    (d.recent.map(function(r){return '<tr><td>'+esc(ftime(r.ts))+'</td><td dir="ltr">'+esc(r.email||String(r.user_id).slice(0,8))+'</td><td>'+esc(fname(r.feature))+'</td><td>'+pname(r.provider)+'</td><td dir="ltr">'+esc(r.model||"—")+'</td><td>'+(r.cached?"بله":"—")+'</td><td><span class="pill '+(r.ok?"ok":"bad")+'">'+(r.ok?"موفق":"ناموفق")+'</span></td><td class="num">'+n(r.in_tok)+" / "+n(r.out_tok)+'</td><td class="num">'+usd(r.cost_micro)+'</td><td class="num">'+(r.ms?n(r.ms)+" ms":"—")+'</td></tr>'}).join("")||'<tr><td colspan="10" class="empty">داده‌ای نیست</td></tr>')+'</table>'+
     '<div class="pager"><button class="btn sec sm" id="pg_prev"'+(d.page<=1?" disabled":"")+'>قبلی</button><span>صفحه '+n(d.page)+'</span><button class="btn sec sm" id="pg_next"'+(d.recent.length<d.page_size?" disabled":"")+'>بعدی</button></div></div>';
   return h;
 }
@@ -609,9 +611,44 @@ $("#view").addEventListener("click",function(e){
     order.reduce(function(p,x,n){return x.sort===n?p:p.then(function(){return adPost({action:"sort",id:x.id,sort:n})})},Promise.resolve()).then(load).catch(function(err){adFail(err);load()});
   }
 });
+// سقف‌ها: [کلید, برچسب فارسی, توضیحِ عدد]
+var LIM_FREE="رایگان: کل عمر (۰ = بسته)",LIM_FD="رایگان: در روز (۰ = بدون سقف روزانه)",LIM_PD="Pro: در روز (۰ = بدون سقف)";
+function limF(k,pro){var a=[["FREE_LIMIT_"+k,LIM_FREE],["DAILY_"+k,LIM_FD]];if(pro)a.push(["PRO_DAILY_"+k,LIM_PD]);return a}
+var LIM_GROUPS=[
+["سقف کل هوش مصنوعی (ماهانه و روزانه)","روی همه‌ی بخش‌ها با هم. امتیاز فقط برای درخواستی کم می‌شود که واقعاً به AI برسد: داستان ۱۰، یوتیوب ۳، تماس و گرامر ۲، ترجمه، چت و مثال از ۱ امتیاز (پیش‌فرض).",[
+["PRO_MONTHLY_CREDITS","Pro: استفاده از AI در ماه (امتیاز)","خالی = ۹۰۰۰ ، ۰ = بدون سقف"],
+["FREE_MONTHLY_CREDITS","رایگان: استفاده از AI در ماه (امتیاز)","۰ یا خالی = بدون سقف ماهانه"],
+["PRO_USER_DAILY_AI","Pro: استفاده از AI در روز","۰ = بدون سقف"],
+["USER_DAILY_AI","رایگان: استفاده از AI در روز","۰ = بدون سقف"]]],
+["ترجمه (سهم مشترک همه‌ی بخش‌های ترجمه)","شامل: تب دروس، تب لغات، کاوش (ترجمه‌ی داستان، text ،link ،picture ،PDF ،SRT)، ترجمه‌ی مثال‌ها، رفرش ترجمه، پاسخ ذره‌بین، Content-to-Conversation (فقط مدیر، بدون سقف). این‌ها سقف جدا و سقف ماهانه‌ی جدا ندارند؛ ماهانه از امتیاز بالا کم می‌شود.",[
+["DAILY_TRANSLATE","رایگان: ترجمه‌ی جدید (کش‌نشده) در روز","۰ = بدون سقف"],
+["PRO_DAILY_TRANSLATE","Pro: ترجمه‌ی جدید (کش‌نشده) در روز","۰ = همان عدد رایگان"],
+["LIMIT_TRANSLATE","همه: درخواست ترجمه‌ی متنی در روز (با کش)","خالی یا ۰ = ۴۰۰۰"]]],
+["کاوش: وارد کردن text / link / picture / PDF / SRT","یک شمارنده‌ی مشترک برای هر پنج نوع. خودِ ترجمه‌ی متن از سهم «ترجمه» کم می‌شود. برای Pro سقف تعداد وارد کردن وجود ندارد.",limF("IMPORT")],
+["داستان‌ساز","کاوش: ساختن داستان",limF("STORY",1).concat([["STORY_DAILY_LIMIT","همه (رایگان و Pro): داستان در روز","خالی = ۳ ، کمترین مقدار ۱. برای Pro عدد کمتر بین این و سقف Pro اعمال می‌شود"]])],
+["مثال‌ساز","ساخت مثال",limF("EXAMPLE",1)],
+["گرامر با AI","",limF("GRAMMAR",1)],
+["چت / مکالمه‌ی متنی / بحث با AI","هر نشست ۳۰ دقیقه‌ای یک استفاده حساب می‌شود.",limF("CHAT",1)],
+["مکالمه با AI (تماس صوتی و تصویری)","هر نشست ۳۰ دقیقه‌ای یک استفاده حساب می‌شود.",limF("VIDEOCALL",1).concat([
+["FREE_CALL_SENTENCES","رایگان: جمله در هر تماس (کاربر + AI)","۰ = بدون سقف"],
+["FREE_CALL_SECONDS","رایگان: طول هر تماس (ثانیه)","۰ = بدون سقف"],
+["PRO_CALL_SENTENCES","Pro: جمله‌ی تماس در روز (کاربر + AI)","۰ = بدون سقف"]])],
+["ترجمه‌ی زنده","در اپِ فعلی ویژه‌ی Pro است. برای Pro سقف جدا ندارد.",limF("LIVE")],
+["ترجمه‌ی ذره‌بین","در اپِ فعلی ویژه‌ی Pro است. برای Pro سقف جدا ندارد.",limF("MAGNIFIER")],
+["ترجمه‌ی یوتیوب","در اپِ فعلی ویژه‌ی Pro است (جز ویدیوهای پیشنهادی). هر نشست ۶۰ دقیقه‌ای یک استفاده است.",limF("YTSUB",1)],
+["سقف‌های فنی و ایمنی","",[
+["FREE_LIMIT","رایگان: سقف کل عمرِ پیش‌فرضِ هر بخش","برای بخشی که عدد جدا ندارد؛ خالی = ۲"],
+["LIMIT_AI","همه: درخواست AI ، زیرنویس و تشخیص گفتار در روز","خالی یا ۰ = ۶۰۰"],
+["LIMIT_TTS","همه: صدای آنلاین در روز","خالی یا ۰ = ۴۰۰۰"],
+["GLOBAL_HARD_AI","کل کاربران: سقف سخت AI در روز","خالی = ۶۰۰۰۰ ، ۰ = خاموش"]]]];
 function limView(d){
-  return '<div class="note">خالی یعنی مقدار پیش‌فرض کد. در FREE_LIMIT ها عدد ۰ یعنی بسته برای رایگان؛ در سقف‌های DAILY و PRO عدد ۰ معمولاً یعنی بدون سقف. قبل از گذاشتن ۰ دقت کنید. ✎ یعنی از پنل تغییر کرده.</div><div class="card">'+
-    d.limits.map(function(x){return '<p dir="ltr"><b>'+x.name+"</b>"+(x.saved?" ✎":"")+'<br><input type="number" min="0" data-cfg="'+x.name+'" value="'+esc(x.value)+'"> <button class="btn sm" data-save="'+x.name+'">ذخیره</button>'+(x.saved?' <button class="btn sm" data-reset="'+x.name+'">پیش‌فرض</button>':"")+"</p>"}).join("")+"</div>";
+  var by={},used={};d.limits.forEach(function(x){by[x.name]=x});
+  var row=function(f){var x=by[f[0]];if(!x)return "";used[f[0]]=1;return '<p><b>'+f[1]+'</b>'+(x.saved?" ✎":"")+(f[2]?'<br><small>'+f[2]+'</small>':"")+'<br><small dir="ltr">'+x.name+'</small><br><input type="number" min="0" data-cfg="'+x.name+'" value="'+esc(x.value)+'"> <button class="btn sm" data-save="'+x.name+'">ذخیره</button>'+(x.saved?' <button class="btn sm" data-reset="'+x.name+'">پیش‌فرض</button>':"")+'</p>'};
+  var card=function(t,note,rows){return '<div class="card" style="margin-bottom:12px"><h3>'+t+'</h3>'+(note?'<p><small>'+note+'</small></p>':"")+rows+'</div>'};
+  var h='<div class="note">خالی یعنی مقدار پیش‌فرض. معنی عدد ۰ زیر هر مورد نوشته شده. VIP و مدیر از سقف‌های کاربر معاف‌اند. ✎ یعنی از پنل تغییر کرده.</div>';
+  h+=LIM_GROUPS.map(function(g){return card(g[0],g[1],g[2].map(row).join(""))}).join("");
+  var rest=d.limits.filter(function(x){return !used[x.name]}).map(function(x){return row([x.name,x.name])}).join("");
+  return h+(rest?card("سایر","",rest):"");
 }
 function partsView(d){
   return '<div class="card"><h3>هر قسمتِ اپ الان با چه مدلی کار می‌کند</h3><p>برای تغییر، کارتی را که نامش زیر هر قسمت آمده پایین‌تر ویرایش کنید. قسمت‌هایی که یک کارت دارند با هم تغییر می‌کنند.</p>'+
