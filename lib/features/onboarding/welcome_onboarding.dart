@@ -178,15 +178,13 @@ class _WelcomeOnboardingPageState extends State<WelcomeOnboardingPage> {
         ),
         const SizedBox(height: 8),
         Expanded(
-          // موکاپ کوچک و وسط‌چین
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 270, maxHeight: 261),
-              child: Image.asset(
-                s.image,
-                fit: BoxFit.contain,
-                filterQuality: FilterQuality.medium,
-              ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Image.asset(
+              s.image,
+              fit: BoxFit.contain,
+              width: double.infinity,
+              filterQuality: FilterQuality.medium,
             ),
           ),
         ),
