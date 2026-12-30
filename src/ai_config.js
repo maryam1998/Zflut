@@ -50,6 +50,7 @@ const PARTS = {
   example_tr: ["P_EXAMPLE_TR", "TR_BATCH", "ترجمه‌ی مثال‌ها"],
   content: ["P_CONTENT", "GEN_OTHER", "Content-to-Conversation"],
   refresh: ["P_REFRESH", "GEN_OTHER", "رفرشِ ترجمه (↻)"],
+  call_hint: ["P_CALL_HINT", "VIDEOCALL", "راهنمای ویدیو کال (چی بگم؟)"],
 };
 for (const [id, , label] of Object.values(PARTS)) SECTIONS.push([id, "جدا — " + label]);
 const PARENT = Object.fromEntries(Object.values(PARTS).map(([id, parent]) => [id, parent]));
@@ -113,6 +114,7 @@ const APP_PARTS = [
   ["گرامر با AI", ["GRAMMAR"], ""],
   ["مکالمه با AI (متنی)", ["CHAT"], ""],
   ["مکالمه با AI (تماس)", ["VIDEOCALL"], ""],
+  ["راهنمای ویدیو کال (چی بگم؟)", ["P_CALL_HINT"], "خالی = همان زنجیره‌ی «مکالمه با AI (تماس)»"],
   ["ترجمه‌ی زنده", ["P_LIVE"], "تبدیلِ صدا به متن از این تنظیم نیست"],
   ["ترجمه‌ی یوتیوب", ["SUB"], ""],
   ["ترجمه‌ی ذره‌بین", ["P_MAGNIFIER"], "اول مترجم‌های رایگان"],

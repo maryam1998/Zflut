@@ -389,7 +389,9 @@ export default {
         // 🧩 سرویس/مدلِ همین بخش از پنل (کاربرِ بدونِ امتیاز همان مدل‌های رایگان می‌ماند)
         const sec = degraded ? { chain, env }
           : sectionSetup(env, body.chain === "reply" ? "REPLY" : feat ? feat.toUpperCase() : "GEN_OTHER", chain, env,
-            feat || body.chain === "reply" ? "" : body.section);
+            // 💡 «چی بگم؟»ِ تماس کارتِ جدای خودش را دارد (اپ آن را با X-Ai-Kind: hint می‌فرستد)
+            feat === "videocall" && request.headers.get("X-Ai-Kind") === "hint" ? "call_hint"
+              : feat || body.chain === "reply" ? "" : body.section);
         const errors = [];
         // سقفِ زمانِ هر پرووایدر: یکی که کند/بی‌صدا شد، کلِ درخواست را معطل نکند و
         // زنجیره سریع برود سراغِ بعدی. متنِ کوتاه ≈ ۵ ثانیه؛ متنِ بلند (داستان) بیشتر.
