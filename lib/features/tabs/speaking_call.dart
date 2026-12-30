@@ -5451,7 +5451,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
         final listening = _phase == _Phase.recording;
         final speaking = _phase == _Phase.speaking && active;
         // 👄 لب فقط وقتی واقعاً صدا پخش می‌شود حرکت می‌کند (نه در مکثِ بینِ جمله‌ها/pause/قبل از شروعِ صدا)
-        final talking = speaking && _ctl.isSounding;
+        final talking = active && _ctl.isSounding;
         final ringing = _phase == _Phase.ringing;
         final wave = (math.sin(_pulse.value * math.pi * 2)).abs();
         final mouth = _mouthViseme(talking);
@@ -5548,8 +5548,8 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     return AnimatedBuilder(
       animation: Listenable.merge([_pulse, _level]),
       builder: (_, __) {
-        final speaking = _phase == _Phase.speaking && active;
-        final talking = speaking && _ctl.isSounding; // 👄 لب فقط با صدای واقعی
+        // 👄 لب فقط تابعِ خودِ صداست، نه مرحله‌ی تماس (پخشِ دوباره و … هم لب دارد)
+        final talking = active && _ctl.isSounding;
         return PhotoTalkingFace(
           spec: spec,
           mouth: active ? _photoMouth(talking) : null,
@@ -6288,6 +6288,8 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     final photoFace = p.photoFace;
     final speakingNow = _phase == _Phase.speaking;
     final active = speakingNow && _speakSecond == second;
+    // 👄 بیرون از نوبتِ حرف‌زدن، اگر صدایی پخش شود لبِ شخصیتِ بالا حرکت می‌کند
+    final mouthOn = speakingNow ? _speakSecond == second : !second;
     final VoidCallback? onEdit = second
         ? () => unawaited(_pickSecond())
         : (widget.onPickPersona == null
@@ -6378,7 +6380,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
                     ).createShader(r),
                     blendMode: BlendMode.dstIn,
                     child: RepaintBoundary(
-                        child: _photoFace(photoFace, active: active)),
+                        child: _photoFace(photoFace, active: mouthOn)),
                   ),
                 ),
               ),
@@ -6397,7 +6399,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
           Align(
             alignment: const Alignment(0, -0.2),
             child: Transform.scale(
-                scale: 0.6, child: _avatar(persona: p, active: active)),
+                scale: 0.6, child: _avatar(persona: p, active: mouthOn)),
           ),
         ],
         shade(true, 62),
