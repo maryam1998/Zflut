@@ -5561,7 +5561,7 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
   }
 
   // ── دهانِ شخصیتِ عکس‌دار (Ryan و …): حرکتِ کوچک، نرم و نامنظم مثلِ گفتارِ واقعی ──
-  double _pmOpen = 0, _pmRound = 0;
+  double _pmOpen = 0;
   int _pmLastMs = 0;
 
   /// فکِ پایین موقعِ حرفِ پیوسته کاملاً بسته نمی‌شود، دامنه‌ی هر هجا فرق دارد،
@@ -5570,46 +5570,29 @@ class _SpeakingCallPanelState extends ConsumerState<SpeakingCallPanel>
     final ms = DateTime.now().millisecondsSinceEpoch;
     final dt = _pmLastMs == 0 ? 16 : (ms - _pmLastMs).clamp(1, 80);
     _pmLastMs = ms;
-    var tOpen = 0.0, tRound = 0.0;
+    var tOpen = 0.0;
     final level = speaking ? _ctl.voiceLevel : null;
-    final pose = speaking ? _visemePose() : null;
-    final viseme = speaking ? _ctl.viseme : null;
     if (speaking) {
-      final seg = ms ~/ 210;
-      final e = math.sin((ms % 210) / 210 * math.pi);
-      // دهان همیشه مستقیم از خودِ صدا باز می‌شود؛ منتظرِ موتورِ تشخیصِ حروف نمی‌ماند
+      // ضربِ هجا: تا وسطِ صدای یکنواخت هم لب ثابت و خشک نماند
+      final e = math.sin((ms % 190) / 190 * math.pi);
       if (level != null) {
-        tOpen = 0.30 + 0.65 * math.pow(level, 0.7).toDouble();
+        // صدای اپ: بازشدگی مستقیم از بلندیِ همان لحظه‌ی صدا
+        final x = ((level - 0.12) / 0.73).clamp(0.0, 1.0).toDouble();
+        tOpen = (0.22 + 0.78 * x) * (0.65 + 0.35 * e);
       } else {
-        // صدای گوشی/مرورگر بلندی نمی‌دهد: هجاهای پیوسته، بدونِ مکثِ ساختگی
-        const amps = [0.68, 0.86, 0.62, 0.92, 0.74, 0.58, 0.80];
-        tOpen = 0.25 + (amps[_visemeHash(seg + 31) % amps.length] - 0.25) * e;
-      }
-      if (_visemeHash(seg + 5) % 5 == 0) tRound = 0.25 * e;
-      // حروف فقط شکلِ دهان را دقیق‌تر می‌کنند. «نامعلوم/سکوت» (۰ و ۱) وسطِ صدا
-      // یعنی تحلیل عقب مانده → لب نباید بسته شود.
-      if (pose != null && viseme != null && viseme > 1) {
-        if (viseme == 2) {
-          tOpen = 0.04; // p b m — لبِ بسته
-        } else if (viseme == 3) {
-          tOpen = math.min(tOpen, 0.25); // f v
-        } else {
-          tOpen = 0.5 * tOpen + 0.5 * math.max(0.3, _kVisemePose[viseme].$1);
-        }
-        tRound = 0.6 * pose.$2;
+        // صدای گوشی بلندی را گزارش نمی‌کند: هجاهای پیوسته تا پایانِ صدا
+        const amps = [0.75, 0.95, 0.65, 1.0, 0.80, 0.60, 0.88];
+        final h = amps[_visemeHash(ms ~/ 190 + 31) % amps.length];
+        tOpen = 0.18 + (h - 0.18) * e;
       }
     }
-    // بسته شدنِ لب برای p/b/m باید سریع باشد
-    final tau = viseme == 2 ? 15.0 : (tOpen > _pmOpen ? 30.0 : 60.0);
-    final a = 1 - math.exp(-dt / tau);
-    _pmOpen += (tOpen - _pmOpen) * a;
-    _pmRound += (tRound - _pmRound) * (1 - math.exp(-dt / 140.0));
-    if (!speaking && _pmOpen < 0.01 && _pmRound < 0.01) {
+    final tau = tOpen > _pmOpen ? 25.0 : 45.0;
+    _pmOpen += (tOpen - _pmOpen) * (1 - math.exp(-dt / tau));
+    if (!speaking && _pmOpen < 0.01) {
       _pmOpen = 0;
-      _pmRound = 0;
       return null;
     }
-    return MouthShape(_pmOpen, _pmRound);
+    return MouthShape(_pmOpen, 0);
   }
 
   // ── Phoneme/Viseme: (باز بودن، گردی، کشیدگی) به ترتیبِ شماره‌های LipSync.java ──

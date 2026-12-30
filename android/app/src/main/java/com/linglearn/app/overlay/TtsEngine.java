@@ -1549,7 +1549,7 @@ final class TtsEngine {
         final AtomicBoolean playingFlag = new AtomicBoolean(false);
         final Runnable startHook = () -> { playingFlag.set(true); firePlayStart(psCb); };
         // 👄 Phoneme → Viseme (فقط وقتی آواتار منتظرِ حرکتِ لب است)
-        final LipSync.Session lip = pstCb != null ? LipSync.session(dbgCtx, sampleRate) : null;
+        final LipSync.Session lip = null; // تشخیصِ حروف خاموش: لب فقط از روی خودِ صدا حرکت می‌کند
         try {
             track = takeTrack();
             headBase = track.getPlaybackHeadPosition() & 0xFFFFFFFFL;
@@ -1565,32 +1565,44 @@ final class TtsEngine {
                     boolean last = true; // رویدادِ شروعِ پخش قبلاً on=true فرستاده
                     float lastLevel = -1f;
                     int lastViseme = LipSync.NONE;
-                    long lastSent = 0, lastHead = 0, lastMoved = SystemClock.uptimeMillis();
+                    long lastSent = 0;
+                    long base = pBase, lastRaw = -1, movedAt = 0;
+                    long lastPos = 0, lastPosAt = 0; // آخرین موقعیتِ معتبرِ پخش
                     final android.media.AudioTimestamp ats = new android.media.AudioTimestamp();
                     while (!pollStop.get()) {
                         try { Thread.sleep(15); } catch (InterruptedException ie) { return; }
                         if (!playingFlag.get() || pollStop.get()) continue;
                         if (epoch.get() != myEpoch || released) return;
-                        long head;
-                        try { head = (pTrack.getPlaybackHeadPosition() & 0xFFFFFFFFL) - pBase; }
+                        long raw;
+                        try { raw = pTrack.getPlaybackHeadPosition() & 0xFFFFFFFFL; }
                         catch (Throwable t) { return; }
-                        if (head < 0) head = 0;
-                        // بعضی گوشی‌ها بعد از stop() (خالی‌شدنِ بافرِ آخرِ جمله) موقعیت را صفر می‌کنند
-                        // و لب آخرِ جمله بسته می‌ماند → ادامه‌ی موقعیت از روی زمان تخمین زده می‌شود
                         final long now = SystemClock.uptimeMillis();
-                        if (head < lastHead) head = lastHead + (long) ((now - lastMoved) * sampleRate * rateNow / 1000f);
-                        else { lastHead = head; lastMoved = now; }
-                        // head یعنی «به mixer رسید»؛ لب باید با صدایی که واقعاً از بلندگو
-                        // درمی‌آید حرکت کند → تأخیرِ خروجی (مثلاً بلوتوث) از AudioTimestamp کم می‌شود
-                        long heard = head;
-                        try {
-                            if (pTrack.getTimestamp(ats)) {
-                                long presented = ats.framePosition
-                                        + (long) ((System.nanoTime() - ats.nanoTime) * (double) sampleRate * rateNow / 1e9);
-                                long lag = (pTrack.getPlaybackHeadPosition() & 0xFFFFFFFFL) - presented;
-                                if (lag > 0 && lag < sampleRate / 2) heard = Math.max(0, head - lag);
-                            }
-                        } catch (Throwable ignored) {}
+                        if (lastPosAt == 0) { lastPosAt = now + 60; movedAt = now; }
+                        // trackِ دوباره‌استفاده‌شده: flush شمارنده را صفر می‌کند و مبنای قبلی دیگر معتبر نیست
+                        if (raw < base) base = 0;
+                        if (raw != lastRaw) { lastRaw = raw; movedAt = now; }
+                        final long head = raw - base;
+                        final long written;
+                        synchronized (vLock) { written = (long) vCount[0] * vWin; }
+                        final boolean stuck = now - movedAt > 250 && written > head + sampleRate / 5;
+                        long heard;
+                        if (head > 0 && head <= written + vWin && !stuck) {
+                            // head یعنی «به mixer رسید»؛ تأخیرِ خروجی (مثلاً بلوتوث) از AudioTimestamp کم می‌شود
+                            heard = head;
+                            try {
+                                if (pTrack.getTimestamp(ats)) {
+                                    long presented = ats.framePosition
+                                            + (long) ((System.nanoTime() - ats.nanoTime) * (double) sampleRate * rateNow / 1e9);
+                                    long lag = raw - presented;
+                                    if (lag > 0 && lag < sampleRate / 2) heard = Math.max(0, head - lag);
+                                }
+                            } catch (Throwable ignored) {}
+                            lastPos = heard;
+                            lastPosAt = now;
+                        } else {
+                            // گوشی موقعیتِ درست نمی‌دهد → از روی زمان ادامه بده تا لب بسته نماند
+                            heard = lastPos + Math.max(0L, (long) ((now - lastPosAt) * (double) sampleRate * rateNow / 1000.0));
+                        }
                         final long idx = heard / vWin;
                         boolean voiced = false;
                         float level = 0f;
@@ -1600,7 +1612,7 @@ final class TtsEngine {
                                 if (vFlags[0][(int) w]) { voiced = true; break; }
                             }
                             double m = 0;
-                            for (long w = Math.max(0, idx - 2); w <= idx + 2 && w < vCount[0]; w++) m = Math.max(m, vRms[0][(int) w]);
+                            for (long w = Math.max(0, idx - 1); w <= idx + 1 && w < vCount[0]; w++) m = Math.max(m, vRms[0][(int) w]);
                             level = (float) Math.min(1.0, m / (vMax[0] * 0.75));
                         }
                         final int viseme = lip == null || !voiced ? LipSync.NONE : lip.visemeAt(heard);
