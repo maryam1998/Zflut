@@ -101,6 +101,9 @@ Future<void> main() async {
 
     final prefs = await SharedPreferences.getInstance();
     installBackendFailover(prefs); // 🔁 قبل از ساخته شدنِ کلاینت‌های شبکه
+    // 🔑 ورودِ ذخیره‌شده از گوشی خوانده می‌شود و ورودهای بعدی هم ذخیره می‌شوند.
+    // بدونِ این خط نشست فقط در حافظه می‌ماند و با بسته‌شدنِ اپ/آپدیت می‌پرید.
+    await BackendAuth.instance.init(prefs, legacyUrl: _supabaseUrl);
     CrashReport.start(prefs); // 💥
 
     // 🔐 توکنِ نشست برای Worker (حتی برای بخشِ بومیِ حباب از همین prefs خوانده می‌شود)
