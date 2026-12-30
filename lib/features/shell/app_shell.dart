@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app.dart';
 import '../../core/analytics/usage_events.dart';
+import '../../core/community/community_api.dart' show CommunityApi;
 import '../../core/community/content_version.dart';
 import '../../core/constants/supported_languages.dart';
 import '../../core/mascot/mascot_pin_provider.dart';
@@ -113,10 +114,15 @@ class _AppShellState extends ConsumerState<AppShell> {
       }
     } catch (_) {}
     // 💬 پیامِ کوتاهِ ↻ (تأییدِ هوشمند / سقفِ روزانه / گزینه‌ی دوم)
-    _refreshSub = TranslationService.refreshNotices.stream.listen((kind) {
+    _refreshSub = TranslationService.refreshNotices.stream.listen((kind) async {
       if (!mounted) return;
       // 🤫 پیامِ «سقفِ رفرش پر شد» دیگر نشان داده نمی‌شود (کاربر را کلافه می‌کرد)
       if (kind == 'limit') return;
+      // 👑 پیامِ «رفرشِ AI تمام شد → ML Kit» فقط برای مدیر (نه کاربرِ Pro و عادی)
+      if (kind == 'altfree') {
+        final admin = await CommunityApi.isAdmin().catchError((_) => false);
+        if (!admin || !mounted) return;
+      }
       final m = _refreshMsgs[kind];
       if (m == null) return;
       final ui = ref.read(appPrefsProvider).uiLang;
