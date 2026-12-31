@@ -67,6 +67,28 @@ class PaidContent {
     return d;
   }
 
+  // ─────────── 🗓️ بررسیِ نسخه: روزی یک بار ───────────
+  static const Duration _checkEvery = Duration(hours: 24);
+  static const String _syncAtPref = 'paid_sync_ok_at'; // آخرین بررسیِ موفقِ manifest
+
+  static bool _isFresh(DateTime t) =>
+      DateTime.now().difference(t).abs() < _checkEvery;
+
+  /// زمانِ آخرین بررسیِ هر فایل = تاریخِ تغییرِ خودِ فایلِ کش (بعد از بستنِ اپ هم می‌ماند).
+  static Future<bool> _fileFresh(File f) async {
+    try {
+      return _isFresh(await f.lastModified());
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<void> _touch(File f) async {
+    try {
+      await f.setLastModified(DateTime.now());
+    } catch (_) {}
+  }
+
   // ─────────── خواندن ───────────
 
   /// لغاتِ پولیِ یک لیست ('daily' | 'slang' | 'vocab') — null اگر Pro نیستی/در دسترس نیست.
@@ -120,10 +142,12 @@ class PaidContent {
           have = m['version']?.toString();
           final t = m['topic'];
           if (t is Map<String, dynamic>) {
-            // بررسیِ نسخه فقط هر ۱۰ دقیقه برای هر موضوع
+            // بررسیِ نسخه روزی یک بار برای هر موضوع (اگر ناموفق بود، حداقل ۳۰ دقیقه بعد)
             final last = _topicChecked[id];
-            if (last == null ||
-                DateTime.now().difference(last) > const Duration(minutes: 10)) {
+            if (!await _fileFresh(f) &&
+                (last == null ||
+                    DateTime.now().difference(last) >
+                        const Duration(minutes: 30))) {
               _topicChecked[id] = DateTime.now();
               unawaited(_refreshTopic(id, have));
             }
@@ -180,6 +204,8 @@ class PaidContent {
         await p.remove(_bundleVerPref);
         await p.remove(_eduBundleVerPref);
         await p.setBool(_revalPref, true);
+        await p.remove(_syncAtPref); // آپدیتِ اپ → یک بررسیِ تازه
+        _lastSync = null;
         await p.setString(_fpPref, fp);
         _topicChecked.clear();
       }
@@ -416,7 +442,11 @@ class PaidContent {
       String id, String? have) async {
     final r = await _fetch(
         '/api/content/conversation?id=${Uri.encodeQueryComponent(id)}', have);
-    if (r == null || r['notModified'] == true) return null;
+    if (r == null) return null;
+    if (r['notModified'] == true) {
+      await _touch(await _convFile(id)); // امروز بررسی شد
+      return null;
+    }
     final t = r['topic'];
     if (t is! Map<String, dynamic>) return null;
     final f = await _convFile(id);
@@ -496,11 +526,17 @@ class PaidContent {
     try {
       final cached = await _readBlobCache(key);
       if (cached != null) {
-        final last = _blobChecked[key];
-        if (last == null ||
-            DateTime.now().difference(last) > const Duration(minutes: 10)) {
-          _blobChecked[key] = DateTime.now();
-          unawaited(_refreshBlob(key));
+        if (eduBlobKeys.contains(key)) {
+          unawaited(sync()); // همان manifestِ روزانه؛ بدونِ درخواستِ جدا برای هر بلاب
+        } else {
+          final last = _blobChecked[key];
+          if (!await _fileFresh(await _blobFile(key)) &&
+              (last == null ||
+                  DateTime.now().difference(last) >
+                      const Duration(minutes: 30))) {
+            _blobChecked[key] = DateTime.now();
+            unawaited(_refreshBlob(key));
+          }
         }
         return cached['data'] as Map<String, dynamic>;
       }
@@ -554,7 +590,11 @@ class PaidContent {
       String key, String? have) async {
     final r = await _fetch(
         '/api/content/blob?key=${Uri.encodeQueryComponent(key)}', have);
-    if (r == null || r['notModified'] == true) return null;
+    if (r == null) return null;
+    if (r['notModified'] == true) {
+      await _touch(await _blobFile(key));
+      return null;
+    }
     final d = r['data'];
     if (d is! Map<String, dynamic>) return null;
     final f = await _blobFile(key);
@@ -669,12 +709,19 @@ class PaidContent {
     _syncing = true;
     var changed = false;
     try {
+      final prefs = await SharedPreferences.getInstance();
+      final okAt = prefs.getInt(_syncAtPref);
+      if (!force &&
+          okAt != null &&
+          _isFresh(DateTime.fromMillisecondsSinceEpoch(okAt))) {
+        return;
+      }
       unawaited(_dropLegacyConvCache());
       final man = await _fetch('/api/content/manifest', null);
       final items = man?['items'];
       if (items is! Map) return;
       _lastSync = DateTime.now();
-      final prefs = await SharedPreferences.getInstance();
+      var complete = true; // اگر دانلودی ناموفق بماند، «بررسی‌شده» ثبت نمی‌شود
       for (final key in _keys) {
         final remote = items[key];
         if (remote is! Map) continue;
@@ -691,9 +738,16 @@ class PaidContent {
                 ? '/api/content/words?list=$name'
                 : '/api/content/conversations?kind=$name';
         final r = await _fetch(path, have);
-        if (r == null || r['notModified'] == true) continue;
+        if (r == null) {
+          complete = false;
+          continue;
+        }
+        if (r['notModified'] == true) continue;
         await _writeCache(key, r['version']?.toString() ?? rv, r['__raw'] as String);
         changed = true;
+      }
+      if (complete) {
+        await prefs.setInt(_syncAtPref, DateTime.now().millisecondsSinceEpoch);
       }
     } catch (e) {
       debugPrint('PaidContent.sync: $e');
@@ -726,6 +780,7 @@ class PaidContent {
       for (final k in _keys) {
         await p.remove(_verKey(k));
       }
+      await p.remove(_syncAtPref);
       await p.remove(_eduBundleVerPref);
       await p.remove(_bundleVerPref); // وگرنه بعد از ورودِ دوباره «notModified» می‌آید ولی فایل‌ها پاک شده‌اند
       _topicChecked.clear();
