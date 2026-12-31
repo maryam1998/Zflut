@@ -112,6 +112,7 @@ td .tm{display:block;width:max-content;margin:3px 0 0}
     <a data-v="dash">داشبورد</a>
     <a data-v="users">کاربران</a>
     <a data-v="ai">هوش مصنوعی</a>
+    <a data-v="heavy">پرمصرف‌ها</a>
     <a data-v="subman">مدیریت اشتراک</a>
     <a data-v="promo">تبلیغات</a>
     <a data-v="limits">سقف‌های مصرف</a>
@@ -164,7 +165,7 @@ function fdate(ms){return ms?new Date(Number(ms)).toLocaleDateString("fa-IR"):"�
 function ftime(ms){return new Date(Number(ms)).toLocaleString("fa-IR")}
 
 var R={from:shift(-6),to:shift(0),preset:"7"};
-var cur="dash",busy=0,popKind="all",aiF={feature:"",provider:"",ok:"",q:"",day:"",page:1};
+var cur="dash",busy=0,popKind="all",aiF={feature:"",provider:"",ok:"",q:"",page:1},heavyMode="all";
 
 function api(path,params){
   var u="/admin/api/"+path;
@@ -293,7 +294,7 @@ function aiView(d){
   h+='<div class="bar"><select id="f_feature" style="width:auto"><option value="">همه‌ی قابلیت‌ها</option>'+["example","grammar","story","chat","videocall","live","magnifier","ytsub","import","translate","other"].map(function(f){return '<option value="'+f+'"'+(aiF.feature===f?" selected":"")+'>'+esc(fname(f))+'</option>'}).join("")+'</select>'+
    '<select id="f_prov" style="width:auto"><option value="">همه‌ی سرویس‌ها</option>'+Object.keys(PROV).map(function(p){return '<option value="'+p+'"'+(aiF.provider===p?" selected":"")+'>'+esc(p)+'</option>'}).join("")+'</select>'+
    '<select id="f_ok" style="width:auto"><option value="">موفق و ناموفق</option><option value="1"'+(aiF.ok==="1"?" selected":"")+'>فقط موفق</option><option value="0"'+(aiF.ok==="0"?" selected":"")+'>فقط ناموفق</option></select>'+
-   '<input id="f_q" placeholder="ایمیل یا شناسه‌ی کاربر" value="'+esc(aiF.q)+'" style="width:200px" dir="ltr"><input type="date" id="f_day" title="تاریخِ درخواست‌های اخیر" value="'+esc(aiF.day||d.recent_day)+'" style="width:auto"><button class="btn sm" id="f_go">فیلتر</button><button class="btn sec sm" id="f_csv">خروجی CSV</button></div>';
+   '<input id="f_q" placeholder="ایمیل یا شناسه‌ی کاربر" value="'+esc(aiF.q)+'" style="width:200px" dir="ltr"><button class="btn sm" id="f_go">فیلتر</button><button class="btn sec sm" id="f_csv">CSV ناموفق‌ها</button></div>';
   h+='<div class="grid">'+stat("درخواست‌ها",n(t.requests))+stat("ناموفق",n(t.failed))+stat("از کش",n(t.cached))+stat("توکن ورودی",n(t.in_tok))+stat("توکن خروجی",n(t.out_tok))+stat("هزینه‌ی تخمینی",usd(t.cost_micro))+stat("میانگین زمان پاسخ",t.avg_ms?n(t.avg_ms)+" ms":"—")+'</div>';
   h+='<div class="cols"><div class="card"><h3>سهم قابلیت‌ها (درخواست)</h3>'+pie(d.by_feature.map(function(r){return{l:fname(r.feature),v:r.requests}}))+'</div>';
   h+='<div class="card"><h3>هزینه به تفکیک قابلیت</h3>'+hbars(d.by_feature.map(function(r){return{l:fname(r.feature),v:r.cost_micro}}).sort(function(a,b){return b.v-a.v}),function(i){return usd(i.v)})+'</div>';
@@ -305,10 +306,17 @@ function aiView(d){
     (d.by_model.map(function(r){return '<tr><td>'+pname(r.provider)+'</td><td dir="ltr">'+esc(r.model||"—")+'</td><td class="num">'+n(r.requests)+'</td><td class="num">'+n(r.failed)+'</td><td class="num">'+n(r.in_tok)+'</td><td class="num">'+n(r.out_tok)+'</td><td class="num">'+usd(r.cost_micro)+'</td></tr>'}).join("")||'<tr><td colspan="7" class="empty">داده‌ای نیست</td></tr>')+'</table></div>';
   h+='<div class="card tw" style="margin-bottom:12px"><h3>پرهزینه‌ترین کاربران</h3><table><tr><th>کاربر</th><th>درخواست</th><th>هزینه</th></tr>'+
     (d.top_users.map(function(r){return '<tr><td dir="ltr">'+esc(r.email||r.user_id)+'</td><td class="num">'+n(r.requests)+'</td><td class="num">'+usd(r.cost_micro)+'</td></tr>'}).join("")||'<tr><td colspan="3" class="empty">داده‌ای نیست</td></tr>')+'</table></div>';
-  h+='<div class="card tw"><h3>درخواست‌های اخیر — '+esc(d.recent_day)+' (UTC)</h3><p><small>فقط ناموفق‌ها و نمونه‌ی ۱ از ۵۰ موفق‌ها؛ آمارِ کامل در جدول‌های بالا است.</small></p><table><tr><th>زمان</th><th>کاربر</th><th>قابلیت</th><th>ارائه‌دهنده</th><th>مدل</th><th>کش</th><th>نتیجه</th><th>توکن (ورودی/خروجی)</th><th>هزینه</th><th>زمان پاسخ</th></tr>'+
+  h+='<div class="card tw"><h3>درخواست‌های ناموفق (۷ روز اخیر)</h3><table><tr><th>زمان</th><th>کاربر</th><th>قابلیت</th><th>ارائه‌دهنده</th><th>مدل</th><th>کش</th><th>نتیجه</th><th>توکن (ورودی/خروجی)</th><th>هزینه</th><th>زمان پاسخ</th></tr>'+
     (d.recent.map(function(r){return '<tr><td>'+esc(ftime(r.ts))+'</td><td dir="ltr">'+esc(r.email||String(r.user_id).slice(0,8))+'</td><td>'+esc(fname(r.feature))+'</td><td>'+pname(r.provider)+'</td><td dir="ltr">'+esc(r.model||"—")+'</td><td>'+(r.cached?"بله":"—")+'</td><td><span class="pill '+(r.ok?"ok":"bad")+'">'+(r.ok?"موفق":"ناموفق")+'</span></td><td class="num">'+n(r.in_tok)+" / "+n(r.out_tok)+'</td><td class="num">'+usd(r.cost_micro)+'</td><td class="num">'+(r.ms?n(r.ms)+" ms":"—")+'</td></tr>'}).join("")||'<tr><td colspan="10" class="empty">داده‌ای نیست</td></tr>')+'</table>'+
     '<div class="pager"><button class="btn sec sm" id="pg_prev"'+(d.page<=1?" disabled":"")+'>قبلی</button><span>صفحه '+n(d.page)+'</span><button class="btn sec sm" id="pg_next"'+(d.recent.length<d.page_size?" disabled":"")+'>بعدی</button></div></div>';
   return h;
+}
+
+function heavyView(d){
+  var h=chips([["all","کل"],["range","بازه‌ی دلخواه"]],heavyMode,"data-hv");
+  if(d.mode==="range")h+='<div class="note">آمارِ روزانه فقط ۳۰ روز نگه داشته می‌شود (تاریخ‌ها UTC).</div>';
+  if(d.error)h+='<div class="note warn" dir="auto">'+esc(d.error)+'</div>';
+  return h+'<div class="card tw"><h3>۵۰ کاربرِ پرمصرف</h3>'+tbl(["کاربر","درخواست","هزینه"],d.users.map(function(r){return '<tr data-u="'+esc(r.user_id)+'"><td dir="ltr">'+esc(r.email||r.user_id)+'</td><td class="num">'+n(r.requests)+'</td><td class="num">'+usd(Math.round((r.cost_usd||0)*1e6))+'</td></tr>'}),"داده‌ای نیست")+'</div>';
 }
 
 function popView(d){
@@ -333,7 +341,7 @@ function popDetail(d){
   h+='<table style="margin-top:10px"><tr><th>پرکاربرترین کاربران</th><th>استفاده</th></tr>'+(d.top_users.map(function(u){return '<tr><td dir="ltr">'+esc(u.email||String(u.user_id).slice(0,8))+'</td><td class="num">'+n(u.uses)+'</td></tr>'}).join("")||'<tr><td colspan="2" class="empty">—</td></tr>')+'</table></div>';
   return h+'</div></div>';
 }
-var TITLES={mk_bazaar:"مارکت بازار",mk_myket:"مارکت مایکت",mk_play:"Google Play",aisec:"سرویس هر بخش",dash:"داشبورد",ai:"گزارش مصرف هوش مصنوعی",pop:"رتبه‌بندی محبوبیت امکانات",users:"کاربران",pay:"پرداخت‌ها، اشتراک‌ها و اعتبارها",stories:"داستان‌ها",shared:"محتوای اشتراکی کاربران",words:"آمار لغات",convs:"آمار مکالمات",fin:"گزارش‌های مالی",aicfg:"مدل‌ها و زنجیره‌ها",subman:"مدیریت اشتراک",promo:"تبلیغات",limits:"سقف‌های مصرف",cf:"مصرف Cloudflare",supa:"مصرف Supabase",img:"تصویرسازهای AI"};
+var TITLES={mk_bazaar:"مارکت بازار",mk_myket:"مارکت مایکت",mk_play:"Google Play",aisec:"سرویس هر بخش",dash:"داشبورد",ai:"گزارش مصرف هوش مصنوعی",heavy:"پرمصرف‌ها",pop:"رتبه‌بندی محبوبیت امکانات",users:"کاربران",pay:"پرداخت‌ها، اشتراک‌ها و اعتبارها",stories:"داستان‌ها",shared:"محتوای اشتراکی کاربران",words:"آمار لغات",convs:"آمار مکالمات",fin:"گزارش‌های مالی",aicfg:"مدل‌ها و زنجیره‌ها",subman:"مدیریت اشتراک",promo:"تبلیغات",limits:"سقف‌های مصرف",cf:"مصرف Cloudflare",supa:"مصرف Supabase",img:"تصویرسازهای AI"};
 var SOON={};
 
 // ── مرحله ۲: کاربران و پرداخت‌ها
@@ -490,7 +498,7 @@ function setView(v){
   if(SOON[v]){$("#rbar").innerHTML="";$("#view").innerHTML='<div class="card empty">'+esc(SOON[v][1])+'<br>این بخش در مرحله‌ی بعدی ساخته می‌شود و فعلاً داده‌ی نمایشی ندارد.</div>';return}
   renderBar();load();
 }
-function needsBar(){return !!API3[cur]||cur==="fin"||cur==="dash"||cur==="ai"||cur==="pop"||(cur==="pay"&&payTab==="tx")}
+function needsBar(){return !!API3[cur]||cur==="fin"||cur==="dash"||cur==="ai"||cur==="pop"||(cur==="heavy"&&heavyMode==="range")||(cur==="pay"&&payTab==="tx")}
 var subQ="",subId="";
 function subView(d){
   var h='<div class="card"><h3>جستجوی کاربر</h3><input class="wide" id="sm_q" dir="ltr" placeholder="ایمیل کامل یا شناسه" value="'+esc(subQ)+'"> <button class="btn sm" data-sm="find">جستجو</button></div>';
@@ -879,7 +887,8 @@ function load(){
   $("#view").innerHTML='<div class="empty">در حال بارگذاری…</div>';
   var p;
   if(cur==="dash")p=api("overview",{from:R.from,to:R.to}).then(dash);
-  else if(cur==="ai")p=api("ai",{from:R.from,to:R.to,feature:aiF.feature,provider:aiF.provider,ok:aiF.ok,q:aiF.q,day:aiF.day,page:aiF.page}).then(aiView);
+  else if(cur==="ai")p=api("ai",{from:R.from,to:R.to,feature:aiF.feature,provider:aiF.provider,ok:aiF.ok,q:aiF.q,page:aiF.page}).then(aiView);
+  else if(cur==="heavy")p=api("heavy",{mode:heavyMode,from:R.from,to:R.to}).then(heavyView);
   else if(cur==="users"){p=uid?api("user",{id:uid}).then(userDetailView,function(e){if(String(e.message)==="HTTP 404")return userDetailView({error:"not_found"});throw e}):api("users",{q:U.q,status:U.status,sort:U.sort,page:U.page,refresh:U.refresh?1:""}).then(usersView);U.refresh=false}
   else if(cur==="pay"){
     if(payTab==="tx")p=api("payments",{from:R.from,to:R.to,market:P.market,sku:P.sku,status:P.status,q:P.q,page:P.page}).then(payView);
@@ -910,6 +919,7 @@ $("#view").addEventListener("click",function(e){
     return}
   if(uel){uid=uel.dataset.u;if(cur!=="users"){cur="users";document.querySelectorAll("nav a[data-v]").forEach(function(a){a.classList.toggle("on",a.dataset.v==="users")});$("#title").textContent=TITLES.users}load();window.scrollTo(0,0);return}
   if(t.id==="u_back"){uid=null;load();return}
+  if(t.dataset&&t.dataset.hv){heavyMode=t.dataset.hv;load();return}
   if(t.id==="u_go"){U.q=$("#u_q").value;U.sort=$("#u_sort").value;U.page=1;load();return}
   if(t.id==="u_refresh"){U.refresh=true;load();return}
   if(t.dataset&&t.dataset.us){U.status=t.dataset.us;U.page=1;load();return}
@@ -928,10 +938,10 @@ $("#view").addEventListener("click",function(e){
   if(t.dataset&&t.dataset.k){popKind=t.dataset.k;load();return}
   var tr=t.closest&&t.closest("tr[data-f]");
   if(tr){api("popularity/detail",{feature:tr.dataset.f,from:R.from,to:R.to}).then(function(d){$("#pdet").innerHTML=popDetail(d);$("#pdet").scrollIntoView({behavior:"smooth"})});return}
-  if(t.id==="f_go"){aiF.feature=$("#f_feature").value;aiF.ok=$("#f_ok").value;aiF.q=$("#f_q").value;aiF.provider=$("#f_prov").value;aiF.day=$("#f_day").value;aiF.page=1;load()}
+  if(t.id==="f_go"){aiF.feature=$("#f_feature").value;aiF.ok=$("#f_ok").value;aiF.q=$("#f_q").value;aiF.provider=$("#f_prov").value;aiF.page=1;load()}
   if(t.id==="pg_prev"){aiF.page=Math.max(1,aiF.page-1);load()}
   if(t.id==="pg_next"){aiF.page++;load()}
-  if(t.id==="f_csv"){var qs="from="+R.from+"&to="+R.to+"&format=csv&feature="+encodeURIComponent($("#f_feature").value)+"&ok="+$("#f_ok").value+"&q="+encodeURIComponent($("#f_q").value)+"&provider="+encodeURIComponent($("#f_prov").value)+"&day="+$("#f_day").value;
+  if(t.id==="f_csv"){var qs="from="+R.from+"&to="+R.to+"&format=csv&feature="+encodeURIComponent($("#f_feature").value)+"&ok="+$("#f_ok").value+"&q="+encodeURIComponent($("#f_q").value)+"&provider="+encodeURIComponent($("#f_prov").value);
     fetch("/admin/api/ai?"+qs,{headers:{"X-Admin-Req":"1"},credentials:"same-origin"}).then(function(r){return r.blob()}).then(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="ai-"+R.from+"_"+R.to+".csv";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},3000)})}
 });
 $("#nav").addEventListener("click",function(e){var a=e.target.closest("a[data-v]");if(a){uid=null;mkSub=null;setView(a.dataset.v)}});

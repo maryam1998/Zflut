@@ -193,19 +193,14 @@ async function aiReport(env, url) {
   const qs = (url.searchParams.get("q") || "").trim().toLowerCase().slice(0, 100);
   const where = ["day >= ?1", "day <= ?2"]; // بازه همیشه روزِ کاملِ UTC است
   const args = [r.from, r.to];
-  // «درخواست‌های اخیر»: یک روز (پیش‌فرض امروز)
-  const dayParam = url.searchParams.get("day") || "";
-  const recentDay = D.test(dayParam) && !Number.isNaN(Date.parse(dayParam)) ? dayParam : todayStr();
-  const t0 = Date.parse(recentDay + "T00:00:00Z");
-  const rWhere = ["ts >= ?1", "ts < ?2"];
-  const rArgs = [t0, t0 + DAY_MS];
+  // لاگِ ریز: فقط ناموفق‌های ۷ روزِ اخیر
+  const rWhere = ["ok = 0", "ts >= ?1"];
+  const rArgs = [Date.now() - 7 * DAY_MS];
   const addTo = (w, a, cond, v) => { a.push(v); w.push(cond.replaceAll("?", "?" + a.length)); };
   const add = (cond, v) => { addTo(where, args, cond, v); addTo(rWhere, rArgs, cond, v); };
   if (/^[a-z0-9_]{1,32}$/.test(feature)) add("feature = ?", feature);
   if (/^([a-z0-9_]{1,24}|n\/a)$/.test(provider)) add("provider = ?", provider);
   if (qs) add("(lower(email) LIKE ? OR user_id LIKE ?)", "%" + qs.replace(/[%_]/g, "") + "%");
-  const hasOk = okf === "1" || okf === "0";
-  if (hasOk) addTo(rWhere, rArgs, "ok = ?", Number(okf));
   // daily_stats با همان نامِ ستون‌ها؛ فیلترِ موفق/ناموفق روی شمارنده‌ها اعمال می‌شود
   const n = okf === "1" ? "success_count" : okf === "0" ? "fail_count" : "request_count";
   const T = `(SELECT date AS day, user_id, email, feature, service AS provider, ${n} AS n, ` +
@@ -216,7 +211,7 @@ async function aiReport(env, url) {
   const base = args.slice();
 
   if (url.searchParams.get("format") === "csv") {
-    const rows = (await q(env, `SELECT datetime(ts/1000,'unixepoch') AS time_utc, email, user_id, feature, provider, model, cached, ok, in_tok, out_tok, cost_micro, ms FROM ai_request_log WHERE ${["day >= ?1", "day <= ?2", ...rWhere.slice(2)].join(" AND ")} ORDER BY ts DESC, id DESC LIMIT 5000`, [r.from, r.to, ...rArgs.slice(2)])).rows;
+    const rows = (await q(env, `SELECT datetime(ts/1000,'unixepoch') AS time_utc, email, user_id, feature, provider, model, cached, ok, in_tok, out_tok, cost_micro, ms FROM ai_request_log WHERE ${["day >= ?1", "day <= ?2", "ok = 0", ...rWhere.slice(2).map((c) => c.replace(/\?(\d+)/g, (_, i) => "?" + (Number(i) + 1)))].join(" AND ")} ORDER BY ts DESC, id DESC LIMIT 5000`, [r.from, r.to, ...rArgs.slice(1)])).rows;
     const head = ["time_utc", "email", "user_id", "feature", "provider", "model", "cached", "ok", "in_tok", "out_tok", "cost_usd", "ms"];
     const lines = [head.join(",")].concat(rows.map((x) => [x.time_utc, x.email, x.user_id, x.feature, x.provider, x.model, x.cached, x.ok, x.in_tok, x.out_tok, (x.cost_micro / 1e6).toFixed(6), x.ms].map(csvCell).join(",")));
     return new Response("\ufeff" + lines.join("\n"), { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="ai-${r.from}_${r.to}.csv"`, "Cache-Control": "no-store" } });
@@ -239,7 +234,19 @@ async function aiReport(env, url) {
   const cloudflare = await cfAiRange(env, r.from, r.to).catch((e) => ({ available: true, err: String((e && e.message) || e) }));
   const cfChain = await one(env, "SELECT COALESCE(SUM(request_count),0) AS n FROM daily_stats WHERE date >= ?1 AND date <= ?2 AND service = 'cloudflareai'", [r.from, r.to]);
   cloudflare.chain_calls = cfChain ? Number(cfChain.n) : 0;
-  return { cloudflare, range: r, since: first ? first.t : null, page, page_size: limit, recent_day: recentDay, totals, by_feature: byFeature.rows, by_model: byModel.rows, by_day: byDay.rows, top_users: byUser.rows, recent: recent.rows, table_missing: !totals };
+  return { cloudflare, range: r, since: first ? first.t : null, page, page_size: limit, totals, by_feature: byFeature.rows, by_model: byModel.rows, by_day: byDay.rows, top_users: byUser.rows, recent: recent.rows, table_missing: !totals };
+}
+
+// ───────────── پرمصرف‌ها ─────────────
+async function heavyUsers(env, url) {
+  await ensureMetricsTables(env).catch(() => {});
+  const all = url.searchParams.get("mode") !== "range";
+  const r = range(url);
+  const email = (t) => `(SELECT email FROM daily_stats d WHERE d.user_id = ${t}.user_id AND d.email != '' LIMIT 1) AS email`;
+  const res = all
+    ? await q(env, `SELECT user_id, ${email("t")}, total_requests AS requests, total_cost_usd AS cost_usd, last_request_at FROM user_totals t ORDER BY total_cost_usd DESC LIMIT 50`)
+    : await q(env, `SELECT user_id, ${email("t")}, SUM(requests) AS requests, SUM(cost_usd) AS cost_usd FROM user_daily t WHERE date >= ?1 AND date <= ?2 GROUP BY user_id ORDER BY SUM(cost_usd) DESC, SUM(requests) DESC LIMIT 50`, [r.from, r.to]);
+  return { mode: all ? "all" : "range", range: r, users: res.rows, error: res.err };
 }
 
 // ───────────── Popularity ─────────────
@@ -550,6 +557,7 @@ export async function handleAdminApi(request, env, url) {
       if (res instanceof Response) { await audit(env, admin.email, "export_csv", "ai", request); return res; }
       return jr(res);
     }
+    if (path === "heavy") return jr(await heavyUsers(env, url));
     if (path === "users") return jr(await usersList(env, url));
     if (path === "user") { const d = await userDetail(env, url, admin, request); return jr(d, d.error === "bad_id" ? 400 : d.error === "not_found" ? 404 : 200); }
     if (path === "payments") {

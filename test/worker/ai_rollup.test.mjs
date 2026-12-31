@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
-import { setupDailyStats, purgeAiLogs } from "../../src/ai_rollup.js";
+import { setupDailyStats, purgeAiLogs, purgeUserDaily } from "../../src/ai_rollup.js";
 
 const db = new DatabaseSync(":memory:");
 const stmt = (sql, a = []) => ({
@@ -30,12 +30,21 @@ test("انتقالِ ai_rollup به daily_stats، بدونِ دوشماری", as
   assert.deepEqual(r.map((x) => ({ ...x })), [{ request_count: 5, success_count: 3, fail_count: 2, total_cost_usd: 1.5 }]);
 });
 
-test("پاک‌سازی: موفق ۲۴ ساعت و آخرین ۲۰۰، ناموفق ۲ روز", async () => {
-  for (let i = 0; i < 250; i++) add(1, 1);
-  add(25, 1);
-  add(47, 0);
-  add(49, 0);
+test("پاک‌سازی: فقط ناموفق‌ها، ۷ روز و ۲۰۰ ردیف", async () => {
+  for (let i = 0; i < 20; i++) add(1, 1);
+  for (let i = 0; i < 210; i++) add(2, 0);
+  add(8 * 24, 0);
   await purgeAiLogs(env, NOW);
-  assert.equal(count("ok=0"), 1);
-  assert.equal(count("ok=1"), 200);
+  assert.equal(count("ok=1"), 0);
+  assert.equal(count("ok=0"), 200);
+});
+
+test("user_daily فقط ۳۰ روز؛ user_totals می‌ماند", async () => {
+  db.exec("INSERT INTO user_daily VALUES ('u9','2026-11-01',1,0), ('u9','2026-12-31',1,0)");
+  const totals = () => db.prepare("SELECT COUNT(*) n FROM user_totals").get().n;
+  const before = totals();
+  await purgeUserDaily(env, NOW);
+  assert.equal(db.prepare("SELECT COUNT(*) n FROM user_daily WHERE date < '2026-12-02'").get().n, 0);
+  assert.ok(db.prepare("SELECT COUNT(*) n FROM user_daily").get().n >= 1);
+  assert.equal(totals(), before);
 });

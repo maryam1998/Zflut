@@ -14,7 +14,7 @@ import { handleContent } from "./content.js";
 import { handleIap } from "./iap.js";
 import { handlePlans } from "./plans.js";
 import { recordUsage, handleAdminReport, handleAdminCredits } from "./metrics.js";
-import { purgeAiLogs } from "./ai_rollup.js";
+import { purgeAiLogs, purgeUserDaily } from "./ai_rollup.js";
 import { purgeConvRows } from "./conv_stats.js";
 import { handleTopicImage } from "./topic_images.js";
 import { beginAi } from "./load.js";
@@ -46,6 +46,7 @@ export default {
       return;
     }
     if (event.cron === "30 2 * * *") {
+      ctx.waitUntil(purgeUserDaily(env).catch((e) => console.error("[user_daily purge]", e && e.message)));
       ctx.waitUntil(purgeConvRows(env).catch((e) => console.error("[conv purge]", e && e.message)));
       return;
     }

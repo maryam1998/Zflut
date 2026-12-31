@@ -2,7 +2,8 @@
 // 📊 گزارشِ مصرفِ AI — فقط «ثبت و گزارش»؛ هیچ سقف/کش/زنجیره‌ای را تغییر نمی‌دهد.
 //
 // • هر درخواستِ AI با یک UPSERT در daily_stats (کاربر × روز × ارائه‌دهنده × قابلیت) شمرده می‌شود.
-// • ai_request_log فقط برای ناموفق‌ها و نمونه‌ی ۱ از ۵۰ موفق‌ها (کش و زیرنویسِ n/a هرگز).
+// • «پرمصرف‌ها»: یک UPSERT روی user_totals و یکی روی user_daily (پاسخِ کش شمرده نمی‌شود).
+// • ai_request_log فقط برای ناموفق‌ها (کش و زیرنویسِ n/a هرگز).
 // • cached=1  → از کشِ مشترکِ D1 جواب آمده (هزینه‌ی API ندارد)،  cached=0 → واقعاً به API رسیده.
 // • توکن‌ها «تخمینی»اند (ارائه‌دهنده‌ها در زنجیره توکنِ واقعی برنمی‌گردانند): لاتین ≈ ۴ کاراکتر، غیرِ لاتین ≈ ۲.
 // • هزینه‌ی تخمینی = توکن × تعرفه‌ی همان ارائه‌دهنده (دلار برای هر یک میلیون توکن).
@@ -16,7 +17,7 @@
 import { verifySessionToken } from "./auth.js";
 import { logServerEvent } from "./events.js";
 import { recordAiKind } from "./conv_stats.js";
-import { setupDailyStats } from "./ai_rollup.js";
+import { setupUserStats } from "./ai_rollup.js";
 import { requireAdmin } from "./admin_auth.js";
 
 let ready = false;
@@ -45,7 +46,7 @@ async function ensure(env) {
     env.TR_DB.prepare("CREATE INDEX IF NOT EXISTS idx_airl_user_ts ON ai_request_log (user_id, ts)"),
   ]);
   try {
-    await setupDailyStats(env);
+    await setupUserStats(env);
     ready = true;
   } catch (e) {
     console.error("daily_stats setup error", String(e)); // ثبتِ لاگ ادامه دارد؛ دفعه‌ی بعد دوباره تلاش می‌شود
@@ -94,8 +95,6 @@ function featureFrom(request, fallback) {
   return /^[a-z_]{1,24}$/.test(h) ? h : fallback;
 }
 
-const SAMPLE_RATE = 1 / 50; // نمونه‌برداری از موفق‌ها برای «درخواست‌های اخیر»
-
 /** ثبتِ یک درخواست. هرگز خطا پرتاب نمی‌کند. */
 export async function recordUsage(env, request, o) {
   if (!env.TR_DB) return;
@@ -123,9 +122,20 @@ export async function recordUsage(env, request, o) {
         "cached_count=cached_count+?8, in_tok=in_tok+?9, out_tok=out_tok+?10, ms_sum=ms_sum+?11, ms_n=ms_n+?12, email=?13"
     ).bind(sess.sub, day, provider, feature, okReq, 1 - okReq, okReq ? cost / 1e6 : 0, cached,
       okReq ? inTok : 0, outTok, ms, ms > 0 ? 1 : 0, email)];
-    // دفترِ ریز: فقط ناموفق‌ها و نمونه‌ها؛ درخواست‌های بی‌هزینه (کش / زیرنویسِ n/a) فقط شمارنده دارند
+    const usd = okReq ? cost / 1e6 : 0;
+    if (!cached) {
+      writes.push(env.TR_DB.prepare(
+        "INSERT INTO user_totals (user_id,total_requests,total_cost_usd,first_request_at,last_request_at) VALUES (?1,1,?2,?3,?3) " +
+          "ON CONFLICT(user_id) DO UPDATE SET total_requests=total_requests+1, total_cost_usd=total_cost_usd+?2, last_request_at=?3"
+      ).bind(sess.sub, usd, nowMs));
+      writes.push(env.TR_DB.prepare(
+        "INSERT INTO user_daily (user_id,date,requests,cost_usd) VALUES (?1,?2,1,?3) " +
+          "ON CONFLICT(user_id,date) DO UPDATE SET requests=requests+1, cost_usd=cost_usd+?3"
+      ).bind(sess.sub, day, usd));
+    }
+    // دفترِ ریز: فقط ناموفق‌ها؛ کش و زیرنویسِ n/a هرگز
     const free = cached || (feature === "ytsub" && provider === "n/a");
-    if (!free && (!okReq || Math.random() < SAMPLE_RATE)) {
+    if (!free && !okReq) {
       writes.push(env.TR_DB.prepare(
         "INSERT INTO ai_request_log (ts,day,user_id,email,feature,provider,model,cached,ok,in_tok,out_tok,cost_micro,ms) " +
           "VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13)"

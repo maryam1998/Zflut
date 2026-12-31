@@ -115,7 +115,7 @@ export function handleLegalPage(path) {
 const USER_TABLES = [
   ["devices", "user_id"], ["device_events", "user_id"], ["entitlements", "user_id"],
   ["user_credits", "user_id"], ["user_credit_features", "user_id"], ["user_ai_daily", "user_id"],
-  ["ai_slot", "user_id"], ["ai_rollup", "user_id"], ["ai_request_log", "user_id"], ["daily_stats", "user_id"],
+  ["ai_slot", "user_id"], ["ai_rollup", "user_id"], ["ai_request_log", "user_id"], ["daily_stats", "user_id"], ["user_totals", "user_id"], ["user_daily", "user_id"],
   ["usage_events", "user_id"], ["usage_user_daily", "user_id"], ["feature_usage", "user_id"],
   ["feature_session", "user_id"], ["call_sentences", "user_id"], ["call_sentences_daily", "user_id"],
   ["conv_turns", "user_id"], ["conv_replies", "user_id"], ["ytsub_grant", "user_id"],
