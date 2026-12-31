@@ -39,9 +39,13 @@ export default {
   // 🧹 پاک‌سازیِ هفتگیِ کش (cron در wrangler.toml): فقط ردیف‌های قدیمی‌تر از ۳ سال؛ ترجمه‌های اصلاح‌شده‌ی کاربرها (provider='user') هیچ‌وقت پاک نمی‌شوند.
   async scheduled(event, env, ctx) {
     if (!env.TR_DB) return;
-    // 🧾 روزانه: فقط پاک‌سازیِ لاگِ AI (با تستِ سلامت). پاک‌سازیِ کش مثل قبل هفتگی.
-    if (event.cron === "30 2 * * *") {
+    // 🧾 روزانه: پاک‌سازیِ ردیف‌های مکالمه. پاک‌سازیِ کش مثل قبل هفتگی.
+    // ⏱️ ساعتی: حذفِ ردیف‌های قدیمیِ «درخواست‌های اخیر»
+    if (event.cron === "15 * * * *") {
       ctx.waitUntil(purgeAiLogs(env).catch((e) => console.error("[ai purge]", e && e.message)));
+      return;
+    }
+    if (event.cron === "30 2 * * *") {
       ctx.waitUntil(purgeConvRows(env).catch((e) => console.error("[conv purge]", e && e.message)));
       return;
     }

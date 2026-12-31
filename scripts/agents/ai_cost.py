@@ -137,8 +137,12 @@ def collect(now):
         if err:
             data["errors"]["دیتابیس: " + name] = err
 
-    query("usage", "SELECT day, feature, provider, cached, ok, SUM(n) n, SUM(in_tok) in_tok, SUM(out_tok) out_tok, "
-          "SUM(cost_micro) cost FROM ai_rollup WHERE day >= ?1 GROUP BY day, feature, provider, cached, ok", [since(29)])
+    query("usage", "SELECT day, feature, provider, cached, ok, SUM(n) n, SUM(in_tok) in_tok, SUM(out_tok) out_tok, SUM(cost) cost FROM ("
+          "SELECT date day, feature, service provider, 0 cached, 1 ok, success_count - cached_count n, in_tok, out_tok, "
+          "CAST(ROUND(total_cost_usd * 1000000) AS INTEGER) cost FROM daily_stats WHERE date >= ?1 "
+          "UNION ALL SELECT date, feature, service, 1, 1, cached_count, 0, 0, 0 FROM daily_stats WHERE date >= ?1 "
+          "UNION ALL SELECT date, feature, service, 0, 0, fail_count, 0, 0, 0 FROM daily_stats WHERE date >= ?1"
+          ") WHERE n > 0 GROUP BY day, feature, provider, cached, ok", [since(29)])
     query("glob", "SELECT day, ai_count, whisper_count FROM global_daily WHERE day >= ?1 ORDER BY day", [since(6)])
     query("settings", "SELECT k, v FROM admin_settings WHERE k LIKE 'ai:%'")
     query("fx", "SELECT v FROM admin_settings WHERE k = 'usd_toman'")  # نرخ ذخیره‌شده در پنل

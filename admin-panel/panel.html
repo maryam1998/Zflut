@@ -164,7 +164,7 @@ function fdate(ms){return ms?new Date(Number(ms)).toLocaleDateString("fa-IR"):"�
 function ftime(ms){return new Date(Number(ms)).toLocaleString("fa-IR")}
 
 var R={from:shift(-6),to:shift(0),preset:"7"};
-var cur="dash",busy=0,popKind="all",aiF={feature:"",provider:"",ok:"",q:"",page:1};
+var cur="dash",busy=0,popKind="all",aiF={feature:"",provider:"",ok:"",q:"",day:"",page:1};
 
 function api(path,params){
   var u="/admin/api/"+path;
@@ -291,8 +291,9 @@ function aiView(d){
   var t=d.totals||{requests:0};
   var h='<div class="note">'+(d.since?'ثبتِ ریزِ درخواست‌های AI از '+esc(fdate(d.since))+' شروع شده؛ قبل از آن فقط تجمیعِ روزانه وجود دارد که با این آمار ترکیب نمی‌شود.':'هنوز درخواستِ AI ثبت نشده است.')+' توکن و هزینه تخمینی‌اند (تعرفه‌ی AI_PRICING).</div>';
   h+='<div class="bar"><select id="f_feature" style="width:auto"><option value="">همه‌ی قابلیت‌ها</option>'+["example","grammar","story","chat","videocall","live","magnifier","ytsub","import","translate","other"].map(function(f){return '<option value="'+f+'"'+(aiF.feature===f?" selected":"")+'>'+esc(fname(f))+'</option>'}).join("")+'</select>'+
+   '<select id="f_prov" style="width:auto"><option value="">همه‌ی سرویس‌ها</option>'+Object.keys(PROV).map(function(p){return '<option value="'+p+'"'+(aiF.provider===p?" selected":"")+'>'+esc(p)+'</option>'}).join("")+'</select>'+
    '<select id="f_ok" style="width:auto"><option value="">موفق و ناموفق</option><option value="1"'+(aiF.ok==="1"?" selected":"")+'>فقط موفق</option><option value="0"'+(aiF.ok==="0"?" selected":"")+'>فقط ناموفق</option></select>'+
-   '<input id="f_q" placeholder="ایمیل یا شناسه‌ی کاربر" value="'+esc(aiF.q)+'" style="width:200px" dir="ltr"><button class="btn sm" id="f_go">فیلتر</button><button class="btn sec sm" id="f_csv">خروجی CSV</button></div>';
+   '<input id="f_q" placeholder="ایمیل یا شناسه‌ی کاربر" value="'+esc(aiF.q)+'" style="width:200px" dir="ltr"><input type="date" id="f_day" title="تاریخِ درخواست‌های اخیر" value="'+esc(aiF.day||d.recent_day)+'" style="width:auto"><button class="btn sm" id="f_go">فیلتر</button><button class="btn sec sm" id="f_csv">خروجی CSV</button></div>';
   h+='<div class="grid">'+stat("درخواست‌ها",n(t.requests))+stat("ناموفق",n(t.failed))+stat("از کش",n(t.cached))+stat("توکن ورودی",n(t.in_tok))+stat("توکن خروجی",n(t.out_tok))+stat("هزینه‌ی تخمینی",usd(t.cost_micro))+stat("میانگین زمان پاسخ",t.avg_ms?n(t.avg_ms)+" ms":"—")+'</div>';
   h+='<div class="cols"><div class="card"><h3>سهم قابلیت‌ها (درخواست)</h3>'+pie(d.by_feature.map(function(r){return{l:fname(r.feature),v:r.requests}}))+'</div>';
   h+='<div class="card"><h3>هزینه به تفکیک قابلیت</h3>'+hbars(d.by_feature.map(function(r){return{l:fname(r.feature),v:r.cost_micro}}).sort(function(a,b){return b.v-a.v}),function(i){return usd(i.v)})+'</div>';
@@ -304,7 +305,7 @@ function aiView(d){
     (d.by_model.map(function(r){return '<tr><td>'+pname(r.provider)+'</td><td dir="ltr">'+esc(r.model||"—")+'</td><td class="num">'+n(r.requests)+'</td><td class="num">'+n(r.failed)+'</td><td class="num">'+n(r.in_tok)+'</td><td class="num">'+n(r.out_tok)+'</td><td class="num">'+usd(r.cost_micro)+'</td></tr>'}).join("")||'<tr><td colspan="7" class="empty">داده‌ای نیست</td></tr>')+'</table></div>';
   h+='<div class="card tw" style="margin-bottom:12px"><h3>پرهزینه‌ترین کاربران</h3><table><tr><th>کاربر</th><th>درخواست</th><th>هزینه</th></tr>'+
     (d.top_users.map(function(r){return '<tr><td dir="ltr">'+esc(r.email||r.user_id)+'</td><td class="num">'+n(r.requests)+'</td><td class="num">'+usd(r.cost_micro)+'</td></tr>'}).join("")||'<tr><td colspan="3" class="empty">داده‌ای نیست</td></tr>')+'</table></div>';
-  h+='<div class="card tw"><h3>درخواست‌های اخیر</h3><table><tr><th>زمان</th><th>کاربر</th><th>قابلیت</th><th>ارائه‌دهنده</th><th>مدل</th><th>کش</th><th>نتیجه</th><th>توکن (ورودی/خروجی)</th><th>هزینه</th><th>زمان پاسخ</th></tr>'+
+  h+='<div class="card tw"><h3>درخواست‌های اخیر — '+esc(d.recent_day)+' (UTC)</h3><p><small>فقط ناموفق‌ها و نمونه‌ی ۱ از ۵۰ موفق‌ها؛ آمارِ کامل در جدول‌های بالا است.</small></p><table><tr><th>زمان</th><th>کاربر</th><th>قابلیت</th><th>ارائه‌دهنده</th><th>مدل</th><th>کش</th><th>نتیجه</th><th>توکن (ورودی/خروجی)</th><th>هزینه</th><th>زمان پاسخ</th></tr>'+
     (d.recent.map(function(r){return '<tr><td>'+esc(ftime(r.ts))+'</td><td dir="ltr">'+esc(r.email||String(r.user_id).slice(0,8))+'</td><td>'+esc(fname(r.feature))+'</td><td>'+pname(r.provider)+'</td><td dir="ltr">'+esc(r.model||"—")+'</td><td>'+(r.cached?"بله":"—")+'</td><td><span class="pill '+(r.ok?"ok":"bad")+'">'+(r.ok?"موفق":"ناموفق")+'</span></td><td class="num">'+n(r.in_tok)+" / "+n(r.out_tok)+'</td><td class="num">'+usd(r.cost_micro)+'</td><td class="num">'+(r.ms?n(r.ms)+" ms":"—")+'</td></tr>'}).join("")||'<tr><td colspan="10" class="empty">داده‌ای نیست</td></tr>')+'</table>'+
     '<div class="pager"><button class="btn sec sm" id="pg_prev"'+(d.page<=1?" disabled":"")+'>قبلی</button><span>صفحه '+n(d.page)+'</span><button class="btn sec sm" id="pg_next"'+(d.recent.length<d.page_size?" disabled":"")+'>بعدی</button></div></div>';
   return h;
@@ -878,7 +879,7 @@ function load(){
   $("#view").innerHTML='<div class="empty">در حال بارگذاری…</div>';
   var p;
   if(cur==="dash")p=api("overview",{from:R.from,to:R.to}).then(dash);
-  else if(cur==="ai")p=api("ai",{from:R.from,to:R.to,feature:aiF.feature,provider:aiF.provider,ok:aiF.ok,q:aiF.q,page:aiF.page}).then(aiView);
+  else if(cur==="ai")p=api("ai",{from:R.from,to:R.to,feature:aiF.feature,provider:aiF.provider,ok:aiF.ok,q:aiF.q,day:aiF.day,page:aiF.page}).then(aiView);
   else if(cur==="users"){p=uid?api("user",{id:uid}).then(userDetailView,function(e){if(String(e.message)==="HTTP 404")return userDetailView({error:"not_found"});throw e}):api("users",{q:U.q,status:U.status,sort:U.sort,page:U.page,refresh:U.refresh?1:""}).then(usersView);U.refresh=false}
   else if(cur==="pay"){
     if(payTab==="tx")p=api("payments",{from:R.from,to:R.to,market:P.market,sku:P.sku,status:P.status,q:P.q,page:P.page}).then(payView);
@@ -927,10 +928,10 @@ $("#view").addEventListener("click",function(e){
   if(t.dataset&&t.dataset.k){popKind=t.dataset.k;load();return}
   var tr=t.closest&&t.closest("tr[data-f]");
   if(tr){api("popularity/detail",{feature:tr.dataset.f,from:R.from,to:R.to}).then(function(d){$("#pdet").innerHTML=popDetail(d);$("#pdet").scrollIntoView({behavior:"smooth"})});return}
-  if(t.id==="f_go"){aiF.feature=$("#f_feature").value;aiF.ok=$("#f_ok").value;aiF.q=$("#f_q").value;aiF.page=1;load()}
+  if(t.id==="f_go"){aiF.feature=$("#f_feature").value;aiF.ok=$("#f_ok").value;aiF.q=$("#f_q").value;aiF.provider=$("#f_prov").value;aiF.day=$("#f_day").value;aiF.page=1;load()}
   if(t.id==="pg_prev"){aiF.page=Math.max(1,aiF.page-1);load()}
   if(t.id==="pg_next"){aiF.page++;load()}
-  if(t.id==="f_csv"){var qs="from="+R.from+"&to="+R.to+"&format=csv&feature="+encodeURIComponent($("#f_feature").value)+"&ok="+$("#f_ok").value+"&q="+encodeURIComponent($("#f_q").value);
+  if(t.id==="f_csv"){var qs="from="+R.from+"&to="+R.to+"&format=csv&feature="+encodeURIComponent($("#f_feature").value)+"&ok="+$("#f_ok").value+"&q="+encodeURIComponent($("#f_q").value)+"&provider="+encodeURIComponent($("#f_prov").value)+"&day="+$("#f_day").value;
     fetch("/admin/api/ai?"+qs,{headers:{"X-Admin-Req":"1"},credentials:"same-origin"}).then(function(r){return r.blob()}).then(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="ai-"+R.from+"_"+R.to+".csv";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},3000)})}
 });
 $("#nav").addEventListener("click",function(e){var a=e.target.closest("a[data-v]");if(a){uid=null;mkSub=null;setView(a.dataset.v)}});

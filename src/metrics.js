@@ -1,7 +1,8 @@
 // ---------------------------------------------------------------------------
 // 📊 گزارشِ مصرفِ AI — فقط «ثبت و گزارش»؛ هیچ سقف/کش/زنجیره‌ای را تغییر نمی‌دهد.
 //
-// • هر درخواستِ AI در جدولِ تجمیعیِ ai_usage_daily (روز × کاربر × قابلیت × ارائه‌دهنده × کش؟) شمرده می‌شود.
+// • هر درخواستِ AI با یک UPSERT در daily_stats (کاربر × روز × ارائه‌دهنده × قابلیت) شمرده می‌شود.
+// • ai_request_log فقط برای ناموفق‌ها و نمونه‌ی ۱ از ۵۰ موفق‌ها (کش و زیرنویسِ n/a هرگز).
 // • cached=1  → از کشِ مشترکِ D1 جواب آمده (هزینه‌ی API ندارد)،  cached=0 → واقعاً به API رسیده.
 // • توکن‌ها «تخمینی»اند (ارائه‌دهنده‌ها در زنجیره توکنِ واقعی برنمی‌گردانند): لاتین ≈ ۴ کاراکتر، غیرِ لاتین ≈ ۲.
 // • هزینه‌ی تخمینی = توکن × تعرفه‌ی همان ارائه‌دهنده (دلار برای هر یک میلیون توکن).
@@ -15,7 +16,7 @@
 import { verifySessionToken } from "./auth.js";
 import { logServerEvent } from "./events.js";
 import { recordAiKind } from "./conv_stats.js";
-import { setupRollup } from "./ai_rollup.js";
+import { setupDailyStats } from "./ai_rollup.js";
 import { requireAdmin } from "./admin_auth.js";
 
 let ready = false;
@@ -30,7 +31,7 @@ async function ensure(env) {
       "PRIMARY KEY (day, user_id, feature, provider, cached))"
   ).run();
   // 🧾 دفترِ ریزِ هر درخواستِ AI (برای پنلِ All Ling One Admin): کاربر، قابلیت، ارائه‌دهنده، مدل، توکن، هزینه، زمان، موفق/ناموفق.
-  //    ai_usage_daily همان تجمیعِ قبلی می‌ماند و دست‌نخورده است.
+  //    ai_usage_daily دیگر نوشته نمی‌شود؛ فقط منبعِ انتقالِ آمارِ قدیمی به daily_stats است.
   await env.TR_DB.batch([
     env.TR_DB.prepare(
       "CREATE TABLE IF NOT EXISTS ai_request_log (" +
@@ -44,10 +45,10 @@ async function ensure(env) {
     env.TR_DB.prepare("CREATE INDEX IF NOT EXISTS idx_airl_user_ts ON ai_request_log (user_id, ts)"),
   ]);
   try {
-    await setupRollup(env);
+    await setupDailyStats(env);
     ready = true;
   } catch (e) {
-    console.error("rollup setup error", String(e)); // ثبتِ لاگ ادامه دارد؛ دفعه‌ی بعد دوباره تلاش می‌شود
+    console.error("daily_stats setup error", String(e)); // ثبتِ لاگ ادامه دارد؛ دفعه‌ی بعد دوباره تلاش می‌شود
   }
 }
 
@@ -93,6 +94,8 @@ function featureFrom(request, fallback) {
   return /^[a-z_]{1,24}$/.test(h) ? h : fallback;
 }
 
+const SAMPLE_RATE = 1 / 50; // نمونه‌برداری از موفق‌ها برای «درخواست‌های اخیر»
+
 /** ثبتِ یک درخواست. هرگز خطا پرتاب نمی‌کند. */
 export async function recordUsage(env, request, o) {
   if (!env.TR_DB) return;
@@ -111,23 +114,25 @@ export async function recordUsage(env, request, o) {
     const day = new Date(nowMs).toISOString().slice(0, 10);
     const feature = featureFrom(request, o.feature || "other");
     const email = String(sess.em || "").toLowerCase();
-    const writes = [];
-    if (okReq) {
-      // تجمیعِ قبلی (فقط درخواست‌های موفق؛ مثل همیشه)
+    const ms = Math.max(0, Math.min(Math.round(Number(o.ms) || 0), 600000));
+    const writes = [env.TR_DB.prepare(
+      "INSERT INTO daily_stats (user_id,date,service,feature,request_count,success_count,fail_count,total_cost_usd,cached_count,in_tok,out_tok,ms_sum,ms_n,email) " +
+        "VALUES (?1,?2,?3,?4,1,?5,?6,?7,?8,?9,?10,?11,?12,?13) " +
+        "ON CONFLICT(user_id,date,service,feature) DO UPDATE SET request_count=request_count+1, " +
+        "success_count=success_count+?5, fail_count=fail_count+?6, total_cost_usd=total_cost_usd+?7, " +
+        "cached_count=cached_count+?8, in_tok=in_tok+?9, out_tok=out_tok+?10, ms_sum=ms_sum+?11, ms_n=ms_n+?12, email=?13"
+    ).bind(sess.sub, day, provider, feature, okReq, 1 - okReq, okReq ? cost / 1e6 : 0, cached,
+      okReq ? inTok : 0, outTok, ms, ms > 0 ? 1 : 0, email)];
+    // دفترِ ریز: فقط ناموفق‌ها و نمونه‌ها؛ درخواست‌های بی‌هزینه (کش / زیرنویسِ n/a) فقط شمارنده دارند
+    const free = cached || (feature === "ytsub" && provider === "n/a");
+    if (!free && (!okReq || Math.random() < SAMPLE_RATE)) {
       writes.push(env.TR_DB.prepare(
-        "INSERT INTO ai_usage_daily (day,user_id,email,feature,provider,cached,calls,in_tok,out_tok,cost_micro) " +
-          "VALUES (?1,?2,?3,?4,?5,?6,1,?7,?8,?9) " +
-          "ON CONFLICT(day,user_id,feature,provider,cached) DO UPDATE SET " +
-          "calls=calls+1, in_tok=in_tok+?7, out_tok=out_tok+?8, cost_micro=cost_micro+?9, email=?3"
-      ).bind(day, sess.sub, email, feature, provider, cached, inTok, outTok, cost));
+        "INSERT INTO ai_request_log (ts,day,user_id,email,feature,provider,model,cached,ok,in_tok,out_tok,cost_micro,ms) " +
+          "VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13)"
+      ).bind(nowMs, day, sess.sub, email, feature, provider, o.model || modelOf(env, provider), cached, okReq,
+        okReq ? inTok : 0, outTok, okReq ? cost : 0, ms));
     }
-    // دفترِ ریز: موفق و ناموفق (ناموفق: هزینه‌ی ورودی تخمینی ثبت می‌شود چون ارائه‌دهنده ممکن است صورت‌حساب کرده باشد → اینجا ۰ می‌گذاریم)
-    writes.push(env.TR_DB.prepare(
-      "INSERT INTO ai_request_log (ts,day,user_id,email,feature,provider,model,cached,ok,in_tok,out_tok,cost_micro,ms) " +
-        "VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13)"
-    ).bind(nowMs, day, sess.sub, email, feature, provider, o.model || modelOf(env, provider), cached, okReq,
-      okReq ? inTok : 0, outTok, okReq ? cost : 0, Math.max(0, Math.min(Math.round(Number(o.ms) || 0), 600000))));
-    await env.TR_DB.batch(writes); // یک تراکنش: آمارِ روزانه + لاگ + تجمیعی، یا هیچ‌کدام
+    await env.TR_DB.batch(writes); // یک تراکنش
     if (!cached) await recordAiKind(env, request, sess.sub, feature, !!okReq); // برچسبِ درخواست (جدول جدا)؛ پاسخِ کش، مصرفِ AI نیست
     // رویدادِ استفاده (برای آمارِ محبوبیت) — فقط بخش‌هایی که با /api/use شمرده نمی‌شوند
     // ایمپورت در /api/use ثبت می‌شود. بخش‌های «نشستی» (چند درخواست = یک استفاده) با بازه‌ی زمانی یکی می‌شوند.
@@ -172,21 +177,23 @@ export async function handleAdminReport(request, env, url) {
       : new Date(Date.now() - 29 * 86400000).toISOString().slice(0, 10);
     const to = D.test(url.searchParams.get("to") || "") ? url.searchParams.get("to") : today;
     const user = (url.searchParams.get("user") || "").trim().toLowerCase();
+    const T = "(SELECT date AS day, user_id, email, feature, service AS provider, success_count AS calls, cached_count, " +
+      "in_tok, out_tok, CAST(ROUND(total_cost_usd * 1000000) AS INTEGER) AS cost_micro FROM daily_stats WHERE success_count > 0)";
     const where = "day >= ?1 AND day <= ?2" + (user ? " AND (lower(email) = ?3 OR user_id = ?3)" : "");
     const bind = user ? [from, to, user] : [from, to];
-    const SUMS = "SUM(calls) calls, SUM(CASE WHEN cached=1 THEN calls ELSE 0 END) cache_calls, " +
-      "SUM(CASE WHEN cached=0 THEN calls ELSE 0 END) api_calls, SUM(in_tok) in_tok, SUM(out_tok) out_tok, SUM(cost_micro) cost";
+    const SUMS = "SUM(calls) calls, SUM(cached_count) cache_calls, " +
+      "SUM(calls - cached_count) api_calls, SUM(in_tok) in_tok, SUM(out_tok) out_tok, SUM(cost_micro) cost";
     const q = async (sql) => (await env.TR_DB.prepare(sql).bind(...bind).all()).results || [];
 
-    const byFeature = await q(`SELECT feature k, ${SUMS} FROM ai_usage_daily WHERE ${where} GROUP BY feature ORDER BY cost DESC, calls DESC`);
-    const byProvider = await q(`SELECT provider k, ${SUMS} FROM ai_usage_daily WHERE ${where} AND cached=0 GROUP BY provider ORDER BY calls DESC`);
-    const byUser = await q(`SELECT email k, user_id uid, ${SUMS} FROM ai_usage_daily WHERE ${where} GROUP BY user_id ORDER BY cost DESC, api_calls DESC LIMIT 200`);
-    const byDay = await q(`SELECT day k, ${SUMS} FROM ai_usage_daily WHERE ${where} GROUP BY day ORDER BY day DESC`);
+    const byFeature = await q(`SELECT feature k, ${SUMS} FROM ${T} WHERE ${where} GROUP BY feature ORDER BY cost DESC, calls DESC`);
+    const byProvider = await q(`SELECT provider k, ${SUMS} FROM ${T} WHERE ${where} AND calls > cached_count GROUP BY provider ORDER BY calls DESC`);
+    const byUser = await q(`SELECT email k, user_id uid, ${SUMS} FROM ${T} WHERE ${where} GROUP BY user_id ORDER BY cost DESC, api_calls DESC LIMIT 200`);
+    const byDay = await q(`SELECT day k, ${SUMS} FROM ${T} WHERE ${where} GROUP BY day ORDER BY day DESC`);
 
     // ⚠️ هشدارِ مصرفِ غیرعادی (روز × کاربر)
     const aCost = Number(env.AI_ALERT_COST_USD) > 0 ? Number(env.AI_ALERT_COST_USD) * 1e6 : Infinity;
     const aCalls = Number(env.AI_ALERT_CALLS) > 0 ? Number(env.AI_ALERT_CALLS) : Infinity;
-    const perDay = await q(`SELECT day, email, user_id uid, SUM(CASE WHEN cached=0 THEN calls ELSE 0 END) api_calls, SUM(cost_micro) cost FROM ai_usage_daily WHERE ${where} GROUP BY day, user_id`);
+    const perDay = await q(`SELECT day, email, user_id uid, SUM(calls - cached_count) api_calls, SUM(cost_micro) cost FROM ${T} WHERE ${where} GROUP BY day, user_id`);
     const alerts = perDay.filter((r) => r.cost > aCost || r.api_calls > aCalls);
 
     // 🪙 امتیازِ ماهانه (فقط ادمین می‌بیند؛ کاربر هیچ نشانگری ندارد): چه کسانی کِی به سقف رسیدند + پرمصرف‌ترین‌ها
@@ -197,7 +204,7 @@ export async function handleAdminReport(request, env, url) {
         "CREATE TABLE IF NOT EXISTS user_credits (user_id TEXT NOT NULL, month TEXT NOT NULL, used INTEGER NOT NULL DEFAULT 0, " +
           "capped_at INTEGER, PRIMARY KEY (user_id, month))"
       ).run();
-      const em = "(SELECT email FROM ai_usage_daily u WHERE u.user_id = c.user_id AND u.email != '' LIMIT 1)";
+      const em = "(SELECT email FROM daily_stats u WHERE u.user_id = c.user_id AND u.email != '' LIMIT 1)";
       capped = (await env.TR_DB.prepare(
         `SELECT c.user_id uid, ${em} email, c.used, c.capped_at FROM user_credits c WHERE c.month = ?1 AND c.capped_at IS NOT NULL ORDER BY c.capped_at DESC LIMIT 200`
       ).bind(month).all()).results || [];
@@ -260,7 +267,7 @@ export async function handleAdminCredits(request, env, url) {
     const sort = url.searchParams.get("sort") || "used";
     const cap = Number(env.PRO_MONTHLY_CREDITS) > 0 ? Math.floor(Number(env.PRO_MONTHLY_CREDITS)) : 9000;
 
-    const em = "(SELECT email FROM ai_usage_daily u WHERE u.user_id = c.user_id AND u.email != '' LIMIT 1)";
+    const em = "(SELECT email FROM daily_stats u WHERE u.user_id = c.user_id AND u.email != '' LIMIT 1)";
     const order = sort === "capped" ? "c.capped_at IS NULL, c.capped_at ASC" : sort === "recent" ? "c.rowid DESC" : "c.used DESC";
     const users = ((await env.TR_DB.prepare(
       `SELECT c.user_id uid, ${em} email, c.used, c.capped_at FROM user_credits c WHERE c.month = ?1 ORDER BY ${order} LIMIT 1000`
