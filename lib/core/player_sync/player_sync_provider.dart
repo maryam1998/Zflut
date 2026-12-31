@@ -122,7 +122,8 @@ class PlayerSyncNotifier extends StateNotifier<PlayerSyncState> {
 
   String? translationFor(String id, String code) {
     if (code.isEmpty || (code == _mainCode && !_isForeign(id))) return null;
-    final t = (_trans[code]?[id] ?? _pending[code]?[id])?.trim();
+    // تازه‌ترین متن مقدم است (مثلاً بعد از ↻ که هنوز در ترک اعمال نشده)
+    final t = (_pending[code]?[id] ?? _trans[code]?[id])?.trim();
     return (t == null || t.isEmpty) ? null : t;
   }
 
@@ -200,7 +201,7 @@ class PlayerSyncNotifier extends StateNotifier<PlayerSyncState> {
     if (code == _mainCode && !_isForeign(id)) return;
     final t = text.trim();
     if (t.isEmpty) return;
-    if (_trans[code]?[id] == t || _pending[code]?[id] == t) return;
+    if ((_pending[code]?[id] ?? _trans[code]?[id]) == t) return;
     (_pending[code] ??= {})[id] = t;
     _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 150), _flush);
@@ -221,8 +222,18 @@ class PlayerSyncNotifier extends StateNotifier<PlayerSyncState> {
       // وقتی همین ترجمه در حالِ پخش است، متنش را عوض نمی‌کنیم — کلیدِ پخش
       // عوض می‌شد و هایلایتِ وسطِ پخش قطع می‌شد. بعد از توقف اعمال می‌شود.
       if (cur != null && playingKey != null && cur.key == playingKey) {
-        deferred = true;
-        continue;
+        // 🔁 ترجمه‌ای عوض شده (↻) و پخش روی مکث است → مکثِ متنِ قدیمی را ببند
+        // تا پخشِ بعدی ترجمه‌ی تازه را بخواند.
+        final replaced = _pending[code]!.entries.any((e) {
+          final old = _trans[code]?[e.key];
+          return old != null && old != e.value;
+        });
+        if (replaced && sp.status == SpeechStatus.paused) {
+          unawaited(_ref.read(speechControllerProvider.notifier).stop());
+        } else {
+          deferred = true;
+          continue;
+        }
       }
       (_trans[code] ??= {}).addAll(_pending.remove(code)!);
       final entries = <SyncItem>[];
