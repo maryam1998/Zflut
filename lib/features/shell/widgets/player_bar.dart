@@ -6,6 +6,7 @@ import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../story/video_player_audio.dart';
 import '../../../app.dart' show AppL10nX;
 import '../../../core/audio/story_audio_controller.dart';
 import '../../../core/player_sync/playback_origin.dart';
@@ -1205,7 +1206,7 @@ class _StorySourceSwitch extends ConsumerWidget {
                 ua.pause();
               }),
               const SizedBox(width: 4),
-              seg(L.player_my_audio, userMode, ua.hasAudio, () {
+              seg(ua is VideoAudioController ? 'صدای ویدیو' : L.player_my_audio, userMode, ua.hasAudio, () {
                 ref.read(storyPlaybackModeProvider.notifier).state = 'user';
                 ref.read(speechControllerProvider.notifier).stop();
               }),

@@ -70,6 +70,10 @@ public class LinglearnBridge implements FlutterPlugin, ActivityAware,
         methodChannel.setMethodCallHandler(this);
         eventChannel = new EventChannel(binding.getBinaryMessenger(), EVENT_CHANNEL);
         eventChannel.setStreamHandler(this);
+
+        // ▶ پلیرِ یوتیوبِ داخلِ اپ (صدای اصلیِ ویدیو)
+        binding.getPlatformViewRegistry()
+                .registerViewFactory("zflut/yt_player", new YtEmbedView.Factory(binding.getBinaryMessenger()));
     }
 
     @Override

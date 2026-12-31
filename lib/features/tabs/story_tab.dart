@@ -35,6 +35,8 @@ import '../../core/models/saved_word.dart';
 import '../../core/models/text_prefs.dart';
 import '../../core/community/community_api.dart';
 import '../../core/native/native_bridge.dart';
+import '../../core/providers/story_user_audio_provider.dart';
+import '../story/video_player_audio.dart';
 import '../story/video_transcript.dart';
 import '../../core/providers/story_library_provider.dart';
 import '../../core/providers/text_prefs_provider.dart';
@@ -580,6 +582,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     for (final a in _audioCtrls.values) {
       a.dispose();
     }
+    _video?.dispose();
     super.dispose();
   }
 
@@ -2249,6 +2252,11 @@ class _StoryTabState extends ConsumerState<StoryTab> {
 
   @override
   Widget build(BuildContext context) {
+    if (_video != null && _openStoryId != _video!.storyId) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _openStoryId != _video?.storyId) _stopVideo();
+      });
+    }
     final c = context.appColors;
     final sel = ref.watch(languageSelectionProvider);
     final stories = ref.watch(storyLibraryProvider);
@@ -3881,6 +3889,73 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     }
   }
 
+  // ───────────── 👑 صدای اصلیِ ویدیو ─────────────
+  VideoAudioController? _video;
+
+  void _stopVideo({bool rebuild = true}) {
+    final v = _video;
+    if (v == null) return;
+    _video = null;
+    final audio = ref.read(storyUserAudioProvider.notifier);
+    if (identical(audio.state, v)) {
+      ref.read(storyPlaybackModeProvider.notifier).state = 'tts';
+      audio.state = null;
+    }
+    if (rebuild && mounted) setState(() {});
+    // بعد از بازسازی، تا شنونده‌های قبلی جدا شده باشند
+    WidgetsBinding.instance.addPostFrameCallback((_) => v.dispose());
+    WidgetsBinding.instance.scheduleFrame();
+  }
+
+  Future<void> _startVideo(SavedStory s, String videoId) async {
+    if (_capBusy.contains(s.id)) return;
+    _stopVideo();
+    setState(() => _capBusy.add(s.id));
+    Object? cues;
+    var error = '';
+    try {
+      final res = await NativeBridge.instance.ytCaptions(videoId: videoId);
+      cues = res['cues'];
+      error = (res['error'] ?? '').toString();
+    } catch (e) {
+      error = '$e';
+    }
+    if (!mounted) return;
+    setState(() => _capBusy.remove(s.id));
+    final cur = _libGet(s.id);
+    if (cur == null || _openStoryId != s.id) return;
+    final v = VideoAudioController(
+      storyId: s.id,
+      videoId: videoId,
+      cues: cues,
+      sentences: _sentencesOf(splitVideoText(cur.text).$2),
+      prefs: ref.read(sharedPrefsProvider),
+      langCode: cur.langCode,
+      onClose: _stopVideo,
+      onError: (code) {
+        _stopVideo();
+        _videoMessage(code == 101 || code == 150
+            ? 'صاحبِ این ویدیو پخش داخلِ برنامه‌های دیگر را بسته است'
+            : 'ویدیو پخش نشد (خطای $code)');
+      },
+    );
+    // بدونِ زمان‌بندی هم پخش می‌شود؛ فقط هایلایت و پرش روی جمله‌ها ندارد
+    if (!v.matched) {
+      _videoMessage(error.isEmpty
+          ? 'زمانِ جمله‌ها با متن جور نشد؛ فقط صدا پخش می‌شود'
+          : 'زمانِ جمله‌ها دریافت نشد؛ فقط صدا پخش می‌شود');
+    }
+    ref.read(storyPlaybackModeProvider.notifier).state = 'user';
+    ref.read(storyUserAudioProvider.notifier).state = v;
+    setState(() => _video = v);
+    v.show(context);
+  }
+
+  void _videoMessage(String text) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+  }
+
   /// دکمه‌ی زیرِ کارتِ لینک‌دار: «ذخیره‌ی زیرنویس» یا (اگر متن ذخیره شده) «متن / بستن».
   Widget _transcriptButton(AppThemeColorsExt c, SavedStory s, String link) {
     _checkAdmin();
@@ -3890,7 +3965,8 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     if (!hasText && videoId == null) return const SizedBox.shrink();
     final open = _openStoryId == s.id;
     final busy = _capBusy.contains(s.id);
-    return Align(
+    final playing = _video?.storyId == s.id;
+    final textButton = Align(
       alignment: AlignmentDirectional.centerStart,
       child: HopeTextAction(
         label: busy
@@ -3902,12 +3978,34 @@ class _StoryTabState extends ConsumerState<StoryTab> {
         onTap: () {
           if (busy) return;
           if (hasText) {
+            if (playing) _stopVideo();
             setState(() => _openStoryId = open ? null : s.id);
           } else {
             unawaited(_fetchTranscript(s, videoId!));
           }
         },
       ),
+    );
+    if (!open || !hasText || busy || videoId == null) return textButton;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        textButton,
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: HopeTextAction(
+            label: playing ? '⏹ توقفِ صدای ویدیو' : '🎧 صدای اصلیِ ویدیو',
+            color: c.teal,
+            onTap: () {
+              if (playing) {
+                _stopVideo();
+              } else {
+                unawaited(_startVideo(s, videoId));
+              }
+            },
+          ),
+        ),
+      ],
     );
   }
 
@@ -3923,6 +4021,8 @@ class _StoryTabState extends ConsumerState<StoryTab> {
   }
 
   Widget _libPanel(AppThemeColorsExt c, SavedStory s, {String? header}) {
+    // متنِ ویدیو ویرایش شد → زمانِ جمله‌ها دوباره حساب شود
+    if (_video?.storyId == s.id) _video!.updateSentences(_sentencesOf(s.text));
     // زبان‌های ترجمه = انتخابِ فعلیِ کاربر (زبانِ مادری/کارتِ زبان‌های ترجمه)؛
     // قبلاً اگر داستان ترجمه‌ی ذخیره‌شده داشت، فقط همان زبان‌های قدیمی نشان داده می‌شد
     // و زبانِ جدید هیچ‌وقت نمی‌آمد. اگر انتخابی نبود، به زبان‌های ذخیره‌شده برمی‌گردد.
@@ -3931,8 +4031,9 @@ class _StoryTabState extends ConsumerState<StoryTab> {
             ? effLangs.toList()
             : s.translations.keys.where((l) => l != s.langCode).toList())
         .toList();
-    final bar = _audioBar(s);
-    final ctrl = _audioCtrls[s.id];
+    final video = _video?.storyId == s.id ? _video : null;
+    final bar = video == null ? _audioBar(s) : const SizedBox.shrink();
+    final ctrl = video ?? _audioCtrls[s.id];
     // کتاب‌های بلند صفحه‌صفحه نشان داده می‌شوند؛ ساختنِ هزاران پاراگراف یک‌جا UI را قفل می‌کرد
     final allParas = _paras(s);
     final bigBook = allParas.length > _kLibParaPage + 10;
