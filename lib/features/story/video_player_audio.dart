@@ -58,7 +58,7 @@ class VideoAudioController extends StoryAudioController {
   })  : _list = sentences,
         super(storyKey: 'ytv:$storyId') {
     hasAudio = true;
-    syncTimes = videoSentenceTimes(cues, sentences);
+    syncTimes = videoSentenceTimes(cues, _list);
   }
 
   final String storyId;
