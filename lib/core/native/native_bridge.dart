@@ -104,6 +104,10 @@ class NativeBridge {
 
   Future<Map<String, dynamic>> ytSavedList() => _call('ytSavedList');
 
+  /// زیرنویسِ کاملِ یک ویدیو با IP خودِ گوشی → { lang, cues: [{s,e,t}] } یا { error }
+  Future<Map<String, dynamic>> ytCaptions({required String videoId}) =>
+      _call('ytCaptions', {'videoId': videoId});
+
   Future<Map<String, dynamic>> ytSavedAck({List<dynamic>? items}) =>
       _call('ytSavedAck', {if (items != null) 'items': items});
 

@@ -509,6 +509,45 @@ public class BubblePlugin extends Plugin {
         call.resolve(ret);
     }
 
+    // ytCaptions({ videoId }) → { lang, cues: [{ s, e, t }] } یا { error } — دکمه‌ی «ذخیره‌ی زیرنویس» (فقط مدیر) در کتابخانه
+    @PluginMethod
+    public void ytCaptions(PluginCall call) {
+        final String videoId = call.getString("videoId", "");
+        if (!YtMedia.isValidYouTubeVideoId(videoId)) {
+            JSObject bad = new JSObject();
+            bad.put("error", "bad_id");
+            call.resolve(bad);
+            return;
+        }
+        final Context ctx = getContext().getApplicationContext();
+        WorkerAuthNative.init(ctx);
+        new Thread(() -> {
+            JSObject ret = new JSObject();
+            try {
+                YtCaptionFetcher.Out out = YtDiskCache.loadCaps(ctx, videoId, "auto");
+                if (out == null) {
+                    out = YtCaptionFetcher.fetch(new okhttp3.OkHttpClient(), BackendConfig.BASE, videoId, "auto");
+                    YtDiskCache.saveCaps(ctx, videoId, "auto", out);
+                }
+                JSArray cues = new JSArray();
+                for (YtSubtitles.Cue q : out.cues) {
+                    JSObject o = new JSObject();
+                    o.put("s", q.startMs);
+                    o.put("e", q.endMs);
+                    o.put("t", q.text);
+                    cues.put(o);
+                }
+                ret.put("lang", out.lang);
+                ret.put("cues", cues);
+            } catch (YtCaptionFetcher.Fail f) {
+                ret.put("error", f.noCaptions ? "no_captions" : String.valueOf(f.getMessage()));
+            } catch (Throwable t) {
+                ret.put("error", String.valueOf(t.getMessage()));
+            }
+            call.resolve(ret);
+        }, "yt-captions").start();
+    }
+
     // ytSavedList() → { items: [...] } — زیرنویس‌های ذخیره‌شده از حباب که هنوز وارد اپ نشده‌اند
     @PluginMethod
     public void ytSavedList(PluginCall call) {

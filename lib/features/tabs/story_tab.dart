@@ -33,7 +33,9 @@ import '../../core/providers/reader_providers.dart';
 import '../../core/models/language_selection.dart';
 import '../../core/models/saved_word.dart';
 import '../../core/models/text_prefs.dart';
+import '../../core/community/community_api.dart';
 import '../../core/native/native_bridge.dart';
+import '../story/video_transcript.dart';
 import '../../core/providers/story_library_provider.dart';
 import '../../core/providers/text_prefs_provider.dart';
 import '../../core/providers/translation_provider.dart';
@@ -3830,7 +3832,97 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     _libPut(cur.copyWith(translations: map));
   }
 
-  Widget _libPanel(AppThemeColorsExt c, SavedStory s) {
+  // ───────────── 👑 متنِ ویدیو (فقط مدیر) ─────────────
+  bool _isAdmin = false;
+  DateTime? _adminCheckedAt;
+  final Set<String> _capBusy = <String>{};
+
+  void _checkAdmin() {
+    if (_isAdmin) return;
+    final now = DateTime.now();
+    if (_adminCheckedAt != null && now.difference(_adminCheckedAt!).inMinutes < 2) return;
+    _adminCheckedAt = now;
+    CommunityApi.isAdmin().then((v) {
+      if (v && mounted) setState(() => _isAdmin = true);
+    }).catchError((_) {});
+  }
+
+  Future<void> _fetchTranscript(SavedStory s, String videoId) async {
+    if (_capBusy.contains(s.id)) return;
+    setState(() => _capBusy.add(s.id));
+    var error = '';
+    try {
+      final res = await NativeBridge.instance.ytCaptions(videoId: videoId);
+      final body = transcriptFromCues(res['cues']);
+      final cur = _libGet(s.id);
+      if (body.isEmpty) {
+        error = (res['error'] ?? '').toString();
+        if (error.isEmpty) error = 'empty';
+      } else if (cur != null && mounted) {
+        final lang = (res['lang'] ?? '').toString().split('-').first.toLowerCase();
+        _libPut(cur.copyWith(
+          text: '${splitVideoText(cur.text).$1}\n\n$body',
+          langCode: lang.isEmpty ? cur.langCode : lang,
+          translations: const {},
+        ));
+        _openStoryId = s.id;
+      }
+    } catch (e) {
+      error = '$e';
+    }
+    if (!mounted) return;
+    setState(() => _capBusy.remove(s.id));
+    if (error.isNotEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(error == 'no_captions'
+            ? 'این ویدیو زیرنویس ندارد'
+            : 'زیرنویس دریافت نشد: $error'),
+      ));
+    }
+  }
+
+  /// دکمه‌ی زیرِ کارتِ لینک‌دار: «ذخیره‌ی زیرنویس» یا (اگر متن ذخیره شده) «متن / بستن».
+  Widget _transcriptButton(AppThemeColorsExt c, SavedStory s, String link) {
+    _checkAdmin();
+    if (!_isAdmin) return const SizedBox.shrink();
+    final hasText = splitVideoText(s.text).$2.isNotEmpty;
+    final videoId = youtubeIdOf(link);
+    if (!hasText && videoId == null) return const SizedBox.shrink();
+    final open = _openStoryId == s.id;
+    final busy = _capBusy.contains(s.id);
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: HopeTextAction(
+        label: busy
+            ? '⏳ در حال دریافت زیرنویس…'
+            : hasText
+                ? (open ? '▲ بستن متن' : '📖 متن ویدیو')
+                : '📝 ذخیره‌ی زیرنویس',
+        color: c.teal,
+        onTap: () {
+          if (busy) return;
+          if (hasText) {
+            setState(() => _openStoryId = open ? null : s.id);
+          } else {
+            unawaited(_fetchTranscript(s, videoId!));
+          }
+        },
+      ),
+    );
+  }
+
+  // متنِ بدونِ سرصفحه‌ی لینک؛ کش می‌شود تا با هر build رشته‌ی تازه ساخته نشود.
+  final Map<String, (String, SavedStory)> _videoViews = {};
+  Widget _videoPanel(AppThemeColorsExt c, SavedStory s) {
+    final parts = splitVideoText(s.text);
+    final hit = _videoViews[s.id];
+    final body = hit != null && identical(hit.$1, s.text) ? hit.$2.text : parts.$2;
+    final view = s.copyWith(text: body);
+    _videoViews[s.id] = (s.text, view);
+    return _libPanel(c, view, header: parts.$1);
+  }
+
+  Widget _libPanel(AppThemeColorsExt c, SavedStory s, {String? header}) {
     // زبان‌های ترجمه = انتخابِ فعلیِ کاربر (زبانِ مادری/کارتِ زبان‌های ترجمه)؛
     // قبلاً اگر داستان ترجمه‌ی ذخیره‌شده داشت، فقط همان زبان‌های قدیمی نشان داده می‌شد
     // و زبانِ جدید هیچ‌وقت نمی‌آمد. اگر انتخابی نبود، به زبان‌های ذخیره‌شده برمی‌گردد.
@@ -3870,7 +3962,8 @@ class _StoryTabState extends ConsumerState<StoryTab> {
       audioBar: bar,
       saved: true,
       onSave: () {},
-      onTextEdited: (t) => _libEdit(s.id, t),
+      onTextEdited: (t) =>
+          _libEdit(s.id, header == null ? t : '$header\n\n$t'),
       notes: s.notes,
       onNotesChanged: (v) => _libNotes(s.id, v),
       onParagraphRetranslated: (lang, idx, t) =>
@@ -4337,7 +4430,8 @@ class _StoryTabState extends ConsumerState<StoryTab> {
     final out = <Widget>[];
     SavedStory? pending;
     for (final s in listed) {
-      final expanded = _linkOf(s) == null && _openStoryId == s.id;
+      final expanded =
+          (_linkOf(s) == null || _isAdmin) && _openStoryId == s.id;
       if (expanded) {
         if (pending != null) {
           out.add(pair(pending, null));
@@ -4463,6 +4557,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
                     ],
                   ),
                 ),
+              if (link != null) _transcriptButton(c, s, link),
               const SizedBox(height: 4),
               SizedBox(
                 width: double.infinity,
@@ -4678,7 +4773,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
 
   Widget _storyCard(AppThemeColorsExt c, SavedStory s) {
     final link = _linkOf(s);
-    final open = link == null && _openStoryId == s.id;
+    final open = (link == null || _isAdmin) && _openStoryId == s.id;
     final dateTime = _savedAtLabel(s.createdAt);
     // ✅ خوانده‌شده → همان رنگِ کارت‌های موضوعیِ خوانده‌شده
     return Consumer(
@@ -4825,6 +4920,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
               ],
             ),
           ),
+          if (link != null) _transcriptButton(c, s, link),
           if (open)
             Container(
               margin: const EdgeInsets.only(top: 8),
@@ -4835,7 +4931,7 @@ class _StoryTabState extends ConsumerState<StoryTab> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _libPanel(c, s),
+                  link == null ? _libPanel(c, s) : _videoPanel(c, s),
                 ],
               ),
             ),
